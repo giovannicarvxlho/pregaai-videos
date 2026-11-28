@@ -136,8 +136,9 @@ function face(o) {
   // cabelo da frente / capacete / turbante
   if (o.longHair) g += `<path d="M -112 -10 C -118 -110 -60 -128 0 -128 C 60 -128 118 -110 112 -10 C 100 -60 60 -84 0 -84 C -60 -84 -100 -60 -112 -10 Z" fill="${o.hair}" ${st(6)}/>`;
   if (o.helmet) {
+    g += `<path d="M -14 -140 L -14 -212 Q 0 -226 14 -212 L 14 -140 Z" fill="${C.r600}" ${st(5)}/>`;
     g += `<path d="M -122 -56 C -122 -196 122 -196 122 -56 L 132 -44 L -132 -44 Z" fill="${o.helmet}" ${st(7)}/><path d="M -132 -44 L 132 -44 L 128 -28 L -128 -28 Z" fill="${shade(o.helmet, 0.8)}" ${st(5)}/>`;
-    g += `<path d="M -8 -186 L -8 -224 Q 0 -234 8 -224 L 8 -186 Z" fill="${C.r600}" ${st(4)}/><path d="M -70 -136 Q 0 -166 70 -136" stroke="${shade(o.helmet, 1.15)}" stroke-width="8" fill="none" stroke-linecap="round"/>`;
+    g += `<path d="M -70 -110 Q 0 -140 70 -110" stroke="${shade(o.helmet, 1.15)}" stroke-width="8" fill="none" stroke-linecap="round"/>`;
   }
   if (o.cap) g += `<path d="M -112 -30 C -110 -130 110 -130 112 -30 C 70 -50 -70 -50 -112 -30 Z" fill="${o.cap}" ${st(6)}/>`;
   if (o.wild) {
@@ -159,7 +160,7 @@ function face(o) {
     g += `<path d="M ${-56 + lx} ${ey - 4} Q ${-38 + lx} ${ey - 20} ${-18 + lx} ${ey - 6} M ${-56 + lx} ${ey - 4} L ${-56 - 18 * k + lx} ${ey - 16 - 10 * k}" stroke="${C.d1}" stroke-width="${f1(7 * k)}" fill="none" stroke-linecap="round"/>`;
     g += `<path d="M ${56 + lx} ${ey - 4} Q ${38 + lx} ${ey - 20} ${18 + lx} ${ey - 6} M ${56 + lx} ${ey - 4} L ${56 + 18 * k + lx} ${ey - 16 - 10 * k}" stroke="${C.d1}" stroke-width="${f1(7 * k)}" fill="none" stroke-linecap="round"/>`;
   }
-  const bw = (side, [tilt, up]) => { const cx = side * 38 + lx, y = (o.helmet ? -24 : -44) - up * 14; return `<line x1="${f1(cx - side * 22)}" y1="${f1(y + tilt * side * 0 + tilt * 9)}" x2="${f1(cx + side * 22)}" y2="${f1(y - tilt * 9)}" stroke="${o.browCol || C.d1}" stroke-width="10" stroke-linecap="round"/>`; };
+  const bw = (side, [tilt, up]) => { const cx = side * 38 + lx, y = (o.helmet ? -16 : -44) - up * (o.helmet ? 6 : 14); return `<line x1="${f1(cx - side * 22)}" y1="${f1(y + tilt * side * 0 + tilt * 9)}" x2="${f1(cx + side * 22)}" y2="${f1(y - tilt * 9)}" stroke="${o.browCol || C.d1}" stroke-width="10" stroke-linecap="round"/>`; };
   g += bw(-1, brow[0]) + bw(1, brow[1]);
   if (o.sweat) { const dy = ((o.t || 0) * 60) % 50; g += `<path d="M 104 ${f1(-70 + dy)} C 94 ${f1(-54 + dy)} 94 ${f1(-42 + dy)} 104 ${f1(-42 + dy)} C 114 ${f1(-42 + dy)} 114 ${f1(-54 + dy)} 104 ${f1(-70 + dy)} Z" fill="${C.b300}" ${st(4)}/>`; }
   // boca
@@ -174,11 +175,22 @@ function face(o) {
     if (h > 18) g += `<path d="M ${f1(-w * 0.6)} ${my - 2} L ${f1(w * 0.6)} ${my - 2}" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>`;
   }
   // coroa por cima
-  if (o.crown) g += crown(0, -138, 2.3, 0, C.a300, o.glint || 0);
-  return g_(o.x, o.y, o.s || 1, g, o.rot || 0);
+  if (o.crown) g += crown(0, -138 - (o.crownY || 0), 2.3, o.crownRot || 0, C.a300, o.glint || 0);
+  const bob = o.t != null ? Math.sin(o.t * 2.1 + (o.seed || 0)) * 4 : 0;
+  return g_(o.x, o.y + bob * (o.s || 1), o.s || 1, g, o.rot || 0);
 }
 const jezFace = (o) => face({ robe: JZ.robe, skin: JZ.skin, hair: JZ.hair, longHair: true, earrings: true, necklace: true, ...o });
 const jeuFace = (o) => face({ robe: JEU.robe, skin: JEU.skin, hair: JEU.hair, helmet: JEU.helm, beard: true, cloak: JEU.cloak, armor: true, ...o });
+
+// A Jezabel de corpo inteiro com o mesmo desenho do close: cabelo comprido atrás, brincos, colar.
+function jezBody(o) {
+  const s = o.s, x = o.x, y = o.y, hx = x, hy = y - 206 * s;
+  let g = `<path d="M ${f1(hx - 44 * s)} ${f1(hy)} C ${f1(hx - 50 * s)} ${f1(hy - 52 * s)} ${f1(hx + 50 * s)} ${f1(hy - 52 * s)} ${f1(hx + 44 * s)} ${f1(hy)} C ${f1(hx + 48 * s)} ${f1(hy + 50 * s)} ${f1(hx + 50 * s)} ${f1(hy + 80 * s)} ${f1(hx + 46 * s)} ${f1(hy + 96 * s)} L ${f1(hx - 46 * s)} ${f1(hy + 96 * s)} C ${f1(hx - 50 * s)} ${f1(hy + 80 * s)} ${f1(hx - 48 * s)} ${f1(hy + 50 * s)} ${f1(hx - 44 * s)} ${f1(hy)} Z" fill="${JZ.hair}" stroke="${OL}" stroke-width="${f1(5 * s)}" stroke-linejoin="round"/>`;
+  g += person({ robe: JZ.robe, skin: JZ.skin, hair: JZ.hair, liner: 0.55, mood: 'calm', gear: { crown: true }, ...o });
+  if (!o.flip) g += `<circle cx="${f1(hx - 37 * s)}" cy="${f1(hy + 10 * s)}" r="${f1(5 * s)}" fill="none" stroke="${C.a400}" stroke-width="${f1(3 * s)}"/><circle cx="${f1(hx + 37 * s)}" cy="${f1(hy + 10 * s)}" r="${f1(5 * s)}" fill="none" stroke="${C.a400}" stroke-width="${f1(3 * s)}"/>`;
+  for (let i = -3; i <= 3; i++) g += `<circle cx="${f1(hx + i * 7 * s)}" cy="${f1(y - 162 * s + Math.abs(i) * -1.5 * s)}" r="${f1(3.2 * s)}" fill="${i % 2 ? C.a300 : C.b500}"/>`;
+  return g + mouthOn(x, y, s, o.mouthKind || 'smirk', o.talk || 0);
+}
 
 // Pessoa de corpo inteiro com boca (o person() do lib não tem boca).
 function mouthOn(x, y, s, kind, tk = 0) {
@@ -209,6 +221,12 @@ function puff(x, y, r, op, t, i) {
   return `<g opacity="${f1(op * 100) / 100}"><circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r)}" fill="${c}"/><circle cx="${f1(x - r * 0.55 + Math.sin(t * 2 + i) * 4)}" cy="${f1(y + r * 0.2)}" r="${f1(r * 0.7)}" fill="${shade(c, 1.03)}"/><circle cx="${f1(x + r * 0.5)}" cy="${f1(y - r * 0.25)}" r="${f1(r * 0.6)}" fill="${shade(c, 0.96)}"/></g>`;
 }
 
+// ================================================================== cenas
+// Regras desta versão (análise de 2026-11-28): o mesmo desenho do personagem no close e no
+// plano aberto; nada flutuando (crista, tocha, muro); cada objeto que muda de plano mantém
+// posição e tamanho; corte seco entre planos, sem um plano "fantasma" por cima do outro;
+// em todo plano alguma coisa se move.
+
 // ------------------------------------------------------------------ 1. Jeú chegando (plano aberto)
 function scChegando(t) {
   const u = prog(t, 0, at(1) + 0.4);
@@ -223,73 +241,70 @@ function scChegando(t) {
   s += person({ x: 595, y: GROUND - 380, s: 0.32, ...man(711), armR: 120 + Math.sin(t * 6) * 10, noShadow: true });
   s += banner(250, GROUND - 330, 70, t, JZ.robe) + banner(470, GROUND - 350, 70, t + 1, JZ.robe);
   s += birds(t, 5, 380, 7);
-  // estrada e campo, com palmeiras em profundidade
-  s += floor('day', 0, GROUND - 20);
-  s += `<path d="M -200 1900 C 200 1500 520 1200 700 ${GROUND - 10}" fill="none" stroke="#EAD9C2" stroke-width="150" stroke-linecap="round"/>`;
-  s += palm(120, GROUND + 40, 0.55, t) + palm(930, GROUND + 70, 0.7, t + 1);
-  // o carro de Jeú vem correndo, com nuvem de poeira atrás
-  const x = lerp(1180, 640, u), y = lerp(1250, 1040, u), sc = lerp(0.78, 0.4, u);
-  for (let i = 0; i < 9; i++) {
-    const k = i / 9, px = x + (180 + k * 380) * sc, py = y - 20 * sc - k * 50 * sc;
-    s += puff(px + Math.sin(t * 3 + i) * 10, py, (40 + k * 90) * sc, 0.8 - k * 0.65, t, i);
-  }
-  const rider = person({ x: -20, y: -90, s: 0.9, robe: JEU.robe, skin: JEU.skin, hair: JEU.hair, beard: true, mood: 'angry', armR: 100, gear: { helmet: 'isr' }, noShadow: true });
+  // chão de terra com a estrada em perspectiva (bordas com traço), pedras e arbustos
+  s += `<rect x="-200" y="${GROUND - 20}" width="1500" height="1200" fill="#E2CCAA"/>`;
+  s += `<path d="M 640 ${GROUND - 20} L 720 ${GROUND - 20} L 1260 1940 L 180 1940 Z" fill="#EEDDC2"/><path d="M 640 ${GROUND - 20} L 180 1940 M 720 ${GROUND - 20} L 1260 1940" stroke="#B89870" stroke-width="5"/>`;
+  for (let i = 0; i < 7; i++) { const k = i / 7, y = GROUND + 40 + k * k * 820, w = 10 + k * 40; s += `<rect x="${f1(680 - w / 2)}" y="${f1(y)}" width="${f1(w)}" height="${f1(4 + k * 10)}" rx="4" fill="#D6BE98"/>`; }
+  const r = rng(55);
+  for (let i = 0; i < 16; i++) { const x = r() * 1100, y = GROUND + 30 + r() * 800, k = 0.4 + (y - GROUND) / 700; if (x > 560 && x < 820 && y < 1100) continue; s += r() < 0.5 ? `<ellipse cx="${f1(x)}" cy="${f1(y)}" rx="${f1(16 * k)}" ry="${f1(8 * k)}" fill="#C9AE88" ${st(3)}/>` : `<path d="M ${f1(x - 14 * k)} ${f1(y)} q ${f1(-4 * k)} ${f1(-26 * k)} ${f1(6 * k)} ${f1(-34 * k)} M ${f1(x)} ${f1(y)} q 0 ${f1(-30 * k)} ${f1(4 * k)} ${f1(-40 * k)} M ${f1(x + 14 * k)} ${f1(y)} q ${f1(4 * k)} ${f1(-24 * k)} ${f1(-4 * k)} ${f1(-32 * k)}" stroke="#7E8A4A" stroke-width="${f1(4 * k)}" fill="none" stroke-linecap="round"/>`; }
+  s += palm(130, GROUND + 50, 0.55, t) + palm(950, GROUND + 80, 0.72, t + 1);
+  // o carro de Jeú vem pela estrada, afastando-se rumo à cidade, com poeira atrás
+  const x = lerp(900, 640, u), y = lerp(1240, 1030, u), sc = lerp(0.72, 0.36, u);
+  for (let i = 0; i < 9; i++) { const k = i / 9; s += puff(x + (200 + k * 360) * sc, y - 20 * sc - k * 50 * sc, (40 + k * 90) * sc, 0.8 - k * 0.65, t, i); }
+  const rider = person({ x: -20, y: -90, s: 0.9, robe: JEU.robe, skin: JEU.skin, hair: JEU.hair, beard: true, mood: 'angry', armR: 100 + Math.sin(t * 9) * 8, gear: { helmet: 'isr' }, noShadow: true });
   s += chariot(x, y, sc, { horse: true, flip: true, gallop: t * 11, spin: -t * 6, rider, fill: '#9A7B57' });
-  s += palm(-40, 1500, 1.3, t) + palm(1150, 1560, 1.15, t + 2);
-  return out(cam(s, 600, 1000, 1.0 + 0.06 * E.sine(u)));
+  return out(cam(s, 640, 1000, 1.0 + 0.08 * E.sine(u)));
 }
 
-// ------------------------------------------------------------------ 2. o quarto: pintou os olhos, arrumou o cabelo
+// ------------------------------------------------------------------ 2. o quarto
 function room(t) {
   let s = rect(-100, -100, 1300, 2200, '#B5715A');
-  // tapeçaria com padrão
   s += rect(60, 260, 960, 760, '#7E2E36', st(6));
-  for (let r = 0; r < 6; r++) for (let c = 0; c < 8; c++) {
-    const x = 120 + c * 120, y = 320 + r * 120;
-    s += `<path d="M ${x} ${y - 34} L ${x + 34} ${y} L ${x} ${y + 34} L ${x - 34} ${y} Z" fill="${(r + c) % 2 ? '#A2464C' : '#C68A3A'}" stroke="#5A1F25" stroke-width="3"/>`;
-  }
+  for (let r = 0; r < 6; r++) for (let c = 0; c < 8; c++) { const x = 120 + c * 120, y = 320 + r * 120; s += `<path d="M ${x} ${y - 34} L ${x + 34} ${y} L ${x} ${y + 34} L ${x - 34} ${y} Z" fill="${(r + c) % 2 ? '#A2464C' : '#C68A3A'}" stroke="#5A1F25" stroke-width="3"/>`; }
   s += rect(60, 260, 960, 36, C.a400, st(5)) + rect(60, 984, 960, 36, C.a400, st(5));
   s += rect(-100, 1180, 1300, 900, 'url(#jzFloorRoom)', st(6));
   for (let i = 0; i < 9; i++) s += `<line x1="${-100 + i * 160}" y1="1180" x2="${-300 + i * 200}" y2="2000" stroke="#4E3226" stroke-width="3"/>`;
   return s;
 }
+// penteadeira inteira (tampo e frente até o chão): esconde o corpo abaixo do tampo
+function vanity(t) {
+  let s = rect(-40, 1150, 1160, 60, '#7A563C', st(6)) + rect(-10, 1205, 1100, 760, '#5E4030', st(6));
+  for (let i = 0; i < 3; i++) s += rect(40 + i * 350, 1260, 300, 200, '#6B4A33', `rx="10" ${st(4)}`) + `<circle cx="${190 + i * 350}" cy="1360" r="12" fill="${C.a400}" ${st(3)}/>`;
+  return s;
+}
 function scEspelho(t) {
   const [p1, p2, p3] = SEGS[1][3];
-  // plano 1 e 2: close dela na penteadeira; plano 3: ela vai até a janela
   if (t < p3[0] - 0.12) {
-    let s = room(t);
-    s += lamp(160, 1150, 1.1, t) + motes(t, 0, 300, 1080, 900, 26, 3);
+    let s = room(t) + lamp(160, 1150, 1.1, t) + motes(t, 0, 300, 1080, 900, 26, 3);
     const liner = E.out(prog(t, p1[0] - 0.1, p1[1]));
-    const crowned = t > p2[0] + 0.2;
-    const fix = prog(t, p2[0], p2[1]);
     const smile = t > p2[0];
-    s += jezFace({ x: 540, y: 760, s: 2.1, liner, look: 0.2, lids: smile, mouth: smile ? 'smirk' : 'flat', brow: smile ? [[0.2, 0.2], [-0.4, 0.6]] : [[0, 0.2], [0, 0.2]], crown: crowned, glint: crowned ? clamp(1 - prog(t, p2[0] + 0.2, p2[0] + 0.7)) : 0, blink: blink(t, 2) && t > p2[1] });
-    // mão com o pincel de kohl
-    if (t < p1[1] + 0.2) {
-      const hx = lerp(860, 700, liner), hy = lerp(1300, 740, E.out(prog(t, p1[0] - 0.3, p1[0] + 0.2)));
-      s += armTo(870, 1360, hx, hy + 40, shade(JZ.robe, 0.85), JZ.skin, { w: 78, tool: (x, y) => `<line x1="${f1(x - 6)}" y1="${f1(y - 8)}" x2="${f1(x - 70)}" y2="${f1(y - 70)}" stroke="${C.d1}" stroke-width="12" stroke-linecap="round"/>` });
+    // a coroa desce na mão e encaixa na cabeça (sem aparecer do nada)
+    const put = E.inOut(prog(t, p2[0] - 0.05, p2[0] + 0.55));
+    const crownY = (1 - put) * 120;
+    s += jezFace({ x: 540, y: 760, s: 2.1, t, liner, look: 0.2, lids: smile, mouth: smile ? 'smirk' : 'flat', brow: smile ? [[0.2, 0.2], [-0.4, 0.6]] : [[0, 0.2], [0, 0.2]], crown: t > p2[0] - 0.05, crownY, crownRot: (1 - put) * -12, glint: clamp((put - 0.8) * 5) * clamp(1 - prog(t, p2[0] + 0.6, p2[0] + 1.0)), blink: blink(t, 2) && t > p2[1] });
+    // mão com o pincel de kohl: sai do ombro, acima do tampo
+    if (t < p1[1] + 0.25) {
+      const k = E.out(prog(t, p1[0] - 0.35, p1[0] + 0.1)), hx = lerp(880, 690, liner * 0.6 + k * 0.4), hy = lerp(1120, 740, k);
+      s += armTo(820, 1140, hx, hy, shade(JZ.robe, 0.85), JZ.skin, { w: 90, bend: 0.18, tool: (x, y) => `<line x1="${f1(x - 6)}" y1="${f1(y - 8)}" x2="${f1(x - 66)}" y2="${f1(y - 66)}" stroke="${C.d1}" stroke-width="12" stroke-linecap="round"/>` });
     }
-    // mão ajeitando o cabelo
-    if (fix > 0 && fix < 1) {
-      const hy = 560 + Math.sin(fix * Math.PI * 2) * 30;
-      s += armTo(230, 1360, 300, hy + 60, shade(JZ.robe, 0.85), JZ.skin, { w: 78 });
+    // as duas mãos levam a coroa até a cabeça e depois ajeitam o cabelo
+    if (t > p2[0] - 0.3 && t < p2[1] + 0.2) {
+      const out1 = E.in(prog(t, p2[1] - 0.15, p2[1] + 0.2)), cy = 760 + 2.1 * (-138 - crownY);
+      s += armTo(250, 1140, lerp(360, 250, out1), lerp(cy + 40, 1120, out1), shade(JZ.robe, 0.85), JZ.skin, { w: 90, bend: -0.18 });
+      s += armTo(830, 1140, lerp(720, 830, out1), lerp(cy + 40, 1120, out1), shade(JZ.robe, 0.85), JZ.skin, { w: 90, bend: 0.18 });
     }
-    // penteadeira em primeiro plano, com o pote de kohl e o espelho
-    s += rect(-40, 1140, 1160, 70, '#6B4A33', st(6)) + kohlPot(820, 1140, 1.3, 0) + mirror(180, 1010, 0.9);
-    s += `<circle cx="960" cy="1120" r="18" fill="${C.a300}" ${st(4)}/><circle cx="1000" cy="1126" r="12" fill="${C.b500}" ${st(4)}/>`;
+    s += vanity(t) + kohlPot(820, 1150, 1.3, 0) + mirror(180, 1020, 0.9) + `<circle cx="960" cy="1130" r="18" fill="${C.a300}" ${st(4)}/><circle cx="1000" cy="1136" r="12" fill="${C.b500}" ${st(4)}/>`;
     return out(cam(s, 540, 900, lerp(1.08, 1.0, prog(t, p1[0], p2[1]))));
   }
-  // plano 3: ela atravessa o quarto até a janela, com a luz entrando
-  const go = E.inOut(prog(t, p3[0], p3[1] + 0.2));
+  // plano 3: ela atravessa o quarto e para diante da janela
+  const go = E.inOut(prog(t, p3[0] - 0.1, p3[1] + 0.1));
   let s = room(t);
   s += `<path d="M 640 1180 L 640 560 A 170 170 0 0 1 980 560 L 980 1180 Z" fill="#CFE3F7" ${st(8)}/>` + sun(820, 620, 46, t);
-  s += `<path d="M 640 560 L 980 560 L 1100 1900 L 300 1900 Z" fill="url(#jzBeam)" opacity="0.8"/>`;
+  s += `<path d="M 650 640 L 970 640 L 1060 1900 L 520 1900 Z" fill="url(#jzBeam)" opacity="0.35"/>`;
   s += curtain(560, 400, 140, 800, t, '#C68A3A') + curtain(920, 400, 140, 800, t + 1, '#C68A3A', -1);
-  s += motes(t, 500, 560, 600, 900, 30, 9);
-  s += lamp(150, 1180, 1.0, t);
-  const x = lerp(300, 720, go);
-  s += person({ robe: JZ.robe, skin: JZ.skin, hair: JZ.hair, cover: null, x, y: 1260, s: 1.9, look: 1, liner: 1, mood: 'calm', gear: { crown: true }, walk: go > 0 && go < 1 ? t * 7 : null });
-  s += mouthOn(x, 1260, 1.9, 'smirk');
+  s += motes(t, 560, 600, 440, 700, 22, 9) + lamp(150, 1180, 1.0, t);
+  const x = lerp(260, 560, go);
+  s += jezBody({ x, y: 1300, s: 1.9, look: 1, walk: go > 0 && go < 1 ? t * 7 : null, t });
   return out(cam(s, 600, 1000, 1.0));
 }
 
@@ -297,167 +312,183 @@ function scEspelho(t) {
 function scJorao(t) {
   const u = prog(t, at(2), at(3));
   let s = `<rect x="-200" y="-200" width="1500" height="2400" fill="url(#jzSkyRed)"/>`;
-  s += `<circle cx="300" cy="${GROUND - 40}" r="380" fill="url(#jzGlow)" opacity="0.45"/>` + sun(300, GROUND - 60, 80, t);
+  s += `<circle cx="260" cy="${GROUND - 40}" r="380" fill="url(#jzGlow)" opacity="0.45"/>` + sun(260, GROUND - 60, 80, t);
   s += hills(GROUND - 150, 70, 0.0034, 61, '#7A3B33') + hills(GROUND - 60, 50, 0.0052, 63, '#5F2E29');
   s += `<rect x="-200" y="${GROUND}" width="1500" height="1200" fill="#4A2A24"/>`;
-  // videira do campo de Nabote (2 Reis 9:25-26), em fileiras
+  // videira do campo de Nabote (2 Reis 9:25-26)
   for (let r = 0; r < 3; r++) for (let c = 0; c < 7; c++) { const x = c * 180 - r * 60 + 40, y = GROUND + 40 + r * 70, k = 0.5 + r * 0.25; s += `<line x1="${x}" y1="${y}" x2="${x}" y2="${y - 70 * k}" stroke="#2A1814" stroke-width="${6 * k}"/><circle cx="${x - 14 * k}" cy="${y - 70 * k}" r="${22 * k}" fill="#3E5A2E" stroke="#1E140F" stroke-width="3"/><circle cx="${x + 16 * k}" cy="${y - 64 * k}" r="${18 * k}" fill="#355028" stroke="#1E140F" stroke-width="3"/>`; }
-  // o carro tombado, a roda solta e a flecha na terra
-  s += `<g transform="rotate(-24 800 1150)">${chariot(800, 1150, 0.75, { fill: '#7B5D45', ol: '#1E140F' })}</g>`;
-  s += `<g transform="translate(420 1230) rotate(${f1(30 + Math.sin(t * 2) * 3)})"><circle r="56" fill="#6E5440" stroke="#1E140F" stroke-width="6"/><circle r="44" fill="none" stroke="#4A3526" stroke-width="7"/>${[0, 1, 2].map((k) => `<line x1="${f1(Math.cos(k) * -42)}" y1="${f1(Math.sin(k) * -42)}" x2="${f1(Math.cos(k) * 42)}" y2="${f1(Math.sin(k) * 42)}" stroke="#4A3526" stroke-width="6"/>`).join('')}</g>`;
-  s += crown(560, 1200, 1.7, -16, C.a400, 0.4 + 0.4 * Math.sin(t * 4));
-  s += arrow(700, 1228, 64, 1.2, '#1E140F');
+  // o carro tombado de lado, com a roda para cima ainda girando devagar, a flecha cravada na terra e a coroa caída na frente
+  s += `<g transform="rotate(-80 760 1260)">${chariot(760, 1260, 0.9, { fill: '#7B5D45', ol: '#1E140F', spin: t * 0.6 })}</g>`;
+  s += `<ellipse cx="560" cy="1300" rx="260" ry="26" fill="#000" opacity="0.25"/>`;
+  s += `<g transform="translate(420 1290) rotate(-58)"><line x1="0" y1="0" x2="0" y2="-170" stroke="#1E140F" stroke-width="12" stroke-linecap="round"/><line x1="0" y1="0" x2="0" y2="-170" stroke="${C.wood}" stroke-width="6" stroke-linecap="round"/><path d="M -14 -150 L 0 -186 L 14 -150 Z M -12 -10 L 0 -40 L 12 -10" fill="${C.g100}" stroke="#1E140F" stroke-width="4"/></g><ellipse cx="420" cy="1292" rx="26" ry="7" fill="#2A1814"/>`;
+  s += crown(560, 1270, 2.2, -16, C.a400, 0.5 + 0.4 * Math.sin(t * 4));
   s += birds(t, 4, 420, 21, '#1E140F');
-  return out(cam(s, 600, 1170, 1.35 + 0.12 * E.sine(u)), { vig: 1.2 });
+  return out(cam(s, 580, 1900, 1.25 + 0.06 * E.sine(u)), { vig: 1.2 });
 }
 
-// ------------------------------------------------------------------ 4. a janela do palácio (plano aberto)
+// ------------------------------------------------------------------ 4. a fachada e o portão
 const WINB = { x: 700, y: 300, w: 300, h: 380 }, WINS = { x: 330, y: 380, w: 200, h: 270 };
 function archPath(wd) { const { x, y, w, h } = wd; return `M ${x - w / 2} ${y + h} L ${x - w / 2} ${y + w / 2} A ${w / 2} ${w / 2} 0 0 1 ${x + w / 2} ${y + w / 2} L ${x + w / 2} ${y + h} Z`; }
+const WALL = { base: '#E3CDB4', line: '#9C8268', hi: '#F4E6D4' }, WALLD = { base: '#5A4438', line: '#2A1E18', hi: '#6E5446' };
 function facade(t, inBig = '', inSmall = '', dusk = false) {
-  const pal = dusk ? { base: '#5A4438', line: '#2A1E18', hi: '#6E5446' } : { base: '#E3CDB4', line: '#9C8268', hi: '#F4E6D4' };
+  const pal = dusk ? WALLD : WALL;
   let s = `<rect x="-200" y="-200" width="1500" height="2400" fill="url(#${dusk ? 'jzSkyDusk' : 'jzSkyDay'})"/>`;
   s += stoneWall(-60, 120, 1140, GROUND + 60, pal, 77);
   s += `<rect x="-60" y="110" width="1200" height="40" fill="${shade(pal.base, 0.85)}" ${st(6)}/>`;
   for (let i = 0; i < 9; i++) s += rect(-40 + i * 140, 60, 80, 56, shade(pal.base, 0.9), st(5));
   [WINB, WINS].forEach((wd, i) => {
     const d = archPath(wd);
-    s += `<clipPath id="jzw${i}"><path d="${d}"/></clipPath><path d="${d}" fill="${dusk ? '#120C0A' : '#2B2320'}"/><g clip-path="url(#jzw${i})">${i ? inSmall : inBig}</g>`;
+    s += `<clipPath id="jzw${i}${dusk ? 'd' : ''}"><path d="${d}"/></clipPath><path d="${d}" fill="${dusk ? '#120C0A' : '#2B2320'}"/><g clip-path="url(#jzw${i}${dusk ? 'd' : ''})">${i ? inSmall : inBig}</g>`;
     s += `<path d="${d}" fill="none" stroke="${OL}" stroke-width="9"/><rect x="${wd.x - wd.w / 2 - 26}" y="${wd.y + wd.h - 6}" width="${wd.w + 52}" height="34" rx="9" fill="${shade(pal.base, 0.8)}" ${st(6)}/>`;
   });
-  if (!dusk) s += banner(120, 160, 120, t, JZ.robe) + banner(960, 160, 120, t + 1.2, JZ.robe);
-  // trepadeira no muro
+  if (!dusk) s += banner(150, 170, 120, t, JZ.robe) + banner(930, 170, 120, t + 1.2, JZ.robe);
   s += `<path d="M 1040 ${GROUND + 40} C 1000 800 1060 700 1010 560 C 980 480 1020 420 1000 360" stroke="#4E6B3A" stroke-width="10" fill="none" stroke-linecap="round"/>` + [0, 1, 2, 3, 4, 5].map((i) => `<ellipse cx="${1010 + (i % 2 ? 22 : -20)}" cy="${900 - i * 90}" rx="22" ry="12" fill="${i % 2 ? '#5F7F45' : '#6E8A4A'}" ${st(3)} transform="rotate(${i % 2 ? 30 : -30} ${1010 + (i % 2 ? 22 : -20)} ${900 - i * 90})"/>`).join('');
   return s;
 }
-function jezAtWindow(t, o = {}) {
-  return person({ robe: JZ.robe, skin: JZ.skin, hair: JZ.hair, x: WINB.x, y: WINB.y + WINB.h + 120, s: 1.25, liner: 1, look: o.look ?? 0.3, mood: o.mood || 'calm', lean: o.lean || 0, gear: { crown: true }, noShadow: true, armR: o.armR, t }) + mouthOn(WINB.x, WINB.y + WINB.h + 120, 1.25, o.mouth || 'smirk', o.talk || 0);
+function courtyard(y0, dusk) {
+  let s = `<rect x="-200" y="${y0}" width="1500" height="1300" fill="${dusk ? '#2A1E18' : '#D9C6A8'}"/>`;
+  for (let r = 0; r < 9; r++) for (let c = 0; c < 9; c++) { const y = y0 + 20 + r * r * 14 + r * 30, h = 18 + r * 9, w = 120 + r * 26, x = c * w - (r % 2) * w / 2 - 60; s += `<rect x="${f1(x + 4)}" y="${f1(y)}" width="${f1(w - 8)}" height="${f1(h)}" rx="6" fill="${dusk ? (c + r) % 3 ? '#33261F' : '#2E221C' : (c + r) % 3 ? '#E2D0B4' : '#D3BF9F'}" stroke="${dusk ? '#120C0A' : '#B39B78'}" stroke-width="3"/>`; }
+  return s;
 }
 function scPortao(t) {
-  const a0 = at(3), pass = E.inOut(prog(t, a0 + 0.2, seg(4) - 0.2));
-  let s = facade(t, jezAtWindow(t, { lean: t > seg(3) + 1.2 ? 6 : 0 }), '');
-  // portão de madeira com cravos
+  const a0 = at(3), pass = E.inOut(prog(t, a0 + 0.2, seg(4) - 0.3));
+  const lean = E.inOut(prog(t, seg(3) + 1.0, seg(3) + 1.5)) * 8;
+  const jz = jezBody({ x: WINB.x, y: WINB.y + WINB.h + 150, s: 1.3, look: lerp(0, -0.8, prog(t, seg(3) + 0.5, seg(3) + 1.2)), lean, noShadow: true, t });
+  let s = facade(t, jz, '');
   s += `<path d="M 100 ${GROUND + 60} L 100 820 A 150 150 0 0 1 400 820 L 400 ${GROUND + 60} Z" fill="#6B4A33" ${st(8)}/>`;
   for (let i = 0; i < 4; i++) s += `<line x1="${130 + i * 80}" y1="760" x2="${130 + i * 80}" y2="${GROUND + 60}" stroke="#4E3424" stroke-width="5"/>`;
   for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) s += `<circle cx="${150 + c * 70}" cy="${860 + r * 70}" r="7" fill="${C.ch300}"/>`;
-  s += floor('day', 0, GROUND + 60);
-  const cx = lerp(1260, 640, pass);
-  const rider = person({ x: -20, y: -90, s: 0.95, robe: JEU.robe, skin: JEU.skin, hair: JEU.hair, beard: true, mood: 'angry', gear: { helmet: 'isr' }, noShadow: true, look: pass > 0.95 ? 1 : 0 });
-  s += chariot(cx, 1270, 0.95, { horse: true, flip: true, gallop: pass < 1 ? t * 10 : null, spin: -t * 5 * (pass < 1 ? 1 : 0), rider, fill: '#9A7B57' });
-  if (pass < 1) for (let i = 0; i < 5; i++) s += puff(cx + 230 + i * 60, 1245 - i * 6, 34 + i * 12, (0.7 - i * 0.12) * (1 - pass * 0.6), t, i);
-  return out(cam(s, 640, 800, 1.0 + 0.04 * prog(t, a0, seg(4))));
+  s += courtyard(GROUND + 60, false);
+  const cx = lerp(1120, 640, pass), stop = pass >= 1;
+  const rider = person({ x: -20, y: -90, s: 0.95, robe: JEU.robe, skin: JEU.skin, hair: JEU.hair, beard: true, mood: 'angry', gear: { helmet: 'isr' }, noShadow: true, look: stop ? -1 : 0, armR: stop ? 160 : 20 });
+  s += chariot(cx, 1185, 0.95, { horse: true, flip: true, gallop: stop ? null : t * 10, spin: -t * 5 * (stop ? 0 : 1), rider, fill: '#9A7B57' });
+  if (!stop) for (let i = 0; i < 5; i++) s += puff(cx + 230 + i * 60, 1175 - i * 6, 34 + i * 12, (0.7 - i * 0.12) * (1 - pass * 0.6), t, i);
+  return out(cam(s, 620, 820, 1.12 + 0.04 * prog(t, a0, seg(4))));
 }
 // close dela na janela: "Como vai, assassino?"
+const WINC = `M 190 1230 L 190 620 A 350 350 0 0 1 890 620 L 890 1230 Z`;
+function windowClose(t, inner, id) {
+  let s = `<rect x="-200" y="-200" width="1500" height="2400" fill="url(#jzSkyDay)"/>` + stoneWall(-60, -100, 1140, 2000, WALL, 78);
+  s += `<clipPath id="${id}"><path d="${WINC}"/></clipPath><g clip-path="url(#${id})"><rect x="0" y="0" width="1080" height="1300" fill="#2B2320"/>${inner}</g><path d="${WINC}" fill="none" stroke="${OL}" stroke-width="12"/>`;
+  s += `<rect x="140" y="1220" width="800" height="60" rx="12" fill="#C9B194" ${st(8)}/>` + banner(60, 300, 140, t, JZ.robe);
+  return s;
+}
+const JZC = { x: 540, y: 950, s: 2.0 }; // a Jezabel do close na janela, sempre no mesmo lugar
 function scProvoca(t) {
-  let s = facade(t, '', '');
   const tk = talk(t, seg(4), SEGS[4][1]);
-  const inner = `<rect x="-400" y="-400" width="800" height="900" fill="#2B2320"/>` + jezFace({ x: 0, y: 60, s: 1.05, liner: 1, lids: true, look: 0.6, lookY: 0.6, mouth: 'smirk', talk: tk, brow: [[0.3, 0.3], [-0.5, 0.8]], crown: true });
-  s = `<rect x="-200" y="-200" width="1500" height="2400" fill="url(#jzSkyDay)"/>` + stoneWall(-60, -100, 1140, 2000, { base: '#E3CDB4', line: '#9C8268', hi: '#F4E6D4' }, 78);
-  const d = `M 190 1230 L 190 620 A 350 350 0 0 1 890 620 L 890 1230 Z`;
-  s += `<clipPath id="jzwc"><path d="${d}"/></clipPath><g clip-path="url(#jzwc)">${g_(540, 830, 1.9, inner)}</g><path d="${d}" fill="none" stroke="${OL}" stroke-width="12"/>`;
-  s += `<rect x="140" y="1220" width="800" height="60" rx="12" fill="#C9B194" ${st(8)}/>`;
-  s += banner(60, 300, 140, t, JZ.robe);
+  const lean = E.out(prog(t, seg(4) - 0.2, seg(4) + 0.2)) * 4;
+  const s = windowClose(t, jezFace({ ...JZC, t, rot: lean, liner: 1, lids: true, look: 0.6, lookY: 0.6, mouth: 'smirk', talk: tk, brow: [[0.3, 0.3], [-0.5, 0.8]], crown: true }), 'jzwc');
   return out(cam(s, 540, 900, 1.0 + 0.03 * prog(t, seg(4), SEGS[4][1])));
 }
 
 // ------------------------------------------------------------------ 5. Jeú olha para cima e grita
-function jeuClose(t, o) {
-  let s = `<rect x="-200" y="-200" width="1500" height="2400" fill="url(#jzSkyDay)"/>`;
-  s += cloud(((300 + t * 12) % 1400) - 200, 360, 1.1, '#FFFFFF', '#D9E2EA');
-  // o muro visto de baixo, em diagonal
-  s += `<g transform="rotate(-8 540 700)">${stoneWall(-200, 80, 760, 1100, { base: '#E3CDB4', line: '#9C8268', hi: '#F4E6D4' }, 79)}</g>`;
-  s += jeuFace({ x: 600, y: 800, s: 2.0, t, ...o });
+// fundo visto de baixo: o muro sobe em perspectiva até o céu (preenche o quadro, sem bloco solto)
+function lowWall(t) {
+  let s = `<rect x="-200" y="-200" width="1500" height="2400" fill="url(#jzSkyDay)"/>` + cloud(((300 + t * 12) % 1400) - 200, 300, 1.1, '#FFFFFF', '#D9E2EA');
+  const poly = 'M -100 -200 L 700 -200 L 980 2100 L -100 2100 Z';
+  s += `<clipPath id="jzlw"><path d="${poly}"/></clipPath><g clip-path="url(#jzlw)"><g transform="translate(-40 0) skewX(-7)">${stoneWall(-200, -200, 1200, 2200, WALL, 79)}</g></g><path d="M 700 -200 L 980 2100" stroke="${OL}" stroke-width="8"/>`;
   return s;
 }
+const JEUC = { x: 560, y: 800, s: 2.0 };
 function scJeu(t) {
-  const [q1, q2] = SEGS[5][3];
-  const grita = t > wordTime(5, 'gritou') - 0.08;
-  const tk = grita ? talk(t, wordTime(5, 'gritou') - 0.1, SEGS[6][1] + 0.1) : 0;
-  const s = jeuClose(t, { look: -0.4, lookY: -1, mouth: grita ? 'shout' : 'flat', talk: tk, brow: grita ? [[1, 0], [1, 0]] : [[0.4, 0], [-0.5, 0.8]], blink: blink(t, 1) && !grita });
-  // braço erguido quando grita
-  let arm = '';
-  if (t > SEGS[6][0] - 0.2) { const up = E.back(prog(t, SEGS[6][0] - 0.2, SEGS[6][0] + 0.15)); arm = armTo(890, 1150, lerp(900, 980, up), lerp(1150, 860, up), JEU.cloak, JEU.skin, { w: 90 }); }
-  return out(cam(s + arm, 600, 900, 1.0 + 0.05 * prog(t, seg(5), SEGS[6][1])) + (grita ? `<g opacity="0.5">${[0, 1, 2].map((i) => `<path d="M ${f1(760 + i * 16)} ${f1(800 - i * 60)} q 40 -20 80 0" stroke="#FFFFFF" stroke-width="10" fill="none" stroke-linecap="round" opacity="${f1(0.5 + 0.5 * Math.sin(t * 20 + i))}"/>`).join('')}</g>` : ''));
+  const tg = wordTime(5, 'gritou') - 0.08, grita = t > tg;
+  const tk = grita ? talk(t, tg - 0.02, SEGS[6][1] + 0.1) : 0;
+  let s = lowWall(t);
+  // ergue o punho em "Quem aí tá do meu lado?" (atrás do corpo, saindo do ombro)
+  const up = E.back(prog(t, SEGS[6][0] - 0.25, SEGS[6][0] + 0.15));
+  if (t > SEGS[6][0] - 0.25 && up > 0.02) s += armTo(860, 1170, lerp(900, 950, up), lerp(1200, 690, up), JEU.cloak, JEU.skin, { w: 110, bend: 0.2 });
+  s += jeuFace({ ...JEUC, t, look: -0.4, lookY: -1, mouth: grita ? 'shout' : 'flat', talk: tk, brow: grita ? [[1, 0], [1, 0]] : [[0.4, 0], [-0.5, 0.8]], blink: blink(t, 1) && !grita });
+  return out(cam(s, 560, 900, 1.0 + 0.05 * prog(t, seg(5), SEGS[6][1])), { vig: 0.8 });
 }
 
-// ------------------------------------------------------------------ 6. os funcionários aparecem
+// ------------------------------------------------------------------ 6. os funcionários aparecem na janela pequena
 function scServos(t) {
   const t0 = seg(7);
-  const official = (dx, d, seed, sk) => {
-    const p = E.out(prog(t, t0 + d, t0 + d + 0.5));
+  const off = (x, y, d, seed, sk, robe, cap) => {
+    const p = E.out(prog(t, t0 + d, t0 + d + 0.45));
     if (p <= 0) return '';
-    const look = Math.sin(t * 2 + seed) > 0 ? 0.6 : -0.6;
-    return face({ x: dx, y: lerp(620, 260, p), s: 0.62, robe: ['#B5A399', '#9C8268', '#C9BBAE'][seed % 3], skin: sk, hair: '#2F2622', cap: ['#E2D8CF', '#7B7471', '#D1C6BF'][seed % 3], fear: true, sweat: true, t, look, mouth: 'o', brow: [[-0.8, 0.6], [-0.8, 0.6]], blink: blink(t, seed) });
+    const look = seed === 2 ? Math.sin(t * 1.5) * 0.7 : seed === 1 ? 0.6 : -0.6;
+    const yy = seed === 2 ? lerp(y + 160, y, p) : lerp(y + 520, y, p);
+    const f = face({ x, y: yy, s: 0.95, t, seed, robe, skin: sk, hair: '#2F2622', cap, fear: true, sweat: true, look, mouth: 'o', brow: [[-0.8, 0.6], [-0.8, 0.6]], blink: blink(t, seed) });
+    return seed === 2 ? `<g opacity="${f1(p * 100) / 100}">${f}</g>` : f;
   };
-  const inner = `<rect x="-300" y="-100" width="600" height="900" fill="#2B2320"/>` + official(-60, 0.0, 1, '#A86B3C') + official(70, 0.35, 2, '#E0AC69') + official(10, 0.75, 3, '#8D5524');
-  let s = `<rect x="-200" y="-200" width="1500" height="2400" fill="url(#jzSkyDay)"/>` + stoneWall(-60, -100, 1140, 2000, { base: '#E3CDB4', line: '#9C8268', hi: '#F4E6D4' }, 80);
-  const d = `M 230 1220 L 230 660 A 310 310 0 0 1 850 660 L 850 1220 Z`;
-  s += `<clipPath id="jzws"><path d="${d}"/></clipPath><g clip-path="url(#jzws)">${g_(540, 640, 1.5, inner)}</g><path d="${d}" fill="none" stroke="${OL}" stroke-width="12"/>`;
-  s += `<rect x="180" y="1210" width="720" height="60" rx="12" fill="#C9B194" ${st(8)}/>`;
+  // o de trás primeiro, os da frente depois (sem um cobrir o rosto do outro)
+  const inner = off(540, 760, 0.55, 2, '#E0AC69', '#C9BBAE', '#D1C6BF') + off(330, 860, 0.0, 1, '#A86B3C', '#B5A399', '#E2D8CF') + off(750, 860, 0.25, 3, '#8D5524', '#9C8268', '#7B7471');
+  const s = windowClose(t, inner, 'jzws');
   return out(cam(s, 540, 900, 1.0));
 }
 
 // ------------------------------------------------------------------ 7. "Joguem essa mulher lá embaixo."
 function scOrdem(t) {
   const tk = talk(t, seg(8), SEGS[8][1]);
-  let s = jeuClose(t, { look: -0.3, lookY: -1, mouth: 'shout', talk: tk, brow: [[1.1, 0], [1.1, 0]] });
-  // o dedo apontando para cima
-  { const up = E.back(prog(t, seg(8) - 0.1, seg(8) + 0.25)); s += armTo(320, 1150, lerp(320, 220, up), lerp(1150, 860, up), JEU.cloak, JEU.skin, { w: 90, point: up > 0.6 }); }
-  return out(cam(s, 540, 900, 1.06 + 0.04 * prog(t, seg(8), SEGS[8][1])));
+  let s = lowWall(t);
+  s += jeuFace({ ...JEUC, t, look: -0.3, lookY: -1, mouth: 'shout', talk: tk, brow: [[1.1, 0], [1.1, 0]] });
+  // aponta para a janela (para cima e para a esquerda), na frente do corpo
+  const up = E.back(prog(t, seg(8) - 0.15, seg(8) + 0.2));
+  s += armTo(330, 1180, lerp(330, 190, up), lerp(1250, 640, up), JEU.cloak, JEU.skin, { w: 110, bend: -0.2, point: up > 0.6 });
+  return out(cam(s, 540, 900, 1.04 + 0.04 * prog(t, seg(8), SEGS[8][1])), { vig: 0.8 });
 }
 
 // ------------------------------------------------------------------ 8. "E eles jogaram." (a queda fica fora da tela)
 function scJogaram(t) {
   const tJ = wordTime(9, 'jogaram') - 0.1;
+  const grab = E.out(prog(t, seg(9) - 0.15, seg(9) + 0.2));
   const shock = t > seg(9) - 0.1;
-  const inner = `<rect x="-400" y="-400" width="800" height="900" fill="#2B2320"/>` + jezFace({ x: 0, y: 60, s: 1.05, liner: 1, fear: shock, mouth: shock ? 'o' : 'smirk', talk: 0.8, brow: shock ? [[-0.8, 1], [-0.8, 1]] : [[0.3, 0.3], [-0.5, 0.8]], crown: !shock || t < tJ, rot: shock ? -6 : 0 });
-  let s = `<rect x="-200" y="-200" width="1500" height="2400" fill="url(#jzSkyDay)"/>` + stoneWall(-60, -100, 1140, 2000, { base: '#E3CDB4', line: '#9C8268', hi: '#F4E6D4' }, 78);
-  const d = `M 190 1230 L 190 620 A 350 350 0 0 1 890 620 L 890 1230 Z`;
-  const shake = shock ? Math.sin(t * 60) * 6 : 0;
-  s += `<clipPath id="jzwj"><path d="${d}"/></clipPath><g clip-path="url(#jzwj)">${g_(540 + shake, 830, 1.9, inner)}</g><path d="${d}" fill="none" stroke="${OL}" stroke-width="12"/>`;
-  // as mãos dos funcionários entrando pelos lados
-  const h = E.out(prog(t, seg(9) - 0.1, seg(9) + 0.25));
-  if (h > 0) s += armTo(-40, 1420, lerp(60, 330, h), lerp(1400, 1150, h), '#B5A399', '#A86B3C', { w: 80, bend: -0.25 }) + armTo(1120, 1420, lerp(1020, 750, h), lerp(1400, 1150, h), '#9C8268', '#8D5524', { w: 80, bend: 0.25 });
-  s += `<rect x="140" y="1220" width="800" height="60" rx="12" fill="#C9B194" ${st(8)}/>`;
-  // a coroa cai em câmera lenta e a cena corta para preto
-  const f = prog(t, tJ, tJ + 0.6);
-  if (f > 0) s += crown(lerp(540, 620, f), lerp(560, 1500, E.in(f)), 2.4, f * 140, C.a300, 0.8);
-  s += `<rect x="-20" y="-20" width="${W + 40}" height="${H + 40}" fill="#000" opacity="${f1(E.in(prog(t, tJ + 0.25, tJ + 0.7)) * 100) / 100}"/>`;
+  const pull = E.in(prog(t, tJ - 0.05, tJ + 0.35));
+  // ela é puxada para trás e para baixo, a coroa sai da cabeça no mesmo lugar e tamanho
+  const fx = JZC.x - pull * 60, fy = JZC.y + pull * 420, rot = shock ? -6 - pull * 20 : 0;
+  let inner = jezFace({ x: fx, y: fy, s: JZC.s, t, rot, liner: 1, fear: shock, mouth: shock ? 'o' : 'smirk', talk: 0.8, brow: shock ? [[-0.8, 1], [-0.8, 1]] : [[0.3, 0.3], [-0.5, 0.8]], crown: t < tJ });
+  // as mãos dos funcionários aparecem dos dois lados, por dentro da janela, e seguram os ombros
+  if (grab > 0) inner += armTo(60, 1240, lerp(140, fx - 250, grab), lerp(1180, fy + 40, grab), '#B5A399', '#A86B3C', { w: 96, bend: -0.2 }) + armTo(1020, 1240, lerp(940, fx + 250, grab), lerp(1180, fy + 40, grab), '#9C8268', '#8D5524', { w: 96, bend: 0.2 });
+  let s = windowClose(t, inner, 'jzwj');
+  const f = prog(t, tJ, tJ + 0.7);
+  if (f > 0) { const cs = JZC.s * 2.3; s += crown(lerp(JZC.x, JZC.x + 140, f), lerp(JZC.y - 138 * JZC.s, 1700, E.in(f)), lerp(cs, cs * 0.8, f), f * 160, C.a300, 0.8); }
+  s += `<rect x="-20" y="-20" width="${W + 40}" height="${H + 40}" fill="#000" opacity="${f1(E.in(prog(t, tJ + 0.3, tJ + 0.75)) * 100) / 100}"/>`;
   return out(cam(s, 540, 900, 1.0 + 0.05 * prog(t, seg(9) - 0.2, tJ)));
 }
 
 // ------------------------------------------------------------------ 9. o pátio ao anoitecer
 function scPatio(t) {
-  const u = prog(t, SEGS[9][1] + 0.5, at(11));
-  let s = facade(t, '', '', true);
-  s += `<rect x="-200" y="${GROUND + 60}" width="1500" height="1200" fill="#2A1E18"/>`;
-  for (let i = 0; i < 14; i++) { const r = rng(900 + i); s += `<ellipse cx="${f1(r() * 1100)}" cy="${f1(GROUND + 120 + r() * 500)}" rx="${f1(30 + r() * 40)}" ry="${f1(10 + r() * 10)}" fill="#3A2A22" stroke="#120C0A" stroke-width="3"/>`; }
-  // o que ficou no chão: a coroa, o pote de kohl quebrado, o véu
-  s += `<path d="M 300 1250 Q 420 1200 540 1240 Q 640 1270 720 1230 L 760 1270 Q 600 1310 420 1290 Q 330 1285 300 1250 Z" fill="${shade(JZ.robe, 0.7)}" stroke="#120C0A" stroke-width="5"/>`;
-  s += crown(560, 1200, 1.5, 24, C.a400, 0.3 + 0.3 * Math.sin(t * 3)) + kohlPot(820, 1250, 1.0, 70);
-  // os funcionários com a tocha, olhando para baixo (2 Reis 9:34-35)
-  const tl = (x, seed, flip) => person({ ...man(seed), x, y: 1200, s: 1.3, mood: 'sad', look: flip ? -0.6 : 0.6, armR: flip ? 14 : 150, noShadow: true, flip });
-  s += `<circle cx="300" cy="960" r="230" fill="url(#jzGlow)" opacity="${f1((0.55 + 0.1 * Math.sin(t * 13)) * 100) / 100}"/>`;
-  s += tl(230, 610, false) + tl(890, 611, true);
-  { const hx = 230 + (34 + 86 * Math.sin(150 * Math.PI / 180)) * 1.3, hy = 1200 + (-154 + 86 * Math.cos(150 * Math.PI / 180)) * 1.3; s += `<line x1="${f1(hx)}" y1="${f1(hy + 70)}" x2="${f1(hx)}" y2="${f1(hy - 70)}" stroke="${OL}" stroke-width="16" stroke-linecap="round"/><line x1="${f1(hx)}" y1="${f1(hy + 70)}" x2="${f1(hx)}" y2="${f1(hy - 70)}" stroke="${C.wood}" stroke-width="8" stroke-linecap="round"/><circle cx="${f1(hx)}" cy="${f1(hy)}" r="14" fill="#E0AC69" ${st(4)}/><path d="M ${f1(hx)} ${f1(hy - 72)} C ${f1(hx - 22)} ${f1(hy - 100)} ${f1(hx)} ${f1(hy - 130)} ${f1(hx)} ${f1(hy - 160 + Math.sin(t * 15) * 8)} C ${f1(hx + 18)} ${f1(hy - 120)} ${f1(hx + 24)} ${f1(hy - 96)} ${f1(hx)} ${f1(hy - 72)} Z" fill="#FFB43C" ${st(4)}/>`; s = s.replace('cx="300" cy="960" r="230"', `cx="${f1(hx)}" cy="${f1(hy - 100)}" r="230"`); }
-  // cães ao longe, saindo de cena
-  s += dog(lerp(1000, 1250, u), 1010, 0.6, '#0E0A08', t) + dog(lerp(860, 1120, u), 1030, 0.5, '#0E0A08', t + 1);
-  return out(cam(s, 560, 1050, 1.0 + 0.05 * E.sine(u)), { vig: 1.3 });
+  const u = prog(t, SEGS[9][1] + 0.5, at(12));
+  let s = facade(t, '', '', true) + courtyard(GROUND + 60, true);
+  // o que ficou no chão: o véu, a coroa, o pote de kohl quebrado
+  s += `<path d="M 300 1170 Q 420 1120 540 1160 Q 640 1190 720 1150 L 760 1190 Q 600 1230 420 1210 Q 330 1205 300 1170 Z" fill="${shade(JZ.robe, 0.7)}" stroke="#120C0A" stroke-width="5"/>`;
+  s += crown(560, 1140, 1.7, 24, C.a400, 0.3 + 0.3 * Math.sin(t * 3)) + kohlPot(800, 1180, 1.1, 70);
+  // os dois funcionários com a tocha, olhando para o chão (2 Reis 9:34-35)
+  const P = { x: 230, y: 1150, s: 1.4 }, ang = 150 * Math.PI / 180;
+  const hx = P.x + (34 + 86 * Math.sin(ang)) * P.s, hy = P.y + (-154 + 86 * Math.cos(ang)) * P.s;
+  s += `<circle cx="${f1(hx)}" cy="${f1(hy - 110)}" r="${f1(260 + Math.sin(t * 13) * 10)}" fill="url(#jzGlow)" opacity="0.6"/>`;
+  s += person({ ...man(610), x: P.x, y: P.y, s: P.s, mood: 'sad', look: 0.7, armR: 150, noShadow: true });
+  s += `<line x1="${f1(hx)}" y1="${f1(hy + 70)}" x2="${f1(hx)}" y2="${f1(hy - 80)}" stroke="${OL}" stroke-width="16" stroke-linecap="round"/><line x1="${f1(hx)}" y1="${f1(hy + 70)}" x2="${f1(hx)}" y2="${f1(hy - 80)}" stroke="${C.wood}" stroke-width="8" stroke-linecap="round"/><circle cx="${f1(hx)}" cy="${f1(hy)}" r="15" fill="${man(610).skin}" ${st(4)}/>`;
+  s += `<path d="M ${f1(hx)} ${f1(hy - 80)} C ${f1(hx - 24)} ${f1(hy - 110)} ${f1(hx)} ${f1(hy - 140)} ${f1(hx + Math.sin(t * 9) * 4)} ${f1(hy - 172 + Math.sin(t * 15) * 8)} C ${f1(hx + 20)} ${f1(hy - 130)} ${f1(hx + 26)} ${f1(hy - 104)} ${f1(hx)} ${f1(hy - 80)} Z" fill="#FFB43C" ${st(4)}/>`;
+  s += person({ ...man(611), x: 880, y: 1150, s: 1.4, mood: 'sad', look: -0.7, noShadow: true, flip: true });
+  // cães no fundo, junto ao muro, afastando-se devagar
+  s += dog(lerp(560, 740, u), 1080, 0.42, '#0E0A08', t) + dog(lerp(470, 620, u), 1090, 0.36, '#0E0A08', t + 1);
+  return out(cam(s, 560, 1060, 1.02 + 0.06 * E.sine(u)), { vig: 1.3 });
 }
 
 // ------------------------------------------------------------------ 10. anos antes, Elias (1 Reis 21:23), em sépia
+function elias(o) {
+  // o Elias de corpo inteiro, no mesmo traço: cabelo e barba cheios e cinto de couro (2 Reis 1:8)
+  const { x, y, s } = o, hx = x, hy = y - 206 * s;
+  let g = '';
+  for (let i = 0; i < 9; i++) { const a = Math.PI * (1.0 + i * 0.125); g += `<circle cx="${f1(hx + Math.cos(a) * 40 * s)}" cy="${f1(hy - 4 * s + Math.sin(a) * 40 * s)}" r="${f1(15 * s)}" fill="#4A3426" stroke="${OL}" stroke-width="${f1(4 * s)}"/>`; }
+  g += person({ x, y, s, robe: '#8A6A4A', skin: '#A86B3C', hair: '#4A3426', beard: true, mood: 'angry', look: -1, armL: o.armL ?? 14, armR: 14, noShadow: false, t: o.t });
+  g += `<rect x="${f1(x - 46 * s)}" y="${f1(y - 114 * s)}" width="${f1(92 * s)}" height="${f1(14 * s)}" fill="#3A2618" stroke="${OL}" stroke-width="${f1(3 * s)}"/>`;
+  return g + mouthOn(x, y, s, 'open', o.talk || 0);
+}
 function scElias(t) {
   const u = prog(t, at(12), at(13));
-  let s = `<rect x="-200" y="-200" width="1500" height="2400" fill="#F3E3C3"/>` + hills(GROUND - 120, 60, 0.004, 33, '#D9C29A') + floor('day', 0, GROUND - 20);
-  for (let r = 0; r < 2; r++) for (let c = 0; c < 6; c++) { const x = c * 200 + r * 80 + 20, y = GROUND + 20 + r * 60; s += `<line x1="${x}" y1="${y}" x2="${x}" y2="${y - 60}" stroke="#5A4630" stroke-width="6"/><circle cx="${x - 12}" cy="${y - 62}" r="20" fill="#7E8A5A" ${st(3)}/><circle cx="${x + 14}" cy="${y - 56}" r="16" fill="#6E7A4A" ${st(3)}/>`; }
-  // Acabe recua, assustado; Elias aponta
-  s += person({ robe: '#4B3A6B', skin: '#C68B59', hair: '#2F2622', beard: true, x: 300, y: 1230, s: 1.25, mood: 'fear', look: 1, gear: { crown: true }, lean: -6, t, armL: 40 });
+  let s = `<rect x="-200" y="-200" width="1500" height="2400" fill="#F3E3C3"/>` + hills(GROUND - 120, 60, 0.004, 33, '#D9C29A') + `<rect x="-200" y="${GROUND - 20}" width="1500" height="1200" fill="#E6D2AA"/>`;
+  for (let r = 0; r < 3; r++) for (let c = 0; c < 7; c++) { const x = c * 180 + r * 70 - 20, y = GROUND + 20 + r * 70, k = 0.6 + r * 0.25; s += `<line x1="${x}" y1="${y}" x2="${x}" y2="${y - 64 * k}" stroke="#5A4630" stroke-width="${6 * k}"/><circle cx="${x - 12 * k}" cy="${y - 66 * k}" r="${20 * k}" fill="#7E8A5A" ${st(3)}/><circle cx="${x + 14 * k}" cy="${y - 60 * k}" r="${16 * k}" fill="#6E7A4A" ${st(3)}/>`; }
+  // Acabe recua, assustado; Elias aponta para ele e fala
+  const back = E.out(prog(t, seg(12), seg(12) + 0.6));
+  s += person({ robe: '#4B3A6B', skin: '#C68B59', hair: '#2F2622', beard: true, x: lerp(320, 280, back), y: 1180, s: 2.0, mood: 'fear', look: 1, gear: { crown: true }, lean: -6 * back, t, armL: 40, armR: 60 });
   const tk = talk(t, seg(12), SEGS[12][1], 0.8);
-  s += face({ x: 760, y: 820, s: 1.25, robe: '#7A5A3A', skin: '#A86B3C', hair: '#4A3426', wild: true, beard: true, belt: true, mouth: 'open', talk: tk, brow: [[0.9, 0], [0.9, 0]], look: -0.7 });
-  s += armTo(640, 1030, 500, 900, '#7A5A3A', '#A86B3C', { w: 62, point: true });
-  // moldura de lembrança: sépia, bordas queimadas e grão
-  const film = `<rect x="-20" y="-20" width="${W + 40}" height="${H + 40}" fill="none" stroke="#2A1E14" stroke-width="90" opacity="0.55"/>` + motes(t, 0, 0, W, H, 40, 5, '#3A2A1A');
-  return { svg: LOCAL_DEFS + `<g filter="url(#jzSepia)">${cam(s, 540, 1000, 1.04 - 0.04 * u)}</g>` + film + vig(1.4), html: '' };
+  s += elias({ x: 790, y: 1180, s: 2.0, t, armL: 100 + Math.sin(t * 3) * 4, talk: tk });
+  const film = `<rect x="-20" y="-20" width="${W + 40}" height="${H + 40}" fill="none" stroke="#2A1E14" stroke-width="90" opacity="0.55"/>` + motes(t, 0, 0, W, H, 30, 5, '#5A4A3A');
+  const flash = `<rect x="-20" y="-20" width="${W + 40}" height="${H + 40}" fill="#FFF8E8" opacity="${f1(0.7 * clamp(1 - prog(t, at(12), at(12) + 0.22)) * 100) / 100}"/>`;
+  return { svg: LOCAL_DEFS + `<g filter="url(#jzSepia)">${cam(s, 540, 900, 1.06 - 0.04 * u)}</g>` + film + vig(1.4) + flash, html: '' };
 }
 
 // ------------------------------------------------------------------ 11. a última palavra
@@ -465,35 +496,34 @@ function scUltima(t) {
   const ti = [wordTime(13, 'palácio'), wordTime(13, 'coroa'), wordTime(13, 'maquiagem')];
   const gone = E.in(prog(t, seg(14), seg(14) + 0.8));
   let s = `<rect x="-20" y="-20" width="${W + 40}" height="${H + 40}" fill="#1A1412"/>`;
-  s += `<ellipse cx="540" cy="900" rx="560" ry="520" fill="url(#jzSpot)" opacity="${f1((1 - gone * 0.6) * 100) / 100}"/>`;
-  s += rect(-20, 1060, W + 40, 70, '#4A3426', st(6)) + rect(-20, 1130, W + 40, 900, '#2A1E18');
+  s += `<ellipse cx="540" cy="960" rx="620" ry="560" fill="url(#jzSpot)" opacity="${f1((1 - gone * 0.6) * 100) / 100}"/>`;
+  s += rect(-20, 1100, W + 40, 60, '#4A3426', st(6)) + rect(-20, 1160, W + 40, 900, '#2A1E18');
   const items = [
-    (x, y) => `<g transform="translate(${x} ${y + 60}) scale(0.4)">${city(0, 0, 1, t)}</g>`,
-    (x, y) => crown(x, y - 30, 2.1, 0, C.a300, 0.6),
-    (x, y) => kohlPot(x, y + 60, 2.0, 0),
+    (x, y) => `<g transform="translate(${x} ${y + 50}) scale(0.5)">${city(0, 0, 1, t)}</g>`,
+    (x, y) => crown(x, y - 50, 3.0, 0, C.a300, 0.6),
+    (x, y) => kohlPot(x, y + 50, 2.7, 0),
   ];
   items.forEach((f, i) => {
-    const p = pop(t, ti[i] - 0.1, 0.45), ix = 230 + i * 310;
-    if (p > 0) s += `<g opacity="${f1(clamp(p) * (1 - gone) * 100) / 100}" transform="translate(${ix} 1000) scale(${f1(p * 100) / 100}) translate(${-ix} -1000)">${f(ix, 1000)}</g>`;
+    const p = pop(t, ti[i] - 0.1, 0.45), ix = 220 + i * 320, iy = 1050;
+    if (p > 0) s += `<g opacity="${f1(clamp(p) * (1 - gone) * 100) / 100}" transform="translate(${ix} ${iy}) scale(${f1(p * 100) / 100}) translate(${-ix} ${-iy})">${f(ix, iy)}</g>`;
   });
-  // o rolo se abre com luz: a palavra que se cumpriu
   const b = E.out(prog(t, wordTime(14, 'palavra') - 0.2, wordTime(14, 'palavra') + 0.6));
   if (b > 0) {
-    const w = 120 + 520 * b;
-    s += `<circle cx="540" cy="860" r="${f1(380 * b)}" fill="url(#jzGlow)" opacity="${f1(b * 0.8 * 100) / 100}"/>`;
-    s += `<rect x="${f1(540 - w / 2)}" y="760" width="${f1(w)}" height="230" fill="#F4E6C8" ${st(6)}/>` + [0, 1, 2, 3].map((i) => `<line x1="${f1(540 - w / 2 + 40)}" y1="${806 + i * 44}" x2="${f1(540 + w / 2 - 40 - (i % 2) * 60)}" y2="${806 + i * 44}" stroke="#B8A27A" stroke-width="7" stroke-linecap="round" opacity="${f1(b * 100) / 100}"/>`).join('');
-    s += `<rect x="${f1(540 - w / 2 - 34)}" y="740" width="40" height="270" rx="18" fill="${C.wood}" ${st(6)}/><rect x="${f1(540 + w / 2 - 6)}" y="740" width="40" height="270" rx="18" fill="${C.wood}" ${st(6)}/>`;
+    const w = 140 + 660 * b;
+    s += `<circle cx="540" cy="900" r="${f1(460 * b)}" fill="url(#jzGlow)" opacity="${f1(b * 0.8 * 100) / 100}"/>`;
+    s += `<rect x="${f1(540 - w / 2)}" y="760" width="${f1(w)}" height="290" fill="#F4E6C8" ${st(6)}/>` + [0, 1, 2, 3, 4].map((i) => `<line x1="${f1(540 - w / 2 + 50)}" y1="${812 + i * 48}" x2="${f1(540 + w / 2 - 50 - (i % 2) * 70)}" y2="${812 + i * 48}" stroke="#B8A27A" stroke-width="8" stroke-linecap="round" opacity="${f1(b * 100) / 100}"/>`).join('');
+    s += `<rect x="${f1(540 - w / 2 - 40)}" y="736" width="48" height="338" rx="22" fill="${C.wood}" ${st(6)}/><rect x="${f1(540 + w / 2 - 8)}" y="736" width="48" height="338" rx="22" fill="${C.wood}" ${st(6)}/>`;
   }
   return out(s, { vig: 1.2 });
 }
 
 const scFim = (t) => endCard(t, AUDIO_END + 0.2, ['1 Reis 21', '2 Reis 9']);
 
-// ------------------------------------------------------------------ linha do tempo (cortes secos entre planos, como na referência)
+// ------------------------------------------------------------------ linha do tempo: corte seco entre planos
 const SCENES = [
   { a: 0, b: at(1), f: scChegando, ref: '2 Reis 9:30' },
   { a: at(1), b: at(2), f: scEspelho, ref: null, cut: true, dark: true },
-  { a: at(2), b: at(3), f: scJorao, ref: '2 Reis 9:24', dark: true },
+  { a: at(2), b: at(3), f: scJorao, ref: '2 Reis 9:24', cut: true, dark: true },
   { a: at(3), b: seg(4) - 0.15, f: scPortao, ref: '2 Reis 9:31', cut: true },
   { a: seg(4) - 0.15, b: at(5), f: scProvoca, ref: null, cut: true },
   { a: at(5), b: at(7), f: scJeu, ref: '2 Reis 9:32', cut: true, dark: true },
@@ -501,7 +531,7 @@ const SCENES = [
   { a: at(8), b: at(9), f: scOrdem, ref: '2 Reis 9:33', cut: true, dark: true },
   { a: at(9), b: SEGS[9][1] + 0.5, f: scJogaram, ref: null, cut: true, dark: (t) => t > wordTime(9, 'jogaram') + 0.3 },
   { a: SEGS[9][1] + 0.5, b: at(12), f: scPatio, ref: '2 Reis 9:35', dark: true },
-  { a: at(12), b: at(13), f: scElias, ref: '1 Reis 21:23' },
-  { a: at(13), b: AUDIO_END + 0.2, f: scUltima, ref: null, dark: true },
+  { a: at(12), b: at(13), f: scElias, ref: '1 Reis 21:23', cut: true },
+  { a: at(13), b: AUDIO_END + 0.2, f: scUltima, ref: null, cut: true, dark: true },
   { a: AUDIO_END + 0.2, b: DURATION + 1, f: scFim, ref: null, end: true },
 ];
