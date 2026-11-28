@@ -1,52 +1,29 @@
-# Jezabel com mais detalhe: análise quadro a quadro (2026-11-28)
+# jezabel-detalhe: episódio de teste
 
-Método: o vídeo extraído a 4 quadros por segundo (168 quadros), olhado cena por cena; depois de cada correção, nova extração e nova olhada. Os defeitos de áudio foram medidos na faixa que o celular toca (300 a 4.000 Hz).
+Teste pedido pelo Giovanni em 28/11/2026: refazer "A morte de Jezabel" com mais detalhe por quadro (referência de traço: OverSimplified) e com trilha no nível da referência que ele mandou (Bible Chronicles Animation, "The Story of Jezebel"). Mesmo roteiro e mesma narração de `episodios/morte-de-jezabel`. **Não publicado; espera o ok dele.** As peças novas (boneco, cavalo, cenário, som) estão dentro do episódio e só vão para o `lib.js` e para o `tools/` se ele aprovar o padrão.
 
-## Defeitos achados e o que foi feito
+## Como refazer
 
-| # | Cena | Defeito | Correção |
-|---|---|---|---|
-| 1 | Chegada | Estrada como uma mancha clara sem borda, parecendo erro | Estrada em perspectiva com borda, chão de terra com pedras e mato |
-| 2 | Chegada | Palmeiras da frente cortadas, só pontas de folha na borda | Tiradas; ficaram as do meio do quadro, inteiras |
-| 3 | Chegada | Poeira do carro como bolinhas com contorno | Nuvem macia sem contorno |
-| 4 | Chegada | Carro entrando já cortado pela borda | Começa dentro do quadro |
-| 5 | Quarto | Tampo fino: o vestido aparecia abaixo da mesa, na frente dela | Penteadeira inteira, com frente e gavetas até o chão |
-| 6 | Quarto | Braço do pincel saía de dentro da mesa e parecia uma vara | Braço sai do ombro, com cotovelo |
-| 7 | Quarto | A coroa aparecia do nada na cabeça | As duas mãos trazem a coroa de cima e encaixam |
-| 8 | Quarto | No plano aberto a Jezabel era outro desenho (cabelo curto, sem brinco, sobrancelha de brava) | Mesmo desenho do close: cabelo comprido, brincos, colar |
-| 9 | Quarto | Faixa de luz da janela como um borrão claro no chão | Luz mais fraca e no lugar certo |
-| 10 | Quarto | Ela parava na frente da cortina | Para diante da janela |
-| 11 | Jorão | Fusão com o quarto: a Jezabel "fantasma" por cima do céu | Corte seco |
-| 12 | Jorão | Objetos minúsculos no meio de um céu enorme | Câmera mais perto, objetos maiores |
-| 13 | Jorão | Roda solta girando sozinha no chão | Carro tombado de lado, roda presa a ele |
-| 14 | Jorão | Flecha flutuando acima da coroa | Flecha cravada na terra |
-| 15 | Jorão | Legenda por cima da coroa | Objetos acima da legenda |
-| 16 | Portão | Chão vazio ocupando metade do quadro | Pátio de lajes e câmera mais perto |
-| 17 | Portão | Legenda por cima do cavalo | Carro mais alto no quadro |
-| 18 | Portão | Jezabel parada na janela | Ela se debruça e acompanha o carro com o olhar; Jeú ergue o braço ao parar |
-| 19 | Jeú | Muro como um bloco solto flutuando no céu | Muro em perspectiva de baixo para cima, enchendo o quadro |
-| 20 | Jeú | Crista do capacete solta no ar | Crista presa, com a base dentro do capacete |
-| 21 | Jeú | Sobrancelhas desenhadas em cima da aba do capacete | Abaixo da aba |
-| 22 | Jeú | Braço erguido fino, cortado na borda, como uma minhoca | Punho grande dentro do quadro, com cotovelo |
-| 23 | Jeú | Riscos brancos perto do capacete, parecendo falha | Tirados |
-| 24 | Jeú | Bolinha no ombro antes de erguer o braço | O braço só existe quando sobe |
-| 25 | Jeú | Faixa cinza no canto de baixo | Tirada |
-| 26 | Funcionários | Só cabeças pequenas no pé da janela, uma por cima da outra | De corpo até a cintura, maiores, o de trás entra aos poucos |
-| 27 | "Joguem" | Braço apontando como vara | Braço com cotovelo e dedo |
-| 28 | "Jogaram" | Mãos como barras atravessando o pescoço; depois, escondidas atrás do parapeito | Mãos entram pelos lados e seguram junto da cabeça |
-| 29 | "Jogaram" | A coroa caindo mudava de tamanho e de lugar | Sai da cabeça no mesmo tamanho e lugar e cai girando |
-| 30 | Pátio | Tocha flutuando longe da mão | Tocha na mão do funcionário |
-| 31 | Pátio | Cães em cima do funcionário | Cães no fundo, junto ao muro |
-| 32 | Pátio | Legenda por cima da coroa e do pote | Tudo acima da legenda |
-| 33 | Elias | Busto gigante de Elias sem pernas ao lado de um Acabe de corpo inteiro | Os dois de corpo inteiro, no mesmo tamanho |
-| 34 | Elias | Cabelo do Elias como "patas de aranha" | Cabelo e barba cheios, em cachos |
-| 35 | Elias | Personagens pequenos e no pé da tela | Maiores e mais perto |
-| 36 | Elias | Fusão com o pátio por cima e um quadro todo branco | Corte seco com clarão curto |
-| 37 | Final | Objetos pequenos e o palácio encostado na borda | Maiores e centralizados |
-| 38 | Final | Fusão com o flashback por cima | Corte seco |
-| 39 | Todas | Busto parado como foto | Respiração leve no busto e piscar |
-| 40 | Trilha | Em "os pés e as mãos" a música ficava só no grave e sumia no celular | Cordas médias por baixo; queda de no máximo 4 dB por segundo fora do silêncio planejado |
+```
+python3 episodios/jezabel-detalhe/pausa.py          # narração com a pausa da queda + data.js + curva da boca
+N=4 bash build.sh jezabel-detalhe                   # out/jezabel-detalhe.mp4 (só a voz)
+node episodios/jezabel-detalhe/tempos_som.cjs       # o instante de cada ação, lido do scenes.js
+python3 episodios/jezabel-detalhe/som.py            # out/jezabel-detalhe-som.mp4 (música, efeitos, mixagem)
+```
 
-## O que continua de fora
-- A boca não acompanha as sílabas, só abre e fecha durante a fala.
-- Este vídeo não tem os efeitos sonoros do pipeline nem a voz atual (Marcelo Costa); a narração é a de 28/10.
+## Imagem
+
+- **Boneco articulado** (`fig` no `scenes.js`): o mesmo desenho serve para close e plano aberto; braço de dois ossos com cotovelo, mãos, pernas à mostra quando o corpo sai do chão (`legs`), boca que abre no ritmo da voz (`BOCA`, medida na narração), piscar, sobrancelhas, fantasias. Capacete e coroa são desenhados depois do rosto, então olho e sobrancelha nunca passam por cima deles (defeito apontado pelo Giovanni na versão anterior).
+- **14 cenas, 16 planos.** A queda são três planos (`QD` no `scenes.js`): na janela, eles a agarram, puxam para trás e a tombam por cima do parapeito; do pátio, ela cai rodando, a câmera desce junto e o cavalo se assusta; o baque fica fora de quadro, no rosto de Jeú, e a coroa chega depois. A versão anterior, em que ela subia e descia de frente, foi a que ele reprovou ("as animações deles jogando ela da janela não está legal").
+- **Pausa de 1,6 s** depois de "E eles jogaram." (`pausa.py`), para a queda acontecer sem fala por cima. O vídeo ficou com 43,2 s.
+- Revisão: o vídeo pronto é extraído a 4 quadros por segundo e olhado folha a folha; a queda, quadro a quadro.
+
+## Som
+
+- **Música:** duas peças da ElevenLabs Music (`sons/musica_tensao.mp3`, `sons/musica_final.mp3`; o pedido de cada uma está no `.json` ao lado), editadas na imagem pelo `som.py`. A de tensão toca 6,8% mais lenta para os compassos caírem nos cortes: a orquestra entra no corte para o rei morto e o último tempo forte cai no instante em que soltam Jezabel. Depois dele, a peça para e fica só a sala soando até o baque. A do final toca 15% mais lenta, da noite no pátio até o cartão; na noite, três batidas do mesmo bumbo que abre o vídeo marcam o passo, como tambor fúnebre.
+- **Efeitos:** 28 sons da ElevenLabs Sound Effects (`sons/efeitos.tsv` tem o pedido de cada um), no quadro da ação (`tempos_som.json`). Queda e chama apagando são sintetizadas no `som.py`: as versões geradas vieram com voz humana dentro.
+- **Mixagem:** voz na frente; música de 10 a 11 LU abaixo dela enquanto fala (a referência medida fica de 9 a 15), abaixando só nas faixas em que a voz mora e voltando nas pausas; volume final em -14 LUFS. Quando voz e fundo somados passariam do teto, quem abaixa é o fundo.
+- **Celular:** alto-falante de celular não toca abaixo de ~250 Hz. Bumbo, golpes e o registro grave da música final ganham harmônicos, e os golpes, uma camada de estalo, para existirem no celular; conferido com o áudio filtrado (mono, sem nada abaixo de 250 Hz). Ponto fraco que sobrou: na noite (24 a 30 s) a música é um bordão com sopro lento e, no celular, fica discreta; a própria referência, no mesmo filtro, só tem música claramente audível em ~30% do tempo.
+- **Como foi escolhido:** quem monta não ouve. Cada som e cada mixagem passaram por um modelo que ouve áudio (Gemini, pelo OpenRouter), com perguntas fechadas: o que é isto, tem voz ou música dentro, onde a música some, a parada soa a erro ou a intenção. Das 9 músicas geradas ficaram 2; dos cerca de 60 efeitos, 28. As notas desse ouvido variam de uma rodada para outra (música entre 7 e 8,5; mixagem entre 6,5 e 8): servem para achar defeito, não para dizer que ficou no nível da referência. Quem decide isso é o Giovanni, ouvindo.
+- **Custo (28/11/2026):** 4.317 créditos da ElevenLabs (música 3.098, efeitos 1.219), 14% do plano do mês, quase tudo em tentativas descartadas; refazer a mixagem não gasta nada, porque os sons já estão em `sons/`. US$ 0,35 de OpenRouter nas escutas.
+- **Licença:** música da ElevenLabs no plano Starter, pelo que a busca mostrou em 28/11/2026, vale para post orgânico e não para anúncio pago; conferir na página de termos do Eleven Music antes de impulsionar.
