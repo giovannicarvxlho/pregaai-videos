@@ -61,6 +61,38 @@ function artC() {
   return s;
 }
 
+// D (amostra pelas regras do curso TubeClub, aulas 03.2 e 03.5, 28/11/2026): o mesmo confronto da B, recomposto.
+//   Fundo claro e saturado (azul, a cor oposta ao âmbar do nicho) com uma área escura atrás do personagem;
+//   paleta de 3 cores (azul 60, o personagem 30, amarelo 10); olhos perto do terço de cima; Herodes voltado para
+//   dentro, olhando para a manjedoura; texto curto com margem, nada atrás dele, e box na palavra-chave.
+function caixaTexto(t, x, y, w, o = {}) {
+  // palavra-chave num box chapado: (x, y) é o canto de cima à direita do box; w, a largura do texto
+  const sz = Math.round((w / measure(t, "100px 'Gasoek One'")) * 100), px = sz * 0.2, h = sz * 1.12, W = w + px * 2;
+  let g = `<rect x="${f1(-W + 12)}" y="14" width="${f1(W)}" height="${f1(h)}" rx="20" fill="${CAPA.ink}"/>`;
+  g += `<rect x="${f1(-W)}" y="0" width="${f1(W)}" height="${f1(h)}" rx="20" fill="${o.cor || CAPA.ouro}" stroke="${CAPA.ink}" stroke-width="12" stroke-linejoin="round"/>`;
+  g += `<text x="${f1(-px)}" y="${f1(h * 0.5 + sz * 0.36)}" text-anchor="end" font-family="'Gasoek One'" font-size="${sz}" fill="${CAPA.ink}">${esc(t)}</text>`;
+  return `<g transform="translate(${x} ${y}) rotate(${o.rot || 0})">${g}</g>`;
+}
+function artD() {
+  const HX = 610, HY = 440, HS = 1.3; // cabeça de Herodes: olhos em y ≈ 410 (38% da altura), perto da linha de cima dos terços
+  const MX = 1440, MB = 1000, MS = 1.3; // manjedoura, na interseção de baixo à direita; o canto da duração fica livre
+  let s = capaFundo([[0, '#1470EA'], [1, '#35BFF8']]);
+  // a luz da manjedoura: disco amarelo chapado (lê em 168×94) com um halo claro em volta
+  s += capaLuz(MX, MB - 235, 520, '#EAF8FF', 0.85);
+  s += `<circle cx="${MX}" cy="${MB - 235}" r="272" fill="${CAPA.ouro}" stroke="${CAPA.ink}" stroke-width="12"/>`;
+  s += `<circle cx="${MX}" cy="${MB - 235}" r="194" fill="#FFE98A"/>`;
+  s += manjedoura(MX, MB, MS, { bebe: true, ol: CAPA.ink });
+  // área escura atrás do personagem (contraste personagem × fundo), em diagonal: o corte do "versus"
+  s += `<path d="M -40 -40 L 1030 -40 L 800 1120 L -40 1120 Z" fill="#081A44"/>`;
+  s += capaLuz(HX + 40, HY - 20, 620, '#2456B8', 0.75);
+  s += `<path d="M 1030 -40 L 800 1120" fill="none" stroke="${CAPA.ink}" stroke-width="26"/><path d="M 1030 -40 L 800 1120" fill="none" stroke="#FFFFFF" stroke-width="10"/>`;
+  s += retrato({ ...HERODES, cover: null, x: HX, y: HY, s: HS, mood: 'raiva', look: [0.85, 0.3], lado: 1, luz: '#FFE45C', id: 'd1' });
+  s += `<g transform="rotate(-5 ${HX} ${HY - 200 * HS})">${coroaCapa(HX, HY - 200 * HS - 6, 0.85)}</g>`;
+  s += capaTexto([{ t: 'HERODES', w: 730, traco: 0.16 }], { x: 1826, y: 58, anchor: 'end' });
+  s += caixaTexto('X JESUS', 1822, 256, 580, { rot: -3 });
+  return s;
+}
+
 // ---------- capas verticais (desenho na janela do meio, x 656 a 1264) ----------
 // Longo no TikTok: a manjedoura acesa e a estrela em cima.
 function vNatal() {
