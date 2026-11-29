@@ -179,7 +179,7 @@ const BLOCO_2 = (() => {
       }
     });
     // as rachaduras, antes de ceder
-    if (!cedeu && (o.racha || 0) > 0.02) fendas = `<path d="M -40 -198 l 18 34 l -14 30 l 22 40 l -16 34 l 20 40" fill="none" stroke="#2A1A10" stroke-width="6" stroke-linecap="round" pathLength="1" stroke-dasharray="${r3(o.racha)} 1"/><path d="M 120 -130 l -20 26 l 14 30 l -18 30" fill="none" stroke="#2A1A10" stroke-width="5" stroke-linecap="round" pathLength="1" stroke-dasharray="${r3(o.racha)} 1"/><path d="M -170 -60 l 22 18 l -6 26" fill="none" stroke="#2A1A10" stroke-width="5" stroke-linecap="round" opacity="${r3(o.racha)}"/>`;
+    if (!cedeu && (o.racha || 0) > 0.02) fendas = `<path d="M -150 -196 l 16 30 l -14 28 l 20 36 l -14 30 l 18 40 l -10 30" fill="none" stroke="#2A1A10" stroke-width="7" stroke-linecap="round" pathLength="1" stroke-dasharray="${r3(o.racha)} 1"/><path d="M 156 -186 l -18 28 l 14 30 l -18 32 l 12 34 l -10 30" fill="none" stroke="#2A1A10" stroke-width="7" stroke-linecap="round" pathLength="1" stroke-dasharray="${r3(o.racha)} 1"/><path d="M -230 -40 l 24 14 l -4 24 M 210 -50 l -20 16 l 8 22" fill="none" stroke="#2A1A10" stroke-width="5" stroke-linecap="round" opacity="${r3(o.racha)}"/>`;
     // o pano vermelho da frente cai e fica no chão
     const kp = cedeu ? caiK(tT + 0.05, tC + 0.05) : 0;
     const pano = `<g transform="translate(${f1(-20 * kp)} ${f1(150 * kp)}) rotate(${f1(-8 * kp)}) scale(1 ${r3(1 - 0.7 * kp)})"><path d="M -120 -190 L 120 -190 L 110 -70 L 0 -40 L -110 -70 Z" fill="#B4472C" ${stk(5)}/><path d="M -110 -84 L 0 -54 L 110 -84" fill="none" stroke="#E4B750" stroke-width="8"/></g>`;
@@ -189,14 +189,14 @@ const BLOCO_2 = (() => {
     TORAS.forEach(([lx, ly, w, h, rr0], i) => {
       const sx = lx * 0.74, sy = -198 + ly * 0.74, sd = lx === 0 ? 1 : Math.sign(lx), t0 = tT + 0.06 + r() * 0.08, t1 = tC + 0.02 + r() * 0.14;
       const k = cedeu ? caiK(t0, t1) : 0, rola = E.out(clamp((t - t1) / 0.6)) * (t > t1 ? 1 : 0);
-      const ex = sx * 1.6 + sd * (160 + r() * 160) + sd * 110 * rola, ey = -14, rot = rr0 + sd * ((90 + r() * 90) * k + 120 * rola);
+      const ex = sx * 1.6 + sd * (160 + r() * 160) + sd * 110 * rola, ey = -14, rot = rr0 + sd * (180 * k + 180 * rola);
       const tx = lerp(sx, ex, k), ty = lerp(sy, ey, k) + quica(t1, 16);
       toras += `<g transform="translate(${f1(tx)} ${f1(ty)}) rotate(${f1(rot)}) scale(0.74)"><rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" rx="${h / 2}" fill="#9A6A3E" ${stk(6)}/><ellipse cx="${f1(w / 2 - h * 0.3)}" cy="0" rx="${f1(h * 0.3)}" ry="${f1(h / 2 - 3)}" fill="#E0BC84" ${stk(5)}/></g>`;
     });
     // o novilho escorrega para o lado e fica deitado no chão
     const kb = cedeu ? caiK(tT + 0.1, tC + 0.12) : 0;
     const boi = G(lerp(-10, -330, kb), lerp(-268, -6, kb) + quica(tC + 0.12, 10), 1, novilho(0, 0, 0.74, { flip: true }), -14 * Math.sin(kb * PI));
-    g += (cedeu ? pano + pedras + boi + toras : pedras + fendas + pano + toras + boi);
+    g += (cedeu ? pedras + pano + boi + toras : pedras + pano + fendas + toras + boi);
     return G(x, y, s, g, o.bal || 0);
   }
   // multidão com bracos no sentido normal (0 baixos, 1 erguidos): no figP do comum.js o número vai ao contrário
@@ -778,7 +778,7 @@ const BLOCO_2 = (() => {
       for (let i = 0; i < 12; i++) { const vx = (rr() - 0.5) * 900, vy = -260 - rr() * 380, x = AX + vx * dc, y = AY - 60 + vy * dc + 1500 * dc * dc; if (y < AY + 24) s += `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(6 + rr() * 8)}" fill="#946A4C" ${stk(3)}/>`; }
     }
     const [sx, sy] = tremor(t, tC, 26, 0.5);
-    return O(V(s, 960, lerp(560, 600, E.inOut(prog(t, T0, T.rio))), lerp(1.0, 1.07, prog(t, T0, T.rio)), [sx, sy]), { vig: 1.2 });
+    return O(V(s, 960, lerp(640, 660, E.inOut(prog(t, T0, T.rio))), lerp(1.24, 1.12, E.inOut(prog(t, tT, T.rio))), [sx, sy]), { vig: 1.2 });
   }
   // (b) o riacho de Quisom ao entardecer, os mantos vermelhos largados na margem, corvos ao longe
   function scRiacho(t) {

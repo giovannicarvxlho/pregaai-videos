@@ -565,7 +565,7 @@ const BLOCO_1 = (() => {
     const AK = { x: lerp(560, 850, anda), y: 905 + 92 * ajoelha, s: 0.86 };
     const fA = fig({ ...AK, c: ACABE, t, walk: andando ? t * 9 : null, lean: 26 * curva, tilt: 12 * curva, hy: 10 * curva, noShadow: true,
       face: { look: [0.8, lerp(0, 0.5, curva)], lid: 0.45 * curva, curve: 0.1, blink: piscar(t, 1.3), brow: [[-0.2, 0.3], [-0.2, 0.3]] },
-      armL: { to: [lerp(-108, 60, curva), lerp(-150, -340, curva)], hand: curva > 0.5 ? 'open' : 'mitt', front: true }, armR: { to: [lerp(108, 200, curva), lerp(-150, -300, curva)], hand: curva > 0.5 ? 'open' : 'mitt', front: true } });
+      armL: { to: [lerp(-108, -40, curva), lerp(-150, -120, curva)], hand: curva > 0.5 ? 'open' : 'mitt' }, armR: { to: [lerp(108, 212, curva), lerp(-150, -404, curva)], hand: curva > 0.5 ? 'open' : 'mitt', front: true } });
     s += `<ellipse cx="${f1(AK.x + 30 * curva)}" cy="908" rx="140" ry="20" fill="#000" opacity="0.3"/>` + (ajoelha > 0.5 ? `<path d="M ${f1(AK.x - 120)} 912 Q ${f1(AK.x)} 860 ${f1(AK.x + 140)} 912 Z" fill="${ACABE.robe}" ${stk(6)}/>` : '');
     s += fA.tras + (ajoelha > 0.5 ? '' : fA.pes) + fA.corpo + fA.ombros + fA.cabeca + fA.bracoL + fA.bracoR;
     s += escuro(1150, 450, 1250, 0.5, '#100608');
