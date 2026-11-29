@@ -1,6 +1,6 @@
 # A história de Jezabel em 4 cenas (1 Reis 16 a 22; 2 Reis 9)
 
-**Status: aguardando validação do Giovanni. O gancho da versão 1 foi reprovado por ele em 2026-11-29 ("não gostei desse gancho que usou"); a 2ª rodada de aberturas está abaixo e a abertura será reescrita com a que ele escolher.** Versão 1 (2026-11-29). Longo 16:9, ~7.500 caracteres de narração, ~8:50 de fala (duração escolhida por ele em 2026-11-29: "8 a 9 min"; exceção à regra de 5 min, como o nascimento). A conta usa a velocidade real do `nascimento-7-cenas` (7.254 caracteres em 8:33).
+**Status: aguardando validação do Giovanni. O gancho da versão 1 foi reprovado por ele em 2026-11-29 ("não gostei desse gancho que usou"); a 2ª e a 3ª rodada de aberturas estão abaixo (a 3ª pelo padrão de gancho do curso, que ele mandou em seguida) e a abertura será reescrita com a que ele escolher.** Versão 1 (2026-11-29). Longo 16:9, ~7.500 caracteres de narração, ~8:50 de fala (duração escolhida por ele em 2026-11-29: "8 a 9 min"; exceção à regra de 5 min, como o nascimento). A conta usa a velocidade real do `nascimento-7-cenas` (7.254 caracteres em 8:33).
 
 **Por que este roteiro:** pedido do Giovanni em 2026-11-29: "gere um roteiro para mim seguindo esses novos padrões definidos sobre jezabel". Os padrões são o manual de roteiro do curso TubeClub (MARK1, `projetos/pregaai-pesquisa/manual-roteiro.md`): gancho em até 7 s, 3 atos em 20/60/20, loop principal pago só no fim, laços plantados cedo, virada no meio, clímax no penúltimo bloco e fecho com payoff, ponte e convite. Por baixo continua a Fórmula v6 (o Molde do viral), que não contradiz o manual em quase nada.
 
@@ -53,6 +53,45 @@ Mesmos três testes. Nenhuma abre pela maquiagem; todas saem de um momento forte
 | 8 | Número curioso | "Oitocentos e cinquenta profetas comiam à mesa de uma rainha. Os profetas de Deus, ela mandava matar." | 1 | 1 | 0 | 2 |
 
 Conferência: 1 e 2, 1 Reis 18:22, 38 e 19:1-4; 3, 1 Reis 21:8-10; 4, 1 Reis 21:23 e 2 Reis 3:1 (Jorão reinou doze anos depois de Acabe); 5 e 6, 2 Reis 9:33-35; 7, 1 Reis 21:25; 8, 1 Reis 18:4, 13 e 19.
+
+## Aberturas, 3ª rodada (2026-11-29, pelo padrão de gancho do curso)
+
+Pedido do Giovanni: "me passe ganchos por meio desses padrões" (o recorte da aula sobre gancho, no MARK1, `projetos/pregaai-pesquisa/manual-gancho.md`). Ele não escolheu nenhuma das 8 da 2ª rodada. Método da seção 12: título e dívida primeiro, uma abertura por estrutura, 1ª frase de até 18 palavras, bloco de 20 a 30 s fechando na promessa, e a semente do 1º laço.
+
+- **Título provisório (o gancho confirma a promessa dele):** A HISTÓRIA DE JEZABEL: A RAINHA QUE FEZ ELIAS FUGIR E MORREU COMO ELE AVISOU.
+- **A dívida (o que só se revela nos 20% finais):** como a sentença dita na vinha se cumpriu: o rei que mandou matar mandou enterrar, e não sobrou o que enterrar.
+
+**A. Afirmação contraintuitiva** (15 palavras na 1ª frase, ~5 s; bloco de ~24 s)
+- 1ª frase: "A sentença de morte de Jezabel não veio quando ela matou os profetas de Deus."
+- Bloco: "Nem quando ela fez Elias fugir pro deserto. Veio depois, por causa de uma horta. E, quando veio, o profeta marcou até o lugar: junto ao muro de Jezreel. O que este vídeo mostra é como essa sentença se cumpriu. E não foi como planejou o homem que a executou."
+- Semente do 1º laço: "E guarda um detalhe: ela era filha de rei. Isso vai pesar no último minuto."
+- NVI: 1 Reis 18:4; 19:2-3; 21:19-23; 2 Reis 9:34-37
+
+**B. Número específico** (12 palavras na 1ª frase, ~4 s; bloco de ~28 s)
+- 1ª frase: "Nos livros dos Reis, a rainha Jezabel só age em quatro cenas."
+- Bloco: "Na primeira, cem profetas vão parar escondidos em duas cavernas. Na segunda, o homem que enfrentou quatrocentos e cinquenta profetas de Baal foge pro deserto. Na terceira, um vizinho do palácio morre apedrejado. A quarta é a única que foi anunciada antes de acontecer, com o lugar marcado. E é a única em que a ordem não é dela."
+- Semente do 1º laço: "Guarda esse lugar: Jezreel."
+- NVI: 1 Reis 18:4, 22; 19:3; 21:1, 13, 23; 2 Reis 9:33
+
+**C. História sem contexto** (16 palavras na 1ª frase, ~5 s; bloco de ~24 s)
+- 1ª frase: "Uns homens foram enterrar uma rainha e só acharam o crânio, os pés e as mãos."
+- Bloco: "Voltaram e contaram ao novo rei. E ele respondeu que aquilo já tinha sido anunciado: por um profeta, mais de dez anos antes, numa vinha. Pra entender essa resposta, a gente precisa voltar a uma horta, a umas cartas com o selo real e a dois homens chamados pra mentir."
+- Semente do 1º laço: "E repara num detalhe: o novo rei estava lá no dia em que a sentença foi dita."
+- NVI: 2 Reis 9:35-36; 9:25-26; 3:1; 1 Reis 21:2, 8-10, 18-23
+
+**D. Pergunta direta e específica** (17 palavras na 1ª frase, ~6 s; bloco de ~22 s)
+- 1ª frase: "Por que o rei que mandou jogar Jezabel da janela mandou enterrar o corpo dela logo depois?"
+- Bloco: "E por que ninguém conseguiu? Quando os homens chegaram, só havia o crânio, os pés e as mãos. A resposta foi dada mais de dez anos antes, numa vinha ao lado do palácio, por um profeta que a própria Jezabel tinha feito fugir."
+- Semente do 1º laço: "E tem um detalhe que quase ninguém percebe: tudo começou com uma horta."
+- NVI: 2 Reis 9:33-35; 3:1; 1 Reis 21:1, 18-23; 19:2-3
+
+**E. Molde "o mais estranho não foi isso"** (13 palavras na 1ª frase, ~5 s; bloco de ~24 s)
+- 1ª frase: "Uma rainha foi jogada da janela do palácio por funcionários da própria casa."
+- Bloco: "Mas o mais estranho não foi isso. Foi o que os homens encontraram quando voltaram pra enterrar o corpo. E um profeta tinha descrito aquele fim mais de dez anos antes, com o nome da cidade. Tudo por causa de um pedaço de terra que o rei queria pra fazer uma horta."
+- Semente do 1º laço: "Guarda o nome da cidade: Jezreel."
+- NVI: 2 Reis 9:32-35; 1 Reis 21:2, 23
+
+**Recomendação do Mark: a C**, com a D em segundo. A C é a estrutura que a demonstração da aula usou (história sem contexto, especificidade, imagem forte e loop logo depois), abre pela imagem mais forte do episódio e não por um detalhe, e a 1ª frase funciona sozinha. Teste da seção 13: as 8 primeiras perguntas passam nas cinco; a 9ª (ler em voz alta para alguém que não viu o título) não foi feita.
 
 ## Para ler
 
