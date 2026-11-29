@@ -261,17 +261,30 @@ for c in cues:
         if dur:
             amb(nome, t, min(DUR, t + dur), rms=-46 + 22 * vol, ent=min(0.6, dur / 4), sai=min(0.8, dur / 3))
         else:
-            som(nome, t, pk=-30 + 24 * vol, graves=nome in GRAVES, rev=0.25 if nome in GRAVES else 0.12, sai=0.12)
+            pk = -30 + 24 * vol - (10 if nome == 'fogo_cai' else 0)         # o fogo do céu encobria "caiu e queimou tudo" (ouvido, 29/11)
+            som(nome, t, pk=pk, graves=nome in GRAVES, rev=0.25 if nome in GRAVES else 0.12, sai=0.12)
     except StopIteration:
         print(f'  ! efeito {nome!r} não existe (t={t:.2f})')
 # golpes de cinema nos pontos de virada (o resto vem da lista das cenas)
-som('sugada', seg(6) - 0.04, pk=-16, no='pico', sai=0.02, hi=7000)
-for tg, pk in [(seg(6) - 0.02, -12), (T_SOLTA + 0.01, -10), (AUDIO_END - 0.05, -12)]:
+# (o riser e o golpe de "Essa é a história de Jezabel" já vêm da lista do bloco 1)
+# o peso do fogo do céu vem do grave (que não disputa com a voz); o médio do fogo fica baixo
+som('slam', FOGO, pk=-11, hi=180, dur=1.6, sai=1.2); som('tambor', FOGO, pk=-12, hi=220, sai=0.8)
+# o baque da queda: o golpe de cinema no instante em que ela chega ao chão (a lista do bloco 6 marca o 'baque')
+BAQUE = acha('baque', T_SOLTA + 0.3, T_SOLTA + 2.0, T_SOLTA + 1.11)
+golpe(BAQUE, -9, 1.0, estalo=-9)
+for tg, pk in [(T_SOLTA + 0.01, -15), (AUDIO_END - 0.05, -13)]:
     golpe(tg, pk)
 
 # ------------------------------------------------------------------ mixagem
 ambiente = BUS['amb'] * db2(-3.0 * FALA)[:, None]
+# os efeitos também abrem espaço para a voz, só na faixa em que ela mora (o golpe e o grave continuam inteiros)
+BUS['sfx'] = abaixar(BUS['sfx'], medio=3.0, grave=0.0, agudo=1.0, peito=2.0)
 fundo = BUS['musica'] + ambiente + BUS['sfx']
+# no "caiu e queimou tudo" o fogo, o trovão e a entrada do coro somavam mais que a voz na faixa dela (medido): ali o
+# fundo abre mais 8 dB entre 250 Hz e 4 kHz; o grave do impacto fica inteiro
+tt_ = np.arange(N) / SR; jan = np.interp(tt_, [FOGO - 0.4, FOGO - 0.1, fim(21) - 3.6, fim(21) - 2.6], [0, 1, 1, 0])
+meio = passa(fundo[int((FOGO - 1) * SR):int((fim(21) - 2) * SR)], lo=250, hi=4000)
+k0 = int((FOGO - 1) * SR); fundo[k0:k0 + len(meio)] -= meio * (1 - db2(-8)) * jan[k0:k0 + len(meio), None]
 TETO = -1.2
 def caber(voz_, fundo_, solta=0.12):
     h = SR // CR; n = N // h

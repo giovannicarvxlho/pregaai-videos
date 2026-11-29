@@ -20,8 +20,15 @@ const LIMITES = [0, at(10), at(25), at(41), at(59), at(77), at(93), AUDIO_END + 
 // abertura da boca de quem fala a frase i (ou um trecho dela), medida na narração
 const bocaDe = (t, i) => falar(t, seg(i), fim(i));
 const falaEntre = (t, a, b) => falar(t, a, b);
-// palavra exata (wordTime) com folga para o gesto chegar junto
-const wt = (i, w, d = 0) => wordTime(i, w) + d;
+// palavra exata com folga para o gesto chegar junto. Lê o início de cada palavra direto do SEGS (5º item), e não do
+// wordTime do lib.js, porque o CHUNKS que ele usa só nasce no index.html depois do scenes.js: assim o wt também
+// funciona na hora em que o bloco carrega (na lista som, numa constante). Sai 0,04 s depois do wordTime (que adianta a palavra).
+function wt(i, w, d = 0) {
+  const s = SEGS[i], ws = s[2].replace(/\|/g, ' ').split(/\s+/).filter(Boolean), ts = s[4];
+  const n = (x) => x.replace(/[^\p{L}]/gu, '').toLowerCase(), alvo = n(w);
+  if (ts) for (let k = 0; k < ws.length && k < ts.length; k++) if (n(ws[k]) === alvo) return ts[k] + d;
+  return s[0] + d;
+}
 const PI = Math.PI;
 
 // ---------------------------------------------------------------------- 2. personagens
@@ -408,6 +415,14 @@ function memoria(inner, t, t0, o = {}) {
   return { svg: BONECO_DEFS + `<g filter="url(#jzSepia)"><g transform="translate(${f1(Math.sin(t * 40) * 1.2)} ${f1(Math.cos(t * 33) * 1.2)})">${inner}</g></g>` + risc + luz + vig(1.5) + mold + clarao, html: '' };
 }
 
+// Legenda legível em qualquer fundo: um degradê escuro discreto no pé do quadro (sem cartão) e a legenda clara em
+// todas as cenas (dark), aplicados pelo montar.cjs a todos os blocos. Antes, legenda escura sobre parreira e céu claro
+// e legenda clara sobre fundo claro ficavam difíceis de ler.
+const PE_LEGENDA = `<defs><linearGradient id="jzPeLeg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="0.55" stop-color="#000" stop-opacity="0.32"/><stop offset="1" stop-color="#000" stop-opacity="0.5"/></linearGradient></defs><rect x="0" y="790" width="${W}" height="${H - 790}" fill="url(#jzPeLeg)"/>`;
+function comLegenda(cenas) {
+  return cenas.map((c) => ({ ...c, dark: true, f: (t) => { const r = c.f(t); return { svg: r.svg + PE_LEGENDA, html: r.html || '' }; } }));
+}
+
 // Cartão de espera (para bloco ainda sem cenas): fundo escuro com o número do bloco.
 function aguarda(t, k) {
   return out(`<rect width="${W}" height="${H}" fill="#2A1C16"/>` + seloCera(960, 480, 1.4, { n: Math.min(4, k) }) + `<text x="960" y="760" text-anchor="middle" font-family="Geist" font-weight="800" font-size="54" fill="#EADBB8">bloco ${k}</text>`);
@@ -425,11 +440,12 @@ const SONS = ['abertura', 'agarra', 'baque', 'biga', 'bufo_a', 'chicote_a', 'cor
 // Bloco 1: o gancho e o problema (frases 0 a 9). De LIMITES[0] (0 s) a LIMITES[1] (at(10)).
 // Planos: o enterro à noite (largo e contraplano dos rostos), o salão com Jeú à mesa, a memória de Elias na vinha
 // com o tempo correndo, Elias debaixo da giesta, Nabote dizendo não, Jezabel no trono com os dias passando, o
-// mercado (o poderoso que não paga), o close dela, Sidom, o casamento, Baal e o cochicho no ouvido de Acabe.
+// mercado (o poderoso que não paga), o close dela, Sidom, o casamento, o altar e a coluna de Baal e o cochicho no ouvido de Acabe.
 const BLOCO_1 = (() => {
   // ---------------------------------------------------------------- peças deste bloco
-  // wordTime que já vale na carga do bloco (o CHUNKS do index.html só existe depois): mesma conta, direto do SEGS
-  const pw = (i, w, d = 0) => { const ws = SEGS[i][2].replace(/\|/g, ' ').split(/\s+/).filter(Boolean), k = ws.findIndex((x) => x.replace(/[^\p{L}]/gu, '').toLowerCase() === w.toLowerCase()); return (k >= 0 && SEGS[i][4] ? SEGS[i][4][k] - 0.04 : SEGS[i][0]) + d; };
+  const pw = (i, w, d = 0) => wt(i, w, d - 0.04);                 // = wordTime do lib.js (que tira 0,04 s), já na carga do bloco
+  // desfoque com a região presa à área visível (o do boneco-lib mede a caixa do cenário inteiro, ~3000 px, e fica pesado)
+  const DESF = `<defs>${[3, 7, 16].map((d) => `<filter id="b1q${d}" filterUnits="userSpaceOnUse" x="-160" y="-160" width="2240" height="1400"><feGaussianBlur stdDeviation="${d}"/></filter>`).join('')}</defs>`;
   // câmera que põe o ponto (wx, wy) do cenário no centro do quadro (o cam do lib.js fixa o ponto onde ele está)
   const olhar = (inner, wx, wy, z, sx = 0, sy = 0) => cam(inner, wx, wy, z, 960 - wx + sx, 540 - wy + sy);
   // ponto do quadro (wx, wy) -> coordenadas do boneco (para mirar a mão num lugar do cenário)
@@ -778,7 +794,7 @@ const BLOCO_1 = (() => {
     s += rect(-560, 772, 3040, 760, '#D9BE90') + `<line x1="-560" y1="772" x2="2480" y2="772" ${stk(6)}/>`;
     for (let i = 0; i < 9; i++) { const y = 800 + i * i * 9 + i * 20; s += `<line x1="-560" y1="${y}" x2="2480" y2="${y}" stroke="#C4A878" stroke-width="3" opacity="0.6"/>`; }
     // gente parada no fundo, olhando (e ninguém faz nada)
-    for (let i = 0; i < 15; i++) { const x = -380 + i * 190 + (i % 2) * 40, y = 830 + (i % 3) * 14; s += figP(x, y, 0.5 + (i % 3) * 0.04, POVO(i), t, { olhar: x < 1000 ? 0.8 : -0.8, bob: Math.sin(t * 2 + i) * 2, flip: i % 4 === 0 }); }
+    for (let i = 0; i < 15; i++) { const x = -380 + i * 190 + (i % 2) * 40, y = 830 + (i % 3) * 14; s += figP(x, y, 0.5 + (i % 3) * 0.04, POVO(i), t, { bracos: 1, olhar: x < 1000 ? 0.8 : -0.8, bob: Math.sin(t * 2 + i) * 2, flip: i % 4 === 0 }); }
     return s;
   }
   // a banca: dois paus, o toldo listrado e a mesa; tomba (0 a 1) gira a mesa sobre o pé da direita
@@ -827,7 +843,7 @@ const BLOCO_1 = (() => {
   function scVendedor(t) {
     const a = T56, b = at(6), tI = wordTime(5, 'isso') - 0.12;
     const olha = E.inOut(prog(t, tI, tI + 0.3));
-    let s = `<g filter="url(#jzBlur3)">${mercadoFundo(t)}${banca(t, 1)}</g>`;
+    let s = DESF + `<g filter="url(#b1q3)">${mercadoFundo(t)}${banca(t, 1)}</g>`;
     // ao fundo, o poderoso segue rindo com os guardas e pisa numa fruta
     const rx = lerp(1020, 1720, prog(t, a, b + 0.3)), tPisa = a + 0.35, pisa = prog(t, tPisa - 0.04, tPisa + 0.08), SF = 0.72;
     s += G(1170, 858, SF, frutaSvg(0, 0, 3, 0, pisa));
@@ -854,7 +870,13 @@ const BLOCO_1 = (() => {
   function scJezabel(t) {
     const a = at(6), b = at(7), tJ = wordTime(6, 'jezabel'), tV = seg(6) + 0.1;
     const vira = E.inOut(prog(t, tV, tJ - 0.05)), bate = EZ.over(prog(t, tJ - 0.04, tJ + 0.2));
-    let s = `<g filter="url(#jzBlur7)">${salaoW(t, { noite: true })}</g><rect x="-600" y="-500" width="3200" height="2200" fill="#120A12" opacity="0.45"/>`;
+    const idf = 'b1f' + (UID++);
+    let s = `<radialGradient id="${idf}o"><stop offset="0" stop-color="#E4B750" stop-opacity="0.55"/><stop offset="1" stop-color="#E4B750" stop-opacity="0"/></radialGradient><radialGradient id="${idf}c"><stop offset="0" stop-color="#C9A77E" stop-opacity="0.32"/><stop offset="1" stop-color="#C9A77E" stop-opacity="0"/></radialGradient>`;
+    s += `<rect x="-600" y="-500" width="3200" height="2200" fill="#3A1A22"/><rect x="-600" y="700" width="3200" height="900" fill="#24101A"/>`;
+    s += `<ellipse cx="880" cy="300" rx="360" ry="520" fill="url(#${idf}o)"/>` + [180, 1580].map((x) => `<ellipse cx="${x}" cy="380" rx="150" ry="520" fill="url(#${idf}c)"/>`).join('');
+    s += [[300, 380, 0.22], [1620, 380, 0.14]].map(([x, y, op]) => `<ellipse cx="${x}" cy="${y}" rx="190" ry="300" fill="url(#jzGlowW)" opacity="${op}"/>`).join('');
+    s += [[470, 520], [1450, 520], [1180, 640]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${70 + i * 10}" fill="url(#jzGlow)" opacity="${r3(0.5 + 0.08 * Math.sin(t * 6 + i))}"/>`).join('');
+    s += `<rect x="-600" y="-500" width="3200" height="2200" fill="#120A12" opacity="0.3"/>`;
     s += `<circle cx="420" cy="420" r="900" fill="url(#jzGlow)" opacity="${r3(0.35 + 0.25 * vira)}"/>`;
     const S = 2.45;
     s += fig({ x: 880, y: 500 + 398 * S, s: S, c: JEZ, t, crown: true, noShadow: true, bob: Math.sin(t * 2) * 2, hx: lerp(-34, 0, vira), hy: lerp(6, 0, vira), tilt: lerp(-8, 2, vira),
@@ -912,7 +934,7 @@ const BLOCO_1 = (() => {
     s += bandeira(330, 300, 160, t, '#8E2F45') + bandeira(1560, 300, 160, t + 1, '#8E2F45') + palmeira(140, 800, 0.75, t) + palmeira(1800, 800, 0.8, t + 2);
     s += rect(-560, 790, 3040, 760, '#E2CBB0') + `<line x1="-560" y1="790" x2="2480" y2="790" ${stk(6)}/>`;
     // os convidados dos dois lados, jogando pétalas
-    const joga = (i, tt) => 0.5 + 0.5 * Math.sin(tt * 4 + i * 1.3);
+    const joga = (i, tt) => 0.3 + 0.3 * Math.sin(tt * 4 + i * 1.3);        // bracos do figP: 0 = erguidos, 1 = baixos
     for (let i = 0; i < 7; i++) { const xl = 120 + i * 70, xr = 1800 - i * 70, y = 900 + (i % 2) * 26; s += figP(xl, y, 0.72, POVO(i), t, { bracos: joga(i, t), olhar: 0.9, bob: Math.sin(t * 5 + i) * 3 }) + figP(xr, y, 0.72, POVO(i + 7), t, { bracos: joga(i + 3, t), olhar: -0.9, bob: Math.sin(t * 5 + i + 1) * 3, flip: true }); }
     // o dossel
     const dos = `<path d="M 640 300 L 1280 300 L 1300 372 ${Array.from({ length: 8 }, (_, k) => `Q ${1300 - k * 82.5 - 41} 410 ${1300 - (k + 1) * 82.5} 372`).join(' ')} Z" fill="#4B3A6B" ${stk(6)}/><path d="M 620 300 L 1300 300" ${stk(10)}/>` + Array.from({ length: 9 }, (_, k) => `<circle cx="${620 + k * 85}" cy="${f1(392 + Math.sin(t * 3 + k) * 3)}" r="9" fill="url(#jzGold)" ${stk(3)}/>`).join('');
@@ -935,26 +957,25 @@ const BLOCO_1 = (() => {
   }
 
   // ---------------------------------------------------------------- 8. "E Acabe passou a adorar outro deus: Baal."
-  // No templo, Acabe se curva diante do altar; em "outro deus" a câmera sobe e mostra a estátua de Baal, enorme.
-  function estatuaBaal(x, base, s, t, olhos) {
-    const B = 'url(#jzBronze)';
-    let g = `<rect x="-230" y="-200" width="460" height="200" fill="#6E5E52" ${stk(7)}/><rect x="-260" y="-226" width="520" height="40" rx="8" fill="#7E6E60" ${stk(7)}/><rect x="-230" y="-40" width="460" height="40" fill="#000" opacity="0.15"/>`;
-    g += `<path d="M -74 -226 L -64 -460 L -12 -460 L -20 -226 Z M 20 -226 L 12 -460 L 64 -460 L 74 -226 Z" fill="${B}" ${stk(6)}/>`;
-    g += `<path d="M -118 -456 L 118 -456 L 96 -590 L -96 -590 Z" fill="${B}" ${stk(6)}/>` + [-80, -40, 0, 40, 80].map((k) => `<line x1="${k}" y1="-462" x2="${k * 0.82}" y2="-586" stroke="#7A5222" stroke-width="5"/>`).join('');
-    g += `<path d="M -98 -588 L 98 -588 L 150 -820 L -150 -820 Z" fill="${B}" ${stk(6)}/><path d="M -60 -760 Q 0 -730 60 -760" stroke="#7A5222" stroke-width="6" fill="none"/>`;
-    // braço esquerdo da estátua com a lança; braço direito erguido com o raio
-    g += `<line x1="-230" y1="-180" x2="-230" y2="-1080" ${stk(16)}/><line x1="-230" y1="-180" x2="-230" y2="-1080" stroke="#8A6642" stroke-width="8"/><path d="M -252 -1060 L -230 -1130 L -208 -1060 Z" fill="${B}" ${stk(5)}/>`;
-    g += `<path d="M -150 -810 L -200 -740 L -230 -640" fill="none" ${stk(62)}/><path d="M -150 -810 L -200 -740 L -230 -640" fill="none" stroke="#B88A44" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/><circle cx="-230" cy="-640" r="34" fill="${B}" ${stk(6)}/>`;
-    g += `<path d="M 150 -810 L 250 -900 L 240 -1030" fill="none" ${stk(62)}/><path d="M 150 -810 L 250 -900 L 240 -1030" fill="none" stroke="#B88A44" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/><circle cx="240" cy="-1030" r="34" fill="${B}" ${stk(6)}/>`;
-    g += `<path d="M 220 -1060 L 270 -1160 L 236 -1160 L 290 -1270 L 250 -1170 L 284 -1170 L 230 -1060 Z" fill="${B}" ${stk(5)}/>`;
-    // cabeça: barba em degraus, capacete alto com dois chifres
-    g += `<rect x="-36" y="-860" width="72" height="50" fill="${B}" ${stk(5)}/><ellipse cx="0" cy="-900" rx="64" ry="74" fill="${B}" ${stk(6)}/>`;
-    g += `<path d="M -54 -880 L 54 -880 L 44 -796 L -44 -796 Z" fill="#9A6A2E" ${stk(5)}/>` + [-862, -842, -822].map((y) => `<line x1="-48" y1="${y}" x2="48" y2="${y}" stroke="#6E4A1E" stroke-width="5"/>`).join('');
-    g += `<path d="M -66 -930 L 0 -1110 L 66 -930 Z" fill="${B}" ${stk(6)}/><path d="M -60 -940 Q -190 -950 -210 -1100 Q -150 -1000 -54 -984 Z M 60 -940 Q 190 -950 210 -1100 Q 150 -1000 54 -984 Z" fill="#D9C9A8" ${stk(6)}/>`;
-    const ol = clamp(olhos);
-    g += [-24, 24].map((ex) => `<path d="M ${ex - 16} -908 L ${ex + 16} -908 L ${ex + 12} -898 L ${ex - 12} -898 Z" fill="${ol > 0.05 ? '#FF8A3A' : '#3A2416'}"/>`).join('');
-    if (ol > 0.05) g += [-24, 24].map((ex) => `<circle cx="${ex}" cy="-903" r="${f1(40 + 30 * ol)}" fill="url(#jzGlow)" opacity="${r3(0.9 * ol)}"/>`).join('');
-    g += `<rect x="-160" y="-1130" width="320" height="1130" fill="url(#jzShBody)" opacity="0.5"/>`;
+  // No templo de Baal (1 Reis 16:32), Acabe se ajoelha e se curva diante do altar com fumaça; em "outro deus" a câmera
+  // sobe pela coluna sagrada de Baal (2 Reis 3:2), alta, sem rosto, e no "Baal" a luz do fogo acende o disco gravado no alto.
+  // a coluna sagrada de Baal (2 Reis 3:2): pedra alta, sem rosto, com o disco e os chifres gravados no alto.
+  // brilho (0 a 1): a luz do fogo acende a gravura no "Baal"
+  function colunaBaal(x, base, s, t, brilho) {
+    const P = '#8A7A6A', Pd = '#6E6052';
+    let g = `<rect x="-210" y="-80" width="420" height="80" fill="${Pd}" ${stk(7)}/><rect x="-165" y="-150" width="330" height="74" fill="${P}" ${stk(7)}/>`;
+    g += `<path d="M -112 -150 L -92 -880 Q 0 -1000 92 -880 L 112 -150 Z" fill="${P}" ${stk(8)}/><path d="M 30 -150 L 40 -900 Q 70 -880 92 -880 L 112 -150 Z" fill="#000" opacity="0.16"/>`;
+    g += `<path d="M -112 -150 L -92 -880 Q 0 -1000 92 -880 L 112 -150 Z" fill="url(#jzShBody)"/>`;
+    // faixas gravadas e marcas de fuligem do altar
+    g += [-330, -360, -600, -630].map((y) => `<path d="M ${f1(-108 + (y + 150) * -0.027)} ${y} L ${f1(108 - (y + 150) * -0.027)} ${y}" stroke="${Pd}" stroke-width="6"/>`).join('');
+    g += [-80, -40, 0, 40, 80].map((k) => `<path d="M ${k - 14} -480 l 14 -24 l 14 24" fill="none" stroke="${Pd}" stroke-width="5"/>`).join('');
+    g += `<path d="M -90 -150 Q -60 -260 -86 -420 M 70 -150 Q 50 -230 80 -330" stroke="#3A2E28" stroke-width="22" fill="none" opacity="0.18" stroke-linecap="round"/>`;
+    // o disco com os dois chifres, em relevo; a luz do fogo acende a gravura
+    const k = clamp(brilho), cor = k > 0.05 ? '#FF9A4A' : Pd;
+    if (k > 0.02) g += `<circle cx="0" cy="-790" r="${f1(150 + 60 * k)}" fill="url(#jzGlow)" opacity="${r3(0.85 * k)}"/>`;
+    g += `<path d="M -66 -800 C -120 -830 -120 -900 -84 -930 C -96 -880 -80 -848 -40 -826 Z M 66 -800 C 120 -830 120 -900 84 -930 C 96 -880 80 -848 40 -826 Z" fill="#A89888" stroke="${cor}" stroke-width="5"/>`;
+    g += `<circle cx="0" cy="-790" r="52" fill="#A89888" stroke="${cor}" stroke-width="6"/><circle cx="0" cy="-790" r="30" fill="none" stroke="${cor}" stroke-width="4"/>`;
+    if (k > 0.05) g += `<circle cx="0" cy="-790" r="52" fill="#FFB86A" opacity="${r3(0.45 * k)}"/>`;
     return G(x, base, s, g);
   }
   function scBaal(t) {
@@ -965,14 +986,14 @@ const BLOCO_1 = (() => {
     s += cortina(-120, -420, 220, 1240, t, '#7A2A2A') + cortina(1860, -420, 220, 1240, t + 1, '#7A2A2A', -1);
     s += rect(-560, 800, 3040, 760, '#2E1A18') + `<line x1="-560" y1="800" x2="2480" y2="800" ${stk(6)}/>`;
     for (let i = -6; i <= 8; i++) s += `<line x1="${1000 + i * 180}" y1="800" x2="${1000 + i * 520}" y2="1480" stroke="#1E100E" stroke-width="4" opacity="0.6"/>`;
-    // braseiros dos dois lados da estátua
+    // braseiros dos dois lados da coluna
     [[760, 820], [1540, 820]].forEach(([x, y], k) => { s += `<path d="M ${x - 60} ${y - 120} L ${x + 60} ${y - 120} L ${x + 30} ${y - 60} L ${x - 30} ${y - 60} Z" fill="url(#jzBronze)" ${stk(5)}/><rect x="${x - 10}" y="${y - 62}" width="20" height="62" fill="url(#jzBronze)" ${stk(4)}/>` + flames(x, y - 120, 0.55, t, k + 3); });
     const olhos = E.out(prog(t, tB - 0.1, tB + 0.25));
     s += `<circle cx="1150" cy="300" r="900" fill="url(#jzGlow)" opacity="${r3(0.25 + 0.2 * olhos)}"/>`;
-    s += estatuaBaal(1150, 790, 0.86, t, olhos);
+    s += colunaBaal(1150, 790, 0.86, t, olhos);
     s += `<ellipse cx="1150" cy="330" rx="330" ry="520" fill="url(#jzGlow)" opacity="${r3(0.22 + 0.25 * olhos)}"/>`;
     // o altar com fogo e fumaça
-    s += `<rect x="1000" y="700" width="300" height="130" fill="#6E5E52" ${stk(7)}/><rect x="980" y="684" width="340" height="30" rx="6" fill="#7E6E60" ${stk(6)}/>` + smoke(1150, 680, t, 7, 5, 0.6, '#5A4A48') + flames(1150, 690, 1.0, t, 7);
+    s += `<rect x="1000" y="700" width="300" height="130" fill="#6E5E52" ${stk(7)}/><rect x="980" y="684" width="340" height="30" rx="6" fill="#7E6E60" ${stk(6)}/>` + `<g opacity="0.45">${smoke(1150, 680, t, 5, 5, 0.35, '#B8A8A0')}</g>` + flames(1150, 690, 1.0, t, 7);
     // Jezabel atrás, satisfeita, de braços cruzados
     const assente = Math.sin(prog(t, tAd, tAd + 0.7) * PI) * 8;
     s += fig({ x: 400, y: 900, s: 0.82, c: JEZ, t, crown: true, bob: Math.sin(t * 2) * 2, hy: assente, tilt: 3,
@@ -983,7 +1004,7 @@ const BLOCO_1 = (() => {
     const AK = { x: lerp(560, 850, anda), y: 905 + 92 * ajoelha, s: 0.86 };
     const fA = fig({ ...AK, c: ACABE, t, walk: andando ? t * 9 : null, lean: 26 * curva, tilt: 12 * curva, hy: 10 * curva, noShadow: true,
       face: { look: [0.8, lerp(0, 0.5, curva)], lid: 0.45 * curva, curve: 0.1, blink: piscar(t, 1.3), brow: [[-0.2, 0.3], [-0.2, 0.3]] },
-      armL: { to: [lerp(-108, 60, curva), lerp(-150, -340, curva)], hand: curva > 0.5 ? 'open' : 'mitt', front: true }, armR: { to: [lerp(108, 200, curva), lerp(-150, -300, curva)], hand: curva > 0.5 ? 'open' : 'mitt', front: true } });
+      armL: { to: [lerp(-108, -40, curva), lerp(-150, -120, curva)], hand: curva > 0.5 ? 'open' : 'mitt' }, armR: { to: [lerp(108, 212, curva), lerp(-150, -404, curva)], hand: curva > 0.5 ? 'open' : 'mitt', front: true } });
     s += `<ellipse cx="${f1(AK.x + 30 * curva)}" cy="908" rx="140" ry="20" fill="#000" opacity="0.3"/>` + (ajoelha > 0.5 ? `<path d="M ${f1(AK.x - 120)} 912 Q ${f1(AK.x)} 860 ${f1(AK.x + 140)} 912 Z" fill="${ACABE.robe}" ${stk(6)}/>` : '');
     s += fA.tras + (ajoelha > 0.5 ? '' : fA.pes) + fA.corpo + fA.ombros + fA.cabeca + fA.bracoL + fA.bracoR;
     s += escuro(1150, 450, 1250, 0.5, '#100608');
@@ -1037,7 +1058,7 @@ const BLOCO_1 = (() => {
     { a: at(6), b: at(7), f: scJezabel, ref: null, cut: true, dark: true },
     { a: at(7), b: T78, f: scSidom, ref: '1 Reis 16:31', cut: true },
     { a: T78, b: at(8), f: scCasamento, ref: null, cut: true },
-    { a: at(8), b: at(9), f: scBaal, ref: null, cut: true, dark: true },
+    { a: at(8), b: at(9), f: scBaal, ref: '1 Reis 16:32', cut: true, dark: true },
     { a: at(9), b: T9, f: scCochicho, ref: '1 Reis 21:25', cut: true, dark: true },
     { a: T9, b: LIMITES[1], f: scEmpurra, ref: null, cut: true, dark: true },
   ];
@@ -1070,9 +1091,6 @@ const BLOCO_2 = (() => {
   const V = (s, wx, wy, z = 1, sh = [0, 0]) => cam(s, wx, wy, z, 960 - wx + sh[0], 540 - wy + sh[1]);
   const hx2 = (h) => { const n = parseInt(h.slice(1), 16); return [n >> 16, (n >> 8) & 255, n & 255]; };
   const mix = (a, b, k) => { k = clamp(k); const A = hx2(a), B = hx2(b); return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * k).toString(16).padStart(2, '0')).join(''); };
-  // hora de uma palavra (como o wt do comum.js), mas que já vale na carga do arquivo: o wordTime depende do CHUNKS,
-  // que o index.html só cria depois de carregar as cenas
-  const wl = (i, w, d = 0) => { const [a, , raw, , wst] = SEGS[i]; const ws = raw.replace(/^!/, '').split('|').flatMap((p) => p.trim().split(/\s+/)); const k = ws.findIndex((x) => x.replace(/[^\p{L}]/gu, '').toLowerCase() === w.toLowerCase()); return (k >= 0 && wst && wst.length === ws.length ? wst[k] - 0.04 : a) + d; };
   const lerp2 = (a, b, k) => [lerp(a[0], b[0], k), lerp(a[1], b[1], k)];
   // onde fica, no quadro, um ponto do boneco (coordenadas do boneco), com o mesmo andar, inclinação e balanço do fig
   const ponto = (o, lx, ly) => { const sw = o.walk == null ? 0 : Math.sin(o.walk), bob = (o.bob || 0) - (o.walk == null ? 0 : Math.abs(sw) * 13), ln = ((o.lean || 0) + (o.walk == null ? 0 : sw * 4.5)) * PI / 180, sc = o.s || 1, px = lx * sc * (o.flip ? -1 : 1), py = (ly + bob) * sc; return [o.x + px * Math.cos(ln) - py * Math.sin(ln), o.y + px * Math.sin(ln) + py * Math.cos(ln)]; };
@@ -1096,8 +1114,6 @@ const BLOCO_2 = (() => {
   const O = (svg, o = {}) => out(DEFS2 + svg, o);
 
   // ================================================================ peças deste bloco
-  // tocha na mão (prop do braço, em coordenadas do boneco)
-  const tocha = (t, sem = 0) => (x, y) => `<line x1="${f1(x)}" y1="${f1(y + 60)}" x2="${f1(x)}" y2="${f1(y - 110)}" ${stk(17)}/><line x1="${f1(x)}" y1="${f1(y + 60)}" x2="${f1(x)}" y2="${f1(y - 110)}" stroke="#8A5A33" stroke-width="8" stroke-linecap="round"/><path d="M ${f1(x - 20)} ${f1(y - 100)} L ${f1(x + 20)} ${f1(y - 100)} L ${f1(x + 14)} ${f1(y - 130)} L ${f1(x - 14)} ${f1(y - 130)} Z" fill="#3A2618" ${stk(5)}/>` + chamaTocha(x, y - 126, t + sem, 1);
   // a chama da tocha (em qualquer escala)
   const chamaTocha = (x, y, t, k = 1) => `<path d="M ${f1(x)} ${f1(y)} C ${f1(x - 30 * k)} ${f1(y - 34 * k)} ${f1(x - 4 * k)} ${f1(y - 70 * k)} ${f1(x + Math.sin(t * 9) * 6 * k)} ${f1(y - (110 + Math.sin(t * 15) * 10) * k)} C ${f1(x + 24 * k)} ${f1(y - 60 * k)} ${f1(x + 32 * k)} ${f1(y - 30 * k)} ${f1(x)} ${f1(y)} Z" fill="#FFB43C" ${stk(5 * k)}/><path d="M ${f1(x)} ${f1(y - 6 * k)} C ${f1(x - 12 * k)} ${f1(y - 26 * k)} ${f1(x)} ${f1(y - 46 * k)} ${f1(x + 2 * k)} ${f1(y - 64 * k)} C ${f1(x + 12 * k)} ${f1(y - 42 * k)} ${f1(x + 12 * k)} ${f1(y - 24 * k)} ${f1(x)} ${f1(y - 6 * k)} Z" fill="#FFF0B3"/>`;
   // lança na mão (prop): a haste inclinada para a frente
@@ -1118,7 +1134,7 @@ const BLOCO_2 = (() => {
   const lingua = (x, y, w, h, lean, fill) => `<path d="M ${f1(x - w)} ${f1(y)} C ${f1(x - w)} ${f1(y - h * 0.45)} ${f1(x - w * 0.4 + lean * 0.5)} ${f1(y - h * 0.7)} ${f1(x + lean)} ${f1(y - h)} C ${f1(x + w * 0.4 + lean * 0.5)} ${f1(y - h * 0.7)} ${f1(x + w)} ${f1(y - h * 0.45)} ${f1(x + w)} ${f1(y)} Q ${f1(x)} ${f1(y + w * 0.3)} ${f1(x - w)} ${f1(y)} Z" fill="${fill}"/>`;
   function fogueira(x, y, w, h, t, seed, o = {}) {
     const r = rng(seed), n = o.n || 7, vento = o.vento || 0;
-    let g = o.semHalo ? '' : glow(x, y - h * 0.4, Math.max(w, h) * 0.9, 0.55 * (o.op ?? 1), 'b2Fogo');
+    let g = o.semHalo ? '' : glow(x, y - h * 0.4, Math.max(w, h) * 0.9 * (o.halo || 1), Math.min(0.9, 0.55 * (o.halo || 1)) * (o.op ?? 1), 'b2Fogo');
     for (let k = 0; k < n; k++) {
       const u = n === 1 ? 0.5 : k / (n - 1), ph = r() * 6.28, sp = 7 + r() * 6;
       const hh = h * (0.5 + 0.5 * Math.sin(0.15 + u * 0.7 * PI + 0.15 * PI)) * (0.82 + 0.12 * Math.sin(t * sp + ph) + 0.07 * Math.sin(t * sp * 2.3 + ph));
@@ -1131,7 +1147,7 @@ const BLOCO_2 = (() => {
   // coluna de fogo do céu: de y0 a y1, largura w no pé, intensidade k
   function colunaFogo(cx, y0, y1, w, t, k = 1) {
     if (k <= 0.01 || y1 <= y0 + 10) return '';
-    let s = OP(0.55 * k, `<rect x="${f1(cx - w * 1.5)}" y="${f1(y0)}" width="${f1(w * 3)}" height="${f1(y1 - y0)}" fill="url(#b2Col)" filter="url(#jzBlur16)"/>`);
+    let s = OP(0.55 * k, `<rect x="${f1(cx - w * 1.5)}" y="${f1(y0)}" width="${f1(w * 3)}" height="${f1(y1 - y0)}" fill="url(#b2Col)"/>`);
     const borda = (side, ww, amp, sp) => { const a = []; for (let y = y0; y <= y1 + 1; y += 26) { const u = (y - y0) / Math.max(1, y1 - y0), half = (ww * (0.6 + 0.4 * u)) / 2; a.push([cx + side * (half + amp * Math.sin(y * 0.017 + t * sp) + amp * 0.5 * Math.sin(y * 0.047 - t * sp * 1.6 + side)), y]); } return a; };
     const poly = (ww, amp, sp) => { const L = borda(-1, ww, amp, sp), R = borda(1, ww, amp, sp).reverse(); return 'M ' + L.concat(R).map(([x, y]) => `${f1(x)} ${f1(y)}`).join(' L ') + ' Z'; };
     s += OP(k, `<path d="${poly(w, 24, 9)}" fill="#FF6A13"/><path d="${poly(w * 0.72, 18, 11)}" fill="#FFB43C"/><path d="${poly(w * 0.44, 12, 13)}" fill="#FFE9A8"/><path d="${poly(w * 0.2, 6, 15)}" fill="#FFFFFF"/>`);
@@ -1225,25 +1241,51 @@ const BLOCO_2 = (() => {
     g += lenha(0, -198, 0.74, { queima: 0 }) + novilho(-10, -268, 0.74, { flip: true });
     return G(x, y, s, g);
   }
-  // Estátua de Baal (pedra e bronze, chifres, braço erguido com a clava). Base em (0, 0). o: rot (tomba para a direita,
-  // em volta do canto direito do pedestal), racha (0 a 1), quebrada { rot, cab: [x, y, giro], clava: [x, y, giro] }
-  function estatuaBaal(x, y, s, o = {}) {
-    const rc = o.racha || 0;
-    const ped = `<rect x="-96" y="-118" width="192" height="118" rx="8" fill="#B8A58A" ${stk(6)}/><rect x="-110" y="-130" width="220" height="22" rx="6" fill="#A8957A" ${stk(5)}/><rect x="40" y="-116" width="52" height="112" fill="#000" opacity="0.12"/>`;
-    let corpo = `<path d="M -62 -130 L 62 -130 L 50 -262 L -50 -262 Z" fill="url(#jzBronze)" ${stk(6)}/><path d="M -56 -160 L 56 -160" stroke="#8F6226" stroke-width="8"/>`;
-    corpo += `<path d="M -74 -262 L 74 -262 L 66 -372 Q 0 -392 -66 -372 Z" fill="url(#jzBronze)" ${stk(6)}/><path d="M -66 -360 L -96 -250 L -76 -246 L -50 -330 Z" fill="url(#jzBronze)" ${stk(5)}/><path d="M -30 -380 L 30 -380 L 26 -350 L -26 -350 Z" fill="url(#jzBronze)" ${stk(5)}/>`;
-    if (rc > 0.02) corpo += `<path d="M -10 -300 l 14 30 l -12 26 l 16 36 l -10 40" fill="none" stroke="#2A1A10" stroke-width="5" stroke-linecap="round" pathLength="1" stroke-dasharray="${r3(rc)} 1"/><path d="M 30 -210 l -14 24 l 10 30" fill="none" stroke="#2A1A10" stroke-width="4" stroke-linecap="round" opacity="${r3(rc)}"/>`;
-    const clava = `<line x1="0" y1="0" x2="0" y2="-130" ${stk(16)}/><line x1="0" y1="0" x2="0" y2="-130" stroke="#6B4A33" stroke-width="7"/><circle cx="0" cy="-140" r="26" fill="url(#jzBronze)" ${stk(5)}/>`;
-    const braco = `<path d="M 54 -366 L 120 -470 L 142 -456 L 76 -340 Z" fill="url(#jzBronze)" ${stk(5)}/>` + G(132, -464, 1, clava, -6);
-    // a cabeça: centro em (0, -420), elmo cônico e chifres
-    const cab = `<path d="M -40 -384 C -48 -444 48 -444 40 -384 Z" fill="url(#jzBronze)" ${stk(5)}/><path d="M -38 -426 L 0 -520 L 38 -426 Z" fill="#B88A4A" ${stk(5)}/><path d="M -36 -432 C -80 -442 -96 -482 -80 -522 C -70 -488 -54 -464 -30 -454 Z M 36 -432 C 80 -442 96 -482 80 -522 C 70 -488 54 -464 30 -454 Z" fill="#E8DCC0" ${stk(4.5)}/><path d="M -18 -408 L -6 -408 M 6 -408 L 18 -408" stroke="#3A2618" stroke-width="6" stroke-linecap="round"/><path d="M -10 -392 L 10 -392" stroke="#3A2618" stroke-width="4"/>`;
-    // a estátua se solta do pedestal (que fica de pé) e cai deitada no chão, à direita
-    const gira = (rot, inner) => `<g transform="translate(0 ${f1(130 * clamp(rot / 90))}) translate(96 -130) rotate(${f1(rot)}) translate(-96 130)">${inner}</g>`;
-    if (!o.quebrada) return G(x, y, s, ped + gira(o.rot || 0, corpo + braco + cab));
-    const q = o.quebrada;
-    return G(x, y, s, ped + gira(90 + (q.rot || 0), corpo + `<path d="M 54 -366 L 84 -414 L 104 -400 L 76 -340 Z" fill="url(#jzBronze)" ${stk(5)}/>`) +
-      `<g transform="translate(${f1(q.cab[0])} ${f1(q.cab[1])}) rotate(${f1(q.cab[2])}) translate(0 420)">${cab}</g>` + G(q.clava[0], q.clava[1], 1, clava, q.clava[2]));
+  // O altar de Baal desmorona (frase 22): primeiro racha e balança, depois as pedras se soltam e caem, a lenha fria
+  // rola pelo chão, o pano cai e o novilho escorrega para o lado. Mesmo desenho do altarBaal (as mesmas pedras).
+  // o: racha (0 a 1), bal (graus), tT (quando cede), tC (quando as pedras batem no chão)
+  function altarBaalDesaba(x, y, s, t, o = {}) {
+    const tT = o.tT, tC = o.tC, r = rng(808);
+    const caiK = (t0, t1) => E.in(clamp((t - t0) / (t1 - t0)));
+    const quica = (t1, a = 12) => -Math.sin(clamp((t - t1) / 0.22) * PI) * a * (t > t1 ? 1 : 0);
+    const cedeu = t >= tT;
+    let g = `<ellipse cx="0" cy="8" rx="${f1(320 + 220 * caiK(tT, tC))}" ry="30" fill="#000" opacity="0.16"/>`;
+    const rows = [5, 4, 3], cores = ['#A07454', '#946A4C', '#AA7C5A'];
+    let pedras = '', fendas = '';
+    rows.forEach((n, row) => {
+      for (let i = 0; i < n; i++) {
+        const px = (i - (n - 1) / 2) * 104, py = -row * 66, sd = px === 0 ? (r() < 0.5 ? -1 : 1) : Math.sign(px);
+        const fx = row === 0 ? px * 1.12 + (r() - 0.5) * 20 : row === 1 ? px * 1.5 + (r() - 0.5) * 60 : px * 2 + sd * (90 + r() * 90);
+        const fy = row === 1 ? -22 - r() * 18 : 0, fr = (r() - 0.5) * [16, 50, 80][row];
+        const t0 = tT + (2 - row) * 0.03 + r() * 0.06, t1 = tC - 0.04 + r() * 0.1, k = cedeu ? caiK(t0, t1) : 0;
+        const cx = lerp(px, fx, row === 0 ? E.out(k) : k), cy = lerp(py, fy, k) + quica(t1, 10 + row * 6), rot = fr * k;
+        pedras += G(cx, cy - 33, 1, pedraP(0, 33, 100, 66, 500 + row * 10 + i, cores[(i + row) % 3]), rot);
+      }
+    });
+    // as rachaduras, antes de ceder
+    if (!cedeu && (o.racha || 0) > 0.02) fendas = `<path d="M -150 -196 l 16 30 l -14 28 l 20 36 l -14 30 l 18 40 l -10 30" fill="none" stroke="#2A1A10" stroke-width="7" stroke-linecap="round" pathLength="1" stroke-dasharray="${r3(o.racha)} 1"/><path d="M 156 -186 l -18 28 l 14 30 l -18 32 l 12 34 l -10 30" fill="none" stroke="#2A1A10" stroke-width="7" stroke-linecap="round" pathLength="1" stroke-dasharray="${r3(o.racha)} 1"/><path d="M -230 -40 l 24 14 l -4 24 M 210 -50 l -20 16 l 8 22" fill="none" stroke="#2A1A10" stroke-width="5" stroke-linecap="round" opacity="${r3(o.racha)}"/>`;
+    // o pano vermelho da frente cai e fica no chão
+    const kp = cedeu ? caiK(tT + 0.05, tC + 0.05) : 0;
+    const pano = `<g transform="translate(${f1(-20 * kp)} ${f1(150 * kp)}) rotate(${f1(-8 * kp)}) scale(1 ${r3(1 - 0.7 * kp)})"><path d="M -120 -190 L 120 -190 L 110 -70 L 0 -40 L -110 -70 Z" fill="#B4472C" ${stk(5)}/><path d="M -110 -84 L 0 -54 L 110 -84" fill="none" stroke="#E4B750" stroke-width="8"/></g>`;
+    // a lenha (fria, sem fogo): cada tora cai e sai rolando
+    const TORAS = [[-128, -20, 290, 40, 2], [126, -22, 290, 40, -3], [0, -58, 430, 38, 1], [-74, -94, 270, 36, -2], [92, -94, 250, 36, 3]];
+    let toras = '';
+    TORAS.forEach(([lx, ly, w, h, rr0], i) => {
+      const sx = lx * 0.74, sy = -198 + ly * 0.74, sd = lx === 0 ? 1 : Math.sign(lx), t0 = tT + 0.06 + r() * 0.08, t1 = tC + 0.02 + r() * 0.14;
+      const k = cedeu ? caiK(t0, t1) : 0, rola = E.out(clamp((t - t1) / 0.6)) * (t > t1 ? 1 : 0);
+      const ex = sx * 1.6 + sd * (160 + r() * 160) + sd * 110 * rola, ey = -14, rot = rr0 + sd * (180 * k + 180 * rola);
+      const tx = lerp(sx, ex, k), ty = lerp(sy, ey, k) + quica(t1, 16);
+      toras += `<g transform="translate(${f1(tx)} ${f1(ty)}) rotate(${f1(rot)}) scale(0.74)"><rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" rx="${h / 2}" fill="#9A6A3E" ${stk(6)}/><ellipse cx="${f1(w / 2 - h * 0.3)}" cy="0" rx="${f1(h * 0.3)}" ry="${f1(h / 2 - 3)}" fill="#E0BC84" ${stk(5)}/></g>`;
+    });
+    // o novilho escorrega para o lado e fica deitado no chão
+    const kb = cedeu ? caiK(tT + 0.1, tC + 0.12) : 0;
+    const boi = G(lerp(-10, -330, kb), lerp(-268, -6, kb) + quica(tC + 0.12, 10), 1, novilho(0, 0, 0.74, { flip: true }), -14 * Math.sin(kb * PI));
+    g += (cedeu ? pedras + pano + boi + toras : pedras + pano + fendas + toras + boi);
+    return G(x, y, s, g, o.bal || 0);
   }
+  // multidão com bracos no sentido normal (0 baixos, 1 erguidos): no figP do comum.js o número vai ao contrário
+  // (0 deixa os braços levantados), então aqui ele é invertido antes de chegar lá
+  const MD = (t, o) => multidao(t, { ...o, bracos: (i, tt) => 1 - (typeof o.bracos === 'function' ? o.bracos(i, tt) : (o.bracos || 0)) });
   // fileira de figurantes sem espelhar (para todos olharem para o mesmo lado). o: x0, x1, y, s, n, seed, c,
   // boca (i, t), bracos (i, t), olhar (i, t), bob (i, t), sil
   function fileiraP(t, o) {
@@ -1251,7 +1293,7 @@ const BLOCO_2 = (() => {
     let s = '';
     for (let j = 0; j < o.n; j++) {
       const x = lerp(o.x0, o.x1, (j + 0.5 + (r() - 0.5) * 0.5) / o.n), ph = r() * 6, i = (o.seed || 5) * 7 + j, dy = (r() - 0.5) * 10;
-      s += figP(x, o.y + dy, o.s * (0.94 + 0.12 * r()), o.c(i), t, { bracos: o.bracos ? o.bracos(i, t, ph) : 0, olhar: o.olhar ? o.olhar(i, t, ph) : 0, bob: o.bob ? o.bob(i, t, ph) : 0, boca: o.boca ? o.boca(i, t, ph) : 0, sil: o.sil });
+      s += figP(x, o.y + dy, o.s * (0.94 + 0.12 * r()), o.c(i), t, { bracos: 1 - (o.bracos ? o.bracos(i, t, ph) : 0), olhar: o.olhar ? o.olhar(i, t, ph) : 0, bob: o.bob ? o.bob(i, t, ph) : 0, boca: o.boca ? o.boca(i, t, ph) : 0, sil: o.sil });
     }
     return s;
   }
@@ -1292,7 +1334,7 @@ const BLOCO_2 = (() => {
     let s = ceuLargo('jzSkyDay') + (kT > 0 ? ceuLargo('jzSkyGold', kT) : '') + (kS > 0 ? ceuLargo('jzSkyRed', kS) : '');
     if (o.nuvens !== false) s += OP(1 - 0.7 * kS, cloud(((200 + t * 10) % 3600) - 1200, hz - 380, 1.2) + cloud(((1600 + t * 7) % 3600) - 1200, hz - 460, 0.9) + cloud(((2700 + t * 9) % 3600) - 1200, hz - 330, 0.7));
     const [sx, sy] = o.sol || [1500, 160];
-    s += glow(sx, sy, 420, 0.5 + 0.25 * kS, kS > 0.5 ? 'jzGlow' : 'jzGlowW') + `<circle cx="${f1(sx)}" cy="${f1(sy)}" r="${f1(64 + 26 * kS)}" fill="${mix(mix('#FFFBEA', '#FFF3C4', kT), '#FFD08A', kS)}"/>`;
+    if (sx > -300) s += glow(sx, sy, 420, 0.5 + 0.25 * kS, kS > 0.5 ? 'jzGlow' : 'jzGlowW') + `<circle cx="${f1(sx)}" cy="${f1(sy)}" r="${f1(64 + 26 * kS)}" fill="${mix(mix('#FFFBEA', '#FFF3C4', kT), '#FFD08A', kS)}"/>`;
     // o mar ao longe, à esquerda (o Carmelo fica junto do Mediterrâneo)
     if (o.mar !== false) { const mc = mix(mix('#7FB2DC', '#D9A47A', kT * 0.6), '#9A4A4E', kS); s += `<path d="M -2600 ${hz - 40} L 700 ${hz - 40} L 1300 ${hz + 30} L -2600 ${hz + 30} Z" fill="${mc}"/>` + [0, 1, 2, 3, 4, 5].map((i) => `<path d="M ${f1(-1800 + i * 420 + ((t * 14) % 120))} ${hz - 22 + (i % 3) * 14} q 30 -6 60 0" stroke="#FFFFFF" stroke-width="4" fill="none" opacity="0.45" stroke-linecap="round"/>`).join(''); }
     s += hills(hz - 10, 50, 0.0024, 17, mix(mix('#B8A88A', '#C49A72', kT), '#6A3A3A', kS), 0, -2600, 5000);
@@ -1310,17 +1352,17 @@ const BLOCO_2 = (() => {
   // ================================================================ tempos dos planos
   const T = {
     sac: at(11), per: sub(11, 1)[0] - 0.06, rua: at(12), cav: at(13), oba: sub(13, 1)[0] - 0.1,
-    ban: at(14), taca: wl(14, 'comiam') - 0.1, sil: at(15), mor: wl(15, 'um') - 0.08, eli: at(16),
+    ban: at(14), taca: wt(14, 'comiam') - 0.1, sil: at(15), mor: wt(15, 'um') - 0.08, eli: at(16),
     car: at(18), lad: sub(18, 1)[0] - 0.1, com: at(19), cla: at(20), nin: sub(20, 2)[0] - 0.15,
-    ora: at(21), ceu: wl(21, 'E') - 0.1, eng: wl(21, 'queimou'), sac2: sub(21, 2)[0] - 0.13, ped: sub(21, 3)[0] - 0.1,
+    ora: at(21), ceu: wt(21, 'E') - 0.1, eng: wt(21, 'queimou'), sac2: sub(21, 2)[0] - 0.13, ped: sub(21, 3)[0] - 0.1,
     est: at(22), rio: sub(22, 1)[0] - 0.1, aca: at(23), enr: at(24), men: sub(24, 1)[0] - 0.05,
   };
-  const FOGO = wl(21, 'caiu');   // o fogo toca o altar
+  const FOGO = wt(21, 'caiu');   // o fogo toca o altar
 
   // ================================================================ 11. "Jezabel começa a matar os profetas do Senhor."
   // (a) ela na sacada, à noite, iluminada por baixo pelas tochas, aponta a rua
   function scSacada(t) {
-    const T0 = T.sac, tA = wl(11, 'começa') - 0.2, ergue = EZ.over(prog(t, tA, tA + 0.32));
+    const T0 = T.sac, tA = wt(11, 'começa') - 0.2, ergue = EZ.over(prog(t, tA, tA + 0.32));
     let s = ceu('noite', t, { luaX: 1560, luaY: 130, seed: 21 });
     s += muro(-500, 40, 2420, 1480, MURO_N, 211, 92);
     s += `<path d="${arcoW(880, 520, -40, 760)}" fill="#24121A" ${stk(9)}/>` + glow(880, 420, 380, 0.4) + cortina(620, 140, 130, 620, t, '#5A1F30') + cortina(1010, 140, 130, 620, t + 1.3, '#5A1F30', -1);
@@ -1338,7 +1380,7 @@ const BLOCO_2 = (() => {
     s += `<rect x="-600" y="-500" width="3120" height="2100" fill="url(#b2Baixo)" opacity="${r3(0.7 * fl)}"/>`;
     // soldados passando embaixo, em silhueta, com as tochas
     let sold = '';
-    for (let i = 0; i < 4; i++) { const x = lerp(-300, 2300, prog(t, T0 + i * 0.28, T0 + 1.5 + i * 0.28)), bob = -Math.abs(Math.sin(t * 9 + i)) * 14; if (x < -250 || x > 2250) continue; sold += figP(x, 1240 + bob, 1.5, SOLDADO(i), t, { sil: '#120A10' }) + `<line x1="${f1(x + 60)}" y1="${f1(1000 + bob)}" x2="${f1(x + 70)}" y2="${f1(760 + bob)}" stroke="#120A10" stroke-width="16" stroke-linecap="round"/>` + glow(x + 70, 700 + bob, 220, 0.6) + chamaTocha(x + 70, 760 + bob, t + i, 0.9); }
+    for (let i = 0; i < 4; i++) { const x = lerp(-300, 2300, prog(t, T0 + i * 0.28, T0 + 1.5 + i * 0.28)), bob = -Math.abs(Math.sin(t * 9 + i)) * 14; if (x < -250 || x > 2250) continue; sold += figP(x, 1240 + bob, 1.5, SOLDADO(i), t, { sil: '#120A10', bracos: 1 }) + `<line x1="${f1(x + 60)}" y1="${f1(1000 + bob)}" x2="${f1(x + 70)}" y2="${f1(760 + bob)}" stroke="#120A10" stroke-width="16" stroke-linecap="round"/>` + glow(x + 70, 700 + bob, 220, 0.6) + chamaTocha(x + 70, 760 + bob, t + i, 0.9); }
     s += blur(sold, 3);
     const z = lerp(1.0, 1.08, prog(t, T0, T.per)) + 0.03 * EZ.over(prog(t, tA, tA + 0.3));
     return O(V(s, 900, 470, z), { vig: 1.3 });
@@ -1395,7 +1437,8 @@ const BLOCO_2 = (() => {
     // a luz da manhã entrando de lado pela rua
     s += `<path d="M -400 200 L 0 200 L 1200 ${chao + 200} L 500 ${chao + 200} Z" fill="url(#jzBeam)" opacity="0.35"/>`;
     s += ciscos(t, 200, 500, 1200, 400, 16, 8) + passaros(t, 2, 160, 12, '#5A4A3A');
-    const wx = lerp(lerp(700, 740, prog(t, T0, tv)), 2740, vai), wy = lerp(lerp(700, 720, prog(t, T0, tv)), 560, vai), z = lerp(lerp(1.3, 1.4, prog(t, T0, tv)), lerp(1.12, 1.2, prog(t, tv + 1.4, T.cav)), vai);
+    const sobe = E.inOut(prog(t, T0 + 0.3, tv));
+    const wx = lerp(lerp(700, 720, sobe), 2740, vai), wy = lerp(lerp(850, 700, sobe), 560, vai), z = lerp(lerp(1.85, 1.35, sobe), lerp(1.12, 1.2, prog(t, tv + 1.4, T.cav)), vai);
     const borra = Math.sin(vai * PI);
     const k = V(s, wx, wy, z);
     return O(borra > 0.35 ? `<g filter="url(#jzBlurH)" opacity="1">${k}</g>` : k, { vig: 1 });
@@ -1408,7 +1451,7 @@ const BLOCO_2 = (() => {
     { d: 'M 1110 800 C 1100 600 1230 452 1470 446 C 1710 452 1830 600 1820 800 Z', x0: 1170, x1: 1770, y0: 676, y1: 810, lx: 1470, ly: 800, seed: 37 },
   ];
   function scCavernas(t) {
-    const T0 = T.cav, tc = wl(13, 'Cem') - 0.05, abre = E.inOut(prog(t, tc, tc + 0.4));
+    const T0 = T.cav, tc = wt(13, 'Cem') - 0.05, abre = E.inOut(prog(t, tc, tc + 0.4));
     let s = ceuLargo('jzSkyNight') + ceu('noite', t, { lua: true, luaX: 1700, luaY: 110, seed: 33, yMax: 300 }).replace(/<rect[^>]*>/, '');
     // a montanha
     const monte = 'M -600 1500 L -600 300 C -200 240 200 150 600 170 C 1000 190 1300 230 1700 260 C 2000 280 2300 330 2600 380 L 2600 1500 Z';
@@ -1420,7 +1463,7 @@ const BLOCO_2 = (() => {
       const id = 'b2cv' + k + (UID++), fl = 0.85 + 0.15 * Math.sin(t * 13 + k * 2) * Math.sin(t * 5.1 + k);
       s += `<clipPath id="${id}"><path d="${c.d}"/></clipPath><path d="${c.d}" fill="#24180F"/><g clip-path="url(#${id})">`;
       s += glow(c.lx, c.ly - 120, 520, 0.75 * fl);
-      s += multidao(t, { x0: c.x0, x1: c.x1, y0: c.y0, y1: c.y1, fileiras: 3, n: 17, s0: 0.34, s1: 0.5, c: PROFETA, seed: c.seed, bob: 0 });
+      s += MD(t, { x0: c.x0, x1: c.x1, y0: c.y0, y1: c.y1, fileiras: 3, n: 17, s0: 0.34, s1: 0.5, c: PROFETA, seed: c.seed, bob: 0 });
       s += lamparina(c.lx, c.ly - 4, 0.55, t + k);
       s += `<rect x="0" y="0" width="2000" height="1100" fill="#1A0E08" opacity="0.18"/></g><path d="${c.d}" fill="none" ${stk(8)}/>`;
     });
@@ -1439,7 +1482,7 @@ const BLOCO_2 = (() => {
   }
   // (b) Obadias chega à boca da caverna com o cesto e o jarro, olhando para trás com medo
   function scObadias(t) {
-    const T0 = T.oba, chao = 900, tPara = wl(13, 'palácio') + 0.3, tCom = wl(13, 'comida'), tAg = wl(13, 'água');
+    const T0 = T.oba, chao = 900, tPara = wt(13, 'palácio') + 0.3, tCom = wt(13, 'comida'), tAg = wt(13, 'água');
     let s = ceuLargo('jzSkyNight') + ceu('noite', t, { lua: true, luaX: 1720, luaY: 120, seed: 39, yMax: 420 }).replace(/<rect[^>]*>/, '');
     s += hills(640, 60, 0.003, 41, '#3A3446', 0, -600, 2600) + hills(760, 40, 0.004, 43, '#332E3C', 0, -600, 2600);
     s += rect(-600, chao, 3200, 700, '#2E2830') + `<line x1="-600" y1="${chao}" x2="2600" y2="${chao}" ${stk(6)}/>`;
@@ -1455,14 +1498,14 @@ const BLOCO_2 = (() => {
       armL: { to: [-60, -170] }, armR: { to: lerp2([90, -150], [236, -214], sai1), hand: 'open', front: true } };
     const p2o = { x: lerp(300, 580, sai2), y: chao + 2, s: 0.86, c: PROFETA(3), t, noShadow: true, lean: 6 * sai2, face: { look: [0.8, 0.1], wide: 0.3, blink: piscar(t, 1.7), curve: 0.25 * (t > tAg ? 1 : 0) },
       armL: { to: [-60, -170] }, armR: { to: lerp2([90, -150], [240, -206], sai2), hand: 'open', front: true } };
-    s += figP(240, chao - 30, 0.62, PROFETA(5), t, { olhar: 0.8 }) + figP(130, chao - 40, 0.56, PROFETA(6), t, { olhar: 0.7 });
+    s += figP(240, chao - 30, 0.62, PROFETA(5), t, { olhar: 0.8, bracos: 1 }) + figP(130, chao - 40, 0.56, PROFETA(6), t, { olhar: 0.7, bracos: 1 });
     const P1 = fig(p1o), P2 = fig(p2o), semBraco = (L) => L.tras + L.pes + L.corpo + L.ombros + L.cabeca + L.bracoL;
     // o braço que sai da caverna só fica por cima da borda quando ele estende a mão; antes, fica no escuro
     const dentro = (sai) => sai < 0.35;
     s += semBraco(P2) + (dentro(sai2) ? P2.bracoR : '') + semBraco(P1) + (dentro(sai1) ? P1.bracoR : '') + `<rect x="0" y="0" width="1000" height="1000" fill="#120A0C" opacity="${r3(0.55 - 0.3 * Math.max(sai1, sai2))}"/></g><path d="${boca}" fill="none" ${stk(8)}/>` + (dentro(sai2) ? '' : P2.bracoR) + (dentro(sai1) ? '' : P1.bracoR);
     // Obadias
     const anda = kf(t, [[T0, 1800], [tPara, 1010, E.out]]), andando = t < tPara - 0.08;
-    const olhaTras = Math.sin(clamp(prog(t, wl(13, 'administrador') - 0.1, wl(13, 'palácio') + 0.15)) * PI), olha2 = E.inOut(prog(t, tAg + 0.6, tAg + 0.9));
+    const olhaTras = Math.sin(clamp(prog(t, wt(13, 'administrador') - 0.1, wt(13, 'palácio') + 0.15)) * PI), olha2 = E.inOut(prog(t, tAg + 0.6, tAg + 0.9));
     const entrega = E.inOut(prog(t, tCom - 0.5, tCom - 0.05)) * (1 - E.inOut(prog(t, tCom + 0.1, tCom + 0.4)));
     const jarFrente = E.inOut(prog(t, tCom + 0.15, tAg - 0.2)), entrega2 = E.inOut(prog(t, tAg - 0.2, tAg + 0.05)) * (1 - E.inOut(prog(t, tAg + 0.3, tAg + 0.6)));
     const S = 1.06, X = anda, bob = andando ? 0 : Math.sin(t * 2.2) * 2;
@@ -1521,7 +1564,7 @@ const BLOCO_2 = (() => {
       s += `<rect x="${x - 50}" y="60" width="100" height="660" fill="#C9A77E" ${stk(7)}/><rect x="${x + 12}" y="63" width="35" height="654" fill="#000" opacity="0.14"/><rect x="${x - 68}" y="56" width="136" height="40" rx="10" fill="#B9894A" ${stk(6)}/>`;
       const bx = x + 310, by = 520, fl = 1 + Math.sin(t * 15 + x) * 0.08;
       if (Math.abs(bx - PX) < 300) continue;
-      s += glow(bx, by - 60, 300 * fl, 0.65) + `<path d="M ${bx - 50} ${by} L ${bx + 50} ${by} L ${bx + 30} ${by + 40} L ${bx - 30} ${by + 40} Z" fill="url(#jzBronze)" ${stk(5)}/><rect x="${bx - 8}" y="${by + 40}" width="16" height="150" fill="url(#jzBronze)" ${stk(4)}/>` + G(bx, by, 0.5, lingua(0, 0, 50, 130 * fl, Math.sin(t * 9 + x) * 14 + vento * 60, '#FF9A3C') + lingua(0, 0, 28, 80 * fl, Math.sin(t * 11 + x) * 8 + vento * 40, '#FFF0B3'));
+      s += glow(bx, by - 60, 230 * fl, 0.7) + `<path d="M ${bx - 50} ${by} L ${bx + 50} ${by} L ${bx + 30} ${by + 40} L ${bx - 30} ${by + 40} Z" fill="url(#jzBronze)" ${stk(5)}/><rect x="${bx - 8}" y="${by + 40}" width="16" height="150" fill="url(#jzBronze)" ${stk(4)}/>` + G(bx, by, 0.5, lingua(0, 0, 50, 130 * fl, Math.sin(t * 9 + x) * 14 + vento * 60, '#FF9A3C') + lingua(0, 0, 28, 80 * fl, Math.sin(t * 11 + x) * 8 + vento * 40, '#FFF0B3'));
     }
     s += rect(-1400, 720, 5600, 900, 'url(#jzPiso)') + `<line x1="-1400" y1="720" x2="4200" y2="720" ${stk(7)}/>`;
     // as três mesas, de trás para a frente
@@ -1555,7 +1598,7 @@ const BLOCO_2 = (() => {
   }
   // (b) ela ergue a taça para eles
   function scTaca(t) {
-    const T0 = T.taca, tR = wl(14, 'rainha') - 0.25, ergue = EZ.over(prog(t, tR, tR + 0.32));
+    const T0 = T.taca, tR = wt(14, 'rainha') - 0.25, ergue = EZ.over(prog(t, tR, tR + 0.32));
     const s = banquete(t, { brinde: E.out(prog(t, tR + 0.05, tR + 0.4)), jz: { hy: -4 * ergue, tilt: -4 * ergue,
       face: { liner: [1, 1], lid: lerp(0.45, 0.3, ergue), smirk: 1, curve: lerp(0.35, 0.6, ergue), look: [lerp(-0.9, -0.6, ergue), lerp(0.25, -0.1, ergue)], blink: piscar(t, 0.6), brow: [[0.15, 0.2], [-0.3, 0.5 * ergue]], glint: Math.sin(prog(t, tR + 0.1, tR + 0.6) * PI) },
       armR: { to: lerp2([130, -230], [196, -540], ergue), hand: 'fist', prop: tacaNaMao, l1: 106, l2: 102 }, armL: { to: [-100, -150] } } });
@@ -1563,7 +1606,7 @@ const BLOCO_2 = (() => {
   }
   // (c) "Até o dia em que um homem": o vento escancara a porta, os risos param, todos olham
   function scSilencio(t) {
-    const T0 = T.sil, tp = wl(15, 'Até') + 0.02, porta = clamp(prog(t, tp, tp + 0.22)), olha = EZ.snap(prog(t, tp + 0.06, tp + 0.2));
+    const T0 = T.sil, tp = wt(15, 'Até') + 0.02, porta = clamp(prog(t, tp, tp + 0.22)), olha = EZ.snap(prog(t, tp + 0.06, tp + 0.2));
     const s = banquete(t, { risos: 1 - E.out(prog(t, tp, tp + 0.18)), olhaPorta: olha, porta, brinde: 1 - olha, jz: { hy: -4 * (1 - olha), tilt: lerp(-4, 3, olha), hx: 6 * olha,
       face: { liner: [1, 1], lid: lerp(0.3, 0, olha), smirk: 1 - olha, curve: lerp(0.6, -0.15, olha), wide: 0.35 * olha, look: [lerp(-0.6, 1, olha), lerp(-0.1, 0.05, olha)], blink: 0, brow: [[lerp(0.15, 0.8, olha), lerp(0.2, 0.1, olha)], [lerp(-0.3, 0.8, olha), lerp(0.5, 0.1, olha)]], ear: Math.sin(t * 20) * 10 * olha * (1 - prog(t, tp, tp + 0.8)) },
       armR: { to: lerp2([196, -540], [170, -420], olha), hand: 'fist', prop: tacaNaMao, l1: 106, l2: 102 }, armL: { to: [-100, -150] } } });
@@ -1593,7 +1636,7 @@ const BLOCO_2 = (() => {
     return O(V(s, 960, lerp(520, 480, prog(t, T0, T.eli)), z), { vig: 1.2 });
   }
   function scEliasRosto(t) {
-    const T0 = T.eli, tv = wl(16, 'Elias') - 0.22, vira = E.inOut(prog(t, tv, tv + 0.38));
+    const T0 = T.eli, tv = wt(16, 'Elias') - 0.22, vira = E.inOut(prog(t, tv, tv + 0.38));
     let s = blur(poente(t, { solX: 640, solY: 520 }) + `<path d="M -600 1500 L -600 980 C 0 940 900 900 1400 910 C 1800 920 2200 960 2600 990 L 2600 1500 Z" fill="#3A1C20"/>`, 7);
     s += glow(960, 420, 560, 0.55, 'jzGlow');
     const S = 2.05;
@@ -1631,14 +1674,14 @@ const BLOCO_2 = (() => {
     return O(V(s, lerp(1000, 1120, E.inOut(prog(t, T0, T.lad))), lerp(560, 460, E.inOut(prog(t, T0, T.lad))), lerp(1.0, 1.2, E.inOut(prog(t, T0, T.lad)))), { vig: 1 });
   }
   // (b) no alto: a multidão vermelha, o altar deles e a estátua; a câmera atravessa até Elias, sozinho
-  const ALTB = { x: 700, y: 780, s: 0.78 }, EST = { x: 1000, y: 790, s: 0.62 };
+  const ALTB = { x: 760, y: 780, s: 0.8 };
   function scLados(t) {
-    const T0 = T.lad, tE = wl(18, 'Elias') - 0.5, cruza = E.inOut(prog(t, tE, tE + 1.0));
+    const T0 = T.lad, tE = wt(18, 'Elias') - 0.5, cruza = E.inOut(prog(t, tE, tE + 1.0));
     let s = carmelo(t, { sol: [1700, 150] });
     s += povoLonge(t, 1250, 1900, 640, 83, 16);
-    s += altarBaal(ALTB.x, ALTB.y, ALTB.s, t) + estatuaBaal(EST.x, EST.y, EST.s);
-    s += multidao(t, { x0: -1400, x1: 560, y0: 650, y1: 1010, fileiras: 5, n: 22, s0: 0.34, s1: 0.98, c: BAALITA, seed: 19, olhar: 0.6, bracos: (i, tt) => 0.1 + 0.08 * Math.sin(tt * 2 + i), pula: 0 });
-    s += multidao(t, { x0: 620, x1: 1080, y0: 860, y1: 1020, fileiras: 2, n: 4, s0: 0.8, s1: 1.0, c: (i) => BAALITA(i + 40), seed: 29, olhar: 0.7, pula: 0 });
+    s += altarBaal(ALTB.x, ALTB.y, ALTB.s, t);
+    s += MD(t, { x0: -1400, x1: 560, y0: 650, y1: 1010, fileiras: 5, n: 22, s0: 0.34, s1: 0.98, c: BAALITA, seed: 19, olhar: 0.6, bracos: (i, tt) => 0.08 + 0.1 * Math.max(0, Math.sin(tt * 2 + i)), pula: 0 });
+    s += MD(t, { x0: 620, x1: 1080, y0: 860, y1: 1020, fileiras: 2, n: 4, s0: 0.8, s1: 1.0, c: (i) => BAALITA(i + 40), seed: 29, olhar: 0.7, pula: 0 });
     // Elias, sozinho, do outro lado, com as pedras do altar do Senhor em ruínas ao lado (1 Reis 18:30)
     s += altarSenhor(2060, 860, 0.7, t, { ruina: true });
     const el = fig({ x: 2440, y: 900, s: 1.0, c: ELIAS, t, bob: Math.sin(t * 2) * 2, tilt: Math.sin(t * 1.3) * 1,
@@ -1651,10 +1694,10 @@ const BLOCO_2 = (() => {
 
   // ================================================================ 19. "O combinado era simples: o deus que respondesse com fogo, esse era Deus."
   function scCombinado(t) {
-    const T0 = T.com, tL = wl(19, 'deus') - 0.12, tR = wl(19, 'respondesse') - 0.05, tF = wl(19, 'fogo') - 0.18, tD = wl(19, 'esse') - 0.05;
+    const T0 = T.com, tL = wt(19, 'deus') - 0.12, tR = wt(19, 'respondesse') - 0.05, tF = wt(19, 'fogo') - 0.18, tD = wt(19, 'esse') - 0.05;
     let s = carmelo(t, { sol: [1500, 140] });
     s += povoLonge(t, 1300, 1850, 650, 85, 12);
-    s += altarBaal(360, 860, 0.85, t) + estatuaBaal(40, 870, 0.7);
+    s += altarBaal(360, 860, 0.85, t);
     s += altarSenhor(1640, 900, 0.62, t, { ruina: true });
     const apr = E.inOut(prog(t, T0 + 0.25, T0 + 0.6)) * (1 - E.inOut(prog(t, tL - 0.15, tL + 0.1)));
     const pL = EZ.over(prog(t, tL, tL + 0.22)) * (1 - E.inOut(prog(t, tR - 0.05, tR + 0.2)));
@@ -1681,9 +1724,9 @@ const BLOCO_2 = (() => {
     // a sombra do altar gira com o sol
     s += `<path d="M 960 800 L ${f1(960 + lerp(600, -600, u))} ${f1(860)} L ${f1(960 + lerp(600, -600, u))} 900 L 960 830 Z" fill="#000" opacity="0.12"/>`;
     const pula = lerp(26, 4, cansa), br = lerp(1, 0.25, cansa);
-    s += multidao(t, { x0: -300, x1: 2200, y0: 640, y1: 720, fileiras: 2, n: 20, s0: 0.36, s1: 0.48, c: BAALITA, seed: 43, bracos: (i, tt) => br * (0.7 + 0.3 * Math.sin(tt * 7 + i)), pula, olhar: 0, boca: (i, tt) => br * Math.abs(Math.sin(tt * 8 + i)) });
-    s += altarBaal(960, 800, 1.0, t) + estatuaBaal(1420, 810, 0.85);
-    s += multidao(t, { x0: -400, x1: 2300, y0: 900, y1: 1130, fileiras: 2, n: 12, s0: 0.85, s1: 1.15, c: (i) => BAALITA(i + 7), seed: 47, bracos: (i, tt) => br * (0.75 + 0.25 * Math.sin(tt * 6 + i * 1.3)), pula: pula * 1.2, olhar: 0, boca: (i, tt) => br * Math.abs(Math.sin(tt * 7 + i * 2)) });
+    s += MD(t, { x0: -300, x1: 2200, y0: 640, y1: 720, fileiras: 2, n: 20, s0: 0.36, s1: 0.48, c: BAALITA, seed: 43, bracos: (i, tt) => br * (0.7 + 0.3 * Math.sin(tt * 7 + i)), pula, olhar: 0, boca: (i, tt) => br * Math.abs(Math.sin(tt * 8 + i)) });
+    s += altarBaal(960, 800, 1.0, t);
+    s += MD(t, { x0: -400, x1: 2300, y0: 900, y1: 1130, fileiras: 2, n: 12, s0: 0.85, s1: 1.15, c: (i) => BAALITA(i + 7), seed: 47, bracos: (i, tt) => br * (0.75 + 0.25 * Math.sin(tt * 6 + i * 1.3)), pula: pula * 1.2, olhar: 0, boca: (i, tt) => br * Math.abs(Math.sin(tt * 7 + i * 2)) });
     s += ciscos(t * 3, 0, 300, 1920, 700, 14, 6, '#FFF4DA');
     const [sx, sy] = [Math.sin(t * 23) * 4 * br, Math.abs(Math.sin(t * 12)) * 5 * br];
     return O(V(s, 960, 520, lerp(1.0, 1.07, u), [sx, sy]), { vig: 1 });
@@ -1691,8 +1734,8 @@ const BLOCO_2 = (() => {
   function scNinguem(t) {
     const T0 = T.nin, tc = T0 + 0.15;
     let s = carmelo(t, { tarde: 1, sol: [1720, 380], mar: false, nuvens: false });
-    s += multidao(t, { x0: -200, x1: 2200, y0: 660, y1: 720, fileiras: 2, n: 14, s0: 0.36, s1: 0.46, c: BAALITA, seed: 53, bracos: 0, pula: 0, olhar: 0 });
-    s += altarBaal(1000, 930, 1.55, t) + estatuaBaal(1660, 940, 1.1);
+    s += MD(t, { x0: -200, x1: 2200, y0: 660, y1: 720, fileiras: 2, n: 14, s0: 0.36, s1: 0.46, c: BAALITA, seed: 53, bracos: 0, pula: 0, olhar: 0 });
+    s += altarBaal(1000, 930, 1.55, t);
     // dois deles, esgotados, sentados no chão junto ao altar
     const b1 = ajoelha({ x: 420, s: 1.0, c: BAALITA(2), t, tilt: -8, hy: 18, lean: -4, face: { lid: 0.65, curve: -0.5, mouth: 'o', open: 0.4 + 0.2 * Math.sin(t * 6), sweat: true, look: [0.3, 0.6], brow: [[-0.6, 0.3], [-0.6, 0.3]] }, armL: { to: [-118, -60] }, armR: { to: [118, -60] } }, 980);
     const b2 = ajoelha({ x: 1560, s: 0.9, c: BAALITA(5), t, tilt: 10, hy: 22, face: { blink: 1, curve: -0.4, sweat: true }, armL: { to: [-40, -330], hand: 'open', front: true }, armR: { to: [110, -80] } }, 1000);
@@ -1706,9 +1749,9 @@ const BLOCO_2 = (() => {
   // ================================================================ 21. "Elias orou. E o fogo do Senhor caiu e queimou tudo: o sacrifício, a lenha e até as pedras do altar."
   // (a) Elias de joelhos, braços erguidos, junto do altar refeito (as doze pedras e a valeta com água, 1 Reis 18:31-35)
   function scOracao(t) {
-    const T0 = T.ora, tO = wl(21, 'orou') - 0.35, ergue = EZ.over(prog(t, tO, tO + 0.4));
+    const T0 = T.ora, tO = wt(21, 'orou') - 0.35, ergue = EZ.over(prog(t, tO, tO + 0.4));
     let s = carmelo(t, { tarde: 1, sangue: 0.45, sol: [300, 420], mar: true });
-    s += povoLonge(t, 1500, 2300, 660, 89, 12) + multidao(t, { x0: -300, x1: 260, y0: 650, y1: 700, fileiras: 2, n: 8, s0: 0.3, s1: 0.4, c: BAALITA, seed: 59, olhar: 0.8, pula: 0 });
+    s += povoLonge(t, 1500, 2300, 660, 89, 12) + MD(t, { x0: -300, x1: 260, y0: 650, y1: 700, fileiras: 2, n: 8, s0: 0.3, s1: 0.4, c: BAALITA, seed: 59, olhar: 0.8, pula: 0 });
     s += altarSenhor(1330, 880, 0.95, t, { agua: 1 });
     const el = ajoelha({ x: 640, s: 1.28, c: ELIAS, t, bob: Math.sin(t * 1.6) * 1.5, tilt: lerp(0, -3, ergue), hy: -6 * ergue,
       face: { look: [lerp(0.6, 0.1, ergue), lerp(0, -0.9, ergue)], blink: ergue > 0.5 ? 1 : piscar(t, 2), brow: [[-0.2 * ergue, 0.4 * ergue], [-0.2 * ergue, 0.4 * ergue]], curve: 0 },
@@ -1757,8 +1800,7 @@ const BLOCO_2 = (() => {
     let s = carmelo(t, { tarde: 1, sangue: 0.7, sol: [-200, 800], mar: false, nuvens: false });
     s += escuro(0.25, '#2A1020');
     const col = 1 - prog(t, T0, T.sac2 + 0.6);
-    s += glow(AX, 500, 1100, 0.7, 'b2Fogo');
-    s += fogueira(AX, AY - 210 * AS, 760, 640, t, 11, { n: 9 });
+    s += fogueira(AX, AY - 210 * AS, 760, 640, t, 11, { n: 9, halo: 1.45 });
     s += altarSenhor(AX, AY, AS, t, { agua: lerp(1, 0.6, prog(t, T0, T.sac2)), brasa: 0.25 + 0.15 * prog(t, T0, T.sac2), lenha: 0.25, boi: 0.3 });
     s += fogueira(AX, AY - 200 * AS, 640, 420, t + 0.4, 13, { n: 7, op: 0.85, semHalo: true });
     s += colunaFogo(AX, -700, AY - 260 * AS, 330, t, col);
@@ -1772,11 +1814,11 @@ const BLOCO_2 = (() => {
   }
   // (d) "o sacrifício, a lenha": o novilho e a lenha somem no fogo
   function scSacrificio(t) {
-    const T0 = T.sac2, tS = wl(21, 'sacrifício'), tL = wl(21, 'lenha');
+    const T0 = T.sac2, tS = wt(21, 'sacrifício'), tL = wt(21, 'lenha');
     const boi = clamp(0.3 + 0.7 * prog(t, tS - 0.15, tS + 0.85)), len = clamp(0.25 + 0.75 * prog(t, tL - 0.35, tL + 0.5));
     let s = carmelo(t, { tarde: 1, sangue: 0.8, sol: [-400, 800], mar: false, nuvens: false }) + escuro(0.35, '#2A1020');
     const AX = 960, AY = 1240, AS = 1.9;
-    s += glow(AX, 520, 1100, 0.8, 'b2Fogo') + fogueira(AX, AY - 210 * AS, 1100, 900, t, 17, { n: 9 });
+    s += fogueira(AX, AY - 210 * AS, 1100, 900, t, 17, { n: 9, halo: 1.3 });
     s += altarSenhor(AX, AY, AS, t, { agua: 0.5, brasa: 0.35 + 0.1 * prog(t, T0, T.ped), lenha: len, boi });
     s += fogueira(AX, AY - 210 * AS + 20, 980, lerp(250, 420, len), t + 0.7, 19, { n: 9, op: 0.85, semHalo: true });
     s += centelhas(AX, AY - 400, t, 46, 21, 1000, 1000) + fumaca(AX, 300, t, 8, 7, 900, 0.3);
@@ -1784,12 +1826,12 @@ const BLOCO_2 = (() => {
   }
   // (e) "e até as pedras do altar.": as pedras em brasa, a água da valeta some, e o fogo ruge sozinho (0,9 s)
   function scPedras(t) {
-    const T0 = T.ped, tP = wl(21, 'pedras'), b = clamp(0.35 + 0.65 * prog(t, tP - 0.4, tP + 0.7)), der = E.inOut(prog(t, fim(21) - 0.1, fim(21) + 0.9));
+    const T0 = T.ped, tP = wt(21, 'pedras'), b = clamp(0.35 + 0.65 * prog(t, tP - 0.4, tP + 0.7)), der = E.inOut(prog(t, fim(21) - 0.1, fim(21) + 0.9));
     const recua = E.inOut(prog(t, fim(21) - 0.3, T.est - 0.1));
     let s = carmelo(t, { tarde: 1, sangue: 0.85, sol: [-400, 800], mar: true, nuvens: false }) + escuro(0.3, '#2A1020');
     const AX = 1120, AY = 900, AS = 1.1;
     s += povoLonge(t, 1700, 2500, 680, 95, 10, '#2A1418');
-    s += glow(AX, 560, 1200, 0.75, 'b2Fogo') + fogueira(AX, AY - 210 * AS * (1 - 0.8 * der), lerp(760, 680, der), lerp(700, 640, der), t, 23, { n: 9 });
+    s += fogueira(AX, AY - 210 * AS * (1 - 0.8 * der), lerp(760, 680, der), lerp(700, 640, der), t, 23, { n: 9, halo: 1.4 });
     s += altarSenhor(AX, AY, AS, t, { agua: 1 - prog(t, T0, tP + 0.6), brasa: b, derrete: der, lenha: 1, boi: 1 });
     // a água da valeta vira vapor
     const vap = Math.sin(prog(t, T0 - 0.2, tP + 1.0) * PI);
@@ -1803,27 +1845,24 @@ const BLOCO_2 = (() => {
   }
 
   // ================================================================ 22. "Naquele dia, os profetas de Baal foram mortos." (sem violência: 1 Reis 18:40)
-  // (a) a estátua de Baal racha, tomba e se parte no chão
-  function scEstatua(t) {
-    const T0 = T.est, tR = T0 + 0.2, tT = wl(22, 'dia') - 0.05, tC = tT + 0.42;
-    const racha = E.out(prog(t, tR, tR + 0.3)), bal = t < tT ? Math.sin(prog(t, tR + 0.2, tT) * PI * 3) * 2.5 : 0;
-    const tomba = E.in(prog(t, tT, tC)), caiu = t >= tC, dc = t - tC;
+  // (a) o altar de Baal racha e desmorona: as pedras soltam, a lenha fria rola, a poeira sobe
+  function scAltarCai(t) {
+    const T0 = T.est, tR = T0 + 0.2, tT = wt(22, 'dia') - 0.05, tC = tT + 0.42, dc = t - tC;
+    const racha = E.out(prog(t, tR, tR + 0.3)), bal = t < tT ? Math.sin(prog(t, tR + 0.15, tT) * PI * 4) * 1.6 * prog(t, tR, tT) : 0;
     let s = carmelo(t, { tarde: 1, sangue: 1, sol: [1500, 640], mar: false, nuvens: false, hz: 660 });
-    s += altarBaal(560, 860, 1.0, t);
-    const EX = 1060, EY = 880, ES = 1.05;
-    if (!caiu) s += estatuaBaal(EX, EY, ES, { racha, rot: bal + tomba * 88 });
-    else {
-      // os pedaços: o corpo no chão, a cabeça de chifres rola, a clava quica
-      const rola = E.out(clamp(dc / 0.8));
-      let po = '';
-      for (let i = 0; i < 8; i++) po += puff(EX + 160 + i * 64, EY - 16 - dc * 50 - (i % 3) * 24, 40 + dc * 90 + i * 5, 0.5 * (1 - prog(t, tC, tC + 1.1)), t, i, '#C89A80');
-      s += po + estatuaBaal(EX, EY, ES, { racha: 1, quebrada: { rot: -3 * Math.sin(clamp(dc / 0.3) * PI), cab: [lerp(386, 660, rola), lerp(-96, -50, E.out(clamp(dc / 0.25))) - Math.abs(Math.sin(rola * PI * 2)) * 50 * (1 - rola), lerp(90, 330, rola)], clava: [lerp(440, 560, rola), -26 - Math.abs(Math.sin(rola * PI)) * 70 * (1 - rola), lerp(110, 90, rola)] } });
-      for (let i = 0; i < 4; i++) s += puff(EX + 200 + i * 120, EY + 10 - dc * 30, 30 + dc * 60, 0.35 * (1 - prog(t, tC, tC + 0.9)), t, i + 9, '#C89A80');
+    const AX = 960, AY = 900, AS = 1.18;
+    // poeira atrás, quando as pedras batem no chão
+    let po = '';
+    if (dc > 0) for (let i = 0; i < 10; i++) { const sd = i % 2 ? 1 : -1, k = (i >> 1) / 5; po += puff(AX + sd * (80 + dc * (260 + 320 * k)), AY - 30 - dc * (70 + 60 * k) - (i % 3) * 20, 50 + dc * 150 + i * 6, 0.55 * (1 - prog(t, tC, tC + 1.3)), t, i, '#C89A80'); }
+    s += po + altarBaalDesaba(AX, AY, AS, t, { racha, bal, tT, tC });
+    // poeira rasteira na frente e pedrinhas que voam
+    if (dc > 0) {
+      for (let i = 0; i < 6; i++) s += puff(AX - 450 + i * 180, AY + 20 - dc * 25, 36 + dc * 70, 0.4 * (1 - prog(t, tC, tC + 1.0)), t, i + 11, '#C89A80');
       const rr = rng(8);
-      for (let i = 0; i < 9; i++) { const vx = (rr() - 0.3) * 700, vy = -300 - rr() * 400, x = EX + 300 + vx * dc, y = EY - 40 + vy * dc + 1400 * dc * dc; if (y < EY + 20) s += `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(6 + rr() * 8)}" fill="#8F6226" ${stk(3)}/>`; }
+      for (let i = 0; i < 12; i++) { const vx = (rr() - 0.5) * 900, vy = -260 - rr() * 380, x = AX + vx * dc, y = AY - 60 + vy * dc + 1500 * dc * dc; if (y < AY + 24) s += `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(6 + rr() * 8)}" fill="#946A4C" ${stk(3)}/>`; }
     }
     const [sx, sy] = tremor(t, tC, 26, 0.5);
-    return O(V(s, lerp(1060, 1180, E.inOut(prog(t, T0, T.rio))), 520, lerp(1.0, 1.06, prog(t, T0, T.rio)), [sx, sy]), { vig: 1.2 });
+    return O(V(s, 960, lerp(640, 660, E.inOut(prog(t, T0, T.rio))), lerp(1.24, 1.12, E.inOut(prog(t, tT, T.rio))), [sx, sy]), { vig: 1.2 });
   }
   // (b) o riacho de Quisom ao entardecer, os mantos vermelhos largados na margem, corvos ao longe
   function scRiacho(t) {
@@ -1857,7 +1896,7 @@ const BLOCO_2 = (() => {
 
   // ================================================================ 23. "Acabe contou tudo a Jezabel." (1 Reis 19:1)
   function scAcabe(t) {
-    const T0 = T.aca, tC = wl(23, 'contou') - 0.1, tT = wl(23, 'tudo') - 0.05, tJ = wl(23, 'Jezabel') - 0.1;
+    const T0 = T.aca, tC = wt(23, 'contou') - 0.1, tT = wt(23, 'tudo') - 0.05, tJ = wt(23, 'Jezabel') - 0.1;
     let s = salaoW(t, { noite: true });
     // Acabe: mãos lá no alto, que descem num gesto de fogo caindo, e abrem
     const ergue = EZ.over(prog(t, T0 + 0.1, T0 + 0.35)), desce = E.in(prog(t, tC, tC + 0.28)), abre = EZ.over(prog(t, tT, tT + 0.25));
@@ -1880,8 +1919,8 @@ const BLOCO_2 = (() => {
   // (a) ela enrola o pergaminho, devagar, de perto
   function scEnrola(t) {
     const T0 = T.enr, en = E.inOut(prog(t, T0 + 0.25, T.men - 0.25));
-    let s = blur(salaoW(t, { noite: true, trono: false }), 7);
-    s += glow(1500, 300, 700, 0.35);
+    // o salão atrás dela, escurecido (sem desfoque, que custa caro num quadro inteiro)
+    let s = salaoW(t, { noite: true, trono: false }) + `<rect x="-600" y="-500" width="3120" height="2100" fill="#140A12" opacity="0.5"/>`;
     const S = 2.0, X = 960, Y = 380 + 398 * S, a = 1 - en, HY = -232, meia = ((120 + 200 * a) / 2 + 6) * 0.95 / S;
     const jz = fig({ x: X, y: Y, s: S, c: JEZ, t, crown: true, noShadow: true, bob: Math.sin(t * 2) * 2, tilt: 3,
       face: { liner: [1, 1], look: [0, 0.75], lid: lerp(0.45, 0.55, en), brow: [[0.7, 0], [0.7, 0]], curve: lerp(-0.1, 0.25, prog(t, T.men - 0.6, T.men)), smirk: prog(t, T.men - 0.6, T.men), blink: 0 },
@@ -1892,7 +1931,7 @@ const BLOCO_2 = (() => {
   }
   // (b) entrega o rolo ao mensageiro, que sai correndo; a câmera volta para ela
   function scMensageiro(t) {
-    const T0 = T.men, tE = wl(24, 'Elias') - 0.2, tSai = wl(24, 'Com') - 0.3, tR = wl(24, 'recado') - 0.3;
+    const T0 = T.men, tE = wt(24, 'Elias') - 0.2, tSai = wt(24, 'Com') - 0.3, tR = wt(24, 'recado') - 0.3;
     let s = salaoW(t, { noite: true });
     const da = EZ.over(prog(t, T0 + 0.05, tE + 0.1)), passa = E.inOut(prog(t, tE + 0.1, tE + 0.35)), recolhe = E.inOut(prog(t, tE + 0.35, tE + 0.75));
     const levanta = E.inOut(prog(t, tE + 0.35, tSai)), corre = prog(t, tSai, tSai + 0.9), corrend = corre > 0;
@@ -1934,16 +1973,16 @@ const BLOCO_2 = (() => {
     { a: T.eli, b: at(17), f: scEliasRosto, ref: null, cut: true, dark: true },
     { a: at(17), b: T.car, f: (t) => selo(t, at(17), 2), ref: null, cut: true, dark: true },
     { a: T.car, b: T.lad, f: scCarmeloLonge, ref: '1 Reis 18:20', cut: true },
-    { a: T.lad, b: T.com, f: scLados, ref: [[wl(18, 'Elias') - 0.55, '1 Reis 18:22']], cut: true, dark: (t) => t < wl(18, 'Elias') - 0.2 },
+    { a: T.lad, b: T.com, f: scLados, ref: [[wt(18, 'Elias') - 0.55, '1 Reis 18:22']], cut: true, dark: (t) => t < wt(18, 'Elias') - 0.2 },
     { a: T.com, b: T.cla, f: scCombinado, ref: '1 Reis 18:24', cut: true },
     { a: T.cla, b: T.nin, f: scClamor, ref: '1 Reis 18:26', cut: true, dark: true },
     { a: T.nin, b: T.ora, f: scNinguem, ref: null, cut: true, dark: true },
-    { a: T.ora, b: T.ceu, f: scOracao, ref: '1 Reis 18:38', cut: true },
+    { a: T.ora, b: T.ceu, f: scOracao, ref: '1 Reis 18:38', cut: true, dark: true },
     { a: T.ceu, b: T.eng, f: scCeu, ref: null, cut: true, dark: true },
     { a: T.eng, b: T.sac2, f: scEngole, ref: null, cut: true, dark: true },
     { a: T.sac2, b: T.ped, f: scSacrificio, ref: null, cut: true, dark: true },
     { a: T.ped, b: T.est, f: scPedras, ref: null, cut: true, dark: true },
-    { a: T.est, b: T.rio, f: scEstatua, ref: '1 Reis 18:40', cut: true, dark: true },
+    { a: T.est, b: T.rio, f: scAltarCai, ref: '1 Reis 18:40', cut: true, dark: true },
     { a: T.rio, b: T.aca, f: scRiacho, ref: null, cut: true, dark: true },
     { a: T.aca, b: T.enr, f: scAcabe, ref: '1 Reis 19:1', cut: true, dark: true },
     { a: T.enr, b: T.men, f: scEnrola, ref: null, cut: true, dark: true },
@@ -1951,21 +1990,21 @@ const BLOCO_2 = (() => {
   ];
   const som = [
     [at(10) + 0.35, 'carimbo', 0.9],
-    [T.sac, 'tocha', 0.45, 3.3], [wl(11, 'começa') - 0.15, 'whoosh2', 0.3], [T.per + 0.05, 'corrida', 0.6],
+    [T.sac, 'tocha', 0.45, 3.3], [wt(11, 'começa') - 0.15, 'whoosh2', 0.3], [T.per + 0.05, 'corrida', 0.6],
     [T.rua, 'brisa', 0.35, 4.3], [sub(12, 2)[0] - 0.3, 'whoosh2', 0.3],
-    [wl(13, 'Cem') - 0.05, 'tambor', 0.6], [T.cav, 'grilos', 0.3, 6.5], [T.oba + 0.1, 'passos_terra', 0.45], [wl(13, 'comida'), 'pano', 0.35], [wl(13, 'água') + 0.05, 'agua', 0.3],
-    [T.ban, 'multidao', 0.45, 5.6], [T.ban + 0.6, 'comer', 0.35], [wl(14, 'rainha') - 0.05, 'taca', 0.6],
-    [wl(15, 'Até') + 0.02, 'porta', 0.7], [wl(15, 'Até') + 0.02, 'vento_a', 0.5, 5.6], [wl(16, 'Elias') - 0.2, 'whoosh2', 0.35],
+    [wt(13, 'Cem') - 0.05, 'tambor', 0.6], [T.cav, 'grilos', 0.3, 6.5], [T.oba + 0.1, 'passos_terra', 0.45], [wt(13, 'comida'), 'pano', 0.35], [wt(13, 'água') + 0.05, 'agua', 0.3],
+    [T.ban, 'multidao', 0.45, 5.6], [T.ban + 0.6, 'comer', 0.35], [wt(14, 'rainha') - 0.05, 'taca', 0.6],
+    [wt(15, 'Até') + 0.02, 'porta', 0.7], [wt(15, 'Até') + 0.02, 'vento_a', 0.5, 5.6], [wt(16, 'Elias') - 0.2, 'whoosh2', 0.35],
     [at(17) + 0.35, 'carimbo', 0.9],
-    [T.car, 'vento_a', 0.4, 6.7], [T.lad, 'multidao', 0.35, 3.6], [wl(18, 'Elias') - 0.5, 'whoosh2', 0.4],
+    [T.car, 'vento_a', 0.4, 6.7], [T.lad, 'multidao', 0.35, 3.6], [wt(18, 'Elias') - 0.5, 'whoosh2', 0.4],
     [T.cla + 0.15, 'clamor', 0.65, 3.8], [T.cla + 0.25, 'tambor', 0.45],
     [T.nin + 0.15, 'corvos', 0.5], [T.nin, 'vento_a', 0.3, 1.6],
     [T.ora, 'brisa', 0.3, 1.8], [T.ceu, 'ceu_abre', 0.75], [T.ceu + 0.4, 'riser', 0.6], [FOGO, 'fogo_cai', 1.0], [FOGO, 'trovao', 0.8], [FOGO + 0.1, 'fogo', 0.75, 6.6],
-    [wl(21, 'sacrifício'), 'brasas', 0.5], [wl(21, 'pedras') - 0.1, 'pedras', 0.45],
-    [T.est + 0.2, 'pedras', 0.4], [wl(22, 'dia') + 0.37, 'baque', 0.85], [wl(22, 'dia') + 0.4, 'pedras', 0.7],
+    [wt(21, 'sacrifício'), 'brasas', 0.5], [wt(21, 'pedras') - 0.1, 'pedras', 0.45],
+    [T.est + 0.2, 'pedras', 0.4], [wt(22, 'dia') + 0.37, 'baque', 0.85], [wt(22, 'dia') + 0.4, 'pedras', 0.7],
     [T.rio, 'agua', 0.4, 2.1], [T.rio + 0.4, 'corvos', 0.35],
     [T.aca, 'passos_b', 0.4],
-    [T.enr + 0.25, 'pergaminho', 0.6], [wl(24, 'Elias') - 0.05, 'pergaminho', 0.35], [wl(24, 'Com') - 0.3, 'corrida', 0.55],
+    [T.enr + 0.25, 'pergaminho', 0.6], [wt(24, 'Elias') - 0.05, 'pergaminho', 0.35], [wt(24, 'Com') - 0.3, 'corrida', 0.55],
   ];
   return { cenas, som };
 })();
@@ -1975,14 +2014,6 @@ const BLOCO_2 = (() => {
 // Bloco 3: o recado, o deserto e a vinha (frases 25 a 40; de LIMITES[2] a LIMITES[3]).
 // 1 Reis 19:2-6 (a ameaça, a fuga, a giesta, o anjo) e 1 Reis 21:1-4 (a vinha de Nabote, a oferta, a recusa, o rei emburrado).
 const BLOCO_3 = (() => {
-  // O wt do comum.js chama o wordTime, que lê CHUNKS, e CHUNKS só existe depois que o scenes.js carrega: aqui os
-  // tempos são calculados na hora em que o bloco carrega, então o tempo da palavra sai direto do SEGS (o 5º item é
-  // o início de cada palavra, o mesmo que o wordTime usa).
-  const wt = (i, w, d = 0) => {
-    const ws = SEGS[i][2].replace(/^!/, '').replace(/\*/g, '').split('|').flatMap((p) => p.trim().split(/\s+/));
-    const k = ws.findIndex((x) => x.replace(/[^\p{L}]/gu, '').toLowerCase() === w.toLowerCase());
-    return (k >= 0 && SEGS[i][4] && SEGS[i][4].length === ws.length ? SEGS[i][4][k] - 0.04 : SEGS[i][0]) + d;
-  };
   // ---------------------------------------------------------------- tempos (cortes no ritmo da fala)
   const T = {
     a25: LIMITES[2], c25: sub(25, 2)[0] - 0.12, v25: sub(25, 4)[0] - 0.15,
@@ -2030,7 +2061,8 @@ const BLOCO_3 = (() => {
     return `<radialGradient id="${id}" gradientUnits="userSpaceOnUse" cx="${f1(x)}" cy="${f1(y)}" r="${f1(r)}"><stop offset="${r0}" stop-color="${cor}" stop-opacity="0"/><stop offset="1" stop-color="${cor}" stop-opacity="${op}"/></radialGradient><rect x="-3000" y="-3000" width="8000" height="7000" fill="url(#${id})"/>`;
   }
   const brilho = (x, y, r, op, id = 'jzGlow') => (op > 0.01 ? `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r)}" fill="url(#${id})" opacity="${r3(op)}"/>` : '');
-  const borra = (inner, n = 7) => `<g filter="url(#jzBlur${n})">${inner}</g>`;
+  // desfoque com a região do filtro presa ao quadro (o fundo desenha muito além da tela e o desfoque custa pela área)
+  const borra = (inner, n = 7, R = [-260, -260, 2440, 1600]) => { const id = 'b3b' + (UID++); return `<filter id="${id}" filterUnits="userSpaceOnUse" x="${R[0]}" y="${R[1]}" width="${R[2]}" height="${R[3]}"><feGaussianBlur stdDeviation="${n}"/></filter><g filter="url(#${id})">${inner}</g>`; };
   // um ponto do boneco (coordenadas dele) na tela, para o boneco girado (figGira) e para o de pé
   const giraPt = (o, rot, px, py, gx, gy, kx = 1, ky = 1) => { const s = o.s || 1, a = rot * PI / 180, lx = gx * s * kx, ly = (190 * s + gy * s) * ky; return [px + lx * Math.cos(a) - ly * Math.sin(a), py + lx * Math.sin(a) + ly * Math.cos(a)]; };
   const local = (x, y, s, lean, X, Y) => { const a = -(lean || 0) * PI / 180, dx = X - x, dy = Y - y; return [(dx * Math.cos(a) - dy * Math.sin(a)) / s, (dx * Math.sin(a) + dy * Math.cos(a)) / s]; };
@@ -2131,8 +2163,9 @@ const BLOCO_3 = (() => {
   const lamp = (x, y, s, t, ap = 0) => lamparina(x, y, s, t, ap);
 
   // ================================================================ 25. "Que os deuses me castiguem..."
-  function fundoNoite(t, k = 1.5, cy = 420) {
-    return borra(`<g transform="translate(960 ${cy}) scale(${k}) translate(-960 ${-cy})">${salaoW(t, { noite: true, trono: false })}</g>`) + tela('#1A0610', 0.4);
+  function fundoNoite(t, k = 1.5, cy = 420, junto = '') {
+    // o salão desfocado; junto: o que vai desfocado com ele (a lamparina da frente), num desfoque só
+    return borra(`<g transform="translate(960 ${cy}) scale(${k}) translate(-960 ${-cy})">${salaoW(t, { noite: true, trono: false })}</g>` + tela('#1A0610', 0.4) + junto);
   }
   // close de Jezabel com a luz vermelha da lamparina de lado. fase 0: começo da frase; fase 1: o fim ("com a deles")
   function scJez(t, fase) {
@@ -2158,8 +2191,7 @@ const BLOCO_3 = (() => {
     const jz = fig({ x: X, y: Y, s: S, c: JEZ, crown: true, noShadow: true, t, hy, tilt, bob: Math.sin(t * 2.1) * 2.5,
       face: { liner: [1, 1], lid, smirk, curve, open: boca, mw: 28, look, brow, blink: boca > 0.05 ? 0 : piscar(t, 1.4), ear: Math.sin(t * 5) * 4, glint: 0.3 + 0.3 * Math.sin(t * 2.3) },
       armL: { to: [-104, -140] }, armR });
-    let s = fundoNoite(t);
-    s += borra(lamp(330, 1040, 2.4, t), 7);
+    let s = fundoNoite(t, 1.5, 420, lamp(330, 1040, 2.4, t));
     s += jz.tras + jz.corpo + jz.bracoL + jz.ombros + jz.cabeca + jz.bracoR;
     s += luzLado(250, 1750, '#FF3A1E', 0.34, '#08030A', 0.62);
     const z = fase === 0 ? kf(t, [[T.a25, 1.0], [tC - 0.14, 1.025, EZ.lin], [tC + 0.1, 1.06, E.out], [T.c25, 1.08, EZ.lin]]) : kf(t, [[T.v25, 1.1], [T.a26, 1.16, EZ.lin]]);
@@ -2309,7 +2341,7 @@ const BLOCO_3 = (() => {
     // o altar de Baal atrás deles
     s += `<rect x="120" y="560" width="300" height="140" rx="14" fill="#A89C88" ${stk(6)}/>` + [0, 1, 2].map((i) => `<rect x="${150 + i * 90}" y="530" width="70" height="40" rx="10" fill="#B9AE9A" ${stk(5)}/>`).join('');
     s += `<g transform="translate(${f1(70 * av)} 0)">` + multidao(t, { x0: -700, x1: 1150, y0: 700, y1: 960, fileiras: 4, n: 15, s0: 0.34, s1: 0.78, c: BAALITA, seed: 33, pula: 14 + 10 * av, olhar: 0.8,
-      bracos: (i, tt) => clamp(0.45 + 0.35 * Math.sin(tt * 6 + i) + 0.6 * av), boca: (i, tt) => 0.4 + 0.5 * Math.abs(Math.sin(tt * 7 + i * 1.3)) }) + `</g>`;
+      bracos: (i, tt) => clamp(0.55 + 0.35 * Math.sin(tt * 6 + i) - 0.55 * av), boca: (i, tt) => 0.4 + 0.5 * Math.abs(Math.sin(tt * 7 + i * 1.3)) }) + `</g>`;
     // Elias sozinho, firme: não recua um passo; o vento da multidão mexe a capa
     const firme = E.out(prog(t, tE - 0.2, tE + 0.3));
     s += fig({ x: 1700, y: 950, s: 0.96, c: ELM, t, lean: -1 + 3 * firme, cloakWind: 0.08 + 0.22 * av + 0.04 * Math.sin(t * 9), hy: -4 * firme, tilt: -3 * firme,
@@ -2482,7 +2514,7 @@ const BLOCO_3 = (() => {
     const jz = fig({ x: X, y: Y, s: S, c: JEZ, crown: true, noShadow: true, t, hy: 0, tilt: lerp(4, -3, baixa), bob: Math.sin(t * 2) * 2,
       face: { liner: [1, 1], look: [lerp(0.75, 0.15, baixa), lerp(-0.1, 0.05, baixa)], lid: lerp(0.3, 0.5, baixa), smirk: 1, curve: 0.45, brow: [[0.3, 0.2], [-0.35, 0.65]], blink: piscar(t, 0.8), glint: 0.4 },
       armL: { to: [-104, -140] }, armR: { to: mao, hand: 'open', prop: (x, y) => anelSelo(x + 6, y - 40, 0.9, gira) + estrela(x + 18, y - 92, 28, gl) } });
-    let s = fundoNoite(t, 1.4) + borra(lamp(1480, 1020, 2.0, t)) + brilho(1600, 700, 600, 0.5);
+    let s = fundoNoite(t, 1.4, 420, lamp(1480, 1020, 2.0, t)) + brilho(1600, 700, 600, 0.5);
     s += jz.tras + jz.corpo + jz.bracoL + jz.ombros + jz.cabeca + jz.bracoR;
     s += luzLado(-100, 1900, '#08030A', 0.55, '#FF8A3A', 0.18);
     return out(olha(s, 900, 500, 1.0 + 0.06 * prog(t, t0, T.b33)), { vig: 1.3 });
@@ -2497,7 +2529,7 @@ const BLOCO_3 = (() => {
   }
   function scCera(t) {
     const t0 = T.b33, tS = wt(33, 'selo') + 0.02, tO = wt(33, 'rei');
-    let s = `<rect x="-600" y="-500" width="3120" height="2100" fill="#2A1C16"/>` + borra(lamp(1560, 520, 2.2, t), 16) + brilho(1600, 400, 700, 0.55);
+    let s = `<rect x="-600" y="-500" width="3120" height="2100" fill="#2A1C16"/>` + borra(lamp(1560, 520, 2.2, t), 16, [1000, -100, 1200, 900]) + brilho(1600, 400, 700, 0.55);
     // a mesa e o pergaminho, de lado (em perspectiva)
     s += `<path d="M -600 620 L 2520 620 L 2520 1600 L -600 1600 Z" fill="#5A3E2C" ${stk(7)}/>` + [0, 1, 2, 3].map((i) => `<path d="M -600 ${700 + i * 110} C 400 ${690 + i * 110} 1400 ${720 + i * 110} 2520 ${700 + i * 110}" stroke="#4A3222" stroke-width="6" fill="none" opacity="0.6"/>`).join('');
     s += `<path d="M 300 700 L 1620 690 L 1760 960 L 160 980 Z" fill="#EADBB8" ${stk(7)}/>`;
@@ -2679,11 +2711,13 @@ const BLOCO_3 = (() => {
     let s = q.fundo + portaVao(140, 920, 230, 520);
     const anda = E.inOut(prog(t, t0 + 0.15, T.b40 - 0.15)), x = lerp(255, 860, anda), ph = (t - t0) * 9.5, pisa = Math.abs(Math.sin(ph));
     const [sx, sy] = tremor(t, tB, 9, 0.25);
-    s += fig({ x, y: 930, s: 0.95, c: ACABE, t, walk: anda > 0 && anda < 1 ? ph : null, bob: -pisa * 10 + 8, squash: 0.05 * (1 - pisa) * (anda < 1 ? 1 : 0), lean: anda < 1 ? 3 : 0, tilt: Math.sin(ph) * 3,
+    const ac = fig({ x, y: 930, s: 0.95, c: ACABE, t, walk: anda > 0 && anda < 1 ? ph : null, bob: -pisa * 10 + 8, squash: 0.05 * (1 - pisa) * (anda < 1 ? 1 : 0), lean: anda < 1 ? 3 : 0, tilt: Math.sin(ph) * 3,
       face: { look: [0.7, 0.1], lid: 0.3, curve: -0.7, mw: 20, brow: [[0.9, 0], [0.9, 0]], blink: piscar(t, 1.7), crownRot: -10 + Math.sin(ph) * 5 },
       armL: { to: [-118, -132 + pisa * 8], hand: 'fist' }, armR: { to: [118, -132 + pisa * 8], hand: 'fist' } }).tudo;
     // enquanto está no vão, a folha da porta passa na frente dele; depois, ele passa na frente da cama
-    s = x < 420 ? s.replace('<!--A-->', '') : s;
+    const folha = portaFolha(140, 920, 230, 520, abre);
+    const aparece = t > tA + 0.08;                                      // só depois que a porta começa a abrir
+    s += x < 420 ? (aparece ? ac : '') + folha + q.frente : folha + q.frente + ac;
     return out(olha(s, lerp(700, 900, anda), 560, 1.1 + 0.03 * prog(t, t0, T.b40), sx, sy), { vig: 0.95 });
   }
   // a cama: perto = 0 (plano aberto: joga-se, quica, vira de costas; o criado traz a bandeja) ou 1 (de perto: empurra a bandeja)
@@ -2766,7 +2800,7 @@ const BLOCO_3 = (() => {
     { a: T.a33, b: T.b33, f: scAnel, ref: null, cut: true, dark: true },
     { a: T.b33, b: T.a34, f: scCera, ref: null, cut: true, dark: true },
     { a: T.a34, b: T.a35, f: (t) => selo(t, at(34), 3), ref: null, cut: true, dark: true },
-    { a: T.a35, b: T.b35, f: scVinha, ref: '1 Reis 21:1', cut: true, dark: (t) => t > wt(35, 'vinha') - 0.6 },
+    { a: T.a35, b: T.b35, f: scVinha, ref: '1 Reis 21:1', cut: true, dark: (t) => t > T.a35 + 1.4 },
     { a: T.b35, b: T.a36, f: scUvas, ref: null, cut: true, dark: true },
     { a: T.a36, b: T.a37, f: scNabote, ref: null, cut: true, dark: true },
     { a: T.a37, b: T.b37, f: scHorta, ref: '1 Reis 21:2', cut: true },
@@ -2823,14 +2857,6 @@ const BLOCO_4 = (() => {
   // o portão da cidade, a mesa das cartas e as mãos de perto (closes do anel, do dedo e do selo).
 
   // ---------------------------------------------------------------- atalhos
-  // wt local: o wt do comum.js chama o wordTime, que depende do CHUNKS, e o CHUNKS só existe depois que o scenes.js
-  // carrega (index.html); aqui a linha do tempo e a lista de sons usam o wt na carga. Mesmo resultado, lido do SEGS.
-  const wt = (i, w, d = 0) => {
-    const ws = SEGS[i][2].replace(/\|/g, ' ').split(/\s+/).filter(Boolean);
-    const k = ws.findIndex((x) => x.replace(/[^\p{L}]/gu, '').toLowerCase() === w.toLowerCase());
-    if (k < 0) throw new Error(`bloco 4: palavra "${w}" não está na frase ${i}`);
-    return (SEGS[i][4] ? SEGS[i][4][k] - 0.04 : wordTime(i, w)) + d;
-  };
   // V: põe o ponto (x, y) do mundo no centro do quadro, com zoom z (o mundo dos cenários vai de x -500 a 2420)
   const V = (svg, x, y, z, tx = 0, ty = 0) => cam(`<g transform="translate(${f1(960 - x)} ${f1(540 - y)})">${svg}</g>`, 960, 540, z, tx, ty);
   const resp = (t, k = 0, a = 2) => Math.sin(t * 2.2 + k) * a;
@@ -2842,7 +2868,9 @@ const BLOCO_4 = (() => {
     const id = 'b4l' + (UID++);
     return `<radialGradient id="${id}" gradientUnits="userSpaceOnUse" cx="${f1(x)}" cy="${f1(y)}" r="${r}"><stop offset="${o0}" stop-color="${c}" stop-opacity="0"/><stop offset="1" stop-color="${c}" stop-opacity="${op}"/></radialGradient><rect ${BIG} fill="url(#${id})"/>`;
   }
-  const flash = (op) => veu(op, '#FFF8E8');
+  // desfoque com a região do filtro presa ao que a câmera mostra (R = [x, y, largura, altura] no mundo): o jzBlur* sobre
+  // um fundo que desenha muito além da tela pesa no render (aviso do bloco 3)
+  const borra = (inner, n = 7, R = [-100, -100, 2120, 1280]) => { const id = 'b4b' + (UID++); return `<filter id="${id}" filterUnits="userSpaceOnUse" x="${R[0]}" y="${R[1]}" width="${R[2]}" height="${R[3]}"><feGaussianBlur stdDeviation="${n}"/></filter><g filter="url(#${id})">${inner}</g>`; };
   const QUAD = { L: [-122, -150], R: [122, -150] };   // mãos na cintura
   const bocaQ = (t, i, w) => falaEntre(t, wt(i, w) - 0.05, fim(i));   // a boca só na parte entre aspas
 
@@ -2908,22 +2936,39 @@ const BLOCO_4 = (() => {
     return OP(op, `<path d="${d}" fill="none" stroke="#CFE0FF" stroke-width="22" opacity="0.35" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="round"/>`);
   }
   // sombra de cão (silhueta escura, translúcida)
-  const sombraCao = (o, op = 0.42) => `<g filter="url(#jzSil)" opacity="${r3(op)}">${cao(o)}</g>`;
+  const sombraCao = (o, op = 0.42) => `<g transform="translate(${f1(o.x)} ${f1(o.y)}) scale(1.3 0.8) translate(${f1(-o.x)} ${f1(-o.y)})"><g filter="url(#jzSil)" opacity="${r3(op)}">${cao(o)}</g></g>`;
 
   // ---------------------------------------------------------------- o quarto do rei
-  // Cópia do quartoW (comum.js), com a porta à esquerda e o cobertor separado (para ser puxado).
-  // o: noite, bandeja (0 a 1), porta (0 fechada a 1 aberta), cob { dx, dy, rot, sx, sy }. Devolve { fundo, cob, pe }.
-  function porta4(ab, noite) {
-    const x0 = 130, x1 = 370, top = 330, base = 780, w = x1 - x0, sp = top + w / 2;
-    const arcoP = `M ${x0} ${base} L ${x0} ${sp} A ${w / 2} ${w / 2} 0 0 1 ${x1} ${sp} L ${x1} ${base} Z`;
-    let s = `<path d="M ${x0 - 28} ${base} L ${x0 - 28} ${sp} A ${w / 2 + 28} ${w / 2 + 28} 0 0 1 ${x1 + 28} ${sp} L ${x1 + 28} ${base} Z" fill="#8A6642" ${stk(7)}/>`;
-    s += `<path d="${arcoP}" fill="${noite ? '#140E14' : '#3A2228'}" ${stk(6)}/>`;
-    if (ab > 0.01) s += OP(ab, `<path d="${arcoP}" fill="${noite ? '#4A3440' : '#F1C98A'}"/><path d="M ${x0 + 10} ${sp} L ${x1 - 10} ${sp} L ${x1 - 10} ${base} L ${x0 + 10} ${base} Z" fill="url(#jzGlowW)" opacity="0.5"/><path d="M ${x0} ${base} L ${x1} ${base} L ${x1 + 300} 1480 L ${x0 - 100} 1480 Z" fill="url(#jzBeam)" opacity="0.8"/>`);
-    const c = Math.cos(ab * PI * 0.47), sn = Math.sin(ab * PI * 0.47);
-    const leaf = `<path d="${arcoP}" fill="#6B4A33" ${stk(6)}/>` + [1, 2, 3].map((i) => `<line x1="${x0 + (i * w) / 4}" y1="${top + 34}" x2="${x0 + (i * w) / 4}" y2="${base - 4}" stroke="#4E3524" stroke-width="5"/>`).join('') + `<circle cx="${x1 - 36}" cy="${base - 240}" r="13" fill="none" stroke="#E4B750" stroke-width="6"/>`;
-    s += `<g transform="translate(${x0} ${base}) scale(${r3(Math.max(0.05, c))} ${r3(1 + 0.05 * sn)}) translate(${-x0} ${-base})">${leaf}</g>`;
-    return s;
+  // Continuidade com o bloco 3 (cenas/3.js), que termina com Acabe deitado de costas na cama, a coroa torta, e o criado
+  // com a bandeja à direita, enquadrado em (1080, 640) com zoom 1,46. Daqui são cópias dele: a porta (portaVao e
+  // portaFolha, base em y 920), ACABE_COSTAS, deita (o boneco deitado mais fino), nuca (cabeça de costas), giraPt e local.
+  const ACABE_COSTAS = { ...ACABE, beard: false, costume: null, sash: '#E4B750' };
+  const giraPt = (o, rot, px, py, gx, gy, kx = 1, ky = 1) => { const s = o.s || 1, a = rot * PI / 180, lx = gx * s * kx, ly = (190 * s + gy * s) * ky; return [px + lx * Math.cos(a) - ly * Math.sin(a), py + lx * Math.sin(a) + ly * Math.cos(a)]; };
+  const local = (x, y, s, lean, X, Y) => { const a = -(lean || 0) * PI / 180, dx = X - x, dy = Y - y; return [(dx * Math.cos(a) - dy * Math.sin(a)) / s, (dx * Math.sin(a) + dy * Math.cos(a)) / s]; };
+  function deita(o, rot, px, py, kx = 1, ky = 1, extra = '') {
+    const s = o.s || 1, L = fig({ ...o, x: 0, y: 190 * s, noShadow: true });
+    const fino = (x) => (x ? `<g transform="scale(${r3(kx)} ${r3(ky)})">${x}</g>` : '');
+    const gira = (x) => (x ? `<g transform="translate(${f1(px)} ${f1(py)}) rotate(${f1(rot)})">${x}</g>` : '');
+    const ex = extra ? fino(`<g transform="translate(0 ${f1(190 * s)}) scale(${r3(s)})">${extra}</g>`) : '';
+    const R = { tras: gira(fino(L.tras)), pes: gira(fino(L.pes)), corpo: gira(fino(L.corpo)), ombros: gira(fino(L.ombros)), bracoL: gira(fino(L.bracoL)), bracoR: gira(fino(L.bracoR)), cabeca: gira(L.cabeca), extra: gira(ex) };
+    const bk = (a) => a && a.back, fr = (a) => a && a.front;
+    R.tudo = R.tras + (bk(o.armL) ? R.bracoL : '') + (bk(o.armR) ? R.bracoR : '') + R.pes + R.corpo + (!bk(o.armL) && !fr(o.armL) ? R.bracoL : '') + (!bk(o.armR) && !fr(o.armR) ? R.bracoR : '') + R.ombros + R.cabeca + R.extra + (fr(o.armL) ? R.bracoL : '') + (fr(o.armR) ? R.bracoR : '');
+    return R;
   }
+  function nuca(c, glint = 0, crownRot = 0) {
+    let g = `<circle r="101" fill="${c.hair}" ${stk(6.5)}/><path d="M -70 -60 Q -20 -96 40 -84" fill="none" stroke="${shade(c.hair, 1.6)}" stroke-width="7" stroke-linecap="round" opacity="0.5"/>`;
+    g += [-1, 1].map((sx) => `<path d="M ${sx * 96} -10 q ${sx * 22} 14 ${sx * 2} 40" fill="${c.skin}" ${stk(5)}/>`).join('');
+    g += `<g transform="translate(0 -90) rotate(${f1(crownRot)})">${crownSvg(c.gems, glint)}</g>`;
+    return g;
+  }
+  function portaVao(x, y, w, h) { return `<path d="M ${x} ${y} L ${x} ${y - h + w / 2} A ${w / 2} ${w / 2} 0 0 1 ${x + w} ${y - h + w / 2} L ${x + w} ${y} Z" fill="#2A1A16" ${stk(7)}/>`; }
+  function portaFolha(x, y, w, h, abre) {
+    const k = Math.cos(abre * PI * 0.48);
+    return `<g transform="translate(${x} 0) scale(${r3(Math.max(0.04, k))} 1) translate(${-x} 0)"><path d="M ${x} ${y} L ${x} ${y - h + w / 2} A ${w / 2} ${w / 2} 0 0 1 ${x + w} ${y - h + w / 2} L ${x + w} ${y} Z" fill="#8A6642" ${stk(6)}/>` + [0.25, 0.5, 0.75].map((u) => `<line x1="${f1(x + w * u)}" y1="${f1(y - h + 40)}" x2="${f1(x + w * u)}" y2="${y}" stroke="#6B4A33" stroke-width="5"/>`).join('') + `<circle cx="${x + w - 30}" cy="${y - h / 2}" r="10" fill="url(#jzGold)" ${stk(4)}/></g>`;
+  }
+  // a luz do corredor no vão aberto (só neste bloco: é por ali que ela entra)
+  const portaLuz = (ab) => OP(ab, `<path d="M 140 920 L 140 515 A 115 115 0 0 1 370 515 L 370 920 Z" fill="#F1C98A"/><circle cx="255" cy="660" r="200" fill="url(#jzGlowW)" opacity="0.6"/><path d="M 140 920 L 370 920 L 660 1480 L 30 1480 Z" fill="url(#jzBeam)" opacity="0.8"/>`);
+  // Cópia do quartoW (comum.js) com o cobertor separado, para ser puxado. o: noite, cob { dx, dy, rot, sx, sy }
   function quarto4(t, o = {}) {
     const parede = o.noite ? '#4A3040' : '#7E5A5E';
     let f = rect(-500, -400, 2920, 1900, parede) + rect(-500, -400, 2920, 260, shade(parede, 0.8)) + rect(-500, -144, 2920, 22, 'url(#jzGold)', stk(4));
@@ -2933,117 +2978,147 @@ const BLOCO_4 = (() => {
     f += cortina(1530, 180, 130, 600, t, '#8E2F45') + cortina(1780, 180, 130, 600, t + 2, '#8E2F45', -1);
     f += rect(-500, 780, 2920, 700, '#5A3A30') + `<line x1="-500" y1="780" x2="2420" y2="780" ${stk(7)}/>`;
     for (let i = -6; i <= 8; i++) f += `<line x1="${960 + i * 200}" y1="780" x2="${960 + i * 520}" y2="1480" stroke="#3A241E" stroke-width="4" opacity="0.6"/>`;
-    f += porta4(o.porta || 0, o.noite);
     f += `<rect x="500" y="60" width="40" height="760" fill="#6B4A33" ${stk(6)}/><rect x="1380" y="60" width="40" height="760" fill="#6B4A33" ${stk(6)}/><path d="M 470 40 L 1450 40 L 1450 120 Q 960 190 470 120 Z" fill="#4B3A6B" ${stk(6)}/><path d="M 470 120 Q 960 190 1450 120" fill="none" stroke="#E4B750" stroke-width="10"/>`;
     f += `<path d="M 540 700 L 540 360 Q 560 320 600 320 L 760 320 Q 800 320 800 360 L 800 700 Z" fill="#8A6642" ${stk(7)}/><circle cx="670" cy="420" r="34" fill="url(#jzGold)" ${stk(5)}/>`;
     f += `<rect x="560" y="640" width="840" height="80" rx="30" fill="#EDE4D2" ${stk(6)}/><path d="M 600 610 Q 590 560 650 556 L 770 556 Q 820 560 810 612 Q 760 640 700 636 Q 630 640 600 610 Z" fill="#F6F1E4" ${stk(6)}/>`;
     const cb = o.cob || {};
     const cob = `<g transform="translate(${f1(1115 + (cb.dx || 0))} ${f1(706 + (cb.dy || 0))}) rotate(${f1(cb.rot || 0)}) scale(${r3(cb.sx || 1)} ${r3(cb.sy || 1)}) translate(-1115 -706)"><path d="M 820 652 L 1400 652 L 1410 760 L 830 760 Z" fill="#4B3A6B" ${stk(6)}/><path d="M 840 690 L 1396 690" stroke="#E4B750" stroke-width="9"/></g>`;
-    let pe = `<rect x="520" y="720" width="900" height="70" rx="10" fill="#6B4A33" ${stk(7)}/><rect x="540" y="790" width="40" height="70" fill="#6B4A33" ${stk(6)}/><rect x="1360" y="790" width="40" height="70" fill="#6B4A33" ${stk(6)}/>`;
-    if (o.bandeja != null) {
-      const bx = 1520 + o.bandeja * 60, by = 860;
-      pe += `<rect x="1460" y="790" width="240" height="24" rx="6" fill="#8A6642" ${stk(6)}/><rect x="1480" y="814" width="22" height="120" fill="#6B4A33" ${stk(5)}/><rect x="1658" y="814" width="22" height="120" fill="#6B4A33" ${stk(5)}/>`;
-      pe += G(bx, by - 74, 1, `<ellipse cx="0" cy="0" rx="90" ry="18" fill="url(#jzBronze)" ${stk(5)}/>` + paoSvg(-34, -10, 0.8) + `<circle cx="20" cy="-14" r="14" fill="#6B4A7A" ${stk(3)}/><circle cx="36" cy="-10" r="12" fill="#6B4A7A" ${stk(3)}/><circle cx="28" cy="-26" r="12" fill="#6B4A7A" ${stk(3)}/>` + tacaSvg(60, 0, 0.7), o.bandeja * 8);
-    }
-    return { fundo: f, cob, pe };
+    const pe = `<rect x="520" y="720" width="900" height="70" rx="10" fill="#6B4A33" ${stk(7)}/><rect x="540" y="790" width="40" height="70" fill="#6B4A33" ${stk(6)}/><rect x="1360" y="790" width="40" height="70" fill="#6B4A33" ${stk(6)}/>`;
+    return { fundo: f + portaVao(140, 920, 230, 520), cob, pe };
   }
-  // Acabe na cama: deitado (senta 0) ou sentado (senta 1), girando na cintura, que fica em (960, 640)
-  const AQ = { px: 960, py: 640, s: 0.8 };
-  const acabeCama = (t, o = {}) => figGira({ s: o.s || AQ.s, c: ACABE, t, face: o.face, armL: o.armL, armR: o.armR, hy: o.hy, hx: o.hx, tilt: o.tilt, squash: o.squash, bob: o.bob }, lerp(-90, 0, o.senta || 0), AQ.px + (o.dx || 0), AQ.py + (o.dy || 0));
-  const JQ = { x: 560, y: 880, s: 0.95 };   // Jezabel ao lado da cabeceira
-  // o cobertor puxado em "Levante-se" (frase 42): sobe na mão dela e cai no chão, atrás dela
+  // Acabe na cama (cintura em (952, 612), como no bloco 3). o: senta (0 deitado a 1 sentado), vira (0 de costas a 1 de
+  // frente; troca no meio, com o corpo achatando, como no bloco 3), face, armL, armR (de frente), hy, tilt, squash.
+  // Devolve { corpo, cima, L, oo, rot, px, py, kx, ky }: cima é o braço que passa por cima do cobertor quando está de costas.
+  const AS = 0.86, AWX = 952, AWY = 612;
+  function acabeCama(t, o = {}) {
+    const sen = o.senta || 0, vira = o.vira ?? 1, costas = vira < 0.5;
+    const rot = lerp(-90, 0, sen), kx = lerp(0.64, 1, sen), ky = lerp(1.06, 1, sen);
+    const px = AWX, py = AWY + Math.sin(t * 3) * 2 * (1 - sen);
+    const oo = { s: AS, c: costas ? ACABE_COSTAS : ACABE, t, crown: !costas, face: { crownRot: 14, ...(o.face || {}) }, hy: o.hy, tilt: o.tilt, squash: o.squash,
+      armL: costas ? { to: [-60, -226], hand: 'open', front: true } : o.armL || { to: [40, -236], hand: 'mitt', front: true }, armR: costas ? { to: [96, -140], hand: 'mitt' } : o.armR || { to: [-36, -226], hand: 'mitt', front: true } };
+    const L = deita(oo, rot, px, py, kx, ky);
+    let corpo = L.tudo, cima = '';
+    if (costas) {
+      const hc = giraPt(oo, 0, 0, 0, 0, -398);
+      corpo = L.tras + L.pes + L.corpo + L.bracoR + L.ombros + L.cabeca + `<g transform="translate(${f1(px)} ${f1(py)}) rotate(${f1(rot)})">${G(hc[0], hc[1], AS, nuca(ACABE, 0.3, 14))}</g>`;
+      cima = L.bracoL;
+    }
+    const ach = vira > 0 && vira < 1 ? 1 - 0.92 * Math.sin(vira * PI) : 1;
+    const achata = (x) => (ach > 0.999 || !x ? x : `<g transform="translate(0 ${f1(py)}) scale(1 ${r3(ach)}) translate(0 ${f1(-py)})">${x}</g>`);
+    return { corpo: achata(corpo), cima: achata(cima), L, oo, rot, px, py, kx, ky };
+  }
+  // o criado com a bandeja, de pé à direita (a pose em que o bloco 3 o deixa). o: dx, lean, hy, bdx, bdy, face, walk
+  function criado(t, o = {}) {
+    const SX = 1340 + (o.dx || 0), SY = 960, lean = o.lean ?? 4, bx = 1162 + (o.dx || 0) + (o.bdx || 0), by = 708 + (o.bdy || 0);
+    const [hlx, hly] = local(SX, SY, 0.9, lean, bx - 84, by + 24), [hrx, hry] = local(SX, SY, 0.9, lean, bx + 84, by + 24);
+    const cv = fig({ x: SX, y: SY, s: 0.9, c: SERVO(2), t, lean, hy: o.hy ?? -12, walk: o.walk, face: { look: [0.3, -0.4], brow: [[-0.2, 1], [-0.2, 1]], curve: -0.25, blink: piscar(t, 2.1), ...(o.face || {}) },
+      armL: { to: [hlx, hly], hand: 'mitt', front: true }, armR: { to: [hrx, hry], hand: 'mitt', front: true } });
+    const bandeja = G(bx, by, 0.9, `<ellipse cx="0" cy="0" rx="92" ry="18" fill="url(#jzBronze)" ${stk(5)}/>` + paoSvg(-36, -12, 0.75) + `<circle cx="18" cy="-14" r="13" fill="#6B4A7A" ${stk(3)}/><circle cx="34" cy="-10" r="12" fill="#6B4A7A" ${stk(3)}/><circle cx="26" cy="-26" r="12" fill="#6B4A7A" ${stk(3)}/>` + tacaSvg(62, -2, 0.62), o.incl || 0);
+    return cv.tudo + bandeja;
+  }
+  const JQ = { x: 540, y: 900, s: 0.95 };   // Jezabel ao lado da cabeceira
+  // o cobertor puxado em "Levante-se" (frase 42): sobe na mão dela até (760, 470) e cai no chão, atrás dela
   function cobC(t) {
     const tL = wt(42, 'levantese');
     const k1 = prog(t, tL - 0.04, tL + 0.16), k2 = prog(t, tL + 0.16, tL + 0.6);
     const a = EZ.snap(k1), b = E.in(k2), c = E.out(k2);
-    // sobe até (750, 430), à direita da cabeça dela, e cai no chão atrás dela
-    return { dx: -77 * a - 483 * c, dy: -313 * a + 523 * b, rot: -18 * a + 10 * c, sx: 1 - 0.12 * c, sy: 1 - 0.5 * c, voa: k1 > 0 };
+    return { dx: -67 * a - 493 * c, dy: -273 * a + 483 * b, rot: -18 * a + 10 * c, sx: 1 - 0.12 * c, sy: 1 - 0.5 * c, voa: k1 > 0 };
   }
   const pontaCob = (cb) => { const [x, y] = roda(0, 0, cb.rot, -285 * cb.sx, -54 * cb.sy); return [1115 + cb.dx + x, 706 + cb.dy + y]; };
 
   // ---------------------------------------------------------------- 41. Jezabel entra no quarto
+  // Começa no enquadramento em que o bloco 3 termina; a porta abre fora de quadro e a câmera abre até a porta.
   function scEntra(t) {
     const T0 = LIMITES[3], tE = wt(41, 'e'), tD = wt(41, 'disse');
-    const abre = E.out(prog(t, T0 + 0.02, T0 + 0.5));
-    const go = E.inOut(prog(t, T0 + 0.3, tE + 0.15)), anda = go > 0 && go < 1;
-    const xj = lerp(250, JQ.x, go);
+    const abre = kf(t, [[T0 + 0.05, 0], [T0 + 0.28, 1, E.out], [tE + 0.2, 1], [tE + 0.45, 0, E.in]]);
+    const go = E.inOut(prog(t, T0 + 0.32, tE + 0.1)), anda = go > 0 && go < 1;
+    const xj = lerp(255, JQ.x, go);
     const quad = E.inOut(prog(t, tE + 0.1, tE + 0.45));
     const olho = kf2(t, [[T0, [0.6, 0.1]], [tE + 0.3, [0.85, 0.45]], [tD - 0.06, [0.85, 0.45]], [tD + 0.06, [0.4, -1], EZ.snap], [tD + 0.42, [-0.4, -1]], [tD + 0.54, [0.8, 0.4], EZ.snap]]);
     const revira = Math.sin(prog(t, tD - 0.06, tD + 0.55) * PI);
-    const q = quarto4(t, { porta: abre, bandeja: 1 });
-    // ele espia de rabo de olho quando a porta abre e volta a virar a cara para a parede
-    const espia = kf(t, [[T0 + 0.25, 0], [T0 + 0.36, 1, EZ.snap], [T0 + 1.3, 1], [T0 + 1.45, 0, EZ.snap]]);
-    const ac = acabeCama(t, { face: { look: [lerp(1, 0.1, espia), lerp(0, -1, espia)], curve: -0.75, mw: 20, brow: [[-0.35, 0.3], [-0.35, 0.3]], lid: 0.35, blink: piscar(t, 1.7) }, tilt: lerp(7, -3, espia) + Math.sin(t * 1.3) * 1.5 });
+    const q = quarto4(t);
+    // ele continua de costas, emburrado; dá um tranco quando ouve a porta
+    const ac = acabeCama(t, { vira: 0, squash: 0.05 * Math.sin(prog(t, T0 + 0.2, T0 + 0.45) * PI) });
+    // o criado olha para a porta e se curva quando ela entra
+    const k = E.inOut(prog(t, T0 + 0.3, T0 + 0.75));
+    const cv = criado(t, { lean: lerp(4, -9, k), hy: lerp(-12, 14, k), bdy: 8 * k, face: { look: [lerp(0.3, -1, k), lerp(-0.4, 0.15, k)], brow: [[-0.2, lerp(1, 0.5, k)], [-0.2, lerp(1, 0.5, k)]], curve: lerp(-0.25, 0, k), wide: 0.4 * Math.sin(k * PI) } });
     const jz = fig({ x: xj, y: JQ.y, s: JQ.s, c: JEZ, crown: true, t, walk: anda ? t * 10 : null, bob: anda ? 0 : resp(t), lean: 2 * quad, tilt: 5 * revira - 3 * quad,
       face: { look: olho, lid: 0.25 + 0.3 * revira, smirk: 0.35, curve: 0.1, brow: [[0.15, 0.2 + 0.6 * revira], [-0.2, 0.4 + 0.6 * revira]], blink: revira > 0.1 ? 0 : piscar(t, 0.6) },
       armL: quad > 0 ? { to: [lerp(-108, QUAD.L[0], quad), lerp(-128, QUAD.L[1], quad)] } : null, armR: quad > 0 ? { to: [lerp(108, QUAD.R[0], quad), lerp(-128, QUAD.R[1], quad)] } : null });
-    const s = q.fundo + ac.tudo + q.cob + q.pe + jz.tudo;
-    return out(V(s, 800, 520, lerp(1.02, 1.07, prog(t, T0, at(42)))), { vig: 1 });
+    const ela = abre > 0.35 || go > 0.3 ? jz.tudo : '';            // ela só aparece com a porta aberta
+    const folha = portaFolha(140, 920, 230, 520, abre);
+    let s = q.fundo + portaLuz(abre) + (xj < 420 ? ela + folha : folha) + ac.corpo + q.cob + q.pe + ac.cima + cv + (xj < 420 ? '' : ela);
+    const ab = E.inOut(prog(t, T0 + 0.12, T0 + 0.95));
+    return out(V(s, lerp(1080, 800, ab), lerp(640, 540, ab), lerp(1.46, 1.04, ab) + 0.04 * prog(t, T0 + 0.95, at(42))), { vig: 1 });
   }
-  // ---------------------------------------------------------------- 42. "É assim que você age como rei de Israel?"
+  // ---------------------------------------------------------------- 42. "É assim que você age como rei de Israel?" (para as costas dele)
   function scDeboche(t) {
     const T0 = at(42), a = seg(42), boca = bocaDe(t, 42), tR = wt(42, 'rei');
     const ap = EZ.over(prog(t, a - 0.1, a + 0.22));
     const flick = Math.sin(prog(t, tR - 0.05, tR + 0.4) * PI);
-    const q = quarto4(t, { bandeja: 1 });
-    const ac = acabeCama(t, { face: { look: [1, 0.25], curve: -0.85, mw: 18, brow: [[-0.4, 0.4], [-0.4, 0.4]], lid: 0.45, blink: piscar(t, 0.9) }, tilt: 7 + Math.sin(t * 1.1) });
+    const q = quarto4(t);
+    const ac = acabeCama(t, { vira: 0, squash: 0.04 * Math.sin(prog(t, tR, tR + 0.3) * PI) });
     const jz = fig({ x: JQ.x, y: JQ.y, s: JQ.s, c: JEZ, crown: true, t, bob: resp(t), lean: 6 * ap, hy: boca * 4, tilt: 7 * ap + flick * 3,
       face: { look: [0.85, 0.55], lid: 0.35, smirk: 0.75, curve: 0.25, open: boca, mw: 26, brow: [[0.1, 0.1], [-0.45, 0.95]], blink: piscar(t, 2.4) },
       armL: { to: QUAD.L }, armR: { to: [lerp(QUAD.R[0], 196, ap) + flick * 10, lerp(QUAD.R[1], -250, ap) - flick * 56], hand: ap > 0.3 ? 'open' : 'mitt' } });
-    const s = q.fundo + ac.tudo + q.cob + q.pe + jz.tudo;
-    return out(V(s, 680, 520, lerp(1.5, 1.56, prog(t, T0, wt(42, 'levantese')))), { vig: 1 });
+    const s = q.fundo + portaFolha(140, 920, 230, 520, 0) + ac.corpo + q.cob + q.pe + ac.cima + criado(t) + jz.tudo;
+    return out(V(s, 700, 560, lerp(1.45, 1.5, prog(t, T0, wt(42, 'levantese')))), { vig: 1 });
   }
-  // ---------------------------------------------------------------- 42. "Levante-se e coma!": puxa o cobertor, aponta a bandeja
+  // ---------------------------------------------------------------- 42. "Levante-se e coma!": puxa o cobertor; ele se vira, assustado; ela aponta a bandeja
   function scPuxa(t) {
     const T0 = wt(42, 'levantese') - 0.35, tL = wt(42, 'levantese'), tCo = wt(42, 'coma'), boca = bocaDe(t, 42);
     const cb = cobC(t), [gx, gy] = pontaCob(cb);
-    const JX = lerp(JQ.x, 600, E.inOut(prog(t, T0, T0 + 0.3)));
+    const JX = lerp(JQ.x, 580, E.inOut(prog(t, T0, T0 + 0.3)));
     const loc = (x, y) => [(x - JX) / JQ.s, (y - JQ.y) / JQ.s];
     let armR;
     if (t < tL - 0.3) armR = { to: QUAD.R };
     else if (t < tL + 0.16) { const al = loc(gx, gy), k = E.out(prog(t, tL - 0.3, tL - 0.06)); armR = { to: [lerp(QUAD.R[0], al[0], k), lerp(QUAD.R[1], al[1], k)], hand: k > 0.9 ? 'fist' : 'open', front: true, l1: 100, l2: 98 }; }
-    else { const so = loc(...pontaCob(cobC(tL + 0.16))), k = E.inOut(prog(t, tCo - 0.28, tCo - 0.02)); armR = { to: [lerp(so[0], 300, k), lerp(so[1], -250, k)], hand: k > 0.5 ? 'point' : 'open', front: true, l1: 100, l2: 98 }; }
+    else { const so = loc(...pontaCob(cobC(tL + 0.16))), k = E.inOut(prog(t, tCo - 0.28, tCo - 0.02)); armR = { to: [lerp(so[0], 420, k), lerp(so[1], -170, k)], hand: k > 0.5 ? 'point' : 'open', front: true, l1: 100, l2: 98 }; }
     const puxa = E.out(prog(t, tL - 0.04, tL + 0.16)) * (1 - E.inOut(prog(t, tL + 0.2, tL + 0.5)));
-    const solto = t > tL + 0.02, susto = E.out(prog(t, tL + 0.02, tL + 0.14)), olhaB = E.inOut(prog(t, tCo - 0.05, tCo + 0.2));
-    const q = quarto4(t, { bandeja: 1, cob: cb });
-    const ac = acabeCama(t, { face: solto ? { look: [lerp(0, 0.3, olhaB), lerp(-1, 1, olhaB)], wide: 0.85 * susto, mouth: olhaB < 0.5 ? 'o' : null, open: 0.4, curve: -0.6, brow: [[-0.6, 1], [-0.6, 1]], blink: 0 } : { look: [1, 0.2], curve: -0.85, mw: 18, brow: [[-0.4, 0.4], [-0.4, 0.4]], lid: 0.45, blink: piscar(t, 0.9) },
-      squash: 0.08 * Math.sin(prog(t, tL + 0.02, tL + 0.3) * PI), tilt: solto ? -6 * susto : 7,
-      armR: solto ? { to: [lerp(108, 250, susto), lerp(-128, -330, susto)], hand: 'open', front: true } : null, armL: solto ? { to: [lerp(-108, 40, susto), lerp(-128, -330, susto)], hand: 'open' } : null });
+    const vira = prog(t, tL + 0.04, tL + 0.32), susto = E.out(prog(t, tL + 0.2, tL + 0.34)), olhaB = E.inOut(prog(t, tCo - 0.05, tCo + 0.2));
+    const q = quarto4(t, { cob: cb });
+    const ac = acabeCama(t, { vira, face: { look: [lerp(0.4, 0.2, olhaB), lerp(-0.9, 1, olhaB)], wide: 0.85 * susto, mouth: olhaB < 0.5 ? 'o' : null, open: 0.4, curve: -0.6, brow: [[-0.6, 1], [-0.6, 1]], blink: 0 },
+      squash: 0.08 * Math.sin(prog(t, tL + 0.3, tL + 0.5) * PI),
+      armR: { to: [lerp(108, 250, susto), lerp(-128, -330, susto)], hand: 'open', front: true }, armL: { to: [lerp(-108, 40, susto), lerp(-128, -330, susto)], hand: 'open' } });
     const jz = fig({ x: JX, y: JQ.y, s: JQ.s, c: JEZ, crown: true, t, bob: resp(t), lean: 5 - 9 * puxa, hy: boca * 4 + 10 * puxa, tilt: -6 * puxa + 4 * olhaB, squash: -0.03 * puxa,
-      face: { look: [0.9, lerp(0.4, 0.15, olhaB)], lid: 0.15, wide: 0.15 * puxa, smirk: 0.2, curve: -0.1, open: boca, mw: 28, brow: [[0.7, 0], [0.7, 0]], blink: 0 },
+      face: { look: [0.9, lerp(0.4, 0.2, olhaB)], lid: 0.15, wide: 0.15 * puxa, smirk: 0.2, curve: -0.1, open: boca, mw: 28, brow: [[0.7, 0], [0.7, 0]], blink: 0 },
       armL: { to: QUAD.L }, armR });
-    const s = q.fundo + ac.tudo + (cb.voa ? q.pe + q.cob : q.cob + q.pe) + jz.tudo;
+    // o criado se encolhe com o grito e estende a bandeja quando ela aponta
+    const oferece = EZ.over(prog(t, tCo + 0.05, tCo + 0.3)), enc = Math.sin(prog(t, tL, tL + 0.4) * PI);
+    const cv = criado(t, { dx: -50 * oferece, lean: 4 - 10 * oferece, hy: -12 + 20 * enc, bdx: -30 * oferece, face: { look: [lerp(-0.9, -0.6, oferece), 0.2], wide: 0.7 * enc + 0.3 * oferece, brow: [[-0.5, 0.8], [-0.5, 0.8]], curve: -0.2 + 0.4 * oferece, blink: 0 } });
+    const s = q.fundo + portaFolha(140, 920, 230, 520, 0) + ac.corpo + (cb.voa ? q.pe : q.cob + q.pe) + ac.cima + cv + (cb.voa ? q.cob : '') + jz.tudo;
     const [tx, ty] = tremor(t, tL + 0.12, 7, 0.3);
     return out(V(s, 900, 520, lerp(1.24, 1.3, prog(t, T0, wt(42, 'animese'))), tx, ty), { vig: 1 });
   }
   // ---------------------------------------------------------------- 42. "Anime-se. Conseguirei": close, o sorriso de canto
   function scConsigo(t) {
     const tC = wt(42, 'conseguirei'), boca = bocaDe(t, 42);
-    const sorri = E.out(prog(t, tC - 0.05, tC + 0.35)), sobe = EZ.over(prog(t, tC - 0.3, tC + 0.02)), fecha = 1;
-    const q = quarto4(t, { bandeja: 1, cob: cobC(t) });
-    const ac = acabeCama(t, { face: { look: [0, -1], wide: 0.4, curve: -0.4, brow: [[-0.4, 0.6], [-0.4, 0.6]], blink: piscar(t, 0.2) } });
-    const jz = fig({ x: 600, y: JQ.y, s: JQ.s, c: JEZ, crown: true, t, bob: resp(t), hy: boca * 4 + 8 * (1 - sorri), tilt: lerp(-7, 5, sorri), hx: 4,
+    const sorri = E.out(prog(t, tC - 0.05, tC + 0.35)), sobe = EZ.over(prog(t, tC - 0.3, tC + 0.02));
+    const q = quarto4(t, { cob: cobC(t) });
+    const ac = acabeCama(t, { face: { look: [0.6, -0.8], wide: 0.4, curve: -0.4, brow: [[-0.4, 0.6], [-0.4, 0.6]], blink: piscar(t, 0.2) } });
+    const jz = fig({ x: 580, y: JQ.y, s: JQ.s, c: JEZ, crown: true, t, bob: resp(t), hy: boca * 4 + 8 * (1 - sorri), tilt: lerp(-7, 5, sorri), hx: 4,
       face: { look: [lerp(0.8, 0.5, sorri), lerp(0.55, 0.05, sorri)], lid: lerp(0.1, 0.55, sorri), smirk: lerp(0.15, 1, sorri), curve: lerp(0.5, 0.45, sorri), eyes: sorri < 0.02 && t < tC - 0.35 && boca < 0.2 ? 'feliz' : null, open: boca, mw: 26,
         brow: [[lerp(-0.25, 0.25, sorri), 0.45], [lerp(-0.25, -0.5, sorri), lerp(0.45, 1, sorri)]], blink: piscar(t, 1.1) * (1 - sorri), glint: Math.sin(prog(t, tC, tC + 0.6) * PI) },
       armL: { to: QUAD.L }, armR: { to: [lerp(QUAD.R[0], 150, sobe), lerp(QUAD.R[1], -366, sobe) + Math.sin(prog(t, tC + 0.02, tC + 0.3) * PI) * 12], hand: 'fist', front: true, l1: 98, l2: 96 } });
-    const s = q.fundo + ac.tudo + q.pe + q.cob + jz.tudo;
-    return out(V(s, 620, 462, kf(t, [[wt(42, 'animese') - 0.1, 2.3], [tC - 0.05, 2.36, EZ.lin], [tC + 0.25, 2.62, E.out], [wt(42, 'para'), 2.66, EZ.lin]])), { vig: 1.1 });
+    const s = q.fundo + portaFolha(140, 920, 230, 520, 0) + ac.corpo + q.pe + q.cob + jz.tudo;
+    return out(V(s, 600, 482, kf(t, [[wt(42, 'animese') - 0.1, 2.3], [tC - 0.05, 2.36, EZ.lin], [tC + 0.25, 2.62, E.out], [wt(42, 'para'), 2.66, EZ.lin]])), { vig: 1.1 });
   }
   // ---------------------------------------------------------------- 42. "para você a vinha de Nabote.": ele senta na cama, esperançoso
   function scSenta(t) {
     const T0 = wt(42, 'para') - 0.12, tV = wt(42, 'vinha'), tN = wt(42, 'nabote'), boca = bocaDe(t, 42);
     const sen = EZ.over(prog(t, T0 + 0.2, T0 + 0.55));
     const acena = t > tV && t < tN + 0.55 ? Math.sin(prog(t, tV, tN + 0.55) * PI * 4) : 0;
-    const q = quarto4(t, { bandeja: 1, cob: cobC(t) });
-    const ac = acabeCama(t, { senta: sen, face: { look: [lerp(1, -0.9, sen), lerp(0, -0.2, sen)], wide: 0.55 * sen, curve: lerp(-0.6, 0.8, sen), mw: 24, brow: [[lerp(-0.35, -0.55, sen), lerp(0.3, 1, sen)], [lerp(-0.35, -0.55, sen), lerp(0.3, 1, sen)]], blink: piscar(t, 0.3) },
+    const q = quarto4(t, { cob: cobC(t) });
+    const ac = acabeCama(t, { senta: sen, face: { look: [lerp(0.6, -0.9, sen), lerp(-0.8, -0.2, sen)], wide: 0.55 * sen, curve: lerp(-0.6, 0.8, sen), mw: 24, brow: [[lerp(-0.35, -0.55, sen), lerp(0.3, 1, sen)], [lerp(-0.35, -0.55, sen), lerp(0.3, 1, sen)]], blink: piscar(t, 0.3) },
       hy: acena * 9, tilt: -4 * sen + acena * 3, squash: 0.06 * Math.sin(prog(t, T0 + 0.45, T0 + 0.75) * PI),
-      armL: { to: [lerp(-108, 34, sen), lerp(-128, -236, sen)], front: true }, armR: { to: [lerp(108, -34, sen), lerp(-128, -236, sen)], front: true } });
+      armL: { to: [lerp(40, 34, sen), lerp(-236, -236, sen)], front: true }, armR: { to: [lerp(-36, -34, sen), lerp(-226, -236, sen)], front: true } });
     const baixa = E.inOut(prog(t, T0, T0 + 0.5)), da = Math.sin(prog(t, tN - 0.1, tN + 0.4) * PI);
-    const jz = fig({ x: 600, y: JQ.y, s: JQ.s, c: JEZ, crown: true, t, bob: resp(t), hy: boca * 4 + da * 8, tilt: 4 + da * 4,
-      face: { look: [0.95, lerp(0.15, -0.05, sen)], lid: 0.5, smirk: 1, curve: 0.4, open: boca, mw: 26, brow: [[0.25, 0.4], [-0.5, 0.9]], blink: piscar(t, 3.1) },
-      armL: { to: QUAD.L }, armR: { to: [lerp(128, QUAD.R[0], baixa), lerp(-356, QUAD.R[1], baixa)], hand: baixa > 0.6 ? 'mitt' : 'fist' } });
-    const s = q.fundo + ac.tudo + q.pe + q.cob + jz.tudo;
-    return out(V(s, 800, 500, lerp(1.3, 1.36, prog(t, T0, at(43)))), { vig: 1 });
+    const jz = fig({ x: 580, y: JQ.y, s: JQ.s, c: JEZ, crown: true, t, bob: resp(t), hy: boca * 4 + da * 8, tilt: 4 + da * 4,
+      face: { look: [0.95, lerp(0.15, -0.15, sen)], lid: 0.5, smirk: 1, curve: 0.4, open: boca, mw: 26, brow: [[0.25, 0.4], [-0.5, 0.9]], blink: piscar(t, 3.1) },
+      armL: { to: QUAD.L }, armR: { to: [lerp(150, QUAD.R[0], baixa), lerp(-366, QUAD.R[1], baixa)], hand: baixa > 0.6 ? 'mitt' : 'fist' } });
+    const cv = criado(t, { dx: -50, lean: -6, hy: 4, bdx: -30, face: { look: [-1, lerp(0.2, -0.2, sen)], brow: [[-0.3, 0.8], [-0.3, 0.8]], curve: 0.2, blink: piscar(t, 1.3) } });
+    const s = q.fundo + portaFolha(140, 920, 230, 520, 0) + ac.corpo + q.pe + q.cob + cv + jz.tudo;
+    return out(V(s, 800, 520, lerp(1.3, 1.36, prog(t, T0, at(43)))), { vig: 1 });
   }
 
   // ---------------------------------------------------------------- 43. à noite: ela escreve as cartas; ele dorme
@@ -3057,17 +3132,21 @@ const BLOCO_4 = (() => {
   const papelMesa = (x, y, s, o = {}) => `<g transform="translate(${x} ${y}) scale(1 0.34) translate(${-x} ${-y})">${pergaminho(x, y, s, o)}</g>`;
   // o anel do rei na mão de Acabe (a mão pendurada para fora da cama)
   const anelMao = (x, y) => `<circle cx="${f1(x + 2)}" cy="${f1(y + 20)}" r="10" fill="none" stroke="${OL}" stroke-width="11"/><circle cx="${f1(x + 2)}" cy="${f1(y + 20)}" r="10" fill="none" stroke="url(#jzGold)" stroke-width="5"/><circle cx="${f1(x + 2)}" cy="${f1(y + 32)}" r="6" fill="#BB515E" ${stk(3)}/>`;
-  function acabeDorme(t, o = {}) {
+  // dormindo de frente, com o braço pendurado para fora da cama (o anel no dedo): o braço vai à parte, por cima do pé da cama
+  function acabeDorme(t) {
     const ronco = Math.sin(t * 2.6);
-    return acabeCama(t, { face: { blink: 1, mouth: 'o', open: 0.2 + 0.18 * ronco, curve: 0, brow: [[0, 0.1], [0, 0.1]] }, squash: 0.015 * ronco, ...o,
-      armL: { to: [-250, -290], hand: 'mitt', prop: o.semAnel ? null : anelMao } });
+    const A = acabeCama(t, { face: { blink: 1, mouth: 'o', open: 0.2 + 0.18 * ronco, curve: 0, brow: [[0, 0.1], [0, 0.1]] }, squash: 0.015 * ronco, armL: { to: [-40, -200], hand: 'mitt' } });
+    const [sx, sy] = giraPt(A.oo, A.rot, A.px, A.py, -84, -292, A.kx, A.ky), hx = 872, hy = 800 + ronco * 3;
+    const braco = G(sx, sy, AS, arm([0, 0], [(hx - sx) / AS, (hy - sy) / AS], ACABE, { hand: 'mitt', prop: anelMao }));
+    const L = A.L;
+    return { corpo: L.tras + L.pes + L.corpo + L.bracoR + L.ombros + L.cabeca, braco };
   }
   function scEscreve(t) {
     const T0 = at(43), tA = wt(43, 'em'), tF = wt(43, 'e') - 0.2;
-    const q = quarto4(t, { noite: true, bandeja: 1 });
+    const q = quarto4(t, { noite: true });
     const ac = acabeDorme(t);
     const JX = 400, JY = 1000, S = 0.95;
-    const olha = Math.sin(prog(t, tA - 0.05, tA + 0.62) * PI), escreve = olha < 0.05;
+    const olha = Math.sin(prog(t, tA - 0.05, tA + 0.62) * PI);
     const assina = prog(t, tF - 0.45, tF - 0.05);
     const ln = Math.floor((t - T0) * 1.8), u = ((t - T0) * 1.8) % 1;
     let px = 360 + 120 * u + Math.sin(t * 47) * 5, py = MESA.top + 22 + (ln % 4) * 6 + Math.sin(t * 61) * 3;
@@ -3077,7 +3156,7 @@ const BLOCO_4 = (() => {
       face: { look: [lerp(-0.05, 1, olha), lerp(0.9, 0.15, olha)], lid: lerp(0.5, 0.35, olha), smirk: 0.25 + 0.75 * olha, curve: 0.15 + 0.2 * olha, brow: [[0.35, 0], [0.35 - 0.8 * olha, 0.7 * olha]], blink: olha > 0.1 ? 0 : piscar(t, 0.4) },
       armR: { to: [(mao[0] + 13 - JX) / S, (mao[1] - 25 - JY) / S], hand: 'fist', prop: pena, propBack: true, front: true },
       armL: { to: [(300 - JX) / S, (MESA.top + 28 - JY) / S], hand: 'open', front: true } });
-    let s = q.fundo + ac.tras + ac.pes + ac.corpo + ac.bracoR + ac.ombros + ac.cabeca + q.cob + q.pe + ac.bracoL;
+    let s = q.fundo + portaFolha(140, 920, 230, 520, 0) + ac.corpo + q.cob + q.pe + ac.braco;
     s += jz.tras + jz.corpo + jz.ombros + jz.cabeca + mesaEscrever();
     s += rolo(640, MESA.top + 30, 0.7, -6) + rolo(690, MESA.top + 14, 0.7, 4) + papelMesa(430, MESA.top + 34, 0.62, { escrito: clamp((t - T0) / 2.1), rot: -3 });
     s += lamparina(170, MESA.top + 40, 0.95, t) + jz.bracoL + jz.bracoR;
@@ -3085,28 +3164,29 @@ const BLOCO_4 = (() => {
     return out(V(s, 660, 600, lerp(1.18, 1.25, prog(t, T0, tF))), { vig: 1.2 });
   }
   // ---------------------------------------------------------------- 43. "E pôs nelas": tira o anel da mão dele
+  // A mão dele pende reta da cama (dedo para baixo, o anel no dedo); a dela entra pela direita, pega o anel pela borda,
+  // puxa até sair pela ponta do dedo e leva embora.
   function scAnel(t) {
     const T0 = wt(43, 'e') - 0.2, T1 = wt(43, 'selo') - 0.25;
-    const entra = E.out(prog(t, T0, T0 + 0.28)), fe = E.out(prog(t, T0 + 0.24, T0 + 0.32)), slide = E.inOut(prog(t, T0 + 0.32, T0 + 0.56)), sai = E.in(prog(t, T0 + 0.6, T1));
+    const entra = E.out(prog(t, T0, T0 + 0.26)), fe = E.out(prog(t, T0 + 0.22, T0 + 0.32)), slide = E.inOut(prog(t, T0 + 0.32, T0 + 0.58)), sai = E.in(prog(t, T0 + 0.62, T1));
     let s = `<rect x="-500" y="-400" width="2920" height="1900" fill="#2A1C26"/>`;
-    s += `<g filter="url(#jzBlur16)"><rect x="700" y="-100" width="1700" height="520" rx="60" fill="#EDE4D2"/><path d="M 760 260 L 2400 230 L 2400 520 L 800 560 Z" fill="#4B3A6B"/><rect x="600" y="520" width="1900" height="160" fill="#6B4A33"/><circle cx="200" cy="300" r="300" fill="#FFB24A" opacity="0.35"/></g>`;
-    s += `<circle cx="160" cy="320" r="700" fill="url(#jzGlow)" opacity="0.35"/>`;
-    // a mão dele, pendurada, respirando devagar
-    const bal = Math.sin(t * 2.6) * 2 + Math.sin(prog(t, T0 + 0.4, T0 + 0.6) * PI) * 4;
-    const HA = [1080, 300], ANG = 112 + bal, SA = 2.3;
+    s += borra(`<rect x="-200" y="-200" width="2000" height="420" rx="60" fill="#EDE4D2"/><path d="M -200 120 L 2200 90 L 2200 330 L -200 360 Z" fill="#4B3A6B"/><rect x="-300" y="330" width="2600" height="150" fill="#6B4A33"/><rect x="-300" y="480" width="2600" height="900" fill="#3A2420"/><circle cx="1500" cy="160" r="300" fill="#FFB24A" opacity="0.35"/>`, 16, [200, -100, 1500, 900]);
+    s += `<circle cx="1560" cy="200" r="800" fill="url(#jzGlow)" opacity="0.3"/>`;
+    // a mão dele, pendurada, respirando devagar; o dedo se mexe quando o anel passa pela junta
+    const SA = 2.1, ANG = 90 + Math.sin(t * 2.6) * 1.5 + Math.sin(prog(t, T0 + 0.4, T0 + 0.6) * PI) * 5, HA = [820, 150];
     s += maoPerto(HA[0], HA[1], SA, ANG, ACABE, 'aponta');
-    // o anel: no dedo, desliza até a ponta e sai preso na pinça dela
-    const naPonta = roda(HA[0], HA[1], ANG, 100 * SA, -16 * SA), fora = roda(HA[0], HA[1], ANG, 172 * SA, -18 * SA);
-    let ring = [lerp(naPonta[0], fora[0], slide), lerp(naPonta[1], fora[1], slide)];
-    const angJ = -14 + 10 * sai, SJ = 2.2, pin = roda(0, 0, angJ, 133 * SJ, -8 * SJ);
-    let wx = ring[0] - pin[0], wy = ring[1] - pin[1];
-    wx += -760 * (1 - entra) - 520 * sai; wy += 160 * (1 - entra) - 260 * sai;
-    if (sai > 0) ring = [wx + pin[0], wy + pin[1]];
-    const anelV = `<g transform="translate(${f1(ring[0])} ${f1(ring[1])}) rotate(${f1(ANG + 90 - 90 * sai)})"><ellipse cx="0" cy="0" rx="40" ry="17" fill="none" stroke="${OL}" stroke-width="22"/><ellipse cx="0" cy="0" rx="40" ry="17" fill="none" stroke="url(#jzGold)" stroke-width="11"/><rect x="-22" y="-50" width="44" height="30" rx="8" fill="url(#jzGold)" ${stk(5)}/><circle cx="0" cy="-35" r="8" fill="#BB515E" ${stk(3)}/></g>`;
-    s += maoPerto(wx, wy, SJ, angJ, JEZ, 'pinca', { fecha: fe }) + anelV;
-    s += brilho(ring[0] + 20, ring[1] - 50, 1.2, Math.sin(prog(t, T0 + 0.5, T0 + 0.85) * PI));
-    s += luzEm(300, 300, 1300, 0.45);
-    return out(V(s, 960, 520, lerp(1.0, 1.06, prog(t, T0, T1))), { vig: 1.2 });
+    // o anel: no meio do dedo, desliza até sair pela ponta
+    const noDedo = roda(HA[0], HA[1], ANG, 98 * SA, -16 * SA), naPonta = roda(HA[0], HA[1], ANG, 182 * SA, -18 * SA);
+    let ring = [lerp(noDedo[0], naPonta[0], slide), lerp(noDedo[1], naPonta[1], slide)];
+    if (sai > 0) ring = [naPonta[0] + 620 * sai, naPonta[1] - 220 * sai];
+    // a mão dela segura o anel pela borda direita (a pinça fica 40 px à direita do centro do anel)
+    const SJ = 2.0, angJ = 186 - 12 * sai, pin = roda(0, 0, angJ, 133 * SJ, -8 * SJ);
+    const wx = ring[0] + 44 - pin[0] + 760 * (1 - entra), wy = ring[1] - pin[1] + 120 * (1 - entra);
+    s += maoPerto(wx, wy, SJ, angJ, JEZ, 'pinca', { fecha: fe });
+    s += `<g transform="translate(${f1(ring[0])} ${f1(ring[1])}) rotate(${f1(ANG - 90 + 20 * sai)})"><ellipse cx="0" cy="0" rx="46" ry="16" fill="none" stroke="${OL}" stroke-width="24"/><ellipse cx="0" cy="0" rx="46" ry="16" fill="none" stroke="url(#jzGold)" stroke-width="12"/><rect x="-24" y="-6" width="48" height="34" rx="9" fill="url(#jzGold)" ${stk(5)}/><circle cx="0" cy="11" r="9" fill="#BB515E" ${stk(3)}/></g>`;
+    s += brilho(ring[0] + 30, ring[1] - 30, 1.3, Math.sin(prog(t, T0 + 0.5, T0 + 0.9) * PI));
+    s += luzEm(1500, 200, 1500, 0.5);
+    return out(V(s, 900, 350, lerp(1.5, 1.58, prog(t, T0, T1))), { vig: 1.2 });
   }
   // ---------------------------------------------------------------- 43. "o selo do rei": carimba as cartas, uma a uma
   const CARTAS = [[560, -5], [960, 2], [1360, -3]];
@@ -3121,7 +3201,7 @@ const BLOCO_4 = (() => {
       s += bateu ? seloCera(cx, cy, SC * lerp(0.5, 0.56, esp) * 1.0, { rot: r }) : ceraMole(cx, cy, SC * 0.44);
     });
     // a mão desce em cada carta, bate e sobe
-    const HS = 0.78, alto = -420;
+    const HS = 0.78, alto = -230;
     const xs = kf(t, [[T0, CARTAS[0][0] - 120], [B[0] - 0.08, CARTAS[0][0], EZ.snap], [B[0] + 0.12, CARTAS[0][0]], [B[1] - 0.08, CARTAS[1][0], E.inOut], [B[1] + 0.12, CARTAS[1][0]], [B[2] - 0.08, CARTAS[2][0], E.inOut], [B[2] + 0.12, CARTAS[2][0]], [at(44), CARTAS[2][0] + 160, E.in]]);
     const desce = (b) => { const d = t - b; return d < -0.16 ? 0 : d < 0 ? E.in((d + 0.16) / 0.16) : d < 0.06 ? 1 : 1 - E.out(clamp((d - 0.06) / 0.16)); };
     const k = Math.max(...B.map(desce));
@@ -3193,15 +3273,18 @@ const BLOCO_4 = (() => {
   const PL = { x0: 790, x1: 1130, top: 610, base: 780 };
   function estrado() {
     let s = `<path d="M ${PL.x0 + 24} ${PL.top} L ${PL.x1 - 24} ${PL.top} L ${PL.x1} ${PL.top + 30} L ${PL.x0} ${PL.top + 30} Z" fill="#E6D4B6" ${stk(6)}/>`;
-    s += `<path d="M 868 624 L 868 210 Q 868 130 960 124 Q 1052 130 1052 210 L 1052 624 Z" fill="#8A6642" ${stk(7)}/><path d="M 894 612 L 894 226 Q 894 160 960 156 Q 1026 160 1026 226 L 1026 612 Z" fill="#6E7A4A" ${stk(5)}/>`;
-    s += `<circle cx="960" cy="120" r="20" fill="url(#jzGold)" ${stk(4.5)}/>` + [0, 1, 2].map((r) => `<circle cx="960" cy="${250 + r * 110}" r="7" fill="#56654A"/>`).join('');
-    s += `<rect x="846" y="498" width="46" height="128" rx="14" fill="#8A6642" ${stk(5)}/><rect x="1028" y="498" width="46" height="128" rx="14" fill="#8A6642" ${stk(5)}/>`;
+    // encosto alto, assento largo e braços com pés até o estrado: uma cadeira de honra
+    s += `<path d="M 858 560 L 858 210 Q 858 130 960 124 Q 1062 130 1062 210 L 1062 560 Z" fill="#8A6642" ${stk(7)}/><path d="M 884 552 L 884 226 Q 884 160 960 156 Q 1036 160 1036 226 L 1036 552 Z" fill="#6E7A4A" ${stk(5)}/>`;
+    s += `<circle cx="960" cy="120" r="20" fill="url(#jzGold)" ${stk(4.5)}/>` + [0, 1, 2].map((r) => `<circle cx="960" cy="${250 + r * 100}" r="7" fill="#56654A"/>`).join('');
+    s += `<rect x="806" y="528" width="308" height="30" rx="10" fill="#9A7650" ${stk(6)}/><rect x="820" y="556" width="30" height="70" fill="#6B4A33" ${stk(5)}/><rect x="1070" y="556" width="30" height="70" fill="#6B4A33" ${stk(5)}/>`;
+    s += `<rect x="796" y="470" width="54" height="30" rx="12" fill="#8A6642" ${stk(5)}/><rect x="1070" y="470" width="54" height="30" rx="12" fill="#8A6642" ${stk(5)}/><rect x="808" y="496" width="26" height="40" fill="#6B4A33" ${stk(4.5)}/><rect x="1086" y="496" width="26" height="40" fill="#6B4A33" ${stk(4.5)}/>`;
+    s += `<circle cx="823" cy="474" r="14" fill="url(#jzGold)" ${stk(4)}/><circle cx="1097" cy="474" r="14" fill="url(#jzGold)" ${stk(4)}/>`;
     return s;
   }
   const estradoFrente = () => `<rect x="${PL.x0}" y="${PL.top + 30}" width="${PL.x1 - PL.x0}" height="${PL.base - PL.top - 84}" fill="#CDB38E" ${stk(6)}/><rect x="${PL.x0 - 34}" y="${PL.base - 54}" width="${PL.x1 - PL.x0 + 68}" height="54" fill="#D7C2A4" ${stk(6)}/>`;
   const NS = { x: 960, y: 625, s: 0.85 };
   const nabSentado = (t, o = {}) => fig({ x: NS.x + (o.dx || 0), y: NS.y + (o.dy || 0), s: NS.s, c: NABOTE, t, bob: resp(t, 1, 1.5), ...o,
-    armL: o.armL || { to: [-112, -146] }, armR: o.armR || { to: [112, -146] } });
+    armL: o.armL || { to: [-150, -176] }, armR: o.armR || { to: [150, -176] } });
   // as autoridades em pé, dos dois lados do estrado
   function anciaos(t, o = {}) {
     const a0 = fig({ x: o.x0 ?? 610, y: 780, s: 0.88, c: ANCIAO(0), t, bob: resp(t, 2, 1.5), face: { look: [0.7, -0.2], blink: piscar(t, 1.4), brow: [[0.3, 0], [0.3, 0]], ...(o.f0 || {}) }, ...(o.a0 || {}) });
@@ -3245,7 +3328,7 @@ const BLOCO_4 = (() => {
       const u = E.inOut(sobe), x = lerp(700, NS.x, u), y = lerp(790, NS.y, u) - Math.sin(u * PI) * 90;
       const afunda = Math.sin(senta * PI) * (1 - senta * 0.4);
       nab = nabSentado(t, { dx: x - NS.x, dy: y - NS.y, noShadow: sobe < 1, face: susto, squash: 0.07 * afunda, hy: 10 * afunda,
-        armL: { to: [lerp(-150, -112, senta), lerp(-170, -146, senta)] }, armR: { to: [lerp(108, 112, senta), lerp(-128, -146, senta)] } }).tudo;
+        armL: { to: [lerp(-150, -150, senta), lerp(-170, -176, senta)] }, armR: { to: [lerp(108, 150, senta), lerp(-128, -176, senta)] } }).tudo;
     }
     // a autoridade da esquerda vem trazendo Nabote; a da direita mostra o lugar
     const x0 = lerp(230, 560, E.out(anda)) + 50 * E.inOut(prog(t, tS - 0.4, tS));
@@ -3266,16 +3349,18 @@ const BLOCO_4 = (() => {
     const estica = (a, b) => E.inOut(prog(t, a, b));
     const v0 = vadio(0, t, { dx: -420 * (1 - chega(0)), ergue: 0.2 * (1 - senta(0)), walk: chega(0) < 1 ? t * 9 : null,
       face: { look: [lerp(0.2, 1, olhar), lerp(-0.3, 0.1, olhar)], lid: 0.4, smirk: sorri, curve: 0.2 * sorri, brow: [[0.5, 0], [-0.2, 0.4 * sorri]], blink: piscar(t, 1.9) },
-      armR: { to: [lerp(110, 210, estica(tC - 0.5, tC - 0.25)) - 110 * guarda, lerp(-128, -180, estica(tC - 0.5, tC - 0.25)) + 20 * guarda], hand: passa > 0.9 ? 'fist' : 'open', front: true }, armL: { to: [-110, -150] } });
+      armR: { to: [lerp(110, 210, estica(tC - 0.5, tC - 0.25)) - 110 * guarda, lerp(-128, -290, estica(tC - 0.5, tC - 0.25)) + 120 * guarda], hand: passa > 0.9 ? 'fist' : 'open', front: true }, armL: { to: [-110, -150] } });
     const v1 = vadio(1, t, { dx: 420 * (1 - chega(1)), ergue: 0.2 * (1 - senta(1)), walk: chega(1) < 1 ? t * 9 + 2 : null,
       face: { look: [lerp(-0.2, -1, olhar), lerp(-0.3, 0.1, olhar)], lid: 0.45, smirk: sorri, curve: 0.25 * sorri, brow: [[-0.2, 0.4 * sorri], [0.5, 0]], blink: piscar(t, 3.1) },
-      armL: { to: [lerp(-110, -230, estica(tC - 0.6, tC - 0.35)), lerp(-128, -190, estica(tC - 0.6, tC - 0.35))], hand: passa < 0.1 ? 'fist' : 'open', front: true }, armR: { to: [110, -150] } });
+      armL: { to: [lerp(-110, -230, estica(tC - 0.6, tC - 0.35)) + 120 * guarda, lerp(-128, -300, estica(tC - 0.6, tC - 0.35)) + 150 * guarda], hand: passa < 0.1 ? 'fist' : 'open', front: true }, armR: { to: [110, -150] } });
     // a moeda passa da mão de um para a do outro, rente ao banco
-    const pA = [VAD[1] - 230 * VS, 1050 - 190 * VS], pB = [VAD[0] + 210 * VS, 1050 - 180 * VS];
-    const mx = lerp(pA[0], pB[0], E.inOut(passa)), my = lerp(pA[1], pB[1], passa) - Math.sin(passa * PI) * 50;
-    const coin = passa > 0 && passa < 1 ? moeda(mx, my, 1.3, 0) : passa <= 0 && t > tC - 0.6 ? moeda(pA[0], pA[1] - 6, 1.3, 0) : '';
-    const s = pracaFundo(t) + povo(t, { boca: (i, tt) => (Math.sin(tt * 7 + i * 1.3) > 0.6 ? 0.3 : 0) }) + estrado() + an.a1 + an.a0 + nab + estradoFrente() + v0.tudo + v1.tudo + coin + bancoFrente();
-    return out(V(s, 960, 520, lerp(1.25, 1.3, prog(t, T0, wt(46, 'pra')))), { vig: 1 });
+    // a moeda passa da mão de um para a do outro, na altura do peito
+    const pA = [VAD[1] - 230 * VS, 1050 - 318 * VS], pB = [VAD[0] + 210 * VS, 1050 - 308 * VS];
+    const mx = lerp(pA[0], pB[0], E.inOut(passa)), my = lerp(pA[1], pB[1], passa) - Math.sin(passa * PI) * 60;
+    const gl = Math.sin(prog(t, tC - 0.45, tC + 0.1) * PI);
+    const coin = passa > 0 && passa < 1 ? moeda(mx, my, 1.7, gl) : passa <= 0 && t > tC - 0.55 ? moeda(pA[0], pA[1], 1.7, gl) : '';
+    const s = pracaFundo(t) + povo(t, { boca: (i, tt) => (Math.sin(tt * 7 + i * 1.3) > 0.6 ? 0.3 : 0) }) + estrado() + an.a1 + an.a0 + nab + estradoFrente() + v0.tudo + v1.tudo + bancoFrente() + coin;
+    return out(V(s, 960, 545, lerp(1.25, 1.3, prog(t, T0, wt(46, 'pra')))), { vig: 1 });
   }
   // ---------------------------------------------------------------- 46. "pra testemunhar que ele tinha": levantam e apontam
   function scAcusam(t) {
@@ -3288,7 +3373,7 @@ const BLOCO_4 = (() => {
     const an = anciaos(t, { f0: { look: [0.6, -0.2], wide: 0.4 * recua }, f1: { look: [-0.6, -0.2], wide: 0.4 * recua } });
     const cara = (i) => ({ look: [i ? -0.8 : 0.8, -0.8], brow: [[1.1, 0], [1.1, 0]], mouth: null, open: 0.55 * aponta(i) + 0.05 * Math.sin(t * 20 + i), curve: -0.5, mw: 32, blink: 0 });
     const vx = (i) => VAD[i] + (i ? 60 : -60) * ergue(i), vy = (i) => lerp(1050, 900, ergue(i));
-    const alvo0 = apontaPara(vx(0), vy(0), VS, 1, 880, 380), alvo1 = apontaPara(vx(1), vy(1), VS, -1, 1040, 380);
+    const alvo0 = apontaPara(vx(0), vy(0), VS, 1, 930, 440), alvo1 = apontaPara(vx(1), vy(1), VS, -1, 990, 440);
     const v0 = vadio(0, t, { dx: vx(0) - VAD[0], ergue: ergue(0), lean: -3, tilt: 5 * aponta(0), face: cara(0), armR: { to: [lerp(110, alvo0[0], aponta(0)) + jab * 0.5, lerp(-150, alvo0[1], aponta(0)) + jab], hand: aponta(0) > 0.3 ? 'point' : 'fist', front: true, l1: 104, l2: 100 }, armL: { to: [-130, -200], hand: 'fist' } });
     const v1 = vadio(1, t, { dx: vx(1) - VAD[1], ergue: ergue(1), lean: 3, tilt: -5 * aponta(1), face: cara(1), armL: { to: [lerp(-110, alvo1[0], aponta(1)) - jab * 0.5, lerp(-150, alvo1[1], aponta(1)) - jab], hand: aponta(1) > 0.3 ? 'point' : 'fist', front: true, l1: 104, l2: 100 }, armR: { to: [130, -200], hand: 'fist' } });
     const s = pracaFundo(t) + povo(t, { boca: (i, tt) => (tt > tT ? 0.5 + 0.3 * Math.sin(tt * 11 + i) : 0), lev: (i, tt) => (tt > tT + 0.1 && i % 2 ? 0.35 + 0.2 * Math.sin(tt * 6 + i) : 0) }) + estrado() + an.a1 + an.a0 + nab + estradoFrente() + v0.tudo + v1.tudo + bancoFrente();
@@ -3303,7 +3388,7 @@ const BLOCO_4 = (() => {
     const nab = nabSentado(t, { hx: sacode * 12, tilt: sacode * 6 + (nega ? 0 : 4), hy: nega ? 0 : 8,
       face: nega ? { look: [sacode * 0.4, 0.3], wide: 0.85, curve: -0.7, mw: 22, brow: [[-0.8, 1], [-0.8, 1]], sweat: true, blink: 0 } : { look: [-0.2, 0.9], lid: 0.45, curve: -0.6, mw: 20, brow: [[-0.7, 0.6], [-0.7, 0.6]], blink: piscar(t, 0.3) },
       armR: { to: [-6, -250], hand: 'open', front: true }, armL: nega ? { to: [-190, -320 + Math.sin(t * 15) * 6], hand: 'open' } : { to: [-112, -146] } }).tudo;
-    let s = `<g filter="url(#jzBlur7)">${pracaFundo(t) + povo(t, { boca: (i, tt) => 0.4 + 0.3 * Math.sin(tt * 10 + i), lev: (i) => (i % 2 ? 0.3 : 0) })}</g>` + estrado() + nab + estradoFrente();
+    let s = borra(pracaFundo(t) + povo(t, { boca: (i, tt) => 0.4 + 0.3 * Math.sin(tt * 10 + i), lev: (i) => (i % 2 ? 0.3 : 0) }), 7, [420, 0, 1080, 660]) + estrado() + nab + estradoFrente();
     // os braços que apontam, entrando pelas bordas: [ombro x, ombro y, personagem, lado, atraso, alvo x, alvo y]
     const dedos = nega ? [[560, 700, VADIO(0), 1, 0, 820, 420], [1360, 700, VADIO(1), -1, 0.1, 1100, 420]]
       : [[560, 700, POVO(1), 1, 0, 830, 440], [1360, 700, POVO(2), -1, 0.15, 1090, 440], [430, 300, POVO(3), 1, 0.3, 800, 260], [1490, 330, POVO(0), -1, 0.45, 1120, 290]];
@@ -3338,22 +3423,25 @@ const BLOCO_4 = (() => {
     return out(V(s, CARTA.x, CARTA.cera - 6, z, tx, ty) + veu(0.25 * cai, '#1A0608'), { vig: 1.4 + 0.4 * cai });
   }
   // ---------------------------------------------------------------- 48. Jezabel, metade na luz e metade na sombra; atrás, as tochas da primeira cena
-  function tochasMemoria(t) {
+  function tochasMemoria(t, t0) {
     let s = `<rect x="-500" y="-400" width="2920" height="1900" fill="#22182A"/>` + [[-300, 300, 280], [40, 220, 240], [330, 330, 260], [640, 260, 300], [1000, 300, 240], [1290, 210, 260], [1600, 290, 260], [1900, 240, 300]].map(([x, top, w]) => rect(x, top, w, 900 - top, '#3A2C3C', stk(5)) + rect(x + 40, top + 60, 34, 46, '#FFC870', 'rx="6"')).join('');
     s += rect(-500, 900, 2920, 600, '#2E2430');
-    const corre = (t * 260) % 2600;
+    const corre = (t - t0) * 210;   // os dois profetas fogem na frente; os soldados vêm atrás, entrando pela esquerda
+    let fogo = '';
     [[0, PROFETA(0), 1], [130, PROFETA(1), 1], [520, SOLDADO(0), 0], [680, SOLDADO(1), 0], [860, SOLDADO(2), 0]].forEach(([d, c, prof]) => {
-      const x = -500 + ((corre + 2600 - d) % 2600), toc = (xx, yy) => `<line x1="${f1(xx)}" y1="${f1(yy + 60)}" x2="${f1(xx)}" y2="${f1(yy - 100)}" ${stk(16)}/><line x1="${f1(xx)}" y1="${f1(yy + 60)}" x2="${f1(xx)}" y2="${f1(yy - 100)}" stroke="#8A5A33" stroke-width="8"/><path d="M ${f1(xx)} ${f1(yy - 96)} C ${f1(xx - 30)} ${f1(yy - 140)} ${f1(xx - 4)} ${f1(yy - 176)} ${f1(xx)} ${f1(yy - 210)} C ${f1(xx + 26)} ${f1(yy - 170)} ${f1(xx + 30)} ${f1(yy - 136)} ${f1(xx)} ${f1(yy - 96)} Z" fill="#FFB43C" ${stk(5)}/>`;
-      if (!prof) s += `<circle cx="${f1(x + 120)}" cy="${f1(900 - 470)}" r="300" fill="url(#jzGlow)" opacity="0.85"/>`;
+      const x = 560 + corre - d, toc = (xx, yy) => `<line x1="${f1(xx)}" y1="${f1(yy + 60)}" x2="${f1(xx)}" y2="${f1(yy - 100)}" ${stk(16)}/><line x1="${f1(xx)}" y1="${f1(yy + 60)}" x2="${f1(xx)}" y2="${f1(yy - 100)}" stroke="#8A5A33" stroke-width="8"/><path d="M ${f1(xx)} ${f1(yy - 96)} C ${f1(xx - 30)} ${f1(yy - 140)} ${f1(xx - 4)} ${f1(yy - 176)} ${f1(xx)} ${f1(yy - 210)} C ${f1(xx + 26)} ${f1(yy - 170)} ${f1(xx + 30)} ${f1(yy - 136)} ${f1(xx)} ${f1(yy - 96)} Z" fill="#FFB43C" ${stk(5)}/>`;
+      // o fogo das tochas fica fora do sépia (é a única cor da memória)
+      if (!prof) { const fx = x + 148, fy = 470 + Math.sin(t * 14 + d) * 4, fl = 1 + Math.sin(t * 17 + d) * 0.1; fogo += `<circle cx="${f1(fx)}" cy="${f1(fy)}" r="${f1(150 * fl)}" fill="url(#jzGlow)" opacity="0.75"/><path d="M ${f1(fx)} ${f1(fy + 46)} C ${f1(fx - 30)} ${f1(fy + 6)} ${f1(fx - 6)} ${f1(fy - 30 * fl)} ${f1(fx + 2)} ${f1(fy - 62 * fl)} C ${f1(fx + 26)} ${f1(fy - 22)} ${f1(fx + 30)} ${f1(fy + 12)} ${f1(fx)} ${f1(fy + 46)} Z" fill="#FF9A2E" opacity="0.85"/><path d="M ${f1(fx)} ${f1(fy + 34)} C ${f1(fx - 12)} ${f1(fy + 14)} ${f1(fx)} ${f1(fy - 6)} ${f1(fx + 2)} ${f1(fy - 24)} C ${f1(fx + 12)} ${f1(fy - 4)} ${f1(fx + 12)} ${f1(fy + 16)} ${f1(fx)} ${f1(fy + 34)} Z" fill="#FFF0B3" opacity="0.9"/>`; }
       s += fig({ x, y: 900, s: 0.8, c, t, walk: t * 14 + d, lean: 6, face: { look: prof ? [-0.8, 0] : [1, 0], wide: prof ? 0.8 : 0, brow: prof ? [[-0.6, 0.8], [-0.6, 0.8]] : [[1, 0], [1, 0]] }, armR: prof ? null : { to: [150, -360], hand: 'fist', prop: toc, front: true } }).tudo;
     });
-    return s;
+    return { s, fogo };
   }
   function scMetade(t) {
     const T0 = at(48), T1 = wt(48, 'um') - 0.1, tM = wt(48, 'mandou');
     const vira = E.inOut(prog(t, tM - 0.1, tM + 0.35));
     const id = 'b4m' + (UID++);
-    let s = `<g filter="url(#jzSepia)" opacity="0.9"><g filter="url(#jzBlur3)">${tochasMemoria(t)}</g></g>`;
+    const mem = tochasMemoria(t, T0);
+    let s = `<g filter="url(#jzSepia)" opacity="0.9">${borra(mem.s, 3, [0, -80, 2000, 1200])}</g>${borra(mem.fogo, 3, [0, -80, 2000, 1200])}`;
     s += `<rect ${BIG} fill="#1A0E14" opacity="0.12"/>`;
     const jz = fig({ x: 1110, y: 1360, s: 2.0, c: JEZ, crown: true, t, noShadow: true, bob: resp(t, 0, 2), tilt: lerp(-4, 2, vira), hx: 0,
       face: { look: [lerp(0.8, 0, vira), lerp(0.1, 0.05, vira)], lid: lerp(0.45, 0.3, vira), smirk: 0.2 * vira, curve: lerp(-0.15, 0.05, vira), mw: 24, brow: [[0.45, 0], [0.45, 0.1 * vira]], blink: vira > 0.05 && vira < 0.95 ? 0 : piscar(t, 1.6), glint: 0.3 + 0.3 * Math.sin(t * 2) } });
@@ -3367,14 +3455,15 @@ const BLOCO_4 = (() => {
     const T0 = at(49), T1 = wt(49, 'fizeram') - 0.1, tC = wt(49, 'cidade');
     const abre = E.out(prog(t, T0, T0 + 0.35)), troca = E.inOut(prog(t, tC - 0.15, tC + 0.1));
     const assente = t > tC + 0.05 ? Math.sin(prog(t, tC + 0.05, T1 + 0.1) * PI * 2) * 10 : 0;
-    let s = `<g filter="url(#jzBlur7)">${pracaFundo(t) + povo(t)}</g>`;
+    let s = borra(pracaFundo(t) + povo(t), 7, [200, 100, 1520, 900]);
     const meio = fig({ x: 960, y: 900, s: 0.98, c: ANCIAO(2), t, bob: resp(t), hy: 10 + assente, tilt: 3,
       face: { look: [lerp(0, 0.6, troca), lerp(0.9, 0, troca)], lid: 0.3 * (1 - troca), brow: [[0.2, 0.3 * troca], [0.2, 0.3 * troca]], blink: piscar(t, 0.4) },
-      armL: { to: [-118, -212], hand: 'fist', front: true, bend: 'dentro' }, armR: { to: [118, -212], hand: 'fist', front: true, bend: 'dentro' } });
+      armL: { to: [-128, -214], hand: 'fist' }, armR: { to: [128, -214], hand: 'fist' } });
     const lado = (i, x, sd) => fig({ x, y: 910, s: 0.95, c: ANCIAO(i), t, bob: resp(t, i), lean: sd * 7 * (1 - troca), hy: 6 + assente * 0.8, tilt: sd * 8 * (1 - troca),
       face: { look: [lerp(sd * 0.8, sd * 0.3, troca), lerp(0.7, 0.05, troca)], brow: [[0.3, 0], [0.3, 0]], blink: piscar(t, i + 0.7) } }).tudo;
-    s += lado(0, 660, 1) + lado(1, 1260, -1) + meio.tras + meio.corpo + meio.ombros + meio.cabeca;
-    s += pergaminho(960, 900 - 214, 0.62, { aberto: lerp(0.3, 1, abre), selo: true }) + meio.bracoL + meio.bracoR;
+    s += lado(0, 660, 1) + lado(1, 1260, -1) + meio.tras + meio.bracoL + meio.bracoR + meio.corpo + meio.ombros + meio.cabeca;
+    const by = 900 + resp(t) - 214 * 0.98, punho = (x) => `<circle cx="${f1(x)}" cy="${f1(by)}" r="23" fill="${ANCIAO(2).skin}" ${stk(5.5)}/><path d="M ${f1(x - 10)} ${f1(by - 8)} l 0 16 M ${f1(x)} ${f1(by - 10)} l 0 18 M ${f1(x + 10)} ${f1(by - 8)} l 0 16" stroke="${OL}" stroke-width="3.5" opacity="0.5"/>`;
+    s += pergaminho(960, 900 - 214, 0.62, { aberto: lerp(0.3, 1, abre), selo: true }) + punho(960 - 128 * 0.98) + punho(960 + 128 * 0.98);
     return out(V(s, 960, 540, lerp(1.32, 1.38, prog(t, T0, T1))), { vig: 1 });
   }
   // ---------------------------------------------------------------- 49. "fizeram exatamente o que estava escrito": levam Nabote para fora do portão
@@ -3392,26 +3481,28 @@ const BLOCO_4 = (() => {
     s += rect(-500, CH, 2920, 700, '#D9C4A2') + `<line x1="-500" y1="${CH}" x2="2420" y2="${CH}" ${stk(7)}/>` + [840, 920, 1040, 1220].map((y) => `<line x1="-500" y1="${y}" x2="2420" y2="${y}" stroke="#B9A27E" stroke-width="4" opacity="0.7"/>`).join('');
     // o povo que vem atrás, e as autoridades olhando
     const xn = lerp(1380, 700, E.inOut(u)), passo = t * 8;
-    s += multidao(t, { x0: xn + 260, x1: xn + 1100, y0: 800, y1: 900, fileiras: 2, n: 6, s0: 0.66, s1: 0.82, c: POVO, olhar: -1, pula: 8, seed: 61, bracos: (i, tt) => (i % 3 === 0 ? 0.3 + 0.2 * Math.sin(tt * 5 + i) : 0) });
-    s += fig({ x: 1760, y: 860, s: 0.85, c: ANCIAO(0), t, face: { look: [-1, 0.1], brow: [[0.4, 0], [0.4, 0]], blink: piscar(t, 2) } }).tudo + fig({ x: 1900, y: 880, s: 0.85, c: ANCIAO(1), t, face: { look: [-1, 0.1], blink: piscar(t, 1) } }).tudo;
-    // Nabote, levado pelos braços, olha para trás
-    const ombro = (sd) => [xn + sd * 84 * 0.9, 930 - 270 * 0.9];
-    const h0 = fig({ x: xn - 170, y: 930, s: 0.92, c: POVO(2), t, walk: passo + 1, face: { look: [-1, 0], brow: [[0.6, 0], [0.6, 0]], blink: piscar(t, 0.5) }, armR: { to: [(ombro(-1)[0] - (xn - 170)) / 0.92, (ombro(-1)[1] + 70 - 930) / 0.92], hand: 'fist', front: true } });
-    const h1 = fig({ x: xn + 170, y: 930, s: 0.92, c: POVO(4), t, walk: passo + 2.5, face: { look: [-1, 0], brow: [[0.6, 0], [0.6, 0]], blink: piscar(t, 1.5) }, armL: { to: [(ombro(1)[0] - (xn + 170)) / 0.92, (ombro(1)[1] + 70 - 930) / 0.92], hand: 'fist', front: true } });
-    const nab = fig({ x: xn, y: 930, s: 0.9, c: NABOTE, t, walk: passo, lean: -4, face: { look: [0.95, -0.1], wide: 0.7, curve: -0.6, brow: [[-0.8, 0.9], [-0.8, 0.9]], sweat: true, blink: 0 }, armL: { to: [-150, -160] }, armR: { to: [150, -160] } });
-    s += nab.tudo + h0.tudo + h1.tudo;
-    return out(V(s, lerp(1150, 860, E.inOut(u)), 520, lerp(1.06, 1.12, u)), { vig: 1 });
+    s += multidao(t, { x0: xn + 260, x1: xn + 1100, y0: 820, y1: 880, fileiras: 2, n: 6, s0: 0.7, s1: 0.82, c: POVO, olhar: -1, pula: 8, seed: 61, bracos: levP((i, tt) => (i % 3 === 0 ? 0.45 + 0.25 * Math.sin(tt * 5 + i) : 0)) });
+    s += fig({ x: 1760, y: 850, s: 0.85, c: ANCIAO(0), t, face: { look: [-1, 0.1], brow: [[0.4, 0], [0.4, 0]], blink: piscar(t, 2) } }).tudo + fig({ x: 1900, y: 860, s: 0.85, c: ANCIAO(1), t, face: { look: [-1, 0.1], blink: piscar(t, 1) } }).tudo;
+    // Nabote, levado pelos braços, olha para trás; os dois homens ficam um pouco atrás dele
+    const NY = 875, HY = 860, HS = 0.86, NSc = 0.9;
+    const braco = (sd) => [xn + sd * 120 * NSc, NY - 250 * NSc];   // o braço de Nabote, onde eles seguram
+    const h0 = fig({ x: xn - 175, y: HY, s: HS, c: POVO(2), t, walk: passo + 1, face: { look: [-1, 0], brow: [[0.6, 0], [0.6, 0]], blink: piscar(t, 0.5) }, armR: { to: [(braco(-1)[0] - (xn - 175)) / HS, (braco(-1)[1] - HY) / HS], hand: 'fist', front: true } });
+    const h1 = fig({ x: xn + 175, y: HY, s: HS, c: POVO(4), t, walk: passo + 2.5, face: { look: [-1, 0], brow: [[0.6, 0], [0.6, 0]], blink: piscar(t, 1.5) }, armL: { to: [(braco(1)[0] - (xn + 175)) / HS, (braco(1)[1] - HY) / HS], hand: 'fist', front: true } });
+    const nab = fig({ x: xn, y: NY, s: NSc, c: NABOTE, t, walk: passo, lean: -4, face: { look: [0.95, -0.1], wide: 0.7, curve: -0.6, brow: [[-0.8, 0.9], [-0.8, 0.9]], sweat: true, blink: 0 }, armL: { to: [-130, -170] }, armR: { to: [130, -170] } });
+    const sem = (L, k) => L.sombra + L.tras + L.pes + L.corpo + (k === 'R' ? L.bracoL : L.bracoR) + L.ombros + L.cabeca;
+    s += sem(h0, 'R') + sem(h1, 'L') + nab.tudo + h0.bracoR + h1.bracoL;
+    return out(V(s, lerp(1150, 860, E.inOut(u)), 560, lerp(1.06, 1.12, u)), { vig: 1 });
   }
   // ---------------------------------------------------------------- 49 (pausa). Fora da cidade: silhuetas erguem os braços contra o céu; corta antes
   function scPedras(t) {
     const T0 = fim(49) + 0.15, T1 = at(50);
     let s = ceu('sangue', t, { solX: 1200, solY: 640 }) + hills(760, 60, 0.004, 71, '#5F2E29', 0, -500, 2420);
-    s += `<g filter="url(#jzSil)">` + muro(-500, 380, 380, 820, MURO, 73, 70) + [0, 1, 2, 3, 4].map((i) => rect(-480 + i * 170, 330, 96, 56, MURO.base)).join('') + `</g>`;
+    s += rect(-500, 380, 880, 460, '#2A1820') + [0, 1, 2, 3, 4].map((i) => rect(-480 + i * 170, 330, 96, 56, '#2A1820')).join('');
     const P = [[560, 1.05, 0.05], [720, 1.2, 0], [880, 1.1, 0.12], [1040, 1.28, 0.03], [1200, 1.12, 0.09], [1360, 1.22, 0.15], [1520, 1.06, 0.06]];
     P.forEach(([x, sc, d], i) => {
-      const b = E.inOut(prog(t, T0 + 0.1 + d, T0 + 0.65 + d)), a = ((20 + b * 130) * PI) / 180;
+      const sobe = E.inOut(prog(t, T0 + 0.1 + d, T0 + 0.6 + d)), b = 1 - sobe, a = ((20 + b * 130) * PI) / 180;
       s += figP(x, 930, sc, POVO(i), t, { bracos: b, sil: '#1E1014' });
-      [-1, 1].forEach((sd) => { if (b > 0.4 && (i + (sd > 0 ? 1 : 0)) % 2 === 0) { const ex = x + sc * (sd * 54 + sd * Math.sin(a) * 70), ey = 930 + sc * (-178 - Math.cos(a) * 70); s += `<ellipse cx="${f1(ex)}" cy="${f1(ey - 16 * sc)}" rx="${f1(17 * sc)}" ry="${f1(14 * sc)}" fill="#1E1014"/>`; } });
+      [-1, 1].forEach((sd) => { if (sobe > 0.5 && (sd > 0 || i % 2)) { const ex = x + sc * (sd * 54 + sd * Math.sin(a) * 70), ey = 930 + sc * (-178 - Math.cos(a) * 70); s += `<ellipse cx="${f1(ex)}" cy="${f1(ey - 16 * sc)}" rx="${f1(17 * sc)}" ry="${f1(14 * sc)}" fill="#1E1014"/>`; } });
     });
     s += `<path d="M -500 1480 L -500 860 Q 300 800 960 830 Q 1600 860 2420 810 L 2420 1480 Z" fill="#1E1014"/>`;
     return out(V(s, 1000, 520, lerp(1.0, 1.05, prog(t, T0, T1))), { vig: 1.3 });
@@ -3479,7 +3570,7 @@ const BLOCO_4 = (() => {
     const T0 = wt(50, 'só') - 0.15, T1 = at(51);
     const bal = (k) => Math.sin(t * 2.6 + k) * 6;
     let s = ceu('tarde', t, { solX: 1500, solY: 200 });
-    s += `<g filter="url(#jzBlur7)">` + [0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => { const x = -300 + i * 330; return `<line x1="${x}" y1="560" x2="${x}" y2="320" stroke="#5A4630" stroke-width="24"/>` + [[-60, 300], [10, 260], [70, 310]].map(([a, b]) => `<circle cx="${x + a + bal(i)}" cy="${b}" r="70" fill="${(i + a) % 2 ? '#6E8A4A' : '#5A7A3E'}"/>`).join(''); }).join('') + `</g>`;
+    s += borra([0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => { const x = -300 + i * 330; return `<line x1="${x}" y1="560" x2="${x}" y2="320" stroke="#5A4630" stroke-width="24"/>` + [[-60, 300], [10, 260], [70, 310]].map(([a, b]) => `<circle cx="${x + a + bal(i)}" cy="${b}" r="70" fill="${(i + a) % 2 ? '#6E8A4A' : '#5A7A3E'}"/>`).join(''); }).join(''), 7, [-100, 0, 2100, 640]);
     s += rect(-500, 520, 2920, 1000, '#D9BE90') + `<path d="M -500 520 L 2420 520" stroke="#B9A27A" stroke-width="5"/>`;
     const r = rng(91);
     for (let i = 0; i < 40; i++) { const x = -400 + r() * 2720, y = 560 + r() * 700, k = 0.6 + (y - 520) / 600; s += `<ellipse cx="${f1(x)}" cy="${f1(y)}" rx="${f1(16 * k)}" ry="${f1(7 * k)}" fill="#C4A878" ${stk(2.5 * k)}/>`; }
@@ -3497,38 +3588,39 @@ const BLOCO_4 = (() => {
   function scSoube(t) {
     const T0 = at(51), T1 = wt(51, 'disse') - 0.15, tS = wt(51, 'soube');
     const chega = E.out(prog(t, T0, T0 + 0.45)), sorri = E.out(prog(t, tS, tS + 0.35));
-    const ms = fig({ x: lerp(1300, 1010, chega), y: 920, s: 0.9, c: MENSAGEIRO, t, walk: chega < 1 ? t * 10 : null, lean: -12 * chega, hy: 18 * chega, tilt: -8 * chega,
+    const ms = fig({ x: lerp(1320, 1050, chega), y: 920, s: 0.9, c: MENSAGEIRO, t, walk: chega < 1 ? t * 10 : null, lean: -12 * chega, hy: 18 * chega, tilt: -8 * chega,
       face: { look: [-1, 0.1], lid: 0.3, curve: 0, brow: [[-0.2, 0.3], [-0.2, 0.3]], blink: piscar(t, 0.7) },
-      armL: chega > 0.6 ? { to: [-56, -404], hand: 'open', front: true } : null });
+      armL: chega > 0.6 ? { to: [-96, -326], hand: 'open', front: true } : null });
     const jz = fig({ x: 760, y: 900, s: 0.98, c: JEZ, crown: true, t, bob: resp(t), tilt: lerp(0, 6, chega), hx: 4 * sorri,
       face: { look: [lerp(0.2, 0.9, chega) - 0.5 * sorri, lerp(0, 0.2, sorri)], lid: lerp(0.2, 0.55, sorri), smirk: sorri, curve: 0.45 * sorri, brow: [[0.15 + 0.15 * sorri, 0.2], [-0.2 - 0.3 * sorri, 0.4 + 0.5 * sorri]], blink: piscar(t, 1.2) },
       armL: { to: QUAD.L }, armR: { to: QUAD.R } });
     const s = salaoW(t) + jz.tudo + ms.tudo;
     return out(V(s, 860, 500, lerp(1.5, 1.56, prog(t, T0, T1))), { vig: 1 });
   }
-  // ---------------------------------------------------------------- 51. "Levante-se e tome posse da vinha.": ele pula da cama
+  // ---------------------------------------------------------------- 51. "Levante-se e tome posse da vinha.": ele se vira, senta e pula da cama
   function scPula(t) {
-    const T0 = wt(51, 'disse') - 0.15, tL = wt(51, 'levantese'), tP = wt(51, 'posse');
+    const T0 = wt(51, 'disse') - 0.15, tL = wt(51, 'levantese');
     const boca = bocaQ(t, 51, 'levantese');
-    const sen = EZ.over(prog(t, tL + 0.12, tL + 0.38)), salto = prog(t, tL + 0.45, tL + 0.95), pousou = t > tL + 0.95;
-    const fora = E.out(prog(t, tL + 0.2, tL + 0.6));
-    const q = quarto4(t, { bandeja: 1, cob: { dx: 420 * fora, dy: -160 * Math.sin(fora * PI) + 200 * fora, rot: 25 * fora, sx: 1, sy: 1 - 0.4 * fora } });
-    const pula = pousou ? Math.abs(Math.sin((t - tL - 0.95) * 7)) : 0;
-    let ac;
-    const feliz = { eyes: 'feliz', curve: 1, open: 0.55, mw: 30, brow: [[-0.3, 0.9], [-0.3, 0.9]] };
+    const vira = prog(t, tL + 0.02, tL + 0.28), sen = EZ.over(prog(t, tL + 0.3, tL + 0.52)), salto = prog(t, tL + 0.58, tL + 1.05), pousou = t > tL + 1.05;
+    const fora = E.out(prog(t, tL + 0.3, tL + 0.7));
+    const q = quarto4(t, { cob: { dx: 420 * fora, dy: -160 * Math.sin(fora * PI) + 200 * fora, rot: 25 * fora, sx: 1, sy: 1 - 0.4 * fora } });
+    const pula = pousou ? Math.abs(Math.sin((t - tL - 1.05) * 7)) : 0;
+    const feliz = { eyes: 'feliz', curve: 1, open: 0.55, mw: 30, brow: [[-0.3, 0.9], [-0.3, 0.9]], crownRot: 6 };
+    let ac = '', cima = '';
     if (salto <= 0) {
-      ac = acabeCama(t, { senta: sen, face: sen > 0.2 ? { look: [-0.9, -0.2], wide: 0.6, curve: 0.8, brow: [[-0.5, 1], [-0.5, 1]] } : { look: [1, 0.2], curve: -0.8, mw: 18, lid: 0.45, brow: [[-0.4, 0.4], [-0.4, 0.4]], blink: piscar(t, 1.4) },
-        armL: { to: [lerp(-108, -200, sen), lerp(-128, -330, sen)], hand: 'open' }, armR: { to: [lerp(108, 200, sen), lerp(-128, -330, sen)], hand: 'open' } }).tudo;
+      const A = acabeCama(t, { vira, senta: sen, face: { look: [lerp(0.4, -0.9, sen), lerp(-0.9, -0.2, sen)], wide: 0.6, curve: 0.8, brow: [[-0.5, 1], [-0.5, 1]] },
+        armL: { to: [lerp(40, -200, sen), lerp(-236, -330, sen)], hand: 'open', front: true }, armR: { to: [lerp(-36, 200, sen), lerp(-226, -330, sen)], hand: 'open', front: true } });
+      ac = A.corpo; cima = A.cima;
     } else {
       // do meio da cama até o chão na frente dela, num arco
-      const u = E.inOut(salto), sc = lerp(AQ.s, 0.92, u), wx = lerp(AQ.px, 1160, u), wy = lerp(AQ.py, 905 - 190 * 0.92, u) - Math.sin(u * PI) * 150;
+      const u = E.inOut(salto), sc = lerp(AS, 0.92, u), wx = lerp(AWX, 1160, u), wy = lerp(AWY, 905 - 190 * 0.92, u) - Math.sin(u * PI) * 150;
       ac = figGira({ s: sc, c: ACABE, t, face: feliz, squash: -0.06 * Math.sin(u * PI), armL: { to: [-200, -400], hand: 'open' }, armR: { to: [200, -400], hand: 'open' } }, -8 * Math.sin(u * PI), wx, wy).tudo;
     }
     const acPe = pousou ? fig({ x: 1160, y: 905, s: 0.92, c: ACABE, t, bob: -pula * 26, squash: 0.08 * Math.max(0, 1 - pula * 3), face: { ...feliz, crownDy: pula * 10 }, armL: { to: [-210, -420 + pula * 30], hand: 'open' }, armR: { to: [210, -420 + pula * 30], hand: 'open' } }).tudo : '';
     const jz = fig({ x: JQ.x, y: JQ.y, s: JQ.s, c: JEZ, crown: true, t, bob: resp(t), hy: boca * 4, tilt: lerp(3, -4, sen),
       face: { look: pousou ? [0.9, 0.05] : [0.85, 0.45], lid: 0.45, smirk: 1, curve: 0.35, open: boca, mw: 26, brow: [[0.2, 0.3], [-0.5, 0.95]], blink: piscar(t, 2.7) },
       armL: { to: QUAD.L }, armR: { to: QUAD.R } });
-    const s = q.fundo + (pousou ? '' : ac) + (fora > 0 ? q.pe + q.cob : q.cob + q.pe) + acPe + jz.tudo;
+    const s = q.fundo + portaFolha(140, 920, 230, 520, 0) + (pousou ? '' : ac) + (fora > 0 ? q.pe + q.cob : q.cob + q.pe) + cima + acPe + jz.tudo;
     return out(V(s, 900, 520, lerp(1.14, 1.2, prog(t, T0, at(52)))), { vig: 1 });
   }
   // ---------------------------------------------------------------- 52. "Ela não jogou uma pedra. Bastou o selo.": as mãos limpas e o anel
@@ -3541,18 +3633,21 @@ const BLOCO_4 = (() => {
     // a mão esquerda se abre, vazia (palma para cima); depois a direita sobe com o anel entre os dedos
     const abre = E.out(prog(t, T0 + 0.1, T0 + 0.5)), sobe = E.out(prog(t, tB - 0.35, tB + 0.05)), afasta = E.inOut(prog(t, tB - 0.35, tB + 0.05));
     s += maoPerto(lerp(500, 600, abre) - 160 * afasta, lerp(900, 640, abre) + 60 * afasta, 2.1, lerp(-40, -70, abre), JEZ, 'aberta');
-    const gira = Math.sin(t * 2.4) * 22 + (t - T0) * 30, SJ = 2.2, angJ = lerp(-150, -160, sobe);
-    const pin = roda(0, 0, angJ, 133 * SJ, -8 * SJ), ring = [lerp(1500, 1120, sobe), lerp(1250, 470, sobe)];
+    // o anel fica preso pela base, entre o polegar e o indicador, e gira de leve nos dedos
+    const gira = Math.sin(t * 3.1) * 18, SJ = 2.2, angJ = lerp(-150, -160, sobe), SR = 2.5;
+    const pin = roda(0, 0, angJ, 133 * SJ, -8 * SJ), ring = [lerp(1500, 1120, sobe), lerp(1250, 500, sobe)];
     if (sobe > 0) {
-      s += anelSelo(ring[0], ring[1] - 10, 1.8, gira);
       s += maoPerto(ring[0] - pin[0], ring[1] - pin[1], SJ, angJ, JEZ, 'pinca', { fecha: 1 });
+      const [cx, cy] = roda(ring[0], ring[1], gira, 0, -30 * SR);
+      s += anelSelo(cx, cy, SR, gira);
     }
-    s += brilho(ring[0] + 20, ring[1] - 110, 2, Math.sin(prog(t, tS - 0.05, tS + 0.5) * PI));
+    const [gx, gy] = roda(ring[0], ring[1], gira, 0, -76 * SR);
+    s += brilho(gx + 10, gy, 2, Math.sin(prog(t, tS - 0.05, tS + 0.5) * PI));
     return out(V(s, 960, 540, lerp(1.0, 1.1, prog(t, T0, at(53)))), { vig: 1.3 });
   }
   // ---------------------------------------------------------------- 53 e 54. Acabe toma posse da vinha; Elias aparece
   const PASSO_Y = 880, AV = 640, EV = 1320;   // o caminho; onde ficam Acabe e Elias no confronto
-  const CACHO = [880, 718];                   // o cacho que ele pega (na fileira de trás)
+  const CACHO = [920, 726];                   // o cacho que ele pega (na fileira de trás)
   function scPosse(t) {
     const T0 = at(53), T1 = wt(54, 'que') - 0.2, tP = wt(53, 'posse');
     const anda = prog(t, T0, tP - 0.1), x = lerp(200, AV, E.out(anda));
@@ -3643,11 +3738,12 @@ const BLOCO_4 = (() => {
     const v = vinha4(t, { vento: 2, tempestade: 0.7 });
     const id = 'b4c' + (UID++);
     let sh = '';
-    [[0, 2.3, 0], [0.45, 2.0, 1]].forEach(([d, sc, k]) => { const p = prog(t, tC - 0.2 + d, T1 + 0.3 + d), x = lerp(820, -260, p); if (p > 0 && p < 1) sh += sombraCao({ x, y: 820, s: sc, flip: true, walk: t * 9 + k * 2, t, head: Math.sin(t * 3 + k) * 6 }, 0.45); });
+    // dois cães em fila, um atrás do outro, passando no muro atrás dele
+    [[0, 1.5, 0], [0.75, 1.35, 1]].forEach(([d, sc, k]) => { const p = prog(t, tC - 0.3 + d, tC + 1.9 + d), x = lerp(900, -420, p); if (p > 0 && p < 1) sh += sombraCao({ x, y: 640 + k * 20, s: sc, flip: true, walk: t * 11 + k * 2, t, head: 20 + Math.sin(t * 4 + k) * 6, wag: 0.9 }, 0.5); });
     const segue = E.inOut(prog(t, tC - 0.1, tC + 0.4));
     const ac = fig({ x: 720, y: PASSO_Y, s: 1.0, c: ACABE, t, bob: resp(t), hx: Math.sin(t * 40) * 2, tilt: -4,
       face: { look: [lerp(0.8, -0.9, segue), lerp(-0.1, -0.2, segue)], wide: 0.7, curve: -0.65, mw: 20, brow: [[-0.85, 0.9], [-0.85, 0.9]], sweat: true, crownRot: -16, crownDy: 6, blink: 0 },
-      armL: { to: [-150, -250], hand: 'open' }, armR: { to: [60, -240], hand: 'open', front: true } });
+      armL: { to: [-30 + Math.sin(t * 30) * 4, -250], hand: 'fist', front: true }, armR: { to: [40, -236], hand: 'open', front: true } });
     const s = v.fundo + `<clipPath id="${id}"><rect x="-500" y="200" width="1060" height="660"/></clipPath><g clip-path="url(#${id})">${sh}</g>` + ac.tudo + v.frente + sombraTempo(0.7);
     return out(V(s, 600, 450, lerp(1.72, 1.8, prog(t, T0, T1))), { vig: 1.25 });
   }
@@ -3713,7 +3809,7 @@ const BLOCO_4 = (() => {
     { a: at(48), b: wt(48, 'um') - 0.1, f: scMetade, ref: null, cut: true, dark: true },
     { a: wt(48, 'um') - 0.1, b: at(49), f: (t) => scNabPerto(t, 'triste'), ref: null, cut: true, dark: true },
     { a: at(49), b: wt(49, 'fizeram') - 0.1, f: scLeem, ref: '1 Reis 21:11', cut: true, dark: true },
-    { a: wt(49, 'fizeram') - 0.1, b: fim(49) + 0.15, f: scPortao, ref: null, cut: true, dark: false },
+    { a: wt(49, 'fizeram') - 0.1, b: fim(49) + 0.15, f: scPortao, ref: null, cut: true, dark: true },
     { a: fim(49) + 0.15, b: at(50), f: scPedras, ref: null, cut: true, dark: true },
     { a: at(50), b: wt(50, 'só') - 0.15, f: scVinhaVazia, ref: '1 Reis 21:13', cut: true, dark: true },
     { a: wt(50, 'só') - 0.15, b: at(51), f: scFaca, ref: null, cut: true, dark: false },
@@ -3735,7 +3831,7 @@ const BLOCO_4 = (() => {
   // ---------------------------------------------------------------- efeitos sonoros, no quadro da animação
   const B = batidas(), tLv = wt(42, 'levantese'), tL51 = wt(51, 'levantese');
   const som = [
-    [LIMITES[3] + 0.02, 'porta', 0.7], [LIMITES[3] + 0.4, 'passos_b', 0.4],
+    [LIMITES[3] + 0.06, 'porta', 0.7], [LIMITES[3] + 0.4, 'passos_b', 0.4], [wt(41, 'e') + 0.25, 'porta', 0.35],
     [tLv - 0.02, 'pano', 0.8], [wt(42, 'conseguirei') + 0.02, 'tinido_a', 0.3],
     [at(43) + 0.1, 'escrita', 0.65, 2.2], [wt(43, 'e') + 0.26, 'tinido_a', 0.45],
     [B[0], 'carimbo', 0.8], [B[1], 'carimbo', 0.7], [B[2], 'carimbo', 0.85],
@@ -3745,7 +3841,7 @@ const BLOCO_4 = (() => {
     [at(48) + 0.1, 'tocha', 0.35, 3.0],
     [wt(49, 'fizeram') - 0.05, 'passos_terra', 0.45, 2.4], [fim(49) + 0.65, 'pedras', 0.3],
     [at(50) + 0.05, 'brisa', 0.45, 3.6], [wt(50, 'só'), 'folhas', 0.3],
-    [tL51 + 0.25, 'pano', 0.55], [tL51 + 0.95, 'baque', 0.35],
+    [tL51 + 0.3, 'pano', 0.55], [tL51 + 1.05, 'baque', 0.35],
     [wt(52, 'selo') - 0.03, 'tinido_a', 0.6],
     [at(53) + 0.05, 'passos_terra', 0.35, 1.6], [wt(53, 'posse') + 0.62, 'folhas', 0.35], [wt(53, 'posse') + 1.5, 'comer', 0.45],
     [wt(54, 'elias') - 0.4, 'vento_a', 0.5, 6.5], [wt(54, 'elias') - 0.1, 'whoosh2', 0.55],
@@ -4642,7 +4738,7 @@ const BLOCO_6 = (() => {
     let fora = `<rect x="${QJ.jx - 200}" y="${QJ.jtopo - 20}" width="400" height="460" fill="url(#jzSkyGold)"/><circle cx="${QJ.jx + 70}" cy="${QJ.jtopo + 130}" r="110" fill="url(#jzGlowW)" opacity="0.8"/><circle cx="${QJ.jx + 70}" cy="${QJ.jtopo + 130}" r="26" fill="#FFF6D6"/>`;
     fora += hills(560, 22, 0.012, 5, '#C8A07A', 0, QJ.jx - 200, QJ.jx + 200) + hills(600, 14, 0.02, 7, '#B98E66', 0, QJ.jx - 200, QJ.jx + 200);
     fora += `<path d="M ${QJ.jx - 200} 612 Q ${QJ.jx} 596 ${QJ.jx + 200} 604" fill="none" stroke="#E6CDA4" stroke-width="7"/>`;
-    if (o.poeira != null) { const px = lerp(QJ.jx + 110, QJ.jx - 90, o.poeira); fora += rastro(px + 14, 604, t, { n: 7, len: 130, s: 0.34, rate: 2.2, dir: 1, c: '#F2E4C8' }) + bigaJeu({ x: px, y: 610, s: 0.14, gallop: t * 15, spin: t * 26, t, flip: true }); }
+    if (o.poeira > 0) { const px = lerp(QJ.jx + 190, QJ.jx - 90, o.poeira); fora += rastro(px + 14, 604, t, { n: 7, len: 130, s: 0.34, rate: 2.2, dir: 1, c: '#F2E4C8' }) + bigaJeu({ x: px, y: 610, s: 0.14, gallop: t * 15, spin: t * 26, t, flip: true }); }
     s += `<clipPath id="${id}"><path d="${d}"/></clipPath><g clip-path="url(#${id})">${fora}</g><path d="${d}" fill="none" ${stk(8)}/><rect x="${QJ.jx - QJ.jw / 2 - 26}" y="${QJ.jbase - 8}" width="${QJ.jw + 52}" height="30" rx="8" fill="#B9894A" ${stk(6)}/>`;
     s += `<path d="M ${QJ.jx - 140} 290 L ${QJ.jx + 140} 290 L ${QJ.jx + 380} 1480 L ${QJ.jx - 520} 1480 Z" fill="url(#jzBeam)" opacity="0.5"/>` + ciscos(t, QJ.jx - 300, 300, 600, 600, 18, 9);
     s += cortina(QJ.jx - QJ.jw / 2 - 90, 200, 110, 520, t, '#C68A3A') + cortina(QJ.jx + QJ.jw / 2 - 20, 200, 110, 520, t + 1, '#C68A3A', -1);
@@ -4961,13 +5057,13 @@ const BLOCO_6 = (() => {
       armL: { to: [-250, -236], hand: 'open', front: true }, armR: { to: [150, -250], hand: 'fist', front: true, prop: (x, y) => `<g transform="translate(${f1(x + 30)} ${f1(y + 10)}) rotate(-100)">${tacaSvg(0, 30, 0.8)}</g>` } });
     s += ela.tras + ela.corpo + ela.ombros + ela.cabeca;
     s += `<rect x="440" y="776" width="660" height="34" rx="10" fill="#8A6642" ${stk(7)}/><path d="M 456 810 L 1084 810 L 1100 1100 L 440 1100 Z" fill="#6E4A3A" ${stk(7)}/><path d="M 450 850 L 1090 850" stroke="#B9894A" stroke-width="10"/>`;
-    s += jarroSvg(980, 782, 0.85) + jarroSvg(1056, 784, 0.65, 14) + tacaSvg(560, 780, 0.7) + paoSvg(890, 770, 0.6);
+    s += jarroSvg(980, 782, 0.85) + jarroSvg(1056, 784, 0.65, 14) + paoSvg(890, 770, 0.6);
     s += ela.bracoL + ela.bracoR;
     // Zinri, oficial dos carros, entra e para junto do rei: olha a coroa e leva a mão ao cabo da espada
     const zf = fig({ x: zx, y: 920, s: 0.92, c: ZINRI, t, walk: parou ? null : t * 9, lean: parou ? -4 * mao : 3,
       face: { look: parou ? [-1, 0.45] : [-1, 0.1], lid: parou ? 0.45 : 0.15, smirk: parou ? 0.9 * mao : 0, curve: parou ? 0.2 * mao : 0, brow: [[0.7, 0], [0.7, 0]], blink: piscar(t, 0.6), plume: Math.sin(t * 3) * 4 },
       armL: { to: [-118, -150] }, armR: { to: [lerp(108, 96, mao), lerp(-128, -160, mao)], hand: 'fist', prop: mao > 0.5 ? (x, y) => `<rect x="${f1(x - 9)}" y="${f1(y - 56)}" width="18" height="50" rx="6" fill="#5A3A22" ${stk(4)}/><rect x="${f1(x - 30)}" y="${f1(y - 10)}" width="60" height="14" rx="5" fill="url(#jzBronze)" ${stk(4)}/>` : null, propBack: true } });
-    const bainha = G(zx + 88 * 0.92, 920 - 150 * 0.92, 0.92, `<path d="M -16 0 L 16 0 L 12 150 Q 0 166 -12 150 Z" fill="#6B4A33" ${stk(5)}/><rect x="-24" y="-8" width="48" height="14" rx="5" fill="url(#jzBronze)" ${stk(4)}/>` + (mao > 0.5 ? '' : `<rect x="-9" y="-56" width="18" height="50" rx="6" fill="#5A3A22" ${stk(4)}/>`), -6);
+    const bainha = G(zx + 88 * 0.92, 920 - 150 * 0.92, 0.92, `<path d="M -15 0 L 15 0 L 11 104 Q 0 118 -11 104 Z" fill="#6B4A33" ${stk(5)}/><rect x="-24" y="-8" width="48" height="14" rx="5" fill="url(#jzBronze)" ${stk(4)}/>` + (mao > 0.5 ? '' : `<rect x="-9" y="-56" width="18" height="50" rx="6" fill="#5A3A22" ${stk(4)}/>`), -22);
     s += zf.sombra + zf.tras + zf.pes + zf.corpo + bainha + zf.ombros + zf.cabeca + zf.bracoL + zf.bracoR;
     const inner = camF(s, 1000, 600, 1.04 + 0.06 * prog(t, T0, K.zinri2), 960, 520);
     return memoria(inner, t, T0);
@@ -4978,7 +5074,7 @@ const BLOCO_6 = (() => {
     for (let i = 0; i < 9; i++) s += `<path d="M ${i * 260 - 300} 760 l 60 -60 l 60 60 l -60 60 Z" fill="#6B2434"/>`;
     // a sombra dele cresce no chão
     const sb = E.out(prog(t, tM - 0.45, tM + 0.1));
-    s += borra(`<ellipse cx="${f1(1300 - 200 * sb)}" cy="660" rx="${f1(720 * sb)}" ry="${f1(300 * sb)}" fill="#100810" opacity="${r3(0.42 * sb)}"/><circle cx="${f1(1460 - 200 * sb)}" cy="${f1(420 + 0 * sb)}" r="${f1(170 * sb)}" fill="#100810" opacity="${r3(0.42 * sb)}"/>`, 16);
+    s += borra(`<ellipse cx="${f1(1300 - 200 * sb)}" cy="660" rx="${f1(720 * sb)}" ry="${f1(300 * sb)}" fill="#100810" opacity="${r3(0.42 * sb)}"/><circle cx="${f1(1460 - 200 * sb)}" cy="420" r="${f1(170 * sb)}" fill="#100810" opacity="${r3(0.42 * sb)}"/>`, 16);
     // a taça cai e rola
     const dT = t - tT, tx = dT < 0 ? 1460 : 1460 + Math.min(dT, 0.6) * 260, ty = dT < 0 ? 700 + dT * 2600 : 700 - Math.abs(Math.sin(Math.min(dT, 0.5) * 12)) * 60 * Math.exp(-dT * 6);
     if (dT > -0.3) s += `<g transform="translate(${f1(tx)} ${f1(Math.min(ty, 700))}) rotate(${f1(dT > 0 ? 90 + Math.min(dT, 0.6) * 300 : 30)})">${tacaSvg(0, 40, 1.4)}</g>`;
@@ -5213,7 +5309,9 @@ const BLOCO_6 = (() => {
   function scEntra(t) {
     const T0 = K.entra, anda = prog(t, T0 + 0.05, T0 + 0.75), senta = E.inOut(prog(t, T0 + 0.72, K.come - 0.02));
     const jx = lerp(1780, 960, E.inOut(anda));
-    const s = salaoJeu(t, { jx, sentado: senta, jeu: { walk: anda > 0 && anda < 1 ? t * 9 : null, cloakWind: anda < 1 ? 0.3 : 0.05, face: { look: [anda < 1 ? -0.8 : 0, 0.3], brow: [[0.5, 0], [0.5, 0]], curve: -0.1, lid: 0.2, blink: piscar(t, 0.5) } } });
+    const poe = E.inOut(prog(t, T0 + 0.75, K.come)), my = naMesa(senta);
+    const s = salaoJeu(t, { jx, sentado: senta, bracosAtras: poe < 0.3, jeu: { walk: anda > 0 && anda < 1 ? t * 9 : null, cloakWind: anda < 1 ? 0.3 : 0.05, face: { look: [anda < 1 ? -0.8 : 0, 0.3], brow: [[0.5, 0], [0.5, 0]], curve: -0.1, lid: 0.2, blink: piscar(t, 0.5) },
+      armL: poe > 0 ? { to: [lerp(-108, -150, poe), lerp(-128, my, poe)], hand: 'mitt' } : null, armR: poe > 0 ? { to: [lerp(108, 150, poe), lerp(-128, my, poe)], hand: 'mitt' } : null } });
     return out(camF(s, 960, 560, lerp(1.0, 1.06, prog(t, T0, K.come)), 960, 540), { vig: 1 });
   }
   function scCome(t) {
@@ -5396,7 +5494,7 @@ const BLOCO_6 = (() => {
     { a: K.rostos, b: K.conta, f: scNoiteRostos, ref: null, cut: true, dark: true },
     { a: K.conta, b: K.diz, f: scConta, ref: '2 Reis 9:36', cut: true, dark: true },
     { a: K.diz, b: K.elias, f: (t) => scDiz(t, 0), ref: null, cut: true, dark: true },
-    { a: K.elias, b: K.diz2, f: scElias, ref: '1 Reis 21:23', cut: true },
+    { a: K.elias, b: K.diz2, f: scElias, ref: '1 Reis 21:23', cut: true, dark: true },
     { a: K.diz2, b: K.cova, f: (t) => scDiz(t, 1), ref: '2 Reis 9:36', cut: true, dark: true },
     { a: K.cova, b: K.cova2, f: scCova, ref: null, cut: true, dark: true },
     { a: K.cova2, b: K.b, f: scCovaAberta, ref: [[pal(92, 'ninguém') - 0.2, '2 Reis 9:10']], cut: true, dark: true },
@@ -5435,13 +5533,14 @@ const BLOCO_6 = (() => {
 // o rei da Síria dá a ordem; o arqueiro atira ao acaso; a flecha voa; corte para preto antes de acertar.
 const BLOCO_7 = (() => {
   // ---------------------------------------------------------------- peças deste bloco
-  // wordTime que já vale na carga do bloco (o CHUNKS do index.html só existe depois): mesma conta, direto do SEGS
-  const pw = (i, w, d = 0) => { const ws = SEGS[i][2].replace(/\|/g, ' ').split(/\s+/).filter(Boolean), k = ws.findIndex((x) => x.replace(/[^\p{L}]/gu, '').toLowerCase() === w.toLowerCase()); return (k >= 0 && SEGS[i][4] ? SEGS[i][4][k] - 0.04 : SEGS[i][0]) + d; };
+  const pw = (i, w, d = 0) => wt(i, w, d - 0.04);                 // = wordTime do lib.js (que tira 0,04 s), já na carga do bloco
   const arco = (p, x0, x1, yb, yt) => [lerp(x0, x1, p), yb - (yb - yt) * Math.sin(p * PI)];
   function escuro(x, y, r, op = 0.55, cor = '#0F1030') {
     const id = 'b7e' + (UID++);
     return `<radialGradient id="${id}" gradientUnits="userSpaceOnUse" cx="${f1(x)}" cy="${f1(y)}" r="${f1(r)}"><stop offset="0.25" stop-color="${cor}" stop-opacity="0"/><stop offset="1" stop-color="${cor}" stop-opacity="${op}"/></radialGradient><rect x="-1600" y="-1400" width="5200" height="4000" fill="url(#${id})"/>`;
   }
+  // desfoque com a região presa à área visível (o do boneco-lib mede a caixa do cenário inteiro, ~3000 px, e fica pesado)
+  const DESF = `<defs>${[3, 7, 16].map((d) => `<filter id="b7q${d}" filterUnits="userSpaceOnUse" x="-160" y="-160" width="2240" height="1400"><feGaussianBlur stdDeviation="${d}"/></filter>`).join('')}</defs>`;
   // câmera que põe o ponto (wx, wy) do cenário no centro do quadro (o cam do lib.js fixa o ponto onde ele está)
   const olhar = (inner, wx, wy, z, sx = 0, sy = 0) => cam(inner, wx, wy, z, 960 - wx + sx, 540 - wy + sy);
   // silhueta de uma cor só (em sRGB, para a cor sair como pedida)
@@ -5473,7 +5572,7 @@ const BLOCO_7 = (() => {
     const a = LIMITES[6], tS = pw(93, 'selo'), tT = pw(93, 'terra');
     let fundo = ceu('aurora', t) + muro(-500, 90, 2420, 430, MURO, 61, 76) + rect(-500, 40, 2920, 56, MURO.base);
     fundo += `<circle cx="-100" cy="380" r="700" fill="url(#jzGlow)" opacity="0.55"/>`;
-    let s = `<g filter="url(#jzBlur16)">${fundo}</g>`;
+    let s = DESF + `<g filter="url(#b7q16)">${fundo}</g>`;
     s += rect(-500, 410, 2920, 1100, '#A88A76') + `<rect x="-500" y="410" width="2920" height="200" fill="#C7A68E" opacity="0.6" filter="url(#jzBlur16)"/>`;
     // pedrinhas com luz rasante da esquerda (sombras compridas para a direita)
     const r = rng(19);
@@ -5555,7 +5654,12 @@ const BLOCO_7 = (() => {
   function jeuClose(t) {
     const a = at(95), tL = pw(95, 'lembrou'), tC = pw(95, 'começava');
     const ergue = E.inOut(prog(t, tL - 0.2, tL + 0.5)), longe = E.inOut(prog(t, tC, tC + 0.6));
-    let s = `<g filter="url(#jzBlur16)">${vinhaW(t, { hora: 'aurora', seca: 0.6 })}</g><rect x="-600" y="-500" width="3200" height="2200" fill="#2A1A24" opacity="0.25"/>`;
+    const idf = 'b7f' + (UID++);
+    let s = ceu('aurora', t) + `<linearGradient id="${idf}m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B89878" stop-opacity="0"/><stop offset="0.25" stop-color="#B89878"/><stop offset="1" stop-color="#8A7060"/></linearGradient><radialGradient id="${idf}v"><stop offset="0" stop-color="#7A7048" stop-opacity="0.8"/><stop offset="1" stop-color="#7A7048" stop-opacity="0"/></radialGradient><linearGradient id="${idf}w" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C9B094"/><stop offset="0.8" stop-color="#C9B094"/><stop offset="1" stop-color="#C9B094" stop-opacity="0"/></linearGradient>`;
+    s += `<rect x="-600" y="380" width="3200" height="1400" fill="url(#${idf}m)"/><rect x="-600" y="-200" width="1000" height="1100" fill="url(#${idf}w)"/>`;
+    const r = rng(7);
+    for (let i = 0; i < 26; i++) { const row = i % 3, x = -300 + (i * 157) % 2400, y = 600 + row * 120; s += `<ellipse cx="${x}" cy="${y}" rx="${90 + row * 40}" ry="${50 + row * 24}" fill="url(#${idf}v)" opacity="${r3(0.6 + 0.3 * r())}"/>`; }
+    s += `<rect x="-600" y="-500" width="3200" height="2200" fill="#2A1A24" opacity="0.2"/>`;
     s += `<circle cx="1500" cy="420" r="900" fill="url(#jzGlow)" opacity="0.4"/>`;
     const S = 2.1;
     s += fig({ x: 820, y: 470 + 398 * S, s: S, c: JEU, t, noShadow: true, bob: Math.sin(t * 2) * 2, cloakWind: 0.15, hy: lerp(14, 0, ergue), tilt: lerp(4, -3, ergue),
@@ -5577,7 +5681,7 @@ const BLOCO_7 = (() => {
     const a = TD, b = at(96), tO = pw(95, 'ontem'), tSg = pw(95, 'sangue'), boca = falaEntre(t, tO, fim(95));
     let s = vinhaW(t, {});
     // o jovem Jeú no carro, parado, ouvindo (2 Reis 9:25)
-    s += biga({ x: 40, y: 900, s: 0.62, gallop: null, spin: 0, t, rider: { c: JEU, face: { look: [1, 0.05], lid: 0.2, brow: [[0.2, 0.1], [0.2, 0.1]], blink: piscar(t, 2.0) } } });
+    s += biga({ x: 170, y: 880, s: 0.78, gallop: null, spin: 0, t, rider: { c: JEU, face: { look: [1, 0.05], lid: 0.2, brow: [[0.2, 0.1], [0.2, 0.1]], blink: piscar(t, 2.0) } } });
     // Acabe recua, suando, a coroa entortando
     const recua = E.out(prog(t, tO - 0.1, tO + 0.5)), treme = Math.sin(t * 34) * 2.5 * recua;
     s += fig({ x: lerp(800, 740, recua) + treme, y: 990, s: 1.1, c: ACABE, t, lean: -8 * recua, hy: 6 * recua,
@@ -5602,13 +5706,13 @@ const BLOCO_7 = (() => {
     const luz = E.inOut(prog(t, a, tCo + 0.4)), cresce = E.out(prog(t, tCo, tPa + 0.1)), abre = EZ.over(prog(t, tPa - 0.35, tPa + 0.2)), abre2 = EZ.over(prog(t, tPa, tPa + 0.4));
     let fundo = ceu('aurora', t) + hills(560, 50, 0.003, 11, '#9A7E70') + rect(-500, 600, 2920, 900, '#B89880');
     for (let i = 0; i < 9; i++) { const x = -300 + i * 300, k = 0.9; fundo += `<line x1="${x}" y1="760" x2="${x}" y2="600" stroke="#5A4630" stroke-width="16"/><circle cx="${x - 30}" cy="610" r="34" fill="#9A8A5A"/><circle cx="${x + 30}" cy="600" r="30" fill="#8A7A4A"/>`; }
-    let s = `<g filter="url(#jzBlur16)">${fundo}</g>`;
-    s += `<circle cx="300" cy="200" r="${f1(700 + 300 * luz)}" fill="url(#jzGlow)" opacity="${r3(0.25 + 0.45 * luz)}"/>`;
+    let s = DESF + `<g filter="url(#b7q16)">${fundo}</g>`;
+    s += `<circle cx="300" cy="200" r="${f1(800 + 500 * luz)}" fill="url(#jzGlow)" opacity="${r3(0.3 + 0.6 * luz)}"/><circle cx="200" cy="120" r="${f1(300 + 200 * luz)}" fill="url(#jzGlowW)" opacity="${r3(0.5 * luz)}"/>`;
     // o arame e o toco retorcido, seco
     s += `<line x1="-400" y1="430" x2="2400" y2="420" stroke="#4A3A2A" stroke-width="6"/>`;
     const tronco = 'M 760 1200 C 740 1000 820 900 790 760 C 770 660 840 600 860 520 C 870 470 900 440 940 430 L 1700 420 L 1700 448 L 960 462 C 920 470 910 520 900 560 C 880 640 850 700 870 800 C 890 920 840 1020 880 1200 Z';
     s += `<path d="${tronco}" fill="#6A5038" ${stk(7)}/><path d="${tronco}" fill="url(#jzShBody)"/>`;
-    s += `<path d="M 800 1100 C 790 1000 830 940 815 840 M 830 760 C 820 700 860 650 870 600 M 1000 440 L 1300 432 M 1400 436 L 1650 430" stroke="#4A3626" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.8"/>`;
+    s += `<path d="M 800 1100 C 790 1000 830 940 815 840 M 830 760 C 820 700 860 650 870 600 M 1000 440 L 1300 432 M 1400 436 L 1650 430 M 845 1160 C 830 1060 870 980 850 880 M 812 700 Q 820 660 840 640" stroke="#4A3626" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.8"/><path d="M 790 760 C 770 660 840 600 860 520" fill="none" stroke="#C9A070" stroke-width="5" opacity="${r3(0.6 * luz)}" stroke-linecap="round"/>`;
     s += `<path d="M 1300 440 q 30 40 0 70 q -30 30 6 60 M 1560 430 q -26 44 6 70" stroke="#6A5038" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="880" cy="600" r="22" fill="#5A4430" ${stk(5)}/>`;
     // o broto: o caule cresce do nó e as folhas abrem
     if (cresce > 0) {
@@ -5620,7 +5724,8 @@ const BLOCO_7 = (() => {
     }
     // o raio de sol que chega até o broto, com poeira na luz
     s += `<path d="M ${f1(-200 + 500 * luz)} -400 L ${f1(300 + 500 * luz)} -400 L ${f1(1050)} 700 L ${f1(800)} 700 Z" fill="url(#jzBeam)" opacity="${r3(0.5 * luz)}"/>` + ciscos(t, 400, 0, 700, 700, 24, 3, '#FFF1CF');
-    s += `<rect x="-600" y="-500" width="3200" height="2200" fill="#1A0E1A" opacity="${r3(0.3 * (1 - luz))}"/>`;
+    if (abre > 0) s += `<circle cx="960" cy="420" r="${f1(160 + 80 * abre)}" fill="url(#jzGlowW)" opacity="${r3(0.35 * abre)}"/>`;
+    s += `<rect x="-600" y="-500" width="3200" height="2200" fill="#FFB84A" opacity="${r3(0.14 * luz)}"/><rect x="-600" y="-500" width="3200" height="2200" fill="#1A0E1A" opacity="${r3(0.35 * (1 - luz))}"/>`;
     return out(cam(s, 900, 560, 1.0 + 0.1 * E.inOut(prog(t, a, b))), { vig: 1.0 });
   }
 
@@ -5653,11 +5758,11 @@ const BLOCO_7 = (() => {
   function campoBatalha(t, o = {}) {
     let s = ceu('tarde', t, { solX: 1300, solY: 260 }) + `<rect x="-600" y="-500" width="3200" height="2200" fill="#E8C9A0" opacity="0.35"/>`;
     s += hills(560, 70, 0.002, 81, '#C9A882', t * 2) + hills(640, 50, 0.003, 83, '#B8946E', t * 4);
-    s += rect(-600, 680, 3200, 900, '#C9A47A') + `<rect x="-600" y="660" width="3200" height="80" fill="#E8C9A0" opacity="0.5" filter="url(#jzBlur16)"/>`;
-    return s;
+    s += rect(-600, 680, 3200, 900, '#C9A47A') + `<rect x="-600" y="660" width="3200" height="80" fill="#E8C9A0" opacity="0.5" filter="url(#b7q16)"/>`;
+    return DESF + s;
   }
   function exercito(t, x0, x1, y0, y1, c, sil, seed, o = {}) {
-    let s = multidao(t, { x0, x1, y0, y1, fileiras: o.fileiras || 4, n: o.n || 18, s0: o.s0 || 0.16, s1: o.s1 || 0.26, c, seed, sil, silFileiras: o.fileiras || 4, olhar: o.olhar || 0, pula: o.pula || 0 });
+    let s = multidao(t, { x0, x1, y0, y1, fileiras: o.fileiras || 4, n: o.n || 18, s0: o.s0 || 0.16, s1: o.s1 || 0.26, c, seed, sil, silFileiras: o.fileiras || 4, olhar: o.olhar || 0, pula: o.pula || 0, bracos: (i, tt) => 0.92 + 0.08 * Math.sin(tt * 2 + i) });   // bracos do figP: 1 = baixos
     const r = rng(seed + 5);
     for (let i = 0; i < (o.lancas || 26); i++) { const x = x0 + r() * (x1 - x0), y = y0 + r() * (y1 - y0) * 0.6, h = 90 + r() * 60; s += `<line x1="${f1(x)}" y1="${f1(y - 30)}" x2="${f1(x + 6)}" y2="${f1(y - 30 - h)}" stroke="${sil}" stroke-width="4"/>`; }
     return s;
@@ -5681,7 +5786,7 @@ const BLOCO_7 = (() => {
   const TI = pw(98, 'e', -0.23);
   function scDisfarce(t) {
     const a = at(98), b = TI, tDi = pw(98, 'disfarçado');
-    let s = `<g filter="url(#jzBlur3)">${campoBatalha(t)}${exercito(t, -500, 2400, 760, 830, SOLDADO, '#6A5A5A', 11, { n: 22, s0: 0.3, s1: 0.42, lancas: 40 })}</g>`;
+    let s = `<g filter="url(#b7q3)">${campoBatalha(t)}${exercito(t, -500, 2400, 760, 830, SOLDADO, '#6A5A5A', 11, { n: 22, s0: 0.3, s1: 0.42, lancas: 40 })}</g>`;
     s += bandeira(200, 300, 110, t, '#8C6A4A') + bandeira(1700, 320, 110, t + 1, '#8C6A4A');
     const lanca = (x, y) => `<line x1="${f1(x)}" y1="${f1(y + 160)}" x2="${f1(x)}" y2="${f1(y - 360)}" ${stk(13)}/><line x1="${f1(x)}" y1="${f1(y + 160)}" x2="${f1(x)}" y2="${f1(y - 360)}" stroke="#8A6642" stroke-width="6"/><path d="M ${f1(x - 14)} ${f1(y - 350)} L ${f1(x)} ${f1(y - 410)} L ${f1(x + 14)} ${f1(y - 350)} Z" fill="#C9CCD2" ${stk(4)}/>`;
     [[560, 1000, 1.05, 1], [1370, 1000, 1.05, 2], [300, 960, 0.9, 0], [1640, 960, 0.9, 1]].forEach(([x, y, sc, k], j) => {
@@ -5701,10 +5806,10 @@ const BLOCO_7 = (() => {
   // levanta um dedo e toca a própria coroa (o que usa coroa). Os chefes assentem; os carros começam a andar.
   function scOrdem(t) {
     const a = TI, b = at(99), tOr = pw(98, 'ordem'), tAt = pw(98, 'atacar'), tSo = pw(98, 'só'), tRe = pw(98, 'rei');
-    let s = `<g filter="url(#jzBlur3)">${campoBatalha(t)}</g>`;
+    let s = `<g filter="url(#b7q3)">${campoBatalha(t)}</g>`;
     // os carros atrás começam a andar no "atacar"
     const anda = E.in(prog(t, tAt, b + 0.5)) * 500;
-    s += `<g filter="url(#jzBlur3)">${[0, 1, 2, 3].map((i) => biga({ x: 1100 + i * 330 + anda, y: 800 - i * 8, s: 0.42, gallop: t > tAt ? t * 14 + i : null, spin: t > tAt ? t * 20 : 0, t, rider: { c: ARAMEU(i), face: { look: [-0.8, 0] } } })).join('')}</g>`;
+    s += `<g filter="url(#b7q3)">${[0, 1, 2, 3].map((i) => biga({ x: 1100 + i * 330 + anda, y: 800 - i * 8, s: 0.42, gallop: t > tAt ? t * 14 + i : null, spin: t > tAt ? t * 20 : 0, t, rider: { c: ARAMEU(i), face: { look: [-0.8, 0] } } })).join('')}</g>`;
     if (t > tAt) for (let i = 0; i < 6; i++) s += puff(1100 + i * 220 + anda - 100, 790, 50 + (t - tAt) * 100, 0.5 * Math.min(1, (t - tAt) * 3), t, i, '#E8CDA8');
     // os chefes dos carros, à direita, ouvindo
     const assente = Math.sin(prog(t, tRe, tRe + 0.4) * PI) * 10;
@@ -5732,7 +5837,7 @@ const BLOCO_7 = (() => {
   function scArqueiro(t) {
     const a = at(99), b = TL, tP = a + 0.2;
     const ergue = E.inOut(prog(t, tP, tP + 0.4)), puxa = E.inOut(prog(t, tP + 0.35, tP + 0.85)), solta = t >= TS, ombros = Math.sin(prog(t, TS + 0.12, TS + 0.55) * PI);
-    let s = `<g filter="url(#jzBlur7)">${campoBatalha(t)}${exercito(t, -500, 2400, 740, 820, ARAMEU, '#4A4458', 21, { n: 24, s0: 0.24, s1: 0.36 })}</g>`;
+    let s = `<g filter="url(#b7q7)">${campoBatalha(t)}${exercito(t, -500, 2400, 740, 820, ARAMEU, '#4A4458', 21, { n: 24, s0: 0.24, s1: 0.36 })}</g>`;
     const S = 1.35, X = 1060, Y = 470 + 398 * S, bob = Math.sin(t * 2) * 2;
     // a mão do arco vai para o alto à esquerda; a da corda puxa até o queixo (a flecha passa rente ao rosto)
     const mBow = [-200, -430], mDraw = [36, -334], d0 = [mBow[0] - mDraw[0], mBow[1] - mDraw[1]], dl = Math.hypot(d0[0], d0[1]), dir = [d0[0] / dl, d0[1] / dl], ang = Math.atan2(dir[1], dir[0]);
@@ -5789,14 +5894,27 @@ const BLOCO_7 = (() => {
     { a: TL, b: TN, f: scFlecha, ref: null, cut: true, dark: true },
     { a: TN, b: LIMITES[7], f: scPreto, ref: null, cut: true, dark: true },
   ];
-  const som = [];
+  // efeitos no instante da animação: [t, nome, volume, duração (ambiente)]
+  const som = [
+    [LIMITES[6], 'vento_a', 0.35, 3.6], [pw(93, 'terra', -0.2), 'whoosh2', 0.3],
+    [TA, 'passaros', 0.35, 3.4], [TA, 'brisa', 0.3, 3.4],
+    [at(94), 'vento_a', 0.45, 1.8], [at(94), 'folhas', 0.45],
+    [at(95), 'brisa', 0.25, 3.0], [TD - 1.4, 'sugada', 0.35],
+    [TD, 'whoosh2', 0.4], [pw(95, 'sangue'), 'trovao', 0.3],
+    [at(96), 'brisa', 0.3, 2.7], [pw(96, 'parece', -0.3), 'folhas', 0.2],
+    [TF, 'passaros', 0.35, 3.2], [pw(96, 'deus', -0.1), 'ceu_abre', 0.6],
+    [at(97), 'trompa_a', 0.55], [at(97), 'clamor', 0.35, 1.6],
+    [at(98), 'clamor', 0.25, 2.3], [pw(98, 'disfarçado', -0.15), 'pano', 0.3],
+    [TI, 'clamor', 0.2, 3.0], [pw(98, 'atacar'), 'biga', 0.5],
+    [at(99) + 0.55, 'arco', 0.55], [TS, 'flecha', 0.6], [TL, 'whoosh2', 0.45],
+  ];
   return { cenas, som };
 })();
 
 
 // ====================================================================== linha do tempo
 const scFim = (t) => endCard(t, AUDIO_END + 0.2, ['1 Reis 16 a 22', '2 Reis 9']);
-const SCENES = [...BLOCO_1.cenas, ...BLOCO_2.cenas, ...BLOCO_3.cenas, ...BLOCO_4.cenas, ...BLOCO_5.cenas, ...BLOCO_6.cenas, ...BLOCO_7.cenas,
+const SCENES = [...comLegenda([...BLOCO_1.cenas, ...BLOCO_2.cenas, ...BLOCO_3.cenas, ...BLOCO_4.cenas, ...BLOCO_5.cenas, ...BLOCO_6.cenas, ...BLOCO_7.cenas]),
   { a: AUDIO_END + 0.2, b: DURATION + 1, f: scFim, ref: null, end: true }];
 // efeitos sonoros de cada bloco, no instante da animação: [t, 'nome', volume]
 const SOM = [...BLOCO_1.som, ...BLOCO_2.som, ...BLOCO_3.som, ...BLOCO_4.som, ...BLOCO_5.som, ...BLOCO_6.som, ...BLOCO_7.som];
