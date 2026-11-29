@@ -25,7 +25,7 @@ if (k == null) {
   for (let i = 1; i <= N; i++) s += `\n// ====================================================================== bloco ${i}\n` + (existe(i) ? ler(`${i}.js`) : espera(i)) + '\n';
   s += `\n// ====================================================================== linha do tempo
 const scFim = (t) => endCard(t, AUDIO_END + 0.2, ['1 Reis 16 a 22', '2 Reis 9']);
-const SCENES = [${Array.from({ length: N }, (_, i) => `...BLOCO_${i + 1}.cenas`).join(', ')},
+const SCENES = [...comLegenda([${Array.from({ length: N }, (_, i) => `...BLOCO_${i + 1}.cenas`).join(', ')}]),
   { a: AUDIO_END + 0.2, b: DURATION + 1, f: scFim, ref: null, end: true }];
 // efeitos sonoros de cada bloco, no instante da animação: [t, 'nome', volume]
 const SOM = [${Array.from({ length: N }, (_, i) => `...BLOCO_${i + 1}.som`).join(', ')}];
@@ -37,7 +37,7 @@ const SOM = [${Array.from({ length: N }, (_, i) => `...BLOCO_${i + 1}.som`).join
   fs.mkdirSync(d, { recursive: true });
   fs.copyFileSync(path.join(AQUI, 'data.js'), path.join(d, 'data.js'));
   const corpo = typeof k === 'number' ? (existe(k) ? ler(`${k}.js`) : espera(k)) : ler(`${k}.js`);
-  const s = cab + ler('comum.js') + '\n' + corpo + `\nconst SCENES = BLOCO_${k}.cenas;\nconst SOM = BLOCO_${k}.som;\n`;
+  const s = cab + ler('comum.js') + '\n' + corpo + `\nconst SCENES = comLegenda(BLOCO_${k}.cenas);\nconst SOM = BLOCO_${k}.som;\n`;
   fs.writeFileSync(path.join(d, 'scenes.js'), s);
   console.log(`out/jz/b${k}/: bloco ${k}`);
 }

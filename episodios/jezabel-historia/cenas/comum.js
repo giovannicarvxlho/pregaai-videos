@@ -21,7 +21,7 @@ const bocaDe = (t, i) => falar(t, seg(i), fim(i));
 const falaEntre = (t, a, b) => falar(t, a, b);
 // palavra exata com folga para o gesto chegar junto. Lê o início de cada palavra direto do SEGS (5º item), e não do
 // wordTime do lib.js, porque o CHUNKS que ele usa só nasce no index.html depois do scenes.js: assim o wt também
-// funciona na hora em que o bloco carrega (na lista som, numa constante). Mesmo resultado do wordTime.
+// funciona na hora em que o bloco carrega (na lista som, numa constante). Sai 0,04 s depois do wordTime (que adianta a palavra).
 function wt(i, w, d = 0) {
   const s = SEGS[i], ws = s[2].replace(/\|/g, ' ').split(/\s+/).filter(Boolean), ts = s[4];
   const n = (x) => x.replace(/[^\p{L}]/gu, '').toLowerCase(), alvo = n(w);
@@ -412,6 +412,14 @@ function memoria(inner, t, t0, o = {}) {
   const luz = `<rect width="${W}" height="${H}" fill="#000" opacity="${r3(0.05 + 0.05 * Math.sin(t * 31) * Math.sin(t * 7.3))}"/>`;
   const clarao = o.semClarao ? '' : `<rect width="${W}" height="${H}" fill="#FFF8E8" opacity="${r3(0.85 * clamp(1 - prog(t, t0, t0 + 0.25)))}"/>`;
   return { svg: BONECO_DEFS + `<g filter="url(#jzSepia)"><g transform="translate(${f1(Math.sin(t * 40) * 1.2)} ${f1(Math.cos(t * 33) * 1.2)})">${inner}</g></g>` + risc + luz + vig(1.5) + mold + clarao, html: '' };
+}
+
+// Legenda legível em qualquer fundo: um degradê escuro discreto no pé do quadro (sem cartão) e a legenda clara em
+// todas as cenas (dark), aplicados pelo montar.cjs a todos os blocos. Antes, legenda escura sobre parreira e céu claro
+// e legenda clara sobre fundo claro ficavam difíceis de ler.
+const PE_LEGENDA = `<defs><linearGradient id="jzPeLeg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="0.55" stop-color="#000" stop-opacity="0.32"/><stop offset="1" stop-color="#000" stop-opacity="0.5"/></linearGradient></defs><rect x="0" y="790" width="${W}" height="${H - 790}" fill="url(#jzPeLeg)"/>`;
+function comLegenda(cenas) {
+  return cenas.map((c) => ({ ...c, dark: true, f: (t) => { const r = c.f(t); return { svg: r.svg + PE_LEGENDA, html: r.html || '' }; } }));
 }
 
 // Cartão de espera (para bloco ainda sem cenas): fundo escuro com o número do bloco.
