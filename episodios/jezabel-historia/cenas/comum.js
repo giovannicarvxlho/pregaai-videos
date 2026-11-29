@@ -19,8 +19,15 @@ const LIMITES = [0, at(10), at(25), at(41), at(59), at(77), at(93), AUDIO_END + 
 // abertura da boca de quem fala a frase i (ou um trecho dela), medida na narração
 const bocaDe = (t, i) => falar(t, seg(i), fim(i));
 const falaEntre = (t, a, b) => falar(t, a, b);
-// palavra exata (wordTime) com folga para o gesto chegar junto
-const wt = (i, w, d = 0) => wordTime(i, w) + d;
+// palavra exata com folga para o gesto chegar junto. Lê o início de cada palavra direto do SEGS (5º item), e não do
+// wordTime do lib.js, porque o CHUNKS que ele usa só nasce no index.html depois do scenes.js: assim o wt também
+// funciona na hora em que o bloco carrega (na lista som, numa constante). Mesmo resultado do wordTime.
+function wt(i, w, d = 0) {
+  const s = SEGS[i], ws = s[2].replace(/\|/g, ' ').split(/\s+/).filter(Boolean), ts = s[4];
+  const n = (x) => x.replace(/[^\p{L}]/gu, '').toLowerCase(), alvo = n(w);
+  if (ts) for (let k = 0; k < ws.length && k < ts.length; k++) if (n(ws[k]) === alvo) return ts[k] + d;
+  return s[0] + d;
+}
 const PI = Math.PI;
 
 // ---------------------------------------------------------------------- 2. personagens

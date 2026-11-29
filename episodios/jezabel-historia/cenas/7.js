@@ -5,13 +5,14 @@
 // o rei da Síria dá a ordem; o arqueiro atira ao acaso; a flecha voa; corte para preto antes de acertar.
 const BLOCO_7 = (() => {
   // ---------------------------------------------------------------- peças deste bloco
-  // wordTime que já vale na carga do bloco (o CHUNKS do index.html só existe depois): mesma conta, direto do SEGS
-  const pw = (i, w, d = 0) => { const ws = SEGS[i][2].replace(/\|/g, ' ').split(/\s+/).filter(Boolean), k = ws.findIndex((x) => x.replace(/[^\p{L}]/gu, '').toLowerCase() === w.toLowerCase()); return (k >= 0 && SEGS[i][4] ? SEGS[i][4][k] - 0.04 : SEGS[i][0]) + d; };
+  const pw = (i, w, d = 0) => wt(i, w, d - 0.04);                 // = wordTime do lib.js (que tira 0,04 s), já na carga do bloco
   const arco = (p, x0, x1, yb, yt) => [lerp(x0, x1, p), yb - (yb - yt) * Math.sin(p * PI)];
   function escuro(x, y, r, op = 0.55, cor = '#0F1030') {
     const id = 'b7e' + (UID++);
     return `<radialGradient id="${id}" gradientUnits="userSpaceOnUse" cx="${f1(x)}" cy="${f1(y)}" r="${f1(r)}"><stop offset="0.25" stop-color="${cor}" stop-opacity="0"/><stop offset="1" stop-color="${cor}" stop-opacity="${op}"/></radialGradient><rect x="-1600" y="-1400" width="5200" height="4000" fill="url(#${id})"/>`;
   }
+  // desfoque com a região presa à área visível (o do boneco-lib mede a caixa do cenário inteiro, ~3000 px, e fica pesado)
+  const DESF = `<defs>${[3, 7, 16].map((d) => `<filter id="b7q${d}" filterUnits="userSpaceOnUse" x="-160" y="-160" width="2240" height="1400"><feGaussianBlur stdDeviation="${d}"/></filter>`).join('')}</defs>`;
   // câmera que põe o ponto (wx, wy) do cenário no centro do quadro (o cam do lib.js fixa o ponto onde ele está)
   const olhar = (inner, wx, wy, z, sx = 0, sy = 0) => cam(inner, wx, wy, z, 960 - wx + sx, 540 - wy + sy);
   // silhueta de uma cor só (em sRGB, para a cor sair como pedida)
@@ -43,7 +44,7 @@ const BLOCO_7 = (() => {
     const a = LIMITES[6], tS = pw(93, 'selo'), tT = pw(93, 'terra');
     let fundo = ceu('aurora', t) + muro(-500, 90, 2420, 430, MURO, 61, 76) + rect(-500, 40, 2920, 56, MURO.base);
     fundo += `<circle cx="-100" cy="380" r="700" fill="url(#jzGlow)" opacity="0.55"/>`;
-    let s = `<g filter="url(#jzBlur16)">${fundo}</g>`;
+    let s = DESF + `<g filter="url(#b7q16)">${fundo}</g>`;
     s += rect(-500, 410, 2920, 1100, '#A88A76') + `<rect x="-500" y="410" width="2920" height="200" fill="#C7A68E" opacity="0.6" filter="url(#jzBlur16)"/>`;
     // pedrinhas com luz rasante da esquerda (sombras compridas para a direita)
     const r = rng(19);
@@ -125,7 +126,7 @@ const BLOCO_7 = (() => {
   function jeuClose(t) {
     const a = at(95), tL = pw(95, 'lembrou'), tC = pw(95, 'começava');
     const ergue = E.inOut(prog(t, tL - 0.2, tL + 0.5)), longe = E.inOut(prog(t, tC, tC + 0.6));
-    let s = `<g filter="url(#jzBlur16)">${vinhaW(t, { hora: 'aurora', seca: 0.6 })}</g><rect x="-600" y="-500" width="3200" height="2200" fill="#2A1A24" opacity="0.25"/>`;
+    let s = DESF + `<g filter="url(#b7q16)">${vinhaW(t, { hora: 'aurora', seca: 0.6 })}</g><rect x="-600" y="-500" width="3200" height="2200" fill="#2A1A24" opacity="0.25"/>`;
     s += `<circle cx="1500" cy="420" r="900" fill="url(#jzGlow)" opacity="0.4"/>`;
     const S = 2.1;
     s += fig({ x: 820, y: 470 + 398 * S, s: S, c: JEU, t, noShadow: true, bob: Math.sin(t * 2) * 2, cloakWind: 0.15, hy: lerp(14, 0, ergue), tilt: lerp(4, -3, ergue),
@@ -147,7 +148,7 @@ const BLOCO_7 = (() => {
     const a = TD, b = at(96), tO = pw(95, 'ontem'), tSg = pw(95, 'sangue'), boca = falaEntre(t, tO, fim(95));
     let s = vinhaW(t, {});
     // o jovem Jeú no carro, parado, ouvindo (2 Reis 9:25)
-    s += biga({ x: 40, y: 900, s: 0.62, gallop: null, spin: 0, t, rider: { c: JEU, face: { look: [1, 0.05], lid: 0.2, brow: [[0.2, 0.1], [0.2, 0.1]], blink: piscar(t, 2.0) } } });
+    s += biga({ x: 170, y: 880, s: 0.78, gallop: null, spin: 0, t, rider: { c: JEU, face: { look: [1, 0.05], lid: 0.2, brow: [[0.2, 0.1], [0.2, 0.1]], blink: piscar(t, 2.0) } } });
     // Acabe recua, suando, a coroa entortando
     const recua = E.out(prog(t, tO - 0.1, tO + 0.5)), treme = Math.sin(t * 34) * 2.5 * recua;
     s += fig({ x: lerp(800, 740, recua) + treme, y: 990, s: 1.1, c: ACABE, t, lean: -8 * recua, hy: 6 * recua,
@@ -172,13 +173,13 @@ const BLOCO_7 = (() => {
     const luz = E.inOut(prog(t, a, tCo + 0.4)), cresce = E.out(prog(t, tCo, tPa + 0.1)), abre = EZ.over(prog(t, tPa - 0.35, tPa + 0.2)), abre2 = EZ.over(prog(t, tPa, tPa + 0.4));
     let fundo = ceu('aurora', t) + hills(560, 50, 0.003, 11, '#9A7E70') + rect(-500, 600, 2920, 900, '#B89880');
     for (let i = 0; i < 9; i++) { const x = -300 + i * 300, k = 0.9; fundo += `<line x1="${x}" y1="760" x2="${x}" y2="600" stroke="#5A4630" stroke-width="16"/><circle cx="${x - 30}" cy="610" r="34" fill="#9A8A5A"/><circle cx="${x + 30}" cy="600" r="30" fill="#8A7A4A"/>`; }
-    let s = `<g filter="url(#jzBlur16)">${fundo}</g>`;
-    s += `<circle cx="300" cy="200" r="${f1(700 + 300 * luz)}" fill="url(#jzGlow)" opacity="${r3(0.25 + 0.45 * luz)}"/>`;
+    let s = DESF + `<g filter="url(#b7q16)">${fundo}</g>`;
+    s += `<circle cx="300" cy="200" r="${f1(800 + 500 * luz)}" fill="url(#jzGlow)" opacity="${r3(0.3 + 0.6 * luz)}"/><circle cx="200" cy="120" r="${f1(300 + 200 * luz)}" fill="url(#jzGlowW)" opacity="${r3(0.5 * luz)}"/>`;
     // o arame e o toco retorcido, seco
     s += `<line x1="-400" y1="430" x2="2400" y2="420" stroke="#4A3A2A" stroke-width="6"/>`;
     const tronco = 'M 760 1200 C 740 1000 820 900 790 760 C 770 660 840 600 860 520 C 870 470 900 440 940 430 L 1700 420 L 1700 448 L 960 462 C 920 470 910 520 900 560 C 880 640 850 700 870 800 C 890 920 840 1020 880 1200 Z';
     s += `<path d="${tronco}" fill="#6A5038" ${stk(7)}/><path d="${tronco}" fill="url(#jzShBody)"/>`;
-    s += `<path d="M 800 1100 C 790 1000 830 940 815 840 M 830 760 C 820 700 860 650 870 600 M 1000 440 L 1300 432 M 1400 436 L 1650 430" stroke="#4A3626" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.8"/>`;
+    s += `<path d="M 800 1100 C 790 1000 830 940 815 840 M 830 760 C 820 700 860 650 870 600 M 1000 440 L 1300 432 M 1400 436 L 1650 430 M 845 1160 C 830 1060 870 980 850 880 M 812 700 Q 820 660 840 640" stroke="#4A3626" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.8"/><path d="M 790 760 C 770 660 840 600 860 520" fill="none" stroke="#C9A070" stroke-width="5" opacity="${r3(0.6 * luz)}" stroke-linecap="round"/>`;
     s += `<path d="M 1300 440 q 30 40 0 70 q -30 30 6 60 M 1560 430 q -26 44 6 70" stroke="#6A5038" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="880" cy="600" r="22" fill="#5A4430" ${stk(5)}/>`;
     // o broto: o caule cresce do nó e as folhas abrem
     if (cresce > 0) {
@@ -190,7 +191,8 @@ const BLOCO_7 = (() => {
     }
     // o raio de sol que chega até o broto, com poeira na luz
     s += `<path d="M ${f1(-200 + 500 * luz)} -400 L ${f1(300 + 500 * luz)} -400 L ${f1(1050)} 700 L ${f1(800)} 700 Z" fill="url(#jzBeam)" opacity="${r3(0.5 * luz)}"/>` + ciscos(t, 400, 0, 700, 700, 24, 3, '#FFF1CF');
-    s += `<rect x="-600" y="-500" width="3200" height="2200" fill="#1A0E1A" opacity="${r3(0.3 * (1 - luz))}"/>`;
+    if (abre > 0) s += `<circle cx="960" cy="420" r="${f1(160 + 80 * abre)}" fill="url(#jzGlowW)" opacity="${r3(0.35 * abre)}"/>`;
+    s += `<rect x="-600" y="-500" width="3200" height="2200" fill="#FFB84A" opacity="${r3(0.14 * luz)}"/><rect x="-600" y="-500" width="3200" height="2200" fill="#1A0E1A" opacity="${r3(0.35 * (1 - luz))}"/>`;
     return out(cam(s, 900, 560, 1.0 + 0.1 * E.inOut(prog(t, a, b))), { vig: 1.0 });
   }
 
@@ -223,8 +225,8 @@ const BLOCO_7 = (() => {
   function campoBatalha(t, o = {}) {
     let s = ceu('tarde', t, { solX: 1300, solY: 260 }) + `<rect x="-600" y="-500" width="3200" height="2200" fill="#E8C9A0" opacity="0.35"/>`;
     s += hills(560, 70, 0.002, 81, '#C9A882', t * 2) + hills(640, 50, 0.003, 83, '#B8946E', t * 4);
-    s += rect(-600, 680, 3200, 900, '#C9A47A') + `<rect x="-600" y="660" width="3200" height="80" fill="#E8C9A0" opacity="0.5" filter="url(#jzBlur16)"/>`;
-    return s;
+    s += rect(-600, 680, 3200, 900, '#C9A47A') + `<rect x="-600" y="660" width="3200" height="80" fill="#E8C9A0" opacity="0.5" filter="url(#b7q16)"/>`;
+    return DESF + s;
   }
   function exercito(t, x0, x1, y0, y1, c, sil, seed, o = {}) {
     let s = multidao(t, { x0, x1, y0, y1, fileiras: o.fileiras || 4, n: o.n || 18, s0: o.s0 || 0.16, s1: o.s1 || 0.26, c, seed, sil, silFileiras: o.fileiras || 4, olhar: o.olhar || 0, pula: o.pula || 0, bracos: (i, tt) => 0.92 + 0.08 * Math.sin(tt * 2 + i) });   // bracos do figP: 1 = baixos
@@ -251,7 +253,7 @@ const BLOCO_7 = (() => {
   const TI = pw(98, 'e', -0.23);
   function scDisfarce(t) {
     const a = at(98), b = TI, tDi = pw(98, 'disfarçado');
-    let s = `<g filter="url(#jzBlur3)">${campoBatalha(t)}${exercito(t, -500, 2400, 760, 830, SOLDADO, '#6A5A5A', 11, { n: 22, s0: 0.3, s1: 0.42, lancas: 40 })}</g>`;
+    let s = `<g filter="url(#b7q3)">${campoBatalha(t)}${exercito(t, -500, 2400, 760, 830, SOLDADO, '#6A5A5A', 11, { n: 22, s0: 0.3, s1: 0.42, lancas: 40 })}</g>`;
     s += bandeira(200, 300, 110, t, '#8C6A4A') + bandeira(1700, 320, 110, t + 1, '#8C6A4A');
     const lanca = (x, y) => `<line x1="${f1(x)}" y1="${f1(y + 160)}" x2="${f1(x)}" y2="${f1(y - 360)}" ${stk(13)}/><line x1="${f1(x)}" y1="${f1(y + 160)}" x2="${f1(x)}" y2="${f1(y - 360)}" stroke="#8A6642" stroke-width="6"/><path d="M ${f1(x - 14)} ${f1(y - 350)} L ${f1(x)} ${f1(y - 410)} L ${f1(x + 14)} ${f1(y - 350)} Z" fill="#C9CCD2" ${stk(4)}/>`;
     [[560, 1000, 1.05, 1], [1370, 1000, 1.05, 2], [300, 960, 0.9, 0], [1640, 960, 0.9, 1]].forEach(([x, y, sc, k], j) => {
@@ -271,10 +273,10 @@ const BLOCO_7 = (() => {
   // levanta um dedo e toca a própria coroa (o que usa coroa). Os chefes assentem; os carros começam a andar.
   function scOrdem(t) {
     const a = TI, b = at(99), tOr = pw(98, 'ordem'), tAt = pw(98, 'atacar'), tSo = pw(98, 'só'), tRe = pw(98, 'rei');
-    let s = `<g filter="url(#jzBlur3)">${campoBatalha(t)}</g>`;
+    let s = `<g filter="url(#b7q3)">${campoBatalha(t)}</g>`;
     // os carros atrás começam a andar no "atacar"
     const anda = E.in(prog(t, tAt, b + 0.5)) * 500;
-    s += `<g filter="url(#jzBlur3)">${[0, 1, 2, 3].map((i) => biga({ x: 1100 + i * 330 + anda, y: 800 - i * 8, s: 0.42, gallop: t > tAt ? t * 14 + i : null, spin: t > tAt ? t * 20 : 0, t, rider: { c: ARAMEU(i), face: { look: [-0.8, 0] } } })).join('')}</g>`;
+    s += `<g filter="url(#b7q3)">${[0, 1, 2, 3].map((i) => biga({ x: 1100 + i * 330 + anda, y: 800 - i * 8, s: 0.42, gallop: t > tAt ? t * 14 + i : null, spin: t > tAt ? t * 20 : 0, t, rider: { c: ARAMEU(i), face: { look: [-0.8, 0] } } })).join('')}</g>`;
     if (t > tAt) for (let i = 0; i < 6; i++) s += puff(1100 + i * 220 + anda - 100, 790, 50 + (t - tAt) * 100, 0.5 * Math.min(1, (t - tAt) * 3), t, i, '#E8CDA8');
     // os chefes dos carros, à direita, ouvindo
     const assente = Math.sin(prog(t, tRe, tRe + 0.4) * PI) * 10;
@@ -302,7 +304,7 @@ const BLOCO_7 = (() => {
   function scArqueiro(t) {
     const a = at(99), b = TL, tP = a + 0.2;
     const ergue = E.inOut(prog(t, tP, tP + 0.4)), puxa = E.inOut(prog(t, tP + 0.35, tP + 0.85)), solta = t >= TS, ombros = Math.sin(prog(t, TS + 0.12, TS + 0.55) * PI);
-    let s = `<g filter="url(#jzBlur7)">${campoBatalha(t)}${exercito(t, -500, 2400, 740, 820, ARAMEU, '#4A4458', 21, { n: 24, s0: 0.24, s1: 0.36 })}</g>`;
+    let s = `<g filter="url(#b7q7)">${campoBatalha(t)}${exercito(t, -500, 2400, 740, 820, ARAMEU, '#4A4458', 21, { n: 24, s0: 0.24, s1: 0.36 })}</g>`;
     const S = 1.35, X = 1060, Y = 470 + 398 * S, bob = Math.sin(t * 2) * 2;
     // a mão do arco vai para o alto à esquerda; a da corda puxa até o queixo (a flecha passa rente ao rosto)
     const mBow = [-200, -430], mDraw = [36, -334], d0 = [mBow[0] - mDraw[0], mBow[1] - mDraw[1]], dl = Math.hypot(d0[0], d0[1]), dir = [d0[0] / dl, d0[1] / dl], ang = Math.atan2(dir[1], dir[0]);
@@ -359,6 +361,19 @@ const BLOCO_7 = (() => {
     { a: TL, b: TN, f: scFlecha, ref: null, cut: true, dark: true },
     { a: TN, b: LIMITES[7], f: scPreto, ref: null, cut: true, dark: true },
   ];
-  const som = [];
+  // efeitos no instante da animação: [t, nome, volume, duração (ambiente)]
+  const som = [
+    [LIMITES[6], 'vento_a', 0.35, 3.6], [pw(93, 'terra', -0.2), 'whoosh2', 0.3],
+    [TA, 'passaros', 0.35, 3.4], [TA, 'brisa', 0.3, 3.4],
+    [at(94), 'vento_a', 0.45, 1.8], [at(94), 'folhas', 0.45],
+    [at(95), 'brisa', 0.25, 3.0], [TD - 1.4, 'sugada', 0.35],
+    [TD, 'whoosh2', 0.4], [pw(95, 'sangue'), 'trovao', 0.3],
+    [at(96), 'brisa', 0.3, 2.7], [pw(96, 'parece', -0.3), 'folhas', 0.2],
+    [TF, 'passaros', 0.35, 3.2], [pw(96, 'deus', -0.1), 'ceu_abre', 0.6],
+    [at(97), 'trompa_a', 0.55], [at(97), 'clamor', 0.35, 1.6],
+    [at(98), 'clamor', 0.25, 2.3], [pw(98, 'disfarçado', -0.15), 'pano', 0.3],
+    [TI, 'clamor', 0.2, 3.0], [pw(98, 'atacar'), 'biga', 0.5],
+    [at(99) + 0.55, 'arco', 0.55], [TS, 'flecha', 0.6], [TL, 'whoosh2', 0.45],
+  ];
   return { cenas, som };
 })();

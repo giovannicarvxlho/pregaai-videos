@@ -446,7 +446,7 @@ const BLOCO_6 = (() => {
     for (let i = 0; i < 9; i++) s += `<path d="M ${i * 260 - 300} 760 l 60 -60 l 60 60 l -60 60 Z" fill="#6B2434"/>`;
     // a sombra dele cresce no chão
     const sb = E.out(prog(t, tM - 0.45, tM + 0.1));
-    s += borra(`<ellipse cx="${f1(1300 - 200 * sb)}" cy="660" rx="${f1(720 * sb)}" ry="${f1(300 * sb)}" fill="#100810" opacity="${r3(0.42 * sb)}"/><circle cx="${f1(1460 - 200 * sb)}" cy="${f1(420 + 0 * sb)}" r="${f1(170 * sb)}" fill="#100810" opacity="${r3(0.42 * sb)}"/>`, 16);
+    s += borra(`<ellipse cx="${f1(1300 - 200 * sb)}" cy="660" rx="${f1(720 * sb)}" ry="${f1(300 * sb)}" fill="#100810" opacity="${r3(0.42 * sb)}"/><circle cx="${f1(1460 - 200 * sb)}" cy="420" r="${f1(170 * sb)}" fill="#100810" opacity="${r3(0.42 * sb)}"/>`, 16);
     // a taça cai e rola
     const dT = t - tT, tx = dT < 0 ? 1460 : 1460 + Math.min(dT, 0.6) * 260, ty = dT < 0 ? 700 + dT * 2600 : 700 - Math.abs(Math.sin(Math.min(dT, 0.5) * 12)) * 60 * Math.exp(-dT * 6);
     if (dT > -0.3) s += `<g transform="translate(${f1(tx)} ${f1(Math.min(ty, 700))}) rotate(${f1(dT > 0 ? 90 + Math.min(dT, 0.6) * 300 : 30)})">${tacaSvg(0, 40, 1.4)}</g>`;

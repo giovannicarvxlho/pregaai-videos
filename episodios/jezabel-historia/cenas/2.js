@@ -7,9 +7,6 @@ const BLOCO_2 = (() => {
   const V = (s, wx, wy, z = 1, sh = [0, 0]) => cam(s, wx, wy, z, 960 - wx + sh[0], 540 - wy + sh[1]);
   const hx2 = (h) => { const n = parseInt(h.slice(1), 16); return [n >> 16, (n >> 8) & 255, n & 255]; };
   const mix = (a, b, k) => { k = clamp(k); const A = hx2(a), B = hx2(b); return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * k).toString(16).padStart(2, '0')).join(''); };
-  // hora de uma palavra (como o wt do comum.js), mas que já vale na carga do arquivo: o wordTime depende do CHUNKS,
-  // que o index.html só cria depois de carregar as cenas
-  const wl = (i, w, d = 0) => { const [a, , raw, , wst] = SEGS[i]; const ws = raw.replace(/^!/, '').split('|').flatMap((p) => p.trim().split(/\s+/)); const k = ws.findIndex((x) => x.replace(/[^\p{L}]/gu, '').toLowerCase() === w.toLowerCase()); return (k >= 0 && wst && wst.length === ws.length ? wst[k] - 0.04 : a) + d; };
   const lerp2 = (a, b, k) => [lerp(a[0], b[0], k), lerp(a[1], b[1], k)];
   // onde fica, no quadro, um ponto do boneco (coordenadas do boneco), com o mesmo andar, inclinação e balanço do fig
   const ponto = (o, lx, ly) => { const sw = o.walk == null ? 0 : Math.sin(o.walk), bob = (o.bob || 0) - (o.walk == null ? 0 : Math.abs(sw) * 13), ln = ((o.lean || 0) + (o.walk == null ? 0 : sw * 4.5)) * PI / 180, sc = o.s || 1, px = lx * sc * (o.flip ? -1 : 1), py = (ly + bob) * sc; return [o.x + px * Math.cos(ln) - py * Math.sin(ln), o.y + px * Math.sin(ln) + py * Math.cos(ln)]; };
@@ -33,8 +30,6 @@ const BLOCO_2 = (() => {
   const O = (svg, o = {}) => out(DEFS2 + svg, o);
 
   // ================================================================ peças deste bloco
-  // tocha na mão (prop do braço, em coordenadas do boneco)
-  const tocha = (t, sem = 0) => (x, y) => `<line x1="${f1(x)}" y1="${f1(y + 60)}" x2="${f1(x)}" y2="${f1(y - 110)}" ${stk(17)}/><line x1="${f1(x)}" y1="${f1(y + 60)}" x2="${f1(x)}" y2="${f1(y - 110)}" stroke="#8A5A33" stroke-width="8" stroke-linecap="round"/><path d="M ${f1(x - 20)} ${f1(y - 100)} L ${f1(x + 20)} ${f1(y - 100)} L ${f1(x + 14)} ${f1(y - 130)} L ${f1(x - 14)} ${f1(y - 130)} Z" fill="#3A2618" ${stk(5)}/>` + chamaTocha(x, y - 126, t + sem, 1);
   // a chama da tocha (em qualquer escala)
   const chamaTocha = (x, y, t, k = 1) => `<path d="M ${f1(x)} ${f1(y)} C ${f1(x - 30 * k)} ${f1(y - 34 * k)} ${f1(x - 4 * k)} ${f1(y - 70 * k)} ${f1(x + Math.sin(t * 9) * 6 * k)} ${f1(y - (110 + Math.sin(t * 15) * 10) * k)} C ${f1(x + 24 * k)} ${f1(y - 60 * k)} ${f1(x + 32 * k)} ${f1(y - 30 * k)} ${f1(x)} ${f1(y)} Z" fill="#FFB43C" ${stk(5 * k)}/><path d="M ${f1(x)} ${f1(y - 6 * k)} C ${f1(x - 12 * k)} ${f1(y - 26 * k)} ${f1(x)} ${f1(y - 46 * k)} ${f1(x + 2 * k)} ${f1(y - 64 * k)} C ${f1(x + 12 * k)} ${f1(y - 42 * k)} ${f1(x + 12 * k)} ${f1(y - 24 * k)} ${f1(x)} ${f1(y - 6 * k)} Z" fill="#FFF0B3"/>`;
   // lança na mão (prop): a haste inclinada para a frente
@@ -55,7 +50,7 @@ const BLOCO_2 = (() => {
   const lingua = (x, y, w, h, lean, fill) => `<path d="M ${f1(x - w)} ${f1(y)} C ${f1(x - w)} ${f1(y - h * 0.45)} ${f1(x - w * 0.4 + lean * 0.5)} ${f1(y - h * 0.7)} ${f1(x + lean)} ${f1(y - h)} C ${f1(x + w * 0.4 + lean * 0.5)} ${f1(y - h * 0.7)} ${f1(x + w)} ${f1(y - h * 0.45)} ${f1(x + w)} ${f1(y)} Q ${f1(x)} ${f1(y + w * 0.3)} ${f1(x - w)} ${f1(y)} Z" fill="${fill}"/>`;
   function fogueira(x, y, w, h, t, seed, o = {}) {
     const r = rng(seed), n = o.n || 7, vento = o.vento || 0;
-    let g = o.semHalo ? '' : glow(x, y - h * 0.4, Math.max(w, h) * 0.9, 0.55 * (o.op ?? 1), 'b2Fogo');
+    let g = o.semHalo ? '' : glow(x, y - h * 0.4, Math.max(w, h) * 0.9 * (o.halo || 1), Math.min(0.9, 0.55 * (o.halo || 1)) * (o.op ?? 1), 'b2Fogo');
     for (let k = 0; k < n; k++) {
       const u = n === 1 ? 0.5 : k / (n - 1), ph = r() * 6.28, sp = 7 + r() * 6;
       const hh = h * (0.5 + 0.5 * Math.sin(0.15 + u * 0.7 * PI + 0.15 * PI)) * (0.82 + 0.12 * Math.sin(t * sp + ph) + 0.07 * Math.sin(t * sp * 2.3 + ph));
@@ -232,7 +227,7 @@ const BLOCO_2 = (() => {
     let s = ceuLargo('jzSkyDay') + (kT > 0 ? ceuLargo('jzSkyGold', kT) : '') + (kS > 0 ? ceuLargo('jzSkyRed', kS) : '');
     if (o.nuvens !== false) s += OP(1 - 0.7 * kS, cloud(((200 + t * 10) % 3600) - 1200, hz - 380, 1.2) + cloud(((1600 + t * 7) % 3600) - 1200, hz - 460, 0.9) + cloud(((2700 + t * 9) % 3600) - 1200, hz - 330, 0.7));
     const [sx, sy] = o.sol || [1500, 160];
-    s += glow(sx, sy, 420, 0.5 + 0.25 * kS, kS > 0.5 ? 'jzGlow' : 'jzGlowW') + `<circle cx="${f1(sx)}" cy="${f1(sy)}" r="${f1(64 + 26 * kS)}" fill="${mix(mix('#FFFBEA', '#FFF3C4', kT), '#FFD08A', kS)}"/>`;
+    if (sx > -300) s += glow(sx, sy, 420, 0.5 + 0.25 * kS, kS > 0.5 ? 'jzGlow' : 'jzGlowW') + `<circle cx="${f1(sx)}" cy="${f1(sy)}" r="${f1(64 + 26 * kS)}" fill="${mix(mix('#FFFBEA', '#FFF3C4', kT), '#FFD08A', kS)}"/>`;
     // o mar ao longe, à esquerda (o Carmelo fica junto do Mediterrâneo)
     if (o.mar !== false) { const mc = mix(mix('#7FB2DC', '#D9A47A', kT * 0.6), '#9A4A4E', kS); s += `<path d="M -2600 ${hz - 40} L 700 ${hz - 40} L 1300 ${hz + 30} L -2600 ${hz + 30} Z" fill="${mc}"/>` + [0, 1, 2, 3, 4, 5].map((i) => `<path d="M ${f1(-1800 + i * 420 + ((t * 14) % 120))} ${hz - 22 + (i % 3) * 14} q 30 -6 60 0" stroke="#FFFFFF" stroke-width="4" fill="none" opacity="0.45" stroke-linecap="round"/>`).join(''); }
     s += hills(hz - 10, 50, 0.0024, 17, mix(mix('#B8A88A', '#C49A72', kT), '#6A3A3A', kS), 0, -2600, 5000);
@@ -250,17 +245,17 @@ const BLOCO_2 = (() => {
   // ================================================================ tempos dos planos
   const T = {
     sac: at(11), per: sub(11, 1)[0] - 0.06, rua: at(12), cav: at(13), oba: sub(13, 1)[0] - 0.1,
-    ban: at(14), taca: wl(14, 'comiam') - 0.1, sil: at(15), mor: wl(15, 'um') - 0.08, eli: at(16),
+    ban: at(14), taca: wt(14, 'comiam') - 0.1, sil: at(15), mor: wt(15, 'um') - 0.08, eli: at(16),
     car: at(18), lad: sub(18, 1)[0] - 0.1, com: at(19), cla: at(20), nin: sub(20, 2)[0] - 0.15,
-    ora: at(21), ceu: wl(21, 'E') - 0.1, eng: wl(21, 'queimou'), sac2: sub(21, 2)[0] - 0.13, ped: sub(21, 3)[0] - 0.1,
+    ora: at(21), ceu: wt(21, 'E') - 0.1, eng: wt(21, 'queimou'), sac2: sub(21, 2)[0] - 0.13, ped: sub(21, 3)[0] - 0.1,
     est: at(22), rio: sub(22, 1)[0] - 0.1, aca: at(23), enr: at(24), men: sub(24, 1)[0] - 0.05,
   };
-  const FOGO = wl(21, 'caiu');   // o fogo toca o altar
+  const FOGO = wt(21, 'caiu');   // o fogo toca o altar
 
   // ================================================================ 11. "Jezabel começa a matar os profetas do Senhor."
   // (a) ela na sacada, à noite, iluminada por baixo pelas tochas, aponta a rua
   function scSacada(t) {
-    const T0 = T.sac, tA = wl(11, 'começa') - 0.2, ergue = EZ.over(prog(t, tA, tA + 0.32));
+    const T0 = T.sac, tA = wt(11, 'começa') - 0.2, ergue = EZ.over(prog(t, tA, tA + 0.32));
     let s = ceu('noite', t, { luaX: 1560, luaY: 130, seed: 21 });
     s += muro(-500, 40, 2420, 1480, MURO_N, 211, 92);
     s += `<path d="${arcoW(880, 520, -40, 760)}" fill="#24121A" ${stk(9)}/>` + glow(880, 420, 380, 0.4) + cortina(620, 140, 130, 620, t, '#5A1F30') + cortina(1010, 140, 130, 620, t + 1.3, '#5A1F30', -1);
@@ -335,7 +330,8 @@ const BLOCO_2 = (() => {
     // a luz da manhã entrando de lado pela rua
     s += `<path d="M -400 200 L 0 200 L 1200 ${chao + 200} L 500 ${chao + 200} Z" fill="url(#jzBeam)" opacity="0.35"/>`;
     s += ciscos(t, 200, 500, 1200, 400, 16, 8) + passaros(t, 2, 160, 12, '#5A4A3A');
-    const wx = lerp(lerp(700, 740, prog(t, T0, tv)), 2740, vai), wy = lerp(lerp(700, 720, prog(t, T0, tv)), 560, vai), z = lerp(lerp(1.3, 1.4, prog(t, T0, tv)), lerp(1.12, 1.2, prog(t, tv + 1.4, T.cav)), vai);
+    const sobe = E.inOut(prog(t, T0 + 0.3, tv));
+    const wx = lerp(lerp(700, 720, sobe), 2740, vai), wy = lerp(lerp(850, 700, sobe), 560, vai), z = lerp(lerp(1.85, 1.35, sobe), lerp(1.12, 1.2, prog(t, tv + 1.4, T.cav)), vai);
     const borra = Math.sin(vai * PI);
     const k = V(s, wx, wy, z);
     return O(borra > 0.35 ? `<g filter="url(#jzBlurH)" opacity="1">${k}</g>` : k, { vig: 1 });
@@ -348,7 +344,7 @@ const BLOCO_2 = (() => {
     { d: 'M 1110 800 C 1100 600 1230 452 1470 446 C 1710 452 1830 600 1820 800 Z', x0: 1170, x1: 1770, y0: 676, y1: 810, lx: 1470, ly: 800, seed: 37 },
   ];
   function scCavernas(t) {
-    const T0 = T.cav, tc = wl(13, 'Cem') - 0.05, abre = E.inOut(prog(t, tc, tc + 0.4));
+    const T0 = T.cav, tc = wt(13, 'Cem') - 0.05, abre = E.inOut(prog(t, tc, tc + 0.4));
     let s = ceuLargo('jzSkyNight') + ceu('noite', t, { lua: true, luaX: 1700, luaY: 110, seed: 33, yMax: 300 }).replace(/<rect[^>]*>/, '');
     // a montanha
     const monte = 'M -600 1500 L -600 300 C -200 240 200 150 600 170 C 1000 190 1300 230 1700 260 C 2000 280 2300 330 2600 380 L 2600 1500 Z';
@@ -379,7 +375,7 @@ const BLOCO_2 = (() => {
   }
   // (b) Obadias chega à boca da caverna com o cesto e o jarro, olhando para trás com medo
   function scObadias(t) {
-    const T0 = T.oba, chao = 900, tPara = wl(13, 'palácio') + 0.3, tCom = wl(13, 'comida'), tAg = wl(13, 'água');
+    const T0 = T.oba, chao = 900, tPara = wt(13, 'palácio') + 0.3, tCom = wt(13, 'comida'), tAg = wt(13, 'água');
     let s = ceuLargo('jzSkyNight') + ceu('noite', t, { lua: true, luaX: 1720, luaY: 120, seed: 39, yMax: 420 }).replace(/<rect[^>]*>/, '');
     s += hills(640, 60, 0.003, 41, '#3A3446', 0, -600, 2600) + hills(760, 40, 0.004, 43, '#332E3C', 0, -600, 2600);
     s += rect(-600, chao, 3200, 700, '#2E2830') + `<line x1="-600" y1="${chao}" x2="2600" y2="${chao}" ${stk(6)}/>`;
@@ -402,7 +398,7 @@ const BLOCO_2 = (() => {
     s += semBraco(P2) + (dentro(sai2) ? P2.bracoR : '') + semBraco(P1) + (dentro(sai1) ? P1.bracoR : '') + `<rect x="0" y="0" width="1000" height="1000" fill="#120A0C" opacity="${r3(0.55 - 0.3 * Math.max(sai1, sai2))}"/></g><path d="${boca}" fill="none" ${stk(8)}/>` + (dentro(sai2) ? '' : P2.bracoR) + (dentro(sai1) ? '' : P1.bracoR);
     // Obadias
     const anda = kf(t, [[T0, 1800], [tPara, 1010, E.out]]), andando = t < tPara - 0.08;
-    const olhaTras = Math.sin(clamp(prog(t, wl(13, 'administrador') - 0.1, wl(13, 'palácio') + 0.15)) * PI), olha2 = E.inOut(prog(t, tAg + 0.6, tAg + 0.9));
+    const olhaTras = Math.sin(clamp(prog(t, wt(13, 'administrador') - 0.1, wt(13, 'palácio') + 0.15)) * PI), olha2 = E.inOut(prog(t, tAg + 0.6, tAg + 0.9));
     const entrega = E.inOut(prog(t, tCom - 0.5, tCom - 0.05)) * (1 - E.inOut(prog(t, tCom + 0.1, tCom + 0.4)));
     const jarFrente = E.inOut(prog(t, tCom + 0.15, tAg - 0.2)), entrega2 = E.inOut(prog(t, tAg - 0.2, tAg + 0.05)) * (1 - E.inOut(prog(t, tAg + 0.3, tAg + 0.6)));
     const S = 1.06, X = anda, bob = andando ? 0 : Math.sin(t * 2.2) * 2;
@@ -461,7 +457,7 @@ const BLOCO_2 = (() => {
       s += `<rect x="${x - 50}" y="60" width="100" height="660" fill="#C9A77E" ${stk(7)}/><rect x="${x + 12}" y="63" width="35" height="654" fill="#000" opacity="0.14"/><rect x="${x - 68}" y="56" width="136" height="40" rx="10" fill="#B9894A" ${stk(6)}/>`;
       const bx = x + 310, by = 520, fl = 1 + Math.sin(t * 15 + x) * 0.08;
       if (Math.abs(bx - PX) < 300) continue;
-      s += glow(bx, by - 60, 300 * fl, 0.65) + `<path d="M ${bx - 50} ${by} L ${bx + 50} ${by} L ${bx + 30} ${by + 40} L ${bx - 30} ${by + 40} Z" fill="url(#jzBronze)" ${stk(5)}/><rect x="${bx - 8}" y="${by + 40}" width="16" height="150" fill="url(#jzBronze)" ${stk(4)}/>` + G(bx, by, 0.5, lingua(0, 0, 50, 130 * fl, Math.sin(t * 9 + x) * 14 + vento * 60, '#FF9A3C') + lingua(0, 0, 28, 80 * fl, Math.sin(t * 11 + x) * 8 + vento * 40, '#FFF0B3'));
+      s += glow(bx, by - 60, 230 * fl, 0.7) + `<path d="M ${bx - 50} ${by} L ${bx + 50} ${by} L ${bx + 30} ${by + 40} L ${bx - 30} ${by + 40} Z" fill="url(#jzBronze)" ${stk(5)}/><rect x="${bx - 8}" y="${by + 40}" width="16" height="150" fill="url(#jzBronze)" ${stk(4)}/>` + G(bx, by, 0.5, lingua(0, 0, 50, 130 * fl, Math.sin(t * 9 + x) * 14 + vento * 60, '#FF9A3C') + lingua(0, 0, 28, 80 * fl, Math.sin(t * 11 + x) * 8 + vento * 40, '#FFF0B3'));
     }
     s += rect(-1400, 720, 5600, 900, 'url(#jzPiso)') + `<line x1="-1400" y1="720" x2="4200" y2="720" ${stk(7)}/>`;
     // as três mesas, de trás para a frente
@@ -495,7 +491,7 @@ const BLOCO_2 = (() => {
   }
   // (b) ela ergue a taça para eles
   function scTaca(t) {
-    const T0 = T.taca, tR = wl(14, 'rainha') - 0.25, ergue = EZ.over(prog(t, tR, tR + 0.32));
+    const T0 = T.taca, tR = wt(14, 'rainha') - 0.25, ergue = EZ.over(prog(t, tR, tR + 0.32));
     const s = banquete(t, { brinde: E.out(prog(t, tR + 0.05, tR + 0.4)), jz: { hy: -4 * ergue, tilt: -4 * ergue,
       face: { liner: [1, 1], lid: lerp(0.45, 0.3, ergue), smirk: 1, curve: lerp(0.35, 0.6, ergue), look: [lerp(-0.9, -0.6, ergue), lerp(0.25, -0.1, ergue)], blink: piscar(t, 0.6), brow: [[0.15, 0.2], [-0.3, 0.5 * ergue]], glint: Math.sin(prog(t, tR + 0.1, tR + 0.6) * PI) },
       armR: { to: lerp2([130, -230], [196, -540], ergue), hand: 'fist', prop: tacaNaMao, l1: 106, l2: 102 }, armL: { to: [-100, -150] } } });
@@ -503,7 +499,7 @@ const BLOCO_2 = (() => {
   }
   // (c) "Até o dia em que um homem": o vento escancara a porta, os risos param, todos olham
   function scSilencio(t) {
-    const T0 = T.sil, tp = wl(15, 'Até') + 0.02, porta = clamp(prog(t, tp, tp + 0.22)), olha = EZ.snap(prog(t, tp + 0.06, tp + 0.2));
+    const T0 = T.sil, tp = wt(15, 'Até') + 0.02, porta = clamp(prog(t, tp, tp + 0.22)), olha = EZ.snap(prog(t, tp + 0.06, tp + 0.2));
     const s = banquete(t, { risos: 1 - E.out(prog(t, tp, tp + 0.18)), olhaPorta: olha, porta, brinde: 1 - olha, jz: { hy: -4 * (1 - olha), tilt: lerp(-4, 3, olha), hx: 6 * olha,
       face: { liner: [1, 1], lid: lerp(0.3, 0, olha), smirk: 1 - olha, curve: lerp(0.6, -0.15, olha), wide: 0.35 * olha, look: [lerp(-0.6, 1, olha), lerp(-0.1, 0.05, olha)], blink: 0, brow: [[lerp(0.15, 0.8, olha), lerp(0.2, 0.1, olha)], [lerp(-0.3, 0.8, olha), lerp(0.5, 0.1, olha)]], ear: Math.sin(t * 20) * 10 * olha * (1 - prog(t, tp, tp + 0.8)) },
       armR: { to: lerp2([196, -540], [170, -420], olha), hand: 'fist', prop: tacaNaMao, l1: 106, l2: 102 }, armL: { to: [-100, -150] } } });
@@ -533,7 +529,7 @@ const BLOCO_2 = (() => {
     return O(V(s, 960, lerp(520, 480, prog(t, T0, T.eli)), z), { vig: 1.2 });
   }
   function scEliasRosto(t) {
-    const T0 = T.eli, tv = wl(16, 'Elias') - 0.22, vira = E.inOut(prog(t, tv, tv + 0.38));
+    const T0 = T.eli, tv = wt(16, 'Elias') - 0.22, vira = E.inOut(prog(t, tv, tv + 0.38));
     let s = blur(poente(t, { solX: 640, solY: 520 }) + `<path d="M -600 1500 L -600 980 C 0 940 900 900 1400 910 C 1800 920 2200 960 2600 990 L 2600 1500 Z" fill="#3A1C20"/>`, 7);
     s += glow(960, 420, 560, 0.55, 'jzGlow');
     const S = 2.05;
@@ -573,7 +569,7 @@ const BLOCO_2 = (() => {
   // (b) no alto: a multidão vermelha, o altar deles e a estátua; a câmera atravessa até Elias, sozinho
   const ALTB = { x: 700, y: 780, s: 0.78 }, EST = { x: 1000, y: 790, s: 0.62 };
   function scLados(t) {
-    const T0 = T.lad, tE = wl(18, 'Elias') - 0.5, cruza = E.inOut(prog(t, tE, tE + 1.0));
+    const T0 = T.lad, tE = wt(18, 'Elias') - 0.5, cruza = E.inOut(prog(t, tE, tE + 1.0));
     let s = carmelo(t, { sol: [1700, 150] });
     s += povoLonge(t, 1250, 1900, 640, 83, 16);
     s += altarBaal(ALTB.x, ALTB.y, ALTB.s, t) + estatuaBaal(EST.x, EST.y, EST.s);
@@ -591,7 +587,7 @@ const BLOCO_2 = (() => {
 
   // ================================================================ 19. "O combinado era simples: o deus que respondesse com fogo, esse era Deus."
   function scCombinado(t) {
-    const T0 = T.com, tL = wl(19, 'deus') - 0.12, tR = wl(19, 'respondesse') - 0.05, tF = wl(19, 'fogo') - 0.18, tD = wl(19, 'esse') - 0.05;
+    const T0 = T.com, tL = wt(19, 'deus') - 0.12, tR = wt(19, 'respondesse') - 0.05, tF = wt(19, 'fogo') - 0.18, tD = wt(19, 'esse') - 0.05;
     let s = carmelo(t, { sol: [1500, 140] });
     s += povoLonge(t, 1300, 1850, 650, 85, 12);
     s += altarBaal(360, 860, 0.85, t) + estatuaBaal(40, 870, 0.7);
@@ -646,7 +642,7 @@ const BLOCO_2 = (() => {
   // ================================================================ 21. "Elias orou. E o fogo do Senhor caiu e queimou tudo: o sacrifício, a lenha e até as pedras do altar."
   // (a) Elias de joelhos, braços erguidos, junto do altar refeito (as doze pedras e a valeta com água, 1 Reis 18:31-35)
   function scOracao(t) {
-    const T0 = T.ora, tO = wl(21, 'orou') - 0.35, ergue = EZ.over(prog(t, tO, tO + 0.4));
+    const T0 = T.ora, tO = wt(21, 'orou') - 0.35, ergue = EZ.over(prog(t, tO, tO + 0.4));
     let s = carmelo(t, { tarde: 1, sangue: 0.45, sol: [300, 420], mar: true });
     s += povoLonge(t, 1500, 2300, 660, 89, 12) + MD(t, { x0: -300, x1: 260, y0: 650, y1: 700, fileiras: 2, n: 8, s0: 0.3, s1: 0.4, c: BAALITA, seed: 59, olhar: 0.8, pula: 0 });
     s += altarSenhor(1330, 880, 0.95, t, { agua: 1 });
@@ -697,8 +693,7 @@ const BLOCO_2 = (() => {
     let s = carmelo(t, { tarde: 1, sangue: 0.7, sol: [-200, 800], mar: false, nuvens: false });
     s += escuro(0.25, '#2A1020');
     const col = 1 - prog(t, T0, T.sac2 + 0.6);
-    s += glow(AX, 500, 1100, 0.7, 'b2Fogo');
-    s += fogueira(AX, AY - 210 * AS, 760, 640, t, 11, { n: 9 });
+    s += fogueira(AX, AY - 210 * AS, 760, 640, t, 11, { n: 9, halo: 1.45 });
     s += altarSenhor(AX, AY, AS, t, { agua: lerp(1, 0.6, prog(t, T0, T.sac2)), brasa: 0.25 + 0.15 * prog(t, T0, T.sac2), lenha: 0.25, boi: 0.3 });
     s += fogueira(AX, AY - 200 * AS, 640, 420, t + 0.4, 13, { n: 7, op: 0.85, semHalo: true });
     s += colunaFogo(AX, -700, AY - 260 * AS, 330, t, col);
@@ -712,11 +707,11 @@ const BLOCO_2 = (() => {
   }
   // (d) "o sacrifício, a lenha": o novilho e a lenha somem no fogo
   function scSacrificio(t) {
-    const T0 = T.sac2, tS = wl(21, 'sacrifício'), tL = wl(21, 'lenha');
+    const T0 = T.sac2, tS = wt(21, 'sacrifício'), tL = wt(21, 'lenha');
     const boi = clamp(0.3 + 0.7 * prog(t, tS - 0.15, tS + 0.85)), len = clamp(0.25 + 0.75 * prog(t, tL - 0.35, tL + 0.5));
     let s = carmelo(t, { tarde: 1, sangue: 0.8, sol: [-400, 800], mar: false, nuvens: false }) + escuro(0.35, '#2A1020');
     const AX = 960, AY = 1240, AS = 1.9;
-    s += glow(AX, 520, 1100, 0.8, 'b2Fogo') + fogueira(AX, AY - 210 * AS, 1100, 900, t, 17, { n: 9 });
+    s += fogueira(AX, AY - 210 * AS, 1100, 900, t, 17, { n: 9, halo: 1.3 });
     s += altarSenhor(AX, AY, AS, t, { agua: 0.5, brasa: 0.35 + 0.1 * prog(t, T0, T.ped), lenha: len, boi });
     s += fogueira(AX, AY - 210 * AS + 20, 980, lerp(250, 420, len), t + 0.7, 19, { n: 9, op: 0.85, semHalo: true });
     s += centelhas(AX, AY - 400, t, 46, 21, 1000, 1000) + fumaca(AX, 300, t, 8, 7, 900, 0.3);
@@ -724,12 +719,12 @@ const BLOCO_2 = (() => {
   }
   // (e) "e até as pedras do altar.": as pedras em brasa, a água da valeta some, e o fogo ruge sozinho (0,9 s)
   function scPedras(t) {
-    const T0 = T.ped, tP = wl(21, 'pedras'), b = clamp(0.35 + 0.65 * prog(t, tP - 0.4, tP + 0.7)), der = E.inOut(prog(t, fim(21) - 0.1, fim(21) + 0.9));
+    const T0 = T.ped, tP = wt(21, 'pedras'), b = clamp(0.35 + 0.65 * prog(t, tP - 0.4, tP + 0.7)), der = E.inOut(prog(t, fim(21) - 0.1, fim(21) + 0.9));
     const recua = E.inOut(prog(t, fim(21) - 0.3, T.est - 0.1));
     let s = carmelo(t, { tarde: 1, sangue: 0.85, sol: [-400, 800], mar: true, nuvens: false }) + escuro(0.3, '#2A1020');
     const AX = 1120, AY = 900, AS = 1.1;
     s += povoLonge(t, 1700, 2500, 680, 95, 10, '#2A1418');
-    s += glow(AX, 560, 1200, 0.75, 'b2Fogo') + fogueira(AX, AY - 210 * AS * (1 - 0.8 * der), lerp(760, 680, der), lerp(700, 640, der), t, 23, { n: 9 });
+    s += fogueira(AX, AY - 210 * AS * (1 - 0.8 * der), lerp(760, 680, der), lerp(700, 640, der), t, 23, { n: 9, halo: 1.4 });
     s += altarSenhor(AX, AY, AS, t, { agua: 1 - prog(t, T0, tP + 0.6), brasa: b, derrete: der, lenha: 1, boi: 1 });
     // a água da valeta vira vapor
     const vap = Math.sin(prog(t, T0 - 0.2, tP + 1.0) * PI);
@@ -745,7 +740,7 @@ const BLOCO_2 = (() => {
   // ================================================================ 22. "Naquele dia, os profetas de Baal foram mortos." (sem violência: 1 Reis 18:40)
   // (a) a estátua de Baal racha, tomba e se parte no chão
   function scEstatua(t) {
-    const T0 = T.est, tR = T0 + 0.2, tT = wl(22, 'dia') - 0.05, tC = tT + 0.42;
+    const T0 = T.est, tR = T0 + 0.2, tT = wt(22, 'dia') - 0.05, tC = tT + 0.42;
     const racha = E.out(prog(t, tR, tR + 0.3)), bal = t < tT ? Math.sin(prog(t, tR + 0.2, tT) * PI * 3) * 2.5 : 0;
     const tomba = E.in(prog(t, tT, tC)), caiu = t >= tC, dc = t - tC;
     let s = carmelo(t, { tarde: 1, sangue: 1, sol: [1500, 640], mar: false, nuvens: false, hz: 660 });
@@ -797,7 +792,7 @@ const BLOCO_2 = (() => {
 
   // ================================================================ 23. "Acabe contou tudo a Jezabel." (1 Reis 19:1)
   function scAcabe(t) {
-    const T0 = T.aca, tC = wl(23, 'contou') - 0.1, tT = wl(23, 'tudo') - 0.05, tJ = wl(23, 'Jezabel') - 0.1;
+    const T0 = T.aca, tC = wt(23, 'contou') - 0.1, tT = wt(23, 'tudo') - 0.05, tJ = wt(23, 'Jezabel') - 0.1;
     let s = salaoW(t, { noite: true });
     // Acabe: mãos lá no alto, que descem num gesto de fogo caindo, e abrem
     const ergue = EZ.over(prog(t, T0 + 0.1, T0 + 0.35)), desce = E.in(prog(t, tC, tC + 0.28)), abre = EZ.over(prog(t, tT, tT + 0.25));
@@ -820,8 +815,8 @@ const BLOCO_2 = (() => {
   // (a) ela enrola o pergaminho, devagar, de perto
   function scEnrola(t) {
     const T0 = T.enr, en = E.inOut(prog(t, T0 + 0.25, T.men - 0.25));
-    let s = blur(salaoW(t, { noite: true, trono: false }), 7);
-    s += glow(1500, 300, 700, 0.35);
+    // o salão atrás dela, escurecido (sem desfoque, que custa caro num quadro inteiro)
+    let s = salaoW(t, { noite: true, trono: false }) + `<rect x="-600" y="-500" width="3120" height="2100" fill="#140A12" opacity="0.5"/>`;
     const S = 2.0, X = 960, Y = 380 + 398 * S, a = 1 - en, HY = -232, meia = ((120 + 200 * a) / 2 + 6) * 0.95 / S;
     const jz = fig({ x: X, y: Y, s: S, c: JEZ, t, crown: true, noShadow: true, bob: Math.sin(t * 2) * 2, tilt: 3,
       face: { liner: [1, 1], look: [0, 0.75], lid: lerp(0.45, 0.55, en), brow: [[0.7, 0], [0.7, 0]], curve: lerp(-0.1, 0.25, prog(t, T.men - 0.6, T.men)), smirk: prog(t, T.men - 0.6, T.men), blink: 0 },
@@ -832,7 +827,7 @@ const BLOCO_2 = (() => {
   }
   // (b) entrega o rolo ao mensageiro, que sai correndo; a câmera volta para ela
   function scMensageiro(t) {
-    const T0 = T.men, tE = wl(24, 'Elias') - 0.2, tSai = wl(24, 'Com') - 0.3, tR = wl(24, 'recado') - 0.3;
+    const T0 = T.men, tE = wt(24, 'Elias') - 0.2, tSai = wt(24, 'Com') - 0.3, tR = wt(24, 'recado') - 0.3;
     let s = salaoW(t, { noite: true });
     const da = EZ.over(prog(t, T0 + 0.05, tE + 0.1)), passa = E.inOut(prog(t, tE + 0.1, tE + 0.35)), recolhe = E.inOut(prog(t, tE + 0.35, tE + 0.75));
     const levanta = E.inOut(prog(t, tE + 0.35, tSai)), corre = prog(t, tSai, tSai + 0.9), corrend = corre > 0;
@@ -874,11 +869,11 @@ const BLOCO_2 = (() => {
     { a: T.eli, b: at(17), f: scEliasRosto, ref: null, cut: true, dark: true },
     { a: at(17), b: T.car, f: (t) => selo(t, at(17), 2), ref: null, cut: true, dark: true },
     { a: T.car, b: T.lad, f: scCarmeloLonge, ref: '1 Reis 18:20', cut: true },
-    { a: T.lad, b: T.com, f: scLados, ref: [[wl(18, 'Elias') - 0.55, '1 Reis 18:22']], cut: true, dark: (t) => t < wl(18, 'Elias') - 0.2 },
+    { a: T.lad, b: T.com, f: scLados, ref: [[wt(18, 'Elias') - 0.55, '1 Reis 18:22']], cut: true, dark: (t) => t < wt(18, 'Elias') - 0.2 },
     { a: T.com, b: T.cla, f: scCombinado, ref: '1 Reis 18:24', cut: true },
     { a: T.cla, b: T.nin, f: scClamor, ref: '1 Reis 18:26', cut: true, dark: true },
     { a: T.nin, b: T.ora, f: scNinguem, ref: null, cut: true, dark: true },
-    { a: T.ora, b: T.ceu, f: scOracao, ref: '1 Reis 18:38', cut: true },
+    { a: T.ora, b: T.ceu, f: scOracao, ref: '1 Reis 18:38', cut: true, dark: true },
     { a: T.ceu, b: T.eng, f: scCeu, ref: null, cut: true, dark: true },
     { a: T.eng, b: T.sac2, f: scEngole, ref: null, cut: true, dark: true },
     { a: T.sac2, b: T.ped, f: scSacrificio, ref: null, cut: true, dark: true },
@@ -891,21 +886,21 @@ const BLOCO_2 = (() => {
   ];
   const som = [
     [at(10) + 0.35, 'carimbo', 0.9],
-    [T.sac, 'tocha', 0.45, 3.3], [wl(11, 'começa') - 0.15, 'whoosh2', 0.3], [T.per + 0.05, 'corrida', 0.6],
+    [T.sac, 'tocha', 0.45, 3.3], [wt(11, 'começa') - 0.15, 'whoosh2', 0.3], [T.per + 0.05, 'corrida', 0.6],
     [T.rua, 'brisa', 0.35, 4.3], [sub(12, 2)[0] - 0.3, 'whoosh2', 0.3],
-    [wl(13, 'Cem') - 0.05, 'tambor', 0.6], [T.cav, 'grilos', 0.3, 6.5], [T.oba + 0.1, 'passos_terra', 0.45], [wl(13, 'comida'), 'pano', 0.35], [wl(13, 'água') + 0.05, 'agua', 0.3],
-    [T.ban, 'multidao', 0.45, 5.6], [T.ban + 0.6, 'comer', 0.35], [wl(14, 'rainha') - 0.05, 'taca', 0.6],
-    [wl(15, 'Até') + 0.02, 'porta', 0.7], [wl(15, 'Até') + 0.02, 'vento_a', 0.5, 5.6], [wl(16, 'Elias') - 0.2, 'whoosh2', 0.35],
+    [wt(13, 'Cem') - 0.05, 'tambor', 0.6], [T.cav, 'grilos', 0.3, 6.5], [T.oba + 0.1, 'passos_terra', 0.45], [wt(13, 'comida'), 'pano', 0.35], [wt(13, 'água') + 0.05, 'agua', 0.3],
+    [T.ban, 'multidao', 0.45, 5.6], [T.ban + 0.6, 'comer', 0.35], [wt(14, 'rainha') - 0.05, 'taca', 0.6],
+    [wt(15, 'Até') + 0.02, 'porta', 0.7], [wt(15, 'Até') + 0.02, 'vento_a', 0.5, 5.6], [wt(16, 'Elias') - 0.2, 'whoosh2', 0.35],
     [at(17) + 0.35, 'carimbo', 0.9],
-    [T.car, 'vento_a', 0.4, 6.7], [T.lad, 'multidao', 0.35, 3.6], [wl(18, 'Elias') - 0.5, 'whoosh2', 0.4],
+    [T.car, 'vento_a', 0.4, 6.7], [T.lad, 'multidao', 0.35, 3.6], [wt(18, 'Elias') - 0.5, 'whoosh2', 0.4],
     [T.cla + 0.15, 'clamor', 0.65, 3.8], [T.cla + 0.25, 'tambor', 0.45],
     [T.nin + 0.15, 'corvos', 0.5], [T.nin, 'vento_a', 0.3, 1.6],
     [T.ora, 'brisa', 0.3, 1.8], [T.ceu, 'ceu_abre', 0.75], [T.ceu + 0.4, 'riser', 0.6], [FOGO, 'fogo_cai', 1.0], [FOGO, 'trovao', 0.8], [FOGO + 0.1, 'fogo', 0.75, 6.6],
-    [wl(21, 'sacrifício'), 'brasas', 0.5], [wl(21, 'pedras') - 0.1, 'pedras', 0.45],
-    [T.est + 0.2, 'pedras', 0.4], [wl(22, 'dia') + 0.37, 'baque', 0.85], [wl(22, 'dia') + 0.4, 'pedras', 0.7],
+    [wt(21, 'sacrifício'), 'brasas', 0.5], [wt(21, 'pedras') - 0.1, 'pedras', 0.45],
+    [T.est + 0.2, 'pedras', 0.4], [wt(22, 'dia') + 0.37, 'baque', 0.85], [wt(22, 'dia') + 0.4, 'pedras', 0.7],
     [T.rio, 'agua', 0.4, 2.1], [T.rio + 0.4, 'corvos', 0.35],
     [T.aca, 'passos_b', 0.4],
-    [T.enr + 0.25, 'pergaminho', 0.6], [wl(24, 'Elias') - 0.05, 'pergaminho', 0.35], [wl(24, 'Com') - 0.3, 'corrida', 0.55],
+    [T.enr + 0.25, 'pergaminho', 0.6], [wt(24, 'Elias') - 0.05, 'pergaminho', 0.35], [wt(24, 'Com') - 0.3, 'corrida', 0.55],
   ];
   return { cenas, som };
 })();

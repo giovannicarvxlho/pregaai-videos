@@ -6,14 +6,6 @@ const BLOCO_4 = (() => {
   // o portão da cidade, a mesa das cartas e as mãos de perto (closes do anel, do dedo e do selo).
 
   // ---------------------------------------------------------------- atalhos
-  // wt local: o wt do comum.js chama o wordTime, que depende do CHUNKS, e o CHUNKS só existe depois que o scenes.js
-  // carrega (index.html); aqui a linha do tempo e a lista de sons usam o wt na carga. Mesmo resultado, lido do SEGS.
-  const wt = (i, w, d = 0) => {
-    const ws = SEGS[i][2].replace(/\|/g, ' ').split(/\s+/).filter(Boolean);
-    const k = ws.findIndex((x) => x.replace(/[^\p{L}]/gu, '').toLowerCase() === w.toLowerCase());
-    if (k < 0) throw new Error(`bloco 4: palavra "${w}" não está na frase ${i}`);
-    return (SEGS[i][4] ? SEGS[i][4][k] - 0.04 : wordTime(i, w)) + d;
-  };
   // V: põe o ponto (x, y) do mundo no centro do quadro, com zoom z (o mundo dos cenários vai de x -500 a 2420)
   const V = (svg, x, y, z, tx = 0, ty = 0) => cam(`<g transform="translate(${f1(960 - x)} ${f1(540 - y)})">${svg}</g>`, 960, 540, z, tx, ty);
   const resp = (t, k = 0, a = 2) => Math.sin(t * 2.2 + k) * a;
@@ -160,7 +152,8 @@ const BLOCO_4 = (() => {
     const jz = fig({ x: xj, y: JQ.y, s: JQ.s, c: JEZ, crown: true, t, walk: anda ? t * 10 : null, bob: anda ? 0 : resp(t), lean: 2 * quad, tilt: 5 * revira - 3 * quad,
       face: { look: olho, lid: 0.25 + 0.3 * revira, smirk: 0.35, curve: 0.1, brow: [[0.15, 0.2 + 0.6 * revira], [-0.2, 0.4 + 0.6 * revira]], blink: revira > 0.1 ? 0 : piscar(t, 0.6) },
       armL: quad > 0 ? { to: [lerp(-108, QUAD.L[0], quad), lerp(-128, QUAD.L[1], quad)] } : null, armR: quad > 0 ? { to: [lerp(108, QUAD.R[0], quad), lerp(-128, QUAD.R[1], quad)] } : null });
-    const s = q.fundo + ac.tudo + q.cob + q.pe + jz.tudo;
+    // ela só aparece quando a porta já abriu (vem do corredor iluminado)
+    const s = q.fundo + ac.tudo + q.cob + q.pe + (abre > 0.45 ? jz.tudo : '');
     return out(V(s, 800, 520, lerp(1.02, 1.07, prog(t, T0, at(42)))), { vig: 1 });
   }
   // ---------------------------------------------------------------- 42. "É assim que você age como rei de Israel?"
@@ -268,28 +261,29 @@ const BLOCO_4 = (() => {
     return out(V(s, 660, 600, lerp(1.18, 1.25, prog(t, T0, tF))), { vig: 1.2 });
   }
   // ---------------------------------------------------------------- 43. "E pôs nelas": tira o anel da mão dele
+  // A mão dele pende reta da cama (dedo para baixo, o anel no dedo); a dela entra pela direita, pega o anel pela borda,
+  // puxa até sair pela ponta do dedo e leva embora.
   function scAnel(t) {
     const T0 = wt(43, 'e') - 0.2, T1 = wt(43, 'selo') - 0.25;
-    const entra = E.out(prog(t, T0, T0 + 0.28)), fe = E.out(prog(t, T0 + 0.24, T0 + 0.32)), slide = E.inOut(prog(t, T0 + 0.32, T0 + 0.56)), sai = E.in(prog(t, T0 + 0.6, T1));
+    const entra = E.out(prog(t, T0, T0 + 0.26)), fe = E.out(prog(t, T0 + 0.22, T0 + 0.32)), slide = E.inOut(prog(t, T0 + 0.32, T0 + 0.58)), sai = E.in(prog(t, T0 + 0.62, T1));
     let s = `<rect x="-500" y="-400" width="2920" height="1900" fill="#2A1C26"/>`;
-    s += `<g filter="url(#jzBlur16)"><rect x="700" y="-100" width="1700" height="520" rx="60" fill="#EDE4D2"/><path d="M 760 260 L 2400 230 L 2400 520 L 800 560 Z" fill="#4B3A6B"/><rect x="600" y="520" width="1900" height="160" fill="#6B4A33"/><circle cx="200" cy="300" r="300" fill="#FFB24A" opacity="0.35"/></g>`;
-    s += `<circle cx="160" cy="320" r="700" fill="url(#jzGlow)" opacity="0.35"/>`;
-    // a mão dele, pendurada, respirando devagar
-    const bal = Math.sin(t * 2.6) * 2 + Math.sin(prog(t, T0 + 0.4, T0 + 0.6) * PI) * 4;
-    const HA = [1080, 300], ANG = 112 + bal, SA = 2.3;
+    s += `<g filter="url(#jzBlur16)"><rect x="-200" y="-200" width="2000" height="420" rx="60" fill="#EDE4D2"/><path d="M -200 120 L 2200 90 L 2200 330 L -200 360 Z" fill="#4B3A6B"/><rect x="-300" y="330" width="2600" height="150" fill="#6B4A33"/><rect x="-300" y="480" width="2600" height="900" fill="#3A2420"/><circle cx="1500" cy="160" r="300" fill="#FFB24A" opacity="0.35"/></g>`;
+    s += `<circle cx="1560" cy="200" r="800" fill="url(#jzGlow)" opacity="0.3"/>`;
+    // a mão dele, pendurada, respirando devagar; o dedo se mexe quando o anel passa pela junta
+    const SA = 2.1, ANG = 90 + Math.sin(t * 2.6) * 1.5 + Math.sin(prog(t, T0 + 0.4, T0 + 0.6) * PI) * 5, HA = [820, 150];
     s += maoPerto(HA[0], HA[1], SA, ANG, ACABE, 'aponta');
-    // o anel: no dedo, desliza até a ponta e sai preso na pinça dela
-    const naPonta = roda(HA[0], HA[1], ANG, 100 * SA, -16 * SA), fora = roda(HA[0], HA[1], ANG, 172 * SA, -18 * SA);
-    let ring = [lerp(naPonta[0], fora[0], slide), lerp(naPonta[1], fora[1], slide)];
-    const angJ = -14 + 10 * sai, SJ = 2.2, pin = roda(0, 0, angJ, 133 * SJ, -8 * SJ);
-    let wx = ring[0] - pin[0], wy = ring[1] - pin[1];
-    wx += -760 * (1 - entra) - 520 * sai; wy += 160 * (1 - entra) - 260 * sai;
-    if (sai > 0) ring = [wx + pin[0], wy + pin[1]];
-    const anelV = `<g transform="translate(${f1(ring[0])} ${f1(ring[1])}) rotate(${f1(ANG + 90 - 90 * sai)})"><ellipse cx="0" cy="0" rx="40" ry="17" fill="none" stroke="${OL}" stroke-width="22"/><ellipse cx="0" cy="0" rx="40" ry="17" fill="none" stroke="url(#jzGold)" stroke-width="11"/><rect x="-22" y="-50" width="44" height="30" rx="8" fill="url(#jzGold)" ${stk(5)}/><circle cx="0" cy="-35" r="8" fill="#BB515E" ${stk(3)}/></g>`;
-    s += maoPerto(wx, wy, SJ, angJ, JEZ, 'pinca', { fecha: fe }) + anelV;
-    s += brilho(ring[0] + 20, ring[1] - 50, 1.2, Math.sin(prog(t, T0 + 0.5, T0 + 0.85) * PI));
-    s += luzEm(300, 300, 1300, 0.45);
-    return out(V(s, 960, 520, lerp(1.0, 1.06, prog(t, T0, T1))), { vig: 1.2 });
+    // o anel: no meio do dedo, desliza até sair pela ponta
+    const noDedo = roda(HA[0], HA[1], ANG, 98 * SA, -16 * SA), naPonta = roda(HA[0], HA[1], ANG, 182 * SA, -18 * SA);
+    let ring = [lerp(noDedo[0], naPonta[0], slide), lerp(noDedo[1], naPonta[1], slide)];
+    if (sai > 0) ring = [naPonta[0] + 620 * sai, naPonta[1] - 220 * sai];
+    // a mão dela segura o anel pela borda direita (a pinça fica 40 px à direita do centro do anel)
+    const SJ = 2.0, angJ = 186 - 12 * sai, pin = roda(0, 0, angJ, 133 * SJ, -8 * SJ);
+    const wx = ring[0] + 44 - pin[0] + 760 * (1 - entra), wy = ring[1] - pin[1] + 120 * (1 - entra);
+    s += maoPerto(wx, wy, SJ, angJ, JEZ, 'pinca', { fecha: fe });
+    s += `<g transform="translate(${f1(ring[0])} ${f1(ring[1])}) rotate(${f1(ANG - 90 + 20 * sai)})"><ellipse cx="0" cy="0" rx="46" ry="16" fill="none" stroke="${OL}" stroke-width="24"/><ellipse cx="0" cy="0" rx="46" ry="16" fill="none" stroke="url(#jzGold)" stroke-width="12"/><rect x="-24" y="-6" width="48" height="34" rx="9" fill="url(#jzGold)" ${stk(5)}/><circle cx="0" cy="11" r="9" fill="#BB515E" ${stk(3)}/></g>`;
+    s += brilho(ring[0] + 30, ring[1] - 30, 1.3, Math.sin(prog(t, T0 + 0.5, T0 + 0.9) * PI));
+    s += luzEm(1500, 200, 1500, 0.5);
+    return out(V(s, 900, 350, lerp(1.5, 1.58, prog(t, T0, T1))), { vig: 1.2 });
   }
   // ---------------------------------------------------------------- 43. "o selo do rei": carimba as cartas, uma a uma
   const CARTAS = [[560, -5], [960, 2], [1360, -3]];
@@ -304,7 +298,7 @@ const BLOCO_4 = (() => {
       s += bateu ? seloCera(cx, cy, SC * lerp(0.5, 0.56, esp) * 1.0, { rot: r }) : ceraMole(cx, cy, SC * 0.44);
     });
     // a mão desce em cada carta, bate e sobe
-    const HS = 0.78, alto = -420;
+    const HS = 0.78, alto = -230;
     const xs = kf(t, [[T0, CARTAS[0][0] - 120], [B[0] - 0.08, CARTAS[0][0], EZ.snap], [B[0] + 0.12, CARTAS[0][0]], [B[1] - 0.08, CARTAS[1][0], E.inOut], [B[1] + 0.12, CARTAS[1][0]], [B[2] - 0.08, CARTAS[2][0], E.inOut], [B[2] + 0.12, CARTAS[2][0]], [at(44), CARTAS[2][0] + 160, E.in]]);
     const desce = (b) => { const d = t - b; return d < -0.16 ? 0 : d < 0 ? E.in((d + 0.16) / 0.16) : d < 0.06 ? 1 : 1 - E.out(clamp((d - 0.06) / 0.16)); };
     const k = Math.max(...B.map(desce));
@@ -376,15 +370,18 @@ const BLOCO_4 = (() => {
   const PL = { x0: 790, x1: 1130, top: 610, base: 780 };
   function estrado() {
     let s = `<path d="M ${PL.x0 + 24} ${PL.top} L ${PL.x1 - 24} ${PL.top} L ${PL.x1} ${PL.top + 30} L ${PL.x0} ${PL.top + 30} Z" fill="#E6D4B6" ${stk(6)}/>`;
-    s += `<path d="M 868 624 L 868 210 Q 868 130 960 124 Q 1052 130 1052 210 L 1052 624 Z" fill="#8A6642" ${stk(7)}/><path d="M 894 612 L 894 226 Q 894 160 960 156 Q 1026 160 1026 226 L 1026 612 Z" fill="#6E7A4A" ${stk(5)}/>`;
-    s += `<circle cx="960" cy="120" r="20" fill="url(#jzGold)" ${stk(4.5)}/>` + [0, 1, 2].map((r) => `<circle cx="960" cy="${250 + r * 110}" r="7" fill="#56654A"/>`).join('');
-    s += `<rect x="846" y="498" width="46" height="128" rx="14" fill="#8A6642" ${stk(5)}/><rect x="1028" y="498" width="46" height="128" rx="14" fill="#8A6642" ${stk(5)}/>`;
+    // encosto alto, assento largo e braços com pés até o estrado: uma cadeira de honra
+    s += `<path d="M 858 560 L 858 210 Q 858 130 960 124 Q 1062 130 1062 210 L 1062 560 Z" fill="#8A6642" ${stk(7)}/><path d="M 884 552 L 884 226 Q 884 160 960 156 Q 1036 160 1036 226 L 1036 552 Z" fill="#6E7A4A" ${stk(5)}/>`;
+    s += `<circle cx="960" cy="120" r="20" fill="url(#jzGold)" ${stk(4.5)}/>` + [0, 1, 2].map((r) => `<circle cx="960" cy="${250 + r * 100}" r="7" fill="#56654A"/>`).join('');
+    s += `<rect x="806" y="528" width="308" height="30" rx="10" fill="#9A7650" ${stk(6)}/><rect x="820" y="556" width="30" height="70" fill="#6B4A33" ${stk(5)}/><rect x="1070" y="556" width="30" height="70" fill="#6B4A33" ${stk(5)}/>`;
+    s += `<rect x="796" y="470" width="54" height="30" rx="12" fill="#8A6642" ${stk(5)}/><rect x="1070" y="470" width="54" height="30" rx="12" fill="#8A6642" ${stk(5)}/><rect x="808" y="496" width="26" height="40" fill="#6B4A33" ${stk(4.5)}/><rect x="1086" y="496" width="26" height="40" fill="#6B4A33" ${stk(4.5)}/>`;
+    s += `<circle cx="823" cy="474" r="14" fill="url(#jzGold)" ${stk(4)}/><circle cx="1097" cy="474" r="14" fill="url(#jzGold)" ${stk(4)}/>`;
     return s;
   }
   const estradoFrente = () => `<rect x="${PL.x0}" y="${PL.top + 30}" width="${PL.x1 - PL.x0}" height="${PL.base - PL.top - 84}" fill="#CDB38E" ${stk(6)}/><rect x="${PL.x0 - 34}" y="${PL.base - 54}" width="${PL.x1 - PL.x0 + 68}" height="54" fill="#D7C2A4" ${stk(6)}/>`;
   const NS = { x: 960, y: 625, s: 0.85 };
   const nabSentado = (t, o = {}) => fig({ x: NS.x + (o.dx || 0), y: NS.y + (o.dy || 0), s: NS.s, c: NABOTE, t, bob: resp(t, 1, 1.5), ...o,
-    armL: o.armL || { to: [-112, -146] }, armR: o.armR || { to: [112, -146] } });
+    armL: o.armL || { to: [-150, -176] }, armR: o.armR || { to: [150, -176] } });
   // as autoridades em pé, dos dois lados do estrado
   function anciaos(t, o = {}) {
     const a0 = fig({ x: o.x0 ?? 610, y: 780, s: 0.88, c: ANCIAO(0), t, bob: resp(t, 2, 1.5), face: { look: [0.7, -0.2], blink: piscar(t, 1.4), brow: [[0.3, 0], [0.3, 0]], ...(o.f0 || {}) }, ...(o.a0 || {}) });
@@ -428,7 +425,7 @@ const BLOCO_4 = (() => {
       const u = E.inOut(sobe), x = lerp(700, NS.x, u), y = lerp(790, NS.y, u) - Math.sin(u * PI) * 90;
       const afunda = Math.sin(senta * PI) * (1 - senta * 0.4);
       nab = nabSentado(t, { dx: x - NS.x, dy: y - NS.y, noShadow: sobe < 1, face: susto, squash: 0.07 * afunda, hy: 10 * afunda,
-        armL: { to: [lerp(-150, -112, senta), lerp(-170, -146, senta)] }, armR: { to: [lerp(108, 112, senta), lerp(-128, -146, senta)] } }).tudo;
+        armL: { to: [lerp(-150, -150, senta), lerp(-170, -176, senta)] }, armR: { to: [lerp(108, 150, senta), lerp(-128, -176, senta)] } }).tudo;
     }
     // a autoridade da esquerda vem trazendo Nabote; a da direita mostra o lugar
     const x0 = lerp(230, 560, E.out(anda)) + 50 * E.inOut(prog(t, tS - 0.4, tS));
@@ -471,7 +468,7 @@ const BLOCO_4 = (() => {
     const an = anciaos(t, { f0: { look: [0.6, -0.2], wide: 0.4 * recua }, f1: { look: [-0.6, -0.2], wide: 0.4 * recua } });
     const cara = (i) => ({ look: [i ? -0.8 : 0.8, -0.8], brow: [[1.1, 0], [1.1, 0]], mouth: null, open: 0.55 * aponta(i) + 0.05 * Math.sin(t * 20 + i), curve: -0.5, mw: 32, blink: 0 });
     const vx = (i) => VAD[i] + (i ? 60 : -60) * ergue(i), vy = (i) => lerp(1050, 900, ergue(i));
-    const alvo0 = apontaPara(vx(0), vy(0), VS, 1, 880, 380), alvo1 = apontaPara(vx(1), vy(1), VS, -1, 1040, 380);
+    const alvo0 = apontaPara(vx(0), vy(0), VS, 1, 930, 440), alvo1 = apontaPara(vx(1), vy(1), VS, -1, 990, 440);
     const v0 = vadio(0, t, { dx: vx(0) - VAD[0], ergue: ergue(0), lean: -3, tilt: 5 * aponta(0), face: cara(0), armR: { to: [lerp(110, alvo0[0], aponta(0)) + jab * 0.5, lerp(-150, alvo0[1], aponta(0)) + jab], hand: aponta(0) > 0.3 ? 'point' : 'fist', front: true, l1: 104, l2: 100 }, armL: { to: [-130, -200], hand: 'fist' } });
     const v1 = vadio(1, t, { dx: vx(1) - VAD[1], ergue: ergue(1), lean: 3, tilt: -5 * aponta(1), face: cara(1), armL: { to: [lerp(-110, alvo1[0], aponta(1)) - jab * 0.5, lerp(-150, alvo1[1], aponta(1)) - jab], hand: aponta(1) > 0.3 ? 'point' : 'fist', front: true, l1: 104, l2: 100 }, armR: { to: [130, -200], hand: 'fist' } });
     const s = pracaFundo(t) + povo(t, { boca: (i, tt) => (tt > tT ? 0.5 + 0.3 * Math.sin(tt * 11 + i) : 0), lev: (i, tt) => (tt > tT + 0.1 && i % 2 ? 0.35 + 0.2 * Math.sin(tt * 6 + i) : 0) }) + estrado() + an.a1 + an.a0 + nab + estradoFrente() + v0.tudo + v1.tudo + bancoFrente();
@@ -524,9 +521,9 @@ const BLOCO_4 = (() => {
   function tochasMemoria(t) {
     let s = `<rect x="-500" y="-400" width="2920" height="1900" fill="#22182A"/>` + [[-300, 300, 280], [40, 220, 240], [330, 330, 260], [640, 260, 300], [1000, 300, 240], [1290, 210, 260], [1600, 290, 260], [1900, 240, 300]].map(([x, top, w]) => rect(x, top, w, 900 - top, '#3A2C3C', stk(5)) + rect(x + 40, top + 60, 34, 46, '#FFC870', 'rx="6"')).join('');
     s += rect(-500, 900, 2920, 600, '#2E2430');
-    const corre = (t * 260) % 2600;
+    const corre = (t * 300) % 1700;
     [[0, PROFETA(0), 1], [130, PROFETA(1), 1], [520, SOLDADO(0), 0], [680, SOLDADO(1), 0], [860, SOLDADO(2), 0]].forEach(([d, c, prof]) => {
-      const x = -500 + ((corre + 2600 - d) % 2600), toc = (xx, yy) => `<line x1="${f1(xx)}" y1="${f1(yy + 60)}" x2="${f1(xx)}" y2="${f1(yy - 100)}" ${stk(16)}/><line x1="${f1(xx)}" y1="${f1(yy + 60)}" x2="${f1(xx)}" y2="${f1(yy - 100)}" stroke="#8A5A33" stroke-width="8"/><path d="M ${f1(xx)} ${f1(yy - 96)} C ${f1(xx - 30)} ${f1(yy - 140)} ${f1(xx - 4)} ${f1(yy - 176)} ${f1(xx)} ${f1(yy - 210)} C ${f1(xx + 26)} ${f1(yy - 170)} ${f1(xx + 30)} ${f1(yy - 136)} ${f1(xx)} ${f1(yy - 96)} Z" fill="#FFB43C" ${stk(5)}/>`;
+      const x = -500 + ((corre + 1700 - d) % 1700), toc = (xx, yy) => `<line x1="${f1(xx)}" y1="${f1(yy + 60)}" x2="${f1(xx)}" y2="${f1(yy - 100)}" ${stk(16)}/><line x1="${f1(xx)}" y1="${f1(yy + 60)}" x2="${f1(xx)}" y2="${f1(yy - 100)}" stroke="#8A5A33" stroke-width="8"/><path d="M ${f1(xx)} ${f1(yy - 96)} C ${f1(xx - 30)} ${f1(yy - 140)} ${f1(xx - 4)} ${f1(yy - 176)} ${f1(xx)} ${f1(yy - 210)} C ${f1(xx + 26)} ${f1(yy - 170)} ${f1(xx + 30)} ${f1(yy - 136)} ${f1(xx)} ${f1(yy - 96)} Z" fill="#FFB43C" ${stk(5)}/>`;
       if (!prof) s += `<circle cx="${f1(x + 120)}" cy="${f1(900 - 470)}" r="300" fill="url(#jzGlow)" opacity="0.85"/>`;
       s += fig({ x, y: 900, s: 0.8, c, t, walk: t * 14 + d, lean: 6, face: { look: prof ? [-0.8, 0] : [1, 0], wide: prof ? 0.8 : 0, brow: prof ? [[-0.6, 0.8], [-0.6, 0.8]] : [[1, 0], [1, 0]] }, armR: prof ? null : { to: [150, -360], hand: 'fist', prop: toc, front: true } }).tudo;
     });
@@ -553,11 +550,12 @@ const BLOCO_4 = (() => {
     let s = `<g filter="url(#jzBlur7)">${pracaFundo(t) + povo(t)}</g>`;
     const meio = fig({ x: 960, y: 900, s: 0.98, c: ANCIAO(2), t, bob: resp(t), hy: 10 + assente, tilt: 3,
       face: { look: [lerp(0, 0.6, troca), lerp(0.9, 0, troca)], lid: 0.3 * (1 - troca), brow: [[0.2, 0.3 * troca], [0.2, 0.3 * troca]], blink: piscar(t, 0.4) },
-      armL: { to: [-118, -212], hand: 'fist', front: true, bend: 'dentro' }, armR: { to: [118, -212], hand: 'fist', front: true, bend: 'dentro' } });
+      armL: { to: [-128, -214], hand: 'fist' }, armR: { to: [128, -214], hand: 'fist' } });
     const lado = (i, x, sd) => fig({ x, y: 910, s: 0.95, c: ANCIAO(i), t, bob: resp(t, i), lean: sd * 7 * (1 - troca), hy: 6 + assente * 0.8, tilt: sd * 8 * (1 - troca),
       face: { look: [lerp(sd * 0.8, sd * 0.3, troca), lerp(0.7, 0.05, troca)], brow: [[0.3, 0], [0.3, 0]], blink: piscar(t, i + 0.7) } }).tudo;
-    s += lado(0, 660, 1) + lado(1, 1260, -1) + meio.tras + meio.corpo + meio.ombros + meio.cabeca;
-    s += pergaminho(960, 900 - 214, 0.62, { aberto: lerp(0.3, 1, abre), selo: true }) + meio.bracoL + meio.bracoR;
+    s += lado(0, 660, 1) + lado(1, 1260, -1) + meio.tras + meio.bracoL + meio.bracoR + meio.corpo + meio.ombros + meio.cabeca;
+    const by = 900 + resp(t) - 214 * 0.98, punho = (x) => `<circle cx="${f1(x)}" cy="${f1(by)}" r="23" fill="${ANCIAO(2).skin}" ${stk(5.5)}/><path d="M ${f1(x - 10)} ${f1(by - 8)} l 0 16 M ${f1(x)} ${f1(by - 10)} l 0 18 M ${f1(x + 10)} ${f1(by - 8)} l 0 16" stroke="${OL}" stroke-width="3.5" opacity="0.5"/>`;
+    s += pergaminho(960, 900 - 214, 0.62, { aberto: lerp(0.3, 1, abre), selo: true }) + punho(960 - 128 * 0.98) + punho(960 + 128 * 0.98);
     return out(V(s, 960, 540, lerp(1.32, 1.38, prog(t, T0, T1))), { vig: 1 });
   }
   // ---------------------------------------------------------------- 49. "fizeram exatamente o que estava escrito": levam Nabote para fora do portão
@@ -596,7 +594,7 @@ const BLOCO_4 = (() => {
     P.forEach(([x, sc, d], i) => {
       const sobe = E.inOut(prog(t, T0 + 0.1 + d, T0 + 0.6 + d)), b = 1 - sobe, a = ((20 + b * 130) * PI) / 180;
       s += figP(x, 930, sc, POVO(i), t, { bracos: b, sil: '#1E1014' });
-      [-1, 1].forEach((sd) => { if (sobe > 0.5 && (i + (sd > 0 ? 1 : 0)) % 2 === 0) { const ex = x + sc * (sd * 54 + sd * Math.sin(a) * 70), ey = 930 + sc * (-178 - Math.cos(a) * 70); s += `<ellipse cx="${f1(ex)}" cy="${f1(ey - 16 * sc)}" rx="${f1(17 * sc)}" ry="${f1(14 * sc)}" fill="#1E1014"/>`; } });
+      [-1, 1].forEach((sd) => { if (sobe > 0.5 && (sd > 0 || i % 2)) { const ex = x + sc * (sd * 54 + sd * Math.sin(a) * 70), ey = 930 + sc * (-178 - Math.cos(a) * 70); s += `<ellipse cx="${f1(ex)}" cy="${f1(ey - 16 * sc)}" rx="${f1(17 * sc)}" ry="${f1(14 * sc)}" fill="#1E1014"/>`; } });
     });
     s += `<path d="M -500 1480 L -500 860 Q 300 800 960 830 Q 1600 860 2420 810 L 2420 1480 Z" fill="#1E1014"/>`;
     return out(V(s, 1000, 520, lerp(1.0, 1.05, prog(t, T0, T1))), { vig: 1.3 });
@@ -828,11 +826,11 @@ const BLOCO_4 = (() => {
     const v = vinha4(t, { vento: 2, tempestade: 0.7 });
     const id = 'b4c' + (UID++);
     let sh = '';
-    [[0, 1.55, 0], [0.4, 1.35, 1], [0.75, 1.45, 2]].forEach(([d, sc, k]) => { const p = prog(t, tC - 0.25 + d * 0.8, T1 + 0.2 + d * 0.8), x = lerp(860, -300, p); if (p > 0 && p < 1) sh += sombraCao({ x, y: 850 - k * 14, s: sc, flip: true, walk: t * 11 + k * 2, t, head: 16 + Math.sin(t * 4 + k) * 8, wag: 0.8 }, 0.5); });
+    [[0, 1.55, 0], [0.4, 1.35, 1], [0.75, 1.45, 2]].forEach(([d, sc, k]) => { const p = prog(t, tC - 0.25 + d * 0.8, T1 + 0.2 + d * 0.8), x = lerp(860, -300, p); if (p > 0 && p < 1) sh += sombraCao({ x, y: 700 - k * 14, s: sc * 1.1, flip: true, walk: t * 11 + k * 2, t, head: 16 + Math.sin(t * 4 + k) * 8, wag: 0.8 }, 0.5); });
     const segue = E.inOut(prog(t, tC - 0.1, tC + 0.4));
     const ac = fig({ x: 720, y: PASSO_Y, s: 1.0, c: ACABE, t, bob: resp(t), hx: Math.sin(t * 40) * 2, tilt: -4,
       face: { look: [lerp(0.8, -0.9, segue), lerp(-0.1, -0.2, segue)], wide: 0.7, curve: -0.65, mw: 20, brow: [[-0.85, 0.9], [-0.85, 0.9]], sweat: true, crownRot: -16, crownDy: 6, blink: 0 },
-      armL: { to: [-150, -250], hand: 'open' }, armR: { to: [60, -240], hand: 'open', front: true } });
+      armL: { to: [-30 + Math.sin(t * 30) * 4, -250], hand: 'fist', front: true }, armR: { to: [40, -236], hand: 'open', front: true } });
     const s = v.fundo + `<clipPath id="${id}"><rect x="-500" y="200" width="1060" height="660"/></clipPath><g clip-path="url(#${id})">${sh}</g>` + ac.tudo + v.frente + sombraTempo(0.7);
     return out(V(s, 600, 450, lerp(1.72, 1.8, prog(t, T0, T1))), { vig: 1.25 });
   }

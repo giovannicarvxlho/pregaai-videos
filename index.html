@@ -305,7 +305,9 @@ window.renderFrame = (t, tv = t) => {
   const ctaFixo = typeof CTA_FIXO !== 'undefined' && CTA_FIXO;
   // Curto nativo com o banner a cada 30 s (o do recorte vem pela URL): const CTA_CICLO = true no data.js.
   const ctaCiclo = typeof CTA_CICLO !== 'undefined' && CTA_CICLO;
-  const cta = (CTA || ctaFixo || ctaCiclo) && !ch.end ? ctaFase(tv) : null;
+  // CTA_ADIA (data.js) vale só para o vídeo inteiro, sem corte (no corte, o tempo do vídeo não é o da narração)
+  const adia = typeof CTA_ADIA !== 'undefined' && Math.abs(t - tv) < 1e-3 ? CTA_ADIA : null;
+  const cta = (CTA || ctaFixo || ctaCiclo) && !ch.end ? ctaFase(tv, { adia }) : null;
   const gop = ganchoOp(tv);
   const tituloOp = f1((cta ? 1 - cta.titulo : 1) * (1 - Math.min(1, gop * 2)) * 100) / 100;
   const gancho = gop > 0 ? `<div class="gancho" style="opacity:${f1(gop * 100) / 100}"><div>${esc(GANCHO_TXT).replace(/\*(.+?)\*/g, '<span>$1</span>')}</div></div>` : '';

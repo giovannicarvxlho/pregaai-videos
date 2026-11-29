@@ -1,14 +1,6 @@
 // Bloco 3: o recado, o deserto e a vinha (frases 25 a 40; de LIMITES[2] a LIMITES[3]).
 // 1 Reis 19:2-6 (a ameaça, a fuga, a giesta, o anjo) e 1 Reis 21:1-4 (a vinha de Nabote, a oferta, a recusa, o rei emburrado).
 const BLOCO_3 = (() => {
-  // O wt do comum.js chama o wordTime, que lê CHUNKS, e CHUNKS só existe depois que o scenes.js carrega: aqui os
-  // tempos são calculados na hora em que o bloco carrega, então o tempo da palavra sai direto do SEGS (o 5º item é
-  // o início de cada palavra, o mesmo que o wordTime usa).
-  const wt = (i, w, d = 0) => {
-    const ws = SEGS[i][2].replace(/^!/, '').replace(/\*/g, '').split('|').flatMap((p) => p.trim().split(/\s+/));
-    const k = ws.findIndex((x) => x.replace(/[^\p{L}]/gu, '').toLowerCase() === w.toLowerCase());
-    return (k >= 0 && SEGS[i][4] && SEGS[i][4].length === ws.length ? SEGS[i][4][k] - 0.04 : SEGS[i][0]) + d;
-  };
   // ---------------------------------------------------------------- tempos (cortes no ritmo da fala)
   const T = {
     a25: LIMITES[2], c25: sub(25, 2)[0] - 0.12, v25: sub(25, 4)[0] - 0.15,
@@ -56,7 +48,8 @@ const BLOCO_3 = (() => {
     return `<radialGradient id="${id}" gradientUnits="userSpaceOnUse" cx="${f1(x)}" cy="${f1(y)}" r="${f1(r)}"><stop offset="${r0}" stop-color="${cor}" stop-opacity="0"/><stop offset="1" stop-color="${cor}" stop-opacity="${op}"/></radialGradient><rect x="-3000" y="-3000" width="8000" height="7000" fill="url(#${id})"/>`;
   }
   const brilho = (x, y, r, op, id = 'jzGlow') => (op > 0.01 ? `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r)}" fill="url(#${id})" opacity="${r3(op)}"/>` : '');
-  const borra = (inner, n = 7) => `<g filter="url(#jzBlur${n})">${inner}</g>`;
+  // desfoque com a região do filtro presa ao quadro (o fundo desenha muito além da tela e o desfoque custa pela área)
+  const borra = (inner, n = 7, R = [-260, -260, 2440, 1600]) => { const id = 'b3b' + (UID++); return `<filter id="${id}" filterUnits="userSpaceOnUse" x="${R[0]}" y="${R[1]}" width="${R[2]}" height="${R[3]}"><feGaussianBlur stdDeviation="${n}"/></filter><g filter="url(#${id})">${inner}</g>`; };
   // um ponto do boneco (coordenadas dele) na tela, para o boneco girado (figGira) e para o de pé
   const giraPt = (o, rot, px, py, gx, gy, kx = 1, ky = 1) => { const s = o.s || 1, a = rot * PI / 180, lx = gx * s * kx, ly = (190 * s + gy * s) * ky; return [px + lx * Math.cos(a) - ly * Math.sin(a), py + lx * Math.sin(a) + ly * Math.cos(a)]; };
   const local = (x, y, s, lean, X, Y) => { const a = -(lean || 0) * PI / 180, dx = X - x, dy = Y - y; return [(dx * Math.cos(a) - dy * Math.sin(a)) / s, (dx * Math.sin(a) + dy * Math.cos(a)) / s]; };
@@ -157,8 +150,9 @@ const BLOCO_3 = (() => {
   const lamp = (x, y, s, t, ap = 0) => lamparina(x, y, s, t, ap);
 
   // ================================================================ 25. "Que os deuses me castiguem..."
-  function fundoNoite(t, k = 1.5, cy = 420) {
-    return borra(`<g transform="translate(960 ${cy}) scale(${k}) translate(-960 ${-cy})">${salaoW(t, { noite: true, trono: false })}</g>`) + tela('#1A0610', 0.4);
+  function fundoNoite(t, k = 1.5, cy = 420, junto = '') {
+    // o salão desfocado; junto: o que vai desfocado com ele (a lamparina da frente), num desfoque só
+    return borra(`<g transform="translate(960 ${cy}) scale(${k}) translate(-960 ${-cy})">${salaoW(t, { noite: true, trono: false })}</g>` + tela('#1A0610', 0.4) + junto);
   }
   // close de Jezabel com a luz vermelha da lamparina de lado. fase 0: começo da frase; fase 1: o fim ("com a deles")
   function scJez(t, fase) {
@@ -184,8 +178,7 @@ const BLOCO_3 = (() => {
     const jz = fig({ x: X, y: Y, s: S, c: JEZ, crown: true, noShadow: true, t, hy, tilt, bob: Math.sin(t * 2.1) * 2.5,
       face: { liner: [1, 1], lid, smirk, curve, open: boca, mw: 28, look, brow, blink: boca > 0.05 ? 0 : piscar(t, 1.4), ear: Math.sin(t * 5) * 4, glint: 0.3 + 0.3 * Math.sin(t * 2.3) },
       armL: { to: [-104, -140] }, armR });
-    let s = fundoNoite(t);
-    s += borra(lamp(330, 1040, 2.4, t), 7);
+    let s = fundoNoite(t, 1.5, 420, lamp(330, 1040, 2.4, t));
     s += jz.tras + jz.corpo + jz.bracoL + jz.ombros + jz.cabeca + jz.bracoR;
     s += luzLado(250, 1750, '#FF3A1E', 0.34, '#08030A', 0.62);
     const z = fase === 0 ? kf(t, [[T.a25, 1.0], [tC - 0.14, 1.025, EZ.lin], [tC + 0.1, 1.06, E.out], [T.c25, 1.08, EZ.lin]]) : kf(t, [[T.v25, 1.1], [T.a26, 1.16, EZ.lin]]);
@@ -508,7 +501,7 @@ const BLOCO_3 = (() => {
     const jz = fig({ x: X, y: Y, s: S, c: JEZ, crown: true, noShadow: true, t, hy: 0, tilt: lerp(4, -3, baixa), bob: Math.sin(t * 2) * 2,
       face: { liner: [1, 1], look: [lerp(0.75, 0.15, baixa), lerp(-0.1, 0.05, baixa)], lid: lerp(0.3, 0.5, baixa), smirk: 1, curve: 0.45, brow: [[0.3, 0.2], [-0.35, 0.65]], blink: piscar(t, 0.8), glint: 0.4 },
       armL: { to: [-104, -140] }, armR: { to: mao, hand: 'open', prop: (x, y) => anelSelo(x + 6, y - 40, 0.9, gira) + estrela(x + 18, y - 92, 28, gl) } });
-    let s = fundoNoite(t, 1.4) + borra(lamp(1480, 1020, 2.0, t)) + brilho(1600, 700, 600, 0.5);
+    let s = fundoNoite(t, 1.4, 420, lamp(1480, 1020, 2.0, t)) + brilho(1600, 700, 600, 0.5);
     s += jz.tras + jz.corpo + jz.bracoL + jz.ombros + jz.cabeca + jz.bracoR;
     s += luzLado(-100, 1900, '#08030A', 0.55, '#FF8A3A', 0.18);
     return out(olha(s, 900, 500, 1.0 + 0.06 * prog(t, t0, T.b33)), { vig: 1.3 });
@@ -523,7 +516,7 @@ const BLOCO_3 = (() => {
   }
   function scCera(t) {
     const t0 = T.b33, tS = wt(33, 'selo') + 0.02, tO = wt(33, 'rei');
-    let s = `<rect x="-600" y="-500" width="3120" height="2100" fill="#2A1C16"/>` + borra(lamp(1560, 520, 2.2, t), 16) + brilho(1600, 400, 700, 0.55);
+    let s = `<rect x="-600" y="-500" width="3120" height="2100" fill="#2A1C16"/>` + borra(lamp(1560, 520, 2.2, t), 16, [1000, -100, 1200, 900]) + brilho(1600, 400, 700, 0.55);
     // a mesa e o pergaminho, de lado (em perspectiva)
     s += `<path d="M -600 620 L 2520 620 L 2520 1600 L -600 1600 Z" fill="#5A3E2C" ${stk(7)}/>` + [0, 1, 2, 3].map((i) => `<path d="M -600 ${700 + i * 110} C 400 ${690 + i * 110} 1400 ${720 + i * 110} 2520 ${700 + i * 110}" stroke="#4A3222" stroke-width="6" fill="none" opacity="0.6"/>`).join('');
     s += `<path d="M 300 700 L 1620 690 L 1760 960 L 160 980 Z" fill="#EADBB8" ${stk(7)}/>`;
@@ -794,7 +787,7 @@ const BLOCO_3 = (() => {
     { a: T.a33, b: T.b33, f: scAnel, ref: null, cut: true, dark: true },
     { a: T.b33, b: T.a34, f: scCera, ref: null, cut: true, dark: true },
     { a: T.a34, b: T.a35, f: (t) => selo(t, at(34), 3), ref: null, cut: true, dark: true },
-    { a: T.a35, b: T.b35, f: scVinha, ref: '1 Reis 21:1', cut: true, dark: (t) => t > wt(35, 'vinha') - 0.6 },
+    { a: T.a35, b: T.b35, f: scVinha, ref: '1 Reis 21:1', cut: true, dark: (t) => t > T.a35 + 1.4 },
     { a: T.b35, b: T.a36, f: scUvas, ref: null, cut: true, dark: true },
     { a: T.a36, b: T.a37, f: scNabote, ref: null, cut: true, dark: true },
     { a: T.a37, b: T.b37, f: scHorta, ref: '1 Reis 21:2', cut: true },

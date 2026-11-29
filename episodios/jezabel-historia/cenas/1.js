@@ -4,8 +4,9 @@
 // mercado (o poderoso que não paga), o close dela, Sidom, o casamento, Baal e o cochicho no ouvido de Acabe.
 const BLOCO_1 = (() => {
   // ---------------------------------------------------------------- peças deste bloco
-  // wordTime que já vale na carga do bloco (o CHUNKS do index.html só existe depois): mesma conta, direto do SEGS
-  const pw = (i, w, d = 0) => { const ws = SEGS[i][2].replace(/\|/g, ' ').split(/\s+/).filter(Boolean), k = ws.findIndex((x) => x.replace(/[^\p{L}]/gu, '').toLowerCase() === w.toLowerCase()); return (k >= 0 && SEGS[i][4] ? SEGS[i][4][k] - 0.04 : SEGS[i][0]) + d; };
+  const pw = (i, w, d = 0) => wt(i, w, d - 0.04);                 // = wordTime do lib.js (que tira 0,04 s), já na carga do bloco
+  // desfoque com a região presa à área visível (o do boneco-lib mede a caixa do cenário inteiro, ~3000 px, e fica pesado)
+  const DESF = `<defs>${[3, 7, 16].map((d) => `<filter id="b1q${d}" filterUnits="userSpaceOnUse" x="-160" y="-160" width="2240" height="1400"><feGaussianBlur stdDeviation="${d}"/></filter>`).join('')}</defs>`;
   // câmera que põe o ponto (wx, wy) do cenário no centro do quadro (o cam do lib.js fixa o ponto onde ele está)
   const olhar = (inner, wx, wy, z, sx = 0, sy = 0) => cam(inner, wx, wy, z, 960 - wx + sx, 540 - wy + sy);
   // ponto do quadro (wx, wy) -> coordenadas do boneco (para mirar a mão num lugar do cenário)
@@ -403,7 +404,7 @@ const BLOCO_1 = (() => {
   function scVendedor(t) {
     const a = T56, b = at(6), tI = wordTime(5, 'isso') - 0.12;
     const olha = E.inOut(prog(t, tI, tI + 0.3));
-    let s = `<g filter="url(#jzBlur3)">${mercadoFundo(t)}${banca(t, 1)}</g>`;
+    let s = DESF + `<g filter="url(#b1q3)">${mercadoFundo(t)}${banca(t, 1)}</g>`;
     // ao fundo, o poderoso segue rindo com os guardas e pisa numa fruta
     const rx = lerp(1020, 1720, prog(t, a, b + 0.3)), tPisa = a + 0.35, pisa = prog(t, tPisa - 0.04, tPisa + 0.08), SF = 0.72;
     s += G(1170, 858, SF, frutaSvg(0, 0, 3, 0, pisa));
@@ -430,7 +431,7 @@ const BLOCO_1 = (() => {
   function scJezabel(t) {
     const a = at(6), b = at(7), tJ = wordTime(6, 'jezabel'), tV = seg(6) + 0.1;
     const vira = E.inOut(prog(t, tV, tJ - 0.05)), bate = EZ.over(prog(t, tJ - 0.04, tJ + 0.2));
-    let s = `<g filter="url(#jzBlur7)">${salaoW(t, { noite: true })}</g><rect x="-600" y="-500" width="3200" height="2200" fill="#120A12" opacity="0.45"/>`;
+    let s = DESF + `<g filter="url(#b1q7)">${salaoW(t, { noite: true })}</g><rect x="-600" y="-500" width="3200" height="2200" fill="#120A12" opacity="0.45"/>`;
     s += `<circle cx="420" cy="420" r="900" fill="url(#jzGlow)" opacity="${r3(0.35 + 0.25 * vira)}"/>`;
     const S = 2.45;
     s += fig({ x: 880, y: 500 + 398 * S, s: S, c: JEZ, t, crown: true, noShadow: true, bob: Math.sin(t * 2) * 2, hx: lerp(-34, 0, vira), hy: lerp(6, 0, vira), tilt: lerp(-8, 2, vira),

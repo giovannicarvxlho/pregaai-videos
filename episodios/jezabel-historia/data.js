@@ -117,3 +117,5 @@ const BOCA = '016885118999855431000059985663007731499794585117942223332000000000
 
 // Banner do app a cada 30 s (lib.js, ctaBanner), também no vídeo inteiro.
 const CTA_CICLO = true;
+// Ciclos do banner empurrados para fora dos momentos de pico (lib.js, ctaFase): { ciclo: segundos }.
+const CTA_ADIA = { 1: 3.5, 9: 12.5, 11: 7.5, 13: 10.5, 15: 7.0 };
