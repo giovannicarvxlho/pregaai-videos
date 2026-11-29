@@ -554,7 +554,7 @@ const BLOCO_1 = (() => {
     s += colunaBaal(1150, 790, 0.86, t, olhos);
     s += `<ellipse cx="1150" cy="330" rx="330" ry="520" fill="url(#jzGlow)" opacity="${r3(0.22 + 0.25 * olhos)}"/>`;
     // o altar com fogo e fumaça
-    s += `<rect x="1000" y="700" width="300" height="130" fill="#6E5E52" ${stk(7)}/><rect x="980" y="684" width="340" height="30" rx="6" fill="#7E6E60" ${stk(6)}/>` + smoke(1150, 680, t, 7, 5, 0.6, '#5A4A48') + flames(1150, 690, 1.0, t, 7);
+    s += `<rect x="1000" y="700" width="300" height="130" fill="#6E5E52" ${stk(7)}/><rect x="980" y="684" width="340" height="30" rx="6" fill="#7E6E60" ${stk(6)}/>` + `<g opacity="0.45">${smoke(1150, 680, t, 5, 5, 0.35, '#B8A8A0')}</g>` + flames(1150, 690, 1.0, t, 7);
     // Jezabel atrás, satisfeita, de braços cruzados
     const assente = Math.sin(prog(t, tAd, tAd + 0.7) * PI) * 8;
     s += fig({ x: 400, y: 900, s: 0.82, c: JEZ, t, crown: true, bob: Math.sin(t * 2) * 2, hy: assente, tilt: 3,
