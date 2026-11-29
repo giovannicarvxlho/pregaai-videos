@@ -2,17 +2,15 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<title>Capa: Jezabel pela janela</title>
+<title>Capa: Jezabel, maquiada pra morrer</title>
 <style>
 @font-face { font-family: 'Gasoek One'; src: url(../../node_modules/@expo-google-fonts/gasoek-one/400Regular/GasoekOne_400Regular.ttf); }
 html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #111; }
 svg { position: absolute; inset: 0; -webkit-font-smoothing: antialiased; }
-/* Capa do TikTok e do Instagram (a mesma nas duas redes), pelas regras do curso TubeClub (amostra, 29/11/2026):
-   fundo claro e saturado (azul, o oposto do âmbar do nicho) com uma área escura atrás da personagem; 3 cores
-   (azul, o vinho dela, amarelo); o meio da ação (ela já fora da janela, a coroa voando); olhos perto do terço de
-   cima e o olhar para dentro do quadro; texto curto com margem e box na palavra-chave. Mantido da regra anterior:
-   o nome da história no alto, na posição da série, a arte do próprio episódio (boneco-lib.js) e o canto de baixo
-   à esquerda livre (contador de views da grade). Tudo o que importa no miolo 3:4 (y 240 a 1680). */
+/* Capa do TikTok e do Instagram (a mesma nas duas redes), no padrão de capa em teste (29/11/2026; espera o ok do
+   Giovanni). O sistema está no topo do capas.js. Mantido da regra anterior: o nome da história no terço de cima, na
+   posição da série, com letra de 190 px ou mais; tudo o que importa no miolo 3:4 (y 240 a 1680); nenhum texto no
+   canto de baixo à esquerda (o contador de views da grade). */
 </style>
 </head>
 <body>
@@ -22,49 +20,9 @@ svg { position: absolute; inset: 0; -webkit-font-smoothing: antialiased; }
 <script src="../../boneco-lib.js"></script>
 <script src="../../capa-lib.js"></script>
 <script src="scenes.js"></script>
+<script src="capas.js"></script>
 <script>
-// palavra-chave num box chapado, centrado em x; (x, y) = meio de cima do box; w = largura do texto
-function caixaCentro(t, x, y, w, o = {}) {
-  const sz = Math.round((w / measure(t, "100px 'Gasoek One'")) * 100), px = sz * 0.22, h = sz * 1.14, W = w + px * 2;
-  let g = `<rect x="${f1(-W / 2 + 12)}" y="14" width="${f1(W)}" height="${f1(h)}" rx="22" fill="${CAPA.ink}"/>`;
-  g += `<rect x="${f1(-W / 2)}" y="0" width="${f1(W)}" height="${f1(h)}" rx="22" fill="${o.cor || CAPA.ouro}" stroke="${CAPA.ink}" stroke-width="12" stroke-linejoin="round"/>`;
-  g += `<text x="0" y="${f1(h * 0.5 + sz * 0.36)}" text-anchor="middle" font-family="'Gasoek One'" font-size="${sz}" fill="${CAPA.ink}">${esc(t)}</text>`;
-  return `<g transform="translate(${x} ${y}) rotate(${o.rot || 0})">${g}</g>`;
-}
-function capaJezabel() {
-  const t = 2.1;
-  let s = `<defs><linearGradient id="cjf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1470EA"/><stop offset="1" stop-color="#35BFF8"/></linearGradient></defs><rect width="1080" height="1920" fill="url(#cjf)"/>`;
-  // a fachada do palácio na sombra: a área escura do lado de onde ela caiu
-  const A = [620, -40], B = [770, 1960];
-  s += `<path d="M ${A[0]} ${A[1]} L 1120 -40 L 1120 1960 L ${B[0]} ${B[1]} Z" fill="#0B1E4C"/>`;
-  s += `<path d="M ${A[0]} ${A[1]} L ${B[0]} ${B[1]}" fill="none" stroke="${CAPA.ink}" stroke-width="26"/><path d="M ${A[0]} ${A[1]} L ${B[0]} ${B[1]}" fill="none" stroke="#FFFFFF" stroke-width="10"/>`;
-  // a janela de onde ela saiu, com os dois que a jogaram ainda debruçados
-  const WX = 940, WT = 770, WB = 1120, WW = 220;
-  const arco = `M ${WX - WW / 2} ${WB} L ${WX - WW / 2} ${WT + WW / 2} A ${WW / 2} ${WW / 2} 0 0 1 ${WX + WW / 2} ${WT + WW / 2} L ${WX + WW / 2} ${WB} Z`;
-  s += `<path d="M ${WX - WW / 2 - 30} ${WB + 24} L ${WX - WW / 2 - 30} ${WT + WW / 2} A ${WW / 2 + 30} ${WW / 2 + 30} 0 0 1 ${WX + WW / 2 + 30} ${WT + WW / 2} L ${WX + WW / 2 + 30} ${WB + 24} Z" fill="#2B4A8C" stroke="${CAPA.ink}" stroke-width="10"/>`;
-  s += `<path d="${arco}" fill="#1A0D14" stroke="${CAPA.ink}" stroke-width="10"/>`;
-  s += `<clipPath id="cjv"><path d="${arco}"/></clipPath><g clip-path="url(#cjv)">${capaLuz(WX, WB - 100, 220, '#E8A050', 0.55)}`;
-  [[0, WX - 48, 935, 1], [1, WX + 50, 917, -1]].forEach(([i, x, y, sx]) => {
-    s += fig({ x, y: y + 398 * 0.5, s: 0.5, c: SERVO(i), noShadow: true, t, tilt: sx * 8, face: { look: [-0.8, 1], wide: 0.7, mouth: 'o', open: 0.6, brow: [[-0.6, 0.5], [-0.6, 0.5]] },
-      armL: { to: [-170, -300], hand: 'open', front: true }, armR: { to: [130, -320], hand: 'open', front: true } }).tudo;
-  });
-  s += `</g><rect x="${WX - WW / 2 - 44}" y="${WB - 6}" width="${WW + 88}" height="40" rx="12" fill="#3A5A9E" stroke="${CAPA.ink}" stroke-width="10"/>`;
-  // riscos de velocidade: ela cai para baixo e para a esquerda
-  [[690, 860], [745, 960], [640, 1040], [705, 1140]].forEach(([x, y]) => { s += `<line x1="${x}" y1="${y}" x2="${x + 110}" y2="${y - 210}" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round" opacity="0.75"/>`; });
-  // ela, no meio da queda: de lado, os braços para cima, as pernas no ar, o olhar para a coroa (para dentro do quadro)
-  const jz = figGira({ s: 1.7, c: JEZ, crown: false, t, legs: 0.9, tilt: 6, squash: 0.02,
-    face: { wide: 1, mouth: 'o', open: 0.95, look: [0.85, -0.9], brow: [[-0.85, 1], [-0.85, 1]], sweat: true, sway: -14, ear: 18 },
-    armL: { to: [-185, -430], hand: 'open', front: true }, armR: { to: [170, -430], hand: 'open', front: true } }, -24, 570, 1150);
-  s += capaLuz(425, 840, 430, '#D6F2FF', 0.6);
-  s += jz.tudo;
-  // a coroa saindo da cabeça, girando, contra a fachada escura
-  s += G(800, 700, 1.45, crownSvg(JEZ.gems, 1), 32);
-  // texto: o nome da história no alto (posição da série) e o box amarelo na palavra-chave
-  s += capaTexto([{ t: 'JEZABEL', w: 800, traco: 0.16 }], { x: 540, y: 250, anchor: 'middle' });
-  s += caixaCentro('PELA JANELA', 540, 480, 580, { rot: -3 });
-  return s;
-}
-window.ready = document.fonts.load("100px 'Gasoek One'").then(() => { document.getElementById('art').innerHTML = DEFS + BONECO_DEFS + capaJezabel(); return document.fonts.ready; });
+window.ready = document.fonts.load("100px 'Gasoek One'").then(() => { document.getElementById('art').innerHTML = DEFS + BONECO_DEFS + capaRainha(window.OPCOES || {}); return document.fonts.ready; });
 </script>
 </body>
 </html>
