@@ -1,6 +1,6 @@
 # A história de Jezabel em 4 cenas (1 Reis 16 a 22; 2 Reis 9)
 
-**Status: aguardando validação do Giovanni.** Versão 3 (2026-11-29): reescrita pelo módulo "Hackeando a Mente do Espectador" do curso TubeClub, a pedido dele ("reescreve seguindo esses hacks aqui a baixo"), com o gancho C que ele escolheu ("gostei da C, reescreve a abertura com ela"). Longo 16:9, 6.265 caracteres de narração, ~7:23 de fala. **Ficou abaixo dos 8 a 9 min que ele escolheu em 2026-11-29**: a 1ª redação da v3 tinha ~8:52 e foi cortada, rodada a rodada, depois de três leituras cegas (seção "Leitura cega"). O que pode voltar, se ele quiser os 8 min, está em "O que ficou de fora". A conta usa a velocidade real do `nascimento-7-cenas` (7.254 caracteres em 8:33).
+**Status: texto liberado para produção pelo Giovanni em 2026-11-29** ("assim que terminar, pode seguir para a produção do vídeo, quero ver como vai ficar"). Versão 3 (2026-11-29), reescrita pelo módulo "Hackeando a Mente do Espectador" do curso TubeClub, com o gancho C que ele escolheu e duas mudanças depois da v3: (1) a pergunta do problema virou a opção A ("Você já viu alguém poderoso fazer uma injustiça e não pagar por isso?", com o fim casando: "Se fizeram uma injustiça com você, e parece que ninguém viu, Deus viu."), recomendação do Mark depois de ele dizer que não entendeu a frase anterior; ele não escolheu entre A, B e C com todas as letras, então a troca está marcada aqui; (2) a chamada do app no meio, pedida por ele ("quero fazer um CTA bem rápido no meio do vídeo, seguindo as técnicas do curso"), aos 4:38, logo depois das sentenças, aberta por um loop ("antes de eu contar quanto"). Narração gerada em 2026-11-29: 7:48 com as pausas da animação; com o cartão final, 7:53.
 
 **Por que este roteiro:** pedido do Giovanni em 2026-11-29: "gere um roteiro para mim seguindo esses novos padrões definidos sobre jezabel". A v1 e a v2 seguiram o manual de roteiro do curso (MARK1, `projetos/pregaai-pesquisa/manual-roteiro.md`). A v3 segue o módulo que ele mandou depois (MARK1, `projetos/pregaai-pesquisa/mente-do-espectador/`): as 5 fases (gancho, problema, escalada, recompensa, próximo passo), loops abertos, micro recompensas, tensão e alívio, corte de gordura. Por baixo continua a Fórmula v6.
 
@@ -101,37 +101,37 @@ Pedido do Giovanni: "me passe ganchos por meio desses padrões" (o recorte da au
 
 O que mudou em relação à v2 está marcado no título de cada parte. O texto para a voz é o `narracao.txt`.
 
-### Gancho: o gancho C, a resposta do novo rei e a promessa (fase 1) (**3 frases novas**) (~0:00)
+### Gancho: o gancho C, a resposta do novo rei e a promessa (fase 1) (**3 frases novas**) (0:00)
 
 Uns homens foram enterrar uma rainha e só acharam o crânio, os pés e as mãos. Voltaram e contaram ao novo rei. E ele respondeu que aquilo já tinha sido anunciado. Por um profeta. Mais de dez anos antes. Essa rainha fez um profeta pedir pra morrer. E mandou matar um homem que só disse não. E, durante todo esse tempo, ela continuou no palácio.
 
-### Problema: a pergunta para quem assiste e o contexto mínimo (fase 2) (**novo**) (~0:24)
+### Problema: a pergunta para quem assiste e o contexto mínimo (fase 2) (**novo; a pergunta é a opção A**) (0:25)
 
-Você já viu alguém com poder passar por cima de uma pessoa, e não acontecer nada? Essa é a história de Jezabel. Ela era filha de um rei de fora de Israel. E se casou com o rei de Israel, Acabe. E Acabe passou a adorar outro deus: Baal. A Bíblia diz que ele se vendeu pra fazer o que o Senhor reprova, pressionado pela mulher.
+Você já viu alguém poderoso fazer uma injustiça e não pagar por isso? Essa é a história de Jezabel. Ela era filha de um rei de fora de Israel. E se casou com o rei de Israel, Acabe. E Acabe passou a adorar outro deus: Baal. A Bíblia diz que ele se vendeu pra fazer o que o Senhor reprova, pressionado pela mulher.
 
-### Primeira cena: os profetas (escalada) (**enxugada: saem Obadias, as duas cavernas e os 850**) (~0:47)
+### Primeira cena: os profetas (escalada) (**enxugada: saem Obadias, as duas cavernas e os 850**) (0:48)
 
 Primeira cena. Jezabel começa a matar os profetas do Senhor. A Bíblia não conta quantos morreram. Conta quantos escaparam. Cem. Escondidos em cavernas pelo administrador do palácio, que levava comida e água pra eles. Enquanto isso, centenas de profetas de outros deuses comiam à mesa da rainha. Até o dia em que um homem desafiou todos eles. O nome dele era Elias.
 
-### Segunda cena: o monte Carmelo e o recado (escalada) (**o combinado do fogo, a tradução do recado e o anjo são novos**) (~1:12)
+### Segunda cena: o monte Carmelo e o recado (escalada) (**o combinado do fogo, a tradução do recado e o anjo são novos**) (1:14)
 
 Segunda cena. No monte Carmelo, eram quatrocentos e cinquenta profetas de Baal de um lado. E Elias do outro. O combinado era simples: o deus que respondesse com fogo, esse era Deus. Os profetas de Baal clamaram da manhã até a tarde. Ninguém respondeu. Elias orou. E o fogo do Senhor caiu e queimou tudo: o sacrifício, a lenha e até as pedras do altar. Naquele dia, os profetas de Baal foram mortos. Acabe contou tudo a Jezabel. E ela mandou um mensageiro a Elias. Com um recado: "Que os deuses me castiguem com todo o rigor, caso amanhã nesta hora eu não faça com a sua vida o que você fez com a deles." Traduzindo: amanhã, a esta hora, você morre. E o homem que tinha acabado de ver o fogo cair teve medo. E fugiu pra salvar a vida. Quatrocentos e cinquenta profetas não fizeram Elias recuar. Um recado dela fez. Ele andou um dia inteiro deserto adentro, sentou debaixo de um arbusto e pediu pra morrer: "Já tive o bastante, Senhor." Se você já deu tudo de si e mesmo assim quis desistir, você entende esse homem. Elias não morreu ali. Um anjo acordou ele e mandou ele comer. E Jezabel ia usar um recado de novo. Só que, da próxima vez, com o selo do rei.
 
-### Terceira cena: a vinha (escalada) (**as cartas em frases curtas; o resto quase igual**) (~2:34)
+### Terceira cena: a vinha (escalada) (**as cartas em frases curtas; o resto quase igual**) (2:42)
 
 Terceira cena. Em Jezreel, ao lado do palácio de Acabe, tinha uma vinha: uma plantação de uvas. O dono era um homem chamado Nabote. Acabe queria o terreno pra fazer uma horta. Ofereceu uma vinha melhor em troca. Ou dinheiro. Nabote respondeu: "O Senhor me livre de dar a ti a herança dos meus pais!" Era a terra da família dele. E o rei de Israel foi pra casa, deitou na cama, virou o rosto pra parede e não quis comer. Jezabel entrou e, quando soube o motivo, disse: "É assim que você age como rei de Israel? Levante-se e coma! Anime-se. Conseguirei para você a vinha de Nabote." Ela escreveu cartas em nome de Acabe. E pôs nelas o selo do rei. O plano estava nas cartas. Reunir o povo e pôr Nabote sentado num lugar de destaque. Na frente dele, dois homens sem caráter, pra testemunhar que ele tinha amaldiçoado a Deus e ao rei. E a última linha: "Levem-no para fora e apedrejem-no até a morte." A mulher que matava os profetas de Deus mandou acusar um homem de amaldiçoar a Deus. E as autoridades da cidade fizeram exatamente o que estava escrito. Nabote não tinha feito nada. Só tinha dito não. Quando Jezabel soube, disse ao marido: "Levante-se e tome posse da vinha." Ela não jogou uma pedra. Bastou o selo. E Acabe foi tomar posse. Foi lá, na vinha, que Elias apareceu de novo. "Você assassinou um homem e ainda se apossou de sua propriedade?" E vieram duas sentenças. Pra Acabe: "No local onde os cães lamberam o sangue de Nabote, lamberão também o seu sangue." Pra Jezabel: "Os cães devorarão Jezabel junto ao muro de Jezreel."
 
-### O tempo passa (escalada) (**reescrito: saem a humilhação e a morte de Acabe, Eliseu, o oficial e o nome de Jorão**) (~4:23)
+### O tempo passa (escalada), com a chamada do app (**reescrito; a chamada do app é nova, pedida pelo Giovanni**) (4:35)
 
-A sentença de Acabe se cumpriu primeiro. A de Jezabel demorou. Acabe morreu. E ela continuou no palácio, agora como mãe do rei. O filho dela reinou doze anos. Até que um jovem profeta procurou um comandante do exército chamado Jeú. Chamou ele pra dentro de casa, derramou óleo na cabeça dele e disse que Deus estava fazendo dele o rei de Israel. E repetiu a sentença de Jezabel, com um detalhe a mais: "ninguém a sepultará". Jeú foi pra Jezreel. E o rei, filho de Jezabel, saiu ao encontro dele. Os dois se encontraram no terreno que tinha sido de Nabote. "Você vem em paz, Jeú?" "Como pode haver paz, enquanto continua toda a idolatria e as feitiçarias de sua mãe Jezabel?" O rei deu meia-volta e fugiu. Jeú atirou. A flecha atravessou o coração. Jeú mandou jogar o corpo ali mesmo. E disse por quê. Ele lembrava de uma sentença dita contra Acabe, anos antes: "Ontem, vi o sangue de Nabote", declara o Senhor. E a conta ia ser cobrada naquele mesmo terreno. Faltava a mãe.
+A sentença de Acabe se cumpriu primeiro. A de Jezabel demorou. E, antes de eu contar quanto: se você quer estudar a Bíblia com um plano feito sob medida pra você, o Prega aí monta o seu. O link tá na descrição. Acabe morreu. E ela continuou no palácio, agora como mãe do rei. O filho dela reinou doze anos. Até que um jovem profeta procurou um comandante do exército chamado Jeú. Chamou ele pra dentro de casa, derramou óleo na cabeça dele e disse que Deus estava fazendo dele o rei de Israel. E repetiu a sentença de Jezabel, com um detalhe a mais: "ninguém a sepultará". Jeú foi pra Jezreel. E o rei, filho de Jezabel, saiu ao encontro dele. Os dois se encontraram no terreno que tinha sido de Nabote. "Você vem em paz, Jeú?" "Como pode haver paz, enquanto continua toda a idolatria e as feitiçarias de sua mãe Jezabel?" O rei deu meia-volta e fugiu. Jeú atirou. A flecha atravessou o coração. Jeú mandou jogar o corpo ali mesmo. E disse por quê. Ele lembrava de uma sentença dita contra Acabe, anos antes: "Ontem, vi o sangue de Nabote", declara o Senhor. E a conta ia ser cobrada naquele mesmo terreno. Faltava a mãe.
 
-### Quarta cena: a janela (recompensa) (**o fim usa a fala de Jeú, 2 Reis 9:36**) (~5:32)
+### Quarta cena: a janela (recompensa) (**o fim usa a fala de Jeú, 2 Reis 9:36**) (5:53)
 
 Quarta cena. A da janela. Quando soube que Jeú tinha entrado em Jezreel, Jezabel pintou os olhos, arrumou o cabelo e ficou olhando de uma janela do palácio. Quando ele passou pelo portão, ela gritou: "Como vai, Zinri, assassino do seu senhor?" Zinri foi um oficial que matou o próprio rei pra ficar com o trono. E durou sete dias. A última frase que a Bíblia registra dela não foi um pedido. Foi uma provocação. Jeú olhou pra cima e gritou: "Quem de vocês está do meu lado?" Dois ou três funcionários do palácio olharam pra ele. "Joguem essa mulher para baixo!" E eles jogaram. Ela se arrumou como rainha. E foi jogada por gente da própria casa. Jeú entrou, comeu, bebeu e só então deu a ordem: "Peguem aquela maldita e sepultem-na, afinal era filha de rei." Foram sepultar. E só encontraram o crânio, os pés e as mãos. Voltaram e contaram a Jeú. E ele disse: "Cumpriu-se a palavra do Senhor, anunciada por meio do seu servo Elias: num terreno em Jezreel, cães devorarão a carne de Jezabel." O novo rei tinha mandado sepultar. Mas a sentença dizia outra coisa: "ninguém a sepultará".
 
-### Fecho: a frase para quem recebe e o próximo vídeo (recompensa e próximo passo) (**reescrito**) (~6:48)
+### Fecho: a frase para quem recebe e o próximo vídeo (recompensa e próximo passo) (**reescrito; a frase para quem recebe acompanha a opção A**) (7:14)
 
-Ela usou o selo de um rei pra tirar a terra de um homem. E terminou sem túmulo, no chão da mesma cidade. Por mais de dez anos, pareceu que ninguém tinha visto. Mas a sentença que Jeú lembrou começava assim: "Ontem, vi o sangue de Nabote." Se alguém com poder passou por cima de você, e parece que ninguém viu, Deus viu. E a sentença de Acabe? Ele entrou numa batalha disfarçado. E o inimigo tinha ordem de atacar só o rei. O que aconteceu com ele tá no vídeo que aparece agora na tela.
+Ela usou o selo de um rei pra tirar a terra de um homem. E terminou sem túmulo, no chão da mesma cidade. Por mais de dez anos, pareceu que ninguém tinha visto. Mas a sentença que Jeú lembrou começava assim: "Ontem, vi o sangue de Nabote." Se fizeram uma injustiça com você, e parece que ninguém viu, Deus viu. E a sentença de Acabe? Ele entrou numa batalha disfarçado. E o inimigo tinha ordem de atacar só o rei. O que aconteceu com ele tá no vídeo que aparece agora na tela.
 
 ## O que mudou da versão 2 para a versão 3
 
@@ -153,7 +153,18 @@ O que saiu por causa da leitura cega (estava na 1ª redação da v3):
 - Na ponte do Jeú: o oficial, a comitiva e a sentença citada inteira, com "o sangue dos seus filhos", que abria uma pergunta sem resposta.
 - O jejum das cartas e a água em volta do altar, que ninguém entendeu.
 
+## A chamada do app no meio (pedido do Giovanni, 2026-11-29)
+
+"E, antes de eu contar quanto: se você quer estudar a Bíblia com um plano feito sob medida pra você, o Prega aí monta o seu. O link tá na descrição." (~10 s, aos 4:38, 59% do vídeo).
+
+- **Como segue o curso:** entra no meio, curta, presa a um loop aberto ("antes de eu contar quanto": quanto tempo a sentença de Jezabel demorou), e a história volta logo depois com a resposta ("O filho dela reinou doze anos").
+- **O contra, nos dados do canal:** o pedido falado no meio foi a maior queda fora da abertura em 5 de 5 vídeos medidos em 10/11 (de 20% a 50% de quem estava assistindo; `projetos/pregaai-roteiros.md`, leitura 10, no MARK1). A forma aqui segue a regra que o canal tirou disso (curta, depois de um pico, terminando num gancho), o que pode reduzir a queda, mas não há dado de que reduza.
+- **O que o plano promete:** o app gera plano de leitura bíblica por IA (MARK1, `projetos/pregaai.md`). "Sob medida" é a palavra dele.
+- **TikTok:** lá não há link na descrição. A versão do TikTok corta a frase "O link tá na descrição." (é uma frase separada no `narracao.txt`); a legenda do post leva "link na bio".
+
 ## Mapa da estrutura (as 5 fases do módulo)
+
+Os tempos deste mapa e dos loops foram estimados antes da narração (texto sem a chamada do app); a narração real tem 7:48 e os tempos exatos de cada frase estão no `data.js`. A ordem e as proporções não mudaram.
 
 | Fase | Tempo | O que acontece |
 |---|---|---|
@@ -161,7 +172,7 @@ O que saiu por causa da leitura cega (estava na 1ª redação da v3):
 | 2, problema | 0:24 a 0:47 (5%) | A pergunta para quem assiste; quem era Jezabel, em 4 frases |
 | 3, escalada | 0:47 a 5:32 (64%) | Os profetas; o Carmelo e o recado; a vinha e as sentenças (4:02, 55%); os doze anos, Jeú e o filho dela |
 | 4, recompensa | 5:32 a 7:11 (22%) | A janela, a queda, o enterro que não aconteceu, a palavra de Elias, "Ontem, vi" e "Deus viu" |
-| 5, próximo passo | 7:11 a 7:23 (3%) | A sentença de Acabe e o vídeo dele na tela |
+| 5, próximo passo | 7:11 a 7:31 (3%) | A sentença de Acabe e o vídeo dele na tela |
 
 A fase 2 tem 23 s, não os 90 s da aula: com mais que isso, os leitores saíam (abaixo). A recompensa começa em 75% e vai até 97%; a aula marca 70% a 90%.
 
@@ -189,7 +200,7 @@ Depois do gancho, o vídeo não fica sem loop aberto. O maior intervalo entre um
 | 2 (~8:39) | curioso | 6,5 | 5:40, no bloco do tempo | "nome demais, rei sem nome, e a rainha sumiu faz tempo"; frases de youtuber |
 | 3 (~7:38) | curioso | 7 | 5:28, na ponte do Jeú | o oficial, a comitiva e uma sentença com outro texto; "fica pro fim" não se pagava dentro do vídeo |
 
-Depois da 3ª rodada entraram os últimos cortes (a ponte do Jeú, a promessa "fica pro fim", o rótulo da segunda cena, que caía no meio do Carmelo). **A redação final (~7:23) não passou por um 4º leitor.**
+Depois da 3ª rodada entraram os últimos cortes (a ponte do Jeú, a promessa "fica pro fim", o rótulo da segunda cena, que caía no meio do Carmelo). **A redação final (~7:31) não passou por um 4º leitor.**
 
 Objeções dos leitores que não foram seguidas, para ele decidir: os rótulos "Primeira cena", "Segunda cena" (o 3º leitor chamou de rótulo de slide); "Se você já deu tudo de si..." e "Deus viu" (sermão, para o leitor de fora da igreja; o devoto mandaria as duas a alguém); e a frase dos profetas de Baal na voz passiva (ver "Cuidados de fidelidade").
 
@@ -199,7 +210,7 @@ O que os leitores acharam forte, nas três rodadas: a 1ª frase; a vinha inteira
 
 ## O que ficou de fora (do módulo e da Fórmula v6)
 
-- **Duração:** ~7:23, abaixo dos 8 a 9 min que ele escolheu. Para chegar a 8 min sem enrolar, o que pode voltar: a humilhação de Acabe ("Até Acabe foi ouvido", ~20 s; confundiu os leitores de fora da igreja), a morte de Acabe contada no meio (~10 s; entrega o próximo vídeo) e o detalhe de que "Levante-se e coma" é a frase do anjo a Elias e, depois, de Jezabel a Acabe (~8 s; está na NVI, 1 Reis 19:5 e 21:7; um leitor achou coincidência vazia). Recomendação: não voltar com os dois primeiros; o terceiro é o tipo de detalhe que o canal usa, se ele quiser.
+- **Duração:** ~7:31, abaixo dos 8 a 9 min que ele escolheu. Para chegar a 8 min sem enrolar, o que pode voltar: a humilhação de Acabe ("Até Acabe foi ouvido", ~20 s; confundiu os leitores de fora da igreja), a morte de Acabe contada no meio (~10 s; entrega o próximo vídeo) e o detalhe de que "Levante-se e coma" é a frase do anjo a Elias e, depois, de Jezabel a Acabe (~8 s; está na NVI, 1 Reis 19:5 e 21:7; um leitor achou coincidência vazia). Recomendação: não voltar com os dois primeiros; o terceiro é o tipo de detalhe que o canal usa, se ele quiser.
 - **Fase "Problema" de 0:30 a 2:00:** tem 23 s, pelos motivos acima.
 - **Micro recompensa a cada 60 a 90 s:** cumprido (maior intervalo: 54 s).
 - **Fim da Fórmula (M10) × fim do módulo:** a frase para quem recebe o vídeo vem antes do loop para o vídeo de Acabe. Para ficar 100% na Fórmula basta cortar as três últimas linhas; a versão do TikTok, que termina na última fala, já sai sem elas.
