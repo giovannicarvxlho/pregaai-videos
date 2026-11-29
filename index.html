@@ -192,6 +192,8 @@ document.write(`<script src="episodios/${EP}/data.js"><\/script>`);
 </script>
 <script src="lib.js"></script>
 <script>
+// Boneco articulado e peças de cenário (boneco-lib.js): só para o episódio que pede com BONECO = true no data.js.
+if (typeof BONECO !== 'undefined' && BONECO) document.write('<script src="boneco-lib.js"><\/script>');
 document.write(`<script src="episodios/${EP}/scenes.js"><\/script>`);
 if (WIDE) {
   document.documentElement.classList.add('wide');

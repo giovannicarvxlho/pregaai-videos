@@ -27,6 +27,7 @@ src = '\n'.join(linhas).replace('// Narração da ElevenLabs (Carlos, 46,45 s).'
 m = 1 << (len(y) - 1).bit_length(); Y = np.fft.rfft(y, m); fr = np.fft.rfftfreq(m, 1 / SR)
 z = np.fft.irfft(Y * ((fr > 150) & (fr < 3800)), m)[:len(y)]; h = SR // 30
 e = np.sqrt((z[:len(z) // h * h] ** 2).reshape(-1, h).mean(1)); e = np.clip((e / np.percentile(e[e > 0], 96) - 0.10) / 0.75, 0, 1)
+src += "\n// Este episódio usa o boneco articulado e as peças do boneco-lib.js.\nconst BONECO = true;\n"
 src += "\n// Abertura da boca (0 a 9) a cada 1/30 s, medida na própria narração: quem fala mexe a boca no ritmo da voz.\nconst BOCA = '" + ''.join(str(int(round(v * 9))) for v in e) + "';\n"
 open(os.path.join(AQUI, 'data.js'), 'w', encoding='utf-8').write(src)
 print(f'narração: {len(y) / SR:.2f} s; BOCA: {len(e)} quadros')

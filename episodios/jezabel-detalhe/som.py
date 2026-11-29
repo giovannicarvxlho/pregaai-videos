@@ -5,14 +5,14 @@
 #   python3 episodios/jezabel-detalhe/som.py          (out/jezabel-detalhe.mp4 -> out/jezabel-detalhe-som.mp4)
 #   --so-fundo   grava também out/jezabel-detalhe-fundo.wav (música + efeitos, sem a voz), para medir
 #
-# De onde vem cada coisa (tudo em sons/):
+# De onde vem cada coisa (músicas em sons/, do episódio; efeitos em assets/sons/, a biblioteca de todos os episódios):
 # - Música: duas peças geradas uma vez pela ElevenLabs Music (o pedido de cada uma está no .json ao lado) e
 #   editadas aqui na imagem, como um editor de trilha faz. musica_tensao: entra a orquestra no corte para o rei
 #   morto e o último tempo forte cai no instante em que soltam Jezabel; a peça toca 6,8% mais lenta para os
 #   compassos baterem com os cortes. Depois da queda, a peça para e fica só a sala até o baque. musica_final: 15%
 #   mais lenta (e mais grave), do pátio à noite até o cartão final.
-# - Efeitos: ElevenLabs Sound Effects (lista*.tsv tem o pedido de cada um), escolhidos por escuta; queda, vento
-#   baixo e chama são sintetizados aqui, porque as versões geradas vieram com voz humana dentro.
+# - Efeitos: ElevenLabs Sound Effects (assets/sons/efeitos.tsv tem o pedido de cada um), escolhidos por escuta; a
+#   queda e a chama apagando são sintetizadas aqui, porque as versões geradas vieram com voz humana dentro.
 # - Mixagem: a voz fica na frente (música ~12 LU abaixo dela enquanto fala; a faixa média da música abaixa sob
 #   a voz e volta nas pausas), efeitos no quadro da ação, volume final em -14 LUFS.
 # Só numpy e ffmpeg. O vídeo não é recodificado.
@@ -21,7 +21,8 @@ import numpy as np
 
 SR, CR = 48000, 1000
 AQUI = os.path.dirname(os.path.abspath(__file__)); RAIZ = os.path.normpath(os.path.join(AQUI, '..', '..'))
-SONS, EP = os.path.join(AQUI, 'sons'), os.path.basename(AQUI)
+SONS, EP = os.path.join(AQUI, 'sons'), os.path.basename(AQUI)                # as músicas deste episódio
+BIB = os.path.join(RAIZ, 'assets', 'sons')                                     # a biblioteca de efeitos, de todos os episódios
 T = json.load(open(os.path.join(AQUI, 'tempos_som.json')))
 SPEED = T['SPEED']; DUR = T['DURATION'] / SPEED; N = int(round(DUR * SR))
 v = lambda t: t / SPEED                      # tempo da narração -> tempo do vídeo
@@ -33,7 +34,7 @@ rng = np.random.default_rng(7)
 # ------------------------------------------------------------------ leitura e medição
 def ler(nome, taxa=1.0):
     """mp3/mp4 -> float estéreo a 48 kHz. taxa muda velocidade e altura juntas, como fita (0.9 = 10% mais lento e grave)."""
-    p = nome if os.path.isabs(nome) else os.path.join(SONS, nome + '.mp3')
+    p = nome if os.path.isabs(nome) else next(c for c in (os.path.join(SONS, nome + '.mp3'), os.path.join(BIB, nome + '.mp3')) if os.path.exists(c))
     af = []
     if taxa != 1.0:
         sr0 = int(subprocess.check_output(['ffprobe', '-v', 'error', '-select_streams', 'a:0', '-show_entries', 'stream=sample_rate', '-of', 'csv=p=0', p]).decode().split()[0])
