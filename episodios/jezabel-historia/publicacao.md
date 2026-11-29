@@ -2,7 +2,7 @@
 
 **Episódio:** jezabel-historia (longo 16:9 com 7:48 de fala e 7:53 com o cartão final; versão vertical para o TikTok e o Instagram, a mesma narração com a cena 16:9 no meio, o título fixo em cima e o texto do gancho no 1º quadro) · **Palavra-chave principal:** a história de jezabel (as buscas do nicho, 29/11/2026: "a história de jezabel", "quem foi jezabel", "jezabel na bíblia", "morte de jezabel") · **Outras buscas:** jezabel e nabote, a vinha de nabote, elias e jezabel, elias no monte carmelo, jeú · **Base bíblica:** 1 Reis 16:31-33; 18:3-40; 19:1-7; 21:1-29; 22:30-34; 2 Reis 3:1; 9:1-37
 
-**A definir com o Giovanni (29/11/2026):** o título do YouTube e a miniatura que sobe primeiro (ele vai mandar o material do curso sobre título e SEO), e se o TikTok e o Instagram terminam no "Deus viu" (recomendação do Mark: a última frase anuncia um vídeo na tela, e essa tela só existe no YouTube). Os textos abaixo valem para qualquer uma das opções de título; o que muda com o título está marcado.
+**A definir com o Giovanni (29/11/2026):** o título do YouTube. Recomendação do Mark, pelas regras de título e SEO do curso (módulo 06, no MARK1): **JEZABEL: O CRIME QUE DEUS VIU** (6 palavras, 29 caracteres; a palavra-chave na frente, a tensão no "crime" e o ângulo do vídeo no "Deus viu"). Reserva, se o CTR ficar abaixo da média do canal depois da primeira semana: **JEZABEL MANDOU MATAR POR UMA VINHA** (6 palavras, 34 caracteres). O TikTok e o Instagram terminam no "Deus viu" (a última frase anuncia um vídeo na tela, e essa tela só existe no YouTube).
 
 **Calendário (sugestão; quem publica é o Giovanni):** domingo, 29/11/2026, 19:00, nas três redes (o horário da aposta de domingo na grade de 16/11). O agendamento do Simeão no TikTok de hoje, 18:00, foi tirado do vidIQ a pedido dele e voltou a rascunho.
 
@@ -25,16 +25,19 @@
 
 | Quando | Vídeo | Capa |
 |---|---|---|
-| 2026-11-29 19:00 | `youtube/longo.mp4` (7:53, com o cartão final) | `youtube/miniatura-a.jpg` (b e c no Testar e comparar; ordem a definir) |
+| 2026-11-29 19:00 | `youtube/longo.mp4` (7:53, com o cartão final) | `youtube/miniatura-a.jpg` (b e c no Testar e comparar) |
 
 ### Vídeo longo: `youtube/longo.mp4`
 
 **Som:** o vídeo sai com música (5 peças da ElevenLabs Music e 2 do teste aprovado da Jezabel, editadas na imagem) e efeitos sonoros da animação. Não acrescente música do app.
 
-**Título** (a definir com o Giovanni; opções em 29/11/2026, todas em maiúsculas, começando pela busca)
-> A HISTÓRIA DE JEZABEL CONTADA PELO LADO DE QUEM ELA MATOU
+**Título** (recomendação; a decisão é do Giovanni)
+```
+JEZABEL: O CRIME QUE DEUS VIU
+```
+Reserva para a troca depois da primeira semana, se o CTR ficar abaixo da média do canal: `JEZABEL MANDOU MATAR POR UMA VINHA`. Não troque o título nem a miniatura enquanto as impressões estiverem subindo; depois de uma troca, espere de 2 a 3 semanas antes de mexer de novo.
 
-**Miniaturas para o "Testar e comparar"** (2560×1440; as frases dependem do título escolhido, porque o texto da miniatura não repete o título)
+**Miniaturas para o "Testar e comparar"** (2560×1440; o texto da miniatura não repete o título: o título diz o crime, a miniatura mostra o fim ou a arma)
 
 | Ordem | Arquivo | Texto | Motivo para clicar |
 |---|---|---|---|
@@ -42,17 +45,25 @@
 | 2 | `youtube/miniatura-b.jpg` | UMA CARTA | o rosto e a prova: a carta com o selo do rei (1 Reis 21:8) |
 | 3 | `youtube/miniatura-c.jpg` | SEM TÚMULO | a arte da B com o texto da A (mede o que pesa mais, a arte ou o texto) |
 
-**Descrição**
+**Descrição** (a palavra-chave nos primeiros 150 caracteres; corpo de ~230 palavras; capítulos; links do canal; 5 hashtags no fim, as 3 primeiras aparecem acima do título)
 ```
-Uma rainha mandou matar um homem que só disse não. E continuou no palácio por mais de dez anos, como se ninguém tivesse visto.
+A história de Jezabel na Bíblia, contada pelo lado do homem que ela mandou matar: Nabote, que só disse não ao rei. E, por mais de dez anos, pareceu que ninguém tinha visto.
 
-A história de Jezabel, do jeito que a Bíblia conta em 1 e 2 Reis, em quatro cenas: os profetas do Senhor escondidos nas cavernas, o recado que fez Elias fugir depois do fogo no monte Carmelo, as cartas com o selo do rei que condenaram Nabote por causa de uma vinha, e a janela do palácio em Jezreel. No começo, uns homens vão enterrar uma rainha e só acham o crânio, os pés e as mãos. No fim, você entende por quê.
+Quem foi Jezabel? Filha de Etbaal, rei dos sidônios, ela se casou com Acabe, rei de Israel, e Acabe passou a adorar Baal. O vídeo conta a história dela em quatro cenas de 1 e 2 Reis.
+
+Na primeira, Jezabel mata os profetas do Senhor, e Obadias, o responsável pelo palácio, esconde cem deles em duas cavernas. Na segunda, Elias enfrenta os profetas de Baal no monte Carmelo, o fogo do Senhor cai, e um recado de Jezabel faz Elias fugir para o deserto e pedir para morrer.
+
+Na terceira, Acabe quer a vinha de Nabote, em Jezreel, e Nabote se recusa a vender a herança da família. Jezabel escreve cartas em nome do rei, com o selo dele, e Nabote é acusado por dois homens vadios e apedrejado. Ela não jogou uma pedra. Elias anuncia duas sentenças: uma contra Acabe, outra contra Jezabel.
+
+Na quarta, Jeú é ungido rei, encontra o filho de Jezabel no terreno que tinha sido de Nabote, e Jezabel aparece maquiada na janela do palácio de Jezreel. Quando foram sepultá-la, só encontraram o crânio, os pés e as mãos, como Elias tinha anunciado.
+
+Se fizeram uma injustiça com você, e parece que ninguém viu, Deus viu.
 
 📖 Base bíblica: 1 Reis 16:31-33; 18:3-40; 19:1-7; 21:1-29; 22:30-34; 2 Reis 3:1; 9:1-37
 
 ⏱️ Capítulos
 00:00 O enterro que não aconteceu
-00:24 Quem foi Jezabel
+00:30 Quem foi Jezabel
 00:47 Os profetas escondidos nas cavernas
 01:14 Elias e o fogo no monte Carmelo
 01:47 O recado de Jezabel e a fuga de Elias
@@ -61,21 +72,33 @@ A história de Jezabel, do jeito que a Bíblia conta em 1 e 2 Reis, em quatro ce
 04:13 Elias e as duas sentenças
 04:35 O filho de Jezabel e a unção de Jeú
 05:14 Jeú e o rei Jorão no terreno de Nabote
-05:53 Jezabel na janela
+05:53 A morte de Jezabel na janela
 06:48 O enterro e a palavra de Elias
 07:13 Deus viu
 
 📱 Quer estudar a Bíblia com um plano feito sob medida pra você? O PregaAI monta o seu: pregaai.com/?utm_source=youtube&utm_medium=descricao&utm_campaign=jezabel
 
-#históriasbíblicas #jezabel #bíblia
+▶️ O que aconteceu com Acabe: https://youtu.be/uD3as_ZM0Qk
+▶️ O que sobrou de Jezabel, em 1 minuto: https://youtu.be/i-1Bo7CDVL8
+
+#históriasbíblicas #jezabel #bíblia #elias #nabote
 ```
 
-**Tags** (306 caracteres)
+**Tags** (8, uma por categoria: principal, variações, secundárias, marca e categoria; mais que isso o curso trata como excesso)
 ```
-a história de jezabel, jezabel, quem foi jezabel, jezabel na bíblia, morte de jezabel, jezabel e nabote, a vinha de nabote, nabote, elias e jezabel, elias no monte carmelo, profeta elias, acabe e jezabel, rei acabe, jeú, 1 reis 21, 2 reis 9, histórias bíblicas, histórias da bíblia, bíblia, desenho bíblico
+a história de jezabel, jezabel na bíblia, quem foi jezabel, morte de jezabel, a vinha de nabote, elias e jezabel, pregaai, histórias bíblicas
 ```
 
-**Configurações:** categoria Educação; "Conteúdo para crianças": Não; "Conteúdo alterado ou sintético": Sim (a narração é voz sintética realista); tela final: o vídeo da morte de Acabe (a última frase do vídeo manda para ele) e o botão de inscrição; cartão (card) aos 7:35 para o mesmo vídeo. **A conferir antes de publicar:** o vídeo da morte de Acabe é um Short; se a tela final de um vídeo longo não aceitar um Short, use a playlist do canal ou o vídeo longo mais próximo da história.
+**Configurações:** idioma do vídeo Português (Brasil); categoria Educação; "Conteúdo para crianças": Não; "Conteúdo alterado ou sintético": Sim (a narração é voz sintética realista); tela final: o vídeo da morte de Acabe ("Ele ATIROU sem querer e MATOU um REI", `youtu.be/uD3as_ZM0Qk`; a última frase do vídeo manda para ele) e o botão de inscrição; cartão (card) aos 7:35 para o mesmo vídeo. **A conferir antes de publicar:** se a tela final não aceitar esse vídeo por ser Short, use o vídeo longo mais próximo da história.
+
+**Legenda:** suba `youtube/legenda.srt` (Studio, Legendas, Português, "Enviar arquivo", "Com tempo"). É o texto exato da narração, com "PregaAI" escrito certo; a transcrição automática erraria nomes como Nabote, Etbaal e Jeú, e o YouTube indexa o que está na legenda.
+
+**Short ligado ao longo:** depois de publicar, no Short "O que sobrou de Jezabel?" (`youtu.be/i-1Bo7CDVL8`), em Detalhes, "Vídeo relacionado", escolha este longo. Regra do calendário (o link do Short trouxe 22,5% das views dos longos, coletor de 16/11) e do curso.
+
+**Logo depois de publicar:** um post na aba Comunidade (texto abaixo) e o link em 5 a 10 lugares de fora do YouTube (status do WhatsApp, grupos). Nada de pedir inscrição.
+```
+Vídeo novo: a história de Jezabel, contada pelo lado de Nabote, o homem que só disse não ao rei.
+```
 
 **Comentário fixado**
 ```
@@ -126,9 +149,9 @@ Google Play e o logotipo do Google Play são marcas da Google LLC.
 
 | Quando | Vídeo | Capa |
 |---|---|---|
-| 2026-11-29 19:00 | `instagram/longo.mp4` (o mesmo arquivo do TikTok) | `instagram/longo-capa.jpg` (a mesma do TikTok) |
+| 2026-11-29 19:00 | `tiktok/longo.mp4` (o mesmo arquivo do TikTok) | `tiktok/longo-capa.jpg` (a mesma do TikTok) |
 
-### Longo: `instagram/longo.mp4`
+### Longo: `tiktok/longo.mp4`
 
 **Legenda**
 ```
@@ -145,12 +168,18 @@ Você conhecia a história de Nabote? 👇
 Google Play e o logotipo do Google Play são marcas da Google LLC.
 ```
 
-**Capa:** `instagram/longo-capa.jpg` (sobe como capa personalizada antes de publicar; não dá para trocar depois). **Configurações:** "Informação de IA" ligado (a narração tem voz realista); "Compartilhar no feed" ligado; link da bio: `pregaai.com/?utm_source=instagram&utm_medium=bio`. A narração diz "o link tá na descrição": no Instagram, o link fica na bio.
+**Capa:** `tiktok/longo-capa.jpg` (sobe como capa personalizada antes de publicar; não dá para trocar depois). **Configurações:** "Informação de IA" ligado (a narração tem voz realista); "Compartilhar no feed" ligado; link da bio: `pregaai.com/?utm_source=instagram&utm_medium=bio`. A narração diz "o link tá na descrição": no Instagram, o link fica na bio.
 
 ## Conferência na NVI
 
 | Trecho da publicação | Fonte |
 |---|---|
+| Filha de Etbaal, rei dos sidônios; casou com Acabe, que passou a adorar Baal | 1 Reis 16:31 |
+| Obadias, o responsável pelo palácio, escondeu cem profetas em duas cavernas | 1 Reis 18:3-4 |
+| Elias fugiu para o deserto e pediu para morrer | 1 Reis 19:3-4 |
+| Acabe queria a vinha para horta; Nabote recusou a herança dos pais | 1 Reis 21:2-3 |
+| Dois homens vadios acusaram Nabote; ele foi apedrejado | 1 Reis 21:10, 13 |
+| Jeú ungido rei; encontro com Jorão na propriedade de Nabote; Jezabel pintou os olhos e olhou da janela | 2 Reis 9:6, 21, 30 |
 | Uma rainha mandou matar um homem que só disse não (Nabote recusou vender a vinha; Jezabel escreveu as cartas que o condenaram) | 1 Reis 21:3, 8-14 |
 | Continuou no palácio por mais de dez anos (Acabe morreu; Acazias reinou 2 anos, Jorão 12; Jezabel, mãe do rei) | 1 Reis 22:37, 51; 2 Reis 3:1; 9:22 |
 | Os profetas do Senhor escondidos nas cavernas | 1 Reis 18:4, 13 |
