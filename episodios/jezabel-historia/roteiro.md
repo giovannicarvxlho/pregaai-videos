@@ -1,6 +1,6 @@
 # A história de Jezabel em 4 cenas (1 Reis 16 a 22; 2 Reis 9)
 
-**Status: aguardando validação do Giovanni.** Versão 1 (2026-11-29). Longo 16:9, ~7.500 caracteres de narração, ~8:50 de fala (duração escolhida por ele em 2026-11-29: "8 a 9 min"; exceção à regra de 5 min, como o nascimento). A conta usa a velocidade real do `nascimento-7-cenas` (7.254 caracteres em 8:33).
+**Status: aguardando validação do Giovanni. O gancho da versão 1 foi reprovado por ele em 2026-11-29 ("não gostei desse gancho que usou"); a 2ª rodada de aberturas está abaixo e a abertura será reescrita com a que ele escolher.** Versão 1 (2026-11-29). Longo 16:9, ~7.500 caracteres de narração, ~8:50 de fala (duração escolhida por ele em 2026-11-29: "8 a 9 min"; exceção à regra de 5 min, como o nascimento). A conta usa a velocidade real do `nascimento-7-cenas` (7.254 caracteres em 8:33).
 
 **Por que este roteiro:** pedido do Giovanni em 2026-11-29: "gere um roteiro para mim seguindo esses novos padrões definidos sobre jezabel". Os padrões são o manual de roteiro do curso TubeClub (MARK1, `projetos/pregaai-pesquisa/manual-roteiro.md`): gancho em até 7 s, 3 atos em 20/60/20, loop principal pago só no fim, laços plantados cedo, virada no meio, clímax no penúltimo bloco e fecho com payoff, ponte e convite. Por baixo continua a Fórmula v6 (o Molde do viral), que não contradiz o manual em quase nada.
 
@@ -36,6 +36,23 @@ Testes: (a) a coisa estranha ou a ação nas duas primeiras palavras; (b) a 2ª 
 | 10 | Pergunta | "Se o novo rei mandou enterrar Jezabel, por que ninguém conseguiu? Só acharam o crânio, os pés e as mãos." | 0 | 1 | 1 | 2 |
 
 **Escolhida para o longo: a 1**, com nota 2, e não a 6 nem a 9, que têm nota 3. Motivos: ela é a única que abre a escada do Molde (M1: três coisas estranhas em ~15 s, sem nome e sem contexto: a maquiagem, a janela, o crânio); confirma na 1ª frase a promessa da capa da amostra ("maquiada pra morrer"); e a mesma cena abriu o curto de 29/10, o melhor 30 s dos curtos de outubro (42%). A ideia da 9 virou a lacuna ("esse fim já tinha sido anunciado, com o lugar marcado"), a da 10 virou a promessa do fim, e a da 6 virou o laço do 1º minuto ("E que fugiu dela"). Se ele preferir a nota mais alta, a 6 abre o vídeo e a escada da janela desce para depois da lacuna.
+
+## Aberturas, 2ª rodada (2026-11-29, depois de ele reprovar a da janela)
+
+Mesmos três testes. Nenhuma abre pela maquiagem; todas saem de um momento forte da história (a fuga de Elias, a carta, a sentença, o enterro).
+
+| # | Tipo | Abertura | a | b | c | Nota |
+|---|---|---|---|---|---|---|
+| 1 | Pergunta (paradoxo) | "Se Elias tinha acabado de ver o fogo de Deus cair, por que fugiu com medo de uma rainha? Ela nem apareceu. Mandou um recado." | 0 | 1 | 1 | 2 |
+| 2 | Número curioso | "Quatrocentos e cinquenta profetas não fizeram um homem recuar. Um recado de uma rainha fez ele pedir pra morrer." | 1 | 1 | 1 | 3 |
+| 3 | Ação e consequência | "Uma rainha mandou matar um homem por carta. E a carta nem levava o nome dela: levava o selo do marido." | 1 | 1 | 1 | 3 |
+| 4 | Revelação adiada | "Um profeta disse o lugar exato onde uma rainha ia ser devorada por cães. Ela ainda viveu mais de dez anos depois disso." | 1 | 1 | 1 | 3 |
+| 5 | Pergunta | "Por que o rei que mandou matar Jezabel também mandou enterrar, e ninguém conseguiu? Só acharam o crânio, os pés e as mãos." | 0 | 1 | 1 | 2 |
+| 6 | Ação e consequência | "Jogaram uma rainha da janela do palácio. Quando voltaram pra enterrar, só tinha o crânio, os pés e as mãos." | 1 | 1 | 0 | 2 |
+| 7 | Contradição de crença | "A Bíblia diz que nunca existiu um rei como Acabe. E diz quem pressionava ele: a mulher." | 0 | 1 | 1 | 2 |
+| 8 | Número curioso | "Oitocentos e cinquenta profetas comiam à mesa de uma rainha. Os profetas de Deus, ela mandava matar." | 1 | 1 | 0 | 2 |
+
+Conferência: 1 e 2, 1 Reis 18:22, 38 e 19:1-4; 3, 1 Reis 21:8-10; 4, 1 Reis 21:23 e 2 Reis 3:1 (Jorão reinou doze anos depois de Acabe); 5 e 6, 2 Reis 9:33-35; 7, 1 Reis 21:25; 8, 1 Reis 18:4, 13 e 19.
 
 ## Para ler
 
