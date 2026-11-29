@@ -431,7 +431,13 @@ const BLOCO_1 = (() => {
   function scJezabel(t) {
     const a = at(6), b = at(7), tJ = wordTime(6, 'jezabel'), tV = seg(6) + 0.1;
     const vira = E.inOut(prog(t, tV, tJ - 0.05)), bate = EZ.over(prog(t, tJ - 0.04, tJ + 0.2));
-    let s = DESF + `<g filter="url(#b1q7)">${salaoW(t, { noite: true })}</g><rect x="-600" y="-500" width="3200" height="2200" fill="#120A12" opacity="0.45"/>`;
+    const idf = 'b1f' + (UID++);
+    let s = `<radialGradient id="${idf}o"><stop offset="0" stop-color="#E4B750" stop-opacity="0.55"/><stop offset="1" stop-color="#E4B750" stop-opacity="0"/></radialGradient><radialGradient id="${idf}c"><stop offset="0" stop-color="#C9A77E" stop-opacity="0.32"/><stop offset="1" stop-color="#C9A77E" stop-opacity="0"/></radialGradient>`;
+    s += `<rect x="-600" y="-500" width="3200" height="2200" fill="#3A1A22"/><rect x="-600" y="700" width="3200" height="900" fill="#24101A"/>`;
+    s += `<ellipse cx="880" cy="300" rx="360" ry="520" fill="url(#${idf}o)"/>` + [180, 1580].map((x) => `<ellipse cx="${x}" cy="380" rx="150" ry="520" fill="url(#${idf}c)"/>`).join('');
+    s += [[300, 380, 0.22], [1620, 380, 0.14]].map(([x, y, op]) => `<ellipse cx="${x}" cy="${y}" rx="190" ry="300" fill="url(#jzGlowW)" opacity="${op}"/>`).join('');
+    s += [[470, 520], [1450, 520], [1180, 640]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${70 + i * 10}" fill="url(#jzGlow)" opacity="${r3(0.5 + 0.08 * Math.sin(t * 6 + i))}"/>`).join('');
+    s += `<rect x="-600" y="-500" width="3200" height="2200" fill="#120A12" opacity="0.3"/>`;
     s += `<circle cx="420" cy="420" r="900" fill="url(#jzGlow)" opacity="${r3(0.35 + 0.25 * vira)}"/>`;
     const S = 2.45;
     s += fig({ x: 880, y: 500 + 398 * S, s: S, c: JEZ, t, crown: true, noShadow: true, bob: Math.sin(t * 2) * 2, hx: lerp(-34, 0, vira), hy: lerp(6, 0, vira), tilt: lerp(-8, 2, vira),

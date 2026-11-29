@@ -518,22 +518,25 @@ const BLOCO_4 = (() => {
     return out(V(s, CARTA.x, CARTA.cera - 6, z, tx, ty) + veu(0.25 * cai, '#1A0608'), { vig: 1.4 + 0.4 * cai });
   }
   // ---------------------------------------------------------------- 48. Jezabel, metade na luz e metade na sombra; atrás, as tochas da primeira cena
-  function tochasMemoria(t) {
+  function tochasMemoria(t, t0) {
     let s = `<rect x="-500" y="-400" width="2920" height="1900" fill="#22182A"/>` + [[-300, 300, 280], [40, 220, 240], [330, 330, 260], [640, 260, 300], [1000, 300, 240], [1290, 210, 260], [1600, 290, 260], [1900, 240, 300]].map(([x, top, w]) => rect(x, top, w, 900 - top, '#3A2C3C', stk(5)) + rect(x + 40, top + 60, 34, 46, '#FFC870', 'rx="6"')).join('');
     s += rect(-500, 900, 2920, 600, '#2E2430');
-    const corre = (t * 300) % 1700;
+    const corre = (t - t0) * 210;   // os dois profetas fogem na frente; os soldados vêm atrás, entrando pela esquerda
+    let fogo = '';
     [[0, PROFETA(0), 1], [130, PROFETA(1), 1], [520, SOLDADO(0), 0], [680, SOLDADO(1), 0], [860, SOLDADO(2), 0]].forEach(([d, c, prof]) => {
-      const x = -500 + ((corre + 1700 - d) % 1700), toc = (xx, yy) => `<line x1="${f1(xx)}" y1="${f1(yy + 60)}" x2="${f1(xx)}" y2="${f1(yy - 100)}" ${stk(16)}/><line x1="${f1(xx)}" y1="${f1(yy + 60)}" x2="${f1(xx)}" y2="${f1(yy - 100)}" stroke="#8A5A33" stroke-width="8"/><path d="M ${f1(xx)} ${f1(yy - 96)} C ${f1(xx - 30)} ${f1(yy - 140)} ${f1(xx - 4)} ${f1(yy - 176)} ${f1(xx)} ${f1(yy - 210)} C ${f1(xx + 26)} ${f1(yy - 170)} ${f1(xx + 30)} ${f1(yy - 136)} ${f1(xx)} ${f1(yy - 96)} Z" fill="#FFB43C" ${stk(5)}/>`;
-      if (!prof) s += `<circle cx="${f1(x + 120)}" cy="${f1(900 - 470)}" r="300" fill="url(#jzGlow)" opacity="0.85"/>`;
+      const x = 560 + corre - d, toc = (xx, yy) => `<line x1="${f1(xx)}" y1="${f1(yy + 60)}" x2="${f1(xx)}" y2="${f1(yy - 100)}" ${stk(16)}/><line x1="${f1(xx)}" y1="${f1(yy + 60)}" x2="${f1(xx)}" y2="${f1(yy - 100)}" stroke="#8A5A33" stroke-width="8"/><path d="M ${f1(xx)} ${f1(yy - 96)} C ${f1(xx - 30)} ${f1(yy - 140)} ${f1(xx - 4)} ${f1(yy - 176)} ${f1(xx)} ${f1(yy - 210)} C ${f1(xx + 26)} ${f1(yy - 170)} ${f1(xx + 30)} ${f1(yy - 136)} ${f1(xx)} ${f1(yy - 96)} Z" fill="#FFB43C" ${stk(5)}/>`;
+      // o fogo das tochas fica fora do sépia (é a única cor da memória)
+      if (!prof) { const fx = x + 148, fy = 470 + Math.sin(t * 14 + d) * 4, fl = 1 + Math.sin(t * 17 + d) * 0.1; fogo += `<circle cx="${f1(fx)}" cy="${f1(fy)}" r="${f1(150 * fl)}" fill="url(#jzGlow)" opacity="0.75"/><path d="M ${f1(fx)} ${f1(fy + 46)} C ${f1(fx - 30)} ${f1(fy + 6)} ${f1(fx - 6)} ${f1(fy - 30 * fl)} ${f1(fx + 2)} ${f1(fy - 62 * fl)} C ${f1(fx + 26)} ${f1(fy - 22)} ${f1(fx + 30)} ${f1(fy + 12)} ${f1(fx)} ${f1(fy + 46)} Z" fill="#FF9A2E" opacity="0.85"/><path d="M ${f1(fx)} ${f1(fy + 34)} C ${f1(fx - 12)} ${f1(fy + 14)} ${f1(fx)} ${f1(fy - 6)} ${f1(fx + 2)} ${f1(fy - 24)} C ${f1(fx + 12)} ${f1(fy - 4)} ${f1(fx + 12)} ${f1(fy + 16)} ${f1(fx)} ${f1(fy + 34)} Z" fill="#FFF0B3" opacity="0.9"/>`; }
       s += fig({ x, y: 900, s: 0.8, c, t, walk: t * 14 + d, lean: 6, face: { look: prof ? [-0.8, 0] : [1, 0], wide: prof ? 0.8 : 0, brow: prof ? [[-0.6, 0.8], [-0.6, 0.8]] : [[1, 0], [1, 0]] }, armR: prof ? null : { to: [150, -360], hand: 'fist', prop: toc, front: true } }).tudo;
     });
-    return s;
+    return { s, fogo };
   }
   function scMetade(t) {
     const T0 = at(48), T1 = wt(48, 'um') - 0.1, tM = wt(48, 'mandou');
     const vira = E.inOut(prog(t, tM - 0.1, tM + 0.35));
     const id = 'b4m' + (UID++);
-    let s = `<g filter="url(#jzSepia)" opacity="0.9"><g filter="url(#jzBlur3)">${tochasMemoria(t)}</g></g>`;
+    const mem = tochasMemoria(t, T0);
+    let s = `<g filter="url(#jzSepia)" opacity="0.9"><g filter="url(#jzBlur3)">${mem.s}</g></g><g filter="url(#jzBlur3)">${mem.fogo}</g>`;
     s += `<rect ${BIG} fill="#1A0E14" opacity="0.12"/>`;
     const jz = fig({ x: 1110, y: 1360, s: 2.0, c: JEZ, crown: true, t, noShadow: true, bob: resp(t, 0, 2), tilt: lerp(-4, 2, vira), hx: 0,
       face: { look: [lerp(0.8, 0, vira), lerp(0.1, 0.05, vira)], lid: lerp(0.45, 0.3, vira), smirk: 0.2 * vira, curve: lerp(-0.15, 0.05, vira), mw: 24, brow: [[0.45, 0], [0.45, 0.1 * vira]], blink: vira > 0.05 && vira < 0.95 ? 0 : piscar(t, 1.6), glint: 0.3 + 0.3 * Math.sin(t * 2) } });

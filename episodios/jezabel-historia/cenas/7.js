@@ -126,7 +126,12 @@ const BLOCO_7 = (() => {
   function jeuClose(t) {
     const a = at(95), tL = pw(95, 'lembrou'), tC = pw(95, 'começava');
     const ergue = E.inOut(prog(t, tL - 0.2, tL + 0.5)), longe = E.inOut(prog(t, tC, tC + 0.6));
-    let s = DESF + `<g filter="url(#b7q16)">${vinhaW(t, { hora: 'aurora', seca: 0.6 })}</g><rect x="-600" y="-500" width="3200" height="2200" fill="#2A1A24" opacity="0.25"/>`;
+    const idf = 'b7f' + (UID++);
+    let s = ceu('aurora', t) + `<linearGradient id="${idf}m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B89878" stop-opacity="0"/><stop offset="0.25" stop-color="#B89878"/><stop offset="1" stop-color="#8A7060"/></linearGradient><radialGradient id="${idf}v"><stop offset="0" stop-color="#7A7048" stop-opacity="0.8"/><stop offset="1" stop-color="#7A7048" stop-opacity="0"/></radialGradient><linearGradient id="${idf}w" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C9B094"/><stop offset="0.8" stop-color="#C9B094"/><stop offset="1" stop-color="#C9B094" stop-opacity="0"/></linearGradient>`;
+    s += `<rect x="-600" y="380" width="3200" height="1400" fill="url(#${idf}m)"/><rect x="-600" y="-200" width="1000" height="1100" fill="url(#${idf}w)"/>`;
+    const r = rng(7);
+    for (let i = 0; i < 26; i++) { const row = i % 3, x = -300 + (i * 157) % 2400, y = 600 + row * 120; s += `<ellipse cx="${x}" cy="${y}" rx="${90 + row * 40}" ry="${50 + row * 24}" fill="url(#${idf}v)" opacity="${r3(0.6 + 0.3 * r())}"/>`; }
+    s += `<rect x="-600" y="-500" width="3200" height="2200" fill="#2A1A24" opacity="0.2"/>`;
     s += `<circle cx="1500" cy="420" r="900" fill="url(#jzGlow)" opacity="0.4"/>`;
     const S = 2.1;
     s += fig({ x: 820, y: 470 + 398 * S, s: S, c: JEU, t, noShadow: true, bob: Math.sin(t * 2) * 2, cloakWind: 0.15, hy: lerp(14, 0, ergue), tilt: lerp(4, -3, ergue),
