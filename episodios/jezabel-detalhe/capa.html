@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Capa: Jezabel, maquiada pra morrer</title>
+<style>
+@font-face { font-family: 'Gasoek One'; src: url(../../node_modules/@expo-google-fonts/gasoek-one/400Regular/GasoekOne_400Regular.ttf); }
+html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #111; }
+svg { position: absolute; inset: 0; -webkit-font-smoothing: antialiased; }
+/* Capa do TikTok e do Instagram (a mesma nas duas redes), no padrão de capa em teste (29/11/2026; espera o ok do
+   Giovanni). O sistema está no topo do capas.js. Mantido da regra anterior: o nome da história no terço de cima, na
+   posição da série, com letra de 190 px ou mais; tudo o que importa no miolo 3:4 (y 240 a 1680); nenhum texto no
+   canto de baixo à esquerda (o contador de views da grade). */
+</style>
+</head>
+<body>
+<svg id="art" viewBox="0 0 1080 1920" width="1080" height="1920"></svg>
+<script src="data.js"></script>
+<script src="../../lib.js"></script>
+<script src="../../boneco-lib.js"></script>
+<script src="../../capa-lib.js"></script>
+<script src="scenes.js"></script>
+<script src="capas.js"></script>
+<script>
+window.ready = document.fonts.load("100px 'Gasoek One'").then(() => { document.getElementById('art').innerHTML = DEFS + BONECO_DEFS + capaRainha(window.OPCOES || {}); return document.fonts.ready; });
+</script>
+</body>
+</html>
