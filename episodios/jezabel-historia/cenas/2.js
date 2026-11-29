@@ -157,24 +157,47 @@ const BLOCO_2 = (() => {
     g += lenha(0, -198, 0.74, { queima: 0 }) + novilho(-10, -268, 0.74, { flip: true });
     return G(x, y, s, g);
   }
-  // Estátua de Baal (pedra e bronze, chifres, braço erguido com a clava). Base em (0, 0). o: rot (tomba para a direita,
-  // em volta do canto direito do pedestal), racha (0 a 1), quebrada { rot, cab: [x, y, giro], clava: [x, y, giro] }
-  function estatuaBaal(x, y, s, o = {}) {
-    const rc = o.racha || 0;
-    const ped = `<rect x="-96" y="-118" width="192" height="118" rx="8" fill="#B8A58A" ${stk(6)}/><rect x="-110" y="-130" width="220" height="22" rx="6" fill="#A8957A" ${stk(5)}/><rect x="40" y="-116" width="52" height="112" fill="#000" opacity="0.12"/>`;
-    let corpo = `<path d="M -62 -130 L 62 -130 L 50 -262 L -50 -262 Z" fill="url(#jzBronze)" ${stk(6)}/><path d="M -56 -160 L 56 -160" stroke="#8F6226" stroke-width="8"/>`;
-    corpo += `<path d="M -74 -262 L 74 -262 L 66 -372 Q 0 -392 -66 -372 Z" fill="url(#jzBronze)" ${stk(6)}/><path d="M -66 -360 L -96 -250 L -76 -246 L -50 -330 Z" fill="url(#jzBronze)" ${stk(5)}/><path d="M -30 -380 L 30 -380 L 26 -350 L -26 -350 Z" fill="url(#jzBronze)" ${stk(5)}/>`;
-    if (rc > 0.02) corpo += `<path d="M -10 -300 l 14 30 l -12 26 l 16 36 l -10 40" fill="none" stroke="#2A1A10" stroke-width="5" stroke-linecap="round" pathLength="1" stroke-dasharray="${r3(rc)} 1"/><path d="M 30 -210 l -14 24 l 10 30" fill="none" stroke="#2A1A10" stroke-width="4" stroke-linecap="round" opacity="${r3(rc)}"/>`;
-    const clava = `<line x1="0" y1="0" x2="0" y2="-130" ${stk(16)}/><line x1="0" y1="0" x2="0" y2="-130" stroke="#6B4A33" stroke-width="7"/><circle cx="0" cy="-140" r="26" fill="url(#jzBronze)" ${stk(5)}/>`;
-    const braco = `<path d="M 54 -366 L 120 -470 L 142 -456 L 76 -340 Z" fill="url(#jzBronze)" ${stk(5)}/>` + G(132, -464, 1, clava, -6);
-    // a cabeça: centro em (0, -420), elmo cônico e chifres
-    const cab = `<path d="M -40 -384 C -48 -444 48 -444 40 -384 Z" fill="url(#jzBronze)" ${stk(5)}/><path d="M -38 -426 L 0 -520 L 38 -426 Z" fill="#B88A4A" ${stk(5)}/><path d="M -36 -432 C -80 -442 -96 -482 -80 -522 C -70 -488 -54 -464 -30 -454 Z M 36 -432 C 80 -442 96 -482 80 -522 C 70 -488 54 -464 30 -454 Z" fill="#E8DCC0" ${stk(4.5)}/><path d="M -18 -408 L -6 -408 M 6 -408 L 18 -408" stroke="#3A2618" stroke-width="6" stroke-linecap="round"/><path d="M -10 -392 L 10 -392" stroke="#3A2618" stroke-width="4"/>`;
-    // a estátua se solta do pedestal (que fica de pé) e cai deitada no chão, à direita
-    const gira = (rot, inner) => `<g transform="translate(0 ${f1(130 * clamp(rot / 90))}) translate(96 -130) rotate(${f1(rot)}) translate(-96 130)">${inner}</g>`;
-    if (!o.quebrada) return G(x, y, s, ped + gira(o.rot || 0, corpo + braco + cab));
-    const q = o.quebrada;
-    return G(x, y, s, ped + gira(90 + (q.rot || 0), corpo + `<path d="M 54 -366 L 84 -414 L 104 -400 L 76 -340 Z" fill="url(#jzBronze)" ${stk(5)}/>`) +
-      `<g transform="translate(${f1(q.cab[0])} ${f1(q.cab[1])}) rotate(${f1(q.cab[2])}) translate(0 420)">${cab}</g>` + G(q.clava[0], q.clava[1], 1, clava, q.clava[2]));
+  // O altar de Baal desmorona (frase 22): primeiro racha e balança, depois as pedras se soltam e caem, a lenha fria
+  // rola pelo chão, o pano cai e o novilho escorrega para o lado. Mesmo desenho do altarBaal (as mesmas pedras).
+  // o: racha (0 a 1), bal (graus), tT (quando cede), tC (quando as pedras batem no chão)
+  function altarBaalDesaba(x, y, s, t, o = {}) {
+    const tT = o.tT, tC = o.tC, r = rng(808);
+    const caiK = (t0, t1) => E.in(clamp((t - t0) / (t1 - t0)));
+    const quica = (t1, a = 12) => -Math.sin(clamp((t - t1) / 0.22) * PI) * a * (t > t1 ? 1 : 0);
+    const cedeu = t >= tT;
+    let g = `<ellipse cx="0" cy="8" rx="${f1(320 + 220 * caiK(tT, tC))}" ry="30" fill="#000" opacity="0.16"/>`;
+    const rows = [5, 4, 3], cores = ['#A07454', '#946A4C', '#AA7C5A'];
+    let pedras = '', fendas = '';
+    rows.forEach((n, row) => {
+      for (let i = 0; i < n; i++) {
+        const px = (i - (n - 1) / 2) * 104, py = -row * 66, sd = px === 0 ? (r() < 0.5 ? -1 : 1) : Math.sign(px);
+        const fx = row === 0 ? px * 1.12 + (r() - 0.5) * 20 : row === 1 ? px * 1.5 + (r() - 0.5) * 60 : px * 2 + sd * (90 + r() * 90);
+        const fy = row === 1 ? -22 - r() * 18 : 0, fr = (r() - 0.5) * [16, 50, 80][row];
+        const t0 = tT + (2 - row) * 0.03 + r() * 0.06, t1 = tC - 0.04 + r() * 0.1, k = cedeu ? caiK(t0, t1) : 0;
+        const cx = lerp(px, fx, row === 0 ? E.out(k) : k), cy = lerp(py, fy, k) + quica(t1, 10 + row * 6), rot = fr * k;
+        pedras += G(cx, cy - 33, 1, pedraP(0, 33, 100, 66, 500 + row * 10 + i, cores[(i + row) % 3]), rot);
+      }
+    });
+    // as rachaduras, antes de ceder
+    if (!cedeu && (o.racha || 0) > 0.02) fendas = `<path d="M -40 -198 l 18 34 l -14 30 l 22 40 l -16 34 l 20 40" fill="none" stroke="#2A1A10" stroke-width="6" stroke-linecap="round" pathLength="1" stroke-dasharray="${r3(o.racha)} 1"/><path d="M 120 -130 l -20 26 l 14 30 l -18 30" fill="none" stroke="#2A1A10" stroke-width="5" stroke-linecap="round" pathLength="1" stroke-dasharray="${r3(o.racha)} 1"/><path d="M -170 -60 l 22 18 l -6 26" fill="none" stroke="#2A1A10" stroke-width="5" stroke-linecap="round" opacity="${r3(o.racha)}"/>`;
+    // o pano vermelho da frente cai e fica no chão
+    const kp = cedeu ? caiK(tT + 0.05, tC + 0.05) : 0;
+    const pano = `<g transform="translate(${f1(-20 * kp)} ${f1(150 * kp)}) rotate(${f1(-8 * kp)}) scale(1 ${r3(1 - 0.7 * kp)})"><path d="M -120 -190 L 120 -190 L 110 -70 L 0 -40 L -110 -70 Z" fill="#B4472C" ${stk(5)}/><path d="M -110 -84 L 0 -54 L 110 -84" fill="none" stroke="#E4B750" stroke-width="8"/></g>`;
+    // a lenha (fria, sem fogo): cada tora cai e sai rolando
+    const TORAS = [[-128, -20, 290, 40, 2], [126, -22, 290, 40, -3], [0, -58, 430, 38, 1], [-74, -94, 270, 36, -2], [92, -94, 250, 36, 3]];
+    let toras = '';
+    TORAS.forEach(([lx, ly, w, h, rr0], i) => {
+      const sx = lx * 0.74, sy = -198 + ly * 0.74, sd = lx === 0 ? 1 : Math.sign(lx), t0 = tT + 0.06 + r() * 0.08, t1 = tC + 0.02 + r() * 0.14;
+      const k = cedeu ? caiK(t0, t1) : 0, rola = E.out(clamp((t - t1) / 0.6)) * (t > t1 ? 1 : 0);
+      const ex = sx * 1.6 + sd * (160 + r() * 160) + sd * 110 * rola, ey = -14, rot = rr0 + sd * ((90 + r() * 90) * k + 120 * rola);
+      const tx = lerp(sx, ex, k), ty = lerp(sy, ey, k) + quica(t1, 16);
+      toras += `<g transform="translate(${f1(tx)} ${f1(ty)}) rotate(${f1(rot)}) scale(0.74)"><rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" rx="${h / 2}" fill="#9A6A3E" ${stk(6)}/><ellipse cx="${f1(w / 2 - h * 0.3)}" cy="0" rx="${f1(h * 0.3)}" ry="${f1(h / 2 - 3)}" fill="#E0BC84" ${stk(5)}/></g>`;
+    });
+    // o novilho escorrega para o lado e fica deitado no chão
+    const kb = cedeu ? caiK(tT + 0.1, tC + 0.12) : 0;
+    const boi = G(lerp(-10, -330, kb), lerp(-268, -6, kb) + quica(tC + 0.12, 10), 1, novilho(0, 0, 0.74, { flip: true }), -14 * Math.sin(kb * PI));
+    g += (cedeu ? pano + pedras + boi + toras : pedras + fendas + pano + toras + boi);
+    return G(x, y, s, g, o.bal || 0);
   }
   // multidão com bracos no sentido normal (0 baixos, 1 erguidos): no figP do comum.js o número vai ao contrário
   // (0 deixa os braços levantados), então aqui ele é invertido antes de chegar lá
@@ -567,12 +590,12 @@ const BLOCO_2 = (() => {
     return O(V(s, lerp(1000, 1120, E.inOut(prog(t, T0, T.lad))), lerp(560, 460, E.inOut(prog(t, T0, T.lad))), lerp(1.0, 1.2, E.inOut(prog(t, T0, T.lad)))), { vig: 1 });
   }
   // (b) no alto: a multidão vermelha, o altar deles e a estátua; a câmera atravessa até Elias, sozinho
-  const ALTB = { x: 700, y: 780, s: 0.78 }, EST = { x: 1000, y: 790, s: 0.62 };
+  const ALTB = { x: 760, y: 780, s: 0.8 };
   function scLados(t) {
     const T0 = T.lad, tE = wt(18, 'Elias') - 0.5, cruza = E.inOut(prog(t, tE, tE + 1.0));
     let s = carmelo(t, { sol: [1700, 150] });
     s += povoLonge(t, 1250, 1900, 640, 83, 16);
-    s += altarBaal(ALTB.x, ALTB.y, ALTB.s, t) + estatuaBaal(EST.x, EST.y, EST.s);
+    s += altarBaal(ALTB.x, ALTB.y, ALTB.s, t);
     s += MD(t, { x0: -1400, x1: 560, y0: 650, y1: 1010, fileiras: 5, n: 22, s0: 0.34, s1: 0.98, c: BAALITA, seed: 19, olhar: 0.6, bracos: (i, tt) => 0.08 + 0.1 * Math.max(0, Math.sin(tt * 2 + i)), pula: 0 });
     s += MD(t, { x0: 620, x1: 1080, y0: 860, y1: 1020, fileiras: 2, n: 4, s0: 0.8, s1: 1.0, c: (i) => BAALITA(i + 40), seed: 29, olhar: 0.7, pula: 0 });
     // Elias, sozinho, do outro lado, com as pedras do altar do Senhor em ruínas ao lado (1 Reis 18:30)
@@ -590,7 +613,7 @@ const BLOCO_2 = (() => {
     const T0 = T.com, tL = wt(19, 'deus') - 0.12, tR = wt(19, 'respondesse') - 0.05, tF = wt(19, 'fogo') - 0.18, tD = wt(19, 'esse') - 0.05;
     let s = carmelo(t, { sol: [1500, 140] });
     s += povoLonge(t, 1300, 1850, 650, 85, 12);
-    s += altarBaal(360, 860, 0.85, t) + estatuaBaal(40, 870, 0.7);
+    s += altarBaal(360, 860, 0.85, t);
     s += altarSenhor(1640, 900, 0.62, t, { ruina: true });
     const apr = E.inOut(prog(t, T0 + 0.25, T0 + 0.6)) * (1 - E.inOut(prog(t, tL - 0.15, tL + 0.1)));
     const pL = EZ.over(prog(t, tL, tL + 0.22)) * (1 - E.inOut(prog(t, tR - 0.05, tR + 0.2)));
@@ -618,7 +641,7 @@ const BLOCO_2 = (() => {
     s += `<path d="M 960 800 L ${f1(960 + lerp(600, -600, u))} ${f1(860)} L ${f1(960 + lerp(600, -600, u))} 900 L 960 830 Z" fill="#000" opacity="0.12"/>`;
     const pula = lerp(26, 4, cansa), br = lerp(1, 0.25, cansa);
     s += MD(t, { x0: -300, x1: 2200, y0: 640, y1: 720, fileiras: 2, n: 20, s0: 0.36, s1: 0.48, c: BAALITA, seed: 43, bracos: (i, tt) => br * (0.7 + 0.3 * Math.sin(tt * 7 + i)), pula, olhar: 0, boca: (i, tt) => br * Math.abs(Math.sin(tt * 8 + i)) });
-    s += altarBaal(960, 800, 1.0, t) + estatuaBaal(1420, 810, 0.85);
+    s += altarBaal(960, 800, 1.0, t);
     s += MD(t, { x0: -400, x1: 2300, y0: 900, y1: 1130, fileiras: 2, n: 12, s0: 0.85, s1: 1.15, c: (i) => BAALITA(i + 7), seed: 47, bracos: (i, tt) => br * (0.75 + 0.25 * Math.sin(tt * 6 + i * 1.3)), pula: pula * 1.2, olhar: 0, boca: (i, tt) => br * Math.abs(Math.sin(tt * 7 + i * 2)) });
     s += ciscos(t * 3, 0, 300, 1920, 700, 14, 6, '#FFF4DA');
     const [sx, sy] = [Math.sin(t * 23) * 4 * br, Math.abs(Math.sin(t * 12)) * 5 * br];
@@ -628,7 +651,7 @@ const BLOCO_2 = (() => {
     const T0 = T.nin, tc = T0 + 0.15;
     let s = carmelo(t, { tarde: 1, sol: [1720, 380], mar: false, nuvens: false });
     s += MD(t, { x0: -200, x1: 2200, y0: 660, y1: 720, fileiras: 2, n: 14, s0: 0.36, s1: 0.46, c: BAALITA, seed: 53, bracos: 0, pula: 0, olhar: 0 });
-    s += altarBaal(1000, 930, 1.55, t) + estatuaBaal(1660, 940, 1.1);
+    s += altarBaal(1000, 930, 1.55, t);
     // dois deles, esgotados, sentados no chão junto ao altar
     const b1 = ajoelha({ x: 420, s: 1.0, c: BAALITA(2), t, tilt: -8, hy: 18, lean: -4, face: { lid: 0.65, curve: -0.5, mouth: 'o', open: 0.4 + 0.2 * Math.sin(t * 6), sweat: true, look: [0.3, 0.6], brow: [[-0.6, 0.3], [-0.6, 0.3]] }, armL: { to: [-118, -60] }, armR: { to: [118, -60] } }, 980);
     const b2 = ajoelha({ x: 1560, s: 0.9, c: BAALITA(5), t, tilt: 10, hy: 22, face: { blink: 1, curve: -0.4, sweat: true }, armL: { to: [-40, -330], hand: 'open', front: true }, armR: { to: [110, -80] } }, 1000);
@@ -738,27 +761,24 @@ const BLOCO_2 = (() => {
   }
 
   // ================================================================ 22. "Naquele dia, os profetas de Baal foram mortos." (sem violência: 1 Reis 18:40)
-  // (a) a estátua de Baal racha, tomba e se parte no chão
-  function scEstatua(t) {
-    const T0 = T.est, tR = T0 + 0.2, tT = wt(22, 'dia') - 0.05, tC = tT + 0.42;
-    const racha = E.out(prog(t, tR, tR + 0.3)), bal = t < tT ? Math.sin(prog(t, tR + 0.2, tT) * PI * 3) * 2.5 : 0;
-    const tomba = E.in(prog(t, tT, tC)), caiu = t >= tC, dc = t - tC;
+  // (a) o altar de Baal racha e desmorona: as pedras soltam, a lenha fria rola, a poeira sobe
+  function scAltarCai(t) {
+    const T0 = T.est, tR = T0 + 0.2, tT = wt(22, 'dia') - 0.05, tC = tT + 0.42, dc = t - tC;
+    const racha = E.out(prog(t, tR, tR + 0.3)), bal = t < tT ? Math.sin(prog(t, tR + 0.15, tT) * PI * 4) * 1.6 * prog(t, tR, tT) : 0;
     let s = carmelo(t, { tarde: 1, sangue: 1, sol: [1500, 640], mar: false, nuvens: false, hz: 660 });
-    s += altarBaal(560, 860, 1.0, t);
-    const EX = 1060, EY = 880, ES = 1.05;
-    if (!caiu) s += estatuaBaal(EX, EY, ES, { racha, rot: bal + tomba * 88 });
-    else {
-      // os pedaços: o corpo no chão, a cabeça de chifres rola, a clava quica
-      const rola = E.out(clamp(dc / 0.8));
-      let po = '';
-      for (let i = 0; i < 8; i++) po += puff(EX + 160 + i * 64, EY - 16 - dc * 50 - (i % 3) * 24, 40 + dc * 90 + i * 5, 0.5 * (1 - prog(t, tC, tC + 1.1)), t, i, '#C89A80');
-      s += po + estatuaBaal(EX, EY, ES, { racha: 1, quebrada: { rot: -3 * Math.sin(clamp(dc / 0.3) * PI), cab: [lerp(386, 660, rola), lerp(-96, -50, E.out(clamp(dc / 0.25))) - Math.abs(Math.sin(rola * PI * 2)) * 50 * (1 - rola), lerp(90, 330, rola)], clava: [lerp(440, 560, rola), -26 - Math.abs(Math.sin(rola * PI)) * 70 * (1 - rola), lerp(110, 90, rola)] } });
-      for (let i = 0; i < 4; i++) s += puff(EX + 200 + i * 120, EY + 10 - dc * 30, 30 + dc * 60, 0.35 * (1 - prog(t, tC, tC + 0.9)), t, i + 9, '#C89A80');
+    const AX = 960, AY = 900, AS = 1.18;
+    // poeira atrás, quando as pedras batem no chão
+    let po = '';
+    if (dc > 0) for (let i = 0; i < 10; i++) { const sd = i % 2 ? 1 : -1, k = (i >> 1) / 5; po += puff(AX + sd * (80 + dc * (260 + 320 * k)), AY - 30 - dc * (70 + 60 * k) - (i % 3) * 20, 50 + dc * 150 + i * 6, 0.55 * (1 - prog(t, tC, tC + 1.3)), t, i, '#C89A80'); }
+    s += po + altarBaalDesaba(AX, AY, AS, t, { racha, bal, tT, tC });
+    // poeira rasteira na frente e pedrinhas que voam
+    if (dc > 0) {
+      for (let i = 0; i < 6; i++) s += puff(AX - 450 + i * 180, AY + 20 - dc * 25, 36 + dc * 70, 0.4 * (1 - prog(t, tC, tC + 1.0)), t, i + 11, '#C89A80');
       const rr = rng(8);
-      for (let i = 0; i < 9; i++) { const vx = (rr() - 0.3) * 700, vy = -300 - rr() * 400, x = EX + 300 + vx * dc, y = EY - 40 + vy * dc + 1400 * dc * dc; if (y < EY + 20) s += `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(6 + rr() * 8)}" fill="#8F6226" ${stk(3)}/>`; }
+      for (let i = 0; i < 12; i++) { const vx = (rr() - 0.5) * 900, vy = -260 - rr() * 380, x = AX + vx * dc, y = AY - 60 + vy * dc + 1500 * dc * dc; if (y < AY + 24) s += `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(6 + rr() * 8)}" fill="#946A4C" ${stk(3)}/>`; }
     }
     const [sx, sy] = tremor(t, tC, 26, 0.5);
-    return O(V(s, lerp(1060, 1180, E.inOut(prog(t, T0, T.rio))), 520, lerp(1.0, 1.06, prog(t, T0, T.rio)), [sx, sy]), { vig: 1.2 });
+    return O(V(s, 960, lerp(560, 600, E.inOut(prog(t, T0, T.rio))), lerp(1.0, 1.07, prog(t, T0, T.rio)), [sx, sy]), { vig: 1.2 });
   }
   // (b) o riacho de Quisom ao entardecer, os mantos vermelhos largados na margem, corvos ao longe
   function scRiacho(t) {
@@ -878,7 +898,7 @@ const BLOCO_2 = (() => {
     { a: T.eng, b: T.sac2, f: scEngole, ref: null, cut: true, dark: true },
     { a: T.sac2, b: T.ped, f: scSacrificio, ref: null, cut: true, dark: true },
     { a: T.ped, b: T.est, f: scPedras, ref: null, cut: true, dark: true },
-    { a: T.est, b: T.rio, f: scEstatua, ref: '1 Reis 18:40', cut: true, dark: true },
+    { a: T.est, b: T.rio, f: scAltarCai, ref: '1 Reis 18:40', cut: true, dark: true },
     { a: T.rio, b: T.aca, f: scRiacho, ref: null, cut: true, dark: true },
     { a: T.aca, b: T.enr, f: scAcabe, ref: '1 Reis 19:1', cut: true, dark: true },
     { a: T.enr, b: T.men, f: scEnrola, ref: null, cut: true, dark: true },

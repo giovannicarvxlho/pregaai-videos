@@ -727,13 +727,16 @@ const BLOCO_4 = (() => {
     // a mão esquerda se abre, vazia (palma para cima); depois a direita sobe com o anel entre os dedos
     const abre = E.out(prog(t, T0 + 0.1, T0 + 0.5)), sobe = E.out(prog(t, tB - 0.35, tB + 0.05)), afasta = E.inOut(prog(t, tB - 0.35, tB + 0.05));
     s += maoPerto(lerp(500, 600, abre) - 160 * afasta, lerp(900, 640, abre) + 60 * afasta, 2.1, lerp(-40, -70, abre), JEZ, 'aberta');
-    const gira = Math.sin(t * 2.4) * 22 + (t - T0) * 30, SJ = 2.2, angJ = lerp(-150, -160, sobe);
-    const pin = roda(0, 0, angJ, 133 * SJ, -8 * SJ), ring = [lerp(1500, 1120, sobe), lerp(1250, 470, sobe)];
+    // o anel fica preso pela base, entre o polegar e o indicador, e gira de leve nos dedos
+    const gira = Math.sin(t * 3.1) * 18, SJ = 2.2, angJ = lerp(-150, -160, sobe), SR = 2.5;
+    const pin = roda(0, 0, angJ, 133 * SJ, -8 * SJ), ring = [lerp(1500, 1120, sobe), lerp(1250, 500, sobe)];
     if (sobe > 0) {
-      s += anelSelo(ring[0], ring[1] - 10, 1.8, gira);
       s += maoPerto(ring[0] - pin[0], ring[1] - pin[1], SJ, angJ, JEZ, 'pinca', { fecha: 1 });
+      const [cx, cy] = roda(ring[0], ring[1], gira, 0, -30 * SR);
+      s += anelSelo(cx, cy, SR, gira);
     }
-    s += brilho(ring[0] + 20, ring[1] - 110, 2, Math.sin(prog(t, tS - 0.05, tS + 0.5) * PI));
+    const [gx, gy] = roda(ring[0], ring[1], gira, 0, -76 * SR);
+    s += brilho(gx + 10, gy, 2, Math.sin(prog(t, tS - 0.05, tS + 0.5) * PI));
     return out(V(s, 960, 540, lerp(1.0, 1.1, prog(t, T0, at(53)))), { vig: 1.3 });
   }
   // ---------------------------------------------------------------- 53 e 54. Acabe toma posse da vinha; Elias aparece

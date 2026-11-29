@@ -1,7 +1,7 @@
 // Bloco 1: o gancho e o problema (frases 0 a 9). De LIMITES[0] (0 s) a LIMITES[1] (at(10)).
 // Planos: o enterro à noite (largo e contraplano dos rostos), o salão com Jeú à mesa, a memória de Elias na vinha
 // com o tempo correndo, Elias debaixo da giesta, Nabote dizendo não, Jezabel no trono com os dias passando, o
-// mercado (o poderoso que não paga), o close dela, Sidom, o casamento, Baal e o cochicho no ouvido de Acabe.
+// mercado (o poderoso que não paga), o close dela, Sidom, o casamento, o altar e a coluna de Baal e o cochicho no ouvido de Acabe.
 const BLOCO_1 = (() => {
   // ---------------------------------------------------------------- peças deste bloco
   const pw = (i, w, d = 0) => wt(i, w, d - 0.04);                 // = wordTime do lib.js (que tira 0,04 s), já na carga do bloco
@@ -518,26 +518,25 @@ const BLOCO_1 = (() => {
   }
 
   // ---------------------------------------------------------------- 8. "E Acabe passou a adorar outro deus: Baal."
-  // No templo, Acabe se curva diante do altar; em "outro deus" a câmera sobe e mostra a estátua de Baal, enorme.
-  function estatuaBaal(x, base, s, t, olhos) {
-    const B = 'url(#jzBronze)';
-    let g = `<rect x="-230" y="-200" width="460" height="200" fill="#6E5E52" ${stk(7)}/><rect x="-260" y="-226" width="520" height="40" rx="8" fill="#7E6E60" ${stk(7)}/><rect x="-230" y="-40" width="460" height="40" fill="#000" opacity="0.15"/>`;
-    g += `<path d="M -74 -226 L -64 -460 L -12 -460 L -20 -226 Z M 20 -226 L 12 -460 L 64 -460 L 74 -226 Z" fill="${B}" ${stk(6)}/>`;
-    g += `<path d="M -118 -456 L 118 -456 L 96 -590 L -96 -590 Z" fill="${B}" ${stk(6)}/>` + [-80, -40, 0, 40, 80].map((k) => `<line x1="${k}" y1="-462" x2="${k * 0.82}" y2="-586" stroke="#7A5222" stroke-width="5"/>`).join('');
-    g += `<path d="M -98 -588 L 98 -588 L 150 -820 L -150 -820 Z" fill="${B}" ${stk(6)}/><path d="M -60 -760 Q 0 -730 60 -760" stroke="#7A5222" stroke-width="6" fill="none"/>`;
-    // braço esquerdo da estátua com a lança; braço direito erguido com o raio
-    g += `<line x1="-230" y1="-180" x2="-230" y2="-1080" ${stk(16)}/><line x1="-230" y1="-180" x2="-230" y2="-1080" stroke="#8A6642" stroke-width="8"/><path d="M -252 -1060 L -230 -1130 L -208 -1060 Z" fill="${B}" ${stk(5)}/>`;
-    g += `<path d="M -150 -810 L -200 -740 L -230 -640" fill="none" ${stk(62)}/><path d="M -150 -810 L -200 -740 L -230 -640" fill="none" stroke="#B88A44" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/><circle cx="-230" cy="-640" r="34" fill="${B}" ${stk(6)}/>`;
-    g += `<path d="M 150 -810 L 250 -900 L 240 -1030" fill="none" ${stk(62)}/><path d="M 150 -810 L 250 -900 L 240 -1030" fill="none" stroke="#B88A44" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/><circle cx="240" cy="-1030" r="34" fill="${B}" ${stk(6)}/>`;
-    g += `<path d="M 220 -1060 L 270 -1160 L 236 -1160 L 290 -1270 L 250 -1170 L 284 -1170 L 230 -1060 Z" fill="${B}" ${stk(5)}/>`;
-    // cabeça: barba em degraus, capacete alto com dois chifres
-    g += `<rect x="-36" y="-860" width="72" height="50" fill="${B}" ${stk(5)}/><ellipse cx="0" cy="-900" rx="64" ry="74" fill="${B}" ${stk(6)}/>`;
-    g += `<path d="M -54 -880 L 54 -880 L 44 -796 L -44 -796 Z" fill="#9A6A2E" ${stk(5)}/>` + [-862, -842, -822].map((y) => `<line x1="-48" y1="${y}" x2="48" y2="${y}" stroke="#6E4A1E" stroke-width="5"/>`).join('');
-    g += `<path d="M -66 -930 L 0 -1110 L 66 -930 Z" fill="${B}" ${stk(6)}/><path d="M -60 -940 Q -190 -950 -210 -1100 Q -150 -1000 -54 -984 Z M 60 -940 Q 190 -950 210 -1100 Q 150 -1000 54 -984 Z" fill="#D9C9A8" ${stk(6)}/>`;
-    const ol = clamp(olhos);
-    g += [-24, 24].map((ex) => `<path d="M ${ex - 16} -908 L ${ex + 16} -908 L ${ex + 12} -898 L ${ex - 12} -898 Z" fill="${ol > 0.05 ? '#FF8A3A' : '#3A2416'}"/>`).join('');
-    if (ol > 0.05) g += [-24, 24].map((ex) => `<circle cx="${ex}" cy="-903" r="${f1(40 + 30 * ol)}" fill="url(#jzGlow)" opacity="${r3(0.9 * ol)}"/>`).join('');
-    g += `<rect x="-160" y="-1130" width="320" height="1130" fill="url(#jzShBody)" opacity="0.5"/>`;
+  // No templo de Baal (1 Reis 16:32), Acabe se ajoelha e se curva diante do altar com fumaça; em "outro deus" a câmera
+  // sobe pela coluna sagrada de Baal (2 Reis 3:2), alta, sem rosto, e no "Baal" a luz do fogo acende o disco gravado no alto.
+  // a coluna sagrada de Baal (2 Reis 3:2): pedra alta, sem rosto, com o disco e os chifres gravados no alto.
+  // brilho (0 a 1): a luz do fogo acende a gravura no "Baal"
+  function colunaBaal(x, base, s, t, brilho) {
+    const P = '#8A7A6A', Pd = '#6E6052';
+    let g = `<rect x="-210" y="-80" width="420" height="80" fill="${Pd}" ${stk(7)}/><rect x="-165" y="-150" width="330" height="74" fill="${P}" ${stk(7)}/>`;
+    g += `<path d="M -112 -150 L -92 -880 Q 0 -1000 92 -880 L 112 -150 Z" fill="${P}" ${stk(8)}/><path d="M 30 -150 L 40 -900 Q 70 -880 92 -880 L 112 -150 Z" fill="#000" opacity="0.16"/>`;
+    g += `<path d="M -112 -150 L -92 -880 Q 0 -1000 92 -880 L 112 -150 Z" fill="url(#jzShBody)"/>`;
+    // faixas gravadas e marcas de fuligem do altar
+    g += [-330, -360, -600, -630].map((y) => `<path d="M ${f1(-108 + (y + 150) * -0.027)} ${y} L ${f1(108 - (y + 150) * -0.027)} ${y}" stroke="${Pd}" stroke-width="6"/>`).join('');
+    g += [-80, -40, 0, 40, 80].map((k) => `<path d="M ${k - 14} -480 l 14 -24 l 14 24" fill="none" stroke="${Pd}" stroke-width="5"/>`).join('');
+    g += `<path d="M -90 -150 Q -60 -260 -86 -420 M 70 -150 Q 50 -230 80 -330" stroke="#3A2E28" stroke-width="22" fill="none" opacity="0.18" stroke-linecap="round"/>`;
+    // o disco com os dois chifres, em relevo; a luz do fogo acende a gravura
+    const k = clamp(brilho), cor = k > 0.05 ? '#FF9A4A' : Pd;
+    if (k > 0.02) g += `<circle cx="0" cy="-790" r="${f1(150 + 60 * k)}" fill="url(#jzGlow)" opacity="${r3(0.85 * k)}"/>`;
+    g += `<path d="M -66 -800 C -120 -830 -120 -900 -84 -930 C -96 -880 -80 -848 -40 -826 Z M 66 -800 C 120 -830 120 -900 84 -930 C 96 -880 80 -848 40 -826 Z" fill="#A89888" stroke="${cor}" stroke-width="5"/>`;
+    g += `<circle cx="0" cy="-790" r="52" fill="#A89888" stroke="${cor}" stroke-width="6"/><circle cx="0" cy="-790" r="30" fill="none" stroke="${cor}" stroke-width="4"/>`;
+    if (k > 0.05) g += `<circle cx="0" cy="-790" r="52" fill="#FFB86A" opacity="${r3(0.45 * k)}"/>`;
     return G(x, base, s, g);
   }
   function scBaal(t) {
@@ -548,11 +547,11 @@ const BLOCO_1 = (() => {
     s += cortina(-120, -420, 220, 1240, t, '#7A2A2A') + cortina(1860, -420, 220, 1240, t + 1, '#7A2A2A', -1);
     s += rect(-560, 800, 3040, 760, '#2E1A18') + `<line x1="-560" y1="800" x2="2480" y2="800" ${stk(6)}/>`;
     for (let i = -6; i <= 8; i++) s += `<line x1="${1000 + i * 180}" y1="800" x2="${1000 + i * 520}" y2="1480" stroke="#1E100E" stroke-width="4" opacity="0.6"/>`;
-    // braseiros dos dois lados da estátua
+    // braseiros dos dois lados da coluna
     [[760, 820], [1540, 820]].forEach(([x, y], k) => { s += `<path d="M ${x - 60} ${y - 120} L ${x + 60} ${y - 120} L ${x + 30} ${y - 60} L ${x - 30} ${y - 60} Z" fill="url(#jzBronze)" ${stk(5)}/><rect x="${x - 10}" y="${y - 62}" width="20" height="62" fill="url(#jzBronze)" ${stk(4)}/>` + flames(x, y - 120, 0.55, t, k + 3); });
     const olhos = E.out(prog(t, tB - 0.1, tB + 0.25));
     s += `<circle cx="1150" cy="300" r="900" fill="url(#jzGlow)" opacity="${r3(0.25 + 0.2 * olhos)}"/>`;
-    s += estatuaBaal(1150, 790, 0.86, t, olhos);
+    s += colunaBaal(1150, 790, 0.86, t, olhos);
     s += `<ellipse cx="1150" cy="330" rx="330" ry="520" fill="url(#jzGlow)" opacity="${r3(0.22 + 0.25 * olhos)}"/>`;
     // o altar com fogo e fumaça
     s += `<rect x="1000" y="700" width="300" height="130" fill="#6E5E52" ${stk(7)}/><rect x="980" y="684" width="340" height="30" rx="6" fill="#7E6E60" ${stk(6)}/>` + smoke(1150, 680, t, 7, 5, 0.6, '#5A4A48') + flames(1150, 690, 1.0, t, 7);
@@ -620,7 +619,7 @@ const BLOCO_1 = (() => {
     { a: at(6), b: at(7), f: scJezabel, ref: null, cut: true, dark: true },
     { a: at(7), b: T78, f: scSidom, ref: '1 Reis 16:31', cut: true },
     { a: T78, b: at(8), f: scCasamento, ref: null, cut: true },
-    { a: at(8), b: at(9), f: scBaal, ref: null, cut: true, dark: true },
+    { a: at(8), b: at(9), f: scBaal, ref: '1 Reis 16:32', cut: true, dark: true },
     { a: at(9), b: T9, f: scCochicho, ref: '1 Reis 21:25', cut: true, dark: true },
     { a: T9, b: LIMITES[1], f: scEmpurra, ref: null, cut: true, dark: true },
   ];
