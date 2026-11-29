@@ -681,7 +681,9 @@ const BLOCO_6 = (() => {
   function scEntra(t) {
     const T0 = K.entra, anda = prog(t, T0 + 0.05, T0 + 0.75), senta = E.inOut(prog(t, T0 + 0.72, K.come - 0.02));
     const jx = lerp(1780, 960, E.inOut(anda));
-    const s = salaoJeu(t, { jx, sentado: senta, jeu: { walk: anda > 0 && anda < 1 ? t * 9 : null, cloakWind: anda < 1 ? 0.3 : 0.05, face: { look: [anda < 1 ? -0.8 : 0, 0.3], brow: [[0.5, 0], [0.5, 0]], curve: -0.1, lid: 0.2, blink: piscar(t, 0.5) } } });
+    const poe = E.inOut(prog(t, T0 + 0.75, K.come)), my = naMesa(senta);
+    const s = salaoJeu(t, { jx, sentado: senta, bracosAtras: poe < 0.3, jeu: { walk: anda > 0 && anda < 1 ? t * 9 : null, cloakWind: anda < 1 ? 0.3 : 0.05, face: { look: [anda < 1 ? -0.8 : 0, 0.3], brow: [[0.5, 0], [0.5, 0]], curve: -0.1, lid: 0.2, blink: piscar(t, 0.5) },
+      armL: poe > 0 ? { to: [lerp(-108, -150, poe), lerp(-128, my, poe)], hand: 'mitt' } : null, armR: poe > 0 ? { to: [lerp(108, 150, poe), lerp(-128, my, poe)], hand: 'mitt' } : null } });
     return out(camF(s, 960, 560, lerp(1.0, 1.06, prog(t, T0, K.come)), 960, 540), { vig: 1 });
   }
   function scCome(t) {

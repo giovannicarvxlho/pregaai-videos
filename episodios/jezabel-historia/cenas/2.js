@@ -68,7 +68,7 @@ const BLOCO_2 = (() => {
   // coluna de fogo do céu: de y0 a y1, largura w no pé, intensidade k
   function colunaFogo(cx, y0, y1, w, t, k = 1) {
     if (k <= 0.01 || y1 <= y0 + 10) return '';
-    let s = OP(0.55 * k, `<rect x="${f1(cx - w * 1.5)}" y="${f1(y0)}" width="${f1(w * 3)}" height="${f1(y1 - y0)}" fill="url(#b2Col)" filter="url(#jzBlur16)"/>`);
+    let s = OP(0.55 * k, `<rect x="${f1(cx - w * 1.5)}" y="${f1(y0)}" width="${f1(w * 3)}" height="${f1(y1 - y0)}" fill="url(#b2Col)"/>`);
     const borda = (side, ww, amp, sp) => { const a = []; for (let y = y0; y <= y1 + 1; y += 26) { const u = (y - y0) / Math.max(1, y1 - y0), half = (ww * (0.6 + 0.4 * u)) / 2; a.push([cx + side * (half + amp * Math.sin(y * 0.017 + t * sp) + amp * 0.5 * Math.sin(y * 0.047 - t * sp * 1.6 + side)), y]); } return a; };
     const poly = (ww, amp, sp) => { const L = borda(-1, ww, amp, sp), R = borda(1, ww, amp, sp).reverse(); return 'M ' + L.concat(R).map(([x, y]) => `${f1(x)} ${f1(y)}`).join(' L ') + ' Z'; };
     s += OP(k, `<path d="${poly(w, 24, 9)}" fill="#FF6A13"/><path d="${poly(w * 0.72, 18, 11)}" fill="#FFB43C"/><path d="${poly(w * 0.44, 12, 13)}" fill="#FFE9A8"/><path d="${poly(w * 0.2, 6, 15)}" fill="#FFFFFF"/>`);
