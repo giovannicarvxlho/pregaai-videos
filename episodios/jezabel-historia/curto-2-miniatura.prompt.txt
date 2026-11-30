@@ -1,0 +1,24 @@
+# Prompt da capa do curto 2 ("O MEDO QUE DERRUBOU ELIAS"), no padrão da miniatura do longo da Jezabel
+# (miniatura-arte.prompt.txt: manual de thumbnail do curso, seção 9; arte 3D de IA, sem texto).
+# Formato 9:16 (capa do TikTok; no Shorts a capa é um quadro do vídeo). Referência: miniatura-arte.jpg, só para o estilo.
+# Conferência na NVI: 1 Reis 18:38 (o fogo), 19:2 (o recado), 19:3 (teve medo e fugiu), 19:4 (a giesta no deserto).
+
+WHAT TO CREATE: A vertical 9:16 cover illustration, with NO text, for a Bible-story video titled "The fear that brought Elijah down" (1 Kings 18-19). Promise: the prophet who had just seen fire fall from heaven was terrified by a single message from Queen Jezebel and fled into the desert.
+
+ROLE OF THE REFERENCE:
+- Image 1 controls only the STYLE: the same high-end stylized 3D animated film look, rich materials, cinematic warm light and saturated colors. It does NOT control the characters or the composition.
+
+COMPOSITION: one continuous full-bleed vertical scene, no split panels. Keep everything important in the middle 3:4 area (top and bottom 12% are cropped in the profile grid).
+- CENTER, large (about 45% of the image height): the prophet Elijah, an adult man with wild curly dark-brown hair and a full beard, tan skin, rough brown camel-hair cloak over a beige tunic. Close-up from the chest up, sitting under a desert broom tree. His face shows FEAR and exhaustion: wide eyes, raised eyebrows, sweat on the forehead, looking back over his shoulder.
+- In his hands, held low: ONE unrolled parchment scroll with a red wax seal (the queen's message).
+- UPPER BACKGROUND, far away and small: on top of a distant mountain, a bright column of fire falling from the sky onto an altar, glowing gold and orange. It is the victory he just left behind.
+- Behind him: thin green branches of the broom tree and warm desert sand under a late-afternoon sky.
+Only these 4 elements: Elijah, the scroll, the distant fire column, the broom tree.
+
+EXACT TEXT: none. No letters, no captions, no numbers, no logos, no watermark, no arrows, no borders, no frames. The scroll shows only faint unreadable lines.
+
+VISUAL STYLE: still from a high-end stylized 3D animated feature film. Adult character with an expressive, slightly exaggerated face; rich materials (skin, cloth, parchment, wax, sand); cinematic lighting. Bright late-afternoon light, warm golden key light, saturated colors, high contrast. A BRIGHT image, not a dark one. Palette: about 55% warm sand and gold, 30% cyan-teal sky, 15% fire orange and wax red accents.
+
+RESTRICTIONS: no blood, no gore, no wounds; no extra people; Jezebel does NOT appear; correct anatomy (face, eyes, hands); nothing essential in the bottom-left corner (view counter in the grid).
+
+QUALITY: sharp focus on Elijah's face and the scroll; coherent dramatic lighting; few large shapes with strong silhouettes, readable when reduced to 10% of its size.
