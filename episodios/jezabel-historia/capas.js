@@ -540,3 +540,18 @@ function opcao4() {
   s += seta(1010, 640, 965, 850, 820, 990, { w: 36, ponta: 100 }) + interrogacaoBrilho(700, 955, 210, -8);
   return fecho(s);
 }
+
+// Capa vertical do curto 1 (Instagram e TikTok; 1080×1920): a arte da miniatura do longo, recortada em pé na rainha e
+// no crânio, com o nome da história no terço de cima (a grade não mostra título). Tudo no miolo 3:4 (y 240 a 1680);
+// canto de baixo à esquerda livre (o contador da grade). Sem referência e sem selo (regra das capas verticais).
+function capaCurto1() {
+  // a arte tem 2752×1536; em pé, de x 520 a ~1460 (a rainha e o crânio), um pouco abaixo do topo, para o nome não cobrir
+  // o rosto dela; em cima, a mesma arte desfocada preenche
+  const k = 1.15, x0 = -520 * k, y0 = 200;
+  let s = `<image href="miniatura-arte.jpg" x="-900" y="-300" width="3400" height="1898" preserveAspectRatio="none" style="filter: blur(24px)" opacity="0.9"/>`;
+  s += `<image href="miniatura-arte.jpg" x="${f1(x0)}" y="${y0}" width="${f1(2752 * k)}" height="${f1(1536 * k)}" preserveAspectRatio="none"/>`;
+  s += `<defs><linearGradient id="cc1t" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0.6"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient></defs><rect x="0" y="${y0}" width="1080" height="90" fill="url(#cc1t)" opacity="0.5"/>`;
+  s += `<defs><linearGradient id="cc1g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B1020" stop-opacity="0.82"/><stop offset="0.3" stop-color="#0B1020" stop-opacity="0.15"/><stop offset="0.75" stop-color="#0B1020" stop-opacity="0"/><stop offset="1" stop-color="#0B1020" stop-opacity="0.55"/></linearGradient></defs><rect width="1080" height="1920" fill="url(#cc1g)"/>`;
+  s += capaTexto([{ t: 'JEZABEL', w: 960, traco: 0.13, fill: 'ouro' }], { x: 540, y: 250, rot: -2, anchor: 'middle' });
+  return s;
+}

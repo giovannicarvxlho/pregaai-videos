@@ -109,6 +109,81 @@
     98,
     99
    ]
+  },
+  {
+   "nome": "jezabel-historia-curto-1-ig",
+   "layout": "foco",
+   "titulo": "A história de *Jezabel*",
+   "gancho": "NÃO SOBROU O QUE *ENTERRAR*",
+   "cta": true,
+   "cartao": 4,
+   "refs": [
+    "1 Reis 21",
+    "2 Reis 9"
+   ],
+   "frases": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    6,
+    43,
+    50,
+    52,
+    84,
+    85,
+    89,
+    94,
+    96,
+    100,
+    101,
+    102
+   ],
+   "folga": 0.2,
+   "foco": {
+    "padrao": {
+     "cx": 960
+    },
+    "cena": {
+     "0": {
+      "cx": 1616,
+      "cy": 560,
+      "z": 1.12,
+      "ate": {
+       "cx": 1440,
+       "cy": 540,
+       "z": 1
+      }
+     },
+     "1": {
+      "cx": 820,
+      "ate": {
+       "cx": 1180
+      }
+     },
+     "79": {
+      "cx": 700
+     },
+     "80": {
+      "cx": 870
+     },
+     "99": {
+      "cx": 900
+     },
+     "184": {
+      "cx": 960,
+      "z": 1,
+      "empurra": 0
+     },
+     "185": {
+      "cx": 960,
+      "z": 1,
+      "empurra": 0
+     }
+    }
+   }
   }
- ]
+ ],
+ "cartao_inicio": 486.0
 }

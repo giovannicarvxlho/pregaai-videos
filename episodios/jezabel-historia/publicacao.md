@@ -108,6 +108,46 @@ Vídeo novo: a história de Jezabel, contada pelo lado de Nabote, o homem que s�
 Você conhecia a história de Nabote? 👇
 ```
 
+### Shorts
+
+#### Curto 1 (canal de aquisição para o longo): `youtube/curto-01.mp4`
+
+Recorte vertical do longo (1:08), aprovado pelo Giovanni em 29/11/2026: o mesmo gancho do longo, o crime de Jezabel em três frases, a queda, o enterro e "Deus viu"; no fim, a ponte para o vídeo completo (a miniatura dele na tela) e a chamada do app, com o banner do app aos 30 s e o cartão final. O curto não conta por que só sobrou o crânio, os pés e as mãos: isso fica para o longo.
+
+**Quando postar:** um dia depois do longo, às 18:00 (o horário dos Shorts na grade), para o "vídeo relacionado" já poder apontar para o longo; curto e longo em horários diferentes (aula de Shorts do curso).
+
+**Título** (recomendação; a decisão é do Giovanni)
+```
+O selo de Jezabel que MATOU um inocente
+```
+Alternativa, igual ao longo: `O pecado que DESTRUIU Jezabel`.
+
+**Descrição**
+```
+Uns homens foram enterrar uma rainha e só acharam o crânio, os pés e as mãos.
+
+Histórias bíblicas em pouco mais de 1 minuto: Jezabel escreveu cartas em nome do rei Acabe, com o selo dele, e Nabote, um homem que só tinha dito não, foi apedrejado. Por mais de dez anos, pareceu que ninguém tinha visto.
+
+O que sobrou dela já tinha sido anunciado por um profeta. A história completa está no vídeo relacionado, aqui no canal.
+
+📖 Base bíblica: 1 Reis 21; 2 Reis 9:30-37
+
+Você conhecia a história de Nabote? 👇
+
+#históriasbíblicas #shorts #fé #bíblia #jezabel
+
+Google Play e o logotipo do Google Play são marcas da Google LLC.
+```
+
+**Configurações:** "Vídeo relacionado": o longo "O pecado que DESTRUIU Jezabel" (é o link clicável que leva ao longo; link na descrição de Short não é clicável). Capa: no app, o quadro de ~0:01 (os dois homens e "NÃO SOBROU O QUE ENTERRAR"). Categoria Educação; "Conteúdo para crianças": Não; "Conteúdo alterado ou sintético": Sim (voz sintética). Não acrescente música do app: o vídeo já tem trilha e efeitos.
+
+**Comentário fixado**
+```
+📺 A história completa está no vídeo relacionado, aqui em cima.
+
+📱 O PregaAI monta um plano de leitura da Bíblia feito pra você. Na Google Play: procure PregaAI. No iPhone: app.pregaai.com
+```
+
 ## TikTok
 
 **Quando postar**
@@ -171,6 +211,30 @@ Google Play e o logotipo do Google Play são marcas da Google LLC.
 
 **Capa:** `tiktok/longo-capa.jpg` (sobe como capa personalizada antes de publicar; não dá para trocar depois). **Configurações:** "Informação de IA" ligado (a narração tem voz realista); "Compartilhar no feed" ligado; link da bio: `pregaai.com/?utm_source=instagram&utm_medium=bio`. A narração diz "o link tá na descrição": no Instagram, o link fica na bio.
 
+### Curto 1: `instagram/curto-01.mp4`
+
+**Quando postar:** um dia depois do longo, às 12:00 (o horário do Instagram na grade). Reel de 1:08, dentro dos 3 min.
+
+**Legenda**
+```
+A história de Jezabel: uns homens foram enterrar uma rainha e só acharam o crânio, os pés e as mãos.
+
+Ela escreveu cartas em nome do rei Acabe, com o selo dele, e Nabote, um homem que só tinha dito não, foi apedrejado. Por mais de dez anos, pareceu que ninguém tinha visto.
+
+📖 1 Reis 21; 2 Reis 9:30-37
+
+Você conhecia a história de Nabote? 👇
+
+📺 A história completa está no nosso canal do YouTube: PregaAI.
+📱 Plano de leitura da Bíblia feito pra você: link na bio.
+
+#históriasbíblicas #jezabel #bíblia #fé
+
+Google Play e o logotipo do Google Play são marcas da Google LLC.
+```
+
+**Capa:** `instagram/curto-01-capa.jpg` (a arte da miniatura do longo, em pé, com "JEZABEL"; sobe como capa personalizada antes de publicar e não dá para trocar depois). **Configurações:** "Informação de IA" ligado (a narração tem voz realista); "Compartilhar no feed" ligado; sem música do app. Link da bio: `pregaai.com/?utm_source=instagram&utm_medium=bio`. A narração diz "tá no vídeo completo, aqui no canal": no Instagram, a legenda aponta para o YouTube.
+
 ## Conferência na NVI
 
 | Trecho da publicação | Fonte |
@@ -192,4 +256,6 @@ Google Play e o logotipo do Google Play são marcas da Google LLC.
 | O enterro e a palavra de Elias | 2 Reis 9:34-36 |
 | Os cães lamberam o sangue de Acabe (resposta 2) | 1 Reis 22:38 |
 | Elias matou os profetas de Baal no riacho de Quisom (resposta 3) | 1 Reis 18:40 |
+| Curto 1: cartas em nome de Acabe com o selo do rei; Nabote apedrejado depois de dizer não | 1 Reis 21:3, 8, 13 |
+| Curto 1: o que sobrou dela, anunciado por um profeta | 1 Reis 21:23; 2 Reis 9:35-36 |
 | A sentença dos cães no caso de Nabote; Jeú cita o sangue dos profetas e a idolatria (título e resposta 5) | 1 Reis 21:23; 2 Reis 9:7, 22 |

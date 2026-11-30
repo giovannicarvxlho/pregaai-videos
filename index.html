@@ -254,7 +254,7 @@ function chromeHTML(t, list) {
     if (p > 0) h += `<div class="ref" style="opacity:${f1(p * 100) / 100}">${esc(r[1])}</div>`;
   }
   h += captionHTML(t);
-  return { html: h, dark: typeof cur.dark === 'function' ? cur.dark(t) : !!cur.dark };
+  return { html: h, dark: typeof cur.dark === 'function' ? cur.dark(t) : !!cur.dark, semCta: !!cur.semCta };
 }
 
 // Layout foco: a janela da cena (em unidades da cena 1920×1080) que enche a tela 1080×1920 no tempo t.
@@ -307,7 +307,8 @@ window.renderFrame = (t, tv = t) => {
   const ctaCiclo = typeof CTA_CICLO !== 'undefined' && CTA_CICLO;
   // CTA_ADIA (data.js) vale só para o vídeo inteiro, sem corte (no corte, o tempo do vídeo não é o da narração)
   const adia = typeof CTA_ADIA !== 'undefined' && Math.abs(t - tv) < 1e-3 ? CTA_ADIA : null;
-  const cta = (CTA || ctaFixo || ctaCiclo) && !ch.end ? ctaFase(tv, { adia }) : null;
+  // cena com semCta: true (a cena que já mostra o app, no fim de um curto) não leva o banner por cima
+  const cta = (CTA || ctaFixo || ctaCiclo) && !ch.end && !ch.semCta ? ctaFase(tv, { adia }) : null;
   const gop = ganchoOp(tv);
   const tituloOp = f1((cta ? 1 - cta.titulo : 1) * (1 - Math.min(1, gop * 2)) * 100) / 100;
   const gancho = gop > 0 ? `<div class="gancho" style="opacity:${f1(gop * 100) / 100}"><div>${esc(GANCHO_TXT).replace(/\*(.+?)\*/g, '<span>$1</span>')}</div></div>` : '';
@@ -318,6 +319,8 @@ window.renderFrame = (t, tv = t) => {
 window.ready = (async () => {
   const fams = ['500 40px Geist', '600 40px Geist', '700 40px Geist', '800 40px Geist', '600 40px Lora', 'italic 500 40px Lora', '40px "Gasoek One"', '500 40px "Geist Mono"', '600 40px "Geist Mono"'];
   await Promise.all(fams.map((f) => document.fonts.load(f)));
+  // imagens que as cenas usam (const PRELOAD = [...] no scenes.js): carregadas antes do 1º quadro
+  if (typeof PRELOAD !== 'undefined') await Promise.all(PRELOAD.map((src) => { const im = new Image(); im.src = src; return im.decode().catch(() => {}); }));
   await document.fonts.ready;
   return true;
 })();

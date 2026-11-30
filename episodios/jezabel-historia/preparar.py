@@ -21,6 +21,10 @@ PAUSAS = {
     89: 0.6,   # só acharam o crânio, os pés e as mãos
     96: 0.9,   # "Deus viu.", antes da chamada para o vídeo de Acabe
 }
+# A parte 09 (frases 100 a 102) é só do curto 1: a ponte para o longo e o app (aprovadas pelo Giovanni em 2026-11-29).
+# Ela entra 9 s depois da última fala do longo, 3 s depois do fim do cartão final dele: o build.sh e o som.py param no
+# DURATION, então o longo não muda. O curto pega essas frases pelo corte.json.
+FIM_LONGO = 99
 
 subprocess.run([sys.executable, os.path.join(RAIZ, 'tools', 'juntar.py'), AQUI], check=True)
 if os.path.exists(os.path.join(AQUI, 'data.js')):
@@ -31,7 +35,12 @@ dj = os.path.join(AQUI, 'data.js')
 src = open(dj, encoding='utf-8').read()
 linhas = src.split('\n')
 segs = [i for i, l in enumerate(linhas) if l.strip().startswith('[') and "'" in l]
-fins = {k: float(re.match(r'\s*\[([\d.]+),\s*([\d.]+)', linhas[segs[k]]).group(2)) for k in PAUSAS}
+tem_curto = len(segs) > FIM_LONGO + 1
+ini_de = lambda k: float(re.match(r'\s*\[([\d.]+)', linhas[segs[k]]).group(1))
+fim_de = lambda k: float(re.match(r'\s*\[([\d.]+),\s*([\d.]+)', linhas[segs[k]]).group(2))
+if tem_curto:
+    PAUSAS[FIM_LONGO] = round(fim_de(FIM_LONGO) + 9.0 - ini_de(FIM_LONGO + 1), 2)
+fins = {k: fim_de(k) for k in PAUSAS}
 # corte no meio do silêncio entre a frase e a seguinte
 cortes = []
 for k, p in sorted(PAUSAS.items()):
@@ -69,13 +78,20 @@ for l in linhas:
 src = '\n'.join(out)
 src = src.replace('// Narração da ElevenLabs.', '// Narração da ElevenLabs, com pausas inseridas pelo preparar.py (' +
                   ', '.join(f'{p:.1f} s depois da frase {k}'.replace('.', ',', 1) for k, p in sorted(PAUSAS.items())) + ').', 1)
+if tem_curto:
+    # AUDIO_END é o fim da fala do longo, não o da parte 09
+    src = re.sub(r'const AUDIO_END = [\d.]+;', f'const AUDIO_END = {desloca(fim_de(FIM_LONGO)):.2f}; // fim da fala do longo (frase {FIM_LONGO}); as frases {FIM_LONGO + 1} em diante são só do curto 1', src, count=1)
+    src += f"\n// Fim da fala do curto 1 (frases {FIM_LONGO + 1} a {len(segs) - 1}, depois do fim do longo; preparar.py).\nconst CURTO_FIM = {desloca(fim_de(len(segs) - 1)):.2f};\n"
 # cartão final: ~5,7 s depois da fala (referência dos curtos e do nascimento)
 src = re.sub(r'const DURATION = [\d.]+;.*', lambda m: f'const DURATION = {desloca(0) + float(re.search(r"AUDIO_END = ([\d.]+)", src).group(1)) + 6.0:.2f}; // fala + cartão final', src)
 
 # boca: energia da voz (150 a 3800 Hz) a cada 1/30 s, de 0 a 9
 m = 1 << (len(y) - 1).bit_length(); Y = np.fft.rfft(y, m); fr = np.fft.rfftfreq(m, 1 / SR)
 z = np.fft.irfft(Y * ((fr > 150) & (fr < 3800)), m)[:len(y)]; h = SR // 30
-e = np.sqrt((z[:len(z) // h * h] ** 2).reshape(-1, h).mean(1)); e = np.clip((e / np.percentile(e[e > 0], 96) - 0.10) / 0.75, 0, 1)
+e = np.sqrt((z[:len(z) // h * h] ** 2).reshape(-1, h).mean(1))
+# a escala da boca sai só da fala do longo, para a parte 09 do curto não mudar a boca do longo
+ref = e[:int(float(re.search(r"const DURATION = ([\d.]+)", src).group(1)) * 30)] if tem_curto else e
+e = np.clip((e / np.percentile(ref[ref > 0], 96) - 0.10) / 0.75, 0, 1)
 src += "\n// Este episódio usa o boneco articulado e as peças do boneco-lib.js.\nconst BONECO = true;\n"
 src += "\n// Banner do app a cada 30 s (lib.js, ctaBanner), também no vídeo inteiro.\nconst CTA_CICLO = true;\n"
 # ciclos do banner empurrados para fora dos picos (o título, a flecha, a queda, o "Deus viu"); o de 270 s vai para cima
