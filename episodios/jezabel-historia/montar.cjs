@@ -26,6 +26,7 @@ if (k == null) {
   let s = cab + ler('comum.js') + '\n';
   for (let i = 1; i <= N; i++) s += `\n// ====================================================================== bloco ${i}\n` + (existe(i) ? ler(`${i}.js`) : espera(i)) + '\n';
   if (existe('curto')) s += '\n' + ler('curto.js') + '\n';   // as frases do curto 1, depois do fim do longo
+  if (existe('vertical2')) s += '\n' + ler('vertical2.js') + '\n'; // as cenas verticais do curto 2
   if (existe('curto2')) s += '\n' + ler('curto2.js') + '\n'; // as frases do curto 2, depois do curto 1
   s += `\n// ====================================================================== linha do tempo
 const scFim = (t) => endCard(t, AUDIO_END + 0.2, ['1 Reis 16 a 22', '2 Reis 9']);

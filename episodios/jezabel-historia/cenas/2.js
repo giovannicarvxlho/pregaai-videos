@@ -922,5 +922,7 @@ const BLOCO_2 = (() => {
     [T.aca, 'passos_b', 0.4],
     [T.enr + 0.25, 'pergaminho', 0.6], [wt(24, 'Elias') - 0.05, 'pergaminho', 0.35], [wt(24, 'Com') - 0.3, 'corrida', 0.55],
   ];
-  return { cenas, som };
+  // peças deste bloco, para as cenas verticais do curto 2 (cenas/vertical2.js)
+  const pecas = { V, mix, lerp2, glow, SIL, blur, clarao, escuro, DEFS2, O, carmelo, altarSenhor, altarBaal, MD, fileiraP, ajoelha, colunaFogo, fogueira, centelhas, fumaca, corvo, povoLonge, oliveira, cajadoP };
+  return { cenas, som, pecas };
 })();

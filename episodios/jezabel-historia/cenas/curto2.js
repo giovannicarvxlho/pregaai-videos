@@ -60,6 +60,9 @@ const BLOCO_CURTO2 = (() => {
       cenas.push({ a, b, f, ref: cenas.length && cenas[cenas.length - 1].ref === ref ? null : ref, dark: true, cut: true });
     }
   }
+  // desde 2026-11-30 (pedido do Giovanni), as frases 0 a 21 usam as cenas desenhadas para a vertical (cenas/vertical2.js);
+  // os trechos do longo acima ficam só como reserva e para o mapa do som antigo
+  if (typeof BLOCO_V2 !== 'undefined' && BLOCO_V2.cenas.length) { cenas.length = 0; cenas.push(...BLOCO_V2.cenas); }
   // 22 "Tá no vídeo completo, aqui no perfil." (a mesma cena do curto 1) e 23, a chamada do app, já na tela final
   const [, cCompleto] = BLOCO_CURTO.cenas;
   const a22 = ini(22), a23 = ini(23);
@@ -69,5 +72,6 @@ const BLOCO_CURTO2 = (() => {
     cenas,
     fim: { a: CURTO2_FIM + 0.2, b: CURTO2_FIM + 9, f: (t) => cartaoPlano(t, a23), ref: null, end: true, cut: true },
     mapaTempo: MAPA_TEMPO,
+    som: typeof BLOCO_V2 !== 'undefined' ? BLOCO_V2.som : [],
   };
 })();

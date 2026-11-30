@@ -59,15 +59,12 @@ SFX = np.zeros((N, 2))
 # mapa das cenas (BLOCO_CURTO2.mapaTempo, gravado em out/<nome>-mapa.json). O fogo fica 50% mais baixo que no longo
 # e a música 15% (pedido do Giovanni em 2026-11-30).
 FOGO_FAM = {'fogo_cai', 'fogo', 'trovao', 'ceu_abre', 'riser', 'brasas'}
-T = json.load(open(os.path.join(AQUI, 'som.json'))); cues = T['SOM']
-MAPA_T = json.load(open(os.path.join(OUT, NOME.replace('-ig', '') + '-mapa.json')))
+# desde as cenas verticais (cenas/vertical2.js), os efeitos vêm da lista som do próprio curto, já no tempo dele
+# (out/<nome>-mapa.json, gravado pelo mapa.cjs a partir de BLOCO_CURTO2.som)
+MAPA = json.load(open(os.path.join(OUT, NOME.replace('-ig', '') + '-mapa.json')))
+cues = MAPA['som'] if isinstance(MAPA, dict) else []
 def leva(ts):
-    """instante do longo -> instantes no curto (um trecho do longo pode aparecer em mais de uma frase)"""
-    out = []
-    for pts in MAPA_T:
-        for (t0, s0), (t1, s1) in zip(pts, pts[1:]):
-            if s0 <= ts < s1: out.append(t0 + (ts - s0) * (t1 - t0) / (s1 - s0) - A)
-    return out
+    return [ts - A]
 def arq_som(nome):
     for d in (os.path.join(AQUI, 'sons'), os.path.join(RAIZ, 'assets', 'sons'), os.path.join(RAIZ, 'episodios', 'jezabel-detalhe', 'sons')):
         c = os.path.join(d, nome + '.mp3')

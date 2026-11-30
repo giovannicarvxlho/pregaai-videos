@@ -831,5 +831,7 @@ const BLOCO_3 = (() => {
     [T.b40 + 0.36, 'baque', 0.4], [T.b40 + 0.38, 'pano', 0.4], [wt(40, 'virou') - 0.02, 'pano', 0.35],
     [wt(40, 'não') + 0.02, 'taca', 0.5],
   ];
-  return { cenas, som };
+  // peças deste bloco, para as cenas verticais do curto 2 (cenas/vertical2.js)
+  const pecas = { olha, tela, mix, gradV, luzLado, escuro, brilho, borra, giraPt, local, estrela, sentado, deita, giesta, paoBrasas, crepusculo, fundoNoite, ceuDia, areia, elDeitado, noiteDeserto, maoAnel, ELM, ELD, ELX, ELY, AURORA, DIA, TARDE };
+  return { cenas, som, pecas };
 })();
