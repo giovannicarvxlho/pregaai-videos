@@ -5,7 +5,6 @@
    "nome": "jezabel-historia-vertical",
    "layout": "vertical",
    "titulo": "A história de *Jezabel*",
-   "gancho": "NÃO SOBROU O QUE *ENTERRAR*",
    "cta": true,
    "frases": [
     0,
@@ -114,7 +113,6 @@
    "nome": "jezabel-historia-curto-1-ig",
    "layout": "foco",
    "titulo": "A história de *Jezabel*",
-   "gancho": "NÃO SOBROU O QUE *ENTERRAR*",
    "cta": false,
    "cartao": 4,
    "refs": [
@@ -187,7 +185,6 @@
   {
    "nome": "jezabel-historia-curto-2-ig",
    "layout": "foco",
-   "gancho": "O PEDIDO DEPOIS DO *FOGO*",
    "cta": false,
    "cartao": 4,
    "refs": [

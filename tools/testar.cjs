@@ -93,8 +93,8 @@ function cortes(ep) {
     if (ruins.length) { falha(ep, `corte ${nome}: frases que não existem no SEGS (${SEGS.length} frases): ${ruins.join(', ')}`); continue; }
     if (s.layout && !['vertical', 'cheia', 'foco'].includes(s.layout)) falha(ep, `corte ${nome}: layout "${s.layout}" desconhecido`);
     if (s.layout && s.layout !== 'foco' && !s.titulo) falha(ep, `corte ${nome}: curto sem título`);
-    // layout foco (12/11/2026): todo curto leva o texto do gancho no 1º quadro, e o enquadramento só cita cenas e frases que existem
-    if (s.layout === 'foco' && !s.gancho) falha(ep, `corte ${nome}: curto sem "gancho" (o texto do 1º quadro é obrigatório desde 12/11/2026)`);
+    // layout foco: o enquadramento só cita cenas e frases que existem. Desde 30/11/2026 (Giovanni: "não quero nada escrito
+    // acima NUNCA") o texto do gancho no alto não é mais desenhado (index.html, ganchoOp); o campo gancho dos episódios antigos é ignorado
     if (s.layout === 'foco' && !(s.cartao > 0) && !SEM_CARTAO.has(ep)) falha(ep, `corte ${nome}: curto sem "cartao" (todo curto termina com o cartão final do app desde 24/11/2026; 5 s bastam)`);
     if (s.foco) {
       const nCenas = NCENAS[cfg.fonte]; // contado no desenho das cenas, que roda antes

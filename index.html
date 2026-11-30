@@ -279,7 +279,9 @@ function janelaFoco(t, cur, iCena) {
 }
 const GANCHO_TXT = GANCHO_URL || (typeof GANCHO === 'string' ? GANCHO : '');
 // O gancho fica do quadro 0 até 3 s do vídeo final e some em 0,4 s. Só no vertical (recorte ou curto nativo).
-const ganchoOp = (tv) => (GANCHO_TXT && (RECORTE || !WIDE) ? 1 - prog(tv, 2.6, 3.0) : 0);
+// Desde 30/11/2026 nada é escrito no alto do vídeo (Giovanni: "não quero nada escrito acima NUNCA"): o texto do gancho
+// no 1º quadro (regra de 12/11) não é mais desenhado, nem nos episódios antigos que ainda têm o campo.
+const ganchoOp = () => 0;
 
 // t: tempo da narração (as cenas e a legenda); tv: tempo do vídeo final, diferente de t num vídeo cortado.
 window.renderFrame = (t, tv = t) => {
