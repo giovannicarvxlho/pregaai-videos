@@ -37,13 +37,13 @@ JEZABEL: O CRIME QUE DEUS VIU
 ```
 Reserva para a troca depois da primeira semana, se o CTR ficar abaixo da média do canal: `JEZABEL MANDOU MATAR POR UMA VINHA`. Não troque o título nem a miniatura enquanto as impressões estiverem subindo; depois de uma troca, espere de 2 a 3 semanas antes de mexer de novo.
 
-**Miniaturas para o "Testar e comparar"** (2560×1440; refeitas em 30/11/2026 pelo curso inteiro: rosto com emoção forte, uma cor dominante, micro-história, imagem clara, texto mínimo que não repete o título; uma variável por vez)
+**Miniaturas para o "Testar e comparar"** (2560×1440; refeitas em 30/11/2026 no molde das capas do Ei Nerd, o canal do instrutor do curso: a cena à esquerda, um rosto reagindo à direita, 2 palavras grandes, seta vermelha, moldura e selo do canal; uma variável por vez)
 
 | Ordem | Arquivo | O que muda | Cena |
 |---|---|---|---|
-| 1 | `youtube/miniatura-a.jpg` | sem texto, fundo ciano | Jezabel caindo, de olhos arregalados, a coroa voando, e os cães embaixo olhando para ela (2 Reis 9:33; 1 Reis 21:23; o vídeo mostra a queda aos 6:32) |
-| 2 | `youtube/miniatura-b.jpg` | "SEM TÚMULO" no canto (A×B mede o texto) | a mesma |
-| 3 | `youtube/miniatura-c.jpg` | fundo laranja (A×C mede a cor) | a mesma |
+| 1 | `youtube/miniatura-a.jpg` | "SEM TÚMULO", céu laranja | Jezabel na janela, de olhos pintados, os cães embaixo e, à direita, o homem que foi enterrá-la, assustado (2 Reis 9:30, 35; o vídeo abre com ele, aos 0:05) |
+| 2 | `youtube/miniatura-b.jpg` | sem texto (A×B mede o texto) | a mesma |
+| 3 | `youtube/miniatura-c.jpg` | céu ciano (A×C mede a cor) | a mesma |
 
 **Descrição** (a palavra-chave nos primeiros 150 caracteres; corpo de ~230 palavras; capítulos; links do canal; 5 hashtags no fim, as 3 primeiras aparecem acima do título)
 ```

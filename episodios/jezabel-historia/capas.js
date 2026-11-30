@@ -326,9 +326,48 @@ function cenaSusto(o = {}) {
   if (o.texto) s += capaTexto([{ t: o.texto, w: o.w || 640, traco: 0.15, fill: 'ouro' }], { x: 60, y: 54, rot: -3 });
   return s + capaGrao(1920, 1080, 0.12);
 }
-const miniA = () => cenaSusto();
-const miniB = () => cenaSusto({ texto: 'SEM TÚMULO', w: 780 });
-const miniC = () => cenaSusto({ cor: 'laranja' });
+// v5 (o susto na queda) saiu de uso em 30/11: o Giovanni pediu o molde das capas do Ei Nerd.
+
+// ===================================================================================== v6 (2026-11-30): molde Ei Nerd
+// O canal principal do instrutor do curso (24 capas recentes lidas em 30/11): a cena do assunto à esquerda, um rosto
+// reagindo com emoção forte à direita, olhando para a cena; 1 ou 2 palavras grandes embaixo à esquerda (branco e
+// amarelo, contorno preto); seta vermelha no detalhe; moldura com borda amarela, laranja e vermelha; o selo do canal
+// no canto de cima. Aqui: a cena é Jezabel na janela, de olhos pintados, e os cães embaixo (2 Reis 9:30; 1 Reis 21:23);
+// quem reage é o homem que foi enterrá-la, assustado, como no começo do vídeo (2 Reis 9:35; aos 0:05).
+function moldura(W = 1920, H = 1080) {
+  const id = 'md' + (++_capaId), r = 40, m = 14;
+  const rr = `M ${m + r} ${m} H ${W - m - r} A ${r} ${r} 0 0 1 ${W - m} ${m + r} V ${H - m - r} A ${r} ${r} 0 0 1 ${W - m - r} ${H - m} H ${m + r} A ${r} ${r} 0 0 1 ${m} ${H - m - r} V ${m + r} A ${r} ${r} 0 0 1 ${m + r} ${m} Z`;
+  return `<defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE600"/><stop offset="0.5" stop-color="#FF9A00"/><stop offset="1" stop-color="#FF3B00"/></linearGradient></defs>` +
+    `<path d="M -50 -50 H ${W + 50} V ${H + 50} H -50 Z ${rr}" fill="#111111" fill-rule="evenodd"/><path d="${rr}" fill="none" stroke="url(#${id})" stroke-width="26"/>`;
+}
+function seloCanal(x, y) {
+  return `<g transform="translate(${x} ${y})"><rect x="0" y="0" width="300" height="70" rx="16" fill="#FFFFFF" stroke="${CAPA.ink}" stroke-width="6"/>` +
+    `<g transform="translate(16 13) scale(0.22)">${fishGlyph('#2383E2', '#FFFFFF')}</g><g transform="translate(112 21) scale(0.27)">${wordmark('#14213D')}</g></g>`;
+}
+function cenaEiNerd(o = {}) {
+  const INK = CAPA.ink, ciano = o.ceu === 'ciano', WX = 560, WR = 250, WT = 56, WB = 600, id = 'en' + (++_capaId);
+  let s = capaFundo(ciano ? [[0, '#0FA4F0'], [1, '#8FE3FF']] : [[0, '#FF6A1A'], [0.55, '#FFA03A'], [1, '#FFD98A']]);
+  // o palácio: o muro à esquerda, com a janela alta
+  s += `<defs><clipPath id="${id}m"><rect x="-100" y="-100" width="1230" height="1300"/></clipPath></defs><g clip-path="url(#${id}m)">${muro(-100, -100, 1130, 1300, ciano ? { base: '#F2D6A8', line: '#C9A273' } : { base: '#EDBE84', line: '#BE8A52' }, 31, 96)}</g>`;
+  s += `<defs><linearGradient id="${id}l" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3A1A08" stop-opacity="0.35"/><stop offset="0.6" stop-color="#3A1A08" stop-opacity="0"/><stop offset="1" stop-color="#FFB45C" stop-opacity="0.25"/></linearGradient></defs><rect x="-100" y="-100" width="1230" height="1300" fill="url(#${id}l)"/>` + capaLuz(WX, 330, 520, '#FFD27A', 0.35);
+  s += `<rect x="1100" y="-100" width="30" height="1300" fill="#000" opacity="0.14"/><line x1="1130" y1="-100" x2="1130" y2="1300" stroke="${INK}" stroke-width="10"/>`;
+  s += `<path d="${arcoJ(WX, WR + 34, WT - 26, WB)}" fill="#FFF0D2" stroke="${INK}" stroke-width="10" stroke-linejoin="round"/>`;
+  s += `<defs><radialGradient id="${id}q" cx="50%" cy="45%" r="65%"><stop offset="0" stop-color="#9A4A3A"/><stop offset="1" stop-color="#2A0C14"/></radialGradient><clipPath id="${id}c"><path d="${arcoJ(WX, WR, WT, WB)}"/></clipPath></defs>`;
+  s += `<g clip-path="url(#${id}c)"><rect x="${WX - WR}" y="${WT}" width="${2 * WR}" height="${WB - WT}" fill="url(#${id}q)"/><g transform="translate(${WX - 6} 350) scale(0.64) rotate(-3)">${rainhaRetrato({ olhar: [0.6, 0.7], luz: '#FFE0A0', quente: '#FFC26A' })}</g></g>`;
+  s += `<path d="${arcoJ(WX, WR, WT, WB)}" fill="none" stroke="${INK}" stroke-width="10" stroke-linejoin="round"/><rect x="${WX - WR - 44}" y="${WB - 8}" width="${2 * WR + 88}" height="40" rx="10" fill="#FFF0D2" stroke="${INK}" stroke-width="9"/>`;
+  // os cães, embaixo da janela, olhando para ela
+  s += caoInteiro(1010, 1036, 0.6, { flip: true, pelo: '#5E4E44', claro: '#8A7462' }) + caoInteiro(800, 1040, 0.72, { flip: true });
+  // a seta vermelha nos cães
+  s += `<g filter="drop-shadow(0 6px 6px rgba(0,0,0,0.35))"><path d="M 1090 470 C 1090 540 1060 590 1010 620" fill="none" stroke="#FFFFFF" stroke-width="40" stroke-linecap="round"/><path d="M 1090 470 C 1090 540 1060 590 1010 620" fill="none" stroke="#E5191E" stroke-width="24" stroke-linecap="round"/>` +
+    `<path d="M 962 648 L 1044 576 L 1058 668 Z" fill="#E5191E" stroke="#FFFFFF" stroke-width="10" stroke-linejoin="round"/></g>`;
+  // quem reage: o homem que foi enterrá-la, assustado, olhando para a janela
+  s += retrato({ x: 1580, y: 560, s: 1.18, skin: '#B98256', hair: '#2F2622', cover: '#EFE6DA', robe: '#D9CEC0', mood: 'espanto', look: [-1, -0.35], lado: 1, luz: '#FFE7B0', suor: true });
+  if (o.texto !== false) s += capaTexto([{ t: 'SEM', w: 330, traco: 0.16, fill: '#FFFFFF' }, { t: 'TÚMULO', w: 560, traco: 0.16, fill: 'ouro' }], { x: 64, y: 700, rot: -3, gap: 0.04 });
+  return s + capaGrao(1920, 1080, 0.1) + moldura() + seloCanal(46, 40);
+}
+const miniA = () => cenaEiNerd();
+const miniB = () => cenaEiNerd({ texto: false });
+const miniC = () => cenaEiNerd({ ceu: 'ciano' });
 // Capa vertical (TikTok e Instagram; 1080×1920): o nome no terço de cima (a grade não mostra título), o box embaixo
 // dele, a rainha no meio e os cães subindo dos lados. Tudo no miolo 3:4 (y 240 a 1680); canto de baixo à esquerda livre.
 function capaVertical() {
