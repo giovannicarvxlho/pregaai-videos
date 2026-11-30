@@ -233,10 +233,60 @@ function cenaCoroa(o = {}) {
   if (o.texto) s += capaTexto([{ t: o.texto, w: o.w || 980, traco: 0.12, fill: 'ouro' }], { x: 66, y: 40, rot: -2 });
   return s + capaGrao(1920, 1080, 0.2);
 }
-// A×B mede o texto (o nome contra a frase); A×C mede a cor (azul, que a busca não usa, contra o âmbar do nicho).
-const miniA = () => cenaCoroa({ texto: 'JEZABEL' });
-const miniB = () => cenaCoroa({ texto: 'SEM TÚMULO', w: 1040 });
-const miniC = () => cenaCoroa({ texto: 'JEZABEL', luz: 'tocha' });
+// v3 (coroa caída) saiu de uso em 30/11: escura, com o nome gigante repetindo o título e um objeto parado. O Giovanni
+// apontou que fugia do curso. cenaCoroa fica aqui só para refazer a comparação.
+
+// ===================================================================================== v4 (2026-11-30): pelo curso
+// Checklist da aula 01 do módulo 06 (MARK1, projetos/pregaai-pesquisa/seo-publicacao/material.md, seção 1.8):
+// 1. cor: imagem clara; céu ciano (a busca é toda âmbar e escura), destaque quente na pele e no ouro;
+// 2. cena: 2 a 4 elementos com algo acontecendo: ela pinta os olhos na janela (2 Reis 9:30), os cães embaixo olham para ela;
+// 3. foco: o rosto dela grande, no terço da direita; 4. texto: A sem texto, B com "SEM TÚMULO" pequeno num canto
+// (não repete o título); 5. teste no tamanho do celular; 6. o traço e a fonte do canal.
+// Título e miniatura se completam: o título diz que a morte foi anunciada anos antes; a imagem mostra o instante antes.
+// A×B mede o texto; A×C mede a cor do céu (ciano contra laranja de fim de tarde).
+
+// Cabeça de cão de rua de perfil, olhando para a direita, rosnando: orelha em pé, focinho de cachorro, olho âmbar.
+// (0, 0) = meio do crânio; o pescoço desce até y ~300.
+function caoCabeca(x, y, s, o = {}) {
+  const INK = CAPA.ink, pelo = o.pelo || '#7A6150', escuro = shade(pelo, 0.72), claro = o.claro || '#A68A70', st = (w) => `stroke="${INK}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
+  let g = '';
+  g += `<path d="M -150 320 C -150 200 -120 90 -86 30 L -40 300 Z" fill="${escuro}" ${st(10)}/>`;   // o pescoço atrás
+  g += `<path d="M -74 -40 L -46 -176 L 20 -70 Z" fill="${escuro}" ${st(10)}/><path d="M -54 -66 L -40 -140 L -2 -76 Z" fill="#5A3C34"/>`;   // a orelha de trás
+  // a cabeça: nuca, crânio, testa, focinho aberto, maxilar e o pescoço
+  g += `<path d="M -110 300 C -120 180 -104 80 -78 10 C -62 -52 -20 -86 40 -84 C 82 -82 104 -62 120 -40 L 236 -26 C 262 -22 270 4 254 18 L 150 44 C 136 46 126 50 118 58 L 222 58 C 236 60 236 78 220 82 L 92 112 C 70 150 60 220 64 310 Z" fill="${pelo}" ${st(12)}/>`;
+  g += `<path d="M 120 -40 L 236 -26 C 250 -24 256 -16 256 -8 L 140 0 C 128 -14 124 -28 120 -40 Z" fill="${claro}" opacity="0.9"/>`;   // o focinho mais claro
+  g += `<path d="M 118 58 L 150 44 L 254 18 L 244 34 L 222 58 Z" fill="#5A1420"/><path d="M 132 52 Q 180 40 232 50" fill="none" stroke="#9C2134" stroke-width="7" stroke-linecap="round"/>`;   // a boca por dentro
+  g += `<path d="M 226 20 L 236 18 L 230 46 Z M 196 28 L 206 26 L 202 44 Z M 168 36 L 176 34 L 172 48 Z" fill="#FFFDF2" ${st(3)}/><path d="M 206 58 L 214 58 L 210 40 Z M 180 58 L 188 58 L 184 44 Z M 156 58 L 163 58 L 160 47 Z" fill="#FFFDF2" ${st(3)}/>`;   // dentes
+  g += `<ellipse cx="248" cy="-16" rx="20" ry="15" fill="#1A1412" ${st(5)}/><ellipse cx="242" cy="-21" rx="6" ry="4" fill="#FFFFFF" opacity="0.7"/>`;   // o nariz
+  g += `<path d="M 150 -30 Q 180 -40 214 -30 M 160 -18 Q 186 -22 210 -16" fill="none" stroke="${escuro}" stroke-width="5" stroke-linecap="round"/>`;   // as rugas do focinho
+  g += `<path d="M -6 -82 L 26 -214 L 84 -76 Z" fill="${pelo}" ${st(12)}/><path d="M 16 -96 L 30 -168 L 62 -92 Z" fill="#B07A6E"/>`;   // a orelha da frente, em pé
+  g += `<path d="M 44 -30 Q 74 -50 100 -32 Q 74 -18 44 -30 Z" fill="#F0B030" ${st(6)}/><circle cx="76" cy="-33" r="8" fill="#1A1412"/><path d="M 36 -54 L 104 -46" ${st(9)}/>`;   // o olho bravo
+  g += `<path d="M -60 120 L -40 150 L -70 170 L -44 200 L -76 222" fill="none" stroke="${escuro}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`;   // o pelo eriçado
+  return `<g transform="translate(${x} ${y}) rotate(${o.rot || 0}) scale(${o.flip ? -s : s} ${s})">${g}</g>`;
+}
+function cenaCurso(o = {}) {
+  const INK = CAPA.ink, tarde = o.ceu === 'tarde', id = 'cv' + (++_capaId), X = 1330, R = 400, TOPO = 24, BASE = 860;
+  let s = capaFundo(tarde ? [[0, '#FF6A2A'], [0.55, '#FFA640'], [1, '#FFE29A']] : [[0, '#0FA4F0'], [0.55, '#5AD0FF'], [1, '#BFF1FF']]);
+  s += capaLuz(260, 260, 520, '#FFFFFF', tarde ? 0.35 : 0.45);
+  // o chão do pátio, à esquerda, e o muro do palácio, de pedra clara, ao sol
+  s += `<defs><clipPath id="${id}m"><rect x="860" y="-200" width="1400" height="1500"/></clipPath></defs><g clip-path="url(#${id}m)">${muro(860, -200, 2260, 1300, tarde ? { base: '#F4C48C', line: '#C08A52' } : { base: '#F4D8AA', line: '#C9A273' }, 77, 100)}</g>`;
+  s += `<rect x="860" y="-200" width="46" height="1500" fill="#000" opacity="0.12"/><line x1="860" y1="-200" x2="860" y2="1300" stroke="${INK}" stroke-width="10"/>`;
+  // a janela: moldura clara, o quarto escuro por dentro (o rosto dela se destaca), ela pintando os olhos
+  s += `<path d="${arcoJ(X, R + 50, TOPO - 40, BASE)}" fill="${tarde ? '#FFE0B0' : '#FFF0D2'}" stroke="${INK}" stroke-width="11" stroke-linejoin="round"/>`;
+  s += `<defs><radialGradient id="${id}q" cx="50%" cy="45%" r="65%"><stop offset="0" stop-color="#9A4A3A"/><stop offset="0.6" stop-color="#5A2028"/><stop offset="1" stop-color="#2A0C14"/></radialGradient><clipPath id="${id}c"><path d="${arcoJ(X, R, TOPO, BASE)}"/></clipPath></defs>`;
+  s += `<g clip-path="url(#${id}c)"><rect x="${X - R}" y="${TOPO}" width="${2 * R}" height="${BASE - TOPO}" fill="url(#${id}q)"/>`;
+  s += `<g transform="translate(${X - 20} 516) scale(0.94) rotate(-4)">${rainhaRetrato({ olhar: [-0.85, 0.8], luz: tarde ? '#FFD27A' : '#BFF1FF', quente: '#FFC26A' })}</g></g>`;
+  s += `<path d="${arcoJ(X, R, TOPO, BASE)}" fill="none" stroke="${INK}" stroke-width="11" stroke-linejoin="round"/>`;
+  s += `<rect x="${X - R - 70}" y="${BASE - 10}" width="${2 * R + 140}" height="54" rx="12" fill="${tarde ? '#FFE0B0' : '#FFF0D2'}" stroke="${INK}" stroke-width="10"/><rect x="${X - R - 60}" y="${BASE + 30}" width="${2 * R + 120}" height="14" fill="#000" opacity="0.12"/>`;
+  // os cães, no pátio, olhando para a janela
+  s += caoCabeca(560, 900, 0.95, { rot: -26, pelo: '#5E4E44', claro: '#8A7462' });
+  s += caoCabeca(150, 840, 1.18, { rot: -30 });
+  if (o.texto) s += capaTexto([{ t: o.texto, w: o.w || 600, traco: 0.15, fill: 'ouro' }], { x: 56, y: 48, rot: -3 });
+  return s + capaGrao(1920, 1080, 0.14);
+}
+const miniA = () => cenaCurso();
+const miniB = () => cenaCurso({ texto: 'SEM TÚMULO', w: 780 });
+const miniC = () => cenaCurso({ ceu: 'tarde' });
 // Capa vertical (TikTok e Instagram; 1080×1920): o nome no terço de cima (a grade não mostra título), o box embaixo
 // dele, a rainha no meio e os cães subindo dos lados. Tudo no miolo 3:4 (y 240 a 1680); canto de baixo à esquerda livre.
 function capaVertical() {
