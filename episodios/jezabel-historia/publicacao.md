@@ -148,6 +148,43 @@ Google Play e o logotipo do Google Play são marcas da Google LLC.
 📱 O PregaAI monta um plano de leitura da Bíblia feito pra você. Na Google Play: procure PregaAI. No iPhone: app.pregaai.com
 ```
 
+#### Curto 2 (canal de aquisição para o longo): `youtube/curto-02.mp4`
+
+Curto escrito do zero pelo curso (gancho "o mais estranho não foi isso" e as 5 fases), aprovado pelo Giovanni em 30/11/2026 (`curto-2-roteiro.md`), 2:11 com o cartão final: Elias no Carmelo, o recado de Jezabel, o pedido no deserto e a resposta de Deus; no fim, a ponte para o vídeo completo e a chamada do app.
+
+**Quando postar:** 2026-12-01, 18:00 (sugestão do Mark; um dia depois do curto 1).
+
+**Título**
+```
+O que Elias pediu depois do fogo
+```
+
+**Descrição**
+```
+Um profeta pediu fogo do céu, e o fogo caiu. O mais estranho foi o que ele pediu a Deus logo depois.
+
+Histórias bíblicas em 2 minutos: no monte Carmelo, Elias enfrentou sozinho 450 profetas de Baal, e o fogo do Senhor caiu. Mas um recado da rainha Jezabel fez ele fugir pro deserto e dizer: "Já tive o bastante, Senhor. Tira a minha vida."
+
+A resposta de Deus não foi uma bronca. Foi pão, água e descanso. A história completa de Jezabel está no vídeo relacionado, aqui no canal.
+
+📖 Base bíblica: 1 Reis 18:20-39; 19:1-8
+
+Você já se sentiu no fundo do poço logo depois de uma vitória? 👇
+
+#históriasbíblicas #shorts #fé #bíblia #elias
+
+Google Play e o logotipo do Google Play são marcas da Google LLC.
+```
+
+**Configurações:** "Vídeo relacionado": o longo "O pecado que DESTRUIU Jezabel". Capa: no app, o quadro de ~0:01 (Elias de braços erguidos e "O PEDIDO DEPOIS DO FOGO"). Categoria Educação; "Conteúdo para crianças": Não; "Conteúdo alterado ou sintético": Sim (voz sintética). Não acrescente música do app.
+
+**Comentário fixado**
+```
+📺 A história completa de Jezabel está no vídeo relacionado, aqui em cima.
+
+📱 O PregaAI monta um plano de leitura da Bíblia feito pra você. Na Google Play: procure PregaAI. No iPhone: app.pregaai.com
+```
+
 ## TikTok
 
 **Quando postar**
@@ -181,6 +218,34 @@ Google Play e o logotipo do Google Play são marcas da Google LLC.
 ```
 
 **Configurações:** divulgação de conteúdo comercial LIGADA (o vídeo fala do app e tem o banner; regra oficial do TikTok, e pode tirar o vídeo do Programa de Recompensas); rótulo de IA: opcional (a animação não é realista); comentários, dueto e costura ligados. A narração diz "o link tá na descrição": no TikTok, o link fica na bio.
+
+### Curto 2: `tiktok/curto-02.mp4`
+
+**Quando postar:** 2026-12-01, 18:00 (sugestão do Mark).
+
+**Legenda**
+```
+Elias viu fogo cair do céu. Logo depois, pediu a Deus pra morrer.
+
+No monte Carmelo, ele enfrentou sozinho 450 profetas de Baal. Mas bastou um recado da rainha Jezabel pra ele fugir pro deserto. E a resposta de Deus não foi uma bronca: foi pão, água e descanso.
+
+📖 Base bíblica: 1 Reis 18:20-39; 19:1-8
+
+Você já se sentiu no fundo do poço logo depois de uma vitória? 👇
+
+#históriasbíblicas #elias #jezabel #fé #bíblia
+
+Google Play e o logotipo do Google Play são marcas da Google LLC.
+```
+
+**Capa:** `tiktok/curto-02-capa.jpg` (o 1º quadro: Elias de braços erguidos e "O PEDIDO DEPOIS DO FOGO").
+
+**Resposta do perfil ao primeiro comentário**
+```
+📺 A história completa de Jezabel está no meu perfil. 📱 Quer estudar a Bíblia com um plano feito sob medida pra você? O PregaAI monta o seu. Na Google Play: procure PregaAI. No iPhone: app.pregaai.com (link na bio).
+```
+
+**Configurações:** divulgação de conteúdo comercial LIGADA (fala do app e tem o banner); comentários, dueto e costura ligados.
 
 ## Instagram
 

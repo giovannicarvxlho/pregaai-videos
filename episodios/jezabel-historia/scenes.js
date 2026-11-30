@@ -5926,7 +5926,7 @@ const BLOCO_CURTO = (() => {
   const scSobrou = (t) => ab.f(3.0 + (t - a100) * 0.7);
   // 101 "Tá no vídeo completo, aqui no canal.": o vídeo completo como aparece no YouTube (a arte da miniatura)
   function scCompleto(t) {
-    const lt = t - (a101 - 0.12), entra = E.out(prog(lt, 0, 0.45)), x0 = 690, w = 440, h = w * 9 / 16, y0 = 520 + (1 - entra) * 60;
+    const lt = t - (a101 - 0.12), entra = E.out(prog(lt, 0, 0.45)), x0 = 690, w = 440, h = w * 9 / 16, y0 = 320 + (1 - entra) * 60;  // acima da legenda, que desde 30/11 fica embaixo (y > ~690 da cena)
     let s = `<rect x="-200" y="-200" width="2320" height="1480" fill="#0B1020"/>`;
     s += `<image href="${PRELOAD[0]}" x="-200" y="-100" width="2320" height="1305" preserveAspectRatio="xMidYMid slice" opacity="0.38" style="filter: blur(14px)"/>`;
     s += `<rect x="-200" y="-200" width="2320" height="1480" fill="#0B1020" opacity="0.35"/>`;
@@ -5949,12 +5949,12 @@ const BLOCO_CURTO = (() => {
   function scApp(t) {
     const lt = t - (a102 - 0.12), ic = pop(lt, 0.15, 0.45), nm = E.out(prog(lt, 0.45, 0.85)), sb = E.out(prog(lt, 0.7, 1.1)), bd = pop(lt, 1.0, 0.45), ip = E.out(prog(lt, 1.4, 1.8));
     let s = `<defs><radialGradient id="jzCurtoApp" cx="50%" cy="48%" r="60%"><stop offset="0" stop-color="#1E3F8F"/><stop offset="1" stop-color="#0B1020"/></radialGradient></defs><rect x="-200" y="-200" width="2320" height="1480" fill="url(#jzCurtoApp)"/>`;
-    // de cima para baixo, entre a legenda (até ~y 450 da cena) e a faixa que o app cobre embaixo (y > ~845)
-    s += `<g transform="translate(960 528) scale(${r3(ic)})"><rect x="-62" y="-62" width="124" height="124" rx="29" fill="#2383E2" stroke="#FFFFFF" stroke-width="5"/><g transform="translate(-46 -23) scale(0.23)">${fishGlyph('#FFFFFF', '#2383E2')}</g></g>`;
-    s += `<text x="960" y="${f1(642 + (1 - nm) * 14)}" text-anchor="middle" font-family="Geist" font-weight="800" font-size="50" fill="#FFFFFF" opacity="${r3(nm)}">PregaAI</text>`;
-    s += `<text x="960" y="680" text-anchor="middle" font-family="Geist" font-weight="600" font-size="23" fill="#BFD8FF" opacity="${r3(sb)}">Plano de leitura bíblica com IA</text>`;
-    s += `<g transform="translate(960 737) scale(${r3(bd)})"><image href="${PRELOAD[1]}" x="-101" y="-30" width="202" height="60" preserveAspectRatio="xMidYMid meet"/></g>`;
-    s += `<text x="960" y="806" text-anchor="middle" font-family="Geist" font-weight="600" font-size="23" fill="#FFFFFF" opacity="${r3(ip)}">No iPhone: <tspan font-weight="800" fill="#7FB8FF">app.pregaai.com</tspan></text>`;
+    // de cima para baixo, entre o alto da tela e a legenda, que desde 30/11 fica embaixo (y > ~690 da cena)
+    s += `<g transform="translate(960 328) scale(${r3(ic)})"><rect x="-62" y="-62" width="124" height="124" rx="29" fill="#2383E2" stroke="#FFFFFF" stroke-width="5"/><g transform="translate(-46 -23) scale(0.23)">${fishGlyph('#FFFFFF', '#2383E2')}</g></g>`;
+    s += `<text x="960" y="${f1(442 + (1 - nm) * 14)}" text-anchor="middle" font-family="Geist" font-weight="800" font-size="50" fill="#FFFFFF" opacity="${r3(nm)}">PregaAI</text>`;
+    s += `<text x="960" y="480" text-anchor="middle" font-family="Geist" font-weight="600" font-size="23" fill="#BFD8FF" opacity="${r3(sb)}">Plano de leitura bíblica com IA</text>`;
+    s += `<g transform="translate(960 537) scale(${r3(bd)})"><image href="${PRELOAD[1]}" x="-101" y="-30" width="202" height="60" preserveAspectRatio="xMidYMid meet"/></g>`;
+    s += `<text x="960" y="606" text-anchor="middle" font-family="Geist" font-weight="600" font-size="23" fill="#FFFFFF" opacity="${r3(ip)}">No iPhone: <tspan font-weight="800" fill="#7FB8FF">app.pregaai.com</tspan></text>`;
     return { svg: s, html: '' };
   }
   return {
@@ -5969,10 +5969,63 @@ const BLOCO_CURTO = (() => {
 })();
 
 
+// ====================================================================== curto 2: frases 103 a 126 (só no curto)
+// "O que Elias pediu depois do fogo", roteiro aprovado pelo Giovanni em 2026-11-30 (curto-2-roteiro.md), narrado na
+// parte 10, depois do fim do curto 1. Cada frase usa um trecho do próprio longo (as mesmas cenas, no mesmo traço),
+// tocado no tempo da frase nova: [frase do curto (0 a 23), início e fim do trecho no longo, referência].
+const BLOCO_CURTO2 = (() => {
+  if (typeof CURTO2_INI === 'undefined') return { cenas: [], fim: null };
+  const P = 103;
+  const todas = [BLOCO_1, BLOCO_2, BLOCO_3, BLOCO_4, BLOCO_5, BLOCO_6, BLOCO_7].flatMap((b) => b.cenas);
+  const fonte = (ts) => todas.find((c) => c.a <= ts && c.b > ts) || todas[todas.length - 1];
+  const MAPA = [
+    [0, 94.3, 98.9, null],             // Um profeta pediu fogo do céu. E o fogo caiu.
+    [1, 137.7, 140.1, null],           // Mas o mais estranho não foi isso...
+    [2, 146.0, 151.2, null],           // Você já ganhou uma batalha enorme...
+    [3, 76.4, 83.0, '1 Reis 18:22'],   // Era Elias. No monte Carmelo...
+    [4, 83.1, 88.4, '1 Reis 18:24'],   // O deus que respondesse com fogo...
+    [5, 88.6, 92.4, '1 Reis 18:26'],   // Eles gritaram a manhã inteira...
+    [6, 84.6, 86.4, '1 Reis 18:27'],   // Ao meio-dia, Elias até começou a tirar sarro deles:
+    [7, 86.0, 88.4, null],             // "Gritem mais alto! ..."
+    [8, 92.5, 94.0, null],             // Eles gritaram até a tarde e nada.
+    [9, 94.2, 103.6, '1 Reis 18:38'],  // Então chegou a vez de Elias... a água da valeta.
+    [10, 109.9, 113.2, '1 Reis 19:2'], // Porém, depois chegou um recado da rainha Jezabel:
+    [11, 113.3, 121.4, null],          // "Que os deuses me castiguem..."
+    [12, 121.5, 125.5, null],          // Traduzindo: amanhã, a esta hora, você morre.
+    [13, 125.7, 131.4, '1 Reis 19:3'], // E o homem que desafiou... teve medo. E fugiu.
+    [14, 137.7, 143.4, '1 Reis 19:4'], // Andou um dia inteiro deserto adentro...
+    [15, 143.5, 145.6, null],          // "Já tive o bastante, Senhor. Tira a minha vida."
+    [16, 145.8, 151.2, null],          // Esse foi o pedido. Mas... a resposta.
+    [17, 151.3, 154.2, '1 Reis 19:5'], // Não veio bronca. Elias dormiu. E um anjo acordou ele.
+    [18, 154.0, 154.9, null],          // Do lado, tinha pão quente e um jarro de água.
+    [19, 154.6, 155.7, '1 Reis 19:7'], // Depois, o anjo voltou e disse...
+    [20, 137.8, 139.8, null],          // Se você chegou no seu limite...
+    [21, 155.9, 162.2, null],          // E Jezabel? Ela ainda ia mandar outro recado...
+  ];
+  const ini = (k) => SEGS[P + k][0] - 0.12;
+  const fimK = (k) => (P + k + 1 < SEGS.length ? SEGS[P + k + 1][0] - 0.12 : CURTO2_FIM + 0.2);
+  const cenas = MAPA.map(([k, s0, s1, ref]) => {
+    const a = ini(k), b = fimK(k);
+    const f = (t) => { const ts = s0 + (Math.min(Math.max(t, a), b) - a) * (s1 - s0) / (b - a); return fonte(ts).f(ts); };
+    return { a, b, f, ref, dark: true, cut: true };
+  });
+  // 22 "Tá no vídeo completo, aqui no perfil." e 23, o app: as mesmas cenas do curto 1, no tempo das frases novas
+  const [, cCompleto, cApp] = BLOCO_CURTO.cenas;
+  const a22 = ini(22), a23 = ini(23);
+  cenas.push({ a: a22, b: a23, f: (t) => cCompleto.f(cCompleto.a + (t - a22)), ref: null, dark: true, cut: true });
+  cenas.push({ a: a23, b: CURTO2_FIM + 0.2, f: (t) => cApp.f(cApp.a + (t - a23)), ref: null, dark: true, cut: true, semCta: true });
+  return {
+    cenas,
+    fim: { a: CURTO2_FIM + 0.2, b: CURTO2_FIM + 9, f: (t) => endCard(t, CURTO2_FIM + 0.2, ['1 Reis 18', '1 Reis 19']), ref: null, end: true, cut: true },
+  };
+})();
+
+
 // ====================================================================== linha do tempo
 const scFim = (t) => endCard(t, AUDIO_END + 0.2, ['1 Reis 16 a 22', '2 Reis 9']);
 const SCENES = [...comLegenda([...BLOCO_1.cenas, ...BLOCO_2.cenas, ...BLOCO_3.cenas, ...BLOCO_4.cenas, ...BLOCO_5.cenas, ...BLOCO_6.cenas, ...BLOCO_7.cenas]),
   { a: AUDIO_END + 0.2, b: DURATION + 1, f: scFim, ref: null, end: true, cut: true },
-  ...comLegenda(BLOCO_CURTO.cenas), ...(BLOCO_CURTO.fim ? [BLOCO_CURTO.fim] : [])];
+  ...comLegenda(BLOCO_CURTO.cenas), ...(BLOCO_CURTO.fim ? [BLOCO_CURTO.fim] : []),
+  ...comLegenda(BLOCO_CURTO2.cenas), ...(BLOCO_CURTO2.fim ? [BLOCO_CURTO2.fim] : [])];
 // efeitos sonoros de cada bloco, no instante da animação: [t, 'nome', volume]
 const SOM = [...BLOCO_1.som, ...BLOCO_2.som, ...BLOCO_3.som, ...BLOCO_4.som, ...BLOCO_5.som, ...BLOCO_6.som, ...BLOCO_7.som];

@@ -1,6 +1,7 @@
 // Monta o scenes.js deste episódio a partir das peças em cenas/:
 //   cenas/comum.js   personagens, cenários, objetos, selo dos capítulos, memória (vale para todos os blocos)
 //   cenas/curto.js   as cenas das frases 100 a 102, que só o curto 1 usa (depois do fim do longo)
+//   cenas/curto2.js  as cenas das frases 103 a 126, do curto 2 (trechos do longo no tempo das frases novas)
 //   cenas/1.js ... cenas/7.js   um bloco de cenas cada, no formato:
 //       const BLOCO_3 = (() => { ...funções...; return { cenas: [{ a, b, f, ref, dark, cut }, ...], som: [[t, 'nome', vol], ...] }; })();
 //     O bloco k cobre de LIMITES[k - 1] a LIMITES[k] (comum.js). Bloco que ainda não existe vira um cartão de espera.
@@ -25,10 +26,11 @@ if (k == null) {
   let s = cab + ler('comum.js') + '\n';
   for (let i = 1; i <= N; i++) s += `\n// ====================================================================== bloco ${i}\n` + (existe(i) ? ler(`${i}.js`) : espera(i)) + '\n';
   if (existe('curto')) s += '\n' + ler('curto.js') + '\n';   // as frases do curto 1, depois do fim do longo
+  if (existe('curto2')) s += '\n' + ler('curto2.js') + '\n'; // as frases do curto 2, depois do curto 1
   s += `\n// ====================================================================== linha do tempo
 const scFim = (t) => endCard(t, AUDIO_END + 0.2, ['1 Reis 16 a 22', '2 Reis 9']);
 const SCENES = [...comLegenda([${Array.from({ length: N }, (_, i) => `...BLOCO_${i + 1}.cenas`).join(', ')}]),
-  { a: AUDIO_END + 0.2, b: DURATION + 1, f: scFim, ref: null, end: true, cut: true }${existe('curto') ? ',\n  ...comLegenda(BLOCO_CURTO.cenas), ...(BLOCO_CURTO.fim ? [BLOCO_CURTO.fim] : [])' : ''}];
+  { a: AUDIO_END + 0.2, b: DURATION + 1, f: scFim, ref: null, end: true, cut: true }${existe('curto') ? ',\n  ...comLegenda(BLOCO_CURTO.cenas), ...(BLOCO_CURTO.fim ? [BLOCO_CURTO.fim] : [])' : ''}${existe('curto2') ? ',\n  ...comLegenda(BLOCO_CURTO2.cenas), ...(BLOCO_CURTO2.fim ? [BLOCO_CURTO2.fim] : [])' : ''}];
 // efeitos sonoros de cada bloco, no instante da animação: [t, 'nome', volume]
 const SOM = [${Array.from({ length: N }, (_, i) => `...BLOCO_${i + 1}.som`).join(', ')}];
 `;

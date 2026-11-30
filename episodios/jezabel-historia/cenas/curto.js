@@ -12,7 +12,7 @@ const BLOCO_CURTO = (() => {
   const scSobrou = (t) => ab.f(3.0 + (t - a100) * 0.7);
   // 101 "Tá no vídeo completo, aqui no canal.": o vídeo completo como aparece no YouTube (a arte da miniatura)
   function scCompleto(t) {
-    const lt = t - (a101 - 0.12), entra = E.out(prog(lt, 0, 0.45)), x0 = 690, w = 440, h = w * 9 / 16, y0 = 520 + (1 - entra) * 60;
+    const lt = t - (a101 - 0.12), entra = E.out(prog(lt, 0, 0.45)), x0 = 690, w = 440, h = w * 9 / 16, y0 = 320 + (1 - entra) * 60;  // acima da legenda, que desde 30/11 fica embaixo (y > ~690 da cena)
     let s = `<rect x="-200" y="-200" width="2320" height="1480" fill="#0B1020"/>`;
     s += `<image href="${PRELOAD[0]}" x="-200" y="-100" width="2320" height="1305" preserveAspectRatio="xMidYMid slice" opacity="0.38" style="filter: blur(14px)"/>`;
     s += `<rect x="-200" y="-200" width="2320" height="1480" fill="#0B1020" opacity="0.35"/>`;
@@ -35,12 +35,12 @@ const BLOCO_CURTO = (() => {
   function scApp(t) {
     const lt = t - (a102 - 0.12), ic = pop(lt, 0.15, 0.45), nm = E.out(prog(lt, 0.45, 0.85)), sb = E.out(prog(lt, 0.7, 1.1)), bd = pop(lt, 1.0, 0.45), ip = E.out(prog(lt, 1.4, 1.8));
     let s = `<defs><radialGradient id="jzCurtoApp" cx="50%" cy="48%" r="60%"><stop offset="0" stop-color="#1E3F8F"/><stop offset="1" stop-color="#0B1020"/></radialGradient></defs><rect x="-200" y="-200" width="2320" height="1480" fill="url(#jzCurtoApp)"/>`;
-    // de cima para baixo, entre a legenda (até ~y 450 da cena) e a faixa que o app cobre embaixo (y > ~845)
-    s += `<g transform="translate(960 528) scale(${r3(ic)})"><rect x="-62" y="-62" width="124" height="124" rx="29" fill="#2383E2" stroke="#FFFFFF" stroke-width="5"/><g transform="translate(-46 -23) scale(0.23)">${fishGlyph('#FFFFFF', '#2383E2')}</g></g>`;
-    s += `<text x="960" y="${f1(642 + (1 - nm) * 14)}" text-anchor="middle" font-family="Geist" font-weight="800" font-size="50" fill="#FFFFFF" opacity="${r3(nm)}">PregaAI</text>`;
-    s += `<text x="960" y="680" text-anchor="middle" font-family="Geist" font-weight="600" font-size="23" fill="#BFD8FF" opacity="${r3(sb)}">Plano de leitura bíblica com IA</text>`;
-    s += `<g transform="translate(960 737) scale(${r3(bd)})"><image href="${PRELOAD[1]}" x="-101" y="-30" width="202" height="60" preserveAspectRatio="xMidYMid meet"/></g>`;
-    s += `<text x="960" y="806" text-anchor="middle" font-family="Geist" font-weight="600" font-size="23" fill="#FFFFFF" opacity="${r3(ip)}">No iPhone: <tspan font-weight="800" fill="#7FB8FF">app.pregaai.com</tspan></text>`;
+    // de cima para baixo, entre o alto da tela e a legenda, que desde 30/11 fica embaixo (y > ~690 da cena)
+    s += `<g transform="translate(960 328) scale(${r3(ic)})"><rect x="-62" y="-62" width="124" height="124" rx="29" fill="#2383E2" stroke="#FFFFFF" stroke-width="5"/><g transform="translate(-46 -23) scale(0.23)">${fishGlyph('#FFFFFF', '#2383E2')}</g></g>`;
+    s += `<text x="960" y="${f1(442 + (1 - nm) * 14)}" text-anchor="middle" font-family="Geist" font-weight="800" font-size="50" fill="#FFFFFF" opacity="${r3(nm)}">PregaAI</text>`;
+    s += `<text x="960" y="480" text-anchor="middle" font-family="Geist" font-weight="600" font-size="23" fill="#BFD8FF" opacity="${r3(sb)}">Plano de leitura bíblica com IA</text>`;
+    s += `<g transform="translate(960 537) scale(${r3(bd)})"><image href="${PRELOAD[1]}" x="-101" y="-30" width="202" height="60" preserveAspectRatio="xMidYMid meet"/></g>`;
+    s += `<text x="960" y="606" text-anchor="middle" font-family="Geist" font-weight="600" font-size="23" fill="#FFFFFF" opacity="${r3(ip)}">No iPhone: <tspan font-weight="800" fill="#7FB8FF">app.pregaai.com</tspan></text>`;
     return { svg: s, html: '' };
   }
   return {
