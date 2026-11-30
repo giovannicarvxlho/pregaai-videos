@@ -12,6 +12,7 @@ function rainhaRetrato(o = {}) {
   const st = (w, c = INK) => `stroke="${c}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
   const ROSTO = 'M -150 -60 C -156 -190 -92 -252 0 -252 C 92 -252 156 -190 150 -60 C 148 40 122 128 62 186 C 30 212 -30 212 -62 186 C -122 128 -148 40 -150 -60 Z';
   let g = '';
+  if (o.voando) g += `<path d="M -190 -120 C -260 -330 -200 -520 -120 -600 C -150 -470 -120 -380 -60 -330 C -40 -480 40 -580 120 -620 C 70 -500 80 -400 120 -330 C 190 -420 290 -450 330 -440 C 250 -380 220 -280 200 -120 Z" fill="${hair}" ${st(13)}/><path d="M -150 -300 C -180 -420 -150 -500 -110 -560 M 40 -420 C 60 -500 90 -560 110 -590 M 200 -300 C 230 -360 270 -400 300 -420" fill="none" stroke="${o.luz || '#8FD8FF'}" stroke-width="8" stroke-linecap="round" opacity="0.6"/>`;
   // cabelo de trás, longo, e as luzes de borda dele
   g += `<path d="M -196 -70 C -224 -300 -110 -350 0 -350 C 110 -350 224 -300 196 -70 C 206 90 250 290 300 470 L -300 470 C -250 290 -206 90 -196 -70 Z" fill="${hair}" ${st(13)}/>`;
   g += `<path d="M -190 -40 C -196 100 -230 280 -272 440" fill="none" stroke="${luz}" stroke-width="9" stroke-linecap="round" opacity="0.75"/>`;
@@ -37,27 +38,31 @@ function rainhaRetrato(o = {}) {
   g += `<path d="${ROSTO}" fill="none" ${st(11)}/>`;
   // olhos: amendoados, pálpebra pintada, delineado grosso com gatinho, cílios
   [-1, 1].forEach((sx) => {
-    const cx = sx * 74, cy = -38, e = `M ${cx - sx * 46} ${cy + 4} Q ${cx - sx * 8} ${cy - 38} ${cx + sx * 48} ${cy - 12} Q ${cx + sx * 10} ${cy + 28} ${cx - sx * 46} ${cy + 4} Z`, ic = id + (sx < 0 ? 'l' : 'r');
+    const cx = sx * 74, cy = -38, su = o.susto, ic = id + (sx < 0 ? 'l' : 'r');
+    const e = su ? `M ${cx - sx * 48} ${cy + 2} Q ${cx - sx * 6} ${cy - 58} ${cx + sx * 50} ${cy - 14} Q ${cx + sx * 8} ${cy + 46} ${cx - sx * 48} ${cy + 2} Z` : `M ${cx - sx * 46} ${cy + 4} Q ${cx - sx * 8} ${cy - 38} ${cx + sx * 48} ${cy - 12} Q ${cx + sx * 10} ${cy + 28} ${cx - sx * 46} ${cy + 4} Z`;
+    const ir = su ? 17 : 24;
     let q = `<path d="M ${cx - sx * 52} ${cy - 6} Q ${cx - sx * 6} ${cy - 62} ${cx + sx * 62} ${cy - 32} Q ${cx + sx * 12} ${cy - 42} ${cx - sx * 46} ${cy + 2} Z" fill="#6A2FA0" opacity="0.92"/>`;   // sombra na pálpebra
     q += `<clipPath id="${ic}"><path d="${e}"/></clipPath><path d="${e}" fill="#FFFFFF"/><g clip-path="url(#${ic})">` +
-      `<circle cx="${f1(cx + lx * 13)}" cy="${f1(cy - 6 + ly * 8)}" r="24" fill="#4A2C14"/><circle cx="${f1(cx + lx * 13)}" cy="${f1(cy - 6 + ly * 8)}" r="24" fill="none" stroke="#1E1008" stroke-width="5"/><circle cx="${f1(cx + lx * 13)}" cy="${f1(cy - 6 + ly * 8)}" r="11" fill="#0B0705"/><circle cx="${f1(cx + lx * 13 - 9)}" cy="${f1(cy - 15 + ly * 8)}" r="6.5" fill="#FFFFFF"/>` +
-      `<path d="M ${cx - 60} ${cy - 44} L ${cx + 60} ${cy - 44} L ${cx + 60} ${cy - 14 - (sx > 0 ? 4 : 0)} L ${cx - 60} ${cy - 18 + (sx > 0 ? 4 : 0)} Z" fill="#6A2FA0"/></g>`;   // pálpebra baixa: olhar de cima
-    q += `<path d="M ${cx - sx * 46} ${cy + 4} Q ${cx - sx * 8} ${cy - 34} ${cx + sx * 48} ${cy - 12} L ${cx + sx * 74} ${cy - 38}" fill="none" ${st(13)}/>`;    // delineado de cima e o gatinho
-    q += `<path d="M ${cx + sx * 48} ${cy - 12} Q ${cx + sx * 14} ${cy + 26} ${cx - sx * 46} ${cy + 4}" fill="none" ${st(9)}/>`;                             // linha de baixo
+      `<circle cx="${f1(cx + lx * 13)}" cy="${f1(cy - 6 + ly * 8)}" r="${ir}" fill="#4A2C14"/><circle cx="${f1(cx + lx * 13)}" cy="${f1(cy - 6 + ly * 8)}" r="${ir}" fill="none" stroke="#1E1008" stroke-width="5"/><circle cx="${f1(cx + lx * 13)}" cy="${f1(cy - 6 + ly * 8)}" r="${su ? 8 : 11}" fill="#0B0705"/><circle cx="${f1(cx + lx * 13 - 7)}" cy="${f1(cy - 13 + ly * 8)}" r="5.5" fill="#FFFFFF"/>` +
+      (su ? '' : `<path d="M ${cx - 60} ${cy - 44} L ${cx + 60} ${cy - 44} L ${cx + 60} ${cy - 14 - (sx > 0 ? 4 : 0)} L ${cx - 60} ${cy - 18 + (sx > 0 ? 4 : 0)} Z" fill="#6A2FA0"/>`) + `</g>`;   // pálpebra baixa: olhar de cima
+    q += su ? `<path d="M ${cx - sx * 48} ${cy + 2} Q ${cx - sx * 6} ${cy - 56} ${cx + sx * 50} ${cy - 14} L ${cx + sx * 76} ${cy - 40}" fill="none" ${st(12)}/><path d="M ${cx + sx * 50} ${cy - 14} Q ${cx + sx * 8} ${cy + 44} ${cx - sx * 48} ${cy + 2}" fill="none" ${st(8)}/>`
+      : `<path d="M ${cx - sx * 46} ${cy + 4} Q ${cx - sx * 8} ${cy - 34} ${cx + sx * 48} ${cy - 12} L ${cx + sx * 74} ${cy - 38}" fill="none" ${st(13)}/><path d="M ${cx + sx * 48} ${cy - 12} Q ${cx + sx * 14} ${cy + 26} ${cx - sx * 46} ${cy + 4}" fill="none" ${st(9)}/>`;
     q += `<path d="M ${cx + sx * 32} ${cy - 23} l ${sx * 13} ${-17} M ${cx + sx * 14} ${cy - 29} l ${sx * 8} ${-18}" fill="none" ${st(6)}/>`;                  // cílios
     g += `<g transform="translate(${cx} ${cy}) scale(1.16) translate(${-cx} ${-cy})">${q}</g>`;
     // sobrancelha: a da direita (de quem olha) erguida
-    if (sx > 0) g += `<path d="M ${cx - 60} ${cy - 54} Q ${cx + 2} ${cy - 146} ${cx + 80} ${cy - 96} Q ${cx + 6} ${cy - 122} ${cx - 56} ${cy - 36} Z" fill="${INK}" ${st(5)}/>`;
+    if (su) g += `<path d="M ${cx - sx * 58} ${cy - 112} Q ${cx + sx * 4} ${cy - 162} ${cx + sx * 78} ${cy - 100}" fill="none" ${st(24)}/>`;
+    else if (sx > 0) g += `<path d="M ${cx - 60} ${cy - 54} Q ${cx + 2} ${cy - 146} ${cx + 80} ${cy - 96} Q ${cx + 6} ${cy - 122} ${cx - 56} ${cy - 36} Z" fill="${INK}" ${st(5)}/>`;
     else g += `<path d="M ${cx + 60} ${cy - 50} Q ${cx - 2} ${cy - 112} ${cx - 78} ${cy - 84} Q ${cx - 6} ${cy - 94} ${cx + 56} ${cy - 32} Z" fill="${INK}" ${st(5)}/>`;
   });
   // nariz e boca: lábios pintados, fechados e firmes (o meio sorriso da versão anterior lia como comédia no teste cego)
   g += `<path d="M 12 2 C 18 28 22 44 14 56 M -18 66 Q 0 80 22 64" fill="none" ${st(7, shade(sk, 0.46))}/><path d="M -6 -8 L -8 44" fill="none" stroke="${skL}" stroke-width="9" stroke-linecap="round" opacity="0.5"/>`;
-  g += `<path d="M -54 114 Q -28 96 -2 105 Q 26 95 56 110 Q 28 119 0 118 Q -28 120 -54 114 Z" fill="#9E1B32" ${st(6)}/><path d="M -49 116 Q 2 154 52 113 Q 26 121 0 120 Q -26 122 -49 116 Z" fill="#C2253F" ${st(6)}/><path d="M -12 132 Q 4 137 20 131" fill="none" stroke="#FFB3BF" stroke-width="5" stroke-linecap="round" opacity="0.85"/>`;
+  if (o.susto) g += `<path d="M -44 104 Q 0 86 44 104 Q 52 172 0 188 Q -52 172 -44 104 Z" fill="#3A0A14" stroke="#B0203A" stroke-width="12" stroke-linejoin="round"/><path d="M -44 104 Q 0 86 44 104 Q 52 172 0 188 Q -52 172 -44 104 Z" fill="none" ${st(5)}/><path d="M -34 110 Q 0 98 34 110 L 32 122 Q 0 112 -32 122 Z" fill="#FFFDF2"/><path d="M -22 168 Q 0 160 22 168 Q 10 182 0 182 Q -10 182 -22 168 Z" fill="#C2465A"/>`;
+  else g += `<path d="M -54 114 Q -28 96 -2 105 Q 26 95 56 110 Q 28 119 0 118 Q -28 120 -54 114 Z" fill="#9E1B32" ${st(6)}/><path d="M -49 116 Q 2 154 52 113 Q 26 121 0 120 Q -26 122 -49 116 Z" fill="#C2253F" ${st(6)}/><path d="M -12 132 Q 4 137 20 131" fill="none" stroke="#FFB3BF" stroke-width="5" stroke-linecap="round" opacity="0.85"/>`;
   g += `<path d="M -22 172 Q 0 182 24 170" fill="none" ${st(5, shade(sk, 0.5))} opacity="0.6"/>`;
   // cabelo da frente (repartido ao meio) e a coroa
   g += `<path d="M 0 -256 C -90 -256 -160 -196 -156 -30 C -138 -128 -86 -188 0 -214 C 86 -188 138 -128 156 -30 C 160 -196 90 -256 0 -256 Z" fill="${hair}" ${st(12)}/>`;
   g += `<path d="M -120 -150 Q -84 -206 -24 -226 M 120 -150 Q 84 -206 24 -226" fill="none" stroke="#4A4A5A" stroke-width="7" stroke-linecap="round" opacity="0.7"/>`;
-  g += G(0, -246, 2.1, crownSvg(JEZ.gems, 1), -5);
+  if (!o.semCoroa) g += G(0, -246, 2.1, crownSvg(JEZ.gems, 1), -5);
   // a mão com o pincel de kohl, chegando ao canto do olho
   if (o.pincel !== false) {
     g += `<g transform="translate(-44 0)"><line x1="204" y1="-70" x2="446" y2="262" ${st(30)}/><line x1="232" y1="-32" x2="446" y2="262" stroke="#F0C04A" stroke-width="16" stroke-linecap="round"/><line x1="236" y1="-30" x2="330" y2="100" stroke="#FFF2B8" stroke-width="5" stroke-linecap="round" opacity="0.8"/><line x1="204" y1="-70" x2="228" y2="-37" stroke="${INK}" stroke-width="20" stroke-linecap="round"/>`;
@@ -284,9 +289,46 @@ function cenaCurso(o = {}) {
   if (o.texto) s += capaTexto([{ t: o.texto, w: o.w || 600, traco: 0.15, fill: 'ouro' }], { x: 56, y: 48, rot: -3 });
   return s + capaGrao(1920, 1080, 0.14);
 }
-const miniA = () => cenaCurso();
-const miniB = () => cenaCurso({ texto: 'SEM TÚMULO', w: 780 });
-const miniC = () => cenaCurso({ ceu: 'tarde' });
+// v4 saiu de uso em 30/11: passava no checklist da aula 01 do módulo 06, mas falhava na aula 07 do módulo
+// "Hackeando a Mente do Espectador" (rosto neutro não gera clique; a miniatura precisa provocar emoção e criar pergunta),
+// tinha três áreas de cor grandes em vez de uma dominante e os cães cortados na borda.
+
+// ===================================================================================== v5 (2026-11-30): curso inteiro
+// Aula 07 (emoção visual): um rosto com emoção forte e exagerada; surpresa é a que mais gera clique. É o que o vídeo
+// mostra na queda (2 Reis 9:33): ela cai de olhos arregalados, e a coroa voa. Micro-história (7.7): ela olha para
+// algo embaixo; lá estão os cães (1 Reis 21:23). Pré-clique (aula 01): conflito (rainha × cães), promessa de sentir
+// algo, curiosidade (o que aconteceu?) e, com o título, a lacuna (anunciada anos antes). Fórmula dos maiores canais (7.6):
+// um rosto, uma cor dominante, no máximo 2 palavras. Manual (seções 10 a 12): foco único, nada cortado nas bordas.
+// Os cães agora têm corpo e ficam inteiros no quadro.
+function caoInteiro(x, y, s, o = {}) {
+  // corpo sentado, de lado, olhando para cima à direita; (x, y) = onde as patas tocam o chão
+  const INK = CAPA.ink, pelo = o.pelo || '#7A6150', escuro = shade(pelo, 0.72), st = (w) => `stroke="${INK}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
+  let g = `<ellipse cx="10" cy="6" rx="190" ry="22" fill="#000" opacity="0.18"/>`;
+  g += `<path d="M -160 0 C -190 -60 -170 -160 -110 -210 C -60 -250 10 -270 40 -330 L 120 -300 C 110 -230 90 -170 80 -100 L 90 0 Z" fill="${pelo}" ${st(12)}/>`;   // corpo e peito
+  g += `<path d="M -150 -10 C -200 -30 -240 -10 -250 30" fill="none" stroke="${INK}" stroke-width="26" stroke-linecap="round"/><path d="M -150 -10 C -200 -30 -240 -10 -250 30" fill="none" stroke="${escuro}" stroke-width="14" stroke-linecap="round"/>`;   // o rabo
+  g += `<path d="M 20 -150 L 30 -4 L 70 -4 L 74 -150 Z" fill="${escuro}" ${st(10)}/><path d="M 60 -160 L 74 -4 L 114 -4 L 104 -170 Z" fill="${pelo}" ${st(10)}/>`;   // as patas da frente
+  g += `<path d="M -120 -20 C -130 -90 -60 -120 -20 -80 C 0 -50 -10 -10 -30 0 Z" fill="${escuro}" ${st(10)}/>`;   // a coxa de trás
+  g += `<g transform="translate(70 -330) rotate(-28) scale(0.62)">${caoCabeca(0, 0, 1, { pelo, claro: o.claro }).replace(/^<g[^>]*>/, '').replace(/<\/g>$/, '')}</g>`;
+  return `<g transform="translate(${x} ${y}) scale(${o.flip ? -s : s} ${s})">${g}</g>`;
+}
+function cenaSusto(o = {}) {
+  const INK = CAPA.ink, laranja = o.cor === 'laranja', base = laranja ? [[0, '#FF7A1A'], [1, '#FFB347']] : [[0, '#00A8F0'], [1, '#6FDCFF']];
+  let s = capaFundo(base) + capaLuz(1240, 430, 620, '#FFFFFF', 0.55);
+  // riscos de movimento: ela está caindo
+  s += [[1010, 60, 380], [1090, 0, 300], [1500, 40, 420], [1580, 120, 300], [960, 380, 240], [1640, 420, 260]].map(([x, y, h]) => `<line x1="${x}" y1="${y}" x2="${x}" y2="${y + h}" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round" opacity="0.45"/>`).join('');
+  // a coroa voando, solta da cabeça
+  s += `<g opacity="0.55">${[0, 1, 2].map((k) => `<path d="M ${1400 - k * 34} ${330 + k * 30} l -70 60" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round"/>`).join('')}</g>`;
+  s += G(1500, 290, 2.6, crownSvg(JEZ.gems, 1), 28);
+  // ela, inclinada, de olhos arregalados, olhando para baixo, para os cães
+  s += `<g transform="translate(1250 600) scale(0.96) rotate(-14)" filter="drop-shadow(-18px 24px 22px rgba(2,30,70,0.35))">${rainhaRetrato({ olhar: [-0.7, 0.9], luz: laranja ? '#FFE0A0' : '#CFF4FF', quente: '#FFC26A', pincel: false, susto: true, semCoroa: true })}</g>`;
+  // os cães, inteiros, no chão, embaixo à esquerda, rosnando para cima
+  s += caoCabeca(700, 930, 0.86, { rot: -24, pelo: '#5E4E44', claro: '#8A7462' }) + caoCabeca(300, 860, 1.08, { rot: -28 });
+  if (o.texto) s += capaTexto([{ t: o.texto, w: o.w || 640, traco: 0.15, fill: 'ouro' }], { x: 60, y: 54, rot: -3 });
+  return s + capaGrao(1920, 1080, 0.12);
+}
+const miniA = () => cenaSusto();
+const miniB = () => cenaSusto({ texto: 'SEM TÚMULO', w: 780 });
+const miniC = () => cenaSusto({ cor: 'laranja' });
 // Capa vertical (TikTok e Instagram; 1080×1920): o nome no terço de cima (a grade não mostra título), o box embaixo
 // dele, a rainha no meio e os cães subindo dos lados. Tudo no miolo 3:4 (y 240 a 1680); canto de baixo à esquerda livre.
 function capaVertical() {
