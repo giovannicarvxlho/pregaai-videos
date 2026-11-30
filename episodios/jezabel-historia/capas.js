@@ -367,10 +367,13 @@ function cranio(x, y, s, rot = 0) {
   return G(x, y, s, g, rot);
 }
 function cenaEiNerd(o = {}) {
-  const INK = CAPA.ink, ciano = o.ceu === 'ciano', WX = 560, WR = 250, WT = 56, WB = 600, id = 'en' + (++_capaId);
-  let s = capaFundo(ciano ? [[0, '#0FA4F0'], [1, '#8FE3FF']] : [[0, '#FF6A1A'], [0.55, '#FFA03A'], [1, '#FFD98A']]);
+  const INK = CAPA.ink, ciano = o.ceu === 'ciano', noite = o.ceu === 'noite', WX = 560, WR = 250, WT = 56, WB = 600, id = 'en' + (++_capaId);
+  const CEUS = { laranja: [[0, '#FF6A1A'], [0.55, '#FFA03A'], [1, '#FFD98A']], ciano: [[0, '#0FA4F0'], [1, '#8FE3FF']], verde: [[0, '#00B37A'], [1, '#8FF0C8']],
+    roxo: [[0, '#5A1FC8'], [1, '#A77BFF']], noite: [[0, '#0B1A4A'], [0.6, '#1E3F8F'], [1, '#3A66C0']] };
+  let s = capaFundo(CEUS[o.ceu || 'laranja']);
+  if (noite) s += `<circle cx="1760" cy="150" r="58" fill="#F6EFD6"/><circle cx="1784" cy="136" r="52" fill="#1A3478"/>` + capaLuz(1330, 820, 520, '#FFB04A', 0.6);
   // o palácio: o muro à esquerda, com a janela alta
-  s += `<defs><clipPath id="${id}m"><rect x="-100" y="-100" width="1230" height="1300"/></clipPath></defs><g clip-path="url(#${id}m)">${muro(-100, -100, 1130, 1300, ciano ? { base: '#F2D6A8', line: '#C9A273' } : { base: '#EDBE84', line: '#BE8A52' }, 31, 96)}</g>`;
+  s += `<defs><clipPath id="${id}m"><rect x="-100" y="-100" width="1230" height="1300"/></clipPath></defs><g clip-path="url(#${id}m)">${muro(-100, -100, 1130, 1300, noite ? { base: '#7A6A78', line: '#4A3E50' } : ciano ? { base: '#F2D6A8', line: '#C9A273' } : { base: '#EDBE84', line: '#BE8A52' }, 31, 96)}</g>`;
   s += `<defs><linearGradient id="${id}l" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3A1A08" stop-opacity="0.35"/><stop offset="0.6" stop-color="#3A1A08" stop-opacity="0"/><stop offset="1" stop-color="#FFB45C" stop-opacity="0.25"/></linearGradient></defs><rect x="-100" y="-100" width="1230" height="1300" fill="url(#${id}l)"/>` + capaLuz(WX, 330, 520, '#FFD27A', 0.35);
   s += `<rect x="1100" y="-100" width="30" height="1300" fill="#000" opacity="0.14"/><line x1="1130" y1="-100" x2="1130" y2="1300" stroke="${INK}" stroke-width="10"/>`;
   s += `<path d="${arcoJ(WX, WR + 34, WT - 26, WB)}" fill="#FFF0D2" stroke="${INK}" stroke-width="10" stroke-linejoin="round"/>`;
@@ -385,13 +388,19 @@ function cenaEiNerd(o = {}) {
   s += seta(1100, 500, 1110, 760, 1000, 874);
   /* seta antiga removida */
   // quem reage: o homem que foi enterrá-la, assustado, olhando para a janela
-  s += retrato({ x: 1580, y: 560, s: 1.18, skin: '#B98256', hair: '#2F2622', cover: '#EFE6DA', robe: '#D9CEC0', mood: 'espanto', look: [-1, -0.35], lado: 1, luz: '#FFE7B0', suor: true });
+  // a tocha dele (no vídeo, eles vão à noite, com tocha)
+  if (o.tocha || noite) s += `<g transform="translate(1250 380)"><line x1="0" y1="0" x2="-30" y2="420" stroke="${INK}" stroke-width="26" stroke-linecap="round"/><line x1="0" y1="0" x2="-30" y2="420" stroke="#8A5A33" stroke-width="14" stroke-linecap="round"/><path d="M -6 -10 C -50 -70 -10 -120 0 -170 C 20 -120 60 -80 14 -10 Z" fill="#FFB02E" stroke="${INK}" stroke-width="8" stroke-linejoin="round"/><path d="M 0 -20 C -18 -54 0 -84 4 -110 C 14 -80 26 -56 8 -20 Z" fill="#FFF1A0"/></g>` + capaLuz(1250, 260, 260, '#FFC24A', 0.5);
+  s += retrato({ x: o.close ? 1560 : 1580, y: o.close ? 640 : 560, s: o.close ? 1.5 : 1.18, skin: '#B98256', hair: '#2F2622', cover: '#EFE6DA', robe: '#D9CEC0', mood: 'espanto', look: o.camera ? [-0.15, 0.05] : [-1, -0.35], lado: 1, luz: noite ? '#FFC870' : '#FFE7B0', suor: true });
   if (o.texto !== false) s += capaTexto([{ t: 'SEM', w: 330, traco: 0.16, fill: '#FFFFFF' }, { t: 'TÚMULO', w: 560, traco: 0.16, fill: 'ouro' }], { x: 64, y: 700, rot: -3, gap: 0.04 });
+  if (o.espelho) s = `<g transform="translate(1920 0) scale(-1 1)">${s}</g>`;
   return s + capaGrao(1920, 1080, 0.1) + moldura() + seloCanal(46, 40);
 }
 const miniA = () => cenaEiNerd();
 const miniB = () => cenaEiNerd({ texto: false });
 const miniC = () => cenaEiNerd({ ceu: 'ciano' });
+// variações do modelo B (sem texto) pedidas em 30/11: miniatura-v.html?v=<n>
+const VARIACOES_B = [{}, { ceu: 'verde' }, { ceu: 'roxo' }, { camera: true }, { close: true }, { espelho: true }, { ceu: 'noite' }];
+const miniV = (n) => cenaEiNerd({ texto: false, ...VARIACOES_B[n] });
 // Capa vertical (TikTok e Instagram; 1080×1920): o nome no terço de cima (a grade não mostra título), o box embaixo
 // dele, a rainha no meio e os cães subindo dos lados. Tudo no miolo 3:4 (y 240 a 1680); canto de baixo à esquerda livre.
 function capaVertical() {
