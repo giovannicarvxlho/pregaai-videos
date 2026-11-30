@@ -420,7 +420,8 @@ function memoria(inner, t, t0, o = {}) {
 // e legenda clara sobre fundo claro ficavam difíceis de ler.
 const PE_LEGENDA = `<defs><linearGradient id="jzPeLeg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="0.55" stop-color="#000" stop-opacity="0.32"/><stop offset="1" stop-color="#000" stop-opacity="0.5"/></linearGradient></defs><rect x="0" y="790" width="${W}" height="${H - 790}" fill="url(#jzPeLeg)"/>`;
 function comLegenda(cenas) {
-  return cenas.map((c) => ({ ...c, dark: true, f: (t) => { const r = c.f(t); return { svg: r.svg + PE_LEGENDA, html: r.html || '' }; } }));
+  // a tela final (end) não tem legenda nem a sombra dela
+  return cenas.map((c) => (c.end ? c : { ...c, dark: true, f: (t) => { const r = c.f(t); return { svg: r.svg + PE_LEGENDA, html: r.html || '' }; } }));
 }
 
 // Cartão de espera (para bloco ainda sem cenas): fundo escuro com o número do bloco.
@@ -5937,36 +5938,54 @@ const BLOCO_CURTO = (() => {
     const px = x0 + w / 2, py = y0 + h / 2, pul = 1 + 0.06 * Math.sin(lt * 6);
     s += `<g transform="translate(${f1(px)} ${f1(py)}) scale(${r3(pul)})"><circle r="44" fill="#000" opacity="0.62"/><path d="M -14 -24 L 26 0 L -14 24 Z" fill="#FFFFFF"/></g>`;
     s += `<rect x="${x0 + w - 74}" y="${f1(y0 + h - 40)}" width="64" height="30" rx="6" fill="#000" opacity="0.85"/><text x="${x0 + w - 42}" y="${f1(y0 + h - 18)}" text-anchor="middle" font-family="Geist" font-weight="700" font-size="20" fill="#FFFFFF">7:53</text>`;
-    s += `<text x="${x0 + 2}" y="${f1(y0 + h + 42)}" font-family="Geist" font-weight="800" font-size="28" fill="#FFFFFF">O pecado que DESTRUIU</text><text x="${x0 + 2}" y="${f1(y0 + h + 76)}" font-family="Geist" font-weight="800" font-size="28" fill="#FFFFFF">Jezabel</text>`;
+    s += `<text x="${x0 + 2}" y="${f1(y0 + h + 42)}" font-family="Geist" font-weight="800" font-size="28" fill="#FFFFFF">O PECADO QUE DESTRUIU</text><text x="${x0 + 2}" y="${f1(y0 + h + 76)}" font-family="Geist" font-weight="800" font-size="28" fill="#FFFFFF">JEZABEL</text>`;
     s += `</g>`;
     const tag = pop(lt, 0.25, 0.4);
     s += `<g transform="translate(${x0 + 4} ${f1(y0 - 34)}) scale(${r3(tag)})"><rect x="0" y="-34" width="318" height="46" rx="10" fill="#FFE600" stroke="#120E0C" stroke-width="5"/><text x="159" y="-1" text-anchor="middle" font-family="'Gasoek One'" font-size="26" fill="#120E0C">VÍDEO COMPLETO</text></g>`;
     return { svg: s, html: '' };
   }
-  // 102 "E, se você quer estudar a Bíblia com um plano feito sob medida pra você, o PregaAI monta o seu.": o app, com a
-  // legenda (o cartão final, que vem depois, não tem legenda). O selo da Google Play entra inteiro, sem mudar cor nem
-  // proporção, com respiro de 1/4 da altura; a linha das marcas da Google fica no cartão final.
-  function scApp(t) {
-    const lt = t - (a102 - 0.12), ic = pop(lt, 0.15, 0.45), nm = E.out(prog(lt, 0.45, 0.85)), sb = E.out(prog(lt, 0.7, 1.1)), bd = pop(lt, 1.0, 0.45), ip = E.out(prog(lt, 1.4, 1.8));
-    let s = `<defs><radialGradient id="jzCurtoApp" cx="50%" cy="48%" r="60%"><stop offset="0" stop-color="#1E3F8F"/><stop offset="1" stop-color="#0B1020"/></radialGradient></defs><rect x="-200" y="-200" width="2320" height="1480" fill="url(#jzCurtoApp)"/>`;
-    // de cima para baixo, entre o alto da tela e a legenda, que desde 30/11 fica embaixo (y > ~690 da cena)
-    s += `<g transform="translate(960 328) scale(${r3(ic)})"><rect x="-62" y="-62" width="124" height="124" rx="29" fill="#2383E2" stroke="#FFFFFF" stroke-width="5"/><g transform="translate(-46 -23) scale(0.23)">${fishGlyph('#FFFFFF', '#2383E2')}</g></g>`;
-    s += `<text x="960" y="${f1(442 + (1 - nm) * 14)}" text-anchor="middle" font-family="Geist" font-weight="800" font-size="50" fill="#FFFFFF" opacity="${r3(nm)}">PregaAI</text>`;
-    s += `<text x="960" y="480" text-anchor="middle" font-family="Geist" font-weight="600" font-size="23" fill="#BFD8FF" opacity="${r3(sb)}">Plano de leitura bíblica com IA</text>`;
-    s += `<g transform="translate(960 537) scale(${r3(bd)})"><image href="${PRELOAD[1]}" x="-101" y="-30" width="202" height="60" preserveAspectRatio="xMidYMid meet"/></g>`;
-    s += `<text x="960" y="606" text-anchor="middle" font-family="Geist" font-weight="600" font-size="23" fill="#FFFFFF" opacity="${r3(ip)}">No iPhone: <tspan font-weight="800" fill="#7FB8FF">app.pregaai.com</tspan></text>`;
-    return { svg: s, html: '' };
-  }
+  // 102 "E, se você quer estudar a Bíblia com um plano feito sob medida pra você, o Prega aí monta o seu.": a tela
+  // final (cartaoPlano, no fim deste arquivo) já durante a chamada falada, com a legenda; depois da fala, a mesma tela
+  // parada até o fim do vídeo (pedido do Giovanni em 2026-11-30).
+  const a102c = a102 - 0.12;
+  const scApp = (t) => cartaoPlano(t, a102c);
   return {
     cenas: [
       { a: a100 - 0.3, b: a101 - 0.12, f: scSobrou, ref: null, dark: ab.dark, cut: true },
       { a: a101 - 0.12, b: a102 - 0.12, f: scCompleto, ref: null, dark: true, cut: true },
-      { a: a102 - 0.12, b: CURTO_FIM + 0.2, f: scApp, ref: null, dark: true, cut: true, semCta: true },
+      { a: a102 - 0.12, b: CURTO_FIM + 0.2, f: scApp, ref: null, dark: true, cut: true, semCta: true, end: true, plano: true },
     ],
     // depois da fala, o cartão final padrão (o app e as referências), até o fim do vídeo
-    fim: { a: CURTO_FIM + 0.2, b: CURTO_FIM + 9, f: (t) => endCard(t, CURTO_FIM + 0.2, ['1 Reis 21', '2 Reis 9']), ref: null, end: true, cut: true },
+    fim: { a: CURTO_FIM + 0.2, b: CURTO_FIM + 9, f: (t) => cartaoPlano(t, a102c), ref: null, end: true, cut: true },
   };
 })();
+
+// Tela final dos curtos (pedido do Giovanni em 2026-11-30): o logo do PregaAI uma vez só, "Faça seu plano sob
+// medida", o selo oficial da Google Play inteiro (respiro de 1/4 da altura) e o endereço do iPhone; sem as
+// referências e sem o cartão com o ícone, que repetia o logo. Tudo acima da legenda (y < ~1230 do vertical).
+// janela: true desenha na janela da cena 16:9 que o layout foco mostra (x 656 a 1264, escala 0,5625), para a cena
+// poder ter legenda; sem janela, é o cartão final (end: true), já em 1080 × 1920.
+function cartaoPlano(t, t0, o = {}) {
+  const lt = t - t0;
+  const swim = E.out(prog(lt, 0.0, 0.9)), fx = lerp(-420, 0, swim), wig = Math.sin(lt * 9) * 6 * (1 - swim * 0.7);
+  const wm = E.out(prog(lt, 0.55, 1.05)), hd = E.out(prog(lt, 0.85, 1.25)), bd = pop(lt, 1.2, 0.45), ip = E.out(prog(lt, 1.6, 2.0)), lg = E.out(prog(lt, 1.8, 2.2));
+  const up = (p) => `opacity:${f1(clamp(p) * 100) / 100};transform:translateY(${f1((1 - p) * 20)}px)`;
+  const corpo = `<div class="end" style="top:330px">
+    <div class="logo">
+      <svg class="fish" viewBox="0 0 400 200" style="transform:translateX(${f1(fx)}px) rotate(${f1(wig)}deg)">${fishGlyph(C.b500, C.paper)}</svg>
+      <svg class="wm" viewBox="0 0 651 100" preserveAspectRatio="none" style="opacity:${wm};transform:translateX(${f1((1 - wm) * 40)}px)">${wordmark(C.ink)}</svg>
+    </div>
+    <div class="end-head" style="${up(hd)};margin-top:70px">Faça seu plano sob medida</div>
+    <img class="play" src="assets/google-play-badge.png" style="margin-top:70px;width:560px;opacity:${f1(clamp(bd) * 100) / 100};transform:scale(${f1(bd * 100) / 100})">
+    <div class="end-web" style="${up(ip)};margin-top:44px">No iPhone: <b>app.pregaai.com</b></div>
+  </div>
+  <div class="legal" style="opacity:${lg}">Google Play e o logotipo do Google Play são marcas da Google LLC.</div>`;
+  if (!o.janela) return { svg: `<rect width="${W}" height="${H}" fill="${C.paper}"/>`, html: corpo };
+  return {
+    svg: `<rect x="-200" y="-200" width="2320" height="1480" fill="${C.paper}"/>`,
+    html: `<div style="position:absolute;left:656.25px;top:0;width:1080px;height:1920px;transform:scale(0.5625);transform-origin:0 0">${corpo}</div>`,
+  };
+}
 
 
 // ====================================================================== curto 2: frases 103 a 126 (só no curto)
@@ -5978,45 +5997,68 @@ const BLOCO_CURTO2 = (() => {
   const P = 103;
   const todas = [BLOCO_1, BLOCO_2, BLOCO_3, BLOCO_4, BLOCO_5, BLOCO_6, BLOCO_7].flatMap((b) => b.cenas);
   const fonte = (ts) => todas.find((c) => c.a <= ts && c.b > ts) || todas[todas.length - 1];
+  // [frase do curto (0 a 21), trechos do longo tocados em sequência ([início, fim] no longo), referência, âncora]
+  // âncora [instante no longo, palavra da frase]: aquele instante do longo cai na palavra (o fogo bate no "caiu").
+  // Os trechos têm quase a duração da frase, para a animação não ficar em câmera lenta.
   const MAPA = [
-    [0, 94.3, 98.9, null],             // Um profeta pediu fogo do céu. E o fogo caiu.
-    [1, 137.7, 140.1, null],           // Mas o mais estranho não foi isso...
-    [2, 146.0, 151.2, null],           // Você já ganhou uma batalha enorme...
-    [3, 76.4, 83.0, '1 Reis 18:22'],   // Era Elias. No monte Carmelo...
-    [4, 83.1, 88.4, '1 Reis 18:24'],   // O deus que respondesse com fogo...
-    [5, 88.6, 92.4, '1 Reis 18:26'],   // Eles gritaram a manhã inteira...
-    [6, 84.6, 86.4, '1 Reis 18:27'],   // Ao meio-dia, Elias até começou a tirar sarro deles:
-    [7, 86.0, 88.4, null],             // "Gritem mais alto! ..."
-    [8, 92.5, 94.0, null],             // Eles gritaram até a tarde e nada.
-    [9, 94.2, 103.6, '1 Reis 18:38'],  // Então chegou a vez de Elias... a água da valeta.
-    [10, 109.9, 113.2, '1 Reis 19:2'], // Porém, depois chegou um recado da rainha Jezabel:
-    [11, 113.3, 121.4, null],          // "Que os deuses me castiguem..."
-    [12, 121.5, 125.5, null],          // Traduzindo: amanhã, a esta hora, você morre.
-    [13, 125.7, 131.4, '1 Reis 19:3'], // E o homem que desafiou... teve medo. E fugiu.
-    [14, 137.7, 143.4, '1 Reis 19:4'], // Andou um dia inteiro deserto adentro...
-    [15, 143.5, 145.6, null],          // "Já tive o bastante, Senhor. Tira a minha vida."
-    [16, 145.8, 151.2, null],          // Esse foi o pedido. Mas... a resposta.
-    [17, 151.3, 154.2, '1 Reis 19:5'], // Não veio bronca. Elias dormiu. E um anjo acordou ele.
-    [18, 154.0, 154.9, null],          // Do lado, tinha pão quente e um jarro de água.
-    [19, 154.6, 155.7, '1 Reis 19:7'], // Depois, o anjo voltou e disse...
-    [20, 137.8, 139.8, null],          // Se você chegou no seu limite...
-    [21, 155.9, 162.2, null],          // E Jezabel? Ela ainda ia mandar outro recado...
+    [0, [[94.3, 98.9]], null, [97.12, 'caiu']],                  // Um profeta pediu fogo do céu. E o fogo caiu.
+    [1, [[137.7, 141.0]], null],                                 // Mas o mais estranho não foi isso...
+    [2, [[125.7, 128.5], [146.0, 148.4]], null],                 // Você já ganhou uma batalha enorme...
+    [3, [[76.4, 83.0]], '1 Reis 18:22'],                         // Era Elias. No monte Carmelo...
+    [4, [[83.1, 86.5]], '1 Reis 18:24'],                         // O deus que respondesse com fogo...
+    [5, [[88.6, 92.4]], '1 Reis 18:26'],                         // Eles gritaram a manhã inteira...
+    [6, [[83.1, 85.5]], '1 Reis 18:27'],                         // Ao meio-dia, Elias até começou a tirar sarro deles:
+    [7, [[85.5, 90.5]], null],                                   // "Gritem mais alto! ..."
+    [8, [[91.0, 94.0]], null],                                   // Eles gritaram até a tarde e nada.
+    [9, [[94.2, 103.6]], '1 Reis 18:38', [97.12, 'caiu']],       // Então chegou a vez de Elias... a água da valeta.
+    [10, [[109.9, 113.2]], '1 Reis 19:2'],                       // Porém, depois chegou um recado da rainha Jezabel:
+    [11, [[113.3, 121.4]], null],                                // "Que os deuses me castiguem..."
+    [12, [[121.5, 125.5]], null],                                // Traduzindo: amanhã, a esta hora, você morre.
+    [13, [[131.6, 133.6], [125.7, 131.4]], '1 Reis 19:3'],       // E o homem que desafiou 450 profetas... E fugiu.
+    [14, [[137.7, 143.4]], '1 Reis 19:4'],                       // Andou um dia inteiro deserto adentro...
+    [15, [[142.5, 145.7]], null],                                // "Já tive o bastante, Senhor. Tira a minha vida."
+    [16, [[145.8, 151.2]], null],                                // Esse foi o pedido. Mas... a resposta.
+    [17, [[148.5, 154.2]], '1 Reis 19:5'],                       // Não veio bronca. Elias dormiu. E um anjo acordou ele.
+    [18, [[152.9, 155.7]], null],                                // Do lado, tinha pão quente e um jarro de água.
+    [19, [[151.6, 155.7], [137.6, 140.2]], '1 Reis 19:7'],       // Depois, o anjo voltou e disse... (e a viagem)
+    [20, [[148.4, 151.3], [152.9, 155.0]], null],                // Se você chegou no seu limite... pão e descanso.
+    [21, [[155.9, 162.2]], null],                                // E Jezabel? Ela ainda ia mandar outro recado...
   ];
-  const ini = (k) => SEGS[P + k][0] - 0.12;
+  // a 1ª cena começa antes da fala (o curto abre 1 s antes da narração, pedido do Giovanni em 2026-11-30)
+  const ini = (k) => (k === 0 ? SEGS[P][0] - 1.4 : SEGS[P + k][0] - 0.12);
   const fimK = (k) => (P + k + 1 < SEGS.length ? SEGS[P + k + 1][0] - 0.12 : CURTO2_FIM + 0.2);
-  const cenas = MAPA.map(([k, s0, s1, ref]) => {
-    const a = ini(k), b = fimK(k);
-    const f = (t) => { const ts = s0 + (Math.min(Math.max(t, a), b) - a) * (s1 - s0) / (b - a); return fonte(ts).f(ts); };
-    return { a, b, f, ref, dark: true, cut: true };
-  });
-  // 22 "Tá no vídeo completo, aqui no perfil." e 23, o app: as mesmas cenas do curto 1, no tempo das frases novas
-  const [, cCompleto, cApp] = BLOCO_CURTO.cenas;
+  // pontos [instante do curto, instante do longo] de cada frase: trechos em sequência, repartidos pela duração
+  const pontos = (k, trechos, ancora) => {
+    const a = ini(k), b = fimK(k), tot = trechos.reduce((x, [u, v]) => x + v - u, 0);
+    if (ancora) { const [s0, s1] = trechos[0], tw = palavra(P + k, ancora[1]); return [[[a, s0], [tw, ancora[0]], [b, s1]]]; }
+    let t = a; return trechos.map(([u, v]) => { const d = (v - u) / tot * (b - a), r = [[t, u], [t + d, v]]; t += d; return r; });
+  };
+  // tempo de uma palavra direto do SEGS (o wordTime do lib.js só existe depois que as cenas carregam)
+  const palavra = (i, w) => { const pal = SEGS[i][2].replace(/\|/g, ' ').split(/\s+/).filter(Boolean); const k = pal.findIndex((p) => p.toLowerCase().replace(/[.,:"!?]/g, '') === w); return SEGS[i][4][k]; };
+  const MAPA_TEMPO = [];
+  const cenas = [];
+  for (const [k, trechos, ref, ancora] of MAPA) {
+    for (const pts of pontos(k, trechos, ancora)) {
+      const a = pts[0][0], b = pts[pts.length - 1][0];
+      MAPA_TEMPO.push(pts);
+      const f = (t) => {
+        const tt = Math.min(Math.max(t, a), b);
+        let i = 0; while (i < pts.length - 2 && tt > pts[i + 1][0]) i++;
+        const [[t0, s0], [t1, s1]] = [pts[i], pts[i + 1]], ts = s0 + (tt - t0) * (s1 - s0) / (t1 - t0);
+        return fonte(ts).f(ts);
+      };
+      cenas.push({ a, b, f, ref: cenas.length && cenas[cenas.length - 1].ref === ref ? null : ref, dark: true, cut: true });
+    }
+  }
+  // 22 "Tá no vídeo completo, aqui no perfil." (a mesma cena do curto 1) e 23, a chamada do app, já na tela final
+  const [, cCompleto] = BLOCO_CURTO.cenas;
   const a22 = ini(22), a23 = ini(23);
   cenas.push({ a: a22, b: a23, f: (t) => cCompleto.f(cCompleto.a + (t - a22)), ref: null, dark: true, cut: true });
-  cenas.push({ a: a23, b: CURTO2_FIM + 0.2, f: (t) => cApp.f(cApp.a + (t - a23)), ref: null, dark: true, cut: true, semCta: true });
+  cenas.push({ a: a23, b: CURTO2_FIM + 0.2, f: (t) => cartaoPlano(t, a23), ref: null, dark: true, cut: true, semCta: true, end: true, plano: true });
   return {
     cenas,
-    fim: { a: CURTO2_FIM + 0.2, b: CURTO2_FIM + 9, f: (t) => endCard(t, CURTO2_FIM + 0.2, ['1 Reis 18', '1 Reis 19']), ref: null, end: true, cut: true },
+    fim: { a: CURTO2_FIM + 0.2, b: CURTO2_FIM + 9, f: (t) => cartaoPlano(t, a23), ref: null, end: true, cut: true },
+    mapaTempo: MAPA_TEMPO,
   };
 })();
 

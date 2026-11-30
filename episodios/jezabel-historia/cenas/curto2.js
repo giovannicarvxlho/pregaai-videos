@@ -7,44 +7,67 @@ const BLOCO_CURTO2 = (() => {
   const P = 103;
   const todas = [BLOCO_1, BLOCO_2, BLOCO_3, BLOCO_4, BLOCO_5, BLOCO_6, BLOCO_7].flatMap((b) => b.cenas);
   const fonte = (ts) => todas.find((c) => c.a <= ts && c.b > ts) || todas[todas.length - 1];
+  // [frase do curto (0 a 21), trechos do longo tocados em sequência ([início, fim] no longo), referência, âncora]
+  // âncora [instante no longo, palavra da frase]: aquele instante do longo cai na palavra (o fogo bate no "caiu").
+  // Os trechos têm quase a duração da frase, para a animação não ficar em câmera lenta.
   const MAPA = [
-    [0, 94.3, 98.9, null],             // Um profeta pediu fogo do céu. E o fogo caiu.
-    [1, 137.7, 140.1, null],           // Mas o mais estranho não foi isso...
-    [2, 146.0, 151.2, null],           // Você já ganhou uma batalha enorme...
-    [3, 76.4, 83.0, '1 Reis 18:22'],   // Era Elias. No monte Carmelo...
-    [4, 83.1, 88.4, '1 Reis 18:24'],   // O deus que respondesse com fogo...
-    [5, 88.6, 92.4, '1 Reis 18:26'],   // Eles gritaram a manhã inteira...
-    [6, 84.6, 86.4, '1 Reis 18:27'],   // Ao meio-dia, Elias até começou a tirar sarro deles:
-    [7, 86.0, 88.4, null],             // "Gritem mais alto! ..."
-    [8, 92.5, 94.0, null],             // Eles gritaram até a tarde e nada.
-    [9, 94.2, 103.6, '1 Reis 18:38'],  // Então chegou a vez de Elias... a água da valeta.
-    [10, 109.9, 113.2, '1 Reis 19:2'], // Porém, depois chegou um recado da rainha Jezabel:
-    [11, 113.3, 121.4, null],          // "Que os deuses me castiguem..."
-    [12, 121.5, 125.5, null],          // Traduzindo: amanhã, a esta hora, você morre.
-    [13, 125.7, 131.4, '1 Reis 19:3'], // E o homem que desafiou... teve medo. E fugiu.
-    [14, 137.7, 143.4, '1 Reis 19:4'], // Andou um dia inteiro deserto adentro...
-    [15, 143.5, 145.6, null],          // "Já tive o bastante, Senhor. Tira a minha vida."
-    [16, 145.8, 151.2, null],          // Esse foi o pedido. Mas... a resposta.
-    [17, 151.3, 154.2, '1 Reis 19:5'], // Não veio bronca. Elias dormiu. E um anjo acordou ele.
-    [18, 154.0, 154.9, null],          // Do lado, tinha pão quente e um jarro de água.
-    [19, 154.6, 155.7, '1 Reis 19:7'], // Depois, o anjo voltou e disse...
-    [20, 137.8, 139.8, null],          // Se você chegou no seu limite...
-    [21, 155.9, 162.2, null],          // E Jezabel? Ela ainda ia mandar outro recado...
+    [0, [[94.3, 98.9]], null, [97.12, 'caiu']],                  // Um profeta pediu fogo do céu. E o fogo caiu.
+    [1, [[137.7, 141.0]], null],                                 // Mas o mais estranho não foi isso...
+    [2, [[125.7, 128.5], [146.0, 148.4]], null],                 // Você já ganhou uma batalha enorme...
+    [3, [[76.4, 83.0]], '1 Reis 18:22'],                         // Era Elias. No monte Carmelo...
+    [4, [[83.1, 86.5]], '1 Reis 18:24'],                         // O deus que respondesse com fogo...
+    [5, [[88.6, 92.4]], '1 Reis 18:26'],                         // Eles gritaram a manhã inteira...
+    [6, [[83.1, 85.5]], '1 Reis 18:27'],                         // Ao meio-dia, Elias até começou a tirar sarro deles:
+    [7, [[85.5, 90.5]], null],                                   // "Gritem mais alto! ..."
+    [8, [[91.0, 94.0]], null],                                   // Eles gritaram até a tarde e nada.
+    [9, [[94.2, 103.6]], '1 Reis 18:38', [97.12, 'caiu']],       // Então chegou a vez de Elias... a água da valeta.
+    [10, [[109.9, 113.2]], '1 Reis 19:2'],                       // Porém, depois chegou um recado da rainha Jezabel:
+    [11, [[113.3, 121.4]], null],                                // "Que os deuses me castiguem..."
+    [12, [[121.5, 125.5]], null],                                // Traduzindo: amanhã, a esta hora, você morre.
+    [13, [[131.6, 133.6], [125.7, 131.4]], '1 Reis 19:3'],       // E o homem que desafiou 450 profetas... E fugiu.
+    [14, [[137.7, 143.4]], '1 Reis 19:4'],                       // Andou um dia inteiro deserto adentro...
+    [15, [[142.5, 145.7]], null],                                // "Já tive o bastante, Senhor. Tira a minha vida."
+    [16, [[145.8, 151.2]], null],                                // Esse foi o pedido. Mas... a resposta.
+    [17, [[148.5, 154.2]], '1 Reis 19:5'],                       // Não veio bronca. Elias dormiu. E um anjo acordou ele.
+    [18, [[152.9, 155.7]], null],                                // Do lado, tinha pão quente e um jarro de água.
+    [19, [[151.6, 155.7], [137.6, 140.2]], '1 Reis 19:7'],       // Depois, o anjo voltou e disse... (e a viagem)
+    [20, [[148.4, 151.3], [152.9, 155.0]], null],                // Se você chegou no seu limite... pão e descanso.
+    [21, [[155.9, 162.2]], null],                                // E Jezabel? Ela ainda ia mandar outro recado...
   ];
-  const ini = (k) => SEGS[P + k][0] - 0.12;
+  // a 1ª cena começa antes da fala (o curto abre 1 s antes da narração, pedido do Giovanni em 2026-11-30)
+  const ini = (k) => (k === 0 ? SEGS[P][0] - 1.4 : SEGS[P + k][0] - 0.12);
   const fimK = (k) => (P + k + 1 < SEGS.length ? SEGS[P + k + 1][0] - 0.12 : CURTO2_FIM + 0.2);
-  const cenas = MAPA.map(([k, s0, s1, ref]) => {
-    const a = ini(k), b = fimK(k);
-    const f = (t) => { const ts = s0 + (Math.min(Math.max(t, a), b) - a) * (s1 - s0) / (b - a); return fonte(ts).f(ts); };
-    return { a, b, f, ref, dark: true, cut: true };
-  });
-  // 22 "Tá no vídeo completo, aqui no perfil." e 23, o app: as mesmas cenas do curto 1, no tempo das frases novas
-  const [, cCompleto, cApp] = BLOCO_CURTO.cenas;
+  // pontos [instante do curto, instante do longo] de cada frase: trechos em sequência, repartidos pela duração
+  const pontos = (k, trechos, ancora) => {
+    const a = ini(k), b = fimK(k), tot = trechos.reduce((x, [u, v]) => x + v - u, 0);
+    if (ancora) { const [s0, s1] = trechos[0], tw = palavra(P + k, ancora[1]); return [[[a, s0], [tw, ancora[0]], [b, s1]]]; }
+    let t = a; return trechos.map(([u, v]) => { const d = (v - u) / tot * (b - a), r = [[t, u], [t + d, v]]; t += d; return r; });
+  };
+  // tempo de uma palavra direto do SEGS (o wordTime do lib.js só existe depois que as cenas carregam)
+  const palavra = (i, w) => { const pal = SEGS[i][2].replace(/\|/g, ' ').split(/\s+/).filter(Boolean); const k = pal.findIndex((p) => p.toLowerCase().replace(/[.,:"!?]/g, '') === w); return SEGS[i][4][k]; };
+  const MAPA_TEMPO = [];
+  const cenas = [];
+  for (const [k, trechos, ref, ancora] of MAPA) {
+    for (const pts of pontos(k, trechos, ancora)) {
+      const a = pts[0][0], b = pts[pts.length - 1][0];
+      MAPA_TEMPO.push(pts);
+      const f = (t) => {
+        const tt = Math.min(Math.max(t, a), b);
+        let i = 0; while (i < pts.length - 2 && tt > pts[i + 1][0]) i++;
+        const [[t0, s0], [t1, s1]] = [pts[i], pts[i + 1]], ts = s0 + (tt - t0) * (s1 - s0) / (t1 - t0);
+        return fonte(ts).f(ts);
+      };
+      cenas.push({ a, b, f, ref: cenas.length && cenas[cenas.length - 1].ref === ref ? null : ref, dark: true, cut: true });
+    }
+  }
+  // 22 "Tá no vídeo completo, aqui no perfil." (a mesma cena do curto 1) e 23, a chamada do app, já na tela final
+  const [, cCompleto] = BLOCO_CURTO.cenas;
   const a22 = ini(22), a23 = ini(23);
   cenas.push({ a: a22, b: a23, f: (t) => cCompleto.f(cCompleto.a + (t - a22)), ref: null, dark: true, cut: true });
-  cenas.push({ a: a23, b: CURTO2_FIM + 0.2, f: (t) => cApp.f(cApp.a + (t - a23)), ref: null, dark: true, cut: true, semCta: true });
+  cenas.push({ a: a23, b: CURTO2_FIM + 0.2, f: (t) => cartaoPlano(t, a23), ref: null, dark: true, cut: true, semCta: true, end: true, plano: true });
   return {
     cenas,
-    fim: { a: CURTO2_FIM + 0.2, b: CURTO2_FIM + 9, f: (t) => endCard(t, CURTO2_FIM + 0.2, ['1 Reis 18', '1 Reis 19']), ref: null, end: true, cut: true },
+    fim: { a: CURTO2_FIM + 0.2, b: CURTO2_FIM + 9, f: (t) => cartaoPlano(t, a23), ref: null, end: true, cut: true },
+    mapaTempo: MAPA_TEMPO,
   };
 })();

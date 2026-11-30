@@ -4,7 +4,7 @@
 # - Música: o golpe da peça do Carmelo (20,9 s dentro dela, como no longo) cai no "caiu" do gancho e de novo no fogo
 #   da frase 112; o bordão escuro do ato 1 segura o meio; o lamento do Carmelo segue pelo deserto; o fecho termina
 #   com o golpe (33,7 s) no fim da última fala.
-# - Efeitos da biblioteca assets/sons/: fogo caindo nos dois fogos, pergaminho no recado, vento no deserto.
+# - Efeitos: os do longo, no instante da animação, pelo mapa das cenas; o fogo 50% mais baixo que no longo.
 # - Voz na frente: música ~13 LU abaixo enquanto fala; volume final em -14 LUFS, pico em -1,2 dBFS. Só numpy e ffmpeg.
 import json, os, re, subprocess, sys
 import numpy as np
@@ -32,7 +32,7 @@ def palavra(i, w):
     return ts[k] - A
 ini = lambda i: float(segs[i][0]) - A
 FIM_FALA = float(segs[126][1]) - A
-T_FOGO1, T_FOGO2 = palavra(103, 'caiu'), palavra(112, 'caiu')
+T_FOGO1, T_FOGO2 = palavra(103, 'caiu'), palavra(112, 'caiu')   # o fogo da animação cai nessas palavras (âncora do curto2.js)
 
 voz = np.zeros((N, 2)); v = dec(os.path.join(AQUI, 'narration.mp3'), A, B - A, 'loudnorm=I=-15:TP=-2.5:LRA=9'); voz[:len(v)] = v[:N]
 
@@ -55,17 +55,48 @@ t_c = ini(110); por(MUS, peca('carmelo', G - (T_FOGO2 - t_c), t_c, ini(124), 1.5
 t_f = ini(124) - 0.5; por(MUS, peca('fecho', 33.7 - (FIM_FALA - t_f), t_f, TOT, 1.2, 1.5), t_f)  # o fecho, com o golpe no fim da fala
 
 SFX = np.zeros((N, 2))
-def efeito(nome, t, g=-14, dur=None):
-    x = dec(os.path.join(RAIZ, 'assets', 'sons', nome + '.mp3'), None, dur)
-    pk = np.abs(x).max() or 1; por(SFX, x / pk * db2(g), t)
-efeito('fogo_cai', T_FOGO1 - 0.15, -10); efeito('fogo', T_FOGO1 + 0.3, -20, 3.5)
-efeito('fogo_cai', T_FOGO2 - 0.15, -9); efeito('fogo', T_FOGO2 + 0.3, -19, 6.0)
-efeito('pergaminho', ini(113) + 0.2, -16)
-efeito('vento_a', ini(117), -24, 6.0)
+# Efeitos: os mesmos do longo (a lista SOM das cenas, no instante da animação), levados para o tempo do curto pelo
+# mapa das cenas (BLOCO_CURTO2.mapaTempo, gravado em out/<nome>-mapa.json). O fogo fica 50% mais baixo que no longo
+# e a música 15% (pedido do Giovanni em 2026-11-30).
+FOGO_FAM = {'fogo_cai', 'fogo', 'trovao', 'ceu_abre', 'riser', 'brasas'}
+T = json.load(open(os.path.join(AQUI, 'som.json'))); cues = T['SOM']
+MAPA_T = json.load(open(os.path.join(OUT, NOME.replace('-ig', '') + '-mapa.json')))
+def leva(ts):
+    """instante do longo -> instantes no curto (um trecho do longo pode aparecer em mais de uma frase)"""
+    out = []
+    for pts in MAPA_T:
+        for (t0, s0), (t1, s1) in zip(pts, pts[1:]):
+            if s0 <= ts < s1: out.append(t0 + (ts - s0) * (t1 - t0) / (s1 - s0) - A)
+    return out
+def arq_som(nome):
+    for d in (os.path.join(AQUI, 'sons'), os.path.join(RAIZ, 'assets', 'sons'), os.path.join(RAIZ, 'episodios', 'jezabel-detalhe', 'sons')):
+        c = os.path.join(d, nome + '.mp3')
+        if os.path.exists(c): return c
+cache = {}
+def carrega(nome):
+    if nome not in cache: cache[nome] = dec(arq_som(nome))
+    return cache[nome]
+n_ef = 0
+for c in cues:
+    ts, nome, vol = c[0], c[1], (c[2] if len(c) > 2 else 0.6); dur = c[3] if len(c) > 3 else None
+    if not arq_som(nome): continue
+    for t in leva(ts):
+        if t < 0 or t > TOT: continue
+        x = carrega(nome)
+        if dur:
+            x = x[:int(dur * SR)].copy(); rms = np.sqrt((x ** 2).mean()) or 1
+            x *= db2(-46 + 22 * vol) / rms
+            e = min(len(x) // 4, int(0.5 * SR)); x[:e] *= np.linspace(0, 1, e)[:, None]; x[len(x) - e:] *= np.linspace(1, 0, e)[:, None]
+        else:
+            pk = -30 + 24 * vol - (10 if nome == 'fogo_cai' else 0)
+            x = x / (np.abs(x).max() or 1) * db2(pk)
+        if nome in FOGO_FAM: x = x * 0.5
+        por(SFX, x, t); n_ef += 1
+print(f'{n_ef} efeitos do longo levados para o curto')
 
 # níveis: música 13 LU abaixo da voz, abaixando mais onde há fala
 lv = lufs(voz); lm = lufs(MUS) if np.abs(MUS).max() > 0 else lv
-MUS *= db2(lv - 13 - lm)
+MUS *= db2(lv - 13 - lm) * 0.85     # trilha 15% mais baixa (pedido do Giovanni em 2026-11-30)
 env = np.sqrt(np.convolve((voz ** 2).mean(1), np.ones(int(0.2 * SR)) / int(0.2 * SR), 'same'))
 duck = np.where(env > db2(-40), db2(-3), 1.0)
 duck = np.convolve(duck, np.ones(int(0.3 * SR)) / int(0.3 * SR), 'same')[:, None]

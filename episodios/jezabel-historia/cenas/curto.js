@@ -23,33 +23,51 @@ const BLOCO_CURTO = (() => {
     const px = x0 + w / 2, py = y0 + h / 2, pul = 1 + 0.06 * Math.sin(lt * 6);
     s += `<g transform="translate(${f1(px)} ${f1(py)}) scale(${r3(pul)})"><circle r="44" fill="#000" opacity="0.62"/><path d="M -14 -24 L 26 0 L -14 24 Z" fill="#FFFFFF"/></g>`;
     s += `<rect x="${x0 + w - 74}" y="${f1(y0 + h - 40)}" width="64" height="30" rx="6" fill="#000" opacity="0.85"/><text x="${x0 + w - 42}" y="${f1(y0 + h - 18)}" text-anchor="middle" font-family="Geist" font-weight="700" font-size="20" fill="#FFFFFF">7:53</text>`;
-    s += `<text x="${x0 + 2}" y="${f1(y0 + h + 42)}" font-family="Geist" font-weight="800" font-size="28" fill="#FFFFFF">O pecado que DESTRUIU</text><text x="${x0 + 2}" y="${f1(y0 + h + 76)}" font-family="Geist" font-weight="800" font-size="28" fill="#FFFFFF">Jezabel</text>`;
+    s += `<text x="${x0 + 2}" y="${f1(y0 + h + 42)}" font-family="Geist" font-weight="800" font-size="28" fill="#FFFFFF">O PECADO QUE DESTRUIU</text><text x="${x0 + 2}" y="${f1(y0 + h + 76)}" font-family="Geist" font-weight="800" font-size="28" fill="#FFFFFF">JEZABEL</text>`;
     s += `</g>`;
     const tag = pop(lt, 0.25, 0.4);
     s += `<g transform="translate(${x0 + 4} ${f1(y0 - 34)}) scale(${r3(tag)})"><rect x="0" y="-34" width="318" height="46" rx="10" fill="#FFE600" stroke="#120E0C" stroke-width="5"/><text x="159" y="-1" text-anchor="middle" font-family="'Gasoek One'" font-size="26" fill="#120E0C">VÍDEO COMPLETO</text></g>`;
     return { svg: s, html: '' };
   }
-  // 102 "E, se você quer estudar a Bíblia com um plano feito sob medida pra você, o PregaAI monta o seu.": o app, com a
-  // legenda (o cartão final, que vem depois, não tem legenda). O selo da Google Play entra inteiro, sem mudar cor nem
-  // proporção, com respiro de 1/4 da altura; a linha das marcas da Google fica no cartão final.
-  function scApp(t) {
-    const lt = t - (a102 - 0.12), ic = pop(lt, 0.15, 0.45), nm = E.out(prog(lt, 0.45, 0.85)), sb = E.out(prog(lt, 0.7, 1.1)), bd = pop(lt, 1.0, 0.45), ip = E.out(prog(lt, 1.4, 1.8));
-    let s = `<defs><radialGradient id="jzCurtoApp" cx="50%" cy="48%" r="60%"><stop offset="0" stop-color="#1E3F8F"/><stop offset="1" stop-color="#0B1020"/></radialGradient></defs><rect x="-200" y="-200" width="2320" height="1480" fill="url(#jzCurtoApp)"/>`;
-    // de cima para baixo, entre o alto da tela e a legenda, que desde 30/11 fica embaixo (y > ~690 da cena)
-    s += `<g transform="translate(960 328) scale(${r3(ic)})"><rect x="-62" y="-62" width="124" height="124" rx="29" fill="#2383E2" stroke="#FFFFFF" stroke-width="5"/><g transform="translate(-46 -23) scale(0.23)">${fishGlyph('#FFFFFF', '#2383E2')}</g></g>`;
-    s += `<text x="960" y="${f1(442 + (1 - nm) * 14)}" text-anchor="middle" font-family="Geist" font-weight="800" font-size="50" fill="#FFFFFF" opacity="${r3(nm)}">PregaAI</text>`;
-    s += `<text x="960" y="480" text-anchor="middle" font-family="Geist" font-weight="600" font-size="23" fill="#BFD8FF" opacity="${r3(sb)}">Plano de leitura bíblica com IA</text>`;
-    s += `<g transform="translate(960 537) scale(${r3(bd)})"><image href="${PRELOAD[1]}" x="-101" y="-30" width="202" height="60" preserveAspectRatio="xMidYMid meet"/></g>`;
-    s += `<text x="960" y="606" text-anchor="middle" font-family="Geist" font-weight="600" font-size="23" fill="#FFFFFF" opacity="${r3(ip)}">No iPhone: <tspan font-weight="800" fill="#7FB8FF">app.pregaai.com</tspan></text>`;
-    return { svg: s, html: '' };
-  }
+  // 102 "E, se você quer estudar a Bíblia com um plano feito sob medida pra você, o Prega aí monta o seu.": a tela
+  // final (cartaoPlano, no fim deste arquivo) já durante a chamada falada, com a legenda; depois da fala, a mesma tela
+  // parada até o fim do vídeo (pedido do Giovanni em 2026-11-30).
+  const a102c = a102 - 0.12;
+  const scApp = (t) => cartaoPlano(t, a102c);
   return {
     cenas: [
       { a: a100 - 0.3, b: a101 - 0.12, f: scSobrou, ref: null, dark: ab.dark, cut: true },
       { a: a101 - 0.12, b: a102 - 0.12, f: scCompleto, ref: null, dark: true, cut: true },
-      { a: a102 - 0.12, b: CURTO_FIM + 0.2, f: scApp, ref: null, dark: true, cut: true, semCta: true },
+      { a: a102 - 0.12, b: CURTO_FIM + 0.2, f: scApp, ref: null, dark: true, cut: true, semCta: true, end: true, plano: true },
     ],
     // depois da fala, o cartão final padrão (o app e as referências), até o fim do vídeo
-    fim: { a: CURTO_FIM + 0.2, b: CURTO_FIM + 9, f: (t) => endCard(t, CURTO_FIM + 0.2, ['1 Reis 21', '2 Reis 9']), ref: null, end: true, cut: true },
+    fim: { a: CURTO_FIM + 0.2, b: CURTO_FIM + 9, f: (t) => cartaoPlano(t, a102c), ref: null, end: true, cut: true },
   };
 })();
+
+// Tela final dos curtos (pedido do Giovanni em 2026-11-30): o logo do PregaAI uma vez só, "Faça seu plano sob
+// medida", o selo oficial da Google Play inteiro (respiro de 1/4 da altura) e o endereço do iPhone; sem as
+// referências e sem o cartão com o ícone, que repetia o logo. Tudo acima da legenda (y < ~1230 do vertical).
+// janela: true desenha na janela da cena 16:9 que o layout foco mostra (x 656 a 1264, escala 0,5625), para a cena
+// poder ter legenda; sem janela, é o cartão final (end: true), já em 1080 × 1920.
+function cartaoPlano(t, t0, o = {}) {
+  const lt = t - t0;
+  const swim = E.out(prog(lt, 0.0, 0.9)), fx = lerp(-420, 0, swim), wig = Math.sin(lt * 9) * 6 * (1 - swim * 0.7);
+  const wm = E.out(prog(lt, 0.55, 1.05)), hd = E.out(prog(lt, 0.85, 1.25)), bd = pop(lt, 1.2, 0.45), ip = E.out(prog(lt, 1.6, 2.0)), lg = E.out(prog(lt, 1.8, 2.2));
+  const up = (p) => `opacity:${f1(clamp(p) * 100) / 100};transform:translateY(${f1((1 - p) * 20)}px)`;
+  const corpo = `<div class="end" style="top:330px">
+    <div class="logo">
+      <svg class="fish" viewBox="0 0 400 200" style="transform:translateX(${f1(fx)}px) rotate(${f1(wig)}deg)">${fishGlyph(C.b500, C.paper)}</svg>
+      <svg class="wm" viewBox="0 0 651 100" preserveAspectRatio="none" style="opacity:${wm};transform:translateX(${f1((1 - wm) * 40)}px)">${wordmark(C.ink)}</svg>
+    </div>
+    <div class="end-head" style="${up(hd)};margin-top:70px">Faça seu plano sob medida</div>
+    <img class="play" src="assets/google-play-badge.png" style="margin-top:70px;width:560px;opacity:${f1(clamp(bd) * 100) / 100};transform:scale(${f1(bd * 100) / 100})">
+    <div class="end-web" style="${up(ip)};margin-top:44px">No iPhone: <b>app.pregaai.com</b></div>
+  </div>
+  <div class="legal" style="opacity:${lg}">Google Play e o logotipo do Google Play são marcas da Google LLC.</div>`;
+  if (!o.janela) return { svg: `<rect width="${W}" height="${H}" fill="${C.paper}"/>`, html: corpo };
+  return {
+    svg: `<rect x="-200" y="-200" width="2320" height="1480" fill="${C.paper}"/>`,
+    html: `<div style="position:absolute;left:656.25px;top:0;width:1080px;height:1920px;transform:scale(0.5625);transform-origin:0 0">${corpo}</div>`,
+  };
+}

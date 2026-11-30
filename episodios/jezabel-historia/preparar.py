@@ -93,7 +93,7 @@ e = np.sqrt((z[:len(z) // h * h] ** 2).reshape(-1, h).mean(1))
 ref = e[:int(float(re.search(r"const DURATION = ([\d.]+)", src).group(1)) * 30)] if tem_curto else e
 e = np.clip((e / np.percentile(ref[ref > 0], 96) - 0.10) / 0.75, 0, 1)
 src += "\n// Este episódio usa o boneco articulado e as peças do boneco-lib.js.\nconst BONECO = true;\n"
-src += "\n// Banner do app a cada 30 s (lib.js, ctaBanner), também no vídeo inteiro.\nconst CTA_CICLO = true;\n"
+src += "\n// Sem banner do app durante o vídeo (pedido do Giovanni em 2026-11-30; antes, a cada 30 s).\nconst CTA_CICLO = false;\n"
 # ciclos do banner empurrados para fora dos picos (o título, a flecha, a queda, o "Deus viu"); o de 270 s vai para cima
 # da chamada falada do app. Só no vídeo inteiro.
 src += "// Ciclos do banner empurrados para fora dos momentos de pico (lib.js, ctaFase): { ciclo: segundos }.\nconst CTA_ADIA = { 1: 3.5, 9: 12.5, 11: 7.5, 13: 10.5, 15: 7.0 };\n"

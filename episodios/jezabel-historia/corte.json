@@ -115,7 +115,7 @@
    "layout": "foco",
    "titulo": "A história de *Jezabel*",
    "gancho": "NÃO SOBROU O QUE *ENTERRAR*",
-   "cta": true,
+   "cta": false,
    "cartao": 4,
    "refs": [
     "1 Reis 21",
@@ -188,7 +188,7 @@
    "nome": "jezabel-historia-curto-2-ig",
    "layout": "foco",
    "gancho": "O PEDIDO DEPOIS DO *FOGO*",
-   "cta": true,
+   "cta": false,
    "cartao": 4,
    "refs": [
     "1 Reis 18",
@@ -226,12 +226,6 @@
      "cx": 960
     },
     "frase": {
-     "103": {
-      "cx": 700,
-      "ate": {
-       "cx": 960
-      }
-     },
      "104": {
       "cx": 900
      },
@@ -326,8 +320,17 @@
       "z": 1,
       "empurra": 0
      }
+    },
+    "cena": {
+     "187": {
+      "cx": 560,
+      "ate": {
+       "cx": 860
+      }
+     }
     }
-   }
+   },
+   "inicio": 1.15
   }
  ],
  "cartao_inicio": 486.0

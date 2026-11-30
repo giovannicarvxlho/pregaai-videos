@@ -147,7 +147,7 @@ const CURTO2_FIM = 624.76;
 const BONECO = true;
 
 // Banner do app a cada 30 s (lib.js, ctaBanner), também no vídeo inteiro.
-const CTA_CICLO = true;
+const CTA_CICLO = false; // sem banner do app durante o vídeo (pedido do Giovanni em 2026-11-30)
 // Ciclos do banner empurrados para fora dos momentos de pico (lib.js, ctaFase): { ciclo: segundos }.
 const CTA_ADIA = { 1: 3.5, 9: 12.5, 11: 7.5, 13: 10.5, 15: 7.0 };
 

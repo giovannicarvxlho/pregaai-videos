@@ -6,7 +6,7 @@
 // Serve para o longo de 4 a 5 min recortado de um longo maior e para os curtos verticais tirados do longo.
 //
 // Campos de cada saída: nome (sai em out/<nome>.mp4), frases (na ordem em que entram no vídeo), cartao (segundos do cartão final, sem áudio),
-// folga (segundos de pausa que ficam depois da última frase de cada trecho; padrão 0,6; menos aperta o ritmo e não deixa
+// inicio (segundos de imagem antes da 1ª fala; padrão até 0,15), folga (segundos de pausa que ficam depois da última frase de cada trecho; padrão 0,6; menos aperta o ritmo e não deixa
 // a cena seguinte da origem aparecer por um instante no fim do trecho).
 // SO_MAPA=1 só escreve out/<nome>.corte.json, para revisar quadros com CORTE=... node preview.cjs.
 // tiktok (também gera out/<nome>-tiktok.mp4, sem o cartão; com um índice de frase, termina nela), layout ("foco" para curto, a versão que vai
@@ -46,13 +46,14 @@ if (!fs.existsSync(narr)) {
 // da 1ª frase e termina com a pausa natural depois da última (no máximo 0,6 s), para o corte respirar como a fala.
 // A ordem é a da lista: um curto pode abrir com uma frase gravada depois da fala do longo (a abertura própria
 // do curto, que o longo não usa) e seguir com as frases do meio.
-function trechos(frases, folga = 0.6) {
+function trechos(frases, folga = 0.6, inicio = null) {
   const lista = [...new Set(frases)], out = [];
   for (let k = 0; k < lista.length; k++) {
     let j = k;
     while (j + 1 < lista.length && lista[j + 1] === lista[j] + 1) j++;
     const i0 = lista[k], i1 = lista[j];
-    const antes = i0 > 0 ? Math.min(0.15, (SEGS[i0][0] - SEGS[i0 - 1][1]) / 2) : Math.min(0.15, SEGS[i0][0]);
+    // inicio (campo do corte.json): segundos antes da 1ª fala no 1º trecho, quando o curto abre com a imagem antes da voz
+    const antes = k === 0 && inicio != null ? inicio : i0 > 0 ? Math.min(0.15, (SEGS[i0][0] - SEGS[i0 - 1][1]) / 2) : Math.min(0.15, SEGS[i0][0]);
     const depois = i1 + 1 < SEGS.length ? Math.min(folga, SEGS[i1 + 1][0] - SEGS[i1][1]) : folga;
     out.push([+(SEGS[i0][0] - antes).toFixed(3), +(SEGS[i1][1] + depois).toFixed(3)]);
     k = j;
@@ -68,7 +69,7 @@ const roda = (cmd, args, env = {}) => new Promise((ok, erro) => {
 (async () => {
   for (const s of cfg.saidas) {
     if (so && s.nome !== so) continue;
-    const fala = trechos(s.frases, s.folga ?? 0.6);
+    const fala = trechos(s.frases, s.folga ?? 0.6, s.inicio ?? null);
     const tFala = fala.reduce((acc, [a, b]) => acc + b - a, 0);
     const video = [...fala];
     // Cartão final: o trecho da origem onde ele começa, só a imagem (o áudio da origem ali não entra).

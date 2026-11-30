@@ -156,7 +156,7 @@ Curto escrito do zero pelo curso (gancho "o mais estranho não foi isso" e as 5 
 
 **Título**
 ```
-O que Elias pediu depois do fogo
+O QUE ELIAS PEDIU DEPOIS DO FOGO
 ```
 
 **Descrição**
@@ -176,7 +176,7 @@ Você já se sentiu no fundo do poço logo depois de uma vitória? 👇
 Google Play e o logotipo do Google Play são marcas da Google LLC.
 ```
 
-**Configurações:** "Vídeo relacionado": o longo "O pecado que DESTRUIU Jezabel". Capa: no app, o quadro de ~0:01 (Elias de braços erguidos e "O PEDIDO DEPOIS DO FOGO"). Categoria Educação; "Conteúdo para crianças": Não; "Conteúdo alterado ou sintético": Sim (voz sintética). Não acrescente música do app.
+**Configurações:** "Vídeo relacionado": o longo "O PECADO QUE DESTRUIU JEZABEL". Capa: no app, o quadro de ~0:01 (Elias de braços erguidos e "O PEDIDO DEPOIS DO FOGO"). Categoria Educação; "Conteúdo para crianças": Não; "Conteúdo alterado ou sintético": Sim (voz sintética). Não acrescente música do app.
 
 **Comentário fixado**
 ```

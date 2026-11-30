@@ -419,7 +419,8 @@ function memoria(inner, t, t0, o = {}) {
 // e legenda clara sobre fundo claro ficavam difíceis de ler.
 const PE_LEGENDA = `<defs><linearGradient id="jzPeLeg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="0.55" stop-color="#000" stop-opacity="0.32"/><stop offset="1" stop-color="#000" stop-opacity="0.5"/></linearGradient></defs><rect x="0" y="790" width="${W}" height="${H - 790}" fill="url(#jzPeLeg)"/>`;
 function comLegenda(cenas) {
-  return cenas.map((c) => ({ ...c, dark: true, f: (t) => { const r = c.f(t); return { svg: r.svg + PE_LEGENDA, html: r.html || '' }; } }));
+  // a tela final (end) não tem legenda nem a sombra dela
+  return cenas.map((c) => (c.end ? c : { ...c, dark: true, f: (t) => { const r = c.f(t); return { svg: r.svg + PE_LEGENDA, html: r.html || '' }; } }));
 }
 
 // Cartão de espera (para bloco ainda sem cenas): fundo escuro com o número do bloco.
