@@ -2,7 +2,7 @@
 
 **Episódio:** jezabel-historia (longo 16:9 com 7:48 de fala e 7:53 com o cartão final; versão vertical para o TikTok e o Instagram, a mesma narração com a cena 16:9 no meio, o título fixo em cima e o texto do gancho no 1º quadro) · **Palavra-chave principal:** a história de jezabel (as buscas do nicho, 29/11/2026: "a história de jezabel", "quem foi jezabel", "jezabel na bíblia", "morte de jezabel") · **Outras buscas:** jezabel e nabote, a vinha de nabote, elias e jezabel, elias no monte carmelo, jeú · **Base bíblica:** 1 Reis 16:31-33; 18:3-40; 19:1-7; 21:1-29; 22:30-34; 2 Reis 3:1; 9:1-37
 
-**A definir com o Giovanni (29/11/2026):** o título do YouTube. Recomendação do Mark, pelas regras de título e SEO do curso (módulo 06, no MARK1): **JEZABEL: O CRIME QUE DEUS VIU** (6 palavras, 29 caracteres; a palavra-chave na frente, a tensão no "crime" e o ângulo do vídeo no "Deus viu"). Reserva, se o CTR ficar abaixo da média do canal depois da primeira semana: **JEZABEL MANDOU MATAR POR UMA VINHA** (6 palavras, 34 caracteres). O TikTok e o Instagram terminam no "Deus viu" (a última frase anuncia um vídeo na tela, e essa tela só existe no YouTube).
+**Título definido pelo Giovanni (29/11/2026):** "O pecado que DESTRUIU Jezabel" (5 palavras, 29 caracteres; gatilhos do erro e da destruição, pelo checklist de título do curso, módulo 06, no MARK1). O TikTok e o Instagram terminam no "Deus viu" (a última frase anuncia um vídeo na tela, e essa tela só existe no YouTube).
 
 **Calendário (sugestão; quem publica é o Giovanni):** domingo, 29/11/2026, 19:00, nas três redes (o horário da aposta de domingo na grade de 16/11). O agendamento do Simeão no TikTok de hoje, 18:00, foi tirado do vidIQ a pedido dele e voltou a rascunho.
 
@@ -17,7 +17,8 @@
 2. "Acabe foi perdoado?": "Quando ouviu a sentença, Acabe se humilhou, e Deus disse a Elias que a desgraça sobre a família dele viria no reinado do filho (1 Reis 21:27-29). Mesmo assim, a sentença contra ele se cumpriu: os cães lamberam o sangue dele (1 Reis 22:38)."
 3. "Quem matou os profetas de Baal?": "Elias. Depois do fogo, ele mandou prendê-los e os matou no riacho de Quisom (1 Reis 18:40). O vídeo não mostra a cena."
 4. "Por que Deus demorou tanto?": "O texto não explica a espera. Ele mostra que a palavra se cumpriu, no mesmo terreno (2 Reis 9:25-26, 36)."
-5. "Espírito de Jezabel", Apocalipse 2:20 e debates de doutrina: não responder.
+5. "O pecado dela não foi a idolatria?": "A Bíblia cita mais de um. A sentença dos cães foi anunciada por Elias no caso de Nabote (1 Reis 21:23), e Jeú também fala do sangue dos profetas e da idolatria dela (2 Reis 9:7, 22). O vídeo conta a história pelo lado de Nabote."
+6. "Espírito de Jezabel", Apocalipse 2:20 e debates de doutrina: não responder.
 
 ## YouTube
 
@@ -31,11 +32,11 @@
 
 **Som:** o vídeo sai com música (5 peças da ElevenLabs Music e 2 do teste aprovado da Jezabel, editadas na imagem) e efeitos sonoros da animação. Não acrescente música do app.
 
-**Título** (recomendação; a decisão é do Giovanni)
+**Título** (escolha do Giovanni em 29/11/2026)
 ```
-JEZABEL: O CRIME QUE DEUS VIU
+O pecado que DESTRUIU Jezabel
 ```
-Reserva para a troca depois da primeira semana, se o CTR ficar abaixo da média do canal: `JEZABEL MANDOU MATAR POR UMA VINHA`. Não troque o título nem a miniatura enquanto as impressões estiverem subindo; depois de uma troca, espere de 2 a 3 semanas antes de mexer de novo.
+Segunda opção para o teste de títulos do Studio, ou para a troca se o CTR ficar abaixo da média do canal depois da primeira semana: `O perigo de dizer NÃO a Jezabel`. Não troque o título nem a miniatura enquanto as impressões estiverem subindo; depois de uma troca, espere de 2 a 3 semanas antes de mexer de novo.
 
 **Miniaturas para o "Testar e comparar"** (2560×1440; refeitas em 29/11/2026 com arte de IA, por decisão do Giovanni, no molde das capas do Ei Nerd e pelo manual do curso: um rosto com emoção forte como foco, a cena que explica, imagem clara, sem texto; a seta, a moldura e o selo entram por código)
 
@@ -191,3 +192,4 @@ Google Play e o logotipo do Google Play são marcas da Google LLC.
 | O enterro e a palavra de Elias | 2 Reis 9:34-36 |
 | Os cães lamberam o sangue de Acabe (resposta 2) | 1 Reis 22:38 |
 | Elias matou os profetas de Baal no riacho de Quisom (resposta 3) | 1 Reis 18:40 |
+| A sentença dos cães no caso de Nabote; Jeú cita o sangue dos profetas e a idolatria (título e resposta 5) | 1 Reis 21:23; 2 Reis 9:7, 22 |
