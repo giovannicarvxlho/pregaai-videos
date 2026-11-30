@@ -1,0 +1,36 @@
+# Prompts da arte da miniatura (miniatura-arte.jpg), no formato do manual de thumbnail do curso (seção 9: blocos
+# obrigatórios; uma referência para a identidade, texto travado, erros críticos listados). Gerada em 30/11/2026 com um
+# modelo de imagem, em 4 passos (US$ 0,56). Regra do Giovanni, do mesmo dia: não usar a OpenRouter para gerar arte;
+# da próxima vez, as ferramentas do próprio Claude. Retoque depois da geração: uma linha na bochecha, apagada à mão.
+
+## 1. Geração (referência: o rosto do homem assustado, de uma geração anterior)
+
+WHAT TO CREATE: A YouTube thumbnail illustration, 16:9, with NO text, for a Bible-story video titled "Jezebel's death was announced years before" (2 Kings 9). Promise: for people who know Jezebel as the wicked queen of the Bible, the video shows that her death was foretold years earlier and happened exactly as announced: nothing was left to bury.
+
+ROLE OF THE REFERENCE:
+- Image 1 controls the IDENTITY of the servant: keep exactly this man (face, terrified expression, sweat, cream head cloth with grey band, linen tunic), this 3D animated film style, this lighting and this cyan-teal sky. It does NOT control the rest of the composition.
+
+COMPOSITION: one continuous full-bleed scene, no split panels. Layout "hero on the side".
+- RIGHT ~38% of the frame, foreground: the terrified servant from Image 1, extreme close-up, cropped from the top of the head cloth to the chest, looking down and to the left. Cyan-teal sky behind him.
+- UPPER LEFT, large: the outside of a sunlit sandstone palace wall with a BIG arched window. In the window, Queen Jezebel leans out, seen chest-up, LARGE: her head with the crown is about one quarter of the image height. She holds a thin kohl brush next to her eye with one raised hand and looks down with a cold, arrogant half-smile. She is a fully 3D-rendered character in the same style as the servant (NOT a flat 2D drawing): golden crown with red and blue gems, long straight black hair, dramatic purple eye shadow with winged black eyeliner, big gold hoop earrings, burgundy robe with a gold jeweled collar, tan skin.
+- BOTTOM LEFT, on the ground below her: ONE scruffy brown stray dog, snarling with bared teeth, looking up at the queen.
+- BOTTOM CENTER, foreground, large and well lit: ONE human skull without the lower jaw, resting on the ground. Its mouth is empty: nothing in its teeth. ONE single gold hoop earring, the same as the queen's, lies flat on the ground a little to the right of the skull. No other rings.
+Only these 4 elements: servant, queen in the window, dog, skull with one earring.
+
+EXACT TEXT: none. No letters, no captions, no numbers, no logos, no watermark, no arrows, no borders, no frames.
+
+VISUAL STYLE: still from a high-end stylized 3D animated feature film. Adult characters with expressive, slightly exaggerated faces; rich materials (skin, cloth, gold, stone); cinematic lighting. Bright late-afternoon sun, warm golden key light, saturated colors, high contrast. A BRIGHT image, not a dark one. Palette: about 60% warm sandstone and gold, 30% cyan-teal sky, 10% burgundy and gold accents.
+
+RESTRICTIONS: no blood, no gore, no wounds; only one skull; no extra people; correct anatomy (faces, eyes, hands, the dog); nothing essential in the bottom-right corner; keep the top-left corner of the wall plain.
+
+QUALITY: sharp focus on the servant's face, the queen and the skull; coherent dramatic lighting; few large shapes with strong silhouettes, readable when reduced to 10% of its size.
+
+## 2. Edição (só o cabelo da rainha, sem franja)
+
+Edit Image 1. Keep EVERYTHING exactly as it is: the composition, the servant, the sky, the dog, the skull, the window, the wall, the lighting, the 3D animated film style, the queen's pose, crown, makeup, earrings, robe and smile. Change only these small details:
+
+1. THE QUEEN'S HAIR: remove the bangs (fringe). Her long straight black hair is parted in the middle and falls on both sides of her face, leaving her forehead visible under the crown. (She must not look like Cleopatra.)
+2. Remove the thin dark line on her cheek near the brush: her cheek skin is clean. The kohl brush tip touches the outer corner of her eye.
+3. On the ground to the right of the skull there must be exactly ONE gold hoop earring, lying flat, fully visible. Remove the second ring.
+
+No text, no letters, no logos, no watermark, no arrows, no borders. Do not change the framing, the colors or the brightness.

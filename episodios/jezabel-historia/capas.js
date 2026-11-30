@@ -385,7 +385,7 @@ function cenaEiNerd(o = {}) {
   // o crânio dela, entre os cães, com o brinco ao lado (2 Reis 9:35)
   s += cranio(950, 985, 1.05, -8) + `<g transform="translate(1040 1018) rotate(-20) scale(1 0.62)"><circle r="26" fill="none" stroke="${INK}" stroke-width="15"/><circle r="26" fill="none" stroke="#F4C84A" stroke-width="7"/></g>`;
   // a seta vermelha no crânio
-  s += seta(1100, 500, 1110, 760, 1000, 874);
+  if (!o.limpo) s += seta(1100, 500, 1110, 760, 1000, 874);
   /* seta antiga removida */
   // quem reage: o homem que foi enterrá-la, assustado, olhando para a janela
   // a tocha dele (no vídeo, eles vão à noite, com tocha)
@@ -393,11 +393,12 @@ function cenaEiNerd(o = {}) {
   s += retrato({ x: o.close ? 1560 : 1580, y: o.close ? 640 : 560, s: o.close ? 1.5 : 1.18, skin: '#B98256', hair: '#2F2622', cover: '#EFE6DA', robe: '#D9CEC0', mood: 'espanto', look: o.camera ? [-0.15, 0.05] : [-1, -0.35], lado: 1, luz: noite ? '#FFC870' : '#FFE7B0', suor: true });
   if (o.texto !== false) s += capaTexto([{ t: 'SEM', w: 330, traco: 0.16, fill: '#FFFFFF' }, { t: 'TÚMULO', w: 560, traco: 0.16, fill: 'ouro' }], { x: 64, y: 700, rot: -3, gap: 0.04 });
   if (o.espelho) s = `<g transform="translate(1920 0) scale(-1 1)">${s}</g>`;
+  if (o.limpo) return s;   // só a cena, sem seta, moldura e selo: referência de composição para a arte de IA
   return s + capaGrao(1920, 1080, 0.1) + moldura() + seloCanal(46, 40);
 }
-const miniA = () => cenaEiNerd();
-const miniB = () => cenaEiNerd({ texto: false });
-const miniC = () => cenaEiNerd({ ceu: 'ciano' });
+const codigoA = () => cenaEiNerd();
+const codigoB = () => cenaEiNerd({ texto: false });
+const codigoC = () => cenaEiNerd({ ceu: 'ciano' });
 // variações do modelo B (sem texto) pedidas em 30/11: miniatura-v.html?v=<n>
 const VARIACOES_B = [{}, { ceu: 'verde' }, { ceu: 'roxo' }, { camera: true }, { close: true }, { espelho: true }, { ceu: 'noite' }];
 const miniV = (n) => cenaEiNerd({ texto: false, ...VARIACOES_B[n] });
@@ -413,3 +414,36 @@ function capaVertical() {
   s += caixaTexto('SEM TÚMULO', 540, 520, 640, { centro: true, rot: -3 });
   return s + capaGrao(1080, 1920);
 }
+
+// Referências para a arte de IA (30/11/2026): a composição e a identidade da Jezabel.
+const refLayout = () => cenaEiNerd({ texto: false, limpo: true });
+const refJezabel = () => `<rect x="-400" y="-400" width="2720" height="1880" fill="#E9E4DA"/><g transform="translate(960 560) scale(1.05)">${rainhaRetrato({ olhar: [-0.3, 0.5], pincel: false })}</g>`;
+
+// ===================================================================================== v7 (2026-11-30): arte de IA
+// O Giovanni escolheu "Só IA" para a arte desta miniatura (30/11/2026), depois de seis versões por código: o que dá
+// vontade de clicar nas capas do Ei Nerd é a arte renderizada, e o manual do curso (seção 9) ensina a gerá-la com IA.
+// Regra dele, do mesmo dia: não usar a OpenRouter para gerar arte; da próxima vez, as ferramentas do próprio Claude.
+// A arte (miniatura-arte.jpg; os prompts em miniatura-arte.prompt.txt) mostra os nossos personagens com luz e volume: o homem
+// que foi enterrá-la, apavorado (o foco: rosto com emoção forte); Jezabel na janela, pintando os olhos (2 Reis 9:30);
+// o cão e o crânio com os brincos dela (1 Reis 21:23; 2 Reis 9:35). O texto, a seta, a moldura e o selo entram por código.
+// o: seta (false tira), texto (palavras num banner, embaixo à esquerda), arte (outro arquivo)
+function miniArte(o = {}) {
+  // a arte cabe dentro da moldura (27 px de cada lado), para a borda não cortar o crânio nem o cão
+  let s = `<image href="${o.arte || 'miniatura-arte.jpg'}" x="24" y="14" width="1872" height="1052" preserveAspectRatio="xMidYMid slice"/>`;
+  if (o.seta !== false) s += seta(1092, 376, 1172, 632, 966, 752, { w: 30, ponta: 86 });
+  if (o.texto) s += faixaTexto(o.texto);
+  return s + moldura() + seloCanal(46, 40);
+}
+// Banner amarelo inclinado com a palavra em preto, itálico pesado (o texto das capas do Ei Nerd), embaixo à esquerda.
+function faixaTexto(linhas) {
+  const INK = CAPA.ink; let g = '', y = 0;
+  linhas.forEach(([t, w, cor]) => {
+    const sz = Math.round((w / measure(t, "100px 'Gasoek One'")) * 100), h = sz * 1.04;
+    g += `<g transform="translate(0 ${f1(y)}) skewX(-10)"><rect x="-60" y="0" width="${w + 120}" height="${f1(h)}" fill="${cor || '#FFE600'}" stroke="${INK}" stroke-width="8"/><text x="24" y="${f1(h * 0.5 + sz * 0.355)}" font-family="'Gasoek One'" font-size="${sz}" fill="${INK}">${esc(t)}</text></g>`;
+    y += h - 4;
+  });
+  return `<g transform="translate(40 ${f1(1040 - y)}) rotate(-3)" filter="drop-shadow(0 10px 10px rgba(0,0,0,0.45))">${g}</g>`;
+}
+const miniA = () => miniArte();
+const miniB = () => miniArte({ seta: false });
+const miniC = () => miniArte({ texto: [['SEM', 250, '#FFFFFF'], ['TÚMULO', 470]] });

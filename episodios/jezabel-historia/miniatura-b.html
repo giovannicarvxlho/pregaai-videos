@@ -19,7 +19,8 @@ svg { position: absolute; inset: 0; -webkit-font-smoothing: antialiased; }
 <script src="capas.js"></script>
 <script>
 window.SIZE = [1280, 720];
-window.ready = document.fonts.load("100px 'Gasoek One'").then(() => { document.getElementById('art').innerHTML = DEFS + BONECO_DEFS + miniB(); return document.fonts.ready; });
+const arte = new Image(); arte.src = 'miniatura-arte.jpg';
+window.ready = Promise.all([document.fonts.load("100px 'Gasoek One'"), arte.decode()]).then(() => { document.getElementById('art').innerHTML = DEFS + BONECO_DEFS + miniB(); return document.fonts.ready; });
 </script>
 </body>
 </html>
