@@ -1,40 +1,62 @@
-# Curto 2 da Jezabel: Elias e o recado (1 Reis 18 e 19)
+# Curto 2 da Jezabel: o pedido de Elias (1 Reis 18 e 19)
 
-**Status: aguardando validação do Giovanni.** Recorte vertical do longo `jezabel-historia` (layout `foco`), com uma frase nova só: o gancho. O resto é a narração do longo, já aprovada e gravada (frases 18 a 33, sem a 22 e a 28, mais a 101 e a 102 do curto 1). Pedido do Giovanni em 2026-11-30: "mais um roteiro de vídeo curto para eu referenciar ao longo".
+**Status: versão 2, aguardando validação do Giovanni.** A versão 1 (recorte do longo, gancho "Quatrocentos e cinquenta profetas não fizeram Elias recuar. Um recado de uma rainha fez.") foi reprovada por ele em 2026-11-30: "gancho ruim, faça com base no curso, todo o roteiro com base no curso". Esta é escrita do zero pelo curso TubeClub: a aula de gancho (MARK1, `projetos/pregaai-pesquisa/manual-gancho.md`) e as 5 fases do módulo "Hackeando a Mente do Espectador" (`projetos/pregaai-pesquisa/mente-do-espectador/retencao.md`, aula 05). Leitura do Mark sobre o erro da v1: o gancho entregava a resposta (o recado fez Elias fugir) na 1ª frase; o curso pede prometer o loop principal e só pagar nos 20% finais.
+
+**Título (vem antes do gancho, seção 12 da aula):** O que Elias pediu depois do fogo
+**Dívida (o que só se paga no fim):** o pedido de Elias (pago em ~70%) e, em cascata, a resposta de Deus (paga em ~85%).
+**Texto do 1º quadro:** O PEDIDO DEPOIS DO *FOGO*
 
 ## Aposta
-- **Gancho:** "Quatrocentos e cinquenta profetas não fizeram Elias recuar. Um recado de uma rainha fez." (tipo: Número curioso; nota 3)
-- **Origem do tema:** canal (o longo da Jezabel, 79 mil views no TikTok em ~13 h, 0,45% de compartilhamentos)
-- **O que muda em relação ao último vídeo do mesmo formato:** o curto 1 abre pelo enterro (cena estranha) e conta o crime; este abre por um número e conta o medo de Elias, sem morte na tela nem na fala.
-- **Previsão (TikTok, 48 h):** 3 s 55% (45 a 63) · 10 s 35% (28 a 42) · 30 s 25% (18 a 32) · tempo médio 30 s (20 a 45) · views 2.000 (800 a 15.000) · views de quem não segue 1.200 (400 a 12.000) · terminou 8% (4 a 14). Confiança: baixa. Base: os curtos do Para Você desde 07/11 (~1,0 a 1,4 mil views); o teto sobe porque o longo está trazendo gente ao perfil.
+- **Gancho:** "Um profeta pediu fogo do céu. E o fogo caiu. Mas o mais estranho não foi isso." (tipo: Revelação adiada no quadro do canal; no curso, o molde "o mais estranho não foi isso")
+- **Origem do tema:** canal (o longo da Jezabel, 79 mil views no TikTok em ~13 h)
+- **O que muda em relação ao último vídeo do mesmo formato:** curto escrito do zero pelas 5 fases do curso, com recompensa em cascata (o pedido e depois a resposta), em vez de recorte do longo.
+- **Previsão (TikTok, 48 h):** 3 s 57% (47 a 65) · 10 s 37% (29 a 44) · 30 s 27% (19 a 34) · tempo médio 30 s (20 a 45) · views 2.000 (800 a 15.000) · views de quem não segue 1.200 (400 a 12.000) · terminou 7% (3 a 12). Confiança: baixa. Base: curtos do Para Você desde 07/11 (~1,0 a 1,4 mil); o teto sobe porque o longo traz gente ao perfil.
 - **Previsão (curtos, 48 h):** Instagram, sem conta (desabilitada em 2026-11-30) · Shorts, continuaram 58% (50 a 66)
-- **Curtos:** curto 1 testa Cena estranha (o gancho do longo) · curto 2 testa Número curioso (sorteio do episódio, 2026-11-29; o de hoje dá o mesmo tipo em 1º)
-- **Para quem a pessoa manda:** alguém esgotado, que deu tudo de si num trabalho, num ministério ou em casa, e está pensando em desistir.
-- **Momento para mandar a alguém:** "Se você já deu tudo de si e mesmo assim quis desistir, você entende esse homem." e, logo depois, "Um anjo acordou ele e mandou ele comer."
-- **Se errar, o que isso ensina:** se o 3 s ficar abaixo do curto 1, o número sozinho segura menos que a cena estranha neste público; se o 30 s for maior, a história de Elias prende mais que a do crime.
+- **Curtos:** curto 1 testa Cena estranha (o gancho do longo) · curto 2 testa o molde do curso (Revelação adiada)
+- **Para quem a pessoa manda:** alguém esgotado, que chegou no limite depois de dar tudo de si.
+- **Momento para mandar a alguém:** "Deus não começou cobrando força de Elias. Começou com pão e descanso."
+- **Se errar, o que isso ensina:** se o 3 s ficar abaixo do curto 1, o molde do curso segura menos que a cena estranha neste público; se o 30 s subir, as 5 fases funcionam no curto.
 
-## Aberturas candidatas (1ª e 2ª frase; nota de 0 a 3)
+## Três ganchos pelas estruturas do curso (a aula pede 3 opções)
 
-Testes: (a) a coisa estranha ou a ação nas duas primeiras palavras; (b) a 2ª frase continua a cena; (c) promete explicar algo que o público não entende.
+**A. Molde "o mais estranho não foi isso"** (recomendado)
+> Um profeta pediu fogo do céu. E o fogo caiu. Mas o mais estranho não foi isso. Foi o que ele pediu a Deus logo depois.
 
-| # | Tipo | Abertura | a | b | c | Nota |
-|---|---|---|---|---|---|---|
-| 1 | Número curioso | "Quatrocentos e cinquenta profetas não fizeram Elias recuar. Um recado de uma rainha fez." | 1 | 1 | 1 | 3 |
-| 2 | Revelação adiada | "Um homem enfrentou sozinho quatrocentos e cinquenta profetas. Depois, um recado de uma frase fez ele pedir pra morrer." | 1 | 1 | 1 | 3 |
-| 3 | Pergunta (paradoxo) | "Se Elias tinha acabado de ver o fogo de Deus cair, por que fugiu com medo de uma rainha? Ela nem apareceu. Mandou um recado." | 0 | 1 | 1 | 2 |
-| 4 | Ação e consequência | "O fogo caiu do céu quando Elias orou. Pouco depois, ele fugiu com medo de uma mulher." | 1 | 1 | 1 | 3 |
-| 5 | Cena estranha | "Um homem sentou debaixo de uma árvore no deserto e pediu pra morrer. Pouco antes, ele tinha visto fogo cair do céu." | 1 | 1 | 1 | 3 |
-| 6 | Número curioso | "Um recado de uma frase fez o profeta do fogo pedir pra morrer. E quem mandou nem apareceu." | 1 | 1 | 0 | 2 |
-| 7 | Contradição de crença | "A Bíblia conta que Elias teve medo. Não de um exército. De um recado." | 0 | 1 | 1 | 2 |
-| 8 | Fato conhecido | "Elias fez descer fogo do céu no monte Carmelo. Mas o que veio depois quase ninguém conta." | 0 | 0 | 1 | 1 |
-| 9 | Meio da história | "Traduzindo: amanhã, a esta hora, você morre. Foi o recado que Jezabel mandou pra Elias." | 0 | 1 | 0 | 1 |
-| 10 | Regra quebrada | "O profeta que pediu fogo a Deus pediu também a morte. E Deus respondeu com comida." | 1 | 0 | 1 | 2 |
+**B. Número específico**
+> Quatrocentos e cinquenta profetas contra um. O um venceu. E, pouco depois, pediu uma coisa a Deus que ninguém espera de um vencedor.
 
-**Escolhida: a 1**, do tipo do sorteio e com nota 3. Seguintes: a 2 (revelação adiada, 3) e a 3 (pergunta em paradoxo, 2; o formato que o Giovanni aprovou no curto 2 do Salmo 22).
+**C. Pergunta direta e específica**
+> Por que o homem que viu fogo cair do céu fugiu com medo de um recado? A Bíblia conta o que ele pediu no deserto. E o que Deus respondeu.
 
-Conferência na NVI: 1 Reis 18:22 (quatrocentos e cinquenta profetas de Baal); 18:24, 38 (o fogo); 19:2 (o recado); 19:3 ("Elias teve medo e fugiu para salvar a vida"); 19:4 (um dia de caminhada, a giesta, "Já tive o bastante, Senhor"); 19:5 (o anjo: "Levante-se e coma"). Nas aberturas 2 e 6, "um recado de uma frase" vale: 19:2 é uma frase só.
+Por que a A: a imagem forte (o fogo) está nas 4 primeiras palavras, que é o que decide no Short (a aula fala em 2 a 3 segundos); promete o pedido sem dizer qual é; e a 1ª frase sozinha já faz a pessoa perguntar "e o que ele pediu?". A B entrega "venceu" e "pediu" cedo; a C entrega o medo e o recado na 1ª frase, o mesmo erro da v1.
 
-**Texto do 1º quadro:** ELE ENFRENTOU 450 E *FUGIU*
+**Teste do gancho (seção 13 da aula), para a A:** 1ª frase em até 7 s, sim (~3 s); confirma o título sem repetir, sim; cria expectativa concreta (um pedido), sim; abre curiosidade que só o vídeo resolve, sim; provoca sem explicar, sim; zero preâmbulo, sim; elemento concreto (fogo do céu), sim; a promessa é verdadeira e paga no fim, sim (1 Reis 19:4); ler em voz alta para alguém, não feito.
+
+## Para ler (versão 2)
+
+Cerca de 1.400 caracteres, ~1:40 de fala, mais o cartão final (~4 s). Tudo é texto novo (a ElevenLabs narra o curto inteiro, ~1.400 caracteres).
+
+**Gancho (0:00 a 0:07).** Um profeta pediu fogo do céu. E o fogo caiu. Mas o mais estranho não foi isso. Foi o que ele pediu a Deus logo depois.
+
+**Problema (0:07 a 0:12).** Você já ganhou uma batalha enorme e, pouco depois, se sentiu no fundo do poço?
+
+**Escalada (0:12 a 1:05).** Era Elias. No monte Carmelo, ele estava sozinho contra quatrocentos e cinquenta profetas de Baal. O deus que respondesse com fogo, esse era Deus. Eles gritaram da manhã até a tarde. Nada. Elias orou. E o fogo caiu e queimou tudo: o sacrifício, a lenha, as pedras e até a água da valeta. E aí chegou um recado da rainha Jezabel: "Que os deuses me castiguem com todo o rigor, caso amanhã nesta hora eu não faça com a sua vida o que você fez com a deles." Traduzindo: amanhã, a esta hora, você morre. E o homem que tinha visto o fogo cair teve medo. E fugiu.
+
+**Recompensa, 1ª camada: o pedido (1:05 a 1:15).** Andou um dia inteiro deserto adentro, sentou debaixo de uma árvore e pediu: "Já tive o bastante, Senhor. Tira a minha vida." Esse foi o pedido. Mas o que quase ninguém repara é a resposta.
+
+**Recompensa, 2ª camada: a resposta (1:15 a 1:32).** Não veio bronca. Elias dormiu. E um anjo acordou ele. Do lado, tinha pão quente e um jarro de água. Depois, o anjo voltou e disse: "Levante-se e coma, pois a sua viagem será muito longa." Se você chegou no seu limite, repara: Deus não começou cobrando força de Elias. Começou com pão e descanso.
+
+**Próximo passo (1:32 a 1:40).** E Jezabel? Ela ainda ia mandar outro recado. Dessa vez, com o selo do rei. Tá no vídeo completo, aqui no perfil. E, se você quer estudar a Bíblia com um plano feito sob medida pra você, o Prega aí monta o seu.
+
+**Como o curso entrou:** gancho em IPV (impacto, promessa, velocidade) e sem preâmbulo; problema emocional logo depois (aula 05); escalada em que cada bloco sobe (o desafio, o fogo, a ameaça, a fuga); um micro-loop a cada ~20 s ("E aí chegou um recado", "Mas o que quase ninguém repara é a resposta", "E Jezabel?"); recompensa em cascata (o pedido e depois a resposta, a técnica do instrutor); próximo passo apontando para o longo, sem despedida (aula 05, fase 5; aula de roteiro, "o Short serve de ponte para o vídeo longo"). O pedido do app fica no fim, como no curto 1; a aula aceita o CTA no fim ou no meio.
+
+**Cuidado com a plataforma:** sem morte na fala (a dos profetas de Baal, 1 Reis 18:40, ficou de fora), depois da queda do Instagram em 2026-11-30.
+
+**Conferência na NVI:** 1 Reis 18:22 (450 profetas); 18:24 (o deus que responder com fogo); 18:26, 29 (da manhã até a tarde, ninguém respondeu); 18:36-38 (Elias ora; o fogo queima o holocausto, a lenha, as pedras, o chão e a água da valeta); 19:2 (o recado); 19:3 (teve medo e fugiu); 19:4 (um dia de caminhada, a giesta, "Já tive o bastante, Senhor. Tira a minha vida"); 19:5-7 (dormiu, o anjo tocou nele, o pão assado sobre brasas e o jarro de água; a 2ª visita: "Levante-se e coma, pois a sua viagem será muito longa"). "Pediu fogo do céu" resume 18:24 e 18:36-37 (o combinado era o fogo; Elias pede "responde-me"). "Não veio bronca" vale para 19:5-7; a pergunta de Deus em Horebe (19:9) vem depois e fica fora do curto.
+
+---
+
+## Versão 1 (reprovada em 2026-11-30)
 
 ## Para ler
 
