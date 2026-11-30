@@ -1,5 +1,5 @@
 # Prompts da arte da miniatura (miniatura-arte.jpg), no formato do manual de thumbnail do curso (seção 9: blocos
-# obrigatórios; uma referência para a identidade, texto travado, erros críticos listados). Gerada em 30/11/2026 com um
+# obrigatórios; uma referência para a identidade, texto travado, erros críticos listados). Gerada em 29/11/2026 com um
 # modelo de imagem, em 4 passos (US$ 0,56). Regra do Giovanni, do mesmo dia: não usar a OpenRouter para gerar arte;
 # da próxima vez, as ferramentas do próprio Claude. Retoque depois da geração: uma linha na bochecha, apagada à mão.
 

@@ -127,12 +127,12 @@ function fundoAzul() {
   return capaFundo([[0, '#2E86FF'], [0.55, '#1A5FE0'], [1, '#0B2A90']]) + capaLuz(1340, 520, 820, '#7FD4FF', 0.85) + capaLuz(1340, 470, 420, '#FFFFFF', 0.5);
 }
 const rainhaDireita = (o = {}) => `<g transform="translate(${o.x || 1360} ${o.y || 600}) scale(${o.s || 1.3}) rotate(${o.r ?? -4})" filter="drop-shadow(-18px 22px 20px rgba(2,6,40,0.55))">${rainhaRetrato({ olhar: o.olhar || [-0.25, 0.1], luz: '#9BE0FF' })}</g>`;
-// ===================================================================================== v2 (2026-11-30)
+// ===================================================================================== v2 (2026-11-29)
 // O Giovanni não gostou da v1 (rainha e cães colados num azul chapado). A leitura cega das capas do nascimento já
 // tinha apontado os mesmos defeitos: fundo "com cara de adesivo", metades soltas, pose em vez de cena. A v2 é uma
 // cena só: o começo de algo que o vídeo continua. O azul fica (é a cor que a busca não usa), mas vira céu e muro.
 // janelaA = a janela, sem texto; janelaB = a mesma com "JEZABEL"; cartaC = ela com a carta e Nabote ao fundo; janelaD = escura,
-// com o nome grande. Saíram de uso em 30/11 (v3, abaixo), mas ficam aqui para refazer a comparação.
+// com o nome grande. Saíram de uso em 29/11 (v3, abaixo), mas ficam aqui para refazer a comparação.
 const arcoJ = (x, r, topo, base) => `M ${x - r} ${base} L ${x - r} ${topo + r} A ${r} ${r} 0 0 1 ${x + r} ${topo + r} L ${x + r} ${base} Z`;
 const WJ = { x: 1300, r: 350, topo: 46, base: 770 };
 // Jezabel na janela do palácio, de olhos pintados (2 Reis 9:30), olhando para baixo; no pé do muro de Jezreel, os
@@ -163,7 +163,7 @@ function cenaJanela(o = {}) {
   return s + capaVinheta(n ? 0.5 : 0.34, '46%', '44%', '86%');
 }
 function janelaA() { return cenaJanela() + capaGrao(1920, 1080); }
-// D: o que a leitura cega de 30/11 pediu: o nome grande, como o maior texto do quadro, e a cena mais escura e séria.
+// D: o que a leitura cega de 29/11 pediu: o nome grande, como o maior texto do quadro, e a cena mais escura e séria.
 function janelaD() { return cenaJanela({ noite: true }) + capaTexto([{ t: 'JEZABEL', w: 800, traco: 0.13, fill: 'ouro' }], { x: 56, y: 56, rot: -3 }) + capaGrao(1920, 1080); }
 function janelaB() { return cenaJanela() + capaTexto([{ t: 'JEZABEL', w: 640, traco: 0.14, fill: 'ouro' }], { x: 70, y: 64, rot: -3 }) + capaGrao(1920, 1080); }
 
@@ -183,7 +183,7 @@ function cartaC() {
   s += G(950, 700, 1.25, c, -10);
   return s + capaGrao(1920, 1080);
 }
-// ===================================================================================== v3 (2026-11-30)
+// ===================================================================================== v3 (2026-11-29)
 // O Giovanni não gostou da v2 e escolheu refazer do zero pelo caminho "coroa caída": na leitura cega, o rosto de
 // desenho pareceu infantil ao lado das miniaturas realistas do nicho, e o nome grande em amarelo foi o que ganhou o olho.
 // Herói: a coroa dela caída no pátio, à noite, como o vídeo mostra depois da queda (2 Reis 9:33); um cão chegando
@@ -238,10 +238,10 @@ function cenaCoroa(o = {}) {
   if (o.texto) s += capaTexto([{ t: o.texto, w: o.w || 980, traco: 0.12, fill: 'ouro' }], { x: 66, y: 40, rot: -2 });
   return s + capaGrao(1920, 1080, 0.2);
 }
-// v3 (coroa caída) saiu de uso em 30/11: escura, com o nome gigante repetindo o título e um objeto parado. O Giovanni
+// v3 (coroa caída) saiu de uso em 29/11: escura, com o nome gigante repetindo o título e um objeto parado. O Giovanni
 // apontou que fugia do curso. cenaCoroa fica aqui só para refazer a comparação.
 
-// ===================================================================================== v4 (2026-11-30): pelo curso
+// ===================================================================================== v4 (2026-11-29): pelo curso
 // Checklist da aula 01 do módulo 06 (MARK1, projetos/pregaai-pesquisa/seo-publicacao/material.md, seção 1.8):
 // 1. cor: imagem clara; céu ciano (a busca é toda âmbar e escura), destaque quente na pele e no ouro;
 // 2. cena: 2 a 4 elementos com algo acontecendo: ela pinta os olhos na janela (2 Reis 9:30), os cães embaixo olham para ela;
@@ -289,11 +289,11 @@ function cenaCurso(o = {}) {
   if (o.texto) s += capaTexto([{ t: o.texto, w: o.w || 600, traco: 0.15, fill: 'ouro' }], { x: 56, y: 48, rot: -3 });
   return s + capaGrao(1920, 1080, 0.14);
 }
-// v4 saiu de uso em 30/11: passava no checklist da aula 01 do módulo 06, mas falhava na aula 07 do módulo
+// v4 saiu de uso em 29/11: passava no checklist da aula 01 do módulo 06, mas falhava na aula 07 do módulo
 // "Hackeando a Mente do Espectador" (rosto neutro não gera clique; a miniatura precisa provocar emoção e criar pergunta),
 // tinha três áreas de cor grandes em vez de uma dominante e os cães cortados na borda.
 
-// ===================================================================================== v5 (2026-11-30): curso inteiro
+// ===================================================================================== v5 (2026-11-29): curso inteiro
 // Aula 07 (emoção visual): um rosto com emoção forte e exagerada; surpresa é a que mais gera clique. É o que o vídeo
 // mostra na queda (2 Reis 9:33): ela cai de olhos arregalados, e a coroa voa. Micro-história (7.7): ela olha para
 // algo embaixo; lá estão os cães (1 Reis 21:23). Pré-clique (aula 01): conflito (rainha × cães), promessa de sentir
@@ -326,10 +326,10 @@ function cenaSusto(o = {}) {
   if (o.texto) s += capaTexto([{ t: o.texto, w: o.w || 640, traco: 0.15, fill: 'ouro' }], { x: 60, y: 54, rot: -3 });
   return s + capaGrao(1920, 1080, 0.12);
 }
-// v5 (o susto na queda) saiu de uso em 30/11: o Giovanni pediu o molde das capas do Ei Nerd.
+// v5 (o susto na queda) saiu de uso em 29/11: o Giovanni pediu o molde das capas do Ei Nerd.
 
-// ===================================================================================== v6 (2026-11-30): molde Ei Nerd
-// O canal principal do instrutor do curso (24 capas recentes lidas em 30/11): a cena do assunto à esquerda, um rosto
+// ===================================================================================== v6 (2026-11-29): molde Ei Nerd
+// O canal principal do instrutor do curso (24 capas recentes lidas em 29/11): a cena do assunto à esquerda, um rosto
 // reagindo com emoção forte à direita, olhando para a cena; 1 ou 2 palavras grandes embaixo à esquerda (branco e
 // amarelo, contorno preto); seta vermelha no detalhe; moldura com borda amarela, laranja e vermelha; o selo do canal
 // no canto de cima. Aqui: a cena é Jezabel na janela, de olhos pintados, e os cães embaixo (2 Reis 9:30; 1 Reis 21:23);
@@ -399,7 +399,7 @@ function cenaEiNerd(o = {}) {
 const codigoA = () => cenaEiNerd();
 const codigoB = () => cenaEiNerd({ texto: false });
 const codigoC = () => cenaEiNerd({ ceu: 'ciano' });
-// variações do modelo B (sem texto) pedidas em 30/11: miniatura-v.html?v=<n>
+// variações do modelo B (sem texto) pedidas em 29/11: miniatura-v.html?v=<n>
 const VARIACOES_B = [{}, { ceu: 'verde' }, { ceu: 'roxo' }, { camera: true }, { close: true }, { espelho: true }, { ceu: 'noite' }];
 const miniV = (n) => cenaEiNerd({ texto: false, ...VARIACOES_B[n] });
 // Capa vertical (TikTok e Instagram; 1080×1920): o nome no terço de cima (a grade não mostra título), o box embaixo
@@ -415,12 +415,12 @@ function capaVertical() {
   return s + capaGrao(1080, 1920);
 }
 
-// Referências para a arte de IA (30/11/2026): a composição e a identidade da Jezabel.
+// Referências para a arte de IA (29/11/2026): a composição e a identidade da Jezabel.
 const refLayout = () => cenaEiNerd({ texto: false, limpo: true });
 const refJezabel = () => `<rect x="-400" y="-400" width="2720" height="1880" fill="#E9E4DA"/><g transform="translate(960 560) scale(1.05)">${rainhaRetrato({ olhar: [-0.3, 0.5], pincel: false })}</g>`;
 
-// ===================================================================================== v7 (2026-11-30): arte de IA
-// O Giovanni escolheu "Só IA" para a arte desta miniatura (30/11/2026), depois de seis versões por código: o que dá
+// ===================================================================================== v7 (2026-11-29): arte de IA
+// O Giovanni escolheu "Só IA" para a arte desta miniatura (29/11/2026), depois de seis versões por código: o que dá
 // vontade de clicar nas capas do Ei Nerd é a arte renderizada, e o manual do curso (seção 9) ensina a gerá-la com IA.
 // Regra dele, do mesmo dia: não usar a OpenRouter para gerar arte; da próxima vez, as ferramentas do próprio Claude.
 // A arte (miniatura-arte.jpg; os prompts em miniatura-arte.prompt.txt) mostra os nossos personagens com luz e volume: o homem

@@ -37,7 +37,7 @@ JEZABEL: O CRIME QUE DEUS VIU
 ```
 Reserva para a troca depois da primeira semana, se o CTR ficar abaixo da média do canal: `JEZABEL MANDOU MATAR POR UMA VINHA`. Não troque o título nem a miniatura enquanto as impressões estiverem subindo; depois de uma troca, espere de 2 a 3 semanas antes de mexer de novo.
 
-**Miniaturas para o "Testar e comparar"** (2560×1440; refeitas em 30/11/2026 com arte de IA, por decisão do Giovanni, no molde das capas do Ei Nerd e pelo manual do curso: um rosto com emoção forte como foco, a cena que explica, imagem clara, sem texto; a seta, a moldura e o selo entram por código)
+**Miniaturas para o "Testar e comparar"** (2560×1440; refeitas em 29/11/2026 com arte de IA, por decisão do Giovanni, no molde das capas do Ei Nerd e pelo manual do curso: um rosto com emoção forte como foco, a cena que explica, imagem clara, sem texto; a seta, a moldura e o selo entram por código)
 
 | Ordem | Arquivo | O que muda | Cena |
 |---|---|---|---|
