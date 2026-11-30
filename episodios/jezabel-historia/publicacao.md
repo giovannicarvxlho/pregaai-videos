@@ -156,8 +156,9 @@ Curto escrito do zero pelo curso (gancho "o mais estranho não foi isso" e as 5 
 
 **Título**
 ```
-O QUE ELIAS PEDIU DEPOIS DO FOGO
+O MEDO QUE DERRUBOU ELIAS
 ```
+Alternativas: `O RECADO QUE DERRUBOU ELIAS`, `O QUE NINGUÉM CONTA SOBRE ELIAS`.
 
 **Descrição**
 ```
@@ -174,6 +175,11 @@ Você já se sentiu no fundo do poço logo depois de uma vitória? 👇
 #históriasbíblicas #shorts #fé #bíblia #elias
 
 Google Play e o logotipo do Google Play são marcas da Google LLC.
+```
+
+**Tags** (8, uma por categoria do curso: principal, variações, secundárias, marca e categoria)
+```
+elias e jezabel, profeta elias, elias no deserto, elias monte carmelo, elias pediu para morrer, 1 reis 19, pregaai, histórias bíblicas
 ```
 
 **Configurações:** "Vídeo relacionado": o longo "O PECADO QUE DESTRUIU JEZABEL". Capa: no app, o quadro de ~0:04 (a coluna de fogo caindo no altar; sem texto desde 30/11). Categoria Educação; "Conteúdo para crianças": Não; "Conteúdo alterado ou sintético": Sim (voz sintética). Não acrescente música do app.
