@@ -118,9 +118,9 @@ Recorte vertical do longo (1:08), aprovado pelo Giovanni em 29/11/2026: o mesmo 
 
 **Título** (recomendação; a decisão é do Giovanni)
 ```
-O selo de Jezabel que MATOU um inocente
+O SELO DE JEZABEL QUE MATOU UM INOCENTE
 ```
-Alternativa, igual ao longo: `O pecado que DESTRUIU Jezabel`.
+Alternativa, igual ao longo: `O PECADO QUE DESTRUIU JEZABEL`.
 
 **Descrição**
 ```
@@ -139,7 +139,7 @@ Você conhecia a história de Nabote? 👇
 Google Play e o logotipo do Google Play são marcas da Google LLC.
 ```
 
-**Configurações:** "Vídeo relacionado": o longo "O pecado que DESTRUIU Jezabel" (é o link clicável que leva ao longo; link na descrição de Short não é clicável). Capa: no app, o quadro de ~0:01 (os dois homens e "NÃO SOBROU O QUE ENTERRAR"). Categoria Educação; "Conteúdo para crianças": Não; "Conteúdo alterado ou sintético": Sim (voz sintética). Não acrescente música do app: o vídeo já tem trilha e efeitos.
+**Configurações:** "Vídeo relacionado": o longo "O PECADO QUE DESTRUIU JEZABEL" (é o link clicável que leva ao longo; link na descrição de Short não é clicável). Capa: no app, o quadro de ~0:01 (os dois homens com a tocha; sem texto desde 30/11). Categoria Educação; "Conteúdo para crianças": Não; "Conteúdo alterado ou sintético": Sim (voz sintética). Não acrescente música do app: o vídeo já tem trilha e efeitos.
 
 **Comentário fixado**
 ```
@@ -176,7 +176,7 @@ Você já se sentiu no fundo do poço logo depois de uma vitória? 👇
 Google Play e o logotipo do Google Play são marcas da Google LLC.
 ```
 
-**Configurações:** "Vídeo relacionado": o longo "O PECADO QUE DESTRUIU JEZABEL". Capa: no app, o quadro de ~0:01 (Elias de braços erguidos e "O PEDIDO DEPOIS DO FOGO"). Categoria Educação; "Conteúdo para crianças": Não; "Conteúdo alterado ou sintético": Sim (voz sintética). Não acrescente música do app.
+**Configurações:** "Vídeo relacionado": o longo "O PECADO QUE DESTRUIU JEZABEL". Capa: no app, o quadro de ~0:04 (a coluna de fogo caindo no altar; sem texto desde 30/11). Categoria Educação; "Conteúdo para crianças": Não; "Conteúdo alterado ou sintético": Sim (voz sintética). Não acrescente música do app.
 
 **Comentário fixado**
 ```
