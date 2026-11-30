@@ -233,7 +233,7 @@ Você conhecia a história de Nabote? 👇
 Google Play e o logotipo do Google Play são marcas da Google LLC.
 ```
 
-**Capa:** `instagram/curto-01-capa.jpg` (a arte da miniatura do longo, em pé, com "JEZABEL"; sobe como capa personalizada antes de publicar e não dá para trocar depois). **Configurações:** "Informação de IA" ligado (a narração tem voz realista); "Compartilhar no feed" ligado; sem música do app. Link da bio: `pregaai.com/?utm_source=instagram&utm_medium=bio`. A narração diz "tá no vídeo completo, aqui no canal": no Instagram, a legenda aponta para o YouTube.
+**Capa:** `instagram/curto-01-capa.jpg` (a arte da miniatura do longo, em pé, sem texto, a pedido do Giovanni em 29/11/2026; sobe como capa personalizada antes de publicar e não dá para trocar depois). **Configurações:** "Informação de IA" ligado (a narração tem voz realista); "Compartilhar no feed" ligado; sem música do app. Link da bio: `pregaai.com/?utm_source=instagram&utm_medium=bio`. A narração diz "tá no vídeo completo, aqui no canal": no Instagram, a legenda aponta para o YouTube.
 
 ## Conferência na NVI
 
