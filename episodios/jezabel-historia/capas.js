@@ -132,9 +132,9 @@ const arcoJ = (x, r, topo, base) => `M ${x - r} ${base} L ${x - r} ${topo + r} A
 const WJ = { x: 1300, r: 350, topo: 46, base: 770 };
 // Jezabel na janela do palácio, de olhos pintados (2 Reis 9:30), olhando para baixo; no pé do muro de Jezreel, os
 // cães olhando para ela (1 Reis 21:23; 2 Reis 9:35-36). Céu de fim de tarde: azul em cima, laranja no horizonte.
-function cenaJanela() {
-  const INK = CAPA.ink, { x, r, topo, base } = WJ, PAL = { base: '#55689F', line: '#3B4A80' }, id = 'cj' + (++_capaId);
-  let s = capaFundo([[0, '#0C4BC8'], [0.42, '#2F8DFF'], [0.66, '#8FCFFF'], [0.82, '#FFD9A6'], [1, '#FF8F3E']]);
+function cenaJanela(o = {}) {
+  const INK = CAPA.ink, { x, r, topo, base } = WJ, n = o.noite, PAL = n ? { base: '#34426F', line: '#232E55' } : { base: '#55689F', line: '#3B4A80' }, id = 'cj' + (++_capaId), k = n ? 1.18 : 1;
+  let s = capaFundo(n ? [[0, '#06103A'], [0.45, '#123A9A'], [0.7, '#2F6FD0'], [0.86, '#E58A4E'], [1, '#FF6A13']] : [[0, '#0C4BC8'], [0.42, '#2F8DFF'], [0.66, '#8FCFFF'], [0.82, '#FFD9A6'], [1, '#FF8F3E']]);
   s += capaLuz(260, 1040, 700, '#FFA552', 0.9, 1.7, 0.75);
   // o muro baixo de Jezreel, longe, contra o horizonte
   s += `<path d="M -120 1100 L -120 1000 ${Array.from({ length: 10 }, (_, i) => `L ${-120 + i * 90} 1000 L ${-120 + i * 90} 976 L ${-76 + i * 90} 976 L ${-76 + i * 90} 1000`).join(' ')} L 820 1000 L 820 1100 Z" fill="#1B2556" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/>`;
@@ -154,10 +154,12 @@ function cenaJanela() {
   s += `<path d="M ${x0 + 60} ${base + 34} L ${x0 + w - 60} ${base + 34} L ${x0 + w - 60} ${base + 120} L ${x} ${base + 160} L ${x0 + 60} ${base + 120} Z" fill="#5E1A36" stroke="${INK}" stroke-width="9" stroke-linejoin="round"/><path d="M ${x0 + 60} ${base + 100} L ${x} ${base + 140} L ${x0 + w - 60} ${base + 100}" fill="none" stroke="#E4B750" stroke-width="12"/>`;
   s += `<rect x="${x0}" y="${base - 8}" width="${w}" height="48" rx="12" fill="#7F93CB" stroke="${INK}" stroke-width="10"/>`;
   // os cães, embaixo à esquerda, olhando para a janela
-  s += caoRosnando(470, 880, 0.62, { rot: -30, cor: '#0A1030', rim: '#FFC27A' }) + caoRosnando(230, 830, 0.76, { rot: -33, cor: '#060A1C', rim: '#FFC27A' }) + caoRosnando(-60, 830, 0.92, { rot: -30, cor: '#03050D', rim: '#FFC27A' });
-  return s + capaVinheta(0.34, '46%', '44%', '86%');
+  s += caoRosnando(470, 880, 0.62 * k, { rot: -30, cor: '#0A1030', rim: '#FFC27A' }) + caoRosnando(230, 830, 0.76 * k, { rot: -33, cor: '#060A1C', rim: '#FFC27A' }) + caoRosnando(-60, 830, 0.92 * k, { rot: -30, cor: '#03050D', rim: '#FFC27A' });
+  return s + capaVinheta(n ? 0.5 : 0.34, '46%', '44%', '86%');
 }
 function miniA() { return cenaJanela() + capaGrao(1920, 1080); }
+// D: o que a leitura cega de 30/11 pediu: o nome grande, como o maior texto do quadro, e a cena mais escura e séria.
+function miniD() { return cenaJanela({ noite: true }) + capaTexto([{ t: 'JEZABEL', w: 800, traco: 0.13, fill: 'ouro' }], { x: 56, y: 56, rot: -3 }) + capaGrao(1920, 1080); }
 function miniB() { return cenaJanela() + capaTexto([{ t: 'JEZABEL', w: 640, traco: 0.14, fill: 'ouro' }], { x: 70, y: 64, rot: -3 }) + capaGrao(1920, 1080); }
 
 // C: ela, em primeiro plano, com a carta selada na mão (1 Reis 21:8), olhando para Nabote, que está na vinha ao fundo,
