@@ -126,8 +126,8 @@ const rainhaDireita = (o = {}) => `<g transform="translate(${o.x || 1360} ${o.y 
 // O Giovanni não gostou da v1 (rainha e cães colados num azul chapado). A leitura cega das capas do nascimento já
 // tinha apontado os mesmos defeitos: fundo "com cara de adesivo", metades soltas, pose em vez de cena. A v2 é uma
 // cena só: o começo de algo que o vídeo continua. O azul fica (é a cor que a busca não usa), mas vira céu e muro.
-// A = a janela, sem texto (o padrão do curso); B = a mesma cena com "JEZABEL" (só o texto muda: A×B mede o nome);
-// C = outra cena, sem texto: a mão dela selando a carta, com Nabote na vinha ao fundo (A×C mede a cena).
+// janelaA = a janela, sem texto; janelaB = a mesma com "JEZABEL"; cartaC = ela com a carta e Nabote ao fundo; janelaD = escura,
+// com o nome grande. Saíram de uso em 30/11 (v3, abaixo), mas ficam aqui para refazer a comparação.
 const arcoJ = (x, r, topo, base) => `M ${x - r} ${base} L ${x - r} ${topo + r} A ${r} ${r} 0 0 1 ${x + r} ${topo + r} L ${x + r} ${base} Z`;
 const WJ = { x: 1300, r: 350, topo: 46, base: 770 };
 // Jezabel na janela do palácio, de olhos pintados (2 Reis 9:30), olhando para baixo; no pé do muro de Jezreel, os
@@ -157,14 +157,14 @@ function cenaJanela(o = {}) {
   s += caoRosnando(470, 880, 0.62 * k, { rot: -30, cor: '#0A1030', rim: '#FFC27A' }) + caoRosnando(230, 830, 0.76 * k, { rot: -33, cor: '#060A1C', rim: '#FFC27A' }) + caoRosnando(-60, 830, 0.92 * k, { rot: -30, cor: '#03050D', rim: '#FFC27A' });
   return s + capaVinheta(n ? 0.5 : 0.34, '46%', '44%', '86%');
 }
-function miniA() { return cenaJanela() + capaGrao(1920, 1080); }
+function janelaA() { return cenaJanela() + capaGrao(1920, 1080); }
 // D: o que a leitura cega de 30/11 pediu: o nome grande, como o maior texto do quadro, e a cena mais escura e séria.
-function miniD() { return cenaJanela({ noite: true }) + capaTexto([{ t: 'JEZABEL', w: 800, traco: 0.13, fill: 'ouro' }], { x: 56, y: 56, rot: -3 }) + capaGrao(1920, 1080); }
-function miniB() { return cenaJanela() + capaTexto([{ t: 'JEZABEL', w: 640, traco: 0.14, fill: 'ouro' }], { x: 70, y: 64, rot: -3 }) + capaGrao(1920, 1080); }
+function janelaD() { return cenaJanela({ noite: true }) + capaTexto([{ t: 'JEZABEL', w: 800, traco: 0.13, fill: 'ouro' }], { x: 56, y: 56, rot: -3 }) + capaGrao(1920, 1080); }
+function janelaB() { return cenaJanela() + capaTexto([{ t: 'JEZABEL', w: 640, traco: 0.14, fill: 'ouro' }], { x: 70, y: 64, rot: -3 }) + capaGrao(1920, 1080); }
 
 // C: ela, em primeiro plano, com a carta selada na mão (1 Reis 21:8), olhando para Nabote, que está na vinha ao fundo,
 // desfocado, sem saber (1 Reis 21:1-3).
-function miniC() {
+function cartaC() {
   const id = 'mc' + (++_capaId), INK = CAPA.ink, sk = JEZ.skin, skD = shade(sk, 0.66), st = (w) => `stroke="${INK}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
   let s = `<defs><filter id="${id}" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="4"/></filter><linearGradient id="${id}c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0C55D8"/><stop offset="1" stop-color="#2F8DFF" stop-opacity="0"/></linearGradient></defs>`;
   s += `<g filter="url(#${id})">${vinhaW(0, { hora: 'dia', semPalacio: true })}<rect x="-500" y="-60" width="2920" height="560" fill="url(#${id}c)" opacity="0.9"/>${fig({ x: 470, y: 900, s: 0.95, c: NABOTE, t: 0 }).tudo}</g>`;
@@ -178,6 +178,65 @@ function miniC() {
   s += G(950, 700, 1.25, c, -10);
   return s + capaGrao(1920, 1080);
 }
+// ===================================================================================== v3 (2026-11-30)
+// O Giovanni não gostou da v2 e escolheu refazer do zero pelo caminho "coroa caída": na leitura cega, o rosto de
+// desenho pareceu infantil ao lado das miniaturas realistas do nicho, e o nome grande em amarelo foi o que ganhou o olho.
+// Herói: a coroa dela caída no pátio, à noite, como o vídeo mostra depois da queda (2 Reis 9:33); um cão chegando
+// (2 Reis 9:35-36); o nome grande. o.texto: a palavra; o.luz: 'lua' (azul, a cor que a busca não usa) ou 'tocha' (âmbar).
+// A coroa dela em tamanho de miniatura: ouro com volume, gemas lapidadas, uma ponta torta da queda. (0, 0) = meio da base.
+function coroaGrande(o = {}) {
+  const INK = CAPA.ink, id = 'cg' + (++_capaId), st = (w) => `stroke="${INK}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
+  let g = `<defs><linearGradient id="${id}o" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF1A8"/><stop offset="0.35" stop-color="#F2C24A"/><stop offset="0.75" stop-color="#C98A22"/><stop offset="1" stop-color="#8A5A12"/></linearGradient>` +
+    `<linearGradient id="${id}f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9B23A"/><stop offset="1" stop-color="#7A4A0E"/></linearGradient>` +
+    `<radialGradient id="${id}r" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#FF8FA0"/><stop offset="0.5" stop-color="#C2253F"/><stop offset="1" stop-color="#5E0E1E"/></radialGradient>` +
+    `<radialGradient id="${id}a" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#BFE2FF"/><stop offset="0.5" stop-color="#2383E2"/><stop offset="1" stop-color="#0A2E66"/></radialGradient></defs>`;
+  // o lado de dentro, visto por cima da borda de trás
+  g += `<path d="M -270 4 Q 0 -46 270 4 Q 0 28 -270 4 Z" fill="#3A2408" ${st(8)}/>`;
+  // as pontas (a da direita entortou na queda)
+  const pontas = 'M -276 2 L -300 -168 L -206 -44 L -140 -232 L -72 -40 L 0 -292 L 72 -40 L 140 -232 L 206 -44 L 344 -126 L 276 2 Q 0 40 -276 2 Z';
+  g += `<path d="${pontas}" fill="url(#${id}o)" ${st(13)}/>`;
+  g += `<path d="M -282 -18 L -296 -150 M -150 -200 L -122 -110 M -12 -250 L 6 -150" fill="none" stroke="#FFF8D0" stroke-width="9" stroke-linecap="round" opacity="0.8"/>`;
+  g += `<path d="M 238 -70 L 270 -96 M 252 -40 L 290 -66" fill="none" stroke="#7A4A0E" stroke-width="5" stroke-linecap="round" opacity="0.8"/>`;   // amassado
+  // a faixa da frente, com volume e lavrado
+  g += `<path d="M -280 0 Q 0 42 280 0 L 284 92 Q 0 138 -284 92 Z" fill="url(#${id}f)" ${st(13)}/>`;
+  g += `<path d="M -276 18 Q 0 60 276 18" fill="none" stroke="#FFE58A" stroke-width="7" opacity="0.7"/><path d="M -280 76 Q 0 120 280 76" fill="none" stroke="#5A3608" stroke-width="6" opacity="0.7"/>`;
+  g += Array.from({ length: 15 }, (_, k) => { const x = -252 + k * 36, y = 50 + 22 * (1 - (x / 280) ** 2); return `<circle cx="${x}" cy="${f1(y)}" r="5" fill="#FFE58A" opacity="0.75"/>`; }).join('');
+  // as gemas: rubi no meio, safiras dos lados, pérolas nas pontas
+  const gema = (x, y, rx, ry, f) => `<ellipse cx="${x}" cy="${y}" rx="${rx + 10}" ry="${ry + 10}" fill="#C98A22" ${st(8)}/><ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="url(#${f})" ${st(6)}/><path d="M ${x - rx * 0.5} ${y - ry * 0.35} L ${x - rx * 0.1} ${y - ry * 0.65} L ${x + rx * 0.15} ${y - ry * 0.3} Z" fill="#FFFFFF" opacity="0.85"/>`;
+  g += gema(0, 62, 48, 36, id + 'r') + gema(-160, 50, 30, 24, id + 'a') + gema(160, 50, 30, 24, id + 'a');
+  g += [[-300, -168], [-140, -232], [0, -292], [140, -232], [344, -126]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="24" fill="#F6EEDC" ${st(8)}/><circle cx="${x - 7}" cy="${y - 8}" r="8" fill="#FFFFFF"/>`).join('');
+  return G(o.x || 0, o.y || 0, o.s || 1, g, o.rot || 0);
+}
+function cenaCoroa(o = {}) {
+  const INK = CAPA.ink, tocha = o.luz === 'tocha', id = 'cc' + (++_capaId), cx = 1020, cy = 730;
+  const luz = tocha ? '#FFA03C' : '#8FB4FF', rim = tocha ? '#FFC27A' : '#A9CCFF', chao = tocha ? '#33180C' : '#0C1840';
+  let s = capaFundo(tocha ? [[0, '#140806'], [1, '#2A1208']] : [[0, '#030820'], [1, '#0A1640']]);
+  // a base do muro do palácio, no escuro, e o vão do portão
+  s += `<rect x="-400" y="-400" width="2720" height="720" fill="${tocha ? '#1A0C06' : '#050B26'}"/>` + Array.from({ length: 4 }, (_, r) => Array.from({ length: 9 }, (_, i) => `<rect x="${-120 + i * 250 + (r % 2) * 120}" y="${16 + r * 76}" width="236" height="66" rx="8" fill="${tocha ? '#24120A' : '#0A143A'}"/>`).join('')).join('');
+  s += `<path d="M 1440 320 L 1440 110 C 1440 20 1690 20 1690 110 L 1690 320 Z" fill="#000" opacity="0.6"/>`;
+  // o chão: lajes irregulares em perspectiva
+  s += `<rect x="-400" y="320" width="2720" height="1100" fill="${chao}"/><line x1="-400" y1="320" x2="2320" y2="320" stroke="${INK}" stroke-width="8"/>`;
+  const fil = [320, 372, 440, 528, 644, 800, 1010, 1300], r = rng(5);
+  fil.slice(0, -1).forEach((y, k) => { const y2 = fil[k + 1], esc = (y - 260) / 260; s += `<line x1="-400" y1="${y}" x2="2320" y2="${y}" stroke="#000" stroke-width="${f1(2 + esc * 2)}" opacity="0.45"/>`;
+    for (let x = -300 + r() * 200; x < 2300; x += 220 * esc + r() * 120 * esc + 60) { const dx = (x - 960) * 0.18; s += `<line x1="${f1(x)}" y1="${y}" x2="${f1(x + dx)}" y2="${y2}" stroke="#000" stroke-width="${f1(2 + esc * 1.6)}" opacity="0.4"/>`; if (r() < 0.3) s += `<path d="M ${f1(x + 30)} ${f1(y + 4)} L ${f1(x + 30 + 90 * esc)} ${f1(y + 4)} L ${f1(x + 30 + 90 * esc + dx * 0.4)} ${f1(y2 - 4)} L ${f1(x + 30 + dx * 0.4)} ${f1(y2 - 4)} Z" fill="#FFFFFF" opacity="0.025"/>`; } });
+  // a luz que cai de cima (da janela dela, lá no alto) e a poça de luz em volta da coroa
+  s += `<defs><linearGradient id="${id}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${luz}" stop-opacity="0.3"/><stop offset="1" stop-color="${luz}" stop-opacity="0"/></linearGradient></defs><path d="M 860 -100 L 1200 -100 L 1520 900 L 520 900 Z" fill="url(#${id}b)"/>`;
+  s += capaLuz(cx, cy + 50, 660, luz, 0.6, 1.3, 0.5) + capaLuz(cx, cy + 40, 300, '#FFFFFF', 0.2, 1.4, 0.5);
+  // o brinco dela, solto no chão, e a sombra da coroa
+  s += `<g transform="translate(560 930) rotate(-24) scale(1 0.6)"><circle r="40" fill="none" stroke="${INK}" stroke-width="20"/><circle r="40" fill="none" stroke="#F4C84A" stroke-width="10"/></g>`;
+  s += `<ellipse cx="${cx + 30}" cy="${cy + 118}" rx="320" ry="56" fill="#000" opacity="0.5"/>`;
+  s += `<g filter="drop-shadow(0 0 30px ${tocha ? 'rgba(255,170,60,0.5)' : 'rgba(255,220,130,0.38)'})">${coroaGrande({ x: cx, y: cy + 30, s: 1.0, rot: -12 })}</g>`;
+  s += capaMotas(560, 340, 980, 520, 22, 11, tocha ? '#FFD9A0' : '#CFE0FF', 0.5);
+  // um cão chegando pela direita, do escuro
+  s += caoRosnando(2010, 520, 1.0, { flip: true, rot: 10, cor: tocha ? '#0A0503' : '#02040E', rim });
+  s += capaVinheta(0.66, '52%', '62%', '76%');
+  if (o.texto) s += capaTexto([{ t: o.texto, w: o.w || 980, traco: 0.12, fill: 'ouro' }], { x: 66, y: 40, rot: -2 });
+  return s + capaGrao(1920, 1080, 0.2);
+}
+// A×B mede o texto (o nome contra a frase); A×C mede a cor (azul, que a busca não usa, contra o âmbar do nicho).
+const miniA = () => cenaCoroa({ texto: 'JEZABEL' });
+const miniB = () => cenaCoroa({ texto: 'SEM TÚMULO', w: 1040 });
+const miniC = () => cenaCoroa({ texto: 'JEZABEL', luz: 'tocha' });
 // Capa vertical (TikTok e Instagram; 1080×1920): o nome no terço de cima (a grade não mostra título), o box embaixo
 // dele, a rainha no meio e os cães subindo dos lados. Tudo no miolo 3:4 (y 240 a 1680); canto de baixo à esquerda livre.
 function capaVertical() {
