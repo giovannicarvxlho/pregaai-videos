@@ -238,7 +238,7 @@ Você já se sentiu no fundo do poço logo depois de uma vitória? 👇
 Google Play e o logotipo do Google Play são marcas da Google LLC.
 ```
 
-**Capa:** `tiktok/curto-02-capa.jpg` (o 1º quadro: Elias de braços erguidos e "O PEDIDO DEPOIS DO FOGO").
+**Capa:** `tiktok/curto-02-capa-final.jpg` (arte de IA no padrão da miniatura do longo, gerada pelo Giovanni no ChatGPT em 30/11/2026 com o `curto-2-miniatura.prompt.txt`; cópia em `episodios/jezabel-historia/curto-2-capa-arte.jpg`; sem texto).
 
 **Resposta do perfil ao primeiro comentário**
 ```
