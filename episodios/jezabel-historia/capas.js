@@ -4,8 +4,7 @@
 // carta e o selo do rei, e a sentença que se cumpriu mais de dez anos depois: Deus viu."
 // Contra o nicho (busca "a história de jezabel", 29/11/2026): 13 das 14 primeiras são retrato realista em âmbar e
 // dourado vendendo "a pior mulher da Bíblia". Aqui: fundo azul claro, um rosto só, 2 palavras num box amarelo.
-// Teste A/B/C (seção 11), uma variável por vez: A = cães + "SEM TÚMULO"; B = carta selada + "UMA CARTA";
-// C = carta selada + "SEM TÚMULO" (A×C mede a arte; B×C mede o texto).
+// v1 (29/11): A = cães + "SEM TÚMULO"; B = carta selada + "UMA CARTA"; C = carta selada + "SEM TÚMULO". A v2 está mais abaixo.
 // O retrato da rainha, os cães e o grão vêm do jezabel-detalhe (capas.js), a capa aprovada em teste.
 function rainhaRetrato(o = {}) {
   const INK = CAPA.ink, sk = JEZ.skin, skD = shade(sk, 0.66), skL = '#E6B486', hair = JEZ.hair, luz = o.luz || '#8FD8FF', quente = o.quente || '#FFB45C', id = 'rr' + (o.id || ++_capaId);
@@ -123,24 +122,60 @@ function fundoAzul() {
   return capaFundo([[0, '#2E86FF'], [0.55, '#1A5FE0'], [1, '#0B2A90']]) + capaLuz(1340, 520, 820, '#7FD4FF', 0.85) + capaLuz(1340, 470, 420, '#FFFFFF', 0.5);
 }
 const rainhaDireita = (o = {}) => `<g transform="translate(${o.x || 1360} ${o.y || 600}) scale(${o.s || 1.3}) rotate(${o.r ?? -4})" filter="drop-shadow(-18px 22px 20px rgba(2,6,40,0.55))">${rainhaRetrato({ olhar: o.olhar || [-0.25, 0.1], luz: '#9BE0FF' })}</g>`;
-// A: o rosto e a ameaça (os cães), "SEM TÚMULO"
-function miniA() {
-  let s = fundoAzul() + capaLuz(430, 760, 560, '#5AA0FF', 0.8);
-  s += caoRosnando(470, 712, 0.82, { rot: -13, cor: '#0A1030', rim: '#A9CCFF' }) + caoRosnando(60, 650, 1.12, { rot: -15, cor: '#03050D', rim: '#A9CCFF' });
-  s += rainhaDireita() + capaVinheta(0.38, '55%', '45%', '82%');
-  s += caixaTexto('SEM TÚMULO', 960, 80, 820, { rot: -3 });
+// ===================================================================================== v2 (2026-11-30)
+// O Giovanni não gostou da v1 (rainha e cães colados num azul chapado). A leitura cega das capas do nascimento já
+// tinha apontado os mesmos defeitos: fundo "com cara de adesivo", metades soltas, pose em vez de cena. A v2 é uma
+// cena só: o começo de algo que o vídeo continua. O azul fica (é a cor que a busca não usa), mas vira céu e muro.
+// A = a janela, sem texto (o padrão do curso); B = a mesma cena com "JEZABEL" (só o texto muda: A×B mede o nome);
+// C = outra cena, sem texto: a mão dela selando a carta, com Nabote na vinha ao fundo (A×C mede a cena).
+const arcoJ = (x, r, topo, base) => `M ${x - r} ${base} L ${x - r} ${topo + r} A ${r} ${r} 0 0 1 ${x + r} ${topo + r} L ${x + r} ${base} Z`;
+const WJ = { x: 1300, r: 350, topo: 46, base: 770 };
+// Jezabel na janela do palácio, de olhos pintados (2 Reis 9:30), olhando para baixo; no pé do muro de Jezreel, os
+// cães olhando para ela (1 Reis 21:23; 2 Reis 9:35-36). Céu de fim de tarde: azul em cima, laranja no horizonte.
+function cenaJanela() {
+  const INK = CAPA.ink, { x, r, topo, base } = WJ, PAL = { base: '#55689F', line: '#3B4A80' }, id = 'cj' + (++_capaId);
+  let s = capaFundo([[0, '#0C4BC8'], [0.42, '#2F8DFF'], [0.66, '#8FCFFF'], [0.82, '#FFD9A6'], [1, '#FF8F3E']]);
+  s += capaLuz(260, 1040, 700, '#FFA552', 0.9, 1.7, 0.75);
+  // o muro baixo de Jezreel, longe, contra o horizonte
+  s += `<path d="M -120 1100 L -120 1000 ${Array.from({ length: 10 }, (_, i) => `L ${-120 + i * 90} 1000 L ${-120 + i * 90} 976 L ${-76 + i * 90} 976 L ${-76 + i * 90} 1000`).join(' ')} L 820 1000 L 820 1100 Z" fill="#1B2556" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/>`;
+  // o palácio: o muro alto à direita, com a quina pegando a luz do horizonte
+  s += `<defs><clipPath id="${id}m"><rect x="760" y="-200" width="1440" height="1500"/></clipPath></defs><g clip-path="url(#${id}m)">${muro(760, -200, 2200, 1300, PAL, 77, 96)}</g>` + `<rect x="760" y="-200" width="30" height="1500" fill="#FFB066" opacity="0.45"/><line x1="760" y1="-200" x2="760" y2="1300" stroke="${INK}" stroke-width="10"/>`;
+  s += `<defs><linearGradient id="${id}s" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.35"/></linearGradient></defs><rect x="760" y="-200" width="1440" height="1500" fill="url(#${id}s)"/>`;
+  s += capaLuz(x, 430, 640, '#FFB45C', 0.42);
+  // a janela: moldura de pedra, o quarto aceso por dentro, a cortina, ela
+  s += `<path d="${arcoJ(x, r + 52, topo - 40, base)}" fill="#8EA2D8" stroke="${INK}" stroke-width="11" stroke-linejoin="round"/><path d="${arcoJ(x, r + 52, topo - 40, base)}" fill="none" stroke="#C9D6FF" stroke-width="6" opacity="0.5" transform="translate(-6 -6)"/>`;
+  s += `<defs><radialGradient id="${id}q" cx="50%" cy="42%" r="62%"><stop offset="0" stop-color="#FFEBB0"/><stop offset="0.5" stop-color="#FFA646"/><stop offset="1" stop-color="#A93E16"/></radialGradient><clipPath id="${id}c"><path d="${arcoJ(x, r, topo, base)}"/></clipPath></defs>`;
+  s += `<g clip-path="url(#${id}c)"><rect x="${x - r}" y="${topo}" width="${2 * r}" height="${base - topo}" fill="url(#${id}q)"/>`;
+  [-1, 1].forEach((sd) => { const x0 = x + sd * r; s += `<path d="M ${x0} ${topo} C ${x0 - sd * 150} ${topo + 260} ${x0 - sd * 90} ${base - 260} ${x0 - sd * 130} ${base} L ${x0} ${base} Z" fill="#5E1A36" stroke="${INK}" stroke-width="8"/><path d="M ${x0 - sd * 40} ${topo + 120} C ${x0 - sd * 120} ${topo + 300} ${x0 - sd * 80} ${base - 220} ${x0 - sd * 100} ${base}" fill="none" stroke="#FF9A5A" stroke-width="6" opacity="0.55"/>`; });
+  s += `<g transform="translate(${x - 10} 452) scale(0.84) rotate(-4)">${rainhaRetrato({ olhar: [-0.75, 0.7], luz: '#9BE0FF', quente: '#FFC26A' })}</g></g>`;
+  s += `<path d="${arcoJ(x, r, topo, base)}" fill="none" stroke="${INK}" stroke-width="11" stroke-linejoin="round"/>`;
+  // o parapeito e o pano pendurado
+  const x0 = x - r - 70, w = 2 * r + 140;
+  s += `<path d="M ${x0 + 60} ${base + 34} L ${x0 + w - 60} ${base + 34} L ${x0 + w - 60} ${base + 120} L ${x} ${base + 160} L ${x0 + 60} ${base + 120} Z" fill="#5E1A36" stroke="${INK}" stroke-width="9" stroke-linejoin="round"/><path d="M ${x0 + 60} ${base + 100} L ${x} ${base + 140} L ${x0 + w - 60} ${base + 100}" fill="none" stroke="#E4B750" stroke-width="12"/>`;
+  s += `<rect x="${x0}" y="${base - 8}" width="${w}" height="48" rx="12" fill="#7F93CB" stroke="${INK}" stroke-width="10"/>`;
+  // os cães, embaixo à esquerda, olhando para a janela
+  s += caoRosnando(470, 880, 0.62, { rot: -30, cor: '#0A1030', rim: '#FFC27A' }) + caoRosnando(230, 830, 0.76, { rot: -33, cor: '#060A1C', rim: '#FFC27A' }) + caoRosnando(-60, 830, 0.92, { rot: -30, cor: '#03050D', rim: '#FFC27A' });
+  return s + capaVinheta(0.34, '46%', '44%', '86%');
+}
+function miniA() { return cenaJanela() + capaGrao(1920, 1080); }
+function miniB() { return cenaJanela() + capaTexto([{ t: 'JEZABEL', w: 640, traco: 0.14, fill: 'ouro' }], { x: 70, y: 64, rot: -3 }) + capaGrao(1920, 1080); }
+
+// C: ela, em primeiro plano, com a carta selada na mão (1 Reis 21:8), olhando para Nabote, que está na vinha ao fundo,
+// desfocado, sem saber (1 Reis 21:1-3).
+function miniC() {
+  const id = 'mc' + (++_capaId), INK = CAPA.ink, sk = JEZ.skin, skD = shade(sk, 0.66), st = (w) => `stroke="${INK}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
+  let s = `<defs><filter id="${id}" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="4"/></filter><linearGradient id="${id}c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0C55D8"/><stop offset="1" stop-color="#2F8DFF" stop-opacity="0"/></linearGradient></defs>`;
+  s += `<g filter="url(#${id})">${vinhaW(0, { hora: 'dia', semPalacio: true })}<rect x="-500" y="-60" width="2920" height="560" fill="url(#${id}c)" opacity="0.9"/>${fig({ x: 470, y: 900, s: 0.95, c: NABOTE, t: 0 }).tudo}</g>`;
+  s += capaLuz(1420, 520, 620, '#FFE9A8', 0.5) + capaVinheta(0.3, '55%', '50%', '85%');
+  s += `<g transform="translate(1440 610) scale(1.02) rotate(-3)" filter="drop-shadow(-18px 22px 20px rgba(2,6,40,0.5))">${rainhaRetrato({ olhar: [-0.85, 0.15], luz: '#9BE0FF', pincel: false })}</g>`;
+  // a carta, presa pela mão dela, com o selo do rei à vista
+  let c = `<g filter="drop-shadow(-16px 22px 18px rgba(2,6,40,0.5))">${pergaminho(0, 0, 1, { aberto: 1, h: 400 })}</g>` + seloCera(0, 150, 0.78, { rot: 8 });
+  // a mão dela segura o rolo de baixo; a manga desce para fora do quadro
+  c += `<path d="M 150 196 L 246 160 L 430 540 L 250 600 Z" fill="${JEZ.robe}" ${st(11)}/><path d="M 136 180 L 236 142 L 254 190 L 154 228 Z" fill="url(#jzGold)" ${st(8)}/>`;
+  c += `<g transform="translate(176 132)"><path d="M -66 -10 C -86 -56 -46 -100 4 -90 C 54 -80 80 -36 66 14 C 54 56 14 78 -20 64 C -44 54 -56 30 -66 -10 Z" fill="${sk}" ${st(11)}/><path d="M 20 -86 C 56 -66 74 -28 60 8 C 50 36 20 54 -10 52 C 34 28 46 -36 20 -86 Z" fill="${skD}" opacity="0.6"/><path d="M -46 -2 Q -12 12 26 4 M -40 26 Q -10 38 20 30" fill="none" stroke="${shade(sk, 0.5)}" stroke-width="6" stroke-linecap="round"/></g>`;
+  s += G(950, 700, 1.25, c, -10);
   return s + capaGrao(1920, 1080);
 }
-// B e C: o rosto e a prova (a carta com o selo do rei)
-function miniCarta(txt) {
-  let s = fundoAzul() + capaLuz(520, 700, 600, '#FFE9A0', 0.55);
-  s += cartaSelada(560, 700, 1.5, -9);
-  s += rainhaDireita() + capaVinheta(0.38, '55%', '45%', '82%');
-  s += caixaTexto(txt, 960, 80, 820, { rot: -3 });
-  return s + capaGrao(1920, 1080);
-}
-const miniB = () => miniCarta('UMA CARTA');
-const miniC = () => miniCarta('SEM TÚMULO');
 // Capa vertical (TikTok e Instagram; 1080×1920): o nome no terço de cima (a grade não mostra título), o box embaixo
 // dele, a rainha no meio e os cães subindo dos lados. Tudo no miolo 3:4 (y 240 a 1680); canto de baixo à esquerda livre.
 function capaVertical() {
