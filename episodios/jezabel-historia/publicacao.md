@@ -41,7 +41,7 @@ Reserva para a troca depois da primeira semana, se o CTR ficar abaixo da média 
 
 | Ordem | Arquivo | O que muda | Cena |
 |---|---|---|---|
-| 1 | `youtube/miniatura-a.jpg` | "SEM TÚMULO", céu laranja | Jezabel na janela, de olhos pintados, os cães embaixo e, à direita, o homem que foi enterrá-la, assustado (2 Reis 9:30, 35; o vídeo abre com ele, aos 0:05) |
+| 1 | `youtube/miniatura-a.jpg` | "SEM TÚMULO", céu laranja | Jezabel na janela, de olhos pintados; embaixo, um cão e o crânio dela com o brinco, a seta no crânio; à direita, o homem que foi enterrá-la, assustado (2 Reis 9:30, 35; o vídeo abre com ele, aos 0:05) |
 | 2 | `youtube/miniatura-b.jpg` | sem texto (A×B mede o texto) | a mesma |
 | 3 | `youtube/miniatura-c.jpg` | céu ciano (A×C mede a cor) | a mesma |
 

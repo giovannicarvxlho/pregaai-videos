@@ -344,6 +344,28 @@ function seloCanal(x, y) {
   return `<g transform="translate(${x} ${y})"><rect x="0" y="0" width="300" height="70" rx="16" fill="#FFFFFF" stroke="${CAPA.ink}" stroke-width="6"/>` +
     `<g transform="translate(16 13) scale(0.22)">${fishGlyph('#2383E2', '#FFFFFF')}</g><g transform="translate(112 21) scale(0.27)">${wordmark('#14213D')}</g></g>`;
 }
+// Seta vermelha de contorno branco, no estilo das capas do Ei Nerd: uma curva só (quadrática) com a ponta alinhada à
+// direção final da curva. (x0, y0) início, (cx, cy) controle, (x1, y1) a ponta.
+function seta(x0, y0, cx, cy, x1, y1, o = {}) {
+  const w = o.w || 26, L = o.ponta || 74, a = Math.atan2(y1 - cy, x1 - cx), ux = Math.cos(a), uy = Math.sin(a);
+  const bx = x1 - ux * L * 0.8, by = y1 - uy * L * 0.8;                       // onde o corpo termina, dentro da ponta
+  const p1 = [x1 - ux * L - uy * L * 0.62, y1 - uy * L + ux * L * 0.62], p2 = [x1 - ux * L + uy * L * 0.62, y1 - uy * L - ux * L * 0.62];
+  const corpo = `M ${x0} ${y0} Q ${cx} ${cy} ${f1(bx)} ${f1(by)}`, ponta = `M ${x1} ${y1} L ${f1(p1[0])} ${f1(p1[1])} L ${f1(p2[0])} ${f1(p2[1])} Z`;
+  return `<g filter="drop-shadow(0 6px 6px rgba(0,0,0,0.35))"><path d="${corpo}" fill="none" stroke="#FFFFFF" stroke-width="${w + 18}" stroke-linecap="round"/><path d="${ponta}" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="18" stroke-linejoin="round"/>` +
+    `<path d="${corpo}" fill="none" stroke="#E5191E" stroke-width="${w}" stroke-linecap="round"/><path d="${ponta}" fill="#E5191E" stroke="#E5191E" stroke-width="4" stroke-linejoin="round"/></g>`;
+}
+// Crânio (sem o maxilar de baixo), de frente e um pouco virado, no traço do canal. (x, y) = o meio.
+function cranio(x, y, s, rot = 0) {
+  const INK = CAPA.ink, st = (w) => `stroke="${INK}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
+  let g = `<ellipse cx="0" cy="56" rx="78" ry="12" fill="#000" opacity="0.25"/>`;
+  g += `<path d="M -70 10 C -84 -60 -40 -96 0 -96 C 40 -96 84 -60 70 10 C 66 30 54 40 44 44 L 40 58 L -40 58 L -44 44 C -54 40 -66 30 -70 10 Z" fill="#F2EAD8" ${st(9)}/>`;
+  g += `<path d="M 40 -80 C 64 -60 72 -24 64 8" fill="none" stroke="#C9BCA0" stroke-width="12" stroke-linecap="round" opacity="0.8"/>`;
+  g += `<path d="M -48 -14 C -48 -36 -18 -40 -12 -18 C -8 -2 -24 10 -38 8 C -46 6 -48 -4 -48 -14 Z M 48 -14 C 48 -36 18 -40 12 -18 C 8 -2 24 10 38 8 C 46 6 48 -4 48 -14 Z" fill="#2A1E1A"/>`;   // as órbitas
+  g += `<path d="M 0 14 L -10 32 L 10 32 Z" fill="#2A1E1A"/>`;   // o nariz
+  g += `<path d="M -32 44 L 32 44 M -16 44 L -16 58 M 0 44 L 0 58 M 16 44 L 16 58" fill="none" ${st(5)}/>`;   // os dentes
+  g += `<path d="M -26 -70 l 10 16 l -8 10" fill="none" stroke="#B5A584" stroke-width="4" stroke-linecap="round"/>`;   // uma rachadura
+  return G(x, y, s, g, rot);
+}
 function cenaEiNerd(o = {}) {
   const INK = CAPA.ink, ciano = o.ceu === 'ciano', WX = 560, WR = 250, WT = 56, WB = 600, id = 'en' + (++_capaId);
   let s = capaFundo(ciano ? [[0, '#0FA4F0'], [1, '#8FE3FF']] : [[0, '#FF6A1A'], [0.55, '#FFA03A'], [1, '#FFD98A']]);
@@ -356,10 +378,12 @@ function cenaEiNerd(o = {}) {
   s += `<g clip-path="url(#${id}c)"><rect x="${WX - WR}" y="${WT}" width="${2 * WR}" height="${WB - WT}" fill="url(#${id}q)"/><g transform="translate(${WX - 6} 350) scale(0.64) rotate(-3)">${rainhaRetrato({ olhar: [0.6, 0.7], luz: '#FFE0A0', quente: '#FFC26A' })}</g></g>`;
   s += `<path d="${arcoJ(WX, WR, WT, WB)}" fill="none" stroke="${INK}" stroke-width="10" stroke-linejoin="round"/><rect x="${WX - WR - 44}" y="${WB - 8}" width="${2 * WR + 88}" height="40" rx="10" fill="#FFF0D2" stroke="${INK}" stroke-width="9"/>`;
   // os cães, embaixo da janela, olhando para ela
-  s += caoInteiro(1010, 1036, 0.6, { flip: true, pelo: '#5E4E44', claro: '#8A7462' }) + caoInteiro(800, 1040, 0.72, { flip: true });
-  // a seta vermelha nos cães
-  s += `<g filter="drop-shadow(0 6px 6px rgba(0,0,0,0.35))"><path d="M 1090 470 C 1090 540 1060 590 1010 620" fill="none" stroke="#FFFFFF" stroke-width="40" stroke-linecap="round"/><path d="M 1090 470 C 1090 540 1060 590 1010 620" fill="none" stroke="#E5191E" stroke-width="24" stroke-linecap="round"/>` +
-    `<path d="M 962 648 L 1044 576 L 1058 668 Z" fill="#E5191E" stroke="#FFFFFF" stroke-width="10" stroke-linejoin="round"/></g>`;
+  s += caoInteiro(760, 1040, 0.74, { flip: true });
+  // o crânio dela, entre os cães, com o brinco ao lado (2 Reis 9:35)
+  s += cranio(950, 985, 1.05, -8) + `<g transform="translate(1040 1018) rotate(-20) scale(1 0.62)"><circle r="26" fill="none" stroke="${INK}" stroke-width="15"/><circle r="26" fill="none" stroke="#F4C84A" stroke-width="7"/></g>`;
+  // a seta vermelha no crânio
+  s += seta(1100, 500, 1110, 760, 1000, 874);
+  /* seta antiga removida */
   // quem reage: o homem que foi enterrá-la, assustado, olhando para a janela
   s += retrato({ x: 1580, y: 560, s: 1.18, skin: '#B98256', hair: '#2F2622', cover: '#EFE6DA', robe: '#D9CEC0', mood: 'espanto', look: [-1, -0.35], lado: 1, luz: '#FFE7B0', suor: true });
   if (o.texto !== false) s += capaTexto([{ t: 'SEM', w: 330, traco: 0.16, fill: '#FFFFFF' }, { t: 'TÚMULO', w: 560, traco: 0.16, fill: 'ouro' }], { x: 64, y: 700, rot: -3, gap: 0.04 });
