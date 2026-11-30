@@ -447,3 +447,96 @@ function faixaTexto(linhas) {
 const miniA = () => miniArte();
 const miniB = () => miniArte({ seta: false });
 const miniC = () => miniArte({ texto: [['SEM', 250, '#FFFFFF'], ['TÚMULO', 470]] });
+
+// ===================================================================================== opções de curiosidade (2026-11-29)
+// O Giovanni, sobre a v7: "ainda não está despertando curiosidade". Diagnóstico: ela mostra tudo (rainha, cão, crânio
+// e homem), então não sobra pergunta. Pelo curso (módulo bônus, aulas 01 e 07.7; manual, seção 8), cada opção abaixo
+// abre uma lacuna: dá contexto e esconde a resposta. Tudo por código em cima da mesma arte (recorte, zoom, desfoque).
+const ARTE = { f: 'miniatura-arte.jpg', w: 2752, h: 1536, s: 1052 / 1536, x: 24 - (2752 * 1052 / 1536 - 1872) / 2, y: 14 };
+// A arte com zoom k: o ponto (px, py) da composição-base (a do miniArte) vai parar em (qx, qy).
+function arteZoom(k, px, py, qx, qy) {
+  return `<image href="${ARTE.f}" x="${f1(qx - (px - ARTE.x) * k)}" y="${f1(qy - (py - ARTE.y) * k)}" width="${f1(ARTE.w * ARTE.s * k)}" height="${f1(ARTE.h * ARTE.s * k)}"/>`;
+}
+const arteBase = () => arteZoom(1, 0, 0, 0, 0);
+// Um pedaço da arte desfocado dentro de um círculo de contorno amarelo (o "objeto coberto" do curso).
+function circuloBorrado(cx, cy, r, o = {}) {
+  const id = 'cb' + (++_capaId), b = o.blur || 34, m = b * 3 + 10;
+  return `<defs><clipPath id="${id}"><circle cx="${cx}" cy="${cy}" r="${r}"/></clipPath><clipPath id="${id}g"><circle cx="${cx}" cy="${cy}" r="${r + m}"/></clipPath>` +
+    `<filter id="${id}f" filterUnits="userSpaceOnUse" x="${cx - r - 2 * m}" y="${cy - r - 2 * m}" width="${2 * (r + 2 * m)}" height="${2 * (r + 2 * m)}"><feGaussianBlur stdDeviation="${b}"/></filter></defs>` +
+    `<g clip-path="url(#${id})"><g filter="url(#${id}f)"><g clip-path="url(#${id}g)">${o.conteudo || arteBase()}</g></g><circle cx="${cx}" cy="${cy}" r="${r}" fill="${o.veu || '#F3D9A8'}" opacity="${o.veuOp ?? 0.25}"/></g>` +
+    `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${CAPA.ink}" stroke-width="26"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#FFE600" stroke-width="16"/>`;
+}
+function interrogacao(cx, cy, sz, o = {}) {
+  return `<g filter="drop-shadow(0 8px 8px rgba(0,0,0,0.4))"><text x="${cx}" y="${f1(cy + sz * 0.36)}" text-anchor="middle" font-family="'Gasoek One'" font-size="${sz}" fill="${o.cor || '#E5191E'}" stroke="#FFFFFF" stroke-width="${f1(sz * 0.13)}" stroke-linejoin="round" paint-order="stroke fill" transform="rotate(${o.rot || 0} ${cx} ${cy})">?</text></g>`;
+}
+// Etiqueta amarela inclinada, centrada em (cx, cy): no máximo 2 palavras.
+function etiqueta(t, cx, cy, w, o = {}) {
+  const sz = Math.round((w / measure(t, "100px 'Gasoek One'")) * 100), h = sz * 1.06, W = w + sz * 0.5;
+  return `<g transform="translate(${cx} ${cy}) rotate(${o.rot ?? -4})" filter="drop-shadow(0 10px 10px rgba(0,0,0,0.45))"><g transform="skewX(-10)"><rect x="${f1(-W / 2)}" y="${f1(-h / 2)}" width="${f1(W)}" height="${f1(h)}" fill="${o.cor || '#FFE600'}" stroke="${CAPA.ink}" stroke-width="9" stroke-linejoin="round"/>` +
+    `<text x="0" y="${f1(sz * 0.355)}" text-anchor="middle" font-family="'Gasoek One'" font-size="${sz}" fill="${CAPA.ink}">${esc(t)}</text></g></g>`;
+}
+const fecho = (s) => s + moldura() + seloCanal(46, 40);
+// Interrogação que brilha (as "?" das referências dele: objeto em destaque, seta clara e interrogações acesas).
+function interrogacaoBrilho(cx, cy, sz, rot = 0) {
+  const id = 'ib' + (++_capaId), y = f1(cy + sz * 0.36), t = `x="${cx}" y="${y}" text-anchor="middle" font-family="'Gasoek One'" font-size="${sz}" transform="rotate(${rot} ${cx} ${cy})"`;
+  return `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.55" stop-color="#FFF27A"/><stop offset="1" stop-color="#FFC400"/></linearGradient><filter id="${id}f" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="${f1(sz * 0.11)}"/></filter></defs>` +
+    `<text ${t} fill="#FFE600" stroke="#FFE600" stroke-width="${f1(sz * 0.34)}" stroke-linejoin="round" filter="url(#${id}f)" opacity="0.95">?</text>` +
+    `<text ${t} fill="url(#${id})" stroke="${CAPA.ink}" stroke-width="${f1(sz * 0.1)}" stroke-linejoin="round" paint-order="stroke fill">?</text>`;
+}
+// O contorno do crânio na arte, em pixels da arte (traçado à mão sobre uma grade), e uma curva suave por ele.
+const CRANIO_PTS = [[320, 75], [380, 82], [430, 100], [470, 125], [505, 165], [530, 200], [542, 240], [550, 280], [560, 300], [575, 320], [588, 345], [585, 365], [566, 378], [562, 400], [565, 465], [572, 492], [584, 520], [585, 550], [572, 574], [530, 583], [450, 588], [350, 588], [285, 582], [240, 576], [200, 567], [160, 550], [130, 520], [105, 480], [85, 430], [75, 380], [72, 330], [80, 290], [100, 250], [135, 200], [170, 160], [210, 125], [250, 97], [290, 80]].map(([x, y]) => [x + 740, y + 940]);
+function curvaFechada(pts) {
+  const n = pts.length; let d = `M ${pts[0][0]} ${pts[0][1]}`;
+  for (let i = 0; i < n; i++) {
+    const p0 = pts[(i - 1 + n) % n], p1 = pts[i], p2 = pts[(i + 1) % n], p3 = pts[(i + 2) % n];
+    d += ` C ${f1(p1[0] + (p2[0] - p0[0]) / 6)} ${f1(p1[1] + (p2[1] - p0[1]) / 6)} ${f1(p2[0] - (p3[0] - p1[0]) / 6)} ${f1(p2[1] - (p3[1] - p1[1]) / 6)} ${p2[0]} ${p2[1]}`;
+  }
+  return d + ' Z';
+}
+// Um pedaço da arte recortado por um contorno (em pixels da arte), com zoom k: o ponto (u, v) da arte vai para (qx, qy).
+// o.brilho: cor do halo em volta; o.sombra: false tira a sombra de contato.
+function recorteArte(d, k, u, v, qx, qy, o = {}) {
+  const id = 'ra' + (++_capaId), e = ARTE.s * k;
+  const filtro = [o.brilho ? `drop-shadow(0 0 ${o.raio || 26}px ${o.brilho})` : '', o.sombra === false ? '' : 'drop-shadow(0 16px 14px rgba(70,25,0,0.5))'].filter(Boolean).join(' ');
+  return `<g filter="${filtro}"><g transform="translate(${qx} ${qy}) scale(${f1(e * 1000) / 1000}) translate(${-u} ${-v})"><defs><clipPath id="${id}"><path d="${d}"/></clipPath></defs>` +
+    `<image href="${ARTE.f}" x="0" y="0" width="${ARTE.w}" height="${ARTE.h}" clip-path="url(#${id})"/></g></g>`;
+}
+const cranioRecorte = (k, qx, qy, o) => recorteArte(curvaFechada(CRANIO_PTS), k, 1067, 1528, qx, qy, o);   // (1067, 1528) = o meio da base do crânio
+// a argola inteira que está no chão (elipse em volta dela), para pôr o brinco onde a moldura e o relógio do YouTube não cobrem
+const brincoRecorte = (k, qx, qy, o) => recorteArte('M 1388 1500 A 74 36 0 1 0 1536 1500 A 74 36 0 1 0 1388 1500 Z', k, 1462, 1500, qx, qy, o);
+// 1. A cena inteira com a prova em destaque: o crânio maior e aceso, seta grande e interrogações que brilham.
+function opcao1() {
+  let s = arteBase() + capaLuz(752, 850, 420, '#FFF6C8', 0.55);
+  s += cranioRecorte(1.2, 752, 1042, { brilho: '#FFF3A0', raio: 30 });
+  s += seta(1090, 300, 1190, 560, 968, 712, { w: 40, ponta: 112 });
+  s += interrogacaoBrilho(512, 716, 175, -14) + interrogacaoBrilho(1014, 896, 140, 12) + interrogacaoBrilho(168, 420, 124, -10);
+  return fecho(s);
+}
+// 2. O objeto como herói: recorte de perto, o crânio enorme e o brinco dela no chão, o cão ao lado; a rainha numa
+// chamada redonda, com a seta e as interrogações ligando uma coisa à outra.
+function opcao2() {
+  const id = 'o2' + (++_capaId), cx = 1700, cy = 172, r = 150;
+  let s = arteZoom(2.2, 100, 588, 24, 14);
+  // sombra no alto, que esconde a barra das mangas dela (a janela fica logo acima do recorte)
+  s += `<defs><linearGradient id="${id}t" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4A1E08" stop-opacity="0.92"/><stop offset="1" stop-color="#4A1E08" stop-opacity="0"/></linearGradient></defs><rect x="0" y="0" width="1920" height="120" fill="url(#${id}t)"/>`;
+  s += capaLuz(1440, 660, 640, '#FFF6C8', 0.4);
+  s += brincoRecorte(3.2, 930, 988, { brilho: '#FFF3A0', raio: 16 });
+  // a rainha, numa chamada redonda de contorno amarelo
+  s += `<defs><clipPath id="${id}"><circle cx="${cx}" cy="${cy}" r="${r}"/></clipPath></defs><g filter="drop-shadow(0 12px 14px rgba(40,10,0,0.5))"><circle cx="${cx}" cy="${cy}" r="${r}" fill="#3A1410"/><g clip-path="url(#${id})">${arteZoom(1.0, 690, 285, cx, cy + 6)}</g>` +
+    `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${CAPA.ink}" stroke-width="26"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#FFE600" stroke-width="16"/></g>`;
+  s += seta(1530, 130, 1290, 130, 1322, 322, { w: 36, ponta: 104 });
+  s += interrogacaoBrilho(962, 640, 210, -10) + interrogacaoBrilho(1092, 196, 130, 12) + interrogacaoBrilho(822, 160, 110, -12);
+  return fecho(s);
+}
+// 3. "O que ele viu?": o crânio coberto por um círculo desfocado com "?", a seta apontando para ele (mistério).
+function opcao3() {
+  let s = arteBase() + circuloBorrado(752, 878, 190, { blur: 44 }) + interrogacaoBrilho(752, 878, 290);
+  s += seta(1090, 330, 1180, 600, 918, 742, { w: 36, ponta: 100 });
+  return fecho(s);
+}
+// 4. Recorte: só a rainha, tranquila, e o homem em choque olhando para algo que ficou fora do quadro.
+function opcao4() {
+  let s = arteZoom(1.5, 480, 14, 24, 14);
+  s += seta(1010, 640, 965, 850, 820, 990, { w: 36, ponta: 100 }) + interrogacaoBrilho(700, 955, 210, -8);
+  return fecho(s);
+}
