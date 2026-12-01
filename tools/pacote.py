@@ -214,6 +214,8 @@ if shutil.which('ffprobe'):
         curto = '/curto-' in rel
         if (curto or rel.startswith('instagram/')) and (w, h) != (1080, 1920):
             avisos.append(f'{rel} está em {w}×{h}; curto e Reel saem em 1080×1920 (9:16)')
+        if curto and not 50 <= dur <= 60:
+            avisos.append(f'{rel} tem {mmss(dur)}: todo curto tem de 50 a 60 s, contando o cartão final (regra de 01/12/2026)')
         if rel.startswith('instagram/') and dur > 180:
             avisos.append(f'{rel} tem {mmss(dur)}: Reel acima de 3 min não é recomendado a quem não segue a conta')
         if rel.startswith('youtube/curto-') and dur > 180:
