@@ -56,7 +56,7 @@ Regras que valem para todas as redes:
 
 ### Vídeo longo: `youtube/longo.mp4`
 
-**Título** <!-- de 55 a 75 caracteres (nos longos de Bíblia em português, título de até 50 caracteres é o grupo que menos passa da mediana do canal: leitura de 132 vídeos de 6 canais, 12/11/2026, no MARK1); começa pela frase que se digita na busca (confira no autocompletar do YouTube), depois a promessa concreta que o vídeo cumpre (o detalhe que poucos conhecem, o fim, o que aconteceu depois) ou a pergunta; clareza antes de esperteza. Sem "| Histórias Bíblicas" no fim (gasta 21 caracteres e não é buscado). EM MAIÚSCULAS: teste aprovado pelo Giovanni em 12/11/2026, pelo padrão do canal do Peter Jordan; como ler o resultado está no MARK1, `projetos/pregaai-referencias.md`. -->
+**Título** <!-- de 55 a 75 caracteres (nos longos de Bíblia em português, título de até 50 caracteres é o grupo que menos passa da mediana do canal: leitura de 132 vídeos de 6 canais, 12/11/2026, no MARK1); começa pela frase que se digita na busca (confira no autocompletar do YouTube), depois a promessa concreta que o vídeo cumpre (o detalhe que poucos conhecem, o fim, o que aconteceu depois) ou a pergunta; clareza antes de esperteza. Tensão pelo lado negativo (erro, armadilha, perigo, mentira, fracasso) quando o texto bíblico sustenta; nunca inventar o problema (Giovanni, 30/11/2026, regras de SEO do módulo 06 do curso TubeClub). O curso pede 5 a 8 palavras; a faixa de 55 a 75 caracteres fica até o resultado do título curto da Jezabel (29/11/2026). Sem "| Histórias Bíblicas" no fim (gasta 21 caracteres e não é buscado). EM MAIÚSCULAS: teste aprovado pelo Giovanni em 12/11/2026, pelo padrão do canal do Peter Jordan; como ler o resultado está no MARK1, `projetos/pregaai-referencias.md`. -->
 > <título>
 
 **Miniaturas para o "Testar e comparar"** <!-- 3 versões 2560×1440, cada uma com um motivo diferente para clicar; sobem nesta ordem e a primeira fica se não houver vencedora; nada importante no canto de baixo à direita. -->
@@ -85,9 +85,9 @@ Regras que valem para todas as redes:
 #históriasbíblicas #<tema> #bíblia
 ```
 
-**Tags** <!-- até 500 caracteres somando todas; a 1ª é a palavra-chave principal exata; depois personagens, lugares, livros e variações da busca. -->
+**Tags** <!-- de 5 a 8 (Giovanni, 30/11/2026, regras de SEO do módulo 06 do curso TubeClub; mais que isso o curso trata como spam, menos desperdiça), espalhadas pelas 5 categorias, sem concentrar em variações da mesma palavra: 1. a palavra-chave principal exata (1); 2. variações dela (2 ou 3); 3. secundárias: personagem, livro e capítulo, lugar (1 a 2); 4. marca: PregaAI (1); 5. categoria ampla: histórias bíblicas (1). Nenhuma tag fora do tema do vídeo. Título e tags reforçam o mesmo tema, sem contradição. Metadado bem feito põe o vídeo na corrida; quem decide é a retenção. -->
 ```
-<palavra-chave principal>, <personagem>, <livro capítulo>, histórias bíblicas, histórias da bíblia, bíblia
+<palavra-chave principal>, <variação 1>, <variação 2>, <personagem>, <livro capítulo>, PregaAI, histórias bíblicas
 ```
 
 **Configurações:** categoria Educação (sugestão); "Conteúdo para crianças": Não (é regra legal, marcar com verdade; o público do canal é adulto); "Conteúdo alterado ou sintético": Sim; legenda `youtube/legenda.srt`, se houver.

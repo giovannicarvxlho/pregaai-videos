@@ -1,0 +1,24 @@
+# Prompt da arte da miniatura (miniatura-arte.jpg), no formato do manual de thumbnail do curso (seção 9). Gerada pelo
+# Giovanni no ChatGPT em 30/11/2026, com a arte da Jezabel (episodios/jezabel-historia/miniatura-arte.jpg) anexada como
+# referência de estilo. A seta, as interrogações, o círculo, a moldura e o selo entram por código (miniatura-ia.js).
+
+WHAT TO CREATE: A YouTube thumbnail illustration, 16:9 landscape, with NO text, for a Bible-story video titled "This king tried to kill baby Jesus?" (Matthew 2:13-16). Promise: King Herod wanted the child dead, and Joseph fled with Mary and the baby to Egypt during the night.
+
+ROLE OF THE REFERENCE:
+- Image 1 controls ONLY the visual style: this stylized 3D animated feature-film look, the expressive adult faces, the rich materials, the saturated colors and the high contrast. Do NOT copy its characters, setting or composition.
+
+COMPOSITION: one continuous full-bleed scene, no split panels. Layout "hero on the side, object in the middle".
+- RIGHT ~38% of the frame, foreground: KING HEROD, extreme close-up from the top of his crown to his chest. Older man, short grey-black beard, heavy gold crown, deep red and purple royal robe with gold trim. Expression: cold, paranoid fury, narrowed eyes, jaw clenched. His eyes look DOWN and to the LEFT, toward the family.
+- CENTER-LEFT, foreground, compact and LARGE (the group is about 40% of the image height), fully inside the frame: JOSEPH pulling a donkey by a rope and looking back over his shoulder with fear; MARY on the donkey, young and worried, holding the baby close to her chest. The baby is fully wrapped in cloth; his face is NOT visible. Keep the family as ONE tight group, clearly separated from Herod by a gap of open space (about 10% of the width) between them.
+- BACKGROUND LEFT, small and far away: the walls of the small town of Bethlehem, with Roman-style soldiers holding spears and burning torches near the gate.
+- A large full moon in the sky.
+- Leave EMPTY space: around the family (sky and road, so marks can be added later), between the family and Herod, and in the top-left corner.
+Only these 4 elements: Herod, the family with the donkey, the distant town with soldiers, the moon.
+
+EXACT TEXT: none. No letters, no question marks, no captions, no numbers, no logos, no watermark, no arrows, no circles, no borders, no frames.
+
+VISUAL STYLE: still from a high-end stylized 3D animated feature film, same style as Image 1. It is NIGHT, but a BRIGHT, luminous moonlit night, not a dark image: saturated cyan-teal sky, strong cool moonlight on the family, warm orange torchlight on the distant soldiers and a warm golden rim light on Herod's face and crown. High contrast. Palette: about 60% cyan-teal night sky, 30% warm gold and orange (crown, torches, rim light), 10% deep red (Herod's robe).
+
+RESTRICTIONS: no blood, no violence shown, no dead children; the baby's face is never shown; no halos; no star in the sky; no extra people; correct anatomy (faces, eyes, hands, the donkey); nothing essential in the bottom-right corner.
+
+QUALITY: sharp focus on Herod's face and on the family; few large shapes with strong silhouettes, readable when reduced to 10% of its size.
