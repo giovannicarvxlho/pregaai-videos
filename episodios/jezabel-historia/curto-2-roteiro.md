@@ -36,7 +36,7 @@ Por que a A: a imagem forte (o fogo) está nas 4 primeiras palavras, que é o qu
 
 Cerca de 1.400 caracteres, ~1:40 de fala, mais o cartão final (~4 s). Tudo é texto novo (a ElevenLabs narra o curto inteiro, ~1.400 caracteres).
 
-**Gancho (0:00 a 0:07).** Um profeta pediu fogo do céu. E o fogo caiu. Mas o mais estranho não foi isso. Foi o que ele pediu a Deus logo depois.
+**Gancho (0:00 a 0:07).** ~~Um profeta pediu fogo do céu. E o fogo caiu. Mas o mais estranho não foi isso. Foi o que ele pediu a Deus logo depois.~~ (no Short de 30/11, ~9,5 s) **(Novo na versão do TikTok, escolhido pelo Giovanni em 2026-12-01, a opção 1 de 3; nota 8 na rubrica)** "Já tive o bastante, Senhor. Tira a minha vida." Quem disse isso foi Elias, logo depois do fogo do céu. (7,0 s com a fala começando em 0,15 s; voz 4% mais rápida só neste trecho. Pedido dele: gancho de no máximo 7 s, com os 3 s iniciais mais fortes. As outras duas: "Um profeta pediu a Deus pra morrer. Logo depois de ver fogo cair do céu.", nota 7; "Por que um profeta que viu fogo cair do céu pediu a Deus pra morrer?", nota 6.)
 
 **Problema (0:07 a 0:12).** Você já ganhou uma batalha enorme e, pouco depois, se sentiu no fundo do poço?
 

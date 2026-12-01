@@ -227,7 +227,7 @@ Google Play e o logotipo do Google Play são marcas da Google LLC.
 
 ### Curto 2: `tiktok/curto-02-plano.mp4`
 
-**Versão do TikTok refeita em 2026-12-01 (pedido do Giovanni):** termina na chamada do plano de Elias ("E, se hoje você tá no seu limite, deixei no link do perfil um plano bíblico de sete dias para você."), sem a ponte para o vídeo completo, com a tela final "Plano bíblico de 7 dias no link do perfil" (2:04; saída `jezabel-historia-curto-2-tiktok` do `corte.json`). No Drive: "Entregas do Mark/01/12/26/2026-12-01-jezabel-curto-2-tiktok/tiktok/". O Short que saiu em 30/11 continua com o fim antigo.
+**Versão do TikTok refeita em 2026-12-01 (pedido do Giovanni):** termina na chamada do plano de Elias ("E, se hoje você tá no seu limite, deixei no link do perfil um plano bíblico de sete dias para você."), sem a ponte para o vídeo completo, com a tela final "Plano bíblico de 7 dias no link do perfil" e o gancho novo ("Já tive o bastante, Senhor. Tira a minha vida." Quem disse isso foi Elias, logo depois do fogo do céu.; 7 s) (2:01; saída `jezabel-historia-curto-2-tiktok` do `corte.json`). No Drive: "Entregas do Mark/01/12/26/2026-12-01-jezabel-curto-2-tiktok/tiktok/". O Short que saiu em 30/11 continua com o fim antigo.
 
 **Quando postar:** 2026-12-01, 18:00 (sugestão do Mark). **No mesmo dia, troque o link da bio para `pregaai.com/elias`.**
 

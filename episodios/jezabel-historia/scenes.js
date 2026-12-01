@@ -6454,12 +6454,29 @@ const BLOCO_CURTO2 = (() => {
     plano.push({ a: aP, b: PLANO_FIM + 0.2, f: (t) => cartaoPlano(t, aP, oP), ref: null, dark: true, cut: true, semCta: true, end: true, plano: true });
     plano.push({ a: PLANO_FIM + 0.2, b: PLANO_FIM + 9, f: (t) => cartaoPlano(t, aP, oP), ref: null, dark: true, cut: true, semCta: true, end: true });
   }
+  // 128 e 129, o gancho novo da versão do TikTok (pedido do Giovanni em 2026-12-01; no lugar das frases 103 e 104):
+  // a 128 ("Já tive o bastante...") reusa a cena vertical do pedido no deserto (a da frase 118, onde a boca já fala
+  // essas palavras); a 129 reusa a cena do fogo do gancho antigo, com o fogo caindo na palavra "fogo".
+  const somGancho = [];
+  if (typeof GANCHO_INI !== 'undefined' && typeof BLOCO_V2 !== 'undefined' && BLOCO_V2.cenas.length) {
+    const V = BLOCO_V2.cenas, emV = (ts) => V.find((c) => ts >= c.a && ts < c.b) || V[0];
+    const reusa = (a, b, de, ref) => {
+      const src = (t) => de + (t - a), c0 = emV(src(a));
+      return { a, b, f: (t) => { const ts = src(t); return emV(ts).f(ts); }, ref, dark: c0.dark, cut: true };
+    };
+    const a128 = SEGS[128][0] - 0.12, a129 = SEGS[129][0] - 0.12;
+    const fogoNovo = palavra(129, 'fogo'), fogoVelho = palavra(103, 'caiu'), D = fogoNovo - fogoVelho;
+    plano.push(reusa(a128, a129, SEGS[118][0] - 0.12, null));   // sem a referência: no 1º quadro ela caía no rosto
+    plano.push(reusa(a129, GANCHO_FIM + 1, fogoVelho - (fogoNovo - a129), null));
+    // os efeitos do fogo do gancho antigo, no mesmo lugar da animação
+    for (const c of (BLOCO_V2.som || [])) if (c[0] >= SEGS[103][0] - 1.5 && c[0] < SEGS[105][0] - 0.5 && c[1] !== 'grilos') somGancho.push([c[0] + D, ...c.slice(1)]);
+  }
   return {
     cenas,
     fim: { a: CURTO2_FIM + 0.2, b: CURTO2_FIM + 9, f: (t) => cartaoPlano(t, a23), ref: null, end: true, cut: true },
     plano,
     mapaTempo: MAPA_TEMPO,
-    som: typeof BLOCO_V2 !== 'undefined' ? BLOCO_V2.som : [],
+    som: [...(typeof BLOCO_V2 !== 'undefined' ? BLOCO_V2.som : []), ...somGancho],
   };
 })();
 

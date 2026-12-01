@@ -132,6 +132,8 @@ const SEGS = [
   [616.20, 618.12, 'Tá no vídeo completo, | aqui no perfil.', [[616.20, 617.16], [617.40, 618.12]], [616.20, 616.33, 616.44, 616.68, 617.40, 617.60, 617.72]],
   [618.68, 624.76, 'E, se você quer estudar | a Bíblia com um plano | feito sob medida pra você, | o PregaAI monta o seu.', [[618.68, 619.96], [620.04, 621.00], [621.08, 622.76], [623.16, 624.76]], [618.68, 619.00, 619.16, 619.48, 619.72, 620.04, 620.12, 620.44, 620.64, 620.76, 621.08, 621.48, 621.72, 622.28, 622.40, 623.16, 623.32, 624.04, 624.36, 624.52]],
   [640.00, 646.72, 'E, se hoje você tá | no seu limite, deixei | no link do perfil | um plano bíblico | de sete dias para você.', [[640.00, 641.36], [641.44, 642.96], [643.04, 643.92], [644.00, 644.88], [644.96, 646.72]], [640.00, 640.48, 640.64, 641.00, 641.28, 641.44, 641.56, 641.80, 642.72, 643.04, 643.24, 643.40, 643.52, 644.00, 644.20, 644.56, 644.96, 645.32, 645.60, 646.00, 646.16]],
+  [660.00, 662.96, '"Já tive o bastante, | Senhor. Tira a minha vida."', [[660.00, 661.15], [661.23, 662.96]], [660.00, 660.15, 660.46, 660.54, 661.23, 661.88, 662.10, 662.15, 662.38]],
+  [663.23, 666.85, 'Quem disse isso foi Elias, | logo depois do fogo do céu.', [[663.23, 664.92], [665.00, 666.85]], [663.23, 663.46, 663.77, 664.00, 664.23, 665.00, 665.31, 665.73, 665.92, 666.19, 666.38]],
 ];
 const AUDIO_END = 466.64; // fim da fala do longo (frase 99); as frases 100 em diante são só do curto 1
 const DURATION = 472.64; // fala + cartão final
@@ -147,6 +149,10 @@ const CURTO2_FIM = 624.76;
 // Entra em 640.00 s, depois do cartão final do curto 2 (que vai até CURTO2_FIM + 9), para nada do que já saiu mudar.
 const PLANO_INI = 640.00;
 const PLANO_FIM = 646.72;
+// Frases 128 e 129 (parte 12, aprovada pelo Giovanni em 2026-12-01): o gancho novo da versão do TikTok do curto 2, no lugar das
+// frases 103 e 104 (o gancho de ~9,5 s). Entram em 660.00 s, com a voz 4% mais rápida (atempo 1.04) para o gancho caber em 7 s.
+const GANCHO_INI = 660.00;
+const GANCHO_FIM = 666.85;
 
 // Este episódio usa o boneco articulado e as peças do boneco-lib.js.
 const BONECO = true;
