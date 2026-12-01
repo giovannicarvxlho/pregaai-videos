@@ -43,7 +43,8 @@ def palavra(i, w):
 ini = lambda i: curto(float(segs[i][0]))
 FIM_FALA = curto(float(segs[FRASES[-1]][1]))
 FECHO = ini(124) if 124 in FRASES else ini(FRASES[FRASES.index(123) + 1])   # onde a música do fim entra
-T_FOGO1, T_FOGO2 = palavra(103, 'caiu'), palavra(112, 'caiu')   # o fogo da animação cai nessas palavras (âncora do curto2.js)
+T_FOGO1 = palavra(103, 'caiu') if 103 in FRASES else palavra(129, 'fogo')   # o fogo do gancho (no gancho novo, na palavra "fogo")
+T_FOGO2 = palavra(112, 'caiu')   # o fogo da animação cai nessas palavras (âncora do curto2.js)
 
 voz = np.zeros((N, 2)); acc = 0.0
 for a, b in TRECHOS[:-1]:
@@ -67,7 +68,7 @@ MUS = np.zeros((N, 2))
 def por(bus, y, t):
     i = int(t * SR); j = min(N, i + len(y)); bus[i:j] += y[:j - i]
 G = 20.9                                    # golpe do fogo dentro da peça do Carmelo
-por(MUS, peca('carmelo', G - T_FOGO1, 0.0, ini(105) - 0.2, 0.05, 1.6), 0.0)                     # gancho: o golpe no "caiu"
+por(MUS, peca('carmelo', G - T_FOGO1, 0.0, ini(105) - 0.2, 0.05, 1.6), 0.0)                     # gancho: o golpe no "caiu" (ou no "fogo")
 por(MUS, peca('ato1', 6.0, ini(105) - 1.0, ini(111), 1.6, 2.0, -3), ini(105) - 1.0)             # problema e Carmelo: o bordão escuro
 t_c = ini(110); por(MUS, peca('carmelo', G - (T_FOGO2 - t_c), t_c, FECHO, 1.5, 2.0), t_c)    # o fogo e o deserto
 t_f = FECHO - 0.5; por(MUS, peca('fecho', 33.7 - (FIM_FALA - t_f), t_f, TOT, 1.2, 1.5), t_f)  # o fecho, com o golpe no fim da fala
@@ -125,6 +126,7 @@ subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-
 print(f'{wav}: {TOT:.2f} s, {lufs(mix):.1f} LUFS, pico {20 * np.log10(np.abs(mix).max()):.1f} dBFS; fogo em {T_FOGO1:.2f} e {T_FOGO2:.2f} s')
 video = os.path.join(OUT, NOME + '.mp4'); sem = os.path.join(OUT, NOME + '-sem-trilha.mp4')
 if os.path.exists(video):
-    if not os.path.exists(sem): os.replace(video, sem)
+    # render novo do corte.cjs (mais novo que a cópia sem trilha) vira a nova cópia sem trilha
+    if not os.path.exists(sem) or os.path.getmtime(video) > os.path.getmtime(sem): os.replace(video, sem)
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', sem, '-i', wav, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-shortest', video], check=True)
     print(video)
