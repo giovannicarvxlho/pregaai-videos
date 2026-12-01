@@ -74,7 +74,7 @@ const roda = (cmd, args, env = {}) => new Promise((ok, erro) => {
     const video = [...fala];
     // Cartão final: o trecho da origem onde ele começa, só a imagem (o áudio da origem ali não entra).
     if (s.cartao) {
-      const t0 = Number(cfg.cartao_inicio ?? (D.AUDIO_END + 0.2));
+      const t0 = Number(s.cartao_inicio ?? cfg.cartao_inicio ?? (D.AUDIO_END + 0.2)); // a saída pode ter o próprio cartão
       video.push([t0, t0 + s.cartao]);
     }
     const total = video.reduce((acc, [a, b]) => acc + b - a, 0);

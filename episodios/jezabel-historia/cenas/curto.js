@@ -49,7 +49,8 @@ const BLOCO_CURTO = (() => {
 // medida", o selo oficial da Google Play inteiro (respiro de 1/4 da altura) e o endereço do iPhone; sem as
 // referências e sem o cartão com o ícone, que repetia o logo. Tudo acima da legenda (y < ~1230 do vertical).
 // janela: true desenha na janela da cena 16:9 que o layout foco mostra (x 656 a 1264, escala 0,5625), para a cena
-// poder ter legenda; sem janela, é o cartão final (end: true), já em 1080 × 1920.
+// poder ter legenda; sem janela, é o cartão final (end: true), já em 1080 × 1920. titulo troca "Faça seu plano sob medida"
+// (o curto 2 no TikTok usa o do plano de Elias, pedido do Giovanni em 2026-12-01).
 function cartaoPlano(t, t0, o = {}) {
   const lt = t - t0;
   const swim = E.out(prog(lt, 0.0, 0.9)), fx = lerp(-420, 0, swim), wig = Math.sin(lt * 9) * 6 * (1 - swim * 0.7);
@@ -60,7 +61,7 @@ function cartaoPlano(t, t0, o = {}) {
       <svg class="fish" viewBox="0 0 400 200" style="transform:translateX(${f1(fx)}px) rotate(${f1(wig)}deg)">${fishGlyph(C.b500, C.paper)}</svg>
       <svg class="wm" viewBox="0 0 651 100" preserveAspectRatio="none" style="opacity:${wm};transform:translateX(${f1((1 - wm) * 40)}px)">${wordmark(C.ink)}</svg>
     </div>
-    <div class="end-head" style="${up(hd)};margin-top:70px">Faça seu plano sob medida</div>
+    <div class="end-head" style="${up(hd)};margin-top:70px${o.titulo ? ';text-align:center' : ''}">${o.titulo || 'Faça seu plano sob medida'}</div>
     <img class="play" src="assets/google-play-badge.png" style="margin-top:70px;width:560px;opacity:${f1(clamp(bd) * 100) / 100};transform:scale(${f1(bd * 100) / 100})">
     <div class="end-web" style="${up(ip)};margin-top:44px">No iPhone: <b>app.pregaai.com</b></div>
   </div>
