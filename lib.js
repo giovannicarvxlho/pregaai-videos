@@ -974,9 +974,16 @@ function ctaFase(tv, o = {}) {
     return { n: 1, ios: false, p: 1, titulo: 0 };
   }
   const ciclo = o.ciclo || 30, dura = o.dura || 4.5;
-  if (tv < ciclo) return null;
-  const n = Math.floor(tv / ciclo), lt = tv - n * ciclo;
-  if (lt > dura) return null;
+  // o.adia ({ ciclo: segundos }, do CTA_ADIA do data.js): empurra um ciclo para não cair num momento de pico do vídeo
+  // (a queda, o "Deus viu"). O número de banners e a alternância Android/iPhone não mudam.
+  const adia = o.adia || {};
+  let n = null, lt = 0;
+  for (const k in adia) { const a = Number(k) * ciclo + adia[k]; if (tv >= a && tv <= a + dura) { n = Number(k); lt = tv - a; } }
+  if (n == null) {
+    if (tv < ciclo) return null;
+    n = Math.floor(tv / ciclo); lt = tv - n * ciclo;
+    if (lt > dura || n in adia) return null;
+  }
   // p: o cartão; titulo: quanto o título do recorte some. Um sai antes de o outro entrar, para não se misturarem.
   return {
     n, ios: n % 2 === 0,

@@ -6,7 +6,7 @@ import re, sys, unicodedata
 d = sys.argv[1]
 src = open(f'{d}/data.js', encoding='utf-8').read()
 speed = float((re.search(r'const SPEED = ([\d.]+)', src) or [0, 1])[1])
-segs = re.findall(r"^  \[([\d.]+), ([\d.]+), '((?:[^'\\]|\\.)*)'(?:, (\[\[.*?\]\]))?\]", src, re.M)
+segs = re.findall(r"^  \[([\d.]+), ([\d.]+), '((?:[^'\\]|\\.)*)'(?:, (\[\[.*?\]\]))?(?:, \[[^\]]*\])?\]", src, re.M)  # o 5º item (tempo de cada palavra) é ignorado
 
 def syl(w):
     w = unicodedata.normalize('NFD', w.lower()); w = ''.join(c for c in w if unicodedata.category(c) != 'Mn')

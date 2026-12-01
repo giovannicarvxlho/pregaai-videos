@@ -157,10 +157,13 @@ html.recorte, .recorte body, .recorte #root { width: 1080px; height: 1920px; bac
 .foco.fim .end { left: 0; right: 0; top: 400px; width: auto; }
 .foco.fim .legal { top: 1478px; bottom: auto; left: 0; right: 0; width: auto; }
 .foco .titulo, .foco .gancho { text-shadow: 0 4px 18px rgba(0, 0, 0, 0.6); }
-/* com a cena cheia, os personagens ficam na metade de baixo (o chão da cena 16:9): a legenda sobe para a faixa do céu,
-   logo abaixo do título, e nunca cobre rosto; a referência fica entre os dois */
-.foco .ref { top: 586px; color: #E9E8E4; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7); }
-.foco .cap { top: 640px; width: 780px; text-shadow: 0 2px 12px rgba(0, 0, 0, 0.75); }
+/* legenda na faixa segura de baixo (y 1290 a ~1450, README), com contorno escuro e sombra para ler sobre qualquer cena,
+   e sem o título fixo: só o gancho dos primeiros ~3 s fica no alto (decisão do Giovanni em 30/11/2026; antes, a legenda
+   ficava na faixa do céu, em y 640, logo abaixo do título). A referência fica logo acima da legenda. */
+.foco .titulo { display: none; }
+.foco .ref { top: 1236px; color: #E9E8E4; text-shadow: 0 0 3px #000, 0 2px 10px rgba(0, 0, 0, 0.8); }
+.foco .cap { top: 1290px; width: 780px; -webkit-text-stroke: 1.5px rgba(0, 0, 0, 0.85); paint-order: stroke fill;
+  text-shadow: 0 0 3px #000, 0 0 3px #000, 0 3px 0 rgba(0, 0, 0, 0.9), 0 6px 18px rgba(0, 0, 0, 0.85); }
 /* texto do gancho no 1º quadro (decisão do Giovanni em 12/11/2026): a frase do gancho escrita na tela do quadro 0
    até ~3 s, no terço de cima, dentro da zona segura; some antes do título fixo entrar */
 .gancho { position: absolute; left: 70px; right: 70px; top: 290px; height: 280px; display: flex; align-items: center; justify-content: center;
@@ -254,7 +257,7 @@ function chromeHTML(t, list) {
     if (p > 0) h += `<div class="ref" style="opacity:${f1(p * 100) / 100}">${esc(r[1])}</div>`;
   }
   h += captionHTML(t);
-  return { html: h, dark: typeof cur.dark === 'function' ? cur.dark(t) : !!cur.dark };
+  return { html: h, dark: typeof cur.dark === 'function' ? cur.dark(t) : !!cur.dark, semCta: !!cur.semCta };
 }
 
 // Layout foco: a janela da cena (em unidades da cena 1920×1080) que enche a tela 1080×1920 no tempo t.
@@ -276,7 +279,9 @@ function janelaFoco(t, cur, iCena) {
 }
 const GANCHO_TXT = GANCHO_URL || (typeof GANCHO === 'string' ? GANCHO : '');
 // O gancho fica do quadro 0 até 3 s do vídeo final e some em 0,4 s. Só no vertical (recorte ou curto nativo).
-const ganchoOp = (tv) => (GANCHO_TXT && (RECORTE || !WIDE) ? 1 - prog(tv, 2.6, 3.0) : 0);
+// Desde 30/11/2026 nada é escrito no alto do vídeo (Giovanni: "não quero nada escrito acima NUNCA"): o texto do gancho
+// no 1º quadro (regra de 12/11) não é mais desenhado, nem nos episódios antigos que ainda têm o campo.
+const ganchoOp = () => 0;
 
 // t: tempo da narração (as cenas e a legenda); tv: tempo do vídeo final, diferente de t num vídeo cortado.
 window.renderFrame = (t, tv = t) => {
@@ -305,7 +310,10 @@ window.renderFrame = (t, tv = t) => {
   const ctaFixo = typeof CTA_FIXO !== 'undefined' && CTA_FIXO;
   // Curto nativo com o banner a cada 30 s (o do recorte vem pela URL): const CTA_CICLO = true no data.js.
   const ctaCiclo = typeof CTA_CICLO !== 'undefined' && CTA_CICLO;
-  const cta = (CTA || ctaFixo || ctaCiclo) && !ch.end ? ctaFase(tv) : null;
+  // CTA_ADIA (data.js) vale só para o vídeo inteiro, sem corte (no corte, o tempo do vídeo não é o da narração)
+  const adia = typeof CTA_ADIA !== 'undefined' && Math.abs(t - tv) < 1e-3 ? CTA_ADIA : null;
+  // cena com semCta: true (a cena que já mostra o app, no fim de um curto) não leva o banner por cima
+  const cta = (CTA || ctaFixo || ctaCiclo) && !ch.end && !ch.semCta ? ctaFase(tv, { adia }) : null;
   const gop = ganchoOp(tv);
   const tituloOp = f1((cta ? 1 - cta.titulo : 1) * (1 - Math.min(1, gop * 2)) * 100) / 100;
   const gancho = gop > 0 ? `<div class="gancho" style="opacity:${f1(gop * 100) / 100}"><div>${esc(GANCHO_TXT).replace(/\*(.+?)\*/g, '<span>$1</span>')}</div></div>` : '';
@@ -316,6 +324,8 @@ window.renderFrame = (t, tv = t) => {
 window.ready = (async () => {
   const fams = ['500 40px Geist', '600 40px Geist', '700 40px Geist', '800 40px Geist', '600 40px Lora', 'italic 500 40px Lora', '40px "Gasoek One"', '500 40px "Geist Mono"', '600 40px "Geist Mono"'];
   await Promise.all(fams.map((f) => document.fonts.load(f)));
+  // imagens que as cenas usam (const PRELOAD = [...] no scenes.js): carregadas antes do 1º quadro
+  if (typeof PRELOAD !== 'undefined') await Promise.all(PRELOAD.map((src) => { const im = new Image(); im.src = src; return im.decode().catch(() => {}); }));
   await document.fonts.ready;
   return true;
 })();
