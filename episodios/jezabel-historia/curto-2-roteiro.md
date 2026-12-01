@@ -46,7 +46,7 @@ Cerca de 1.400 caracteres, ~1:40 de fala, mais o cartão final (~4 s). Tudo é t
 
 **Recompensa, 2ª camada: a resposta (1:15 a 1:32).** Não veio bronca. Elias dormiu. E um anjo acordou ele. Do lado, tinha pão quente e um jarro de água. Depois, o anjo voltou e disse: "Levante-se e coma, pois a sua viagem será muito longa." Se você chegou no seu limite, repara: Deus não começou cobrando força de Elias. Começou com pão e descanso.
 
-**Próximo passo (1:32 a 1:40).** E Jezabel? Ela ainda ia mandar outro recado. Dessa vez, com o selo do rei. Tá no vídeo completo, aqui no perfil. **(Novo, aprovado pelo Giovanni em 2026-12-01)** E, se hoje você tá no seu limite, deixei no link do perfil um plano de sete dias pra você, começando por esse capítulo.
+**Próximo passo (1:32 a 1:40).** E Jezabel? Ela ainda ia mandar outro recado. Dessa vez, com o selo do rei. Tá no vídeo completo, aqui no perfil. **(Novo, aprovado pelo Giovanni em 2026-12-01, texto dele)** E, se hoje você tá no seu limite, deixei no link do perfil um plano bíblico de sete dias para você.
 
 **CTA do plano (2026-12-01):** a última frase troca o pedido genérico do app pelo plano "7 dias para quem está no limite" (1 Reis 19, Salmos 42, Isaías 40, Mateus 11, 2 Coríntios 4, Salmos 23, Salmos 121), que abre por `pregaai.com/elias`. Na publicação no TikTok, a bio passa a ser `pregaai.com/elias` no dia em que o curto for ao ar (só o TikTok tem link clicável: o Instagram foi desabilitado e Shorts não têm link na descrição). Desenho e medida no MARK1, `projetos/pregaai-cta-plano.md`.
 
