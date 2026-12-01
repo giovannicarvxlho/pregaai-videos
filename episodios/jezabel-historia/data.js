@@ -131,6 +131,7 @@ const SEGS = [
   [610.28, 615.72, 'E Jezabel? Ela ainda | ia mandar outro recado. | Dessa vez, com o selo do rei.', [[610.28, 612.04], [612.12, 613.56], [613.88, 615.72]], [610.28, 610.40, 611.48, 611.72, 612.12, 612.32, 612.80, 613.08, 613.88, 614.20, 614.68, 614.84, 615.00, 615.40, 615.48]],
   [616.20, 618.12, 'Tá no vídeo completo, | aqui no perfil.', [[616.20, 617.16], [617.40, 618.12]], [616.20, 616.33, 616.44, 616.68, 617.40, 617.60, 617.72]],
   [618.68, 624.76, 'E, se você quer estudar | a Bíblia com um plano | feito sob medida pra você, | o PregaAI monta o seu.', [[618.68, 619.96], [620.04, 621.00], [621.08, 622.76], [623.16, 624.76]], [618.68, 619.00, 619.16, 619.48, 619.72, 620.04, 620.12, 620.44, 620.64, 620.76, 621.08, 621.48, 621.72, 622.28, 622.40, 623.16, 623.32, 624.04, 624.36, 624.52]],
+  [640.00, 646.72, 'E, se hoje você tá | no seu limite, deixei | no link do perfil | um plano bíblico | de sete dias para você.', [[640.00, 641.36], [641.44, 642.96], [643.04, 643.92], [644.00, 644.88], [644.96, 646.72]], [640.00, 640.48, 640.64, 641.00, 641.28, 641.44, 641.56, 641.80, 642.72, 643.04, 643.24, 643.40, 643.52, 644.00, 644.20, 644.56, 644.96, 645.32, 645.60, 646.00, 646.16]],
 ];
 const AUDIO_END = 466.64; // fim da fala do longo (frase 99); as frases 100 em diante são só do curto 1
 const DURATION = 472.64; // fala + cartão final
@@ -142,6 +143,10 @@ const CURTO_FIM = 485.80;
 // colado à mão no data.js (sem refazer o preparar.py, para o longo e o curto 1 não mudarem). Fim da fala:
 const CURTO2_INI = 497.80;
 const CURTO2_FIM = 624.76;
+// Frase 127 (parte 11, aprovada pelo Giovanni em 2026-12-01): a chamada do plano de Elias, só na versão do TikTok do curto 2.
+// Entra em 640.00 s, depois do cartão final do curto 2 (que vai até CURTO2_FIM + 9), para nada do que já saiu mudar.
+const PLANO_INI = 640.00;
+const PLANO_FIM = 646.72;
 
 // Este episódio usa o boneco articulado e as peças do boneco-lib.js.
 const BONECO = true;

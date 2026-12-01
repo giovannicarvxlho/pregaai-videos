@@ -227,6 +227,51 @@
     }
    },
    "inicio": 1.15
+  },
+  {
+   "nome": "jezabel-historia-curto-2-tiktok",
+   "layout": "foco",
+   "cta": false,
+   "cartao": 4,
+   "refs": [
+    "1 Reis 18",
+    "1 Reis 19"
+   ],
+   "folga": 0.2,
+   "frases": [
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120,
+    121,
+    122,
+    123,
+    127
+   ],
+   "foco": {
+    "padrao": {
+     "cx": 960,
+     "cy": 540,
+     "z": 1,
+     "empurra": 0
+    }
+   },
+   "inicio": 1.15,
+   "cartao_inicio": 646.97
   }
  ],
  "cartao_inicio": 486.0

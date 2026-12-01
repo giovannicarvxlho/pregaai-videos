@@ -225,9 +225,11 @@ Google Play e o logotipo do Google Play são marcas da Google LLC.
 
 **Configurações:** divulgação de conteúdo comercial LIGADA (o vídeo fala do app e tem o banner; regra oficial do TikTok, e pode tirar o vídeo do Programa de Recompensas); rótulo de IA: opcional (a animação não é realista); comentários, dueto e costura ligados. A narração diz "o link tá na descrição": no TikTok, o link fica na bio.
 
-### Curto 2: `tiktok/curto-02.mp4`
+### Curto 2: `tiktok/curto-02-plano.mp4`
 
-**Quando postar:** 2026-12-01, 18:00 (sugestão do Mark).
+**Versão do TikTok refeita em 2026-12-01 (pedido do Giovanni):** termina na chamada do plano de Elias ("E, se hoje você tá no seu limite, deixei no link do perfil um plano bíblico de sete dias para você."), sem a ponte para o vídeo completo, com a tela final "Plano bíblico de 7 dias no link do perfil" (2:04; saída `jezabel-historia-curto-2-tiktok` do `corte.json`). No Drive: "Entregas do Mark/01/12/26/2026-12-01-jezabel-curto-2-tiktok/tiktok/". O Short que saiu em 30/11 continua com o fim antigo.
+
+**Quando postar:** 2026-12-01, 18:00 (sugestão do Mark). **No mesmo dia, troque o link da bio para `pregaai.com/elias`.**
 
 **Legenda**
 ```
@@ -239,6 +241,8 @@ No monte Carmelo, ele enfrentou sozinho 450 profetas de Baal. Mas bastou um reca
 
 Você já se sentiu no fundo do poço logo depois de uma vitória? 👇
 
+📖 Plano bíblico de 7 dias para quem está no limite: link no perfil.
+
 #históriasbíblicas #elias #jezabel #fé #bíblia
 
 Google Play e o logotipo do Google Play são marcas da Google LLC.
@@ -248,10 +252,10 @@ Google Play e o logotipo do Google Play são marcas da Google LLC.
 
 **Resposta do perfil ao primeiro comentário**
 ```
-📺 A história completa de Jezabel está no meu perfil. 📱 Quer estudar a Bíblia com um plano feito sob medida pra você? O PregaAI monta o seu. Na Google Play: procure PregaAI. No iPhone: app.pregaai.com (link na bio).
+📖 O plano de 7 dias para quem está no limite está no link do perfil (pregaai.com/elias). Começa em 1 Reis 19, a história deste vídeo. 📺 E a história completa de Jezabel também está no perfil.
 ```
 
-**Configurações:** divulgação de conteúdo comercial LIGADA (fala do app e tem o banner); comentários, dueto e costura ligados.
+**Configurações:** divulgação de conteúdo comercial LIGADA (fala do plano do app no fim); comentários, dueto e costura ligados.
 
 ## Instagram
 

@@ -5968,7 +5968,8 @@ const BLOCO_CURTO = (() => {
 // medida", o selo oficial da Google Play inteiro (respiro de 1/4 da altura) e o endereço do iPhone; sem as
 // referências e sem o cartão com o ícone, que repetia o logo. Tudo acima da legenda (y < ~1230 do vertical).
 // janela: true desenha na janela da cena 16:9 que o layout foco mostra (x 656 a 1264, escala 0,5625), para a cena
-// poder ter legenda; sem janela, é o cartão final (end: true), já em 1080 × 1920.
+// poder ter legenda; sem janela, é o cartão final (end: true), já em 1080 × 1920. titulo troca "Faça seu plano sob medida"
+// (o curto 2 no TikTok usa o do plano de Elias, pedido do Giovanni em 2026-12-01).
 function cartaoPlano(t, t0, o = {}) {
   const lt = t - t0;
   const swim = E.out(prog(lt, 0.0, 0.9)), fx = lerp(-420, 0, swim), wig = Math.sin(lt * 9) * 6 * (1 - swim * 0.7);
@@ -5979,7 +5980,7 @@ function cartaoPlano(t, t0, o = {}) {
       <svg class="fish" viewBox="0 0 400 200" style="transform:translateX(${f1(fx)}px) rotate(${f1(wig)}deg)">${fishGlyph(C.b500, C.paper)}</svg>
       <svg class="wm" viewBox="0 0 651 100" preserveAspectRatio="none" style="opacity:${wm};transform:translateX(${f1((1 - wm) * 40)}px)">${wordmark(C.ink)}</svg>
     </div>
-    <div class="end-head" style="${up(hd)};margin-top:70px">Faça seu plano sob medida</div>
+    <div class="end-head" style="${up(hd)};margin-top:70px${o.titulo ? ';text-align:center' : ''}">${o.titulo || 'Faça seu plano sob medida'}</div>
     <img class="play" src="assets/google-play-badge.png" style="margin-top:70px;width:560px;opacity:${f1(clamp(bd) * 100) / 100};transform:scale(${f1(bd * 100) / 100})">
     <div class="end-web" style="${up(ip)};margin-top:44px">No iPhone: <b>app.pregaai.com</b></div>
   </div>
@@ -6444,9 +6445,19 @@ const BLOCO_CURTO2 = (() => {
   const a22 = ini(22), a23 = ini(23);
   cenas.push({ a: a22, b: a23, f: (t) => cCompleto.f(cCompleto.a + (t - a22)), ref: null, dark: true, cut: true });
   cenas.push({ a: a23, b: CURTO2_FIM + 0.2, f: (t) => cartaoPlano(t, a23), ref: null, dark: true, cut: true, semCta: true, end: true, plano: true });
+  // 127, só na versão do TikTok (pedido do Giovanni em 2026-12-01): a chamada do plano de Elias, com a tela final do
+  // plano já durante a fala e parada depois dela (o cartão do corte.json começa em PLANO_FIM + 0.25)
+  // (ficam em `plano`, que o montar.cjs põe depois do `fim`: o cartão do fim fica na tela até a próxima cena com cut)
+  const plano = [];
+  if (typeof PLANO_INI !== 'undefined') {
+    const aP = PLANO_INI - 0.12, oP = { titulo: 'Plano bíblico de 7 dias<br>no link do perfil' };
+    plano.push({ a: aP, b: PLANO_FIM + 0.2, f: (t) => cartaoPlano(t, aP, oP), ref: null, dark: true, cut: true, semCta: true, end: true, plano: true });
+    plano.push({ a: PLANO_FIM + 0.2, b: PLANO_FIM + 9, f: (t) => cartaoPlano(t, aP, oP), ref: null, dark: true, cut: true, semCta: true, end: true });
+  }
   return {
     cenas,
     fim: { a: CURTO2_FIM + 0.2, b: CURTO2_FIM + 9, f: (t) => cartaoPlano(t, a23), ref: null, end: true, cut: true },
+    plano,
     mapaTempo: MAPA_TEMPO,
     som: typeof BLOCO_V2 !== 'undefined' ? BLOCO_V2.som : [],
   };
@@ -6458,6 +6469,6 @@ const scFim = (t) => endCard(t, AUDIO_END + 0.2, ['1 Reis 16 a 22', '2 Reis 9'])
 const SCENES = [...comLegenda([...BLOCO_1.cenas, ...BLOCO_2.cenas, ...BLOCO_3.cenas, ...BLOCO_4.cenas, ...BLOCO_5.cenas, ...BLOCO_6.cenas, ...BLOCO_7.cenas]),
   { a: AUDIO_END + 0.2, b: DURATION + 1, f: scFim, ref: null, end: true, cut: true },
   ...comLegenda(BLOCO_CURTO.cenas), ...(BLOCO_CURTO.fim ? [BLOCO_CURTO.fim] : []),
-  ...comLegenda(BLOCO_CURTO2.cenas), ...(BLOCO_CURTO2.fim ? [BLOCO_CURTO2.fim] : [])];
+  ...comLegenda(BLOCO_CURTO2.cenas), ...(BLOCO_CURTO2.fim ? [BLOCO_CURTO2.fim] : []), ...comLegenda(BLOCO_CURTO2.plano || [])];
 // efeitos sonoros de cada bloco, no instante da animação: [t, 'nome', volume]
 const SOM = [...BLOCO_1.som, ...BLOCO_2.som, ...BLOCO_3.som, ...BLOCO_4.som, ...BLOCO_5.som, ...BLOCO_6.som, ...BLOCO_7.som];

@@ -68,9 +68,19 @@ const BLOCO_CURTO2 = (() => {
   const a22 = ini(22), a23 = ini(23);
   cenas.push({ a: a22, b: a23, f: (t) => cCompleto.f(cCompleto.a + (t - a22)), ref: null, dark: true, cut: true });
   cenas.push({ a: a23, b: CURTO2_FIM + 0.2, f: (t) => cartaoPlano(t, a23), ref: null, dark: true, cut: true, semCta: true, end: true, plano: true });
+  // 127, só na versão do TikTok (pedido do Giovanni em 2026-12-01): a chamada do plano de Elias, com a tela final do
+  // plano já durante a fala e parada depois dela (o cartão do corte.json começa em PLANO_FIM + 0.25)
+  // (ficam em `plano`, que o montar.cjs põe depois do `fim`: o cartão do fim fica na tela até a próxima cena com cut)
+  const plano = [];
+  if (typeof PLANO_INI !== 'undefined') {
+    const aP = PLANO_INI - 0.12, oP = { titulo: 'Plano bíblico de 7 dias<br>no link do perfil' };
+    plano.push({ a: aP, b: PLANO_FIM + 0.2, f: (t) => cartaoPlano(t, aP, oP), ref: null, dark: true, cut: true, semCta: true, end: true, plano: true });
+    plano.push({ a: PLANO_FIM + 0.2, b: PLANO_FIM + 9, f: (t) => cartaoPlano(t, aP, oP), ref: null, dark: true, cut: true, semCta: true, end: true });
+  }
   return {
     cenas,
     fim: { a: CURTO2_FIM + 0.2, b: CURTO2_FIM + 9, f: (t) => cartaoPlano(t, a23), ref: null, end: true, cut: true },
+    plano,
     mapaTempo: MAPA_TEMPO,
     som: typeof BLOCO_V2 !== 'undefined' ? BLOCO_V2.som : [],
   };

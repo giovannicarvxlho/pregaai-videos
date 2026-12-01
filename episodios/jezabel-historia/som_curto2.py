@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # Som do curto 2 ("O que Elias pediu depois do fogo"): voz da parte 10, música das peças do longo e alguns efeitos.
-#   python3 episodios/jezabel-historia/som_curto2.py        (depois do corte.cjs; precisa de out/<nome>.mp4 e .corte.json)
+#   python3 episodios/jezabel-historia/som_curto2.py [nome]   (depois do corte.cjs; precisa de out/<nome>.mp4 e .corte.json)
+#   nome: jezabel-historia-curto-2-ig (padrão, o que saiu em 30/11) ou jezabel-historia-curto-2-tiktok (com o plano de Elias)
 # - Música: o golpe da peça do Carmelo (20,9 s dentro dela, como no longo) cai no "caiu" do gancho e de novo no fogo
 #   da frase 112; o bordão escuro do ato 1 segura o meio; o lamento do Carmelo segue pelo deserto; o fecho termina
 #   com o golpe (33,7 s) no fim da última fala.
@@ -10,7 +11,7 @@ import json, os, re, subprocess, sys
 import numpy as np
 
 AQUI = os.path.dirname(os.path.abspath(__file__)); RAIZ = os.path.dirname(os.path.dirname(AQUI)); OUT = os.path.join(RAIZ, 'out')
-NOME = 'jezabel-historia-curto-2-ig'; SR = 48000
+NOME = sys.argv[1] if len(sys.argv) > 1 else 'jezabel-historia-curto-2-ig'; SR = 48000
 db2 = lambda d: 10 ** (d / 20)
 
 def dec(arq, de=None, dur=None, af=None):
@@ -24,17 +25,34 @@ def lufs(x):
 src = open(os.path.join(AQUI, 'data.js'), encoding='utf-8').read()
 segs = re.findall(r"^\s*\[([\d.]+), ([\d.]+), '([^']*)', \[[^\]]*(?:\][^\]]*)*?\]\], \[([^\]]*)\]", src, re.M)
 mapa = json.load(open(os.path.join(OUT, NOME + '.corte.json')))
-(A, B) = mapa['trechos'][0]          # a fala; o 2º trecho é o cartão final (sem voz)
-TOT = sum(b - a for a, b in mapa['trechos']); N = int(round(TOT * SR))
+TRECHOS = mapa['trechos']           # os trechos de fala, na ordem, e o último é o cartão final (sem voz)
+A = TRECHOS[0][0]
+TOT = sum(b - a for a, b in TRECHOS); N = int(round(TOT * SR))
+def curto(ts):
+    # instante da origem -> instante do curto (None fora dos trechos de fala)
+    acc = 0.0
+    for a, b in TRECHOS[:-1]:
+        if a - 1e-6 <= ts <= b + 1e-6: return acc + ts - a
+        acc += b - a
+    return None
+FRASES = mapa['frases']
 def palavra(i, w):
     a, b, txt, ws = segs[i]; pal = txt.replace('|', ' ').split(); ts = [float(v) for v in ws.split(',')]
     k = next(j for j, p in enumerate(pal) if p.strip('.,:"!?').lower() == w)
-    return ts[k] - A
-ini = lambda i: float(segs[i][0]) - A
-FIM_FALA = float(segs[126][1]) - A
+    return curto(ts[k])
+ini = lambda i: curto(float(segs[i][0]))
+FIM_FALA = curto(float(segs[FRASES[-1]][1]))
+FECHO = ini(124) if 124 in FRASES else ini(FRASES[FRASES.index(123) + 1])   # onde a música do fim entra
 T_FOGO1, T_FOGO2 = palavra(103, 'caiu'), palavra(112, 'caiu')   # o fogo da animação cai nessas palavras (âncora do curto2.js)
 
-voz = np.zeros((N, 2)); v = dec(os.path.join(AQUI, 'narration.mp3'), A, B - A, 'loudnorm=I=-15:TP=-2.5:LRA=9'); voz[:len(v)] = v[:N]
+voz = np.zeros((N, 2)); acc = 0.0
+for a, b in TRECHOS[:-1]:
+    v = dec(os.path.join(AQUI, 'narration.mp3'), a, b - a); i = int(round(acc * SR)); voz[i:i + len(v)] = v[:N - i]; acc += b - a
+# o mesmo loudnorm de antes, agora sobre a fala inteira do curto (todos os trechos juntos)
+voz = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', '-af', 'loudnorm=I=-15:TP=-2.5:LRA=9',
+                                    '-ar', str(SR), '-ac', '2', '-f', 'f32le', '-'], input=voz.astype(np.float32).tobytes(), capture_output=True, check=True).stdout,
+                    np.float32).reshape(-1, 2).astype(np.float64)[:N]
+if len(voz) < N: voz = np.vstack([voz, np.zeros((N - len(voz), 2))])
 
 def peca(nome, off, t0, t1, ent=0.8, sai=1.2, g=0.0):
     caminho = os.path.join(AQUI, 'sons', nome + '.mp3'); x = dec(caminho)
@@ -51,8 +69,8 @@ def por(bus, y, t):
 G = 20.9                                    # golpe do fogo dentro da peça do Carmelo
 por(MUS, peca('carmelo', G - T_FOGO1, 0.0, ini(105) - 0.2, 0.05, 1.6), 0.0)                     # gancho: o golpe no "caiu"
 por(MUS, peca('ato1', 6.0, ini(105) - 1.0, ini(111), 1.6, 2.0, -3), ini(105) - 1.0)             # problema e Carmelo: o bordão escuro
-t_c = ini(110); por(MUS, peca('carmelo', G - (T_FOGO2 - t_c), t_c, ini(124), 1.5, 2.0), t_c)    # o fogo e o deserto
-t_f = ini(124) - 0.5; por(MUS, peca('fecho', 33.7 - (FIM_FALA - t_f), t_f, TOT, 1.2, 1.5), t_f)  # o fecho, com o golpe no fim da fala
+t_c = ini(110); por(MUS, peca('carmelo', G - (T_FOGO2 - t_c), t_c, FECHO, 1.5, 2.0), t_c)    # o fogo e o deserto
+t_f = FECHO - 0.5; por(MUS, peca('fecho', 33.7 - (FIM_FALA - t_f), t_f, TOT, 1.2, 1.5), t_f)  # o fecho, com o golpe no fim da fala
 
 SFX = np.zeros((N, 2))
 # Efeitos: os mesmos do longo (a lista SOM das cenas, no instante da animação), levados para o tempo do curto pelo
@@ -61,10 +79,11 @@ SFX = np.zeros((N, 2))
 FOGO_FAM = {'fogo_cai', 'fogo', 'trovao', 'ceu_abre', 'riser', 'brasas'}
 # desde as cenas verticais (cenas/vertical2.js), os efeitos vêm da lista som do próprio curto, já no tempo dele
 # (out/<nome>-mapa.json, gravado pelo mapa.cjs a partir de BLOCO_CURTO2.som)
-MAPA = json.load(open(os.path.join(OUT, NOME.replace('-ig', '') + '-mapa.json')))
+MAPA = json.load(open(os.path.join(OUT, 'jezabel-historia-curto-2-mapa.json')))
 cues = MAPA['som'] if isinstance(MAPA, dict) else []
 def leva(ts):
-    return [ts - A]
+    t = curto(ts)
+    return [] if t is None else [t]
 def arq_som(nome):
     for d in (os.path.join(AQUI, 'sons'), os.path.join(RAIZ, 'assets', 'sons'), os.path.join(RAIZ, 'episodios', 'jezabel-detalhe', 'sons')):
         c = os.path.join(d, nome + '.mp3')
