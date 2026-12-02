@@ -18,7 +18,7 @@
 - **Origem do tema:** garimpo (https://www.instagram.com/p/DgSk5RqhJcn/, Reel de 37 mil curtidas; não confirmado como fora da curva)
 - **O que muda em relação ao último vídeo do mesmo formato:** o primeiro longo do canal em formato "pergunta da vida, 5 frases, uma história", com o CTA de envio falado no lugar da chamada do app.
 - **Previsão (YouTube, a medida do longo, 28 dias):** tempo por view 3:00 (2:00 a 4:30) · CTR 2,5% (1,3% a 4,5%) · views 120 (40 a 600). Confiança: baixa. Base: as perguntas de reflexão dos nossos longos tiveram CTR de 1,3% ("Eu sou") a 2,8% ("Deus abandonou Jesus?"); a Jezabel faz ~4:05 por view (Studio, 03 a 30/11).
-- **Previsão (TikTok, 48 h):** a preencher se o longo for ao TikTok.
+- **Previsão (TikTok, 48 h; longo postado em 2026-12-02 às 18h):** views 1.200 (700 a 3.000); chance de estourar como a Jezabel (mais de 10 mil): ~1 em 6, pela contagem dos longos recentes. Confiança: baixa. Base (Windsor, views totais em 2026-12-02): longos do TikTok de 19/11 a 01/12, Lucas 15 (2:29) 1.109, lenço (2:16) 1.239, nascimento (8:33) 2.295, magos (2:41) 1.018, Elias (2:01, 1 dia) 746 e Jezabel (7:36) 203.103. O mesmo tema (Lucas 15, 19/11) fez 1.109.
 - **Previsão (curtos, 48 h):** Instagram, pulo 45% (35 a 60) · Shorts, continuaram 58% (50 a 66).
 - **Curtos:** curto 1 testa Regra quebrada (sorteio do `motor.py` em 2026-12-02; Contradição de crença e Revelação adiada ficam para os curtos 2 e 3, se ele quiser, um por frase)
 - **Para quem a pessoa manda:** alguém que se afastou da igreja ou de Deus e tem vergonha de voltar.
