@@ -58,7 +58,7 @@ const feixe = (x, y, L, w, ang, n, seed) => { const R = rng(seed); let g = '';
   for (let i = 0; i < n; i++) { const oy = (R() - 0.5) * w * 3.2, l = L * (0.45 + 0.55 * R()), a = (ang + (R() - 0.5) * 3) * Math.PI / 180, ww = w * (0.35 + 0.65 * R());
     const x1 = x - Math.cos(a) * l * 0.1, y1 = y + oy; g += risco(x1 + Math.cos(a) * l, y1 + Math.sin(a) * l, x1, y1, ww, CIANO); }
   return g; };
-s += feixe(395, 438, 440, 13, 186, 7, 3) + feixe(360, 652, 520, 16, 176, 9, 8) + feixe(1265, 706, 360, 10, 184, 6, 5);
+s += feixe(372, 420, 420, 12, 186, 7, 3) + feixe(372, 676, 500, 15, 177, 9, 8) + feixe(1265, 706, 360, 10, 184, 6, 5);
 s += risco(270, 380, 470, 452, 14, NOITE) + risco(1360, 360, 1540, 330, 8, '#FFFFFF');
 
 // hexágonos (ponta para cima)
@@ -88,10 +88,10 @@ s += `<image href="../../assets/google-play-badge.png" x="${X0 + 2}" y="555" wid
 
 // a grade (só os longos), no bloco escuro em diagonal
 s += `<path d="M 1335 395 L 1536 395 L 1536 690 L 1275 690 Z" fill="#0A0F1A" filter="url(#sombra)"/>`;
-const GX = 1325;
-s += `<text x="${GX}" y="470" font-family="Geist" font-weight="800" font-size="34" fill="#FFFFFF">VÍDEOS:</text>`;
+const GX = 1356;
+s += `<text x="${GX}" y="494" font-family="Geist" font-weight="800" font-size="31" fill="#FFFFFF">VÍDEOS:</text>`;
 ['TERÇA', 'QUINTA', 'SÁBADO'].forEach((d, i) => {
-  s += `<text x="${GX + 4}" y="${514 + i * 38}" font-family="Geist" font-weight="700" font-size="27" fill="#FFFFFF" letter-spacing="1">${d}</text>`;
+  s += `<text x="${GX + 4}" y="${542 + i * 38}" font-family="Geist" font-weight="700" font-size="27" fill="#FFFFFF" letter-spacing="1">${d}</text>`;
 });
 
 if (q.get('guia')) s += `<rect x="381" y="377" width="1158" height="326" fill="none" stroke="#f0f" stroke-width="4" stroke-dasharray="16 10"/>`;
