@@ -47,7 +47,7 @@
 Tempos estimados pelo número de caracteres (14 por segundo). O texto para a voz é o `narracao.txt`.
 ### Gancho: me afastei de Deus (fase 1) (0:00)
 
-Me afastei de Deus. E acho que posso ter perdido a salvação. Se você já pensou isso, Jesus contou uma história pra você. Ela responde as cinco frases que deixam a gente sem coragem de voltar pra Jesus. A última é a principal delas. E a resposta dela tá numa frase que o personagem da história repete duas vezes, e quase ninguém percebe.
+Me afastei de Deus. E acho que posso ter perdido a salvação. Se você já pensou isso, Jesus contou uma história pra você. Ela responde as cinco frases que deixam a gente sem coragem de voltar pra Jesus. A última é a principal delas. E a resposta dela tá numa frase que o personagem da história repete duas vezes, palavra por palavra.
 
 ### Quem estava ouvindo, e uma parábola só (fase 2) (0:24)
 
@@ -103,7 +103,7 @@ Tipo do sorteio: **Regra quebrada**. Abertura nova (~88 caracteres, ~45 crédito
 
 ## Laços (abre → paga)
 - Mestre: as 5 frases, com "a última é a principal delas" (0:13 → 7:02).
-- "A resposta dela tá numa frase que o personagem da história repete duas vezes, e quase ninguém percebe" (0:16 → 7:30, Lucas 15:24 e 32).
+- "A resposta dela tá numa frase que o personagem da história repete duas vezes, palavra por palavra" (0:16 → 7:30, Lucas 15:24 e 32).
 - "Uma parábola só, em três partes" (0:40 → 1:03, 1:39, 2:19).
 - "Quem procura é o dono" (1:30 → 3:50, o pai correndo).
 - "Ninguém dava nada. Daqui a pouco, alguém vai dar tudo." (2:50 → 5:20).
