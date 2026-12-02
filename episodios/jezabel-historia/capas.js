@@ -552,9 +552,9 @@ function capaCurto1() {
 }
 
 function capaCurto3() {
-  // curto 3 (a vinha de Nabote): a mesma arte do curto 1, com o nome da história no terço de cima (regra das capas de
-  // TikTok e Reel: a grade não mostra título), na faixa da parede entre a janela e o crânio, para não cobrir o rosto
-  const k = 1920 / 1536, x0 = -595 * k;
-  return `<image href="miniatura-arte.jpg" x="${f1(x0)}" y="0" width="${f1(2752 * k)}" height="1920" preserveAspectRatio="none"/>` +
-    capaTexto([{ t: 'JEZABEL', w: 900 }, { t: 'E A VINHA', w: 900, fill: 'ouro' }], { x: 540, y: 1060, anchor: 'middle', gap: 0.08 });
+  // curto 3 (a vinha de Nabote), arte própria gerada pelo Giovanni no ChatGPT em 2026-12-01 (curto-3-miniatura.prompt.txt):
+  // Jezabel selando a carta com o anel do rei, a vinha na janela. Texto: a pista do escândalo ("O SELO", em ouro) e o nome
+  // (a âncora), no peito dela, entre o rosto e a mão com o selo, para não cobrir nenhum dos dois.
+  return `<image href="curto-3-capa-arte.jpg" x="0" y="0" width="1080" height="1920" preserveAspectRatio="xMidYMid slice"/>` +
+    capaTexto([{ t: 'O SELO', w: 640, fill: 'ouro' }, { t: 'DE JEZABEL', w: 900 }], { x: 540, y: 690, anchor: 'middle', gap: 0.06, rot: -2 });
 }

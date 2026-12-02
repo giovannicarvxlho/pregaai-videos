@@ -7,7 +7,7 @@
 @font-face { font-family: 'Gasoek One'; src: url(../../node_modules/@expo-google-fonts/gasoek-one/400Regular/GasoekOne_400Regular.ttf); }
 html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #111; }
 svg { position: absolute; inset: 0; -webkit-font-smoothing: antialiased; }
-/* Capa do curto 3 (TikTok e Instagram): a arte da miniatura do longo, em pé, com o nome da história no terço de cima. */
+/* Capa do curto 3 (TikTok e Instagram): arte própria (Jezabel selando a carta) com "O SELO DE JEZABEL". */
 </style>
 </head>
 <body>
@@ -19,7 +19,7 @@ svg { position: absolute; inset: 0; -webkit-font-smoothing: antialiased; }
 <script src="scenes.js"></script>
 <script src="capas.js"></script>
 <script>
-const arte = new Image(); arte.src = 'miniatura-arte.jpg';
+const arte = new Image(); arte.src = 'curto-3-capa-arte.jpg';
 window.ready = Promise.all([document.fonts.load("100px 'Gasoek One'"), arte.decode()]).then(() => { document.getElementById('art').innerHTML = DEFS + BONECO_DEFS + capaCurto3(); return document.fonts.ready; });
 </script>
 </body>
