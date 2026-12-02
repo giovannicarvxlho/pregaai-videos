@@ -1,0 +1,46 @@
+{
+ "fonte": "me-afastei-de-deus",
+ "saidas": [
+  {
+   "nome": "me-afastei-de-deus-curto-1-ig",
+   "layout": "foco",
+   "cta": false,
+   "cartao": 5,
+   "refs": [
+    "Lucas 15"
+   ],
+   "folga": 0.2,
+   "inicio": 0.15,
+   "cartao_inicio": 548.14,
+   "frases": [
+    89,
+    36,
+    39,
+    40,
+    41,
+    42,
+    46
+   ],
+   "foco": {
+    "padrao": {
+     "cx": 960
+    },
+    "cena": {
+     "54": {
+      "cx": 700
+     },
+     "56": {
+      "cx": 820
+     },
+     "57": {
+      "cx": 1050
+     },
+     "61": {
+      "cx": 1000,
+      "z": 1.2
+     }
+    }
+   }
+  }
+ ]
+}

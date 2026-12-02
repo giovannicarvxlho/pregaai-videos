@@ -1,6 +1,6 @@
 # Publicação: Me afastei de Deus (Lucas 15)
 
-**Episódio:** me-afastei-de-deus (longo 16:9, ~8:53 de fala e ~8:59 com o cartão final; 1 Short recortado, ~57 s) · **Palavra-chave principal:** me afastei de Deus (buscas relacionadas: "como voltar para Deus", "perdi a salvação", "parábola do filho pródigo") · **Base bíblica:** Lucas 15:1-32
+**Episódio:** me-afastei-de-deus (longo 16:9, ~8:53 de fala e ~8:59 com o cartão final; 1 Short recortado, 51,9 s com o cartão final) · **Palavra-chave principal:** me afastei de Deus (buscas relacionadas: "como voltar para Deus", "perdi a salvação", "parábola do filho pródigo") · **Base bíblica:** Lucas 15:1-32
 
 **Calendário (decisão do Giovanni, 2026-12-02):** o longo na quinta, 03/12/2026, às 16:00, só no YouTube (a versão do longo no TikTok não foi decidida; recomendação do Mark: não). O Short no dia seguinte, sexta, 04/12, em horário diferente do longo, nas três redes (Checklist do Short, item 8).
 
@@ -40,9 +40,9 @@ Começa pela frase que se busca e fecha com a promessa que o vídeo cumpre (a re
 
 | Ordem | Arquivo | Texto | Motivo para clicar |
 |---|---|---|---|
-| 1 | `youtube/miniatura-a.jpg` | (a definir na produção) | emoção: o pai abraçando o filho em trapos |
-| 2 | `youtube/miniatura-b.jpg` | (a definir na produção) | confronto: o irmão mais velho do lado de fora da festa |
-| 3 | `youtube/miniatura-c.jpg` | (a definir na produção) | medo: o filho no chiqueiro |
+| 1 | `youtube/miniatura-a.jpg` | O PAI CORREU | emoção: o pai abraçando o filho em trapos |
+| 2 | `youtube/miniatura-b.jpg` | NÃO QUIS ENTRAR | confronto: o irmão mais velho do lado de fora da festa |
+| 3 | `youtube/miniatura-c.jpg` | PERDI A SALVAÇÃO? | medo: o filho no chiqueiro |
 
 **Descrição**
 ```
@@ -99,7 +99,7 @@ Qual dessas cinco frases já passou pela sua cabeça? 👇
 
 #### Curto 1: `youtube/curto-01.mp4`
 
-Recorte vertical do longo (~57 s, com o cartão final): a abertura própria ("Um filho gastou a herança e voltou pedindo pra ser empregado. O pai mandou trazer um anel."), o plano de voltar como empregado, a volta, o discurso que o texto registra só até "não sou mais digno", a roupa, o anel e as sandálias, e "a festa não esperou o conserto".
+Recorte vertical do longo (51,9 s, com o cartão final): a abertura própria ("Um filho gastou a herança e voltou pedindo pra ser empregado. O pai mandou trazer um anel."), o plano de voltar como empregado, a volta, o discurso que o texto registra só até "não sou mais digno", a roupa, o anel e as sandálias, e "a festa não esperou o conserto".
 
 **Título**
 ```

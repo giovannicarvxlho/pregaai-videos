@@ -200,10 +200,12 @@ INI = {n: json.load(open(os.path.join(SONS, n + '.json')))['inicio_no_video'] fo
 def pc(n, x): return INI[n] + x                     # instante do vídeo em que cai o segundo x da peça n
 ABRACO = fim(16) - 1.2                               # "e o abraçou e beijou"
 S_CLIMAX = 49.5                                      # crescendo mais caloroso da salvacao
+T_CORR = ABRACO - (S_CLIMAX - 45.0)                  # a salvacao entra no ponto 45,0 s, logo depois do vão de 42 a 44 s
 MUSICA = [
-    (0.0, INI['vergonha'] + 0.6, 'gancho', 0.0, 1, 0, 0.03, 0.6),
-    (INI['vergonha'], at(15) + 0.6, 'vergonha', 0.0, 1, 0, 0.5, 0.8),
-    (at(15), at(20) + 0.6, 'salvacao', S_CLIMAX - (ABRACO - at(15)), 1, 0, 0.8, 0.6),
+    (0.0, 16.2, 'gancho', 0.0, 1, 0, 0.03, 1.4),                     # o gancho some sozinho em ~16 s (a peça fica muda de 19 s em diante)
+    (15.0, INI['vergonha'] + 0.6, 'longe', 18.4, 1, -2, 1.2, 0.4),     # o pai olhando a estrada: a seção "olhar" de longe cobre o buraco
+    (INI['vergonha'], T_CORR + 0.8, 'vergonha', 0.0, 1, 0, 0.5, 0.8),  # vergonha até antes do silêncio dela (58,8 s da peça)
+    (T_CORR, at(20) + 0.6, 'salvacao', S_CLIMAX - (ABRACO - T_CORR), 1, 0, 0.8, 0.6),   # a corrida entra depois do vão da salvacao (42 a 44 s)
     (INI['longe'], at(26) + 0.6, 'longe', 0.0, 1, 0, 0.5, 0.6),
     (at(26), pc('longe', 50.0) + 0.6, 'procura2', 0.0, 1, 0, 0.5, 0.8),
     (pc('longe', 50.0), INI['conserto'] + 0.6, 'longe', 50.0, 1, 0, 0.6, 0.6),
@@ -247,13 +249,14 @@ BUS['musica'] = abaixar(MUS)
 # ------------------------------------------------------------------ efeitos: a lista das cenas
 for c in cues:
     t, nome, vol = c[0], c[1], c[2] if len(c) > 2 else 0.6
+    if nome == 'coracao': vol *= 0.5             # o coração no abraço soava a golpe de filme de ação (ouvido, 2026-12-02)
     dur = c[3] if len(c) > 3 else None
     try:
         if dur:
             amb(nome, t, min(DUR, t + dur), rms=-46 + 22 * vol, ent=min(0.6, dur / 4), sai=min(0.8, dur / 3))
         else:
             pk = -30 + 24 * vol - (10 if nome == 'fogo_cai' else 0)         # o fogo do céu encobria "caiu e queimou tudo" (ouvido, 29/11)
-            som(nome, t, pk=pk, graves=nome in GRAVES, rev=0.25 if nome in GRAVES else 0.12, sai=0.12)
+            som(nome, t, pk=pk, graves=nome in GRAVES and nome != 'coracao', rev=0.25 if nome in GRAVES else 0.12, sai=0.12)
     except StopIteration:
         print(f'  ! efeito {nome!r} não existe (t={t:.2f})')
 # golpe de cinema no fim da última fala (o resto vem da lista das cenas)
