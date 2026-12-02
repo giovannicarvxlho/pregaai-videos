@@ -61,10 +61,12 @@ des += sheep(1590, 760, 0.55) + sheep(1880, 800, 0.5, 0, -1);
 const FUNDO = q.get('fundo');
 if (FUNDO) s += `<image href="${esc(FUNDO)}" width="1920" height="1080" preserveAspectRatio="xMidYMid slice"/>
   <radialGradient id="veu" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#0B2648" stop-opacity="0.55"/><stop offset="1" stop-color="#0B2648" stop-opacity="0"/></radialGradient>
-  <ellipse cx="900" cy="540" rx="900" ry="330" fill="url(#veu)"/>`;
+  <ellipse cx="1080" cy="548" rx="640" ry="250" fill="url(#veu)"/>`;
 else s += `<g filter="url(#branco)" opacity="${PAL.desOp}">${des}</g>`;
 
 // ---- marca, título e app (esquerda da faixa segura) ----
+// com arte de fundo, texto e grade encolhem para o miolo de céu livre (os pescadores ocupam a esquerda)
+s += FUNDO ? '<g transform="translate(302 98.6) scale(0.82)">' : '<g>';
 const X = 412;
 s += `<g transform="translate(${X} 398) scale(0.2)">${fishGlyph('#FFFFFF', PAL.bg[1])}</g>`;
 s += `<g transform="translate(${X + 92} 402) scale(0.31)">${wordmark('#FFFFFF')}</g>`;
@@ -76,7 +78,9 @@ s += `<text x="${X}" y="634" font-family="Geist" font-weight="700" font-size="29
 const BH = 46, BW = BH * 646 / 250;
 s += `<image href="../../assets/google-play-badge.png" x="${X}" y="652" width="${f1(BW)}" height="${BH}"/>`;
 
+s += '</g>';
 // ---- grade (direita da faixa segura): rótulo pequeno e valor grande, sem pílulas ----
+s += FUNDO ? '<g transform="translate(223 76.7) scale(0.86)">' : '<g>';
 const PX = 1070, PY = 394, PW = 450, PH = 296;
 s += `<rect x="${PX}" y="${PY}" width="${PW}" height="${PH}" rx="26" fill="${PAL.card}" filter="url(#sombra)"/>`;
 GRADE.forEach((g, i) => {
@@ -86,6 +90,7 @@ GRADE.forEach((g, i) => {
   if (i === 0) s += `<rect x="${PX + 36}" y="${y + 84}" width="${PW - 72}" height="2" fill="${PAL.val}" fill-opacity="0.18"/>`;
 });
 
+s += '</g>';
 if (q.get('guia')) s += `<rect x="381" y="377" width="1158" height="326" fill="none" stroke="#f0f" stroke-width="4" stroke-dasharray="16 10"/>`;
 document.getElementById('art').innerHTML = s;
 window.ready = document.fonts.ready;
