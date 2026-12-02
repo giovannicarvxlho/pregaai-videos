@@ -25,11 +25,15 @@ def ler(arq, de=None, ate=None):
 
 data = open(os.path.join(AQUI, 'data.js'), encoding='utf-8').read()
 DUR = float(re.search(r'const DURATION = ([\d.]+)', data).group(1))
-FIM_CURTO = float(re.search(r'const CURTO3_FIM = ([\d.]+)', data).group(1))
+# fim da última fala nova do curto 3 (a chamada do app em 131, a virada em 132 e 133, que vêm depois na linha do tempo)
+FIM_CURTO = max(float(v) for v in re.findall(r'const CURTO3B?_FIM = ([\d.]+)', data))
 mapa = json.load(open(os.path.join(OUT, NOME + '.corte.json'), encoding='utf-8'))
 trechos = mapa['trechos']
 mix_l, fundo_l = ler(os.path.join(OUT, 'jezabel-historia-som.wav')), ler(os.path.join(OUT, 'jezabel-historia-fundo.wav'))
 n = min(len(mix_l), len(fundo_l)); voz_l = mix_l[:n] - fundo_l[:n]
+# música a 50% (pedido do Giovanni em 2026-12-01: "ficou muito alta"); os efeitos ficam como estão
+mus_l = ler(os.path.join(OUT, 'jezabel-historia-musica.wav'))
+m_ = min(len(fundo_l), len(mus_l)); fundo_l = fundo_l.copy(); fundo_l[:m_] -= 0.5 * mus_l[:m_]
 tot = int(round(sum(b - a for a, b in trechos) * SR))
 voz, fundo = np.zeros((tot, 2)), np.zeros((tot, 2))
 X = int(0.25 * SR)       # transição do fundo entre trechos
@@ -69,9 +73,11 @@ for k, (a, b) in enumerate(trechos):
             fim_fundo = int(round(prox[0] * SR)) - m
         # só o trecho com fala (o cartão, depois do fim da fala, fica sem voz); o ganho sai da fala nova, uma vez
         nv = ler(os.path.join(AQUI, 'narration.mp3'), a, min(b, FIM_CURTO + 0.25))[:m] if a < FIM_CURTO else np.zeros((0, 2))
+        if len(nv) and np.abs(nv).max() < 1e-3:
+            nv = np.zeros((0, 2))   # o cartão: depois da última fala, sem voz
         if len(nv):
-            if g_nova is None:
-                g_nova = rms_fala(voz_l[int((DUR - 24) * SR):int((DUR - 6) * SR)]) / rms_fala(nv)
+            # o ganho sai de cada trecho de fala nova (as partes 13 e 14 foram gravadas em níveis diferentes)
+            g_nova = rms_fala(voz_l[int((DUR - 24) * SR):int((DUR - 6) * SR)]) / rms_fala(nv)
             nv = nv * g_nova
             nv[:F] *= rampa(F); nv[-F:] *= rampa(F, False)
             voz[o:o + len(nv)] += nv
@@ -88,6 +94,22 @@ for k, (a, b) in enumerate(trechos):
         fim_fundo += m
     o += m
 
+# os cães (pedido do Giovanni em 2026-12-01: o rosnado não saiu): no gancho, quando o cão entra na cena da janela, e na
+# palavra "cães" da sentença. Instantes na linha do tempo da narração, levados para o vídeo pelos trechos do corte.
+def no_video(ts):
+    o_ = 0.0
+    for a_, b_ in trechos:
+        if a_ <= ts < b_: return o_ + ts - a_
+        o_ += b_ - a_
+    return None
+cao = ler(os.path.join(RAIZ, 'assets', 'sons', 'rosnado.mp3'))
+cao = cao / np.abs(cao).max() * db2(-13)
+for ts in (681.0, 704.4):
+    tv = no_video(ts)
+    if tv is None: print(f'  ! rosnado fora do vídeo ({ts})'); continue
+    i_ = int(tv * SR); c_ = cao[: max(0, len(fundo) - i_)]
+    fundo[i_:i_ + len(c_)] += c_
+    print(f'  rosnado em {tv:.2f} s')
 mix = voz + fundo
 # conferência sem ouvir: em cada trecho, o nível da voz e do fundo onde há fala (dB de RMS) e a diferença
 o2 = 0

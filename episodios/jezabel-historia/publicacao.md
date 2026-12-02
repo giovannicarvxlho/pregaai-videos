@@ -193,7 +193,7 @@ elias e jezabel, profeta elias, elias no deserto, elias monte carmelo, elias ped
 
 #### Curto 3 (a vinha de Nabote): `youtube/curto-03.mp4`
 
-Recorte vertical do longo (~59 s com o cartão final), aprovado pelo Giovanni em 2026-12-01: gancho novo ("Essa rainha foi comida por cães por causa de uma plantação de uvas."), a vinha, a carta com o selo, Nabote apedrejado, a sentença dos cães e "Deus viu"; no fim, a chamada do app com a tela final (frase nova, no texto dele). Sem a ponte falada para o longo: quem leva ao longo é o "vídeo relacionado".
+Recorte vertical do longo (57 s com o cartão final), aprovado pelo Giovanni em 2026-12-01: gancho novo ("Essa rainha foi comida por cães por causa de uma plantação de uvas."), a vinha, a carta com o selo, Nabote apedrejado e, numa tomada nova, "Só que alguém viu" e a sentença dos cães; termina na chamada do app com a tela final (frases novas, no texto dele; o "Deus viu" saiu a pedido dele). Sem a ponte falada para o longo: quem leva ao longo é o "vídeo relacionado".
 
 **Quando postar:** 2026-12-02, 18:00 (grade do YouTube desde 2026-12-01: 1 Short por dia às 18h).
 
@@ -219,7 +219,7 @@ Já fizeram uma injustiça com você que parecia que ninguém viu? 👇
 Google Play e o logotipo do Google Play são marcas da Google LLC.
 ```
 
-**Configurações:** "Vídeo relacionado": o longo "O PECADO QUE DESTRUIU JEZABEL". Capa: no app, o quadro de ~0:01 (Jezabel na janela). Categoria Educação; "Conteúdo para crianças": Não; "Conteúdo alterado ou sintético": Sim (voz sintética). Não acrescente música do app: o vídeo já tem trilha e efeitos.
+**Configurações:** "Vídeo relacionado": o longo "O PECADO QUE DESTRUIU JEZABEL". Capa: no app, o quadro de ~0:00 (Jezabel na janela). Categoria Educação; "Conteúdo para crianças": Não; "Conteúdo alterado ou sintético": Sim (voz sintética). Não acrescente música do app: o vídeo já tem trilha e efeitos.
 
 **Comentário fixado**
 ```

@@ -33,7 +33,7 @@ if (k == null) {
   s += `\n// ====================================================================== linha do tempo
 const scFim = (t) => endCard(t, AUDIO_END + 0.2, ['1 Reis 16 a 22', '2 Reis 9']);
 const SCENES = [...comLegenda([${Array.from({ length: N }, (_, i) => `...BLOCO_${i + 1}.cenas`).join(', ')}]),
-  { a: AUDIO_END + 0.2, b: DURATION + 1, f: scFim, ref: null, end: true, cut: true }${existe('curto') ? ',\n  ...comLegenda(BLOCO_CURTO.cenas), ...(BLOCO_CURTO.fim ? [BLOCO_CURTO.fim] : [])' : ''}${existe('curto2') ? ',\n  ...comLegenda(BLOCO_CURTO2.cenas), ...(BLOCO_CURTO2.fim ? [BLOCO_CURTO2.fim] : []), ...comLegenda(BLOCO_CURTO2.plano || [])' : ''}${existe('curto3') ? ',\n  ...comLegenda(BLOCO_CURTO3.cenas), ...comLegenda(BLOCO_CURTO3.plano)' : ''}];
+  { a: AUDIO_END + 0.2, b: DURATION + 1, f: scFim, ref: null, end: true, cut: true }${existe('curto') ? ',\n  ...comLegenda(BLOCO_CURTO.cenas), ...(BLOCO_CURTO.fim ? [BLOCO_CURTO.fim] : [])' : ''}${existe('curto2') ? ',\n  ...comLegenda(BLOCO_CURTO2.cenas), ...(BLOCO_CURTO2.fim ? [BLOCO_CURTO2.fim] : []), ...comLegenda(BLOCO_CURTO2.plano || [])' : ''}${existe('curto3') ? ',\n  ...comLegenda(BLOCO_CURTO3.cenas), ...comLegenda(BLOCO_CURTO3.plano), ...comLegenda(BLOCO_CURTO3.virada)' : ''}];
 // efeitos sonoros de cada bloco, no instante da animação: [t, 'nome', volume]
 const SOM = [${Array.from({ length: N }, (_, i) => `...BLOCO_${i + 1}.som`).join(', ')}];
 `;

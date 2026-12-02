@@ -136,6 +136,8 @@ const SEGS = [
   [663.23, 666.85, 'Quem disse isso foi Elias, | logo depois do fogo do céu.', [[663.23, 664.92], [665.00, 666.85]], [663.23, 663.46, 663.77, 664.00, 664.23, 665.00, 665.31, 665.73, 665.92, 666.19, 666.38]],
   [680.00, 684.08, 'Essa rainha foi comida | por cães por causa | de uma plantação de uvas.', [[680.00, 681.28], [681.36, 682.48], [682.52, 684.08]], [680.00, 680.28, 680.84, 681.04, 681.36, 681.64, 682.08, 682.28, 682.52, 682.60, 682.80, 683.44, 683.60]],
   [684.56, 691.52, 'E, se você quer estudar | a Bíblia com um plano | feito sob medida pra você, | o aplicativo PregaAI | monta pra você.', [[684.56, 685.92], [685.96, 686.96], [687.16, 688.72], [689.12, 690.64], [690.76, 691.52]], [684.56, 685.00, 685.12, 685.44, 685.60, 685.96, 686.08, 686.44, 686.56, 686.64, 687.16, 687.44, 687.68, 688.20, 688.32, 689.12, 689.20, 689.92, 690.76, 691.04, 691.16]],
+  [700.00, 700.88, 'Só que alguém viu.', [[700.00, 700.88]], [700.00, 700.16, 700.32, 700.72]],
+  [701.12, 707.52, 'E Deus mandou | Elias até a vinha: | "Os cães devorarão Jezabel | junto ao muro de Jezreel."', [[701.12, 702.32], [702.40, 703.52], [704.08, 705.92], [706.00, 707.52]], [701.12, 701.68, 702.08, 702.40, 702.92, 703.12, 703.32, 704.08, 704.40, 704.80, 705.28, 706.00, 706.32, 706.48, 706.80, 706.96]],
 ];
 const AUDIO_END = 466.64; // fim da fala do longo (frase 99); as frases 100 em diante são só do curto 1
 const DURATION = 472.64; // fala + cartão final
@@ -159,6 +161,10 @@ const GANCHO_FIM = 666.85;
 // de Nabote). Entram em 680.00 s, depois do gancho novo do curto 2, para nada do que já saiu mudar.
 const CURTO3_INI = 680.00;
 const CURTO3_FIM = 691.52;
+// Frases 132 e 133 (parte 14, aprovada pelo Giovanni em 2026-12-01): a virada do fim do curto 3 ("Só que alguém viu..."),
+// no lugar das frases 58 e 96 do longo, que entravam com corte seco. Entram em 700.00 s.
+const CURTO3B_INI = 700.00;
+const CURTO3B_FIM = 707.52;
 
 // Este episódio usa o boneco articulado e as peças do boneco-lib.js.
 const BONECO = true;
