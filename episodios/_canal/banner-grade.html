@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Banner do canal no YouTube, com a grade de vídeos (2560×1440 com ESCALA=2)</title>
+<style>
+@font-face { font-family: 'Gasoek One'; src: url(../../node_modules/@expo-google-fonts/gasoek-one/400Regular/GasoekOne_400Regular.ttf); }
+@font-face { font-family: Geist; src: url(../../node_modules/@expo-google-fonts/geist/700Bold/Geist_700Bold.ttf); font-weight: 700; }
+@font-face { font-family: Geist; src: url(../../node_modules/@expo-google-fonts/geist/800ExtraBold/Geist_800ExtraBold.ttf); font-weight: 800; }
+html, body { margin: 0; width: 1280px; height: 720px; overflow: hidden; background: #111; }
+#root { position: relative; width: 1280px; height: 720px; overflow: hidden; -webkit-font-smoothing: antialiased; }
+svg { position: absolute; inset: 0; }
+/* Área que aparece em todos os aparelhos (YouTube: 1235×338 de 2048×1152): no viewBox 1920×1080,
+   x 381–1539 e y 377–703. Marca, título e grade ficam dentro dela; a cruz e o cenário ficam fora
+   (computador e TV). Guia: ?guia=1. Sem os horários: ?horas=0. */
+</style>
+</head>
+<body>
+<div id="root"><svg id="art" viewBox="0 0 1920 1080" width="1280" height="720"></svg></div>
+<script src="data.js"></script>
+<script src="../../lib.js"></script>
+<script src="../../capa-lib.js"></script>
+<script>
+window.SIZE = [1280, 720];
+const q = new URLSearchParams(location.search);
+const HORAS = q.get('horas') !== '0';
+// Grade do YouTube (MARK1, projetos/pregaai-calendario.md, decisão de 2026-12-01)
+const GRADE = [
+  { tag: 'SHORTS', cor: C.b500, txt: '#FFFFFF', dias: 'TODO DIA', hora: '18H' },
+  { tag: 'HISTÓRIA COMPLETA', cor: '#FFC21E', txt: CAPA.ink, dias: 'TER · QUI · SÁB', hora: '16H' },
+];
+const SUB = q.get('sub') || 'explicadas do jeito que estão escritas';
+
+let s = DEFS;
+// noite, luz âmbar atrás da cruz (fora da faixa segura), como as miniaturas dos longos
+s += `<rect width="1920" height="1080" fill="url(#skyNight)"/>`;
+s += stars(0, 170, 7, 860, 0.75);
+s += capaLuz(1700, 600, 760, '#E9A23B', 0.5, 1.15, 0.9);
+s += capaLuz(720, 560, 620, '#2383E2', 0.10);
+s += hills(880, 46, 0.003, 3, '#1A191C');
+s += `<path d="M 1250 1080 L 1250 1000 C 1450 820 1600 720 1720 720 C 1840 720 1990 800 2200 960 L 2200 1080 Z" fill="#141316"/>`;
+s += hills(960, 28, 0.004, 9, '#111013');
+s += crossFig(1720, 728, 0.5, { fill: '#0E0C0B', plaque: true });
+s += `<rect width="1920" height="1080" fill="url(#gVig)"/>`;
+
+// ---- marca e título (esquerda da faixa segura) ----
+const X = 412;
+s += `<defs><clipPath id="ic"><rect x="${X}" y="392" width="56" height="56" rx="14"/></clipPath></defs>`;
+s += `<image href="../../assets/icon.png" x="${X}" y="392" width="56" height="56" clip-path="url(#ic)"/>`;
+s += `<text x="${X + 72}" y="433" font-family="Geist" font-weight="800" font-size="36" fill="#FFFFFF" letter-spacing="0.5">PregaAI</text>`;
+s += capaTexto([{ t: 'HISTÓRIAS DA', size: 66 }, { t: 'BÍBLIA', size: 112, fill: 'ouro' }], { x: X, y: 450, gap: 0.5 });
+s += `<text x="${X + 2}" y="688" font-family="Geist" font-weight="700" font-size="30" fill="#F3EEE8" stroke="#0B0A09" stroke-width="7" paint-order="stroke">${esc(SUB)}</text>`;
+
+// ---- grade (direita da faixa segura) ----
+const PX = 1040, PY = 392, PW = 480, PH = 300;
+s += `<rect x="${PX}" y="${PY}" width="${PW}" height="${PH}" rx="22" fill="#0C0B0D" fill-opacity="0.78" stroke="#FFD9A0" stroke-opacity="0.22" stroke-width="2"/>`;
+s += `<text x="${PX + 30}" y="${PY + 46}" font-family="Geist" font-weight="800" font-size="24" fill="#F9D779" letter-spacing="4">NOVOS VÍDEOS</text>`;
+GRADE.forEach((g, i) => {
+  const y = PY + 66 + i * 98;
+  const tw = measure(g.tag, '800 22px Geist') + 30;
+  s += `<rect x="${PX + 30}" y="${y}" width="${tw}" height="36" rx="18" fill="${g.cor}"/>`;
+  s += `<text x="${PX + 30 + tw / 2}" y="${y + 26}" text-anchor="middle" font-family="Geist" font-weight="800" font-size="22" fill="${g.txt}" letter-spacing="1">${esc(g.tag)}</text>`;
+  s += `<text x="${PX + 30}" y="${y + 80}" font-family="Gasoek One" font-size="38" fill="#FFFFFF">${esc(g.dias)}${HORAS ? `<tspan fill="#F9D779" dx="14">${g.hora}</tspan>` : ''}</text>`;
+});
+if (HORAS) s += `<text x="${PX + 30}" y="${PY + PH - 20}" font-family="Geist" font-weight="700" font-size="20" fill="#B9B4AC">horário de Brasília</text>`;
+
+if (q.get('guia')) s += `<rect x="381" y="377" width="1158" height="326" fill="none" stroke="#f0f" stroke-width="4" stroke-dasharray="16 10"/>`;
+document.getElementById('art').innerHTML = s;
+window.ready = document.fonts.ready;
+</script>
+</body>
+</html>
