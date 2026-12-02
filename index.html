@@ -11,6 +11,7 @@
 @font-face { font-family: Lora; src: url(node_modules/@expo-google-fonts/lora/600SemiBold/Lora_600SemiBold.ttf); font-weight: 600; }
 @font-face { font-family: Lora; src: url(node_modules/@expo-google-fonts/lora/500Medium_Italic/Lora_500Medium_Italic.ttf); font-weight: 500; font-style: italic; }
 @font-face { font-family: 'Gasoek One'; src: url(node_modules/@expo-google-fonts/gasoek-one/400Regular/GasoekOne_400Regular.ttf); }
+@font-face { font-family: Anton; src: url(node_modules/@expo-google-fonts/anton/400Regular/Anton_400Regular.ttf); }
 @font-face { font-family: 'Geist Mono'; src: url(node_modules/@expo-google-fonts/geist-mono/500Medium/GeistMono_500Medium.ttf); font-weight: 500; }
 @font-face { font-family: 'Geist Mono'; src: url(node_modules/@expo-google-fonts/geist-mono/600SemiBold/GeistMono_600SemiBold.ttf); font-weight: 600; }
 
@@ -164,6 +165,11 @@ html.recorte, .recorte body, .recorte #root { width: 1080px; height: 1920px; bac
 .foco .ref { top: 1236px; color: #E9E8E4; text-shadow: 0 0 3px #000, 0 2px 10px rgba(0, 0, 0, 0.8); }
 .foco .cap { top: 1290px; width: 780px; -webkit-text-stroke: 1.5px rgba(0, 0, 0, 0.85); paint-order: stroke fill;
   text-shadow: 0 0 3px #000, 0 0 3px #000, 0 3px 0 rgba(0, 0, 0, 0.9), 0 6px 18px rgba(0, 0, 0, 0.85); }
+/* desde 2026-12-01 (pedido do Giovanni, com um exemplo): nos curtos, legenda em Anton, maiúsculas, maior (84 px), branca
+   com borda preta grossa; a palavra falada continua azul */
+.foco .cap { font: 400 84px/1.08 Anton; letter-spacing: 0.01em; text-transform: uppercase; color: #FFFFFF; width: 860px;
+  -webkit-text-stroke: 12px #000; paint-order: stroke fill; text-shadow: 0 5px 0 #000, 0 8px 16px rgba(0, 0, 0, 0.6); }
+.foco .cap .now { color: #6FB1FC; }
 /* texto do gancho no 1º quadro (decisão do Giovanni em 12/11/2026): a frase do gancho escrita na tela do quadro 0
    até ~3 s, no terço de cima, dentro da zona segura; some antes do título fixo entrar */
 .gancho { position: absolute; left: 70px; right: 70px; top: 290px; height: 280px; display: flex; align-items: center; justify-content: center;
@@ -322,7 +328,7 @@ window.renderFrame = (t, tv = t) => {
   $chrome.innerHTML = gancho + titulo + ch.html + (cta ? ctaBanner(tv) : '');
 };
 window.ready = (async () => {
-  const fams = ['500 40px Geist', '600 40px Geist', '700 40px Geist', '800 40px Geist', '600 40px Lora', 'italic 500 40px Lora', '40px "Gasoek One"', '500 40px "Geist Mono"', '600 40px "Geist Mono"'];
+  const fams = ['500 40px Geist', '600 40px Geist', '700 40px Geist', '800 40px Geist', '600 40px Lora', 'italic 500 40px Lora', '40px "Gasoek One"', '500 40px "Geist Mono"', '600 40px "Geist Mono"', '40px Anton'];
   await Promise.all(fams.map((f) => document.fonts.load(f)));
   // imagens que as cenas usam (const PRELOAD = [...] no scenes.js): carregadas antes do 1º quadro
   if (typeof PRELOAD !== 'undefined') await Promise.all(PRELOAD.map((src) => { const im = new Image(); im.src = src; return im.decode().catch(() => {}); }));

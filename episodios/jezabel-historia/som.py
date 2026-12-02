@@ -5,6 +5,7 @@
 #   python3 episodios/jezabel-historia/som.py          (out/jezabel-historia.mp4 -> out/jezabel-historia-som.mp4)
 #   --so-fundo   grava também out/jezabel-historia-fundo.wav (música + efeitos, sem a voz), para medir
 #   --so-audio   não junta com o vídeo (só o .wav)
+#   --so-musica  grava também out/jezabel-historia-musica.wav (só a música, como entra no fundo)
 #
 # Mesma escola do episodios/jezabel-detalhe/som.py (aprovado pelo Giovanni em 28/11/2026):
 # - Música: peças da ElevenLabs Music (sons/, pedido de cada uma no .json ao lado) editadas na imagem, como um
@@ -316,6 +317,8 @@ for (t0, t1, nome, *_ ) in MUSICA:
         print(f"  {nome:14s} {t0:6.1f}-{t1:6.1f} s: música {lufs(BUS['musica'][jm])[0] - lufs(voz[jm])[0]:+5.1f} LU em relação à voz")
 wav = os.path.join(RAIZ, 'out', EP + '-som.wav'); gravar(mix, wav)
 if '--so-fundo' in sys.argv: gravar(fundo_f, os.path.join(RAIZ, 'out', EP + '-fundo.wav'))
+# só a música, no mesmo ganho e com a mesma redução do fundo (os curtos podem abaixar a música sem abaixar os efeitos)
+if '--so-musica' in sys.argv: gravar(BUS['musica'] * db2(g) * subir(red, len(fundo))[:, None], os.path.join(RAIZ, 'out', EP + '-musica.wav'))
 if '--so-audio' not in sys.argv:
     video = os.path.join(RAIZ, 'out', EP + '.mp4'); saida = os.path.join(RAIZ, 'out', EP + '-som.mp4')
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', video, '-i', wav, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '256k', '-ar', str(SR), '-movflags', '+faststart', saida], check=True)
