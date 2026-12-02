@@ -11,7 +11,7 @@ html, body { margin: 0; width: 1280px; height: 720px; overflow: hidden; backgrou
 svg { position: absolute; inset: 0; }
 /* Hierarquia (Giovanni, 2026-12-02: "a ênfase deveria estar no nome PREGAAI e Google Play"):
    1) marca PREGAAI grande, 2) selo da Google Play grande, 3) o que o canal é, 4) a grade.
-   O fundo recua por nitidez, brilho e saturação (contrastes do curso): arte desfocada sob um véu azul-noite.
+   O fundo recua por nitidez, brilho e saturação (contrastes do curso): arte levemente desfocada, com pouca cor, a 42%.
    Faixa que todo aparelho mostra (1235×338 de 2048×1152): no viewBox 1920×1080, x 381–1539 e y 377–703.
    ?guia=1 mostra a faixa; ?horas=1 põe os horários; ?fundo=0 tira a arte. */
 </style>
@@ -33,25 +33,31 @@ let s = DEFS;
 // foco fora do centro exato (terços); 30% a 40% de respiro; teste em preto e branco e a 10% do tamanho.
 s += `<defs>
   <linearGradient id="fundo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2A8BEA"/><stop offset="1" stop-color="#0A63C2"/></linearGradient>
-  <filter id="desfoque" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="5"/><feColorMatrix type="saturate" values="0"/></filter>
+  <filter id="desfoque" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="2.5"/><feColorMatrix type="saturate" values="0.6"/></filter>
   <radialGradient id="foco" cx="0.42" cy="0.5" r="0.5"><stop offset="0" stop-color="#0A4F9E" stop-opacity="0.55"/><stop offset="1" stop-color="#0A4F9E" stop-opacity="0"/></radialGradient>
   <filter id="sombra" x="-10%" y="-20%" width="120%" height="160%"><feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#06264A" flood-opacity="0.4"/></filter>
 </defs>`;
 s += `<rect width="1920" height="1080" fill="url(#fundo)"/>`;
-if (q.get('fundo') !== '0') s += `<image href="arte-fundo.jpg" x="-20" y="-20" width="1960" height="1120" preserveAspectRatio="xMidYMid slice" filter="url(#desfoque)" opacity="0.16" style="mix-blend-mode:screen"/>`;
+if (q.get('fundo') !== '0') s += `<image href="arte-fundo.jpg" x="-20" y="-20" width="1960" height="1120" preserveAspectRatio="xMidYMid slice" filter="url(#desfoque)" opacity="0.42"/>`;
 
 // FOCO: peixe + PREGAAI, ~55% da largura da faixa segura, no terço da esquerda
 const K = 0.8, FK = 0.41, GAP = 26, X0 = 420, TOPO = 420;
 s += `<g filter="url(#sombra)"><g transform="translate(${X0} ${TOPO - 2}) scale(${FK})">${fishGlyph('#FFFFFF', '#0A63C2')}</g>`;
 s += `<g transform="translate(${X0 + 400 * FK + GAP} ${TOPO}) scale(${K})">${wordmark('#FFFFFF')}</g></g>`;
-// o que o canal é, uma linha
-s += `<text x="${X0 + 4}" y="566" font-family="Geist" font-weight="700" font-size="29" fill="#FFFFFF">Histórias da Bíblia, explicadas do jeito que estão escritas</text>`;
-// a grade, discreta
-const G = HORAS ? ['Shorts todo dia às 18h', 'História completa ter, qui e sáb às 16h'] : ['Shorts todo dia', 'História completa ter, qui e sáb'];
-s += `<text x="${X0 + 4}" y="632" font-family="Geist" font-weight="700" font-size="24" fill="${CLARO}">${esc(G[0])}  ·  ${esc(G[1])}</text>`;
+// a grade: duas colunas com rótulo pequeno e valor grande, separadas por um fio
+const G = [['SHORTS', 'Todo dia', '18h'], ['HISTÓRIA COMPLETA', 'Ter · Qui · Sáb', '16h']];
+let gx = X0 + 4;
+G.forEach(([rot, dias, hora], i) => {
+  const val = HORAS ? `${dias}, ${hora}` : dias;
+  s += `<text x="${f1(gx)}" y="588" font-family="Geist" font-weight="800" font-size="17" fill="${CLARO}" letter-spacing="3">${esc(rot)}</text>`;
+  s += `<text x="${f1(gx)}" y="632" font-family="Geist" font-weight="800" font-size="36" fill="#FFFFFF" letter-spacing="-0.5">${esc(val)}</text>`;
+  const w = Math.max(measure(rot, '800 17px Geist') + 3 * rot.length, measure(val, '800 36px Geist'));
+  if (i === 0) s += `<rect x="${f1(gx + w + 34)}" y="566" width="2" height="72" fill="#FFFFFF" fill-opacity="0.35"/>`;
+  gx += w + 70;
+});
 
 // APOIO: selo oficial da Google Play, grande, à direita (inteiro e sem alteração)
-const BH = 96, BW = BH * 646 / 250, BX = 1530 - BW, BY = 452;
+const BH = 96, BW = BH * 646 / 250, BX = 1530 - BW, BY = 470;
 s += `<image href="../../assets/google-play-badge.png" x="${f1(BX)}" y="${BY}" width="${f1(BW)}" height="${BH}" filter="url(#sombra)"/>`;
 s += `<text x="${f1(BX + BW / 2)}" y="${BY + BH + 40}" text-anchor="middle" font-family="Geist" font-weight="800" font-size="21" fill="#FFFFFF" letter-spacing="2">BAIXE O APP</text>`;
 
