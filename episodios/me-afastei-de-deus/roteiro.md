@@ -47,17 +47,17 @@
 Tempos estimados pelo número de caracteres (14 por segundo). O texto para a voz é o `narracao.txt`.
 ### Gancho: me afastei de Deus (fase 1) (0:00)
 
-Me afastei de Deus. E acho que posso ter perdido a salvação. Se você já pensou isso, Jesus contou uma história pra você. Ela responde as cinco frases que deixam a gente do lado de fora, sem coragem de voltar. A quinta é essa, a da salvação. E a resposta dela tá numa frase que o pai da história repete duas vezes.
+Me afastei de Deus. E acho que posso ter perdido a salvação. Se você já pensou isso, Jesus contou uma história pra você. Ela responde as cinco frases que deixam a gente sem coragem de voltar pra Jesus. A última é a principal delas. E a resposta dela tá numa frase que o personagem da história repete duas vezes, e quase ninguém percebe.
 
-### Quem estava ouvindo, e uma parábola só (fase 2) (0:22)
+### Quem estava ouvindo, e uma parábola só (fase 2) (0:24)
 
-Primeiro, olha quem tava ouvindo Jesus naquele dia. Cobradores de impostos e gente que a cidade chamava de pecadora. Todos chegando perto pra ouvir. E, do lado, os religiosos reclamando: "Este homem recebe pecadores e come com eles". Foi pra esse grupo misturado que Jesus contou a história. E tem um detalhe que quase ninguém repara. O texto diz: "Jesus lhes contou esta parábola". Uma só. Mas ela tem três partes. Uma ovelha, uma moeda e um filho. E os números vão diminuindo. Uma ovelha de cem. Uma moeda de dez. Um filho de dois. Quanto menor a conta, mais dói perder.
+Primeiro, olha quem tava ouvindo Jesus naquele dia. Cobradores de impostos e gente que a cidade chamava de pecadora. Todos chegando perto pra ouvir. E, do lado, os religiosos reclamando: "Este homem recebe pecadores e come com eles". Foi pra esse grupo misturado que Jesus contou a história. E olha um detalhe no texto. Ele diz: "Jesus lhes contou esta parábola". Uma só. Mas ela tem três partes. Uma ovelha, uma moeda e um filho. E os números vão diminuindo. Uma ovelha de cem. Uma moeda de dez. Um filho de dois. Quanto menor a conta, mais dói perder.
 
 ### A ovelha (escalada) (1:03)
 
 A primeira parte é a ovelha. Um homem tem cem ovelhas e perde uma. Jesus pergunta quem não deixaria as noventa e nove no campo pra ir atrás da perdida, até encontrar. Até encontrar. Não é até cansar. Não é até escurecer. E, quando encontra, ele não briga com a ovelha. Põe nos ombros, alegre, e leva pra casa. Chega e chama os amigos e os vizinhos: "Alegrem-se comigo, pois encontrei minha ovelha perdida". E olha quem faz todo o esforço nessa parte. A ovelha não acha o caminho de volta. Quem procura é o dono.
 
-### A moeda (escalada) (1:39)
+### A moeda (escalada) (1:40)
 
 A segunda parte é a moeda. Uma mulher tem dez moedas de prata e perde uma. Ela acende uma lamparina, varre a casa inteira e procura com atenção, até encontrar. Uma moeda não volta sozinha. Não sabe nem que tá perdida. E, de novo, quando encontra, chama as amigas e as vizinhas: "Alegrem-se comigo, pois encontrei minha moeda perdida". E Jesus explica: "há alegria na presença dos anjos de Deus por um pecador que se arrepende". Duas partes, e nas duas quem procura é quem perdeu. A terceira vai mostrar o que acontece quando quem se perdeu resolve voltar.
 
@@ -65,7 +65,7 @@ A segunda parte é a moeda. Uma mulher tem dez moedas de prata e perde uma. Ela 
 
 Um homem tinha dois filhos. O mais novo chegou no pai e disse: "Pai, quero a minha parte da herança". O pai dividiu os bens. E, pouco tempo depois, o filho juntou tudo e foi pra uma região distante. Lá, gastou tudo vivendo de qualquer jeito. Quando o dinheiro acabou, veio uma fome grande naquela região. Ele arrumou serviço com um homem de lá, que mandou ele cuidar de porcos. E ele tinha vontade de comer a comida que os porcos comiam. Mas ninguém dava nada pra ele. Ninguém dava nada. Daqui a pouco, alguém vai dar tudo. Foi aí, no meio dos porcos, que começaram as cinco frases.
 
-### 1ª frase: tenho vergonha de voltar (escalada) (3:00)
+### 1ª frase: tenho vergonha de voltar (escalada) (3:01)
 
 A primeira frase é: tenho vergonha de voltar. Pensa em alguém parado na porta de uma igreja, com a mão na maçaneta, sem coragem de entrar. A vergonha pesa mais que a saudade. O filho sentiu isso. A Bíblia diz que ele caiu em si. E começou a ensaiar o que ia falar: "Pai, pequei contra o céu e contra ti. Não sou mais digno de ser chamado teu filho". Ele preparou o discurso antes de sair. A vergonha tava toda ali, palavra por palavra. Agora olha a ordem do que acontece quando ele chega. "Estando ainda longe, seu pai o viu e, cheio de compaixão, correu para seu filho, e o abraçou e beijou". Só depois disso o filho abre a boca. O abraço veio antes do discurso. Ou seja: você não precisa vencer a vergonha pra voltar. O pai chega antes dela.
 
@@ -81,19 +81,19 @@ A terceira frase é: quero me corrigir antes de voltar. Essa é muito comum. Pri
 
 A quarta frase é: o que o pessoal da igreja vai dizer? Às vezes o medo não é de Deus. É dos olhares. É de quem vai cochichar quando você sentar no banco de novo. A história de Jesus também tem esse personagem. O filho mais velho. Ele tava no campo. Quando chegou perto de casa, ouviu música e dança. Perguntou o que era. E ficou sabendo que o irmão tinha voltado e que o pai tinha feito festa. O mais velho ficou com raiva e não quis entrar. E aí o pai sai de casa pela segunda vez. Saiu correndo pro mais novo. Agora sai pra insistir com o mais velho. O mais velho reclama: "todos esses anos tenho trabalhado como um escravo ao teu serviço e nunca desobedeci às tuas ordens". Olha o jeito que ele se vê: como escravo. Parecido com o lugar que o mais novo ia pedir, o de empregado. Os dois filhos achavam que o amor do pai se ganhava trabalhando. E ele continua: "esse seu filho". Nem chama o outro de irmão. E o pai responde: "Meu filho, você está sempre comigo, e tudo o que tenho é seu". No começo da história, o texto diz que o pai repartiu os bens entre eles. O mais velho também já tinha recebido a parte dele. E o pai completa: "este seu irmão estava morto e voltou à vida". E quem tava ouvindo essa história? Os religiosos que reclamavam que Jesus recebia pecadores. O filho mais velho é o retrato deles. Na parte da ovelha, Jesus já tinha dito que há mais alegria no céu por um pecador que se arrepende do que por noventa e nove justos que não precisam se arrepender. E sabe como a história termina? Não termina. A Bíblia não conta se o mais velho entrou na festa. O olhar torto existe. Mas, na história de Jesus, quem ficou do lado de fora foi quem olhou torto. Não quem voltou.
 
-### 5ª frase: acho que perdi a salvação (recompensa) (8:03)
+### 5ª frase: acho que perdi a salvação (recompensa) (8:04)
 
-E a quinta frase. A mais pesada: acho que perdi a salvação. Essa é uma pergunta séria, e as igrejas explicam isso de jeitos diferentes. Essa história não é um tratado sobre o assunto. Mas ela mostra uma coisa que vale pra quem tá com esse medo. O filho tinha certeza de que tinha perdido o lugar de filho. Ele disse com todas as letras: "Não sou mais digno de ser chamado teu filho". Ele achava que o título tinha acabado. Agora escuta como o pai fala dele, logo em seguida: "Pois este meu filho estava morto e voltou à vida; estava perdido e foi achado". Meu filho. O filho disse que não era mais. O pai nem discutiu. Só continuou chamando de filho. E ele chama os dois assim. Ao que voltou da região distante e ao que não quis entrar na festa. Pros dois, a palavra é a mesma: meu filho. E o pai repete a frase. Quando fala com os servos e quando fala com o mais velho: estava morto e voltou à vida, estava perdido e foi achado. Perdido não é o mesmo que descartado. Perdido é o que alguém ainda procura. A ovelha tava perdida, e o dono foi atrás. A moeda tava perdida, e a dona varreu a casa. E a porta dessa história ficou aberta.
+E a quinta e última frase. A principal: acho que perdi a salvação. Essa é uma pergunta séria, e as igrejas explicam isso de jeitos diferentes. Essa história não é um tratado sobre o assunto. Mas ela mostra uma coisa que vale pra quem tá com esse medo. O filho tinha certeza de que tinha perdido o lugar de filho. Ele disse com todas as letras: "Não sou mais digno de ser chamado teu filho". Ele achava que o título tinha acabado. Agora escuta como o pai fala dele, logo em seguida: "Pois este meu filho estava morto e voltou à vida; estava perdido e foi achado". Meu filho. O filho disse que não era mais. O pai nem discutiu. Só continuou chamando de filho. E ele chama os dois assim. Ao que voltou da região distante e ao que não quis entrar na festa. Pros dois, a palavra é a mesma: meu filho. E o pai repete a frase. Quando fala com os servos e quando fala com o mais velho: estava morto e voltou à vida, estava perdido e foi achado. Perdido não é o mesmo que descartado. Perdido é o que alguém ainda procura. A ovelha tava perdida, e o dono foi atrás. A moeda tava perdida, e a dona varreu a casa. E a porta dessa história ficou aberta.
 
-### A festa (recompensa) (9:24)
+### A festa (recompensa) (9:25)
 
 E a reclamação do começo? "Este homem recebe pecadores e come com eles". A história termina com quê? Com uma festa. Com comida. Com o pai chamando todo mundo pra comemorar. Os religiosos acharam que aquilo era um defeito de Jesus. Jesus respondeu contando que é assim que o Pai faz. Nas três partes, alguém perde, alguém procura, e no fim alguém chama os outros: "Alegrem-se comigo". Você não precisa chegar consertado. Não precisa chegar sem vergonha. Não precisa ter todas as respostas. O filho chegou com fome, saído do meio dos porcos, com um discurso pela metade. E o pai correu.
 
-### Fecho: o pedido de envio, como o do vídeo de fora (próximo passo) (10:06)
+### Fecho: o pedido de envio, como o do vídeo de fora (próximo passo) (10:07)
 
 Lembrou de alguém que se afastou? Manda esse vídeo pra essa pessoa. Sem cobrança nenhuma. Só manda. E segue o Prega aí pra ver mais histórias da Bíblia contadas assim.
 
-### Abertura própria do Short (só no curto) (10:18)
+### Abertura própria do Short (só no curto) (10:19)
 
 Um filho gastou a herança e voltou querendo ser empregado. O pai nem deixou ele terminar.
 
@@ -102,8 +102,8 @@ Um filho gastou a herança e voltou querendo ser empregado. O pai nem deixou ele
 Tipo do sorteio: **Regra quebrada**. Abertura nova (~88 caracteres, ~45 créditos): "Um filho gastou a herança e voltou querendo ser empregado. O pai nem deixou ele terminar." (~6,3 s; "gastou a herança" chega em ~2 s). Frases do longo, na ordem: "E o plano dele era voltar como empregado. Ele ia dizer: 'trata-me como um dos teus empregados'." · "Ele não passou em lugar nenhum pra se ajeitar. Saiu do meio dos porcos, levantou e foi." · "E, quando chegou, começou o discurso ensaiado: 'Pai, pequei contra o céu e contra ti. Não sou mais digno de ser chamado teu filho'." · "E parou ali. A parte do empregado, a Bíblia não registra ele dizendo." · "Porque o pai já tava falando com os servos: 'Depressa! Tragam a melhor roupa e vistam nele. Coloquem um anel em seu dedo e calçados em seus pés'." · "O conserto não foi a condição pra entrar. Foi o que aconteceu depois que ele entrou." Estimativa: ~50 s de fala + ~5,7 s de cartão = ~56 s. Cada uma das outras quatro frases rende um Short do mesmo jeito (3 a 5 recortes por longo, Checklist do Short).
 
 ## Laços (abre → paga)
-- Mestre: as 5 frases, com a quinta (a salvação) por último (0:10 → 7:02).
-- "A resposta dela tá numa frase que o pai repete duas vezes" (0:17 → 7:30, Lucas 15:24 e 32).
+- Mestre: as 5 frases, com "a última é a principal delas" (0:13 → 7:02).
+- "A resposta dela tá numa frase que o personagem da história repete duas vezes, e quase ninguém percebe" (0:16 → 7:30, Lucas 15:24 e 32).
 - "Uma parábola só, em três partes" (0:40 → 1:03, 1:39, 2:19).
 - "Quem procura é o dono" (1:30 → 3:50, o pai correndo).
 - "Ninguém dava nada. Daqui a pouco, alguém vai dar tudo." (2:50 → 5:20).
