@@ -13,7 +13,7 @@ svg { position: absolute; inset: 0; }
    1) marca PREGAAI grande, 2) selo da Google Play grande, 3) o que o canal é, 4) a grade.
    O fundo recua por nitidez, brilho e saturação (contrastes do curso): arte levemente desfocada, com pouca cor, a 42%.
    Faixa que todo aparelho mostra (1235×338 de 2048×1152): no viewBox 1920×1080, x 381–1539 e y 377–703.
-   ?guia=1 mostra a faixa; ?horas=1 põe os horários; ?fundo=0 tira a arte. */
+   ?guia=1 mostra a faixa; ?fundo=0 tira a arte. */
 </style>
 </head>
 <body>
@@ -28,49 +28,70 @@ const AZUL = C.b500, NOITE = '#0B2648', CLARO = C.b300;
 const CX = 960; // tudo centrado na faixa segura
 
 let s = DEFS;
-// Padrões dos banners do Peter (Ei Nerd, Peter Aqui, Nerds de Negócios; lidos em 2026-12-02):
-// fundo de cor chapada (nunca cena), 2 a 3 cores de alto contraste, a marca grande na faixa segura,
-// as imagens recortadas em molduras (hexágonos no Ei Nerd) em vez de cena inteira, e a grade em texto
-// simples e pequeno (Nerds de Negócios: "VÍDEOS: segunda, quarta..."), num bloco de cor própria.
-const PAINEL = NOITE;
+// Estilo do Ei Nerd (pedido do Giovanni, 2026-12-02): cor chapada saturada, herói no meio dentro de um
+// hexágono com uma forma de cor atrás, respingos de pincel e riscos em diagonal, marca à esquerda e
+// personagens em hexágonos à direita. A grade no formato do Nerds de Negócios: "VÍDEOS:" e os dias
+// empilhados, num bloco escuro em diagonal; só os longos.
+const CIANO = '#63D2FF';
 s += `<defs>
-  <filter id="sombra" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#04152B" flood-opacity="0.45"/></filter>
+  <filter id="sombra" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#04152B" flood-opacity="0.5"/></filter>
 </defs>`;
-s += `<rect width="1920" height="1080" fill="${AZUL}"/>`;
-// bloco azul-noite em diagonal, à direita (como o preto do Nerds de Negócios)
-s += `<path d="M 1210 0 L 1920 0 L 1920 1080 L 1030 1080 Z" fill="${PAINEL}"/>`;
+s += `<rect width="1920" height="1080" fill="#1C78E0"/>`;
 
-// molduras hexagonais com recortes da arte (só computador e TV: fora da faixa segura)
-const hex = (cx, cy, R) => Array.from({ length: 6 }, (_, i) => { const a = Math.PI / 3 * i; return `${f1(cx + R * Math.cos(a))},${f1(cy + R * Math.sin(a))}`; }).join(' ');
-function vinheta(id, cx, cy, R, sx, sy, k) {
-  // (sx, sy): ponto da arte (1672×941) que fica no centro; k: escala da arte
+// respingo de pincel: faixa comprida com bordas em pontas (como os do Ei Nerd)
+function respingo(x, y, w, h, seed, cor, rot = 0) {
+  const R = rng(seed); const n = 70; let top = [], bot = [];
+  for (let i = 0; i <= n; i++) {
+    const t = i / n, px = x + w * t, env = Math.sin(Math.PI * Math.min(1, t * 1.15)) ** 0.6 * (1 - 0.6 * t);
+    const sp = i % 2 && R() < 0.3 ? 2.6 : 1, sp2 = i % 2 === 0 && R() < 0.25 ? 2.3 : 1;
+    top.push(`${f1(px)},${f1(y - h * env * (0.8 + 0.2 * R()) * sp)}`);
+    bot.unshift(`${f1(px)},${f1(y + h * env * (0.7 + 0.2 * R()) * sp2)}`);
+  }
+  return `<polygon points="${top.concat(bot).join(' ')}" fill="${cor}" transform="rotate(${rot} ${x} ${y})"/>`;
+}
+// risco afinado (cometa)
+const risco = (x1, y1, x2, y2, w, cor) => { const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy), nx = -dy / L * w, ny = dx / L * w;
+  return `<polygon points="${f1(x1 + nx)},${f1(y1 + ny)} ${f1(x2)},${f1(y2)} ${f1(x1 - nx)},${f1(y1 - ny)}" fill="${cor}"/>`; };
+
+// rastros de pincel em ciano: feixes de riscos afinados, apontando para a marca
+const feixe = (x, y, L, w, ang, n, seed) => { const R = rng(seed); let g = '';
+  for (let i = 0; i < n; i++) { const oy = (R() - 0.5) * w * 3.2, l = L * (0.45 + 0.55 * R()), a = (ang + (R() - 0.5) * 3) * Math.PI / 180, ww = w * (0.35 + 0.65 * R());
+    const x1 = x - Math.cos(a) * l * 0.1, y1 = y + oy; g += risco(x1 + Math.cos(a) * l, y1 + Math.sin(a) * l, x1, y1, ww, CIANO); }
+  return g; };
+s += feixe(395, 438, 440, 13, 186, 7, 3) + feixe(360, 652, 520, 16, 176, 9, 8) + feixe(1265, 706, 360, 10, 184, 6, 5);
+s += risco(270, 380, 470, 452, 14, NOITE) + risco(1360, 360, 1540, 330, 8, '#FFFFFF');
+
+// hexágonos (ponta para cima)
+const hex = (cx, cy, R, rot = 30) => Array.from({ length: 6 }, (_, i) => { const a = Math.PI / 180 * (60 * i + rot); return `${f1(cx + R * Math.cos(a))},${f1(cy + R * Math.sin(a))}`; }).join(' ');
+function vinheta(id, cx, cy, R, sx, sy, k, borda = '#FFFFFF') {
   let g = `<clipPath id="${id}"><polygon points="${hex(cx, cy, R)}"/></clipPath>`;
-  g += `<polygon points="${hex(cx + 16, cy + 16, R)}" fill="${CLARO}" opacity="0.9"/>`;
-  g += `<g clip-path="url(#${id})"><image href="arte-fundo.jpg" x="${f1(cx - sx * k)}" y="${f1(cy - sy * k)}" width="${f1(1672 * k)}" height="${f1(941 * k)}"/></g>`;
-  g += `<polygon points="${hex(cx, cy, R)}" fill="none" stroke="#FFFFFF" stroke-width="7"/>`;
+  g += `<g clip-path="url(#${id})"><rect x="${cx - R}" y="${cy - R}" width="${2 * R}" height="${2 * R}" fill="${NOITE}"/>`;
+  if (q.get('fundo') !== '0') g += `<image href="arte-fundo.jpg" x="${f1(cx - sx * k)}" y="${f1(cy - sy * k)}" width="${f1(1672 * k)}" height="${f1(941 * k)}"/>`;
+  g += `</g><polygon points="${hex(cx, cy, R)}" fill="none" stroke="${borda}" stroke-width="8"/>`;
   return `<g filter="url(#sombra)">${g}</g>`;
 }
-if (q.get('fundo') !== '0') {
-  s += vinheta('vA', 190, 540, 165, 270, 560, 0.95);
-  s += vinheta('vB', 1735, 540, 165, 1430, 520, 0.7);
-}
 
-// a marca, o foco: peixe + PREGAAI
-const K = 0.74, FK = 0.4, GAP = 22, X0 = 418, TOPO = 432;
-s += `<g filter="url(#sombra)"><g transform="translate(${X0} ${TOPO - 2}) scale(${FK})">${fishGlyph('#FFFFFF', AZUL)}</g>`;
-s += `<g transform="translate(${X0 + 400 * FK + GAP} ${TOPO}) scale(${K})">${wordmark('#FFFFFF')}</g></g>`;
-// o apoio: selo oficial da Google Play, inteiro e sem alteração
-const BH = 78, BW = BH * 646 / 250;
-s += `<image href="../../assets/google-play-badge.png" x="${X0 + 2}" y="556" width="${f1(BW)}" height="${BH}" filter="url(#sombra)"/>`;
+// herói no meio: os pescadores, com um hexágono azul-noite maior atrás (o vermelho do Ei Nerd)
+const HX = 1085, HY = 545;
+s += `<polygon points="${hex(HX + 16, HY - 6, 226, 18)}" fill="${NOITE}"/>`;
+s += vinheta('vH', HX, HY, 195, 250, 560, 0.95, CIANO);
+// à direita (computador e TV): a cruz e as ovelhas em hexágonos menores
+s += vinheta('vC', 1700, 470, 118, 1500, 470, 0.62);
+s += vinheta('vO', 1840, 640, 82, 1540, 740, 0.62);
 
-// a grade, em texto simples no bloco azul-noite
-const GX = 1215;
-const G = [['SHORTS', 'todo dia' + (HORAS ? ', 18h' : '')], ['HISTÓRIA COMPLETA', 'ter, qui e sáb' + (HORAS ? ', 16h' : '')]];
-s += `<text x="${GX}" y="452" font-family="Geist" font-weight="800" font-size="27" fill="#FFFFFF" letter-spacing="2">VÍDEOS:</text>`;
-G.forEach(([rot, val], i) => {
-  const y = 506 + i * 82;
-  s += `<text x="${GX}" y="${y}" font-family="Geist" font-weight="800" font-size="17" fill="${CLARO}" letter-spacing="2.5">${esc(rot)}</text>`;
-  s += `<text x="${GX}" y="${y + 36}" font-family="Geist" font-weight="700" font-size="32" fill="#FFFFFF">${esc(val)}</text>`;
+// a marca à esquerda
+const K = 0.5, FK = 0.3, GAP = 16, X0 = 410, TOPO = 470;
+s += `<g filter="url(#sombra)"><g transform="translate(${X0} ${TOPO - 2}) scale(${FK})">${fishGlyph('#FFFFFF', '#1C78E0')}</g>`;
+s += `<g transform="translate(${f1(X0 + 400 * FK + GAP)} ${TOPO}) scale(${K})">${wordmark('#FFFFFF')}</g></g>`;
+const BH = 64, BW = BH * 646 / 250;
+s += `<image href="../../assets/google-play-badge.png" x="${X0 + 2}" y="555" width="${f1(BW)}" height="${BH}" filter="url(#sombra)"/>`;
+
+// a grade (só os longos), no bloco escuro em diagonal
+s += `<path d="M 1335 395 L 1536 395 L 1536 690 L 1275 690 Z" fill="#0A0F1A" filter="url(#sombra)"/>`;
+const GX = 1325;
+s += `<text x="${GX}" y="470" font-family="Geist" font-weight="800" font-size="34" fill="#FFFFFF">VÍDEOS:</text>`;
+['TERÇA', 'QUINTA', 'SÁBADO'].forEach((d, i) => {
+  s += `<text x="${GX + 4}" y="${514 + i * 38}" font-family="Geist" font-weight="700" font-size="27" fill="#FFFFFF" letter-spacing="1">${d}</text>`;
 });
 
 if (q.get('guia')) s += `<rect x="381" y="377" width="1158" height="326" fill="none" stroke="#f0f" stroke-width="4" stroke-dasharray="16 10"/>`;
