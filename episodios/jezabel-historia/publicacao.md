@@ -228,7 +228,7 @@ Google Play e o logotipo do Google Play são marcas da Google LLC.
 📱 O aplicativo PregaAI monta um plano de leitura da Bíblia feito pra você. Na Google Play: procure PregaAI. No iPhone: app.pregaai.com
 ```
 
-**TikTok e Instagram:** o mesmo vídeo, com a capa `curto-03-capa.jpg` (a arte do longo com "JEZABEL E A VINHA"), o mesmo texto da descrição e, no TikTok, o comentário do app como resposta ao primeiro comentário.
+**TikTok e Instagram:** o mesmo vídeo, com a capa `curto-03-capa.jpg` (arte própria: Jezabel selando a carta, com "O SELO DE JEZABEL"), o mesmo texto da descrição e, no TikTok, o comentário do app como resposta ao primeiro comentário.
 
 ## TikTok
 
