@@ -191,6 +191,45 @@ elias e jezabel, profeta elias, elias no deserto, elias monte carmelo, elias ped
 📱 O PregaAI monta um plano de leitura da Bíblia feito pra você. Na Google Play: procure PregaAI. No iPhone: app.pregaai.com
 ```
 
+#### Curto 3 (a vinha de Nabote): `youtube/curto-03.mp4`
+
+Recorte vertical do longo (~59 s com o cartão final), aprovado pelo Giovanni em 2026-12-01: gancho novo ("Essa rainha foi comida por cães por causa de uma plantação de uvas."), a vinha, a carta com o selo, Nabote apedrejado, a sentença dos cães e "Deus viu"; no fim, a chamada do app com a tela final (frase nova, no texto dele). Sem a ponte falada para o longo: quem leva ao longo é o "vídeo relacionado".
+
+**Quando postar:** 2026-12-02, 18:00 (grade do YouTube desde 2026-12-01: 1 Short por dia às 18h).
+
+**Título**
+```
+JEZABEL FOI COMIDA POR CÃES POR CAUSA DE UMA VINHA
+```
+
+**Descrição**
+```
+Essa rainha foi comida por cães por causa de uma plantação de uvas.
+
+Histórias bíblicas em menos de 1 minuto: o rei Acabe queria a vinha de Nabote, e Nabote disse não. Jezabel escreveu cartas em nome do rei, com o selo dele, e mandou acusar Nabote. Ele foi apedrejado sem ter feito nada.
+
+Ela não jogou uma pedra. Bastou o selo. E Elias anunciou o que os cães iam fazer com ela.
+
+📖 Base bíblica: 1 Reis 21; 2 Reis 9:30-37
+
+Já fizeram uma injustiça com você que parecia que ninguém viu? 👇
+
+#históriasbíblicas #shorts #fé #bíblia #jezabel
+
+Google Play e o logotipo do Google Play são marcas da Google LLC.
+```
+
+**Configurações:** "Vídeo relacionado": o longo "O PECADO QUE DESTRUIU JEZABEL". Capa: no app, o quadro de ~0:01 (Jezabel na janela). Categoria Educação; "Conteúdo para crianças": Não; "Conteúdo alterado ou sintético": Sim (voz sintética). Não acrescente música do app: o vídeo já tem trilha e efeitos.
+
+**Comentário fixado**
+```
+📺 A história completa de Jezabel está no vídeo relacionado, aqui em cima.
+
+📱 O aplicativo PregaAI monta um plano de leitura da Bíblia feito pra você. Na Google Play: procure PregaAI. No iPhone: app.pregaai.com
+```
+
+**TikTok e Instagram:** o mesmo vídeo, com a capa `curto-03-capa.jpg` (a arte do longo com "JEZABEL E A VINHA"), o mesmo texto da descrição e, no TikTok, o comentário do app como resposta ao primeiro comentário.
+
 ## TikTok
 
 **Quando postar**
