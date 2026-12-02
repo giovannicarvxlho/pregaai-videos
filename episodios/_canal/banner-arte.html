@@ -27,13 +27,14 @@ let s = DEFS;
 s += `<defs><filter id="sombra" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#04152B" flood-opacity="0.45"/></filter></defs>`;
 s += `<image href="arte-banner.jpg" width="1920" height="1080" preserveAspectRatio="none"/>`;
 
-// marca empilhada no espaço livre da esquerda (na faixa segura, x 381 até o hexágono, ~850): peixe, PREGAAI e o selo
-const CX = 612;
-const FK = 0.42, fw = 400 * FK, K = 0.58, ww = 651 * K;
-s += `<g filter="url(#sombra)"><g transform="translate(${f1(CX - fw / 2)} 402) scale(${FK})">${fishGlyph('#FFFFFF', FUNDO)}</g>`;
-s += `<g transform="translate(${f1(CX - ww / 2)} 504) scale(${K})">${wordmark('#FFFFFF')}</g></g>`;
+// marca na horizontal (peixe à esquerda de PREGAAI, pedido do Giovanni) no espaço livre da esquerda
+// (na faixa segura, x 381 até o hexágono, ~850), com o selo da Google Play centrado embaixo
+const CX = 620;
+const FK = 0.27, fw = 400 * FK, GAP = 14, K = 0.45, ww = 651 * K, LW = fw + GAP + ww, LX = CX - LW / 2, LY = 470;
+s += `<g filter="url(#sombra)"><g transform="translate(${f1(LX)} ${LY - 3}) scale(${FK})">${fishGlyph('#FFFFFF', FUNDO)}</g>`;
+s += `<g transform="translate(${f1(LX + fw + GAP)} ${LY}) scale(${K})">${wordmark('#FFFFFF')}</g></g>`;
 const BH = 64, BW = BH * 646 / 250;
-s += `<image href="../../assets/google-play-badge.png" x="${f1(CX - BW / 2)}" y="590" width="${f1(BW)}" height="${BH}" filter="url(#sombra)"/>`;
+s += `<image href="../../assets/google-play-badge.png" x="${f1(CX - BW / 2)}" y="552" width="${f1(BW)}" height="${BH}" filter="url(#sombra)"/>`;
 
 // a grade centrada no quadro azul-noite da arte (miolo medido: x 1259–1603, y 466–661)
 const GCX = 1418; // um pouco à esquerda do centro (1431) para ter margem no corte do celular (x 1539)
