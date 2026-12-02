@@ -339,12 +339,12 @@ const BLOCO_4 = (() => {
       [tA, (x, y, k) => G(x, y, k, `<ellipse cx="0" cy="0" rx="40" ry="44" fill="none" stroke="${OL}" stroke-width="22"/><ellipse cx="0" cy="0" rx="40" ry="44" fill="none" stroke="url(#jzGold)" stroke-width="13"/>`)],
       [tS, (x, y, k) => G(x, y, k, `<ellipse cx="-30" cy="10" rx="30" ry="56" fill="#8A5A33" ${stk(5)}/><ellipse cx="34" cy="0" rx="30" ry="56" fill="#8A5A33" ${stk(5)}/>`)],
       [tF, (x, y, k) => G(x, y, k, `<circle cx="0" cy="0" r="56" fill="url(#jzGold)" ${stk(5)}/><path d="M -20 -20 l 0 40 m 20 -50 l 0 50 m 20 -40 l 0 40" ${stk(8)}/>`)]];
-    let R = campo4(t, 'tarde', { seed: 31 }) + veu(0.2, '#2A1830') + casaPai(1300, 660, 0.6, t, { luz: 1, porta: 1 }) + notas(1300, 380, t, 1, 4);
-    R += fig({ x: 900, y: 900, s: 0.95, c: FF, t, bob: resp(t, 1), face: { look: [0.3, -0.2], curve: 0.3, brow: [[-0.1, 0.6], [-0.1, 0.6]], blink: piscar(t, 4) } }).tudo;
-    R += fig({ x: 640, y: 900, s: 0.98, c: PAI, t, bob: resp(t, 3), face: { look: [0.6, 0], curve: 0.5, blink: piscar(t, 1) }, armR: { to: [210, -310], hand: 'open', front: true } }).tudo;
-    icones.forEach(([tt, f], i) => { const k = pop(tt); if (k > 0.01) R += OP(clamp(k * 1.5), f(560 + i * 230, 200, k)); });
+    let R = campo4(t, 'tarde', { seed: 31 }) + veu(0.2, '#2A1830') + casaPai(1450, 660, 0.6, t, { luz: 1, porta: 1 }) + notas(1450, 380, t, 1, 4);
+    R += fig({ x: 1200, y: 900, s: 0.95, c: FF, t, bob: resp(t, 1), face: { look: [0.3, -0.2], curve: 0.3, brow: [[-0.1, 0.6], [-0.1, 0.6]], blink: piscar(t, 4) } }).tudo;
+    R += fig({ x: 980, y: 900, s: 0.98, c: PAI, t, bob: resp(t, 3), face: { look: [0.6, 0], curve: 0.5, blink: piscar(t, 1) }, armR: { to: [200, -250], hand: 'open', front: true } }).tudo;
+    icones.forEach(([tt, f], i) => { const k = pop(tt); if (k > 0.01) R += OP(clamp(k * 1.5), f(780 + i * 190, 190, k * 0.85)); });
     const id = 'b4d' + (UID++), xd = lerp(1920, 960, div);
-    const s = V(L, 900, 540, 1.05) + `<clipPath id="${id}"><rect x="${f1(xd)}" y="0" width="1920" height="1080"/></clipPath><g clip-path="url(#${id})">${V(R, 960, 540, 1.0)}</g>` +
+    const s = V(L, 900, 540, 1.05) + `<clipPath id="${id}"><rect x="${f1(xd)}" y="0" width="1920" height="1080"/></clipPath><g clip-path="url(#${id})">${V(R, 600, 540, 1.0)}</g>` +
       (div > 0.01 ? `<line x1="${f1(xd)}" y1="0" x2="${f1(xd)}" y2="1080" stroke="#FFF6E8" stroke-width="10"/>` : '');
     return out(s, { vig: 1 });
   }

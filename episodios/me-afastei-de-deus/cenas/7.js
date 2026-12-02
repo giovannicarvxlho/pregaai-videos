@@ -172,7 +172,7 @@ const BLOCO_7 = (() => {
   // ================================================================ 73. os dois filhos com o pai no meio
   function scDois(t) {
     const T0 = at(73), tRe = wt(73, 'região') - 0.2, tFe = wt(73, 'entrar') - 0.2, tMf = sub(73, 4)[0] - 0.1;
-    let s = frenteCasa(t, { ceu: 'tarde', portaX: 960 });
+    let s = frenteCasa(t, { ceu: 'tarde', portaX: 1780 });
     const P = { x: 960, y: 1000, s: 1.08 }, A = { x: 560, y: 1010, s: 1.0 }, B = { x: 1360, y: 1010, s: 1.04 };
     const olha = t < tRe ? 0 : t < tFe ? -1 : t < tMf ? 1 : 0, maos = E.inOut(prog(t, tMf, tMf + 0.4));
     const oA = local(P, A.x + 84 * A.s, A.y - 292 * A.s + 10), oB = local(P, B.x - 84 * B.s, B.y - 292 * B.s + 10);
@@ -226,7 +226,7 @@ const BLOCO_7 = (() => {
     const lx = lerp(200, 1180, E.inOut(prog(t, T0, tPr + 0.3))) + Math.sin(t * 2.3) * 30, ly = 760;
     s += brilho(lx, ly, 460, 0.75);
     s += candeia(lx - 100, ly - 40, 1.1, t, 1);
-    s += moeda(1260, 960, 1.6, 0.6 * ac) + brilhoEstrela(1300, 920, 0.8, ac * (0.6 + 0.4 * Math.sin(t * 6)));
+    s += moeda(1260, 850, 1.6, 0.6 * ac) + brilhoEstrela(1300, 810, 0.8, ac * (0.6 + 0.4 * Math.sin(t * 6)));
     return out(ctr(s, 900, 600, 1.05), { vig: 1.5 });
   }
 
@@ -245,7 +245,7 @@ const BLOCO_7 = (() => {
     // as dez moedas na mesa (uma rola e cai)
     for (let i = 0; i < 10; i++) {
       const x = 420 + i * 44, y = 676;
-      if (i === 9 && cai > 0) { const xx = x + 160 * cai, yy = y + 260 * Math.min(1, cai * 1.4) * cai; if (cai < 1) s += moeda(xx, yy, 0.8); continue; }
+      if (i === 9 && cai > 0) { const xx = x + 160 * cai, yy = y + 200 * Math.min(1, cai * 1.4) * cai; if (cai < 1) s += moeda(xx, yy, 0.8); continue; }
       s += moeda(x, y, 0.8, 0);
     }
     s += candeia(840, 690, 1.0, t, luz);
@@ -257,7 +257,7 @@ const BLOCO_7 = (() => {
       face: { blink: piscar(t, 80), look: [0.3 * sw, lerp(0.2, 0.9, procura * (1 - achou)) - 0.6 * achou], curve: lerp(-0.1, 0.6, achou), brow: [[-0.4 * (1 - achou), 0.4], [-0.4 * (1 - achou), 0.4]], eyes: achou > 0.6 ? 'feliz' : null },
       armR: achou > 0.05 ? { to: L2([110, -150], [120, -420], achou), hand: 'mitt', prop: (x, y) => moeda(x, y - 30, 1.3, 0.6) + brilhoEstrela(x + 30, y - 60, 0.7, 0.8) } : varre ? { to: [70, -120], prop: vas, front: true } : null,
       armL: varre && achou < 0.05 ? { to: [-30, -150], front: true } : null }).tudo;
-    if (cai >= 1 && achou < 0.1) s += moeda(1420, 1010, 0.8, 0.2 * procura) + (procura > 0.5 ? brilhoEstrela(1440, 990, 0.5, 0.6 + 0.4 * Math.sin(t * 8)) : '');
+    if (cai >= 1 && achou < 0.1) s += moeda(1300, 880, 0.8, 0.2 * procura) + (procura > 0.5 ? brilhoEstrela(1320, 860, 0.5, 0.6 + 0.4 * Math.sin(t * 8)) : '');
     if (varre && achou < 0.3) { const r = rng(Math.floor(t * 10)); for (let i = 0; i < 6; i++) s += `<circle cx="${f1(mx + 140 + r() * 120)}" cy="${f1(1000 - r() * 60)}" r="${f1(6 + r() * 10)}" fill="#C8A87C" opacity="${r3(0.5 * r())}"/>`; }
     return out(ctr(s, lerp(860, 1100, prog(t, tVa, tEn)), 600, 1.05), { vig: 1.2 - 0.15 * luz });
   }
@@ -266,7 +266,7 @@ const BLOCO_7 = (() => {
   function scAlegria(t) {
     const T0 = at(78), tQ = wt(78, 'há'), luz = E.inOut(prog(t, tQ, tQ + 1.2));
     let s = ceu('dia', t) + raiosAlto(t, 960, luz) + hills(560, 40, 0.003, 91, '#D8C49C', 0, -700, 2620) + rect(-700, 740, 3320, 900, '#CDB38E');
-    s += fig({ x: 960, y: 1000, s: 1.1, c: JESUS, t, face: { blink: piscar(t, 90), look: [0.2, -0.1], curve: 0.55, open: falaEntre(t, tQ, fim(78)) }, armL: { to: [-200, -300], hand: 'open' }, armR: { to: [200, -300], hand: 'open' } }).tudo;
+    s += fig({ x: 960, y: 1000, s: 1.1, c: JESUS, t, face: { blink: piscar(t, 90), look: [0.2, -0.1], curve: 0.35, open: falaEntre(t, tQ, fim(78)) * 0.7 }, armL: { to: [-200, -300], hand: 'open' }, armR: { to: [200, -300], hand: 'open' } }).tudo;
     const r = rng(7);
     for (let i = 0; i < 26; i++) { const x = 200 + r() * 1520, y = 900 - ((t * 60 + r() * 900) % 900); s += `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(2 + r() * 4)}" fill="#FFF4DA" opacity="${r3(0.6 * luz)}"/>`; }
     return out(ctr(s, 960, 560, 1.04 + 0.05 * prog(t, T0, at(79))), { vig: 0.9 });
@@ -277,8 +277,8 @@ const BLOCO_7 = (() => {
     let s = ceu('tarde', t, { solX: 1600 }) + hills(600, 60, 0.003, 141, '#B4A06E', 0, -700, 2620) + rect(-700, 700, 3320, 900, '#9AA06A');
     const x = lerp(500, 1000, prog(t, at(79), sub(79, 2)[0]));
     const pastor = fig({ x, y: 990, s: 1.05, c: PASTOR, t, walk: t * 7, face: { blink: piscar(t, 100), look: [0.5, 0], curve: 0.6, eyes: 'feliz' },
-      armL: { to: [-70, -470], front: true }, armR: { to: [70, -470], front: true } });
-    s += pastor.sombra + pastor.tras + pastor.pes + pastor.corpo + pastor.ombros + sheep(x - 10, 990 - 470 * 1.05 + 20, 1.6, t) + pastor.cabeca + pastor.bracoL + pastor.bracoR;
+      armL: { to: [-150, -330], front: true }, armR: { to: [150, -330], front: true } });
+    s += pastor.sombra + pastor.tras + pastor.pes + pastor.corpo + pastor.ombros + sheep(x - 50, 990 - 300 * 1.05 + 70, 3.0, t) + pastor.cabeca + pastor.bracoL + pastor.bracoR;
     return out(ctr(s, x + 80, 560, 1.08), { vig: 1 });
   }
   function scMoedaAchada(t) {
