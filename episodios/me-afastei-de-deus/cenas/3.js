@@ -61,7 +61,7 @@ const BLOCO_3 = (() => {
     const sc = o.s, P = fig({ x: o.x, y: o.y, s: sc, c: PASTOR, t, walk: o.walk, lean: o.lean || 0, flip: o.flip,
       face: { eyes: 'feliz', curve: 0.8, open: o.ri || 0.3, mw: 28, brow: [[-0.3, 0.7], [-0.3, 0.7]] },
       armL: { to: [-150, -380], hand: 'open' }, armR: { to: [150, -380], hand: 'open' } });
-    const ov = sheep(o.x + (o.flip ? 70 : -70) * sc, o.y - 300 * sc + (P ? 0 : 0) - (o.walk != null ? Math.abs(Math.sin(o.walk)) * 13 * sc : 0), 1.7 * sc, t, o.flip ? -1 : 1);
+    const ov = sheep(o.x - (o.flip ? -40 : 40) * sc, o.y - 300 * sc - (o.walk != null ? Math.abs(Math.sin(o.walk)) * 13 * sc : 0), 2.3 * sc, t, o.flip ? -1 : 1);
     return P.sombra + P.tras + P.pes + P.corpo + ov + P.cabeca + P.bracoL + P.bracoR;
   }
   // pasto com pedras e espinheiros
@@ -106,7 +106,7 @@ const BLOCO_3 = (() => {
     let s = gradV([[0, '#1A1830'], [1, '#4A3448']]) + rect(-900, 560, 3800, 1000, '#2A2632') + `<line x1="-900" y1="560" x2="2900" y2="560" ${stk(5)}/>`;
     const x = lerp(1300, 4200, k);
     s += `<path d="M 300 760 L ${f1(x)} 760" stroke="#E8E2D6" stroke-width="14" stroke-dasharray="60 40" stroke-linecap="round"/>`;
-    s += pessoa(t, { x: 260, y: 900, s: 0.72, olha: [1, 0], curve: -0.4 }).tudo;
+    s += pessoa(t, { x: 560, y: 900, s: 0.72, olha: [1, 0], curve: -0.4 }).tudo;
     return O(V(s, lerp(960, 1500, k), 600, lerp(1.0, 0.92, k)), { vig: 1.4 });
   }
   // (c) "faz tempo demais": as folhas do calendário caindo
@@ -157,7 +157,7 @@ const BLOCO_3 = (() => {
     let s = estrada(t);
     s += OP(aparece, fig({ x: 960, y: 800, s: 0.08, c: FILHO_TRAPO, t, walk: t * 6, noShadow: true }).tudo);
     // o pai de costas, em silhueta contra o céu, no primeiro plano
-    s += SIL(fig({ x: 520, y: 1320, s: 1.5, c: PAI, t, tilt: 2, face: { look: [0.4, 0] }, armR: { to: [60, -150] } }).tudo);
+    s += SIL(fig({ x: 360, y: 1230, s: 1.15, c: PAI, t, tilt: 4, face: { look: [0.6, 0] }, armR: { to: [-30, -440], hand: 'open' } }).tudo);
     return O(V(s, lerp(780, 900, prog(t, t0, T.olha)), 640, lerp(1.0, 1.12, prog(t, t0, T.olha))), { vig: 1.2 });
   }
   // (b) os olhos do pai: firmes na estrada; no "primeiro", se abrem
