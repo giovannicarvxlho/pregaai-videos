@@ -550,3 +550,11 @@ function capaCurto1() {
   const k = 1920 / 1536, x0 = -595 * k;
   return `<image href="miniatura-arte.jpg" x="${f1(x0)}" y="0" width="${f1(2752 * k)}" height="1920" preserveAspectRatio="none"/>`;
 }
+
+function capaCurto3() {
+  // curto 3 (a vinha de Nabote): a mesma arte do curto 1, com o nome da história no terço de cima (regra das capas de
+  // TikTok e Reel: a grade não mostra título), na faixa da parede entre a janela e o crânio, para não cobrir o rosto
+  const k = 1920 / 1536, x0 = -595 * k;
+  return `<image href="miniatura-arte.jpg" x="${f1(x0)}" y="0" width="${f1(2752 * k)}" height="1920" preserveAspectRatio="none"/>` +
+    capaTexto([{ t: 'JEZABEL', w: 900 }, { t: 'E A VINHA', w: 900, fill: 'ouro' }], { x: 540, y: 1060, anchor: 'middle', gap: 0.08 });
+}

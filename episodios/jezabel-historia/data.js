@@ -134,6 +134,8 @@ const SEGS = [
   [640.00, 646.72, 'E, se hoje você tá | no seu limite, deixei | no link do perfil | um plano bíblico | de sete dias para você.', [[640.00, 641.36], [641.44, 642.96], [643.04, 643.92], [644.00, 644.88], [644.96, 646.72]], [640.00, 640.48, 640.64, 641.00, 641.28, 641.44, 641.56, 641.80, 642.72, 643.04, 643.24, 643.40, 643.52, 644.00, 644.20, 644.56, 644.96, 645.32, 645.60, 646.00, 646.16]],
   [660.00, 662.96, '"Já tive o bastante, | Senhor. Tira a minha vida."', [[660.00, 661.15], [661.23, 662.96]], [660.00, 660.15, 660.46, 660.54, 661.23, 661.88, 662.10, 662.15, 662.38]],
   [663.23, 666.85, 'Quem disse isso foi Elias, | logo depois do fogo do céu.', [[663.23, 664.92], [665.00, 666.85]], [663.23, 663.46, 663.77, 664.00, 664.23, 665.00, 665.31, 665.73, 665.92, 666.19, 666.38]],
+  [680.00, 684.08, 'Essa rainha foi comida | por cães por causa | de uma plantação de uvas.', [[680.00, 681.28], [681.36, 682.48], [682.52, 684.08]], [680.00, 680.28, 680.84, 681.04, 681.36, 681.64, 682.08, 682.28, 682.52, 682.60, 682.80, 683.44, 683.60]],
+  [684.56, 691.52, 'E, se você quer estudar | a Bíblia com um plano | feito sob medida pra você, | o aplicativo PregaAI | monta pra você.', [[684.56, 685.92], [685.96, 686.96], [687.16, 688.72], [689.12, 690.64], [690.76, 691.52]], [684.56, 685.00, 685.12, 685.44, 685.60, 685.96, 686.08, 686.44, 686.56, 686.64, 687.16, 687.44, 687.68, 688.20, 688.32, 689.12, 689.20, 689.92, 690.76, 691.04, 691.16]],
 ];
 const AUDIO_END = 466.64; // fim da fala do longo (frase 99); as frases 100 em diante são só do curto 1
 const DURATION = 472.64; // fala + cartão final
@@ -153,6 +155,10 @@ const PLANO_FIM = 646.72;
 // frases 103 e 104 (o gancho de ~9,5 s). Entram em 660.00 s, com a voz 4% mais rápida (atempo 1.04) para o gancho caber em 7 s.
 const GANCHO_INI = 660.00;
 const GANCHO_FIM = 666.85;
+// Frases 130 e 131 (parte 13, aprovada pelo Giovanni em 2026-12-01): o gancho e a chamada do app do curto 3 (a vinha
+// de Nabote). Entram em 680.00 s, depois do gancho novo do curto 2, para nada do que já saiu mudar.
+const CURTO3_INI = 680.00;
+const CURTO3_FIM = 691.52;
 
 // Este episódio usa o boneco articulado e as peças do boneco-lib.js.
 const BONECO = true;

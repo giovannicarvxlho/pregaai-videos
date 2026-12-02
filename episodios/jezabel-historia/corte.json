@@ -272,6 +272,60 @@
    },
    "inicio": 0.15,
    "cartao_inicio": 646.97
+  },
+  {
+   "nome": "jezabel-historia-curto-3-ig",
+   "layout": "foco",
+   "cta": false,
+   "cartao": 4,
+   "refs": [
+    "1 Reis 21",
+    "2 Reis 9"
+   ],
+   "folga": 0.2,
+   "inicio": 0.15,
+   "cartao_inicio": 691.77,
+   "frases": [
+    130,
+    36,
+    37,
+    42,
+    43,
+    47,
+    50,
+    52,
+    58,
+    96,
+    131
+   ],
+   "foco": {
+    "padrao": {
+     "cx": 960
+    },
+    "frase": {
+     "130": {
+      "cx": 960,
+      "ate": {
+       "cx": 1200
+      }
+     },
+     "37": {
+      "cx": 620,
+      "ate": {
+       "cx": 1300
+      }
+     },
+     "43": {
+      "cx": 820
+     },
+     "58": {
+      "cx": 1250,
+      "ate": {
+       "cx": 960
+      }
+     }
+    }
+   }
   }
  ],
  "cartao_inicio": 486.0
