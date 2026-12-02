@@ -237,6 +237,14 @@ function torso(c) {
   } else if (c.costume === 'rei') {
     g += `<path d="M 0 -250 L 0 -40" stroke="${shade(robe, 0.8)}" stroke-width="5"/><path d="M -100 -332 Q 0 -232 100 -332 Z" fill="url(#jzGold)" ${stk(4.5)}/>`;
     g += `<path d="M -124 -190 L 124 -190 L 124 -162 L -124 -162 Z" fill="url(#jzGold)" ${stk(4.5)}/><path d="M -124 -74 L 124 -74" stroke="${tr}" stroke-width="12"/>`;
+  } else if (c.costume === 'moderno' || c.moderno) {
+    // roupa de hoje (episodios/me-afastei-de-deus): jaqueta aberta (cor do robe) sobre camiseta, calça jeans até os pés
+    const tee = c.tee || '#E9E4DA', jeans = c.jeans || '#2E3A52';
+    g += `<path d="M -130 -150 L 130 -150 L 130 -20 L -130 -20 Z" fill="${jeans}"/><path d="M 0 -146 L 0 -24" stroke="${shade(jeans, 0.7)}" stroke-width="7"/>` +
+      `<path d="M -130 -150 L 130 -150" stroke="${shade(jeans, 0.62)}" stroke-width="10"/><path d="M -70 -128 q 22 10 40 0 M 30 -128 q 22 10 40 0" fill="none" stroke="${shade(jeans, 1.35)}" stroke-width="4" opacity="0.6"/>`;
+    g += `<path d="M -46 -332 L 46 -332 L 40 -150 L -40 -150 Z" fill="${tee}" ${stk(4.5)}/><path d="M -36 -332 Q 0 -300 36 -332" fill="none" stroke="${shade(tee, 0.8)}" stroke-width="6"/>`;
+    g += [-1, 1].map((sd) => `<path d="M ${sd * 44} -334 L ${sd * 36} -150 L ${sd * 132} -150 L ${sd * 132} -334 Z" fill="${robe}" ${stk(5)}/><path d="M ${sd * 44} -334 L ${sd * 74} -276 L ${sd * 58} -262 L ${sd * 40} -310 Z" fill="${shade(robe, 0.82)}" ${stk(4)}/>`).join('');
+    g += `<path d="M -40 -150 L -36 -132 M 40 -150 L 36 -132" stroke="${shade(robe, 0.7)}" stroke-width="5"/><path d="M -132 -158 L -40 -158 M 40 -158 L 132 -158" stroke="${shade(robe, 0.72)}" stroke-width="9"/>`;
   } else {
     g += `<path d="M -10 -328 L -4 -40 M 24 -328 Q 30 -200 22 -40" fill="none" stroke="${shade(robe, 0.84)}" stroke-width="5"/>`;
     g += `<path d="M -124 -190 L 124 -190 L 124 -166 L -124 -166 Z" fill="${c.sash || '#9C8268'}" ${stk(4.5)}/><path d="M -40 -166 L -46 -104 L -24 -110 L -18 -166 Z" fill="${c.sash || '#9C8268'}" ${stk(4.5)}/>`;
