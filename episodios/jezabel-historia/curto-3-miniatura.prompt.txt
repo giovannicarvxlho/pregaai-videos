@@ -1,0 +1,25 @@
+# Prompt da capa do curto 3 ("JEZABEL FOI COMIDA POR CÃES POR CAUSA DE UMA VINHA"), no padrão da miniatura do longo
+# (miniatura-arte.prompt.txt e curto-2-miniatura.prompt.txt: arte 3D de IA, sem texto; o texto entra depois, no capas.js).
+# Formato 9:16 (capa do TikTok e do Reel). Referência: miniatura-arte.jpg, para o estilo e para a identidade da Jezabel.
+# O que a leitura de CTR de 2026-12-01 pediu: um herói só, grande; a pista do escândalo à vista (o selo do rei na carta
+# que matou Nabote); o fato concreto, não o adjetivo. A capa completa o título (que fala dos cães e da vinha) com o selo.
+# Conferência na NVI: 1 Reis 21:2 (a vinha ao lado do palácio), 21:8 (cartas em nome de Acabe, com o selo dele).
+
+WHAT TO CREATE: A vertical 9:16 cover illustration, with NO text, for a Bible-story video titled "Jezebel was eaten by dogs because of a vineyard" (1 Kings 21). Promise: Queen Jezebel had an innocent man killed just by writing letters in the king's name and sealing them with the king's seal.
+
+ROLE OF THE REFERENCE:
+- Image 1 controls the STYLE (high-end stylized 3D animated film, rich materials, cinematic light) and the IDENTITY of Queen Jezebel (same face, crown, purple eye shadow, winged eyeliner, gold hoop earrings, burgundy robe with gold jeweled collar, long straight black hair). It does NOT control the composition.
+
+COMPOSITION: one continuous full-bleed vertical scene, no split panels. Keep everything important in the middle 3:4 area (top and bottom 12% are cropped in the profile grid). Leave the band between 55% and 70% of the height calm (the title text goes there later).
+- UPPER HALF, large (her head and shoulders about 45% of the image height): Queen Jezebel at a wooden writing table inside the palace, chest-up, looking straight at the viewer with a cold, satisfied half-smile and one raised eyebrow. Warm candle light on her face from one side.
+- LOWER THIRD, foreground, big and sharp: her hand with rings pressing a heavy gold signet ring into a glossy blood-red wax seal on an unrolled parchment letter. A thin curl of smoke rises from the wax. The parchment shows only faint unreadable lines.
+- BACKGROUND, small and blurred, through an arched window behind her: green vineyard rows under a golden late-afternoon sky.
+Only these 3 elements: Jezebel, the sealed letter with the ring, the vineyard through the window.
+
+EXACT TEXT: none. No letters, no captions, no numbers, no logos, no watermark, no arrows, no borders, no frames.
+
+VISUAL STYLE: still from a high-end stylized 3D animated feature film. Adult character with an expressive face; rich materials (skin, gold, wax, parchment, wood); cinematic lighting with strong contrast: warm gold key light, darker room around her so she separates from the background. Palette: about 50% warm gold and candle light, 30% deep burgundy and shadow, 20% blood-red wax and vineyard green accents.
+
+RESTRICTIONS: no blood, no gore, no dead bodies, no stones; no dogs; no extra people; correct anatomy (face, eyes, hands, five fingers); nothing essential in the bottom-left corner (view counter in the grid).
+
+QUALITY: sharp focus on her face and on the ring in the wax; few large shapes with strong silhouettes, readable when reduced to 10% of its size.
