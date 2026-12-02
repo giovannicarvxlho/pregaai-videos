@@ -6,6 +6,8 @@
 //   A, espetáculo/emoção: o pai abraça o filho em trapos, chorando de alegria, no fim de tarde dourado. "O PAI CORREU"
 //   B, confronto: o irmão mais velho de braços cruzados, do lado de fora da porta da festa, à noite. "NÃO QUIS ENTRAR"
 //   C, curiosidade/medo: o filho no chiqueiro, com vergonha, os porcos atrás. "PERDI A SALVAÇÃO?"
+//   D, distância: o filho chorando, olhando para a casa do pai lá longe. "LONGE DEMAIS?"
+// No Testar e comparar vão C (miniatura-a.html) e D (miniatura-b.html); A e B ficaram de reserva (Giovanni, 2026-12-02).
 //   Capa do Short: o pai põe o anel na mão do filho. "O FILHO QUE VOLTOU"
 // As cores dos personagens são as do cenas/comum.js (a miniatura não carrega o scenes.js).
 const P_PAI = { skin: '#C08A5C', hair: '#E8E2D6', robe: '#7A3B3B', sash: '#E8D9B0' };
@@ -171,7 +173,7 @@ function miniB() {
   s += `<path d="M 910 860 C 800 940 470 950 340 900 L 330 980 C 480 1040 820 1020 930 940 Z" fill="${shade(P_IRMAO.robe, 0.92)}" ${stc(13)}/>`;
   s += `<circle cx="330" cy="940" r="46" fill="${sk}" ${stc(11)}/><circle cx="915" cy="900" r="46" fill="${sk}" ${stc(11)}/>`;
   s += capaVinheta(0.6);
-  s += capaTexto([{ t: 'NÃO QUIS', w: 600 }, { t: 'ENTRAR', w: 580, fill: 'ouro' }], { x: 1770, y: 120, anchor: 'end', rot: 3 });
+  s += capaTexto([{ t: 'NÃO QUIS', w: 600 }, { t: 'ENTRAR', w: 580, fill: 'ouro' }], { x: 1770, y: 165, anchor: 'end', rot: 3 });
   return s;
 }
 
@@ -191,6 +193,37 @@ function miniC() {
   s += `<ellipse cx="460" cy="770" rx="26" ry="16" fill="#4A3426"/><ellipse cx="800" cy="740" rx="20" ry="12" fill="#4A3426"/>`;
   s += capaVinheta(0.65);
   s += capaTexto([{ t: 'PERDI A', w: 580 }, { t: 'SALVAÇÃO?', w: 690, fill: 'ouro' }], { x: 1770, y: 120, anchor: 'end', rot: -3 });
+  return s;
+}
+
+// ------------------------------------------------------------------ D: longe demais? (distância; substitui a A, 2026-12-02)
+// O filho em primeiro plano, à direita, chorando e olhando para trás, para a casa do pai, pequena e acesa lá longe, no fim
+// do caminho. Entardecer roxo e laranja (a B é marrom-escura com o herói à esquerda). O texto é a 2ª frase do vídeo, que
+// completa o título sem repeti-lo.
+function casaLonge(x, base, s) {
+  const w = 300 * s, h = 170 * s;
+  let g = `<path d="M ${x - w / 2} ${base} L ${x - w / 2} ${base - h} L ${x + w / 2} ${base - h} L ${x + w / 2} ${base} Z" fill="#3A2A3A" ${stc(9)}/>`;
+  g += `<path d="M ${x - w / 2 - 20 * s} ${base - h} L ${x + w / 2 + 20 * s} ${base - h} L ${x + w / 2 + 10 * s} ${base - h - 30 * s} L ${x - w / 2 - 10 * s} ${base - h - 30 * s} Z" fill="#2A1E2C" ${stc(9)}/>`;
+  g += capaLuz(x, base - h * 0.45, 260 * s, '#FFC85A', 0.9);
+  g += `<rect x="${x - 95 * s}" y="${base - 115 * s}" width="${55 * s}" height="${50 * s}" fill="#FFD66B" ${stc(7)}/>`;
+  g += `<path d="M ${x + 25 * s} ${base} L ${x + 25 * s} ${base - 100 * s} Q ${x + 60 * s} ${base - 130 * s} ${x + 95 * s} ${base - 100 * s} L ${x + 95 * s} ${base} Z" fill="#FFE08A" ${stc(7)}/>`;
+  // o pai, pequeno, na porta
+  g += `<circle cx="${x + 60 * s}" cy="${base - 78 * s}" r="${11 * s}" fill="${P_PAI.hair}" ${stc(4)}/><path d="M ${x + 46 * s} ${base} L ${x + 50 * s} ${base - 64 * s} L ${x + 70 * s} ${base - 64 * s} L ${x + 74 * s} ${base} Z" fill="${P_PAI.robe}" ${stc(4)}/>`;
+  return g;
+}
+function miniD() {
+  let s = capaFundo([[0, '#1C1638'], [0.42, '#5A2E5A'], [0.62, '#D8703A'], [0.72, '#F2A64A'], [1, '#3A2230']]);
+  s += capaLuz(430, 700, 700, '#FFB84A', 0.7);
+  s += capaMotas(0, 0, 1920, 560, 50, 17, '#F3EEDC', 0.5);
+  // os morros e o caminho que sai da casa e vem até a frente
+  s += `<path d="M -400 760 C 100 700 600 720 1000 770 C 1400 820 1800 760 2400 790 L 2400 1500 L -400 1500 Z" fill="#4A2E3A" ${stc(10)}/>`;
+  s += `<path d="M 470 778 C 560 850 760 920 1000 1000 C 1150 1050 1250 1080 1300 1100 L 1600 1100 C 1400 1020 900 900 520 776 Z" fill="#8A5A48" opacity="0.85"/>`;
+  s += casaLonge(430, 780, 0.9);
+  // o filho, grande, chorando, olhando para trás (para a casa)
+  s += rosto({ x: 1380, y: 520, s: 1.2, skin: P_FILHO.skin, hair: P_FILHO.hair, robe: P_FILHO.robe, mood: 'choro', look: [-0.85, 0.05], lado: -1, luz: '#FFB84A', contorno: 12 });
+  s += `<path d="M 1080 1000 l 40 -50 l 30 40 l 36 -60 l 26 70" fill="none" ${stc(9)}/>`;
+  s += capaVinheta(0.6);
+  s += capaTexto([{ t: 'LONGE', w: 560 }, { t: 'DEMAIS?', w: 640, fill: 'ouro' }], { x: 150, y: 140, rot: -3 });
   return s;
 }
 
