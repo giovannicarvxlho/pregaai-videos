@@ -6496,7 +6496,9 @@ const BLOCO_CURTO3 = (() => {
     f: (t) => { const ts = s0 + (Math.min(Math.max(t, a), b) - a) * (s1 - s0) / (b - a); return fonte(ts).f(ts); },
   });
   const palavra = (i, w, n = 1) => { const pal = SEGS[i][2].replace(/\|/g, ' ').split(/\s+/).filter(Boolean); let k = -1; for (let m = 0; m < n; m++) k = pal.findIndex((p, j) => j > k && p.toLowerCase().replace(/[.,:"!?]/g, '') === w); return SEGS[i][4][k]; };
-  const a130 = SEGS[130][0] - 0.12, causa = palavra(130, 'por', 2) - 0.12, a131 = SEGS[131][0] - 0.12;
+  // as cenas novas começam 0,3 s antes da fala: o trecho do corte começa 0,15 s antes dela (folga), e qualquer quadro
+  // antes da cena mostrava a tela do app que ficou na lista (end: true)
+  const a130 = SEGS[130][0] - 0.3, causa = palavra(130, 'por', 2) - 0.12, a131 = SEGS[131][0] - 0.12;
   const cenas = [
     reusa(a130, causa, 272.1, 274.3, null),        // Essa rainha foi comida por cães (sem a referência no 1º quadro)
     reusa(causa, a131, 167.6, 169.6, '1 Reis 21:1'), // por causa de uma plantação de uvas
@@ -6508,7 +6510,7 @@ const BLOCO_CURTO3 = (() => {
   // com cut na lista)
   const virada = [];
   if (typeof CURTO3B_INI !== 'undefined') {
-    const a132 = SEGS[132][0] - 0.12, a133 = SEGS[133][0] - 0.12, os = palavra(133, 'os') - 0.12;
+    const a132 = SEGS[132][0] - 0.3, a133 = SEGS[133][0] - 0.12, os = palavra(133, 'os') - 0.12;
     virada.push(reusa(a132, a133, 255.3, 256.5, '1 Reis 21:17'));
     virada.push(reusa(a133, os, 256.5, 260.4, null));
     virada.push(reusa(os, CURTO3B_FIM + 0.2, 269.8, 274.4, '1 Reis 21:23'));
