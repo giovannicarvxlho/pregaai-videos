@@ -128,8 +128,11 @@ curtos = []  # (vídeo, capa)
 sem_cheia = []  # curtos recortados de um longo que não têm a versão em tela cheia
 if longo:
     pega(o(f'{ep}.mp4'), 'youtube/longo.mp4')
-    pega(o(f'{ep}-tiktok.mp4') if os.path.exists(o(f'{ep}-tiktok.mp4')) else o(f'{ep}.mp4'), 'tiktok/longo.mp4')
-    pega(o(f'{ep}-capa-tiktok.jpg'), 'tiktok/longo-capa.jpg')
+    # o longo vai ao TikTok só quando o publicacao.md o programa lá (a versão do longo no TikTok nem sempre sai)
+    longo_tiktok = not os.path.exists(pub) or 'tiktok/longo.mp4' in open(pub, encoding='utf-8').read()
+    if longo_tiktok:
+        pega(o(f'{ep}-tiktok.mp4') if os.path.exists(o(f'{ep}-tiktok.mp4')) else o(f'{ep}.mp4'), 'tiktok/longo.mp4')
+        pega(o(f'{ep}-capa-tiktok.jpg'), 'tiktok/longo-capa.jpg')
     pega(os.path.join(epd, 'legenda.srt'), 'youtube/legenda.srt')
     for m in sorted(glob.glob(o(f'{ep}-miniatura*.jpg'))):
         pega(m, 'youtube/' + os.path.basename(m)[len(ep) + 1:])
@@ -185,7 +188,7 @@ for n, (video, capa) in enumerate(curtos, 1):
         avisos.append(f'curto {n:02d} sem capa (TikTok e Instagram): gere {os.path.relpath(capa, raiz)}')
 if longo and not glob.glob(o(f'{ep}-miniatura*.jpg')):
     avisos.append('longo sem miniaturas do YouTube: gere as 3 do Testar e comparar')
-if longo and not os.path.exists(o(f'{ep}-capa-tiktok.jpg')):
+if longo and longo_tiktok and not os.path.exists(o(f'{ep}-capa-tiktok.jpg')):
     avisos.append(f'longo sem capa do TikTok: gere out/{ep}-capa-tiktok.jpg (episodios/{ep}/capa-tiktok.html)')
 for n in sem_cheia:
     avisos.append(f'curto {n:02d} sem a versão vertical (saída "<ep>-curto-{n}-ig", layout "foco", no corte.json):'
