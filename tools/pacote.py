@@ -220,8 +220,8 @@ if shutil.which('ffprobe'):
             avisos.append(f'{rel} tem {mmss(dur)}: Reel acima de 3 min não é recomendado a quem não segue a conta')
         if rel.startswith('youtube/curto-') and dur > 180:
             avisos.append(f'{rel} tem {mmss(dur)}: acima de 3 min o YouTube não trata como Short')
-        if rel == 'youtube/longo.mp4' and dur > 300:
-            avisos.append(f'{rel} tem {mmss(dur)}: o longo vai de 4 a 5 min, nunca mais de 5 (regra de 06/11/2026)')
+        if rel == 'youtube/longo.mp4' and not 13 * 60 <= dur <= 17 * 60:
+            avisos.append(f'{rel} tem {mmss(dur)}: o longo do YouTube tem ~15 min, contando o cartão final (regra de 02/12/2026)')
 else:
     print('(sem o ffprobe: duração e tamanho dos vídeos não foram conferidos)')
 if not any(r.endswith('.mp4') for r in no_pacote):
