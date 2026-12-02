@@ -2,7 +2,7 @@
 
 **Episódio:** me-afastei-de-deus (longo 16:9, ~8:53 de fala e ~8:59 com o cartão final; 1 Short recortado, 51,9 s com o cartão final) · **Palavra-chave principal:** me afastei de Deus (buscas relacionadas: "como voltar para Deus", "perdi a salvação", "parábola do filho pródigo") · **Base bíblica:** Lucas 15:1-32
 
-**Calendário (decisão do Giovanni, 2026-12-02):** o longo na quinta, 03/12/2026, às 16:00, só no YouTube (a versão do longo no TikTok não foi decidida; recomendação do Mark: não). O Short no dia seguinte, sexta, 04/12, em horário diferente do longo, nas três redes (Checklist do Short, item 8).
+**Calendário (decisão do Giovanni, 2026-12-02):** o longo na quinta, 03/12/2026, às 16:00, só no YouTube (a versão do longo no TikTok não foi decidida; recomendação do Mark: não). O Short no YouTube e no Instagram na sexta, 04/12, em horário diferente do longo (Checklist do Short, item 8); no TikTok, que não recebe o longo, hoje, 02/12, às 21h (decisão do Giovanni em 2026-12-02: o horário da grade livre depois do curto das 18h).
 
 **Regras de texto para este episódio** (do `roteiro.md`, revisão de teologia de 2026-12-02):
 - Não dizer que a salvação se perde nem que não se perde: o vídeo mostra o que a parábola mostra e diz que as igrejas explicam de jeitos diferentes.
@@ -130,7 +130,7 @@ Google Play e o logotipo do Google Play são marcas da Google LLC.
 
 | Quando | Vídeo | Capa |
 |---|---|---|
-| 2026-12-04 19:00 | `tiktok/curto-01.mp4` | `tiktok/curto-01-capa.jpg` |
+| 2026-12-02 21:00 | `tiktok/curto-01.mp4` | `tiktok/curto-01-capa.jpg` |
 
 ### Curto 1: `tiktok/curto-01.mp4`
 
