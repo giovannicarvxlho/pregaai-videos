@@ -149,7 +149,7 @@ function miniA() {
     [[612, 778], [600, 802], [604, 828]].map(([x, y]) => `<path d="M ${x + 30} ${y} l -34 0" stroke="${shade(P_PAI.skin, 0.7)}" stroke-width="6" stroke-linecap="round"/>`).join('');
   s += capaVinheta(0.55);
   // texto à esquerda, em cima (o canto de baixo à direita fica livre)
-  s += capaTexto([{ t: 'O PAI', w: 560 }, { t: 'CORREU', w: 640, fill: 'ouro' }], { x: 70, y: 60, rot: -4 });
+  s += capaTexto([{ t: 'O PAI', w: 500 }, { t: 'CORREU', w: 580, fill: 'ouro' }], { x: 150, y: 135, rot: -4 });
   return s;
 }
 
@@ -171,7 +171,7 @@ function miniB() {
   s += `<path d="M 910 860 C 800 940 470 950 340 900 L 330 980 C 480 1040 820 1020 930 940 Z" fill="${shade(P_IRMAO.robe, 0.92)}" ${stc(13)}/>`;
   s += `<circle cx="330" cy="940" r="46" fill="${sk}" ${stc(11)}/><circle cx="915" cy="900" r="46" fill="${sk}" ${stc(11)}/>`;
   s += capaVinheta(0.6);
-  s += capaTexto([{ t: 'NÃO QUIS', w: 660 }, { t: 'ENTRAR', w: 640, fill: 'ouro' }], { x: 1880, y: 40, anchor: 'end', rot: 3 });
+  s += capaTexto([{ t: 'NÃO QUIS', w: 600 }, { t: 'ENTRAR', w: 580, fill: 'ouro' }], { x: 1770, y: 120, anchor: 'end', rot: 3 });
   return s;
 }
 
@@ -190,7 +190,7 @@ function miniC() {
   s += `<path d="M 330 1000 l 50 -60 l 34 46 l 40 -70 l 30 80 M 860 990 l 30 -50 l 28 40" fill="none" ${stc(9)}/>`;
   s += `<ellipse cx="460" cy="770" rx="26" ry="16" fill="#4A3426"/><ellipse cx="800" cy="740" rx="20" ry="12" fill="#4A3426"/>`;
   s += capaVinheta(0.65);
-  s += capaTexto([{ t: 'PERDI A', w: 640 }, { t: 'SALVAÇÃO?', w: 760, fill: 'ouro' }], { x: 1870, y: 50, anchor: 'end', rot: -3 });
+  s += capaTexto([{ t: 'PERDI A', w: 580 }, { t: 'SALVAÇÃO?', w: 690, fill: 'ouro' }], { x: 1770, y: 120, anchor: 'end', rot: -3 });
   return s;
 }
 

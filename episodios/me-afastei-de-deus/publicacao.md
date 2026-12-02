@@ -23,7 +23,7 @@
 
 | Quando | Vídeo | Capa |
 |---|---|---|
-| 2026-12-03 16:00 | `youtube/longo.mp4` (~8:59, com o cartão final) | `youtube/miniatura-a.jpg` (b e c no Testar e comparar) |
+| 2026-12-03 16:00 | `youtube/longo.mp4` (~8:59, com o cartão final) | `youtube/miniatura-a.jpg` (b no Testar e comparar) |
 | 2026-12-04 18:00 | `youtube/curto-01.mp4` (Shorts) | quadro de ~1 s, escolhido no app |
 
 ### Vídeo longo: `youtube/longo.mp4`
@@ -36,13 +36,12 @@ ME AFASTEI DE DEUS. AINDA DÁ PRA VOLTAR? O QUE JESUS RESPONDEU
 ```
 Começa pela frase que se busca e fecha com a promessa que o vídeo cumpre (a resposta de Jesus, em Lucas 15); 61 caracteres, dentro da faixa de 55 a 75 do modelo. Segunda opção para o teste de títulos: `PERDI A SALVAÇÃO? AS 5 FRASES QUE IMPEDEM DE VOLTAR PRA JESUS` (passa pela regra de doutrina: o vídeo não responde a pergunta com uma posição). Não troque título nem miniatura enquanto as impressões estiverem subindo; depois de uma troca, espere de 2 a 3 semanas.
 
-**Miniaturas para o "Testar e comparar"** (2560×1440, desenhadas em código)
+**Miniaturas para o "Testar e comparar"** (2560×1440, desenhadas em código; teste com duas opções, decisão do Giovanni em 2026-12-02)
 
 | Ordem | Arquivo | Texto | Motivo para clicar |
 |---|---|---|---|
 | 1 | `youtube/miniatura-a.jpg` | O PAI CORREU | emoção: o pai abraçando o filho em trapos |
-| 2 | `youtube/miniatura-b.jpg` | NÃO QUIS ENTRAR | confronto: o irmão mais velho do lado de fora da festa |
-| 3 | `youtube/miniatura-c.jpg` | PERDI A SALVAÇÃO? | medo: o filho no chiqueiro |
+| 2 | `youtube/miniatura-b.jpg` | PERDI A SALVAÇÃO? | medo: o filho no chiqueiro, com a pergunta de quem busca |
 
 **Descrição**
 ```

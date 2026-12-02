@@ -51,7 +51,7 @@ Regras que valem para todas as redes:
 
 | Quando | Vídeo | Capa |
 |---|---|---|
-| AAAA-MM-DD 12:00 | `youtube/longo.mp4` | `youtube/miniatura-a.jpg` (b e c no Testar e comparar) |
+| AAAA-MM-DD 12:00 | `youtube/longo.mp4` | `youtube/miniatura-a.jpg` (b no Testar e comparar) |
 | AAAA-MM-DD 19:00 | `youtube/curto-01.mp4` (Shorts) | quadro de ~<s> s, escolhido no app |
 
 ### Vídeo longo: `youtube/longo.mp4`
@@ -59,13 +59,12 @@ Regras que valem para todas as redes:
 **Título** <!-- de 55 a 75 caracteres (nos longos de Bíblia em português, título de até 50 caracteres é o grupo que menos passa da mediana do canal: leitura de 132 vídeos de 6 canais, 12/11/2026, no MARK1); começa pela frase que se digita na busca (confira no autocompletar do YouTube), depois a promessa concreta que o vídeo cumpre (o detalhe que poucos conhecem, o fim, o que aconteceu depois) ou a pergunta; clareza antes de esperteza. Tensão pelo lado negativo (erro, armadilha, perigo, mentira, fracasso) quando o texto bíblico sustenta; nunca inventar o problema (Giovanni, 30/11/2026, regras de SEO do módulo 06 do curso TubeClub). O curso pede 5 a 8 palavras; a faixa de 55 a 75 caracteres fica até o resultado do título curto da Jezabel (29/11/2026). Sem "| Histórias Bíblicas" no fim (gasta 21 caracteres e não é buscado). EM MAIÚSCULAS: teste aprovado pelo Giovanni em 12/11/2026, pelo padrão do canal do Peter Jordan; como ler o resultado está no MARK1, `projetos/pregaai-referencias.md`. -->
 > <título>
 
-**Miniaturas para o "Testar e comparar"** <!-- 3 versões 2560×1440, cada uma com um motivo diferente para clicar; sobem nesta ordem e a primeira fica se não houver vencedora; nada importante no canto de baixo à direita. -->
+**Miniaturas para o "Testar e comparar"** <!-- 2 versões 2560×1440, cada uma com um motivo diferente para clicar; sobem nesta ordem e a primeira fica se não houver vencedora; nada importante no canto de baixo à direita. -->
 
 | Ordem | Arquivo | Texto | Motivo para clicar |
 |---|---|---|---|
 | 1 | `youtube/miniatura-a.jpg` | <TEXTO> | <...> |
 | 2 | `youtube/miniatura-b.jpg` | <TEXTO> | <...> |
-| 3 | `youtube/miniatura-c.jpg` | <TEXTO> | <...> |
 
 **Descrição** <!-- até 5.000 caracteres. 1ª linha: o gancho. Linhas 2 e 3: a palavra-chave, natural. Depois: o que o vídeo mostra,
 📖 Base bíblica, capítulos (começam em 00:00, pelo menos 3, cada um com 10 s ou mais, com nomes que alguém buscaria),

@@ -187,7 +187,7 @@ for n, (video, capa) in enumerate(curtos, 1):
     if (os.path.exists(video) or os.path.exists(video[:-4] + '-ig.mp4')) and not os.path.exists(capa):
         avisos.append(f'curto {n:02d} sem capa (TikTok e Instagram): gere {os.path.relpath(capa, raiz)}')
 if longo and not glob.glob(o(f'{ep}-miniatura*.jpg')):
-    avisos.append('longo sem miniaturas do YouTube: gere as 3 do Testar e comparar')
+    avisos.append('longo sem miniaturas do YouTube: gere as 2 do Testar e comparar')
 if longo and longo_tiktok and not os.path.exists(o(f'{ep}-capa-tiktok.jpg')):
     avisos.append(f'longo sem capa do TikTok: gere out/{ep}-capa-tiktok.jpg (episodios/{ep}/capa-tiktok.html)')
 for n in sem_cheia:
