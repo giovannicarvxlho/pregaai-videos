@@ -27,6 +27,17 @@ let s = DEFS;
 s += `<defs><filter id="sombra" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#04152B" flood-opacity="0.45"/></filter></defs>`;
 s += `<image href="arte-banner.jpg" width="1920" height="1080" preserveAspectRatio="none"/>`;
 
+// à esquerda, fora da faixa do celular, um hexágono com os peixes na rede (da 1ª arte do GPT), no mesmo
+// acabamento dos da arte: equilibra a composição no computador e na TV, onde a faixa inteira aparece
+const hex = (cx, cy, R, rot = 30) => Array.from({ length: 6 }, (_, i) => { const a = Math.PI / 180 * (60 * i + rot); return `${f1(cx + R * Math.cos(a))},${f1(cy + R * Math.sin(a))}`; }).join(' ');
+{
+  const cx = 205, cy = 545, R = 132, sx = 330, sy = 830, k = 1.15;
+  s += `<polygon points="${hex(cx + 10, cy + 8, R + 18, 22)}" fill="#0A2A55"/>`;
+  s += `<clipPath id="vL"><polygon points="${hex(cx, cy, R)}"/></clipPath>`;
+  s += `<g clip-path="url(#vL)"><image href="arte-fundo.jpg" x="${f1(cx - sx * k)}" y="${f1(cy - sy * k)}" width="${f1(1672 * k)}" height="${f1(941 * k)}"/></g>`;
+  s += `<polygon points="${hex(cx, cy, R)}" fill="none" stroke="#7FD8FF" stroke-width="7"/>`;
+}
+
 // marca na horizontal (peixe à esquerda de PREGAAI, pedido do Giovanni) no espaço livre da esquerda
 // (na faixa segura, x 381 até o hexágono, ~850), com o selo da Google Play embaixo do peixe
 const CX = 620;
