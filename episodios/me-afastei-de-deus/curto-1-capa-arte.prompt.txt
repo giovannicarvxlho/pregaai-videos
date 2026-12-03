@@ -1,0 +1,27 @@
+# Prompt da arte da capa do Short (curto-1-capa-arte.jpg), no formato da seção 9 do manual de thumbnail do MARK1.
+# Para gerar no ChatGPT (2026-12-03): anexe episodios/jezabel-historia/miniatura-arte.jpg como Imagem 1 e cole o texto
+# abaixo da linha. Regras de 2026-12-03 no AGENTS.md: quase nada escrito, arte do GPT, e a capa do curto bem diferente
+# das miniaturas do longo (o filho sozinho e triste, no chiqueiro e olhando a casa ao longe, em luz escura e laranja).
+# Aqui: outro momento (a chegada, com o anel), outra emoção (espanto) e outra luz (dia claro, céu ciano).
+# Base: Lucas 15:19-22 (ele ia pedir para ser tratado como empregado; o pai manda os servos trazerem roupa, anel e
+# sandálias). A capa não mostra quem põe o anel no dedo: as mãos são de um servo, como no texto.
+-----------------------------------------------------------------------------------------------------------------------
+
+WHAT TO CREATE: A vertical cover image (portrait, 2:3) for a short Bible-story video, with NO text. Story (Luke 15): a young man wasted his whole inheritance, lived among pigs, and came back home planning to ask his father to treat him as a hired worker. Before he can finish, the father tells the servants to bring the best robe, a ring for his finger and sandals.
+
+ROLE OF THE REFERENCE:
+- Image 1 controls ONLY the visual style: this stylized 3D animated feature-film look, the expressive adult faces, the rich materials, the saturated colors and the high contrast. Do NOT copy its characters, setting or composition.
+
+COMPOSITION: one continuous full-bleed scene, no split panels. Keep everything important inside the central area, with some empty margin on the left and right edges and at the very top and bottom (the image will be cropped).
+- CENTER, upper half, very large (his head and shoulders fill about 40% of the image height): THE SON, a young man in his early twenties, no beard, short messy dark hair, dirt and dust on his face, torn and patched brown tunic. Expression: total astonishment and disbelief, eyes wide open and wet, eyebrows raised, mouth slightly open. He is looking DOWN at his own hand.
+- CENTER, lower half, in the foreground, big and in sharp focus: his dirty, thin hand held out, and the clean hands of a servant (beige linen sleeve) sliding a heavy gold ring with a deep blue stone onto his finger. The gold catches the sunlight and shines.
+- BACKGROUND RIGHT, smaller and slightly out of focus: THE FATHER, an older man with white hair and a white beard, wine-red robe with a cream sash, smiling with tears of joy, one arm raised as if calling the servants. Behind him, the doorway of a simple stone house.
+Only these 3 elements: the son, the hands with the ring, the father.
+
+EXACT TEXT: none. No letters, no captions, no numbers, no logos, no watermark, no arrows, no circles, no borders, no frames.
+
+VISUAL STYLE: still from a high-end stylized 3D animated feature film, same style as Image 1. BRIGHT DAYTIME, not sunset and not night: saturated clear cyan sky, strong warm sunlight from behind the son as a golden rim light on his hair and shoulders, soft fill light on his face. High contrast. Palette: about 50% cyan sky and cool shadows, 35% warm gold (sunlight, ring), 15% earthy brown and wine red (his rags, the father's robe).
+
+RESTRICTIONS: no pigs, no pigsty, no crying in sadness (his emotion is surprise, not grief), no halos, no extra people, no modern objects; correct anatomy (faces, eyes, exactly five fingers on each hand, the ring on one finger only); nothing essential in the bottom-left corner.
+
+QUALITY: sharp focus on the son's face and on the ring; few large shapes with strong silhouettes, readable when reduced to 10% of its size.
