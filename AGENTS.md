@@ -8,7 +8,7 @@ Este arquivo vale para qualquer agente que trabalhe neste repo (Claude Code, Ant
 
 **Modo automático** (decisão do Giovanni, 06/11/2026): o agente faz tudo sozinho e entrega o vídeo pronto. A única parada é a aprovação do roteiro. No Antigravity, isso é a skill `/episodio` (`.agents/skills/episodio`).
 
-O vídeo é **código**, não IA de vídeo ou de imagem. Cada quadro é um SVG desenhado por `episodios/<ep>/scenes.js` com as peças de `lib.js`; o Playwright fotografa cada quadro e o ffmpeg junta tudo com a narração. Não use Veo, Imagen, Nano Banana, Canva nem banco de imagens, e não monte outro pipeline (Remotion, MoviePy, editor de vídeo).
+O vídeo é **código**, não IA de vídeo ou de imagem. Cada quadro é um SVG desenhado por `episodios/<ep>/scenes.js` com as peças de `lib.js`; o Playwright fotografa cada quadro e o ffmpeg junta tudo com a narração. Não use Veo, Imagen, Nano Banana, Canva nem banco de imagens, e não monte outro pipeline (Remotion, MoviePy, editor de vídeo). A exceção é a arte das capas e miniaturas, que pode sair do GPT (ver "Capa e miniatura").
 
 1. **Ambiente:** `npm i` e depois `npm run checar`. Só siga com tudo ✔; cada ✘ vem com o comando que resolve.
 2. **Leia** o `README.md` inteiro (principalmente "Como escrever o `scenes.js`") e o episódio de referência inteiro, `data.js` e `scenes.js`: `episodios/morte-de-acabe` para Short, `episodios/sete-frases-na-cruz` para vídeo longo.
@@ -131,6 +131,12 @@ Pedido dele: o roteiro, o gancho e o vídeo têm que melhorar a cada episódio. 
 - Narração humanizada: escreva como quem conta para um amigo ("pra", "tá", "você", pergunta direta), com frases curtas. Nada de tom de locutor.
 
 ## Capa e miniatura (regra de 03/11/2026: família, não molde)
+
+**Desde 2026-12-03, valem antes das regras abaixo** (Giovanni, depois de recusar a capa do Short do "Me afastei de Deus" feita por código, com o anel: "nada legal, esse anel e lembre-se, não quero quase nada escrito, se quiser pode usar o gpt, se lembre disso, precisamos padronizar e melhorar em muito nossa produção de thumbnails"):
+- **Quase nada escrito** na capa e na miniatura: sem texto, ou o mínimo. Onde as regras abaixo pedem até 4 palavras, o nome com 190 px ou mais e a etiqueta azul, vale esta.
+- **A arte pode sair do GPT**, no estilo das que ele aprovou (filme de animação em 3D, um rosto grande com emoção forte, luz forte): `episodios/jezabel-historia/miniatura-arte.jpg`, `curto-2-capa-arte.jpg` e `curto-3-capa-arte.jpg`, e `episodios/nascimento-7-cenas/miniatura-arte.jpg`. Hoje quem gera é o Giovanni, no ChatGPT grátis: o agente escreve o prompt em `episodios/<ep>/<capa>-arte.prompt.txt`, no formato da seção 9 do manual de thumbnail do MARK1 (`projetos/pregaai-pesquisa/manual-thumbnail.md`), com a arte da Jezabel anexada como referência de estilo; ele gera e devolve a imagem; o agente recorta, faz os testes e sobe. Não usar a OpenRouter para gerar arte (regra de 29/11/2026). A chave da API da OpenAI, para o agente gerar sozinho, está na fila de decisões do MARK1.
+- **A capa do curto é bem diferente da miniatura do longo:** outro momento da história, outro herói ou outra emoção, outra luz. A capa recusada repetia o rosto chorando e a luz laranja da miniatura "LONGE DEMAIS?".
+- O padrão de produção das capas ainda vai ser fechado com ele (pedido de 2026-12-03).
 
 Substitui o molde de 28/10 (fundo creme com raios, rosto com medo e seta em todas), que deixou as capas iguais umas às outras. A capa vende o vídeo em menos de um segundo, quase sempre no celular.
 
