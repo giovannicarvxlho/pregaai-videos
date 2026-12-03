@@ -1,0 +1,27 @@
+# Modelo do prompt da arte de capa (padrão de 2026-12-03; regra em "Capa e miniatura" no AGENTS.md).
+# Copie para episodios/<ep>/<capa>-arte.prompt.txt, troque o que está entre <...> e apague as linhas que não servem.
+# Para gerar no ChatGPT: anexe episodios/jezabel-historia/miniatura-arte.jpg como Imagem 1 e cole o texto abaixo da linha.
+# Antes de escrever, o briefing em uma linha, aqui no cabeçalho:
+#   Momento: <o que acontece na cena, com o versículo>  Herói: <de quem é o rosto>  Emoção: <uma só>  Luz: <dia | noite | ...>
+#   Diferente da miniatura do longo em: <momento, emoção e luz>  Conferido na NVI: <quem faz o quê na cena>
+# Referência do padrão: episodios/me-afastei-de-deus/curto-1-capa-arte.prompt.txt (a capa do anel, aprovada em 2026-12-03).
+-----------------------------------------------------------------------------------------------------------------------
+
+WHAT TO CREATE: A <vertical cover image (portrait, 2:3) for a short | YouTube thumbnail, 16:9 landscape, for a> Bible-story video, with NO text. Story (<book chapter:verses>): <two or three plain sentences: what happened, in the order of the Bible text>.
+
+ROLE OF THE REFERENCE:
+- Image 1 controls ONLY the visual style: this stylized 3D animated feature-film look, the expressive adult faces, the rich materials, the saturated colors and the high contrast. Do NOT copy its characters, setting or composition.
+
+COMPOSITION: one continuous full-bleed scene, no split panels. Keep everything important inside the central area, with some empty margin on the left and right edges and at the very top and bottom (the image will be cropped).
+- <WHERE>, very large (head and shoulders fill about 40% of the image height): <THE HERO: age, hair, beard, clothes, dirt or tears>. Expression: <one strong emotion, described with eyes, eyebrows and mouth>. He/She is looking <at what>.
+- <WHERE>, in the foreground, big and in sharp focus: <the object or the action of the story: the verb, not a pose>.
+- <WHERE>, smaller and slightly out of focus: <the context: a second person or the place>.
+Only these 3 elements: <hero>, <object or action>, <context>.
+
+EXACT TEXT: none. No letters, no captions, no numbers, no logos, no watermark, no arrows, no circles, no borders, no frames.
+
+VISUAL STYLE: still from a high-end stylized 3D animated feature film, same style as Image 1. <BRIGHT DAYTIME | a BRIGHT, luminous moonlit night, not a dark image>: <sky color>, strong <warm | cool> light from <direction> as a rim light on the hero, soft fill light on the face. High contrast. Palette: about 50-60% <dominant>, 30-35% <support>, 10-15% <accent>.
+
+RESTRICTIONS: <what the Bible text does not say and must not appear>; no halos; no extra people; no modern objects; correct anatomy (faces, eyes, exactly five fingers on each hand); nothing essential in the <bottom-left corner (vertical: the views counter on the profile grid) | bottom-right corner (16:9: the video length)>.
+
+QUALITY: sharp focus on the hero's face and on <the object>; few large shapes with strong silhouettes, readable when reduced to 10% of its size.

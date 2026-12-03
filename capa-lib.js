@@ -26,6 +26,16 @@ function capaTexto(linhas, o = {}) {
   return `<g transform="rotate(${o.rot || 0} ${o.x || 0} ${o.y || 0})" filter="drop-shadow(0 14px 18px rgba(0,0,0,0.55))">${g}</g>`;
 }
 
+// Arte pronta (a do GPT, regra de 2026-12-03) cobrindo o quadro inteiro, sem faixa: o recorte centra no ponto
+// (cx, cy) da arte, em pixels da arte, sem passar da borda. aw × ah: tamanho da arte. o.W × o.H: o quadro (padrão
+// 1080×1920, a capa vertical; 1920×1080 na miniatura). o.z: zoom a mais (1 = só cobrir o quadro).
+function capaArte(arquivo, aw, ah, o = {}) {
+  const W = o.W || 1080, H = o.H || 1920, k = Math.max(W / aw, H / ah) * (o.z || 1);
+  const lim = (v, min) => Math.min(0, Math.max(min, v));
+  const x = lim(W / 2 - (o.cx ?? aw / 2) * k, W - aw * k), y = lim(H / 2 - (o.cy ?? ah / 2) * k, H - ah * k);
+  return `<image href="${arquivo}" x="${f1(x)}" y="${f1(y)}" width="${f1(aw * k)}" height="${f1(ah * k)}" preserveAspectRatio="none"/>`;
+}
+
 // Luz: mancha radial (cor no centro, transparente na borda).
 function capaLuz(x, y, r, cor, op = 1, sx = 1, sy = 1) {
   const id = 'cl' + (++_capaId);
