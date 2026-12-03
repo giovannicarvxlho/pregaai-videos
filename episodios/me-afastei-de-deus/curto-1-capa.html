@@ -2,13 +2,13 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<title>Capa do Short: o filho que voltou</title>
+<title>Capa do Short: o anel</title>
 <style>
 @font-face { font-family: 'Gasoek One'; src: url(../../node_modules/@expo-google-fonts/gasoek-one/400Regular/GasoekOne_400Regular.ttf); }
 html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #111; }
 svg { position: absolute; inset: 0; -webkit-font-smoothing: antialiased; }
-/* Capa do Short no TikTok e no Instagram: o nome da história no terço de cima; tudo o que importa no miolo 3:4
-   (y 240 a 1680); nada no canto de baixo à esquerda (o contador de views da grade). */
+/* Capa do Short no TikTok e no Instagram: arte do GPT, sem texto; tudo o que importa no miolo 3:4 (y 240 a 1680);
+   nada essencial no canto de baixo à esquerda (o contador de views da grade). */
 </style>
 </head>
 <body>
@@ -19,7 +19,8 @@ svg { position: absolute; inset: 0; -webkit-font-smoothing: antialiased; }
 <script src="../../capa-lib.js"></script>
 <script src="capas.js"></script>
 <script>
-window.ready = document.fonts.load("100px 'Gasoek One'").then(() => { document.getElementById('art').innerHTML = DEFS + BONECO_DEFS + capaCurto1(); return document.fonts.ready; });
+const arte = new Image(); arte.src = 'curto-1-capa-arte.jpg';
+window.ready = arte.decode().then(() => { document.getElementById('art').innerHTML = capaCurto1(); });
 </script>
 </body>
 </html>

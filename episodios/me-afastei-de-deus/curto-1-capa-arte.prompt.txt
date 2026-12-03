@@ -1,4 +1,6 @@
 # Prompt da arte da capa do Short (curto-1-capa-arte.jpg), no formato da seção 9 do manual de thumbnail do MARK1.
+# Gerada pelo Giovanni no ChatGPT em 2026-12-03 com este texto e aprovada por ele ("com essa capa mesmo"): é a
+# referência do padrão de capas (AGENTS.md, "Capa e miniatura").
 # Para gerar no ChatGPT (2026-12-03): anexe episodios/jezabel-historia/miniatura-arte.jpg como Imagem 1 e cole o texto
 # abaixo da linha. Regras de 2026-12-03 no AGENTS.md: quase nada escrito, arte do GPT, e a capa do curto bem diferente
 # das miniaturas do longo (o filho sozinho e triste, no chiqueiro e olhando a casa ao longe, em luz escura e laranja).

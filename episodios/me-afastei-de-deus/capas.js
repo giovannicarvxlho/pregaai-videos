@@ -228,19 +228,10 @@ function miniD() {
 }
 
 // ------------------------------------------------------------------ capa do Short (1080×1920): o anel
+// Arte do GPT (curto-1-capa-arte.jpg, 1024×1536; prompt em curto-1-capa-arte.prompt.txt), gerada pelo Giovanni no
+// ChatGPT em 2026-12-03 e aprovada por ele ("com essa capa mesmo"). Sem texto (regra de 2026-12-03). O recorte 9:16
+// vai de x 120 a 984 da arte: o cabelo do filho perde um fio à esquerda e o rosto do pai fica inteiro à direita.
+// No miolo 3:4 do perfil (y 240 a 1680) ficam o rosto do filho, o anel e o pai.
 function capaCurto1() {
-  let s = capaFundo([[0, '#2A1420'], [0.5, '#8A3A2A'], [0.8, '#E59A3E'], [1, '#5A2A18']]);
-  s += capaRaios(540, 1300, 1600, 20, '#FFE7A8', 0.24, 4);
-  s += capaLuz(540, 1260, 760, '#FFD36B', 0.95);
-  s += capaMotas(60, 500, 960, 1100, 70, 13, '#FFE7B0', 0.7);
-  // o rosto do filho, chorando, olhando para a mão
-  s += rosto({ x: 540, y: 780, s: 0.95, skin: P_FILHO.skin, hair: P_FILHO.hair, robe: P_FILHO.robe, mood: 'choro', look: [0, 0.8], lado: -1, luz: '#FFD36B', contorno: 10 });
-  // a mão aberta do filho e a mão do pai pondo o anel
-  s += mao(470, 1560, 1.35, P_FILHO.skin, { manga: P_FILHO.robe, rot: 8 });
-  s += mao(760, 1250, 1.2, P_PAI.skin, { manga: P_PAI.robe, rot: 200, flip: true });
-  s += anelOuro(520, 1290, 1.35, -10);
-  s += capaLuz(520, 1270, 160, '#FFF4C8', 0.8);
-  s += capaVinheta(0.55);
-  s += capaTexto([{ t: 'O FILHO', w: 880 }, { t: 'QUE VOLTOU', w: 940, fill: 'ouro' }], { x: 540, y: 250, anchor: 'middle' });
-  return s;
+  return capaArte('curto-1-capa-arte.jpg', 1024, 1536, { cx: 552 });
 }
