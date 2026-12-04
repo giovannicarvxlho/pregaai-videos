@@ -9,8 +9,10 @@
 #   1. junta as partes (tools/juntar.py) e cria o data.js (tools/tempos.py --novo --longo);
 #   2. insere pausas depois de algumas frases, para a animação ter tempo, e desloca os tempos do data.js;
 #   3. mede a abertura da boca na própria voz (BOCA).
-# A chamada do fim (parte 8, texto aprovado pelo Giovanni em 2026-12-04) não está no original: é gerada pelo
-# tools/narrar.py em cta/ (mesma voz e ajustes) e entra como partes/08.mp3, no volume das outras partes.
+# A pausa do app no meio (parte 4) e a chamada do fim (parte 9), textos aprovados pelo Giovanni em 2026-12-04, não
+# estão no original: são gerados pelo tools/narrar.py em pausa/ e cta/ (mesma voz e ajustes) e entram como
+# partes/04.mp3 e partes/09.mp3, no volume das partes vizinhas. As 7 partes do original são as 1, 2, 3, 5, 6, 7 e 8.
+# A versão do TikTok troca "O link tá na descrição." por "O link tá na bio." (pausa-tiktok/): ver tiktok.py.
 #   python3 episodios/jesus-dormiu-na-tempestade/preparar.py            (numpy, ffmpeg e sherpa-onnx)
 #   python3 episodios/jesus-dormiu-na-tempestade/preparar.py --partes   refaz o passo 0 (as partes e os tempos)
 import difflib, json, os, re, subprocess, sys, unicodedata
@@ -24,9 +26,12 @@ ORIGINAL = os.path.join(AQUI, 'narration-original.mp3')
 PAUSAS = {
     11: 0.5,   # "Vamos atravessar para o outro lado.": o barco sai da praia
     23: 0.6,   # "De repente, levantou-se um forte vendaval."
-    42: 0.8,   # "Aquiete-se! Acalme-se!": o vento para
-    43: 0.4,   # "Na mesma hora, o vento parou."
+    46: 0.8,   # "Aquiete-se! Acalme-se!": o vento para
+    47: 0.4,   # "Na mesma hora, o vento parou."
 }
+
+# as 7 partes do áudio original, na ordem: os índices delas no narracao.txt (a 4ª parte do texto é a pausa do app)
+ORIG = [0, 1, 2, 4, 5, 6, 7]
 
 NUM = {'1': 'um', '2': 'dois', '3': 'tres', '4': 'quatro'}
 
@@ -50,7 +55,8 @@ def pcm(p, sr):
 def partes():
     """Passo 0: partes/NN.mp3 e partes/NN.tempos.json a partir do áudio original."""
     import sherpa_onnx
-    textos = [p.strip() for p in open(os.path.join(AQUI, 'narracao.txt'), encoding='utf-8').read().split('\n---\n') if p.strip()][:7]
+    textos = [p.strip() for p in open(os.path.join(AQUI, 'narracao.txt'), encoding='utf-8').read().split('\n---\n') if p.strip()]
+    textos = [textos[i] for i in ORIG]
     x = pcm(ORIGINAL, 16000)
     # energia a cada 10 ms
     h = 160
@@ -75,7 +81,7 @@ def partes():
     rec = sherpa_onnx.OfflineRecognizer.from_whisper(encoder=f'{mdir}/small-encoder.int8.onnx', decoder=f'{mdir}/small-decoder.int8.onnx',
                                                      tokens=f'{mdir}/small-tokens.txt', language='pt', task='transcribe', num_threads=4)
     os.makedirs(os.path.join(AQUI, 'partes'), exist_ok=True)
-    for n, ((a, b), texto) in enumerate(zip(trechos, textos), 1):
+    for (a, b), texto, n in zip(trechos, textos, [i + 1 for i in ORIG]):
         ini, fim = max(0, a - 3) / 100, (b + 3) / 100   # 30 ms de folga
         mp3 = os.path.join(AQUI, 'partes', f'{n:02d}.mp3')
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{ini:.3f}', '-to', f'{fim:.3f}', '-i', ORIGINAL,
@@ -178,7 +184,7 @@ def partes():
                   open(mp3[:-4] + '.tempos.json', 'w', encoding='utf-8'), ensure_ascii=False)
 
 
-if '--partes' in sys.argv or not os.path.exists(os.path.join(AQUI, 'partes', '07.tempos.json')):
+if '--partes' in sys.argv or not os.path.exists(os.path.join(AQUI, 'partes', '08.tempos.json')):
     partes()
 
 def lufs(p):
@@ -186,15 +192,18 @@ def lufs(p):
     return float(r[r.rfind('Summary:'):].split('I:')[1].split('LUFS')[0])
 
 
-# parte 8, a chamada: o mp3 da ElevenLabs só com ganho (o tempo de cada letra continua valendo), no volume da parte 7
-CTA = os.path.join(AQUI, 'cta', 'narration.mp3')
-if os.path.exists(CTA):
-    ganho = lufs(os.path.join(AQUI, 'partes', '07.mp3')) - lufs(CTA)
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', CTA, '-af', f'volume={ganho:.2f}dB', '-ar', str(SR), '-ac', '1', '-b:a', '192k',
-                    os.path.join(AQUI, 'partes', '08.mp3')], check=True)
-    import shutil
-    shutil.copyfile(CTA[:-4] + '.tempos.json', os.path.join(AQUI, 'partes', '08.tempos.json'))
-    print(f'parte 8 (chamada): {ganho:+.1f} dB')
+# partes 4 (a pausa do app) e 9 (a chamada): o mp3 da ElevenLabs só com ganho (o tempo de cada letra continua valendo),
+# no volume da parte de antes
+import shutil
+for pasta, n, viz in (('pausa', 4, 3), ('cta', 9, 8)):
+    mp3 = os.path.join(AQUI, pasta, 'narration.mp3')
+    if not os.path.exists(mp3):
+        sys.exit(f'✘ falta {mp3} (python3 tools/narrar.py episodios/jesus-dormiu-na-tempestade/{pasta})')
+    ganho = lufs(os.path.join(AQUI, 'partes', f'{viz:02d}.mp3')) - lufs(mp3)
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', mp3, '-af', f'volume={ganho:.2f}dB', '-ar', str(SR), '-ac', '1', '-b:a', '192k',
+                    os.path.join(AQUI, 'partes', f'{n:02d}.mp3')], check=True)
+    shutil.copyfile(mp3[:-4] + '.tempos.json', os.path.join(AQUI, 'partes', f'{n:02d}.tempos.json'))
+    print(f'parte {n} ({pasta}): {ganho:+.1f} dB')
 
 subprocess.run([sys.executable, os.path.join(RAIZ, 'tools', 'juntar.py'), AQUI], check=True)
 dj = os.path.join(AQUI, 'data.js')

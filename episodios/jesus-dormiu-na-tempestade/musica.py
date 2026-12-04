@@ -46,38 +46,44 @@ PECAS = [
         ('medo', at(25), at(28), ['experienced fishermen afraid of dying', 'driving low strings with heavy drums', 'fear and urgency', 'continuous'], ['happy', 'silence']),
         ('sono', at(28), at(31), ['the storm goes on, muffled and far away, while one man sleeps in peace', 'soft warm sustained strings and harp floating above a distant low rumble', 'serene and mysterious'], ['loud', 'drums']),
     ]),
+    # a pausa do app no meio (aprovada em 2026-12-04): leve e calma, e a tensão volta em "Agora faltam duas respostas"
+    ('pausa', [
+        ('app', at(31), at(34), ['light warm and calm', 'soft harp and gentle strings', 'modern and simple', 'quiet'], ['dark', 'drums', 'epic']),
+        ('faltam', at(34), at(35), ['mysterious tension returns', 'low string pulse', 'suspense', 'D minor'], ['happy']),
+    ]),
     ('grito', [
-        ('capitulo3', at(31), at(32), HIT + ['D minor'], ['happy']),
-        ('panico', at(32), at(34), ['panic in a boat filling with water', 'urgent driving strings and taiko', 'desperate shouting energy', 'climax', 'continuous, no pauses'], ['calm', 'happy', 'silence']),
-        ('peso', at(34), at(39), ['heavy and somber', 'slow low cello and duduk', 'the weight of an accusation', 'quiet'], ['drums', 'happy', 'epic']),
-        ('hoje', at(39), at(40), ['intimate night of today', 'rain on a window', 'warm soft strings and a lonely duduk', 'introspective'], ['drums', 'loud']),
+        ('capitulo3', at(35), at(36), HIT + ['D minor'], ['happy']),
+        ('panico', at(36), at(38), ['panic in a boat filling with water', 'urgent driving strings and taiko', 'desperate shouting energy', 'climax', 'continuous, no pauses'], ['calm', 'happy', 'silence']),
+        ('peso', at(38), at(43), ['heavy and somber', 'slow low cello and duduk', 'the weight of an accusation', 'quiet'], ['drums', 'happy', 'epic']),
+        ('hoje', at(43), at(44), ['intimate night of today', 'rain on a window', 'warm soft strings and a lonely duduk', 'introspective'], ['drums', 'loud']),
     ]),
     ('repreensao', [
-        ('levantou', at(40), at(42), ['he stands up in the storm', 'the storm still rages', 'tense rising strings and drums', 'building'], ['calm', 'happy']),
-        ('aquiete', at(42), at(43) - 0.3, ['the storm at its peak', 'a huge orchestral swell with taiko and brass to a commanding climax', 'ends with one final massive hit'], ['calm', 'silence']),
+        ('levantou', at(44), at(46), ['he stands up in the storm', 'the storm still rages', 'tense rising strings and drums', 'building'], ['calm', 'happy']),
+        ('aquiete', at(46), at(47) - 0.3, ['the storm at its peak', 'a huge orchestral swell with taiko and brass to a commanding climax', 'ends with one final massive hit'], ['calm', 'silence']),
     ]),
     ('bonanca', [
-        ('silencio', at(43) - 0.3 + 0.6, at(45), ['sudden complete stillness', 'very soft shimmering high strings and harp', 'glassy calm sea under the stars', 'awe', 'D major'], ['drums', 'loud']),
-        ('espelho', at(45), at(48), ['peaceful wonder', 'gentle warm strings and soft ney flute', 'the sea is like a mirror', 'D major'], ['drums', 'loud', 'dark']),
+        ('silencio', at(47) - 0.3 + 0.6, at(49), ['sudden complete stillness', 'very soft shimmering high strings and harp', 'glassy calm sea under the stars', 'awe', 'D major'], ['drums', 'loud']),
+        ('espelho', at(49), at(52), ['peaceful wonder', 'gentle warm strings and soft ney flute', 'the sea is like a mirror', 'D major'], ['drums', 'loud', 'dark']),
     ]),
     ('pergunta', [
-        ('pergunta', at(48), at(50), ['one soft deep hit, then a tender question in a calm night', 'warm strings and solo ney flute', 'gentle'], ['loud', 'epic']),
-        ('memoria', at(50), at(51), ['nostalgic memory of the shore', 'warm oud motif', 'soft'], ['drums', 'epic']),
-        ('promessa', at(51), at(52), ['a steady promise', 'rising hopeful strings', 'the boat will reach the other side', 'D major'], ['dark']),
-        ('confianca', at(52), at(53), ['bittersweet', 'a small lamp blown out by the wind', 'soft sad cello, then one warm note remains'], ['drums', 'loud']),
+        ('pergunta', at(52), at(54), ['one soft deep hit, then a tender question in a calm night', 'warm strings and solo ney flute', 'gentle'], ['loud', 'epic']),
+        ('memoria', at(54), at(55), ['nostalgic memory of the shore', 'warm oud motif', 'soft'], ['drums', 'epic']),
+        ('promessa', at(55), at(56), ['a steady promise', 'rising hopeful strings', 'the boat will reach the other side', 'D major'], ['dark']),
+        ('confianca', at(56), at(57), ['bittersweet', 'a small lamp blown out by the wind', 'soft sad cello, then one warm note remains'], ['drums', 'loud']),
     ]),
     ('fim', [
-        ('quem_e', at(53), at(54), ['awe and holy fear', 'mysterious shimmering strings and low drone', 'quiet wonder'], ['happy', 'drums']),
-        ('curas', at(54), at(55), ['memory of healings', 'warm gentle oud and strings'], ['dark', 'drums']),
-        ('juntas', at(55), at(56), ['everything comes together', 'warm orchestra building', 'D major'], ['dark']),
-        # fim.mp3 foi gerado antes da chamada, quando a fala terminava em 273,00 s e o vídeo em 279,00 s: os números
-        # fixos mantêm o plano igual ao do arquivo. A chamada entra por cima do "cartao" dela (som.py faz a fusão).
-        ('amanhecer', at(56), 273.00 + 0.2, ['dawn over a calm lake', 'hopeful full warm orchestra', 'emotional resolution', 'D major'], ['dark']),
-        ('cartao', 273.00 + 0.2, 279.00, ['soft gentle closing', 'warm harp and strings', 'calm ending that fades out'], ['drums']),
+        ('quem_e', at(57), at(58), ['awe and holy fear', 'mysterious shimmering strings and low drone', 'quiet wonder'], ['happy', 'drums']),
+        ('curas', at(58), at(59), ['memory of healings', 'warm gentle oud and strings'], ['dark', 'drums']),
+        ('juntas', at(59), at(60), ['everything comes together', 'warm orchestra building', 'D major'], ['dark']),
+        # fim.mp3 foi gerado antes da chamada, quando a fala terminava em 273,00 s e o vídeo em 279,00 s (295,00 e
+        # 301,00 depois dos 22,00 s da pausa do app): os números fixos mantêm o plano igual ao do arquivo. A chamada entra
+        # por cima do "cartao" dela (som.py faz a fusão).
+        ('amanhecer', at(60), 295.00 + 0.2, ['dawn over a calm lake', 'hopeful full warm orchestra', 'emotional resolution', 'D major'], ['dark']),
+        ('cartao', 295.00 + 0.2, 301.00, ['soft gentle closing', 'warm harp and strings', 'calm ending that fades out'], ['drums']),
     ]),
     # a chamada do fim (compartilhar e se inscrever, aprovada em 2026-12-04) e o cartão final do app
     ('chamada', [
-        ('pedido', at(58), AUDIO_END + 0.2, ['gentle and hopeful after a storm', 'soft harp and warm strings', 'D major', 'quiet, under a voice'], ['drums', 'epic', 'dark']),
+        ('pedido', at(62), AUDIO_END + 0.2, ['gentle and hopeful after a storm', 'soft harp and warm strings', 'D major', 'quiet, under a voice'], ['drums', 'epic', 'dark']),
         ('cartao', AUDIO_END + 0.2, DURATION, ['soft gentle closing', 'warm harp and strings', 'calm ending that fades out'], ['drums']),
     ]),
 ]

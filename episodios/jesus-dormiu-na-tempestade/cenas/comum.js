@@ -15,7 +15,7 @@
 //  1. limites e fala
 //     LIMITES[k]                    início do bloco k + 1 (bloco k vai de LIMITES[k - 1] a LIMITES[k])
 //     bocaDe(t, i)                  abertura da boca (0 a 1) de quem fala a frase i inteira
-//     falaEntre(t, a, b)            idem, só entre os instantes a e b (ex.: de wt(33, 'Mestre') a fim(33))
+//     falaEntre(t, a, b)            idem, só entre os instantes a e b (ex.: de wt(37, 'Mestre') a fim(37))
 //     wt(i, 'palavra', d = 0)       instante da palavra na frase i (do SEGS; funciona na hora em que o bloco carrega)
 //     PI, mix(corA, corB, k), mix3([c0, c1, c2], k), suave(pontos, fechado), tinta(cor, op)
 //  2. personagens: JESUS, DISC(i) (os 12 discípulos, i de 0 a 11), MOLHADO(c), HOJE, POVO(i), PELE
@@ -92,7 +92,7 @@
 // Início de cada bloco de cenas (montar.cjs): bloco k vai de LIMITES[k - 1] a LIMITES[k].
 // 1 o gancho (frases 0-7) · 2 a 1ª resposta: a praia e os outros barcos (8-19) · 3 a 2ª: a tempestade e o sono (20-30)
 // 4 a 3ª: o grito (31-39) · 5 o mar se cala (40-47) · 6 a 4ª: a pergunta (48-52) · 7 o fim (53-57; o cartão final vem depois)
-const LIMITES = [0, at(8), at(20), at(31), at(40), at(48), at(53), at(58), AUDIO_END + 0.2]; // bloco 8: a chamada do fim
+const LIMITES = [0, at(8), at(20), at(31), at(35), at(44), at(52), at(57), at(62), AUDIO_END + 0.2]; // bloco 4: a pausa do app; bloco 9: a chamada do fim
 // abertura da boca de quem fala a frase i (ou um trecho dela), medida na narração
 const bocaDe = (t, i) => falar(t, seg(i), fim(i));
 const falaEntre = (t, a, b) => falar(t, a, b);

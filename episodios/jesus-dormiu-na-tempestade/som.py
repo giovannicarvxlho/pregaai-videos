@@ -166,7 +166,8 @@ def golpe(t, pk=-8, cauda=1.2, estalo=-7):
 
 # ------------------------------------------------------------------ voz
 # a voz vem da narração com as pausas, nivelada como o build.sh faz (loudnorm), para os picos não travarem o volume final
-_raw = subprocess.check_output(['ffmpeg', '-v', 'error', '-i', os.path.join(AQUI, 'narration.mp3'), '-af', f'loudnorm=I=-15:TP=-2.5:LRA=9,aresample={SR}', '-ac', '2', '-f', 'f32le', '-'])
+# SOM_NARRACAO e SOM_SAIDA trocam a voz e o .wav (a versão do TikTok, com "O link tá na bio.": ver tiktok.py)
+_raw = subprocess.check_output(['ffmpeg', '-v', 'error', '-i', os.environ.get('SOM_NARRACAO', os.path.join(AQUI, 'narration.mp3')), '-af', f'loudnorm=I=-15:TP=-2.5:LRA=9,aresample={SR}', '-ac', '2', '-f', 'f32le', '-'])
 voz = np.frombuffer(_raw, np.float32).reshape(-1, 2).astype(np.float64)[:N]; voz = np.concatenate([voz, np.zeros((N - len(voz), 2))])
 ev = nivel(passa(voz, lo=150, hi=5000), 0.02); ref = np.percentile(dB(ev[ev > ev.max() * 0.03]), 80)
 fala = seguidor(np.clip((dB(ev) - (ref - 28)) / 16, 0, 1), 0.012, 0.22)
@@ -189,7 +190,7 @@ def celular(x, quanto=1.0):
 # entra no próprio início (inicio_no_video do .json), sem deslocar. Entre uma peça e a seguinte, 0,6 s de fusão.
 # Trecho: (início no vídeo, fim, peça, ponto da peça que cai no início, taxa, ganho em dB, fade de entrada, de saída).
 cues = T['SOM']
-PECAS = ['gancho', 'praia', 'tempestade', 'grito', 'repreensao', 'bonanca', 'pergunta', 'fim', 'chamada']
+PECAS = ['gancho', 'praia', 'tempestade', 'pausa', 'grito', 'repreensao', 'bonanca', 'pergunta', 'fim', 'chamada']
 ORDEM = [n for n in PECAS if os.path.exists(os.path.join(SONS, n + '.mp3'))]
 for n in PECAS:
     if n not in ORDEM: print(f'  ! música {n!r} ainda não existe em sons/ (python3 episodios/{EP}/musica.py): o trecho sai só com efeitos')
@@ -241,7 +242,7 @@ for c in cues:
     except StopIteration:
         print(f'  ! efeito {nome!r} não existe (t={t:.2f})')
 # golpe de cinema no fim da última fala (o resto vem da lista das cenas)
-golpe(fim(57) - 0.05, -14)                        # na última palavra da história, antes da chamada
+golpe(fim(61) - 0.05, -14)                        # na última palavra da história, antes da chamada
 
 # ------------------------------------------------------------------ mixagem
 ambiente = BUS['amb'] * db2(-3.0 * FALA)[:, None]
@@ -277,7 +278,7 @@ for (t0, t1, nome, *_ ) in MUSICA:
     jm = j & JF
     if jm.sum() > SR:
         print(f"  {nome:14s} {t0:6.1f}-{t1:6.1f} s: música {lufs(BUS['musica'][jm])[0] - lufs(voz[jm])[0]:+5.1f} LU em relação à voz")
-wav = os.path.join(RAIZ, 'out', EP + '-som.wav'); gravar(mix, wav)
+wav = os.environ.get('SOM_SAIDA', os.path.join(RAIZ, 'out', EP + '-som.wav')); gravar(mix, wav)
 if '--so-fundo' in sys.argv: gravar(fundo_f, os.path.join(RAIZ, 'out', EP + '-fundo.wav'))
 # só a música, no mesmo ganho e com a mesma redução do fundo (os curtos podem abaixar a música sem abaixar os efeitos)
 if '--so-musica' in sys.argv: gravar(BUS['musica'] * db2(g) * subir(red, len(fundo))[:, None], os.path.join(RAIZ, 'out', EP + '-musica.wav'))
