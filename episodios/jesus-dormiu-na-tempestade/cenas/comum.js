@@ -29,14 +29,17 @@
 //     chuva(t, o)                   chuva inclinada: o.n, o.ang, o.vel, o.len, o.op, o.cor, o.tempo, o.parada (0 a 1)
 //     vento(t, o)                   rajadas curvas (linhas de vento): o.n, o.ang, o.sp, o.op, o.y0, o.y1, o.seed
 //     marGal(t, o)                  o mar inteiro do horizonte para baixo: o.y (horizonte), o.bravo (0 espelho a 1
-//                                   tempestade), o.hora, o.ox (andar de lado), o.reflexo (x da lua ou do sol), o.estrelas
-//     ondaFrente(t, o)              onda na frente (cobre o fundo do barco): o.y, o.bravo, o.hora, o.d, o.ox, o.seed
+//                                   tempestade), o.hora, o.ox (andar de lado), o.reflexo (x da lua ou do sol), o.reflexoOp,
+//                                   o.estrelas, o.linhas, o.seed, o.fundo
+//     ondaFrente(t, o)              onda na frente (cobre o fundo do barco): o.y, o.bravo, o.hora, o.d, o.ox, o.altura,
+//                                   o.seed, o.fundo. Com o mar calmo é opcional (ela escurece o pé do quadro)
 //     respingo(t, t0, x, y, o)      onda batendo: gotas e espuma subindo e caindo em ~1 s (o.s, o.n, o.dir, o.altura)
 //     montanhas(t, o)               os montes em volta do lago: o.y (horizonte), o.hora, o.alto, o.vales ([x, ...])
 //     ventoVale(t, t0, xv, o)       o vento frio descendo pelo vale em xv até o lago (o.y, o.op, o.n)
 //     praia(t, o)                   areia: o.lado ('baixo' | 'esq' | 'dir'), o.y, o.topo, o.base, o.hora
 //  4. barco
-//     BARCO                         pontos do convés em coordenadas do barco (ver abaixo)
+//     BARCO                         pontos do barco: PISO, BANCO, BORDA, DECK, TRAVESSEIRO, OMBRO, POPA, MASTRO, MEIO,
+//                                   PROA, LAMP, TOPO (em coordenadas do barco; ver a seção 4)
 //     barcoGal(t, o)                o barco de pesca da Galileia: devolve { tras, casco, frente, dentro(svg), pos(lx, ly),
 //                                   tudo(pessoas) }. o: x, y (linha d'água na tela), s, rot, flip, agua (0 a 1), vela
 //                                   ('enrolada' | 'cheia' | 'batendo' | 'rasgada'), rasgo (0 a 1), vento, remos, remada,
@@ -49,8 +52,9 @@
 //  5. pessoas deitadas e sentadas, Jesus dormindo
 //     deita(o, rot, px, py, kx, ky, extra)   boneco deitado de lado (como o da jezabel-historia)
 //     sentado(o)                    boneco sentado no chão (o.y = chão; o.k de 0 em pé a 1 sentado)
-//     jesusDormindo(t, o)           Jesus dormindo de lado: o.x, o.y (topo do travesseiro, onde a cabeça apoia), o.s,
-//                                   o.rot, o.flip, o.travesseiro, o.respira, o.sacode (0 a 1), o.face, o.vento
+//     jesusDormindo(t, o)           Jesus dormindo de lado, coberto com o manto: o.x, o.y (topo do travesseiro, onde a
+//                                   cabeça apoia), o.s, o.rot, o.flip, o.travesseiro, o.respira, o.sacode (0 a 1), o.face,
+//                                   o.tilt, o.armR, o.c
 //     jesusNaPopa(t, B, o)          o mesmo, já deitado na popa do barco B (balança com ele)
 //  6. mapa, pergaminho, selos, lupa e cartões
 //     mapaGalileia(t, o)            mapa desenhado do lago: o.rota (0 a 1), o.tempestade (0 a 1), o.marca (0 a 1), o.fundo
@@ -73,8 +77,13 @@
 //   Dentro de B.tudo/B.dentro o boneco usa as coordenadas do barco (s do boneco = 1 para o tamanho natural; o barco
 //   escala, gira e espelha tudo junto). De pé no barco: pés em y = BARCO.PISO (-95); o casco esconde até os joelhos
 //   (a borda fica em y ~ -205 no meio). Sentado no banco: fig com y = BARCO.PISO + 120 (o casco esconde as pernas).
-//   Na popa, sobre o convés: y = BARCO.DECK. Jesus dormindo: B.tudo(jesusNaPopa(t) + outros) ou, fora do B.tudo,
-//   B.dentro(jesusDormindo(t, { x: BARCO.TRAVESSEIRO[0], y: BARCO.TRAVESSEIRO[1], travesseiro: false })).
+//   Na popa, sobre o convés (x -1150 a -470): y = BARCO.DECK. Jesus dormindo: B.tudo(jesusNaPopa(t) + outros) ou, fora
+//   do B.tudo, B.dentro(jesusDormindo(t, { x: BARCO.TRAVESSEIRO[0], y: BARCO.TRAVESSEIRO[1], travesseiro: false })); ele
+//   ocupa x -1050 a -530 e y -470 a -255 do barco, com a cabeça na almofada em x -960 e o ombro em BARCO.OMBRO
+//   ([-871, -342]). Quem o acorda fica de pé no piso, junto dos pés dele, em BARCO.POPA ([-600, -95]), inclinado para a
+//   popa e desenhado DEPOIS de jesusNaPopa (mais perto de x -760 ele tapa o rosto de Jesus):
+//     const [px, py] = BARCO.POPA, [ox, oy] = BARCO.OMBRO;
+//     fig({ x: px, y: py, s: 1, c: DISC(0), t, lean: -14, armL: { to: [ox - px, oy - py] }, armR: { to: [ox - px + 90, oy - py + 40] } })
 //   B.pos(lx, ly) dá o ponto do barco na tela já girado (para câmera, respingo, luz); B.rot é o ângulo.
 //   Camadas: B.tras (vela, mastro, parede de dentro, convés, travesseiro) → gente → B.casco (água de dentro, costado,
 //   remos) → B.frente (lamparina e a luz dela) → ondaFrente(...). B.tudo(gente) já faz essa ordem.
@@ -176,28 +185,38 @@ function ceu(tipo, t = 0, o = {}) {
   return s;
 }
 
-// Céu da tempestade: fundo quase preto e três camadas de nuvens pesadas que rolam com o vento (de longe, pequenas e
-// baixas; de perto, enormes no alto). o.forma (0 a 1): o céu fechando (0 = sem nuvem, pinte antes o céu da tarde e
-// suba forma); o.flash (0 a 1, use luzRelampago): as nuvens acendem por baixo; o.y: horizonte (onde as nuvens de longe
-// encostam, padrão 560); o.vento: px/s (padrão 70); o.seed.
+// Céu da tempestade: fundo quase preto e três tetos de nuvem pesada, cada um com a borda de baixo em gomos que rolam com
+// o vento (o de longe, claro e baixo, para um pouco acima do horizonte; o de perto, escuro e enorme, no alto do quadro). Os gomos têm
+// a barriga mais clara (a luz de baixo) e acendem com o relâmpago. o.forma (0 a 1): o céu fechando (0 = sem nuvem: pinte
+// antes o céu da tarde e suba forma; as nuvens descem do alto e o fundo escurece); o.flash (0 a 1, use luzRelampago);
+// o.y: horizonte (padrão 560); o.vento: px/s (padrão 70); o.seed.
 function ceuTempestade(t, o = {}) {
-  const fo = clamp(o.forma ?? 1), fl = clamp(o.flash || 0), Y = o.y ?? 560, vt = o.vento ?? 70, r = rng(o.seed || 23);
+  const fo = clamp(o.forma ?? 1), fl = clamp(o.flash || 0), Y = o.y ?? 560, vt = o.vento ?? 70;
   if (fo <= 0.004) return '';
   const id = 'jdTmp' + (UID++);
-  let s = `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="0" y1="-500" x2="0" y2="${Y + 60}"><stop offset="0" stop-color="${mix('#06090C', '#5A6A86', fl * 0.6)}"/><stop offset="0.6" stop-color="${mix('#151E24', '#7A88A4', fl * 0.6)}"/><stop offset="1" stop-color="${mix('#2C3A40', '#A2B0C8', fl * 0.6)}"/></linearGradient>`;
-  s += `<rect x="-600" y="-500" width="3120" height="${Y + 560}" fill="url(#${id})" opacity="${r3(fo)}"/>`;
-  // camadas: [y do miolo, altura da faixa, raio mínimo, raio máximo, cor, velocidade, quantas]
-  const CAM = [[Y - 70, 90, 50, 110, '#2E3A40', 0.35, 26], [Y - 300, 220, 110, 200, '#222C32', 0.7, 22], [-60, 260, 190, 320, '#161E23', 1.2, 16]];
-  CAM.forEach(([cy, hh, r0, r1, cor, sp, n], li) => {
-    const c = mix(cor, '#8E9CB8', fl * (0.55 - li * 0.1)), borda = mix(shade(cor, 0.62), '#5A6A86', fl * 0.4), baixo = mix(shade(cor, 1.35), '#DCE6F6', fl * 0.8);
-    let corpo = '', luz = '';
-    for (let i = 0; i < n; i++) {
-      const bx = r() * 3400, by = cy + (r() - 0.5) * hh, rr = (r0 + r() * (r1 - r0)) * (0.35 + 0.65 * fo), ph = r() * 6;
-      const x = ((((bx + t * vt * sp) % 3400) + 3400) % 3400) - 700, y = by + Math.sin(t * 0.6 + ph) * 8, rad = rr * (1 + 0.05 * Math.sin(t * 0.8 + ph));
-      corpo += `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(rad)}"/>`;
-      luz += `<path d="M ${f1(x - rad * 0.75)} ${f1(y + rad * 0.55)} Q ${f1(x)} ${f1(y + rad * 0.95)} ${f1(x + rad * 0.75)} ${f1(y + rad * 0.55)}" fill="none" stroke="${baixo}" stroke-width="${f1(6 + rad * 0.05)}" stroke-linecap="round" opacity="${r3(0.3 + 0.5 * fl)}"/>`;
+  let s = `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="0" y1="-500" x2="0" y2="${Y + 60}"><stop offset="0" stop-color="${mix('#06090C', '#5A6A86', fl * 0.6)}"/><stop offset="0.6" stop-color="${mix('#151E24', '#7A88A4', fl * 0.6)}"/><stop offset="1" stop-color="${mix('#34444A', '#A2B0C8', fl * 0.6)}"/></linearGradient>`;
+  s += `<rect x="-600" y="-500" width="3120" height="${Y + 900}" fill="url(#${id})" opacity="${r3(fo)}"/>`;
+  // tetos: [borda de baixo, raio mínimo e máximo dos gomos, cor, velocidade, semente]
+  const TETO = [[Y - 120, 50, 90, '#3E4C52', 0.35, 1], [Y - 250, 100, 160, '#2A353B', 0.7, 2], [110, 160, 250, '#1A2328', 1.2, 3]];
+  const desce = E.out(fo);
+  TETO.forEach(([yb0, r0, r1, cor, sp, sd], li) => {
+    const r = rng((o.seed || 23) * 7 + sd), yb = lerp(-760, yb0, desce);
+    const gomos = []; let per = 0;
+    while (per < 3600) { const w = r0 + r() * (r1 - r0); gomos.push([w, (r() - 0.5) * r1 * 0.45, 0.6 + r() * 0.6]); per += 2 * w; }
+    const off = (((t * vt * sp) % per) + per) % per;
+    let x = -700 - per + off, i = 0, d = `M -700 -700 L -700 ${f1(yb)}`, luz = '';
+    while (x < 2700) {
+      const [w, dy, k] = gomos[i % gomos.length], xa = x, xb = x + 2 * w, yy = yb + dy + r1 * 0.3 * Math.sin((xa - off) * 0.0019 + sd * 2), h = w * k;
+      if (xb > -700) {
+        d += ` L ${f1(xa)} ${f1(yy)} C ${f1(xa)} ${f1(yy + h)} ${f1(xb)} ${f1(yy + h)} ${f1(xb)} ${f1(yy)}`;
+        luz += `M ${f1(xa + w * 0.25)} ${f1(yy + h * 0.55)} Q ${f1(xa + w)} ${f1(yy + h * 0.86)} ${f1(xb - w * 0.25)} ${f1(yy + h * 0.55)} `;
+      }
+      x = xb; i++;
     }
-    s += `<g opacity="${r3(fo)}"><g fill="${borda}" transform="translate(0 6)">${corpo}</g><g fill="${c}">${corpo}</g>${luz}</g>`;
+    d += ` L 2700 -700 Z`;
+    const c = mix(cor, '#8E9CB8', fl * (0.55 - li * 0.12));
+    s += `<g opacity="${r3(fo)}"><path d="${d}" fill="${c}" stroke="${mix(shade(cor, 0.55), '#4A5A76', fl * 0.4)}" stroke-width="5" stroke-linejoin="round"/>` +
+      `<path d="${luz}" fill="none" stroke="${mix(shade(cor, 1.45), '#E4ECFA', fl * 0.8)}" stroke-width="${f1(7 + li * 3)}" stroke-linecap="round" opacity="${r3(0.25 + 0.6 * fl)}"/></g>`;
   });
   return s;
 }
@@ -270,29 +289,54 @@ function vento(t, o = {}) {
   return `<g transform="rotate(${f1(o.ang || 0)} 960 540)">${s}</g>`;
 }
 
-// Uma fileira de onda: a crista fica mais aguda e alta com o bravo. Devolve a altura y em x e a lista de cristas.
-// (interna: usada por marGal e ondaFrente; d de 0 no horizonte a 1 perto da câmera)
+// Uma fileira de onda (interna: usada por marGal e ondaFrente; d de 0 no horizonte a 1 perto da câmera). É a onda de
+// Gerstner: os pontos se juntam nas cristas, que ficam agudas e tombadas para a frente (+x) com o bravo, e os vales
+// ficam largos (sem a linha dobrar sobre si mesma). A: altura da crista ao vale; lam: comprimento; pt(x0) dá o ponto
+// [x, y]; cristas(x0, x1) lista as cristas [x0 da crista, número dela].
 function _onda(t, yk, d, bv, ox, ph, amp = 1) {
-  const A = (3 + 150 * d) * (0.04 + 0.96 * bv) * amp, lam = 170 + 1100 * d, om = 0.9 + 1.5 * bv, sh = 1 + 2.6 * bv;
-  const th = (x) => (2 * PI * (x + ox * (0.25 + d))) / lam - om * t + ph;
-  const y = (x) => { const a = th(x), c = 0.5 + 0.5 * Math.cos(a); return yk - A * (Math.pow(c, sh) - 0.35) - A * 0.16 * Math.sin(1.9 * a + ph * 2); };
-  const cristas = (x0, x1) => { const L = []; const m0 = Math.ceil((th(x0)) / (2 * PI)), m1 = Math.floor(th(x1) / (2 * PI)); for (let m = m0; m <= m1; m++) { const x = ((2 * PI * m + om * t - ph) * lam) / (2 * PI) - ox * (0.25 + d); L.push([x, y(x), m]); } return L; };
-  return { A, lam, y, cristas };
+  const lam = 170 + 1150 * d, A = (4 + 250 * d) * (0.04 + 0.96 * bv) * amp, om = 0.9 + 1.4 * bv, k = (2 * PI) / lam;
+  const q = (0.08 + 0.67 * bv) / k, cl = (0.35 * bv) / k, ph2 = ph * 1.7, sh = ox * (0.25 + d);
+  const th = (x0) => k * (x0 + sh) - om * t + ph;
+  const pt = (x0) => { const a = th(x0), c = Math.cos(a); return [x0 - q * Math.sin(a) + cl * c, yk - A * 0.5 * (c + 0.22 * Math.cos(2.3 * a + ph2))]; };
+  const cristas = (x0, x1) => { const L = []; for (let m = Math.ceil(th(x0) / (2 * PI)); m <= Math.floor(th(x1) / (2 * PI)); m++) L.push([(2 * PI * m - ph + om * t) / k - sh, m]); return L; };
+  return { A, lam, k, pt, cristas, yk };
 }
-// desenha uma fileira: corpo cheio até o pé, contorno e, no mar bravo, espuma nas cristas e borrifo soprado
+// desenha uma fileira: corpo cheio até o pé (mais claro na crista, mais escuro no vale), o contorno e, no mar bravo,
+// a espuma das cristas (de longe, um risco branco; de perto, a crista branca com a barra em gomos) e o borrifo
 function _fileira(t, w, P, cor, d, bv, x0, x1, fundo, k) {
-  const step = clamp(w.lam / 16, 10, 46);
-  let pts = '', top = '';
-  for (let x = x0; x <= x1 + step; x += step) { const yy = w.y(x); pts += `${pts ? ' L' : 'M'} ${f1(x)} ${f1(yy)}`; top += `${top ? ' L' : 'M'} ${f1(x)} ${f1(yy + 3 + 2 * d)}`; }
-  let s = `<path d="${pts} L ${f1(x1 + step)} ${fundo} L ${x0} ${fundo} Z" fill="${cor}" stroke="${shade(cor, 0.7)}" stroke-width="${f1(1.5 + 3.5 * d)}" stroke-linejoin="round"/>`;
-  s += `<path d="${top}" fill="none" stroke="${P.linha}" stroke-width="${f1(2 + 3 * d)}" stroke-linecap="round" opacity="${r3((0.16 + 0.34 * bv) * (0.35 + 0.65 * d))}"/>`;
-  const fop = clamp((bv - 0.3) / 0.35) * (0.45 + 0.55 * d);
-  if (fop > 0.02 && d > 0.06) {
-    w.cristas(x0 - 200, x1 + 200).forEach(([xc, yc, m]) => {
-      const fw = w.lam * 0.17, fh = Math.max(4, w.A * 0.24);
-      let g = `<path d="M ${f1(xc - fw)} ${f1(yc + fh * 0.9)} C ${f1(xc - fw * 0.6)} ${f1(yc - fh * 0.4)} ${f1(xc + fw * 0.1)} ${f1(yc - fh * 1.1)} ${f1(xc + fw * 0.55)} ${f1(yc - fh * 0.2)} C ${f1(xc + fw * 0.75)} ${f1(yc + fh * 0.3)} ${f1(xc + fw * 0.45)} ${f1(yc + fh * 0.6)} ${f1(xc + fw * 0.2)} ${f1(yc + fh * 0.35)} C ${f1(xc)} ${f1(yc + fh * 0.9)} ${f1(xc - fw * 0.5)} ${f1(yc + fh * 1.1)} ${f1(xc - fw)} ${f1(yc + fh * 0.9)} Z" fill="${P.espuma}" stroke="${shade(cor, 0.7)}" stroke-width="${f1(1.5 + 2 * d)}"/>`;
-      g += `<path d="M ${f1(xc - fw * 0.9)} ${f1(yc + fh * 1.9)} q ${f1(fw * 0.3)} ${f1(fh * 0.5)} ${f1(fw * 0.6)} 0 t ${f1(fw * 0.6)} 0" fill="none" stroke="${P.espuma}" stroke-width="${f1(2 + 2.5 * d)}" stroke-linecap="round" opacity="0.55"/>`;
-      for (let j = 0; j < 3; j++) { const q = (((t * 1.1 + j * 0.33 + m * 0.21 + k * 0.13) % 1) + 1) % 1; g += `<circle cx="${f1(xc + fw * 0.3 + q * fw * 1.5)}" cy="${f1(yc - fh * 0.6 - Math.sin(q * PI) * w.A * 0.45)}" r="${f1((3 + 6 * d) * (1 - q * 0.7))}" fill="${P.espuma}" opacity="${r3(1 - q)}"/>`; }
+  const step = clamp(w.lam / 24, 8, 40), P_ = [];
+  for (let x = x0 - 200; x <= x1 + 200; x += step) P_.push(w.pt(x));
+  const lin = P_.map(([x, y], i) => `${i ? 'L' : 'M'} ${f1(x)} ${f1(y)}`).join(' ');
+  const id = 'jdOn' + (UID++);
+  let s = `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="0" y1="${f1(w.yk - w.A * 0.6)}" x2="0" y2="${f1(w.yk + w.A * 0.6 + 30)}"><stop offset="0" stop-color="${mix(cor, P.linha, 0.1 + 0.25 * bv)}"/><stop offset="1" stop-color="${shade(cor, 0.82)}"/></linearGradient>`;
+  s += `<path d="${lin} L ${x1 + 200} ${fundo} L ${x0 - 200} ${fundo} Z" fill="url(#${id})" stroke="${shade(cor, 0.62)}" stroke-width="${f1(1.5 + 3.5 * d)}" stroke-linejoin="round"/>`;
+  s += `<path d="${P_.map(([x, y], i) => `${i ? 'L' : 'M'} ${f1(x)} ${f1(y + 3 + 3 * d)}`).join(' ')}" fill="none" stroke="${P.linha}" stroke-width="${f1(2 + 3 * d)}" stroke-linecap="round" opacity="${r3((0.14 + 0.3 * bv) * (0.35 + 0.65 * d))}"/>`;
+  const fop = clamp((bv - 0.3) / 0.35) * (0.5 + 0.5 * d);
+  if (fop > 0.02 && d > 0.04) {
+    const kk = 1 / w.k, bd = shade(cor, 0.7);
+    w.cristas(x0 - 300, x1 + 300).forEach(([xc, m]) => {
+      const rr = rng(Math.abs(m * 31 + k * 7) + 1);
+      let g = '';
+      if (d < 0.3) {
+        // de longe: um risco de espuma deitado na crista
+        const p = []; for (let i = 0; i <= 6; i++) p.push(w.pt(xc + lerp(-0.9, 0.35, i / 6) * kk));
+        g += `<path d="${p.map(([x, y], i) => `${i ? 'L' : 'M'} ${f1(x)} ${f1(y + 1)}`).join(' ')}" fill="none" stroke="${P.espuma}" stroke-width="${f1(2 + 9 * d)}" stroke-linecap="round" stroke-linejoin="round"/>`;
+      } else {
+        // de perto: a crista branca, com a barra de baixo em três gomos que pingam
+        const n = 15, cima = [], baixo = [], fase = rr() * 2;
+        for (let i = 0; i <= n; i++) {
+          const u = i / n, [x, y] = w.pt(xc + lerp(-1.05, 0.62, u) * kk);
+          const esp = (w.A * 0.26 + 5) * Math.pow(Math.sin(PI * u), 0.6) * (0.5 + 0.5 * Math.abs(Math.cos(u * PI * 3 + fase)));
+          cima.push([x, y - 1.5]); baixo.push([x - 3, y + Math.max(2, esp)]);
+        }
+        baixo.reverse();
+        let dd = cima.map(([x, y], i) => `${i ? 'L' : 'M'} ${f1(x)} ${f1(y)}`).join(' ');
+        for (let i = 0; i < baixo.length - 1; i++) { const [ax, ay] = baixo[i], [bx, by] = baixo[i + 1]; dd += ` Q ${f1(ax)} ${f1(ay)} ${f1((ax + bx) / 2)} ${f1((ay + by) / 2)}`; }
+        g += `<path d="${dd} Z" fill="${P.espuma}" stroke="${bd}" stroke-width="${f1(1.5 + 2 * d)}" stroke-linejoin="round"/>`;
+        const [cx, cy] = w.pt(xc);
+        g += `<path d="M ${f1(cx - kk * 0.9)} ${f1(cy + w.A * 0.42)} q ${f1(kk * 0.3)} ${f1(w.A * 0.08)} ${f1(kk * 0.6)} 0 t ${f1(kk * 0.6)} 0" fill="none" stroke="${P.espuma}" stroke-width="${f1(2 + 2.5 * d)}" stroke-linecap="round" opacity="0.4"/>`;
+        for (let j = 0; j < 4; j++) { const qq = (((t * 1.2 + j * 0.25 + m * 0.21 + k * 0.13) % 1) + 1) % 1; g += `<circle cx="${f1(cx + kk * 0.2 + qq * kk * 1.6)}" cy="${f1(cy - Math.sin(qq * PI) * w.A * 0.35 - 4)}" r="${f1((2.5 + 6 * d) * (1 - qq * 0.7))}" fill="${P.espuma}" opacity="${r3(1 - qq)}"/>`; }
+      }
       s += OP(fop, g);
     });
   }
@@ -312,7 +356,7 @@ function marGal(t, o = {}) {
   // rastro de luz (lua ou sol) no mar calmo, por cima das fileiras (some quando o mar engrossa)
   const refl = (o.reflexoOp ?? 1) * (1 - clamp(bv * 1.6));
   const rastro = () => {
-    let g = `<ellipse cx="${o.reflexo}" cy="${Y + 6}" rx="220" ry="16" fill="${P.reflexo}" opacity="${r3(0.45 * refl)}"/>`;
+    let g = `<line x1="${o.reflexo - 160}" y1="${Y + 5}" x2="${o.reflexo + 160}" y2="${Y + 5}" stroke="${P.reflexo}" stroke-width="5" stroke-linecap="round" opacity="${r3(0.6 * refl)}"/>`;
     for (let j = 0; j < 30; j++) {
       const u = j / 30, yy = Y + 6 + (1120 - Y) * Math.pow(u, 1.25), hw = (18 + 230 * u) * (0.5 + 0.5 * Math.sin(t * 2.3 + j * 1.9)), xx = o.reflexo + Math.sin(t * 1.7 + j) * 10 * (1 + bv * 3);
       g += `<line x1="${f1(xx - hw)}" y1="${f1(yy)}" x2="${f1(xx + hw)}" y2="${f1(yy)}" stroke="${P.reflexo}" stroke-width="${f1(3 + 6 * u)}" stroke-linecap="round" opacity="${r3((0.85 - 0.4 * u) * refl)}"/>`;
@@ -345,22 +389,30 @@ function ondaFrente(t, o = {}) {
   }
   return s;
 }
-// Respingo: a onda bate no costado e joga água para cima (gotas e uma língua de espuma), de t0 a t0 + 1 s.
-// (x, y): onde bate; o.s (tamanho, 1); o.n (gotas, 16); o.dir (-1 a 1: para que lado espirra, 0 = para cima);
-// o.altura (px, 320); o.cor; o.seed. Som: 'agua' em t0.
+// Respingo: a onda bate no costado e joga água para cima, de t0 a t0 + 1 s: uma coroa de línguas de espuma que sobem
+// em leque e caem, e gotas. (x, y): onde bate; o.s (tamanho, 1); o.n (gotas, 18); o.dir (-1 a 1: para que lado
+// espirra, 0 = para cima); o.altura (px, 340); o.cor; o.seed; o.dur. Som: 'agua' em t0.
 function respingo(t, t0, x, y, o = {}) {
   const dt = t - t0, dur = o.dur ?? 1.0;
   if (dt < 0 || dt > dur) return '';
-  const k = o.s ?? 1, r = rng(o.seed || Math.round(t0 * 37)), cor = o.cor || '#E8F0F2', dir = o.dir || 0, alt = (o.altura ?? 320) * k, p = dt / dur;
+  const k = o.s ?? 1, r = rng(o.seed || Math.round(t0 * 37)), cor = o.cor || '#E8F0F2', bd = shade(cor, 0.62), dir = o.dir || 0, alt = (o.altura ?? 340) * k, p = dt / dur;
   let s = '';
-  // a língua de espuma (sobe e desmancha)
-  const lp = prog(dt, 0, 0.45), lh = alt * 0.8 * Math.sin(lp * PI), lw = 120 * k;
-  if (lh > 2) s += `<path d="M ${f1(x - lw)} ${f1(y)} C ${f1(x - lw * 0.6)} ${f1(y - lh * 0.6)} ${f1(x - lw * 0.2 + dir * 60 * k)} ${f1(y - lh)} ${f1(x + dir * 80 * k)} ${f1(y - lh * 1.05)} C ${f1(x + lw * 0.3 + dir * 60 * k)} ${f1(y - lh * 0.9)} ${f1(x + lw * 0.6)} ${f1(y - lh * 0.5)} ${f1(x + lw)} ${f1(y)} Z" fill="${cor}" opacity="${r3(0.85 * (1 - lp * 0.6))}" ${stk(3 * k, shade(cor, 0.6))}/>`;
-  for (let i = 0; i < (o.n ?? 16); i++) {
-    const a = -PI / 2 + (r() - 0.5) * 1.8 + dir * 0.5, v = (500 + r() * 600) * k * (alt / (320 * k)), g = 2200 * k;
-    const px = x + (r() - 0.5) * lw + Math.cos(a) * v * dt, py = y + Math.sin(a) * v * dt + 0.5 * g * dt * dt;
-    const rad = (6 + r() * 10) * k * (1 - p * 0.6);
-    s += `<circle cx="${f1(px)}" cy="${f1(py)}" r="${f1(rad)}" fill="${cor}" opacity="${r3(1 - p)}" ${stk(2 * k, shade(cor, 0.6))}/>`;
+  // línguas de espuma em leque: primeiro o contorno de todas (traço grosso), depois o recheio, para o traço ficar só
+  // em volta da coroa inteira
+  const lp = prog(dt, 0, dur * 0.7), sob = Math.sin(Math.min(1, lp * 1.25) * PI * 0.5) * (1 - Math.pow(lp, 3));
+  let formas = '';
+  for (let j = 0; j < 6; j++) {
+    const a = -PI / 2 + (j - 2.5) * 0.3 + dir * 0.45 + (r() - 0.5) * 0.15, L = alt * (0.45 + 0.55 * r()) * sob, wd = (26 + r() * 18) * k * (1 - lp * 0.5);
+    if (L < 6) continue;
+    const bx = x + (j - 2.5) * 22 * k, ex = bx + Math.cos(a) * L, ey = y + Math.sin(a) * L, nx = -Math.sin(a), ny = Math.cos(a);
+    formas += `<path d="M ${f1(bx - nx * wd)} ${f1(y - ny * wd * 0.3)} Q ${f1((bx + ex) / 2 - nx * wd * 0.9)} ${f1((y + ey) / 2 - ny * wd * 0.9)} ${f1(ex)} ${f1(ey)} Q ${f1((bx + ex) / 2 + nx * wd * 0.9)} ${f1((y + ey) / 2 + ny * wd * 0.9)} ${f1(bx + nx * wd)} ${f1(y + ny * wd * 0.3)} Z"/><circle cx="${f1(ex)}" cy="${f1(ey)}" r="${f1(wd * 0.7)}"/>`;
+  }
+  if (formas) s += OP(1 - lp * 0.6, `<g fill="${bd}" stroke="${bd}" stroke-width="${f1(7 * k)}" stroke-linejoin="round">${formas}</g><g fill="${cor}">${formas}</g>`);
+  // gotas
+  for (let i = 0; i < (o.n ?? 18); i++) {
+    const a = -PI / 2 + (r() - 0.5) * 1.9 + dir * 0.5, v = (520 + r() * 650) * k * (alt / (340 * k)), g = 2200 * k;
+    const px = x + (r() - 0.5) * 120 * k + Math.cos(a) * v * dt, py = y + Math.sin(a) * v * dt + 0.5 * g * dt * dt;
+    s += `<circle cx="${f1(px)}" cy="${f1(py)}" r="${f1((5 + r() * 9) * k * (1 - p * 0.6))}" fill="${cor}" opacity="${r3(1 - p)}" stroke="${bd}" stroke-width="${f1(2 * k)}"/>`;
   }
   return s;
 }
@@ -435,11 +487,13 @@ function praia(t, o = {}) {
 // Pontos do barco, em coordenadas do barco (s = 1, sem girar): origem na linha d'água, no meio do casco; a proa
 // fica em +x (para a direita; flip: true vira), a popa em -x. O casco vai de x -1200 a 1200 (~8 m).
 //   PISO: y dos pés de quem está de pé dentro do barco · BANCO: y do assento dos remadores · BORDA: a borda do costado
-//   no meio (o casco esconde o que está abaixo dela) · DECK: o convés elevado da popa (x -1150 a -560), onde Jesus dorme
-//   TRAVESSEIRO: [x, y] do topo da almofada (onde a cabeça apoia) · POPA: um lugar de pé no convés da popa ·
+//   no meio (o casco esconde o que está abaixo dela) · DECK: o convés elevado da popa (x -1150 a -470), onde Jesus dorme
+//   TRAVESSEIRO: [x, y] do topo da almofada (onde a cabeça apoia; Jesus deitado vai de x -1050 a -530) · OMBRO: o ombro
+//   de Jesus deitado (onde a mão de quem o acorda pega) · POPA: de pé no piso, junto dos pés de Jesus (quem o acorda
+//   fica aqui, inclinado para a popa, desenhado depois de jesusNaPopa) ·
 //   MASTRO: [x, y] do pé do mastro (de pé ao lado dele: x ± 120) · MEIO, PROA: lugares de pé · LAMP: a lamparina
 //   pendurada na popa · TOPO: o alto do mastro.
-const BARCO = { L: 1200, PISO: -95, BANCO: -150, BORDA: -205, DECK: -262, TRAVESSEIRO: [-1040, -300], POPA: [-860, -262], MASTRO: [140, -95], MEIO: [-250, -95], PROA: [860, -105], LAMP: [-1236, -428], TOPO: [140, -1180] };
+const BARCO = { L: 1200, PISO: -95, BANCO: -150, BORDA: -205, DECK: -262, TRAVESSEIRO: [-960, -300], OMBRO: [-871, -342], POPA: [-600, -95], MASTRO: [140, -95], MEIO: [-250, -95], PROA: [860, -105], LAMP: [-1236, -428], TOPO: [140, -1180] };
 // balanço do barco no mar: bravo 0 a 1; fase muda o ritmo (cada barco com a sua). Devolve { rot (graus), dy (px) }.
 function balanco(t, bravo = 0, fase = 0) {
   const b = clamp(bravo);
@@ -526,19 +580,19 @@ function barcoGal(t, o = {}) {
   tr += `<line x1="${VX0 - 30}" y1="${VY0}" x2="${VX1 + 30}" y2="${VY0}" stroke="${OL}" stroke-width="30" stroke-linecap="round"/><line x1="${VX0 - 30}" y1="${VY0}" x2="${VX1 + 30}" y2="${VY0}" stroke="${mad}" stroke-width="17" stroke-linecap="round"/>`;
   tr += `<rect x="${TP[0] - 22}" y="${TP[1] - 30}" width="44" height="44" rx="10" fill="${madE}" ${stk(5)}/>`;
   // convés elevado da popa (Jesus dorme aqui) e a almofada
-  tr += `<path d="M -560 -255 L -1150 -255 L -1118 -300 L -588 -300 Z" fill="${madC}" ${stk(5)}/>`;
-  [-270, -285].forEach((y) => { tr += `<line x1="-1135" y1="${y}" x2="-574" y2="${y}" stroke="${linhaM}" stroke-width="3.5" opacity="0.7"/>`; });
-  [-900, -720].forEach((u) => { tr += `<line x1="${u}" y1="-300" x2="${u - 6}" y2="-255" stroke="${linhaM}" stroke-width="3.5" opacity="0.7"/>`; });
-  tr += `<path d="M -560 -255 L -1150 -255 L -1150 -232 L -560 -232 Z" fill="${mad}" ${stk(5)}/>`;
+  tr += `<path d="M -470 -255 L -1150 -255 L -1118 -300 L -498 -300 Z" fill="${madC}" ${stk(5)}/>`;
+  [-270, -285].forEach((y) => { tr += `<line x1="-1135" y1="${y}" x2="-484" y2="${y}" stroke="${linhaM}" stroke-width="3.5" opacity="0.7"/>`; });
+  [-900, -700].forEach((u) => { tr += `<line x1="${u}" y1="-300" x2="${u - 6}" y2="-255" stroke="${linhaM}" stroke-width="3.5" opacity="0.7"/>`; });
+  tr += `<path d="M -470 -255 L -1150 -255 L -1150 -232 L -470 -232 Z" fill="${mad}" ${stk(5)}/>`;
   if (o.travesseiro !== false) tr += travesseiro(BARCO.TRAVESSEIRO[0], BARCO.TRAVESSEIRO[1], 1, k);
   // ---- casco: a água de dentro, o costado de perto (tábuas), a borda, a proa e a popa, os remos
   let ca = '';
   const ag = clamp(o.agua || 0);
   if (ag > 0.01) {
-    const th = Math.tan((rot * PI) / 180), yw = lerp(-140, -318, ag), id = 'jdAg' + (UID++);
-    let sup = []; for (let u = -560; u <= L; u += 40) sup.push([u, yw - u * th + 7 * Math.sin(u / 80 + tt * 4) + 4 * Math.sin(u / 33 - tt * 6)]);
+    const th = fx * Math.tan((rot * PI) / 180), yw = lerp(-140, -318, ag), id = 'jdAg' + (UID++);
+    let sup = []; for (let u = -470; u <= L; u += 40) sup.push([u, yw - u * th + 7 * Math.sin(u / 80 + tt * 4) + 4 * Math.sin(u / 33 - tt * 6)]);
     ca += `<clipPath id="${id}"><path d="${M(longe)} ${Lp(quilha)} Z"/></clipPath><g clip-path="url(#${id})">`;
-    ca += `<path d="${M(sup)} L ${L} 120 L -560 120 Z" fill="${shade('#3E6A80', k)}" opacity="0.88"/>`;
+    ca += `<path d="${M(sup)} L ${L} 120 L -470 120 Z" fill="${shade('#3E6A80', k)}" opacity="0.88"/>`;
     ca += `<path d="${M(sup)}" fill="none" stroke="${shade('#BFD8E2', k)}" stroke-width="7" opacity="0.8"/>`;
     for (let i = 0; i < 6; i++) { const u = -500 + i * 290 + Math.sin(tt * 2 + i) * 30; ca += `<path d="M ${f1(u)} ${f1(yw - u * th + 22)} q 30 -10 60 0" fill="none" stroke="${shade('#BFD8E2', k)}" stroke-width="4" opacity="0.6"/>`; }
     ca += `</g>`;
@@ -624,18 +678,27 @@ function sentado(o) {
   const corpo = `${clip}<g clip-path="url(#${id})">${L.tras}${L.corpo}${L.ombros}</g>`;
   return { ...L, sombra, corpo, joelhos, tudo: sombra + corpo + L.cabeca + joelhos + L.bracoL + L.bracoR };
 }
-// Jesus dormindo de lado na popa, com a cabeça no travesseiro (Marcos 4:38): olhos fechados, rosto calmo, a
-// respiração lenta (o corpo sobe e desce). Sem halo. A origem (o.x, o.y) é o topo do travesseiro, onde a cabeça apoia;
-// o corpo se estende para a direita (~420 px até os pés em s = 1) e se apoia em y ~ +40 (o convés).
+// Jesus dormindo de lado na popa, com a cabeça no travesseiro (Marcos 4:38): olhos fechados, rosto calmo, coberto com o
+// manto vermelho dos ombros aos pés (como o Elias da jezabel-historia), o braço de cima solto sobre o manto e a
+// respiração lenta (o manto sobe e desce). Sem halo. A origem (o.x, o.y) é o topo do travesseiro, onde a cabeça apoia:
+// a cabeça fica em x -92 a 92 e y -170 a 0; o corpo se estende para a direita até os pés em x ~430 e se apoia em
+// y ~ +45 (no barco, é a beira do convés). Em s = 1 (o tamanho do boneco de pé, ~510 px).
 // o: x, y, s, rot (graus), flip (cabeça à direita), travesseiro (desenha a almofada; padrão true; no barco use false,
 //    porque o barcoGal já tem a dele, ou use jesusNaPopa), respira (0 a 1, padrão 1), sacode (0 a 1: os discípulos
-//    sacudindo: o corpo treme), face (troca a expressão; ex.: { blink: 0.4 } acordando), vento (o manto mexe), c.
+//    sacudindo: o corpo treme), face (troca a expressão; ex.: { blink: 0.4 } acordando), tilt (a cabeça, padrão 8),
+//    armR (o braço de cima; ex.: { to: [120, -330], hand: 'open', front: true } para levantar a mão), c.
 function jesusDormindo(t, o = {}) {
-  const c = o.c || JESUS, br = Math.sin(t * 1.35) * 0.035 * (o.respira ?? 1), sc = o.sacode || 0;
+  const c0 = o.c || JESUS, c = { ...c0, cloak: null }, cor = c0.cloak || '#A8483A';
+  const br = Math.sin(t * 1.35) * (o.respira ?? 1), sc = o.sacode || 0, b = br * 5;
   const sx = sc ? Math.sin(t * 31) * 10 * sc : 0, sy = sc ? Math.cos(t * 27) * 6 * sc : 0;
-  const face = { blink: 1, brow: [[-0.15, 0.05], [-0.15, 0.05]], curve: 0.25, mw: 22, ...(o.face || {}) };
-  const F = deita({ c, s: 1, t, face, hx: 52, tilt: 28, cloakWind: o.vento || 0, armL: { to: [-34, -336], bend: -1 }, armR: { to: [44, -150], bend: 1 } }, -90, 214, -46, 0.74 * (1 + br), 1.0);
-  let g = (o.travesseiro !== false ? travesseiro(0, 0, 1) : '') + `<g transform="translate(${f1(sx)} ${f1(sy - br * 40)})">${F.tudo}</g>`;
+  const face = { blink: 1, look: [0, 0], brow: [[-0.1, 0.1], [-0.1, 0.1]], curve: 0.15, mw: 20, ...(o.face || {}) };
+  // o manto por cima, em coordenadas do boneco (pés em y 0): alto no ombro e no quadril, baixo na cintura e nas pernas
+  const capa = `M -128 -300 Q 0 ${f1(-322 + b)} 118 ${f1(-300 + b)} C 142 ${f1(-260 + b)} 112 ${f1(-200 + b)} 98 ${f1(-170 + b)} C 88 ${f1(-140 + b)} 126 ${f1(-130 + b)} 120 ${f1(-100 + b)} C 114 -70 92 -60 90 -40 C 90 -20 86 0 74 8 C 20 16 -60 14 -108 12 Q -134 8 -132 -24 C -136 -100 -134 -200 -128 -300 Z`;
+  const dobras = `M 60 ${f1(-286 + b)} Q 30 -230 50 -180 M 70 ${f1(-110 + b)} Q 20 -70 40 -10 M -60 -280 Q -40 -150 -70 -20`;
+  const extra = `<path d="${capa}" fill="${cor}" ${stk(6.5)}/><path d="${dobras}" fill="none" stroke="${shade(cor, 0.76)}" stroke-width="6" stroke-linecap="round"/><path d="M -110 -292 Q 0 ${f1(-312 + b)} 104 ${f1(-292 + b)}" fill="none" stroke="${shade(cor, 1.25)}" stroke-width="6" stroke-linecap="round" opacity="0.6"/>`;
+  const F = deita({ c, s: 1, t, face, hx: 40, hy: 4, tilt: o.tilt ?? 8, cloakWind: 0,
+    armL: { to: [-40, -440], hand: 'mitt', back: true }, armR: { to: [80, -160], hand: 'mitt', front: true, ...(o.armR || {}) } }, -90, 208, -42, 0.64 * (1 + 0.012 * br), 1.08, extra);
+  const g = (o.travesseiro !== false ? travesseiro(0, 0, 1) : '') + `<g transform="translate(${f1(sx)} ${f1(sy)})">${F.tudo}</g>`;
   return `<g transform="translate(${f1(o.x ?? 0)} ${f1(o.y ?? 0)}) rotate(${f1(o.rot || 0)}) scale(${r3((o.s ?? 1) * (o.flip ? -1 : 1))} ${r3(o.s ?? 1)})">${g}</g>`;
 }
 // Jesus dormindo já no lugar da popa do barco B (barcoGal), em coordenadas do barco. Use dentro de B.tudo(...):
@@ -873,7 +936,8 @@ function figP(x, y, s, c, t = 0, o = {}) {
   const b = o.bracos || 0, bob = o.bob || 0, sil = o.sil, lk = (o.olhar || 0) * 6;
   const robe = sil || c.robe, skin = sil || c.skin, hc = sil || c.hair || '#2A1D16', cl = sil || c.cloth || hc;
   let g = '';
-  const braco = (sd) => { const ex = sd * 54 + sd * Math.sin((20 + b * 130) * PI / 180) * 70, ey = -178 - Math.cos((20 + b * 130) * PI / 180) * 70; return `<line x1="${sd * 46}" y1="-170" x2="${f1(ex)}" y2="${f1(ey)}" stroke="${OL}" stroke-width="30" stroke-linecap="round"/><line x1="${sd * 46}" y1="-170" x2="${f1(ex)}" y2="${f1(ey)}" stroke="${shade(robe, 0.85)}" stroke-width="18" stroke-linecap="round"/><circle cx="${f1(ex)}" cy="${f1(ey)}" r="13" fill="${skin}" ${stk(4)}/>`; };
+  const braco = (sd) => { const a = (20 + b * 140) * PI / 180, ex = sd * (46 + Math.sin(a) * 60), ey = -172 + Math.cos(a) * 74; // 0 = caídos, 1 = para cima
+    return `<line x1="${sd * 46}" y1="-170" x2="${f1(ex)}" y2="${f1(ey)}" stroke="${OL}" stroke-width="30" stroke-linecap="round"/><line x1="${sd * 46}" y1="-170" x2="${f1(ex)}" y2="${f1(ey)}" stroke="${shade(robe, 0.85)}" stroke-width="18" stroke-linecap="round"/><circle cx="${f1(ex)}" cy="${f1(ey)}" r="13" fill="${skin}" ${stk(4)}/>`; };
   g += `<path d="M -50 -186 Q -50 -200 -30 -200 L 30 -200 Q 50 -200 50 -186 L 64 -12 Q 64 0 52 0 L -52 0 Q -64 0 -64 -12 Z" fill="${robe}" ${stk(5)}/>`;
   if (!sil && c.sash) g += `<rect x="-60" y="-110" width="120" height="16" fill="${c.sash}" ${stk(3)}/>`;
   g += braco(-1) + braco(1);
@@ -911,8 +975,9 @@ function multidao(t, o) {
 
 // ---------------------------------------------------------------------- 9. hoje
 // Quarto de hoje, à noite (frases 6 e 39): parede escura, a janela com chuva escorrendo no vidro, a cama e o criado-mudo
-// com o celular apagado. Devolve { fundo, frente }: a pessoa (HOJE) vai entre os dois. A cama ocupa x 260 a 1060, com o
-// colchão em y ~700 (sentado na beira: sentado({ ..., y: 860 }) ou fig com os pés em y 960); a janela fica em
+// com o celular apagado. Devolve { fundo, frente }: a pessoa (HOJE) vai entre os dois (a cama inteira está no fundo; a
+// frente é só o criado-mudo com o celular, em x 1110 a 1330). A cama ocupa x 260 a 1060, com o colchão em y ~690
+// (sentado na cama: sentado({ x: 520 a 900, y: 690, ... }); de pé: fig com os pés em y 960); a janela fica em
 // x o.janelaX ± 230, y 150 a 640. o: janelaX (1420), flash (0 a 1, use luzRelampago: a janela acende e a sala clareia),
 // celular (true: o celular apagado no criado-mudo), tela (svg na tela do celular, se ele acender).
 function quartoHoje(t, o = {}) {
@@ -933,9 +998,11 @@ function quartoHoje(t, o = {}) {
   // o chão e a cama (cabeceira atrás)
   f += rect(-600, 900, 3120, 700, mix('#1C1E28', '#4A5068', fl * 0.4)) + `<line x1="-600" y1="900" x2="2520" y2="900" ${stk(5)}/>`;
   f += `<rect x="220" y="440" width="70" height="480" rx="14" fill="#4A3A30" ${stk(6)}/><rect x="220" y="440" width="880" height="80" rx="20" fill="#5A4636" ${stk(6)}/>`;
+  f += `<rect x="270" y="810" width="40" height="110" fill="#4A3A30" ${stk(5)}/><rect x="1030" y="810" width="40" height="110" fill="#4A3A30" ${stk(5)}/><rect x="250" y="750" width="840" height="60" rx="12" fill="#4A3A30" ${stk(6)}/>`;
   f += `<rect x="260" y="660" width="800" height="90" rx="24" fill="#D9D2C4" ${stk(6)}/><path d="M 290 640 Q 280 590 340 586 L 470 586 Q 520 590 510 642 Q 440 668 380 664 Q 310 668 290 640 Z" fill="#ECE6DA" ${stk(5)}/>`;
-  let fr = `<path d="M 560 690 L 1070 690 L 1080 790 L 570 800 Z" fill="#3E5A7A" ${stk(6)}/><rect x="250" y="750" width="840" height="60" rx="12" fill="#4A3A30" ${stk(6)}/><rect x="270" y="810" width="40" height="110" fill="#4A3A30" ${stk(5)}/><rect x="1030" y="810" width="40" height="110" fill="#4A3A30" ${stk(5)}/>`;
-  // criado-mudo com o celular
+  f += `<path d="M 560 680 Q 800 668 1066 680 L 1080 790 Q 820 806 570 800 Z" fill="#3E5A7A" ${stk(6)}/><path d="M 700 690 Q 720 740 690 795 M 900 686 Q 930 740 910 798" fill="none" stroke="#2E4660" stroke-width="5" stroke-linecap="round"/>`;
+  // a frente: o criado-mudo com o celular
+  let fr = '';
   fr += `<rect x="1110" y="720" width="220" height="200" rx="12" fill="#5A4636" ${stk(6)}/><line x1="1130" y1="800" x2="1310" y2="800" ${stk(4)}/><circle cx="1220" cy="770" r="8" fill="#C9A45A"/>`;
   if (o.celular !== false) fr += celular(1220, 712, 0.42, o.tela == null ? `<rect x="-64" y="-128" width="128" height="256" rx="10" fill="#0E0E14"/>` : o.tela, 90);
   return { fundo: f, frente: fr };
