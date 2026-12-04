@@ -222,7 +222,8 @@ const BLOCO_2 = (() => {
         `<circle cx="${f1(x)}" cy="${f1(y)}" r="${R}" fill="none" stroke="${OL}" stroke-width="18"/><circle cx="${f1(x)}" cy="${f1(y)}" r="${R}" fill="none" stroke="#E9C46A" stroke-width="9"/>` +
         `<path d="M ${f1(x - R * 0.62)} ${f1(y - R * 0.5)} A ${f1(R * 0.8)} ${f1(R * 0.8)} 0 0 1 ${f1(x - R * 0.1)} ${f1(y - R * 0.8)}" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" opacity="0.5"/>`);
     }
-    const z = lerp(1.0, 1.28, E.inOut(prog(t, T.detalhe - 0.3, T.detalhe + 0.6))), [cx, cy] = L2([960, 500], [lx, ly - 30], E.inOut(prog(t, T.detalhe - 0.3, T.detalhe + 0.6)));
+    const ir = E.inOut(prog(t, T.detalhe - 0.3, T.detalhe + 0.6)), z = lerp(1.0, 1.28, ir) + 0.04 * prog(t, T.detalhe + 0.6, T.outros);
+    const [cx, cy] = L2([960, 500], [lerp(960, lx, 0.55), ly - 30], ir);
     return out(V(s, cx, cy, z), { vig: 1.4 });
   }
 
@@ -240,8 +241,8 @@ const BLOCO_2 = (() => {
       fig({ x: 300, y: BARCO.PISO, s: 1, c: DISC(3), t, face: { blink: piscar(t, 3), look: [0.9, -0.1] }, armR: { to: [150, -260], hand: 'open' } }).tudo +
       fig({ x: 760, y: BARCO.PISO + 120, s: 1, c: DISC(1), t, face: { blink: piscar(t, 1), look: [0.9, 0] } }).tudo;
     s += B.tudo(gente) + ondaFrente(t, { y: 860, bravo: 0.2, hora: 'tarde', d: 0.7 }) + tinta('#7A6A9A', 0.2 + 0.08 * k);
-    const [cx, cy] = L2([560, 640], [1060, 580], rev);
-    return out(V(s, cx, cy, lerp(1.6, 1.0, rev)), { vig: 1.3 });
+    const [cx, cy] = L2([560, 640], [1060, 580], rev), dr = prog(t, T.barcos + 0.6, T.duas);
+    return out(V(s, cx + 50 * dr, cy, lerp(1.6, 1.0, rev) + 0.05 * dr), { vig: 1.3 });
   }
 
   // ================================================================ 15. isso mostra duas coisas
@@ -282,36 +283,38 @@ const BLOCO_2 = (() => {
     const b1 = balanco(t, 1, 2), b0 = balanco(t, 1);
     let s = marTempestade(t, { Y, fl, seed: 31 }) + relampago(t, T.lugar, { x: 760, y1: Y, seed: 8, flash: 0 });
     // o nosso barco, um pouco mais longe, à esquerda
-    const B0 = barcoGal(t, { x: 430, y: 700 + b0.dy * 0.6, s: 0.27, rot: b0.rot, vela: 'batendo', agua: 0.3, hora: 'tempestade', lamparina: 1, remos: false });
+    const B0 = barcoGal(t, { x: 330, y: 700 + b0.dy * 0.6, s: 0.27, rot: b0.rot, vela: 'batendo', agua: 0.3, hora: 'tempestade', lamparina: 1, remos: false });
     s += B0.tudo(jesusNaPopa(t) + noMastro(t, MOLHADO(DISC(3)), 3)) + ondaFrente(t, { y: 712, bravo: 1, hora: 'tempestade', d: 0.4, seed: 7 });
     // o outro barco, perto, com a proa para a esquerda
     const B = barcoGal(t, { x: 1320, y: 860 + b1.dy, s: 0.6, rot: b1.rot, flip: true, vela: 'batendo', agua: 0.4, hora: 'tempestade', cor: '#7A7064', lamparina: 1, remos: false });
     const tira = tiraAgua(t, MOLHADO(POVO(4)), 620, 21, 0.55, { ritmo: 1.05 });
     // o da popa puxa a corda da vela (do canto da verga até a mão dele e até o cunho na borda)
-    const pu = Math.sin(t * 3), cordaM = [-560 - 150 + 10 * pu, -470 + 12 * pu];
-    const corda = `<path d="M -330 -1080 L ${f1(cordaM[0])} ${f1(cordaM[1])} L -820 -215" fill="none" stroke="#4A3A2A" stroke-width="7" stroke-linecap="round"/>`;
-    const gente = noMastro(t, MOLHADO(POVO(1)), 22) + corda + fig({ x: -560, y: BARCO.PISO, s: 1, c: MOLHADO(POVO(6)), t, lean: -10 + 3 * pu,
-      face: medo(t, 23, { look: [-0.5, -0.6] }), armL: { to: [-170 + 10 * pu, -330 + 12 * pu], hand: 'fist' }, armR: { to: [-130 + 10 * pu, -400 + 12 * pu], hand: 'fist', front: true } }).tudo + tira.fig;
+    const pu = Math.sin(t * 3), mao = [-560 - 190 + 10 * pu, BARCO.PISO - 250 + 10 * pu];
+    const corda = `<path d="M -330 -1080 L ${f1(mao[0])} ${f1(mao[1])} L -880 -215" fill="none" stroke="#4A3A2A" stroke-width="8" stroke-linecap="round"/>`;
+    const gente = noMastro(t, MOLHADO(POVO(1)), 22) + fig({ x: -560, y: BARCO.PISO, s: 1, c: MOLHADO(POVO(6)), t, lean: -10 + 3 * pu,
+      face: medo(t, 23, { look: [-0.5, -0.6] }), armL: { to: [-190 + 10 * pu, -250 + 10 * pu], hand: 'fist' }, armR: { to: [-110 + 10 * pu, -235 + 10 * pu], hand: 'fist' } }).tudo + corda + tira.fig;
     s += B.tudo(gente) + B.dentro(tira.agua) + ondaFrente(t, { y: 880 + b1.dy * 0.5, bravo: 1, hora: 'tempestade', seed: 19 });
     s += respingo(t, T.out17 + 0.5, ...B.pos(-900, -120), { s: 0.8, dir: 0.5, seed: 6 }) + respingo(t, T.lugar + 0.1, ...B0.pos(800, -100), { s: 0.5, dir: -0.4, seed: 2 });
-    const [cx, cy] = L2([1300, 600], [900, 560], rev);
+    const [cx, cy] = L2([1300, 600], [880, 560], rev);
     return out(V(s, cx, cy, lerp(1.5, 1.0, rev)) + vento(t, { n: 9, op: 0.55, seed: 11 }) + chuva(t, { n: 200, op: 0.5, ang: 20 }) + OP(0.3 * fl, rect(0, 0, 1920, 1080, '#E6EEFF')), { vig: 1.4 });
   }
 
   // ================================================================ 18. a travessia não foi acidente, foi obediência
-  // Memória (película sépia): Jesus de pé na proa aponta o outro lado (boca fechada); em "obediência" os discípulos
-  // pegam os remos e o barco começa a andar.
+  // Memória (película sépia): Jesus de pé na proa aponta o outro lado (boca fechada); a câmera abre em "acidente" e,
+  // em "obediência", os discípulos começam a remar e o barco anda.
   function scMemoria(t) {
     const t0 = T.seg18, vai = E.inOut(prog(t, T.obed - 0.1, T.mapa)), rema = prog(t, T.obed - 0.1, T.obed + 0.3);
     const rem = (T.obed - 0.1) * 3.4 + Math.max(0, t - (T.obed - 0.1)) * 3.4 * rema;
     let s = ceu('sangue', t, { solX: 200, solY: 520 }) + montanhas(t, { y: 640, hora: 'tarde', alto: 0.45, seed: 77 });
     s += marGal(t, { y: 640, bravo: 0.1, hora: 'tarde', reflexo: 200, ox: -vai * 120 });
     const B = barcoGal(t, { x: lerp(820, 980, vai), y: 920, s: 0.66, rot: balanco(t, 0.08).rot * 0.6, vela: 'enrolada', hora: 'tarde', luz: 0.86, remo: REMO, remada: rem });
-    const J = fig({ x: 960, y: BARCO.PISO, s: 1, c: JESUS, t, lean: 3, face: { blink: piscar(t, 46), look: [0.9, -0.1], brow: [[0.1, 0.35], [0.1, 0.35]] },
+    const J = fig({ x: 960, y: BARCO.PISO, s: 1, c: JESUS, t, lean: 3, face: { blink: piscar(t, 46), look: [0.9, -0.1], curve: 0.2, brow: [[0.05, 0.15], [0.05, 0.15]] },
       armR: { to: [250, -380], hand: 'point' }, armL: { to: [-90, -160], hand: 'mitt' } }).tudo;
     const gente = remador(t, DISC(0), -150, 0, rem, 0, { face: { look: [0.6, -0.1] } }) + remador(t, DISC(2), 480, 1.3, rem, 2, { face: { look: [0.7, -0.2] } }) + J;
     s += B.tudo(gente) + ondaFrente(t, { y: 940, bravo: 0.1, hora: 'tarde', d: 0.6 });
-    return memoria(V(s, lerp(980, 1080, prog(t, t0, T.mapa)), 560, lerp(1.05, 1.15, prog(t, t0, T.mapa))), t, t0);
+    // a câmera começa no rosto e no braço dele e abre em "acidente", a tempo de ver os remos entrando na água
+    const ab = E.inOut(prog(t, T.acid - 0.2, T.obed + 0.3)), [cx, cy] = L2([1480, 560], [1080, 560], ab);
+    return memoria(V(s, cx, cy, lerp(1.45, 1.05, ab) + 0.03 * prog(t, t0, T.acid)), t, t0);
   }
 
   // ================================================================ 19. só estavam naquele mar porque Jesus mandou
@@ -343,8 +346,8 @@ const BLOCO_2 = (() => {
   // efeitos no instante da animação: [t, nome, volume] e camas de ambiente [t, nome, volume, duração]
   const som = [
     [T.cap + 0.3, 'tambor', 0.6],
-    [T.dia, 'multidao', 0.3, T.anoit - T.dia + 0.4], [T.dia + 0.2, 'passaros', 0.35],
-    [T.anoit, 'brisa', 0.3, T.vamos - T.anoit], [T.anoit, 'multidao', 0.18, 1.6], [T.olhou, 'pano', 0.35], [T.deu - 0.1, 'pano', 0.4],
+    [T.dia, 'multidao', 0.3, T.anoit - T.dia + 1.6], [T.dia + 0.2, 'passaros', 0.35],
+    [T.anoit, 'brisa', 0.3, T.vamos - T.anoit], [T.olhou, 'pano', 0.35], [T.deu - 0.1, 'pano', 0.4],
     [T.atrav - 0.2, 'pano', 0.45], [T.atrav + 0.1, 'whoosh2', 0.25],
     [T.deixa, 'multidao', 0.28, T.levaram - T.deixa], [T.deixa + 0.3, 'agua', 0.3], [T.levaram + 0.4, 'agua', 0.3], [T.levaram + 1.6, 'agua', 0.25],
     [T.marcos + 0.05, 'pergaminho', 0.5], [T.marcos + 0.5, 'whoosh2', 0.3], [T.quase, 'escrita', 0.35],
