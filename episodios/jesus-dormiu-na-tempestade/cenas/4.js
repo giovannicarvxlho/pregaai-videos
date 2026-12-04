@@ -174,7 +174,7 @@ const BLOCO_4 = (() => {
     const boca = falaEntre(t, wt(33, 'Mestre'), fim(33)), I = luzRelampago(t, tRaio33), [tx, ty] = tremor(t, tRaio33, 10, 0.35);
     const [px, py] = BARCO.POPA, om = BARCO.OMBRO;
     const velho = fig({ x: px, y: py, s: 1, c: MOLHADO(DISC(0)), t, lean: -12 + 2 * Math.sin(t * 5), face: { blink: piscar(t, 0), wide: 0.9, brow: [[-0.6, 0.6], [-0.6, 0.6]], curve: -0.3, mw: 30, open: boca, look: [-0.7, 0.35], sweat: true },
-      armL: { to: [om[0] - px, om[1] - py], hand: 'open' }, armR: { to: [120, -330], hand: 'open', front: true } }).tudo;
+      armL: { to: [om[0] - px, om[1] - py], hand: 'open' }, armR: { to: [230, -400 + 30 * Math.sin(t * 4)], hand: 'open' } }).tudo;
     let s = fundoTempestade(t, { y: 560, bravo: 0.9, seed: 53, tRaio: tRaio33, raioX: 1300 });
     const b = barcoPopa(t, { x: 1500, y: 1060, s: 1.2, rk: 0.3, dyk: 0.3, agua: 0.6, d: 0.95, seedOnda: 53, jesus: { face: acordado(t, { look: [0.7, 0.6] }) }, gente: () => velho });
     s += b.s + chuva(t, { n: 200, ang: 24, op: 0.5, vel: 2600, seed: 53 }) + clarao(I, 0.45);
@@ -190,7 +190,7 @@ const BLOCO_4 = (() => {
     const resp = Math.sin((t - T.fecha) * 8);
     let s = desfoca(fundoTempestade(t, { y: 760, bravo: 1, seed: 55 }), 'jzBlur7');
     s += fig({ x: 960, y: 1200 + 6 * resp, s: 1.9, c: MOLHADO(DISC(0)), t, lean: -3 + 1.5 * resp, tilt: -4,
-      face: { blink: piscar(t, 0), wide: 0.75, brow: [[0.35, 0.45], [0.35, 0.45]], curve: -0.6, mw: 26, look: [-0.5, 0.15], sweat: true },
+      face: { blink: piscar(t, 0), wide: 0.6, brow: [[0.9, 0.05], [0.9, 0.05]], curve: -0.65, mw: 26, look: [-0.5, 0.15], sweat: true },
       armL: { to: [-140, -120], hand: 'fist' }, armR: { to: [140, -120], hand: 'fist' } }).tudo;
     s += chuva(t, { n: 160, ang: 24, op: 0.45, vel: 2600, seed: 55, len: 70 });
     return out(V(s, 960, 520, lerp(1.0, 1.06, prog(t, T.fecha, T.volta))), { vig: 1.5 });
@@ -261,9 +261,9 @@ const BLOCO_4 = (() => {
   function scOlha(t) {
     const I = luzRelampago(t, tRaio39), Q = quartoHoje(t, { flash: I, celular: false });
     const sobe = E.inOut(prog(t, T.olha, T.olha + 0.6));
-    const s = Q.fundo + pessoa(t, { mao: [100, -170], maoL: [40, -160], face: { blink: piscar(t, 6), look: L2([0.2, 0.8], [0.85, -1], sobe), faceDy: lerp(6, -14, sobe), brow: [[-0.55, 0.45 + 0.3 * sobe], [-0.55, 0.45 + 0.3 * sobe]], curve: -0.3 } }) + Q.frente;
+    const s = Q.fundo + pessoa(t, { mao: [100, -200], maoL: [40, -190], face: { blink: piscar(t, 6), look: L2([0.2, 0.8], [0.85, -1], sobe), faceDy: lerp(6, -14, sobe), brow: [[-0.55, 0.45 + 0.3 * sobe], [-0.55, 0.45 + 0.3 * sobe]], curve: -0.3 } }) + Q.frente;
     const u = E.inOut(prog(t, wt(39, 'falta', -0.3), T.fim - 0.1));
-    return out(V(s, lerp(1040, 960, u), lerp(420, 540, u), zl(u, 1.7, 1.0)), { vig: 1.35 });
+    return out(V(s, lerp(1040, 960, u), lerp(455, 540, u), zl(u, 1.7, 1.0)), { vig: 1.35 });
   }
 
   // ================================================================ linha do tempo
