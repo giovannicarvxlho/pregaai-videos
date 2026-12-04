@@ -241,8 +241,10 @@ const BLOCO_4 = (() => {
   }
 
   // ================================================================ 39. hoje: a pessoa no quarto, à noite, com o celular apagado
+  // As duas mãos juntas na frente do peito, por dentro dos ombros (x ±84), para os cotovelos caírem para baixo (mão
+  // fora do ombro abre o cotovelo para o lado); o celular fica abaixo do queixo.
   const pessoa = (t, o = {}) => sentado({ x: 700, y: 690, s: 0.9, c: HOJE, t, face: o.face,
-    armR: { to: o.mao || [90, -230], hand: 'fist', front: true, prop: celMao(o.lit || 0) }, armL: { to: o.maoL || [40, -215], hand: 'fist', front: true } }).tudo;
+    armR: { to: o.mao || [22, -196], hand: 'mitt', front: true, prop: celMao(o.lit || 0) }, armL: { to: o.maoL || [-30, -188], hand: 'mitt', front: true } }).tudo;
   // (a) de longe: sentado na beira da cama, olhando o celular apagado; um relâmpago longe na janela
   function scQuarto(t) {
     const Q = quartoHoje(t, { flash: luzRelampago(t, tLonge39) * 0.6, celular: false });
@@ -253,15 +255,16 @@ const BLOCO_4 = (() => {
   function scTela(t) {
     const lit = E.out(prog(t, T.tela + 0.35, T.tela + 0.55)) * (1 - E.in(prog(t, T.olha - 0.9, T.olha - 0.45)));
     const Q = quartoHoje(t, { celular: false });
-    let s = Q.fundo + pessoa(t, { lit, mao: [90, -250], maoL: [40, -235], face: { blink: piscar(t, 5), look: [0.2, 0.8], brow: [[-0.5, 0.4], [-0.5, 0.4]], curve: -0.35 } }) + Q.frente;
-    s += lit > 0.01 ? `<radialGradient id="b4Cel"><stop offset="0" stop-color="#CFE0FF" stop-opacity="0.55"/><stop offset="1" stop-color="#CFE0FF" stop-opacity="0"/></radialGradient><circle cx="750" cy="420" r="300" fill="url(#b4Cel)" opacity="${r3(0.6 * lit)}"/>` : '';
-    return out(V(s, 735, 410, lerp(2.0, 2.12, prog(t, T.tela, T.olha))), { vig: 1.45 });
+    let s = Q.fundo + pessoa(t, { lit, face: { blink: piscar(t, 5), look: [0.2, 0.8], brow: [[-0.5, 0.4], [-0.5, 0.4]], curve: -0.35 } }) + Q.frente;
+    s += lit > 0.01 ? `<radialGradient id="b4Cel"><stop offset="0" stop-color="#CFE0FF" stop-opacity="0.55"/><stop offset="1" stop-color="#CFE0FF" stop-opacity="0"/></radialGradient><circle cx="712" cy="520" r="300" fill="url(#b4Cel)" opacity="${r3(0.6 * lit)}"/>` : '';
+    // centro baixo o bastante para a mão e o celular ficarem acima da legenda (y 880 na tela)
+    return out(V(s, 712, 500, lerp(2.0, 2.1, prog(t, T.tela, T.olha))), { vig: 1.45 });
   }
   // (c) o rosto para cima, para a janela: o relâmpago acende a janela em "Deus"; a câmera abre devagar até o quarto
   function scOlha(t) {
     const I = luzRelampago(t, tRaio39), Q = quartoHoje(t, { flash: I, celular: false });
     const sobe = E.inOut(prog(t, T.olha, T.olha + 0.6));
-    const s = Q.fundo + pessoa(t, { mao: [100, -200], maoL: [40, -190], face: { blink: piscar(t, 6), look: L2([0.2, 0.8], [0.85, -1], sobe), faceDy: lerp(6, -14, sobe), brow: [[-0.55, 0.45 + 0.3 * sobe], [-0.55, 0.45 + 0.3 * sobe]], curve: -0.3 } }) + Q.frente;
+    const s = Q.fundo + pessoa(t, { mao: [26, -184], maoL: [-26, -178], face: { blink: piscar(t, 6), look: L2([0.2, 0.8], [0.85, -1], sobe), faceDy: lerp(6, -14, sobe), brow: [[-0.55, 0.45 + 0.3 * sobe], [-0.55, 0.45 + 0.3 * sobe]], curve: -0.3 } }) + Q.frente;
     const u = E.inOut(prog(t, wt(39, 'falta', -0.3), T.fim - 0.1));
     return out(V(s, lerp(1040, 960, u), lerp(455, 540, u), zl(u, 1.7, 1.0)), { vig: 1.35 });
   }
