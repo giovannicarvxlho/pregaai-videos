@@ -1,0 +1,27 @@
+# Prompt da arte da capa do longo no TikTok (capa-tiktok-arte.jpg, vertical 2:3); mesma ideia da miniatura A, padrão de 2026-12-03 (AGENTS.md, "Capa e miniatura").
+# Para gerar no ChatGPT: anexe episodios/jezabel-historia/miniatura-arte.jpg como Imagem 1 e cole o texto abaixo da linha.
+#   Momento: o barco se enchendo de água no vendaval, à noite, e Jesus dormindo na popa (Marcos 4:35-38)
+#   Herói: um discípulo pescador, em pânico  Emoção: pânico  Luz: noite de tempestade, relâmpago frio e uma lamparina quente
+#   Motivo para clicar: curiosidade (o contraste entre o pânico e o sono)  Diferente da miniatura B em: momento, herói, emoção e luz
+#   Conferido na NVI: "ao anoitecer" (4:35); as ondas se lançavam sobre o barco, que ia se enchendo de água (4:37);
+#   Jesus na popa, dormindo com a cabeça sobre um travesseiro (4:38). Ninguém está acordando Jesus ainda.
+-----------------------------------------------------------------------------------------------------------------------
+
+WHAT TO CREATE: A vertical cover image (portrait, 2:3) for a Bible-story video, with NO text. Story (Mark 4:35-38): at nightfall Jesus and his disciples crossed the Sea of Galilee in a small wooden fishing boat. A furious storm came up, the waves broke over the boat and it was filling with water. Jesus was in the stern, asleep, with his head on a cushion.
+
+ROLE OF THE REFERENCE:
+- Image 1 controls ONLY the visual style: this stylized 3D animated feature-film look, the expressive adult faces, the rich materials, the saturated colors and the high contrast. Do NOT copy its characters, setting or composition.
+
+COMPOSITION: one continuous full-bleed scene inside the boat, no split panels. Keep everything important inside the central area, with some empty margin on the left and right edges and at the very top and bottom (the image will be cropped).
+- UPPER HALF, very large (head and shoulders fill about 40% of the image height): A DISCIPLE, a weathered fisherman in his thirties, thick dark beard, soaked hair stuck to his forehead, rough brown wool tunic dripping with seawater. Expression: pure panic, eyes wide open, eyebrows raised and pulled together, mouth open as if shouting. He grips the wet mast with one hand and turns his head back toward the stern, looking at the sleeping man.
+- LOWER HALF, behind him, smaller, in the middle ground, calm and clearly visible: JESUS asleep on his side in the stern of the boat, a simple cream tunic and a terracotta-red cloak, his head resting on a small leather cushion, eyes closed, peaceful relaxed face, one hand under his cheek. A small oil lamp hanging near him gives a warm golden glow on his face.
+- ONE SIDE, in the foreground: a huge dark wave crashing over the side of the boat, white foam and spray flying, seawater pouring in and sloshing on the deck.
+Only these 3 elements: the panicking disciple, Jesus asleep, the wave.
+
+EXACT TEXT: none. No letters, no captions, no numbers, no logos, no watermark, no arrows, no circles, no borders, no frames.
+
+VISUAL STYLE: still from a high-end stylized 3D animated feature film, same style as Image 1. A BRIGHT, readable stormy night, not a dark image: a lightning bolt in the deep teal sky lights the scene with cold blue-white light from the upper left as a rim light on the disciple, while the oil lamp gives a warm golden pool of light around Jesus. High contrast. Palette: about 55% deep teal and storm blue (sky, sea), 30% white foam and cold highlights, 15% warm gold (lamp light on Jesus).
+
+RESTRICTIONS: no halos, no glowing aura, no light rays coming from Jesus; Jesus is asleep with a calm face (not smiling widely, not frowning); no other boats, no extra people, no modern objects, no sail ropes covering the faces; correct anatomy (faces, eyes, exactly five fingers on each hand); nothing essential in the bottom-left corner (the views counter on the profile grid).
+
+QUALITY: sharp focus on the disciple's face and on Jesus asleep; few large shapes with strong silhouettes, readable when reduced to 10% of its size.
