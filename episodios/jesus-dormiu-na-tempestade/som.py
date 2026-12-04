@@ -189,7 +189,7 @@ def celular(x, quanto=1.0):
 # entra no próprio início (inicio_no_video do .json), sem deslocar. Entre uma peça e a seguinte, 0,6 s de fusão.
 # Trecho: (início no vídeo, fim, peça, ponto da peça que cai no início, taxa, ganho em dB, fade de entrada, de saída).
 cues = T['SOM']
-PECAS = ['gancho', 'praia', 'tempestade', 'grito', 'repreensao', 'bonanca', 'pergunta', 'fim']
+PECAS = ['gancho', 'praia', 'tempestade', 'grito', 'repreensao', 'bonanca', 'pergunta', 'fim', 'chamada']
 ORDEM = [n for n in PECAS if os.path.exists(os.path.join(SONS, n + '.mp3'))]
 for n in PECAS:
     if n not in ORDEM: print(f'  ! música {n!r} ainda não existe em sons/ (python3 episodios/{EP}/musica.py): o trecho sai só com efeitos')
@@ -241,7 +241,7 @@ for c in cues:
     except StopIteration:
         print(f'  ! efeito {nome!r} não existe (t={t:.2f})')
 # golpe de cinema no fim da última fala (o resto vem da lista das cenas)
-golpe(AUDIO_END - 0.05, -14)
+golpe(fim(57) - 0.05, -14)                        # na última palavra da história, antes da chamada
 
 # ------------------------------------------------------------------ mixagem
 ambiente = BUS['amb'] * db2(-3.0 * FALA)[:, None]

@@ -92,7 +92,7 @@
 // Início de cada bloco de cenas (montar.cjs): bloco k vai de LIMITES[k - 1] a LIMITES[k].
 // 1 o gancho (frases 0-7) · 2 a 1ª resposta: a praia e os outros barcos (8-19) · 3 a 2ª: a tempestade e o sono (20-30)
 // 4 a 3ª: o grito (31-39) · 5 o mar se cala (40-47) · 6 a 4ª: a pergunta (48-52) · 7 o fim (53-57; o cartão final vem depois)
-const LIMITES = [0, at(8), at(20), at(31), at(40), at(48), at(53), AUDIO_END + 0.2];
+const LIMITES = [0, at(8), at(20), at(31), at(40), at(48), at(53), at(58), AUDIO_END + 0.2]; // bloco 8: a chamada do fim
 // abertura da boca de quem fala a frase i (ou um trecho dela), medida na narração
 const bocaDe = (t, i) => falar(t, seg(i), fim(i));
 const falaEntre = (t, a, b) => falar(t, a, b);

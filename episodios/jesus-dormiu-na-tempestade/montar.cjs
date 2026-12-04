@@ -14,7 +14,7 @@ const path = require('path');
 
 const AQUI = __dirname;
 const RAIZ = path.join(AQUI, '..', '..');
-const N = 7;
+const N = 8;
 const ler = (f) => fs.readFileSync(path.join(AQUI, 'cenas', f), 'utf8');
 const existe = (k) => fs.existsSync(path.join(AQUI, 'cenas', `${k}.js`));
 const espera = (k) => `const BLOCO_${k} = { cenas: [{ a: LIMITES[${k - 1}], b: LIMITES[${k}], f: (t) => aguarda(t, ${k}), ref: null, dark: true }], som: [] };\n`;

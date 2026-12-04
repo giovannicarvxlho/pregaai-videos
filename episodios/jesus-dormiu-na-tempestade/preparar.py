@@ -9,6 +9,8 @@
 #   1. junta as partes (tools/juntar.py) e cria o data.js (tools/tempos.py --novo --longo);
 #   2. insere pausas depois de algumas frases, para a animação ter tempo, e desloca os tempos do data.js;
 #   3. mede a abertura da boca na própria voz (BOCA).
+# A chamada do fim (parte 8, texto aprovado pelo Giovanni em 2026-12-04) não está no original: é gerada pelo
+# tools/narrar.py em cta/ (mesma voz e ajustes) e entra como partes/08.mp3, no volume das outras partes.
 #   python3 episodios/jesus-dormiu-na-tempestade/preparar.py            (numpy, ffmpeg e sherpa-onnx)
 #   python3 episodios/jesus-dormiu-na-tempestade/preparar.py --partes   refaz o passo 0 (as partes e os tempos)
 import difflib, json, os, re, subprocess, sys, unicodedata
@@ -48,7 +50,7 @@ def pcm(p, sr):
 def partes():
     """Passo 0: partes/NN.mp3 e partes/NN.tempos.json a partir do áudio original."""
     import sherpa_onnx
-    textos = [p.strip() for p in open(os.path.join(AQUI, 'narracao.txt'), encoding='utf-8').read().split('\n---\n') if p.strip()]
+    textos = [p.strip() for p in open(os.path.join(AQUI, 'narracao.txt'), encoding='utf-8').read().split('\n---\n') if p.strip()][:7]
     x = pcm(ORIGINAL, 16000)
     # energia a cada 10 ms
     h = 160
@@ -178,6 +180,21 @@ def partes():
 
 if '--partes' in sys.argv or not os.path.exists(os.path.join(AQUI, 'partes', '07.tempos.json')):
     partes()
+
+def lufs(p):
+    r = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', p, '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr
+    return float(r[r.rfind('Summary:'):].split('I:')[1].split('LUFS')[0])
+
+
+# parte 8, a chamada: o mp3 da ElevenLabs só com ganho (o tempo de cada letra continua valendo), no volume da parte 7
+CTA = os.path.join(AQUI, 'cta', 'narration.mp3')
+if os.path.exists(CTA):
+    ganho = lufs(os.path.join(AQUI, 'partes', '07.mp3')) - lufs(CTA)
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', CTA, '-af', f'volume={ganho:.2f}dB', '-ar', str(SR), '-ac', '1', '-b:a', '192k',
+                    os.path.join(AQUI, 'partes', '08.mp3')], check=True)
+    import shutil
+    shutil.copyfile(CTA[:-4] + '.tempos.json', os.path.join(AQUI, 'partes', '08.tempos.json'))
+    print(f'parte 8 (chamada): {ganho:+.1f} dB')
 
 subprocess.run([sys.executable, os.path.join(RAIZ, 'tools', 'juntar.py'), AQUI], check=True)
 dj = os.path.join(AQUI, 'data.js')

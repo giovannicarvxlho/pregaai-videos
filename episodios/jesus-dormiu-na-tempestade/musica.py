@@ -70,7 +70,14 @@ PECAS = [
         ('quem_e', at(53), at(54), ['awe and holy fear', 'mysterious shimmering strings and low drone', 'quiet wonder'], ['happy', 'drums']),
         ('curas', at(54), at(55), ['memory of healings', 'warm gentle oud and strings'], ['dark', 'drums']),
         ('juntas', at(55), at(56), ['everything comes together', 'warm orchestra building', 'D major'], ['dark']),
-        ('amanhecer', at(56), AUDIO_END + 0.2, ['dawn over a calm lake', 'hopeful full warm orchestra', 'emotional resolution', 'D major'], ['dark']),
+        # fim.mp3 foi gerado antes da chamada, quando a fala terminava em 273,00 s e o vídeo em 279,00 s: os números
+        # fixos mantêm o plano igual ao do arquivo. A chamada entra por cima do "cartao" dela (som.py faz a fusão).
+        ('amanhecer', at(56), 273.00 + 0.2, ['dawn over a calm lake', 'hopeful full warm orchestra', 'emotional resolution', 'D major'], ['dark']),
+        ('cartao', 273.00 + 0.2, 279.00, ['soft gentle closing', 'warm harp and strings', 'calm ending that fades out'], ['drums']),
+    ]),
+    # a chamada do fim (compartilhar e se inscrever, aprovada em 2026-12-04) e o cartão final do app
+    ('chamada', [
+        ('pedido', at(58), AUDIO_END + 0.2, ['gentle and hopeful after a storm', 'soft harp and warm strings', 'D major', 'quiet, under a voice'], ['drums', 'epic', 'dark']),
         ('cartao', AUDIO_END + 0.2, DURATION, ['soft gentle closing', 'warm harp and strings', 'calm ending that fades out'], ['drums']),
     ]),
 ]

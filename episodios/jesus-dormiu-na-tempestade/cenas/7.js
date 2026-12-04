@@ -1,4 +1,4 @@
-// Bloco 7: o fim (frases 53 a 57; de LIMITES[6] = at(53) a LIMITES[7] = AUDIO_END + 0,2; o cartão final vem depois,
+// Bloco 7: o fim (frases 53 a 57; de LIMITES[6] = at(53) a LIMITES[7] = at(58), onde começa a chamada do bloco 8,
 // pelo montar.cjs). Marcos 4:41 e a memória de Marcos 2:11-12.
 // Os discípulos olham para Jesus, apavorados, e depois uns para os outros, cochichando a pergunta (bocas); a memória em
 // sépia de Jesus curando um doente que se levanta da maca; o céu de estrelas descendo até o mar parado; os quatro
