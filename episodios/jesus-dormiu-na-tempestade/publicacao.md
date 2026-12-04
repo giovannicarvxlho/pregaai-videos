@@ -2,7 +2,7 @@
 
 **Episódio:** jesus-dormiu-na-tempestade · **Palavra-chave principal:** por que Jesus dormiu na tempestade · **Base bíblica:** Marcos 4:35-41
 
-Refação do longo do Felipe de 16/11/2026 (VÍDEOS PREGAAI › "16/11/2026 - felipe") no formato aprovado em 28/11 e 03/12 (boneco articulado, trilha e efeitos), com a mesma narração. No fim entra a chamada de compartilhar e se inscrever, no molde do "Me afastei de Deus" (texto aprovado pelo Giovanni em 2026-12-04). Textos tirados do Doc "Tempestade - publicação de 16 a 19/11", já revisados pelo Mark em 16/11; os capítulos seguem os tempos do áudio novo, que tem pausas a mais.
+Refação do longo do Felipe de 16/11/2026 (VÍDEOS PREGAAI › "16/11/2026 - felipe") no formato aprovado em 28/11 e 03/12 (boneco articulado, trilha e efeitos), com a mesma narração. Entram, no molde do "Me afastei de Deus", a pausa do app depois da 2ª resposta e a chamada de compartilhar e se inscrever no fim, e a tela final passa a ser a de 30/11 (textos aprovados pelo Giovanni em 2026-12-04). Textos tirados do Doc "Tempestade - publicação de 16 a 19/11", já revisados pelo Mark em 16/11; os capítulos seguem os tempos do áudio novo, que tem pausas a mais.
 
 ## YouTube
 
@@ -17,20 +17,25 @@ O longo antigo está no ar desde 16/11. Subir o novo com o mesmo título e a mes
 ### Vídeo longo: `youtube/longo.mp4`
 
 **Título**
-> POR QUE JESUS DORMIU NA TEMPESTADE? (4 RESPOSTAS DE MARCOS 4)
+> A ACUSAÇÃO DOS DISCÍPULOS CONTRA JESUS
+
+Escolhido pelo Giovanni em 2026-12-04 (antes, "POR QUE JESUS DORMIU NA TEMPESTADE? O ERRO DELES"). O título antigo, "POR QUE JESUS DORMIU NA TEMPESTADE? (4 RESPOSTAS DE MARCOS 4)", teve 1,8% de cliques nas impressões em novembro. 38 letras e 6 palavras, palavra negativa no começo. A frase de busca "por que Jesus dormiu na tempestade" saiu do título: ela fica no começo da descrição, na 1ª tag e na fala do vídeo.
 
 **Miniaturas para o "Testar e comparar"**
 
 | Ordem | Arquivo | Texto | Motivo para clicar |
 |---|---|---|---|
-| 1 | `youtube/miniatura-a.jpg` | sem texto | curiosidade: o pescador em pânico e Jesus dormindo na popa |
-| 2 | `youtube/miniatura-b.jpg` | sem texto | espetáculo: Jesus de costas na proa e o mar se calando sob o luar |
+| 1 | `youtube/miniatura-a.jpg` | sem texto | confronto: o discípulo aponta o dedo para Jesus, que acabou de acordar e o encara sério (completa o título) |
+| 2 | `youtube/miniatura-b.jpg` | sem texto | curiosidade: o pescador em pânico e Jesus dormindo na popa (arte gerada pelo Giovanni em 2026-12-04) |
 
 **Descrição**
 ```
-Jesus dormiu enquanto o barco se enchia de água no meio de uma tempestade mortal.
+Por que Jesus dormiu na tempestade? Em Marcos 4, os discípulos acordam Jesus com uma acusação: "Mestre, não te importas que morramos?"
 
-Entenda por que Jesus dormiu na tempestade em Marcos 4:35-41 e as quatro respostas que essa travessia revela para a sua vida até hoje: os outros barcos no mesmo mar, o travesseiro na popa, a acusação dos discípulos e a pergunta que Jesus fez depois que o vento parou.
+📱 Quer ler a Bíblia todo dia e não sabe por onde começar? O PregaAI monta um plano de leitura sob medida pra você: pregaai.com/?utm_source=youtube&utm_medium=descricao
+No iPhone: app.pregaai.com
+
+Em Marcos 4:35-41, essa travessia revela quatro respostas para a sua vida até hoje: os outros barcos no mesmo mar, o travesseiro na popa, a acusação dos discípulos e a pergunta que Jesus fez depois que o vento parou.
 
 📖 Base bíblica: Marcos 4:35-41 (NVI)
 
@@ -38,13 +43,10 @@ Entenda por que Jesus dormiu na tempestade em Marcos 4:35-41 e as quatro respost
 00:00 As 4 respostas da tempestade
 00:45 Resposta 1: Os outros barcos na travessia
 01:31 Resposta 2: O vendaval e o travesseiro na popa
-02:20 Resposta 3: A acusação no lugar da oração
-02:57 Aquiete-se! Acalme-se!
-03:27 Resposta 4: Por que vocês têm tanto medo?
-04:01 O que isso muda até hoje
-
-📱 Quer ler essa história direto na Bíblia, um pouco por dia? Baixe o PregaAI: pregaai.com/?utm_source=youtube&utm_medium=descricao
-No iPhone: app.pregaai.com
+02:42 Resposta 3: A acusação no lugar da oração
+03:19 Aquiete-se! Acalme-se!
+03:49 Resposta 4: Por que vocês têm tanto medo?
+04:23 O que isso muda até hoje
 
 #históriasbíblicas #jesus #marcos4
 ```
@@ -73,7 +75,7 @@ O longo antigo está no TikTok desde 19/11: a mesma observação do YouTube vale
 
 ### Longo: `tiktok/longo.mp4`
 
-O mesmo vídeo 16:9 do YouTube, cortado depois de "Sem cobrança nenhuma, só manda.": fica o pedido de compartilhar e saem a frase do canal ("se inscreve no canal" é do YouTube) e o cartão final (decisão do Giovanni em 2026-12-04).
+O mesmo vídeo 16:9 do YouTube, com duas diferenças (decisões do Giovanni em 2026-12-04): na pausa do app a voz e a legenda dizem "O link tá na bio." (no YouTube, "na descrição"), e o vídeo termina depois de "Sem cobrança nenhuma, só manda.": fica o pedido de compartilhar e saem a frase do canal ("se inscreve no canal" é do YouTube) e a tela final. Antes de postar, confira se a bio do perfil tem o link do app, porque o vídeo manda a pessoa para lá.
 
 **Legenda**
 ```
@@ -108,6 +110,7 @@ Sem vídeo novo: o Instagram não recebe o longo, e os curtos da tempestade já 
 
 | Texto | NVI | Situação |
 |---|---|---|
+| Título e descrição: "A ACUSAÇÃO DOS DISCÍPULOS CONTRA JESUS", "uma acusação" | Marcos 4:38 "Mestre, não te importas que morramos?" | o texto traz uma pergunta; ler como acusação é a leitura do próprio vídeo (resposta 3, "A acusação no lugar da oração") |
 | Descrição: "o barco se enchia de água" | Marcos 4:37 "de forma que este foi se enchendo de água" | confere |
 | Descrição: "os outros barcos no mesmo mar" | Marcos 4:36 "Outros barcos também o acompanhavam" | confere |
 | Descrição e legenda: "o travesseiro na popa" | Marcos 4:38 "Jesus estava na popa, dormindo com a cabeça sobre um travesseiro" | confere |

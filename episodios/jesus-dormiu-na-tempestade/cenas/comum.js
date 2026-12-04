@@ -15,7 +15,7 @@
 //  1. limites e fala
 //     LIMITES[k]                    início do bloco k + 1 (bloco k vai de LIMITES[k - 1] a LIMITES[k])
 //     bocaDe(t, i)                  abertura da boca (0 a 1) de quem fala a frase i inteira
-//     falaEntre(t, a, b)            idem, só entre os instantes a e b (ex.: de wt(33, 'Mestre') a fim(33))
+//     falaEntre(t, a, b)            idem, só entre os instantes a e b (ex.: de wt(37, 'Mestre') a fim(37))
 //     wt(i, 'palavra', d = 0)       instante da palavra na frase i (do SEGS; funciona na hora em que o bloco carrega)
 //     PI, mix(corA, corB, k), mix3([c0, c1, c2], k), suave(pontos, fechado), tinta(cor, op)
 //  2. personagens: JESUS, DISC(i) (os 12 discípulos, i de 0 a 11), MOLHADO(c), HOJE, POVO(i), PELE
@@ -66,7 +66,8 @@
 //     lupa(x, y, r, op, o)          círculo de luz que escurece o resto (o.escuro, o.cabo, o.aro)
 //     cartaoVersiculo(t, t0, texto, ref, o)   cartão de versículo (cena inteira; palavras caindo, uma por uma)
 //     capitulo(t, t0, n, pergunta, o)         cartão de capítulo "1ª RESPOSTA" (cena inteira)
-//  7. memória, legenda e espera: memoria(inner, t, t0, o), PE_LEGENDA, comLegenda(cenas), aguarda(t, k), SONS
+//  7. memória, legenda, tela final e espera: memoria(inner, t, t0, o), PE_LEGENDA, comLegenda(cenas), telaFinal(t, t0),
+//     aguarda(t, k), SONS
 //  8. figurante e multidão: figP(x, y, s, c, t, o), multidao(t, o)
 //  9. hoje: quartoHoje(t, o) (quarto à noite com chuva na janela), celular(x, y, s, tela, rot)
 //
@@ -92,7 +93,7 @@
 // Início de cada bloco de cenas (montar.cjs): bloco k vai de LIMITES[k - 1] a LIMITES[k].
 // 1 o gancho (frases 0-7) · 2 a 1ª resposta: a praia e os outros barcos (8-19) · 3 a 2ª: a tempestade e o sono (20-30)
 // 4 a 3ª: o grito (31-39) · 5 o mar se cala (40-47) · 6 a 4ª: a pergunta (48-52) · 7 o fim (53-57; o cartão final vem depois)
-const LIMITES = [0, at(8), at(20), at(31), at(40), at(48), at(53), at(58), AUDIO_END + 0.2]; // bloco 8: a chamada do fim
+const LIMITES = [0, at(8), at(20), at(31), at(35), at(44), at(52), at(57), at(62), AUDIO_END + 0.2]; // bloco 4: a pausa do app; bloco 9: a chamada do fim
 // abertura da boca de quem fala a frase i (ou um trecho dela), medida na narração
 const bocaDe = (t, i) => falar(t, seg(i), fim(i));
 const falaEntre = (t, a, b) => falar(t, a, b);
@@ -921,6 +922,26 @@ const PE_LEGENDA = `<defs><linearGradient id="jzPeLeg" x1="0" y1="0" x2="0" y2="
 function comLegenda(cenas) {
   // a tela final (end) não tem legenda nem a sombra dela
   return cenas.map((c) => (c.end ? c : { ...c, dark: true, f: (t) => { const r = c.f(t); return { svg: r.svg + PE_LEGENDA, html: r.html || '' }; } }));
+}
+// Tela final (a dos curtos desde 2026-11-30; neste longo, pedido do Giovanni em 2026-12-04): o logo do PregaAI uma vez
+// só, "Faça seu plano sob medida", o selo oficial da Google Play e o endereço do iPhone, centralizados no 16:9, sem as
+// referências e sem o cartão com o ícone. Mesma animação do cartaoPlano() de me-afastei-de-deus/cenas/curto.js.
+function telaFinal(t, t0) {
+  const lt = t - t0;
+  const swim = E.out(prog(lt, 0.0, 0.9)), fx = lerp(-420, 0, swim), wig = Math.sin(lt * 9) * 6 * (1 - swim * 0.7);
+  const wm = E.out(prog(lt, 0.55, 1.05)), hd = E.out(prog(lt, 0.85, 1.25)), bd = pop(lt, 1.2, 0.45), ip = E.out(prog(lt, 1.6, 2.0)), lg = E.out(prog(lt, 1.8, 2.2));
+  const up = (p) => `opacity:${f1(clamp(p) * 100) / 100};transform:translateY(${f1((1 - p) * 20)}px)`;
+  const html = `<div class="end" style="left:0;right:0;width:auto;top:200px">
+    <div class="logo">
+      <svg class="fish" viewBox="0 0 400 200" style="transform:translateX(${f1(fx)}px) rotate(${f1(wig)}deg)">${fishGlyph(C.b500, C.paper)}</svg>
+      <svg class="wm" viewBox="0 0 651 100" preserveAspectRatio="none" style="opacity:${wm};transform:translateX(${f1((1 - wm) * 40)}px)">${wordmark(C.ink)}</svg>
+    </div>
+    <div class="end-head" style="${up(hd)};margin-top:56px;font-size:72px">Faça seu plano sob medida</div>
+    <img class="play" src="assets/google-play-badge.png" style="margin-top:56px;width:520px;opacity:${f1(clamp(bd) * 100) / 100};transform:scale(${f1(bd * 100) / 100})">
+    <div class="end-web" style="${up(ip)};margin-top:40px">No iPhone: <b>app.pregaai.com</b></div>
+  </div>
+  <div class="legal" style="left:0;right:0;width:auto;opacity:${lg}">Google Play e o logotipo do Google Play são marcas da Google LLC.</div>`;
+  return { svg: `<rect width="${W}" height="${H}" fill="${C.paper}"/>`, html };
 }
 // Cartão de espera (para bloco ainda sem cenas): fundo escuro com o número do bloco.
 function aguarda(t, k) {

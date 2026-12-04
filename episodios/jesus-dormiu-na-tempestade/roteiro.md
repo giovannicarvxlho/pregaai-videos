@@ -2,6 +2,8 @@
 
 **Status:** narração aprovada (é a do longo de 16/11/2026, do Felipe, já publicado no YouTube e no TikTok). Pedido do Giovanni em 2026-12-04: refazer o longo "para o novo formato com trilha sonora, mas exatamente a mesma copy". O áudio é o original, que ele mandou (`narration-original.mp3`); o `preparar.py` mede os tempos de cada palavra e insere 4 pausas para a animação.
 
+**Pausa do app no meio (nova, aprovada pelo Giovanni em 2026-12-04):** a "pausa rápida" do longo "Me afastei de Deus", pedido dele ("faltou a pausa no meio para falar do aplicativo"), depois da 2ª resposta. Gerada pelo `tools/narrar.py` em `pausa/`; na versão do TikTok, "O link tá na bio." no lugar de "O link tá na descrição." (`pausa-tiktok/`, troca feita pelo `tiktok.py`). A tela final passa a ser a de 30/11 (logo, "Faça seu plano sob medida", selo da Google Play e app.pregaai.com), sem fala nova.
+
 **Chamada do fim (nova, aprovada pelo Giovanni em 2026-12-04):** no molde da chamada do longo "Me afastei de Deus", pedido dele ("faça o CTA como nesse vídeo"). Única fala que não está no áudio original: gerada pelo `tools/narrar.py` em `cta/`, com a mesma voz, e posta no volume das outras partes. Na versão do TikTok, o longo termina em "Sem cobrança nenhuma, só manda.", sem a frase do canal (decisão dele no mesmo dia).
 
 ## Aposta
@@ -36,6 +38,10 @@ A primeira resposta começa ainda na praia. Tinha sido um dia inteiro de pregaç
 ### 2ª resposta: a tempestade e o sono
 
 A segunda resposta explica por que o sono de Jesus assusta tanto. O mar da Galileia fica cercado por montanhas. Quando o vento frio desce pelos vales, uma tempestade violenta nasce do nada. De repente, levantou-se um forte vendaval. As ondas batiam com força e jogavam água dentro do barco, até que ele foi enchendo cada vez mais. Pensa bem, vários ali eram pescadores experientes, acostumados com aquele mar. Se eles acharam que iam morrer, não era exagero. E onde Jesus estava? Na popa, a parte de trás do barco, dormindo com a cabeça apoiada num travesseiro. Jesus não dormia porque ignorava o perigo. Ele dormia porque quem governa o vento não perde o sono por causa das ondas.
+
+### Pausa do app (nova, aprovada em 2026-12-04)
+
+Mas antes, uma pausa rápida. Se você quer ler a Bíblia todo dia e não sabe por onde começar, o aplicativo PregaAI monta um plano de leitura sob medida pra você. O link tá na descrição (no TikTok: "O link tá na bio."). Agora faltam duas respostas. Uma é sobre o grito dos discípulos. A outra é a pergunta que Jesus fez depois que o mar calou.
 
 ### 3ª resposta: o grito
 
