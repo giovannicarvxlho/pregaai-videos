@@ -93,7 +93,7 @@ Na Google Play: procure PregaAI | No iPhone: app.pregaai.com
 Google Play e o logotipo do Google Play são marcas da Google LLC.
 ```
 
-**Capa:** `tiktok/longo-capa.jpg`, sem texto (padrão de 03/12/2026).
+**Capa:** `tiktok/longo-capa.jpg`, sem texto (padrão de 03/12/2026): a cena da acusação da miniatura A, recomposta em pé (`capa-tiktok-arte.prompt.txt`).
 
 **Resposta do perfil ao primeiro comentário**
 ```
