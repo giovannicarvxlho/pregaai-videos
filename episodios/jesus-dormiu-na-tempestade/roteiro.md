@@ -2,6 +2,8 @@
 
 **Status:** narração aprovada (é a do longo de 16/11/2026, do Felipe, já publicado no YouTube e no TikTok). Pedido do Giovanni em 2026-12-04: refazer o longo "para o novo formato com trilha sonora, mas exatamente a mesma copy". O áudio é o original, que ele mandou (`narration-original.mp3`); o `preparar.py` mede os tempos de cada palavra e insere 4 pausas para a animação.
 
+**Chamada do fim (nova, aprovada pelo Giovanni em 2026-12-04):** no molde da chamada do longo "Me afastei de Deus", pedido dele ("faça o CTA como nesse vídeo"). Única fala que não está no áudio original: gerada pelo `tools/narrar.py` em `cta/`, com a mesma voz, e posta no volume das outras partes. Na versão do TikTok, o longo termina em "Sem cobrança nenhuma, só manda.", sem a frase do canal (decisão dele no mesmo dia).
+
 ## Aposta
 - **Gancho:** "Jesus dormiu enquanto o barco afundava no meio de uma tempestade mortal." (tipo: contraste; o mesmo de 16/11)
 - **Origem do tema:** canal (longo do Felipe de 16/11/2026, refeito)
@@ -50,3 +52,7 @@ E é aqui que entra a quarta resposta. Só depois que tudo ficou em paz é que J
 ### Fim: quem é este?
 
 Logo depois, os discípulos ficaram apavorados, olhando uns para os outros e perguntando: "Quem é este que até o vento e o mar lhe obedecem?" Eles já tinham visto Jesus curar doentes, mas nunca tinham visto ele mandar na natureza. Quando você junta essas quatro respostas, entende o que aquela noite ensina para sua vida até hoje. Se Jesus mandou você atravessar e está com você no barco, o silêncio dele não é abandono. É a certeza de que a tempestade não tem a última palavra.
+
+### Chamada (nova, aprovada em 2026-12-04)
+
+Lembrou de alguém que está no meio de um problema que não passa? Compartilha esse vídeo com essa pessoa. Sem cobrança nenhuma, só manda. E se inscreve no canal pra ver mais histórias da Bíblia contadas assim.

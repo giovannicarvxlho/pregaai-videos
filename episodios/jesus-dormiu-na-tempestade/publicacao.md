@@ -2,7 +2,7 @@
 
 **Episódio:** jesus-dormiu-na-tempestade · **Palavra-chave principal:** por que Jesus dormiu na tempestade · **Base bíblica:** Marcos 4:35-41
 
-Refação do longo do Felipe de 16/11/2026 (VÍDEOS PREGAAI › "16/11/2026 - felipe") no formato aprovado em 28/11 e 03/12 (boneco articulado, trilha e efeitos), com a mesma narração. Textos tirados do Doc "Tempestade - publicação de 16 a 19/11", já revisados pelo Mark em 16/11; os capítulos seguem os tempos do áudio novo, que tem pausas a mais.
+Refação do longo do Felipe de 16/11/2026 (VÍDEOS PREGAAI › "16/11/2026 - felipe") no formato aprovado em 28/11 e 03/12 (boneco articulado, trilha e efeitos), com a mesma narração. No fim entra a chamada de compartilhar e se inscrever, no molde do "Me afastei de Deus" (texto aprovado pelo Giovanni em 2026-12-04). Textos tirados do Doc "Tempestade - publicação de 16 a 19/11", já revisados pelo Mark em 16/11; os capítulos seguem os tempos do áudio novo, que tem pausas a mais.
 
 ## YouTube
 
@@ -73,7 +73,7 @@ O longo antigo está no TikTok desde 19/11: a mesma observação do YouTube vale
 
 ### Longo: `tiktok/longo.mp4`
 
-O mesmo vídeo 16:9 do YouTube, cortado na última fala (sem o cartão final), pela regra do canal no TikTok.
+O mesmo vídeo 16:9 do YouTube, cortado depois de "Sem cobrança nenhuma, só manda.": fica o pedido de compartilhar e saem a frase do canal ("se inscreve no canal" é do YouTube) e o cartão final (decisão do Giovanni em 2026-12-04).
 
 **Legenda**
 ```
