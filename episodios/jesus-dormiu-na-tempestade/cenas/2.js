@@ -263,7 +263,7 @@ const BLOCO_2 = (() => {
   function scTodos(t) {
     const fl = luzRelampago(t, T.temp), rev = E.inOut(prog(t, T.nao - 0.25, T.discip + 0.3)), Y = 560;
     const bl = balanco(t, 1), by = 820 + bl.dy;
-    let s = marTempestade(t, { Y, fl }) + relampago(t, T.temp, { x: 1300, y1: Y, seed: 5, flash: 0 });
+    let s = marTempestade(t, { Y, fl }) + relampago(t, T.temp, { x: 1020, y1: Y, seed: 5, flash: 0 });
     FROTA2.forEach(([x, y, sc], i) => { s += barquinho(x, y, sc, t, { bravo: 1, vela: 'batendo', cor: '#10141A', aro: '#5A6670', lamp: 1, gente: 2 + (i % 2) }); });
     const B = barcoGal(t, { x: 640, y: by, s: 0.48, rot: bl.rot, vela: 'batendo', agua: 0.3, hora: 'tempestade', lamparina: 1, remos: false });
     const tira = tiraAgua(t, MOLHADO(DISC(1)), 640, 1, 0.3);
@@ -287,8 +287,11 @@ const BLOCO_2 = (() => {
     // o outro barco, perto, com a proa para a esquerda
     const B = barcoGal(t, { x: 1320, y: 860 + b1.dy, s: 0.6, rot: b1.rot, flip: true, vela: 'batendo', agua: 0.4, hora: 'tempestade', cor: '#7A7064', lamparina: 1, remos: false });
     const tira = tiraAgua(t, MOLHADO(POVO(4)), 620, 21, 0.55, { ritmo: 1.05 });
-    const gente = noMastro(t, MOLHADO(POVO(1)), 22) + fig({ x: -560, y: BARCO.PISO, s: 1, c: MOLHADO(POVO(6)), t, lean: -10 + 3 * Math.sin(t * 3),
-      face: medo(t, 23, { look: [-0.5, -0.6] }), armL: { to: [-170, -380], hand: 'fist' }, armR: { to: [-120, -420], hand: 'fist' } }).tudo + tira.fig;
+    // o da popa puxa a corda da vela (do canto da verga até a mão dele e até o cunho na borda)
+    const pu = Math.sin(t * 3), cordaM = [-560 - 150 + 10 * pu, -470 + 12 * pu];
+    const corda = `<path d="M -330 -1080 L ${f1(cordaM[0])} ${f1(cordaM[1])} L -820 -215" fill="none" stroke="#4A3A2A" stroke-width="7" stroke-linecap="round"/>`;
+    const gente = noMastro(t, MOLHADO(POVO(1)), 22) + corda + fig({ x: -560, y: BARCO.PISO, s: 1, c: MOLHADO(POVO(6)), t, lean: -10 + 3 * pu,
+      face: medo(t, 23, { look: [-0.5, -0.6] }), armL: { to: [-170 + 10 * pu, -330 + 12 * pu], hand: 'fist' }, armR: { to: [-130 + 10 * pu, -400 + 12 * pu], hand: 'fist', front: true } }).tudo + tira.fig;
     s += B.tudo(gente) + B.dentro(tira.agua) + ondaFrente(t, { y: 880 + b1.dy * 0.5, bravo: 1, hora: 'tempestade', seed: 19 });
     s += respingo(t, T.out17 + 0.5, ...B.pos(-900, -120), { s: 0.8, dir: 0.5, seed: 6 }) + respingo(t, T.lugar + 0.1, ...B0.pos(800, -100), { s: 0.5, dir: -0.4, seed: 2 });
     const [cx, cy] = L2([1300, 600], [900, 560], rev);
