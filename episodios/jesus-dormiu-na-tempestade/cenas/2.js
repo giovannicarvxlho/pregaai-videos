@@ -324,7 +324,9 @@ const BLOCO_2 = (() => {
     const ro = E.inOut(prog(t, T.estavam - 0.1, T.lado + 0.2)), tp = E.out(prog(t, T.mar - 0.1, T.mar + 0.4)), mk = E.out(prog(t, T.lado, T.lado + 0.35));
     const s = mapaGalileia(t, { rota: ro, tempestade: tp, marca: mk });
     const z = lerp(1.0, 1.12, E.inOut(prog(t, T.mapa, T.fim)));
-    return out(V(s, 960, 470, z), { vig: 1.3 });
+    // pé escuro: o pergaminho é claro e a legenda branca precisa de fundo
+    const pe = `<defs><linearGradient id="b2pe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1E140E" stop-opacity="0"/><stop offset="0.6" stop-color="#1E140E" stop-opacity="0.45"/><stop offset="1" stop-color="#1E140E" stop-opacity="0.6"/></linearGradient></defs><rect x="0" y="760" width="1920" height="320" fill="url(#b2pe)"/>`;
+    return out(V(s, 960, 470, z) + pe, { vig: 1.3 });
   }
 
   // ================================================================ linha do tempo
