@@ -123,10 +123,11 @@ def video():
     corte = num(SO_MANDA)[1] + 0.2
     fc = corte - 0.2
     saida = os.path.join(RAIZ, 'out', f'{EP}-tiktok.mp4')
-    filtro = (f'[0:v]trim=end_frame={f0},setpts=PTS-STARTPTS[a];[1:v]trim=end_frame={f1 - f0},setpts=PTS-STARTPTS[b];'
-              f'[0:v]trim=start_frame={f1},setpts=PTS-STARTPTS[c];[a][b][c]concat=n=3:v=1:a=0,trim=duration={corte:.3f}[v];'
-              f'[2:a]atrim=duration={corte:.3f},afade=t=out:st={fc:.3f}:d=0.2[s]')
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', base, '-i', trecho, '-i', wav, '-filter_complex', filtro, '-map', '[v]', '-map', '[s]',
+    # a janela nova entra por cima do vídeo do YouTube (overlay só nos quadros dela): um passo só, sem guardar quadros na
+    # memória (o concat com o mesmo vídeo duas vezes estourou a memória da sessão em 2026-12-04)
+    filtro = (f"[1:v]setpts=PTS-STARTPTS+{f0}/{FPS}/TB[tk];[0:v][tk]overlay=enable='between(n,{f0},{f1 - 1})':eof_action=pass,"
+              f'trim=duration={corte:.3f}[v];[2:a]atrim=duration={corte:.3f},afade=t=out:st={fc:.3f}:d=0.2[s]')
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-threads', '2', '-i', base, '-i', trecho, '-i', wav, '-filter_complex', filtro, '-map', '[v]', '-map', '[s]',
                     '-c:v', 'libx264', '-preset', 'slow', '-crf', '17', '-pix_fmt', 'yuv420p', '-profile:v', 'high', '-level', '4.2', '-r', str(FPS),
                     '-c:a', 'aac', '-b:a', '256k', '-ar', '48000', '-movflags', '+faststart', saida], check=True)
     print(saida, f'{corte:.2f} s')

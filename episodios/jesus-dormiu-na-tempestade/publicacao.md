@@ -17,20 +17,20 @@ O longo antigo está no ar desde 16/11. Subir o novo com o mesmo título e a mes
 ### Vídeo longo: `youtube/longo.mp4`
 
 **Título**
-> POR QUE JESUS DORMIU NA TEMPESTADE? O ERRO DELES
+> A ACUSAÇÃO DOS DISCÍPULOS CONTRA JESUS
 
-Escolhido pelo Giovanni em 2026-12-04, entre 3 no molde do da Jezabel (palavra negativa sustentada pelo texto). O título antigo, "POR QUE JESUS DORMIU NA TEMPESTADE? (4 RESPOSTAS DE MARCOS 4)", teve 1,8% de cliques nas impressões em novembro. 48 letras: cabe nas 2 linhas do feed do celular, com a frase de busca no começo.
+Escolhido pelo Giovanni em 2026-12-04 (antes, "POR QUE JESUS DORMIU NA TEMPESTADE? O ERRO DELES"). O título antigo, "POR QUE JESUS DORMIU NA TEMPESTADE? (4 RESPOSTAS DE MARCOS 4)", teve 1,8% de cliques nas impressões em novembro. 38 letras e 6 palavras, palavra negativa no começo. A frase de busca "por que Jesus dormiu na tempestade" saiu do título: ela fica no começo da descrição, na 1ª tag e na fala do vídeo.
 
 **Miniaturas para o "Testar e comparar"**
 
 | Ordem | Arquivo | Texto | Motivo para clicar |
 |---|---|---|---|
-| 1 | `youtube/miniatura-a.jpg` | sem texto | curiosidade: o pescador em pânico e Jesus dormindo na popa |
-| 2 | `youtube/miniatura-b.jpg` | sem texto | espetáculo: Jesus de costas na proa e o mar se calando sob o luar |
+| 1 | `youtube/miniatura-a.jpg` | sem texto | confronto: o discípulo aponta o dedo para Jesus, que acabou de acordar e o encara sério (completa o título) |
+| 2 | `youtube/miniatura-b.jpg` | sem texto | curiosidade: o pescador em pânico e Jesus dormindo na popa (arte gerada pelo Giovanni em 2026-12-04) |
 
 **Descrição**
 ```
-Por que Jesus dormiu na tempestade enquanto o barco se enchia de água, e qual foi o erro dos discípulos quando o acordaram?
+Por que Jesus dormiu na tempestade? Em Marcos 4, os discípulos acordam Jesus com uma acusação: "Mestre, não te importas que morramos?"
 
 📱 Quer ler a Bíblia todo dia e não sabe por onde começar? O PregaAI monta um plano de leitura sob medida pra você: pregaai.com/?utm_source=youtube&utm_medium=descricao
 No iPhone: app.pregaai.com
@@ -110,7 +110,7 @@ Sem vídeo novo: o Instagram não recebe o longo, e os curtos da tempestade já 
 
 | Texto | NVI | Situação |
 |---|---|---|
-| Título e descrição: "O ERRO DELES", "o erro dos discípulos" | Marcos 4:40 "Por que vocês estão com tanto medo? Ainda não têm fé?" | é a leitura do vídeo (o medo que apagou a confiança na palavra dada), não palavra do texto |
+| Título e descrição: "A ACUSAÇÃO DOS DISCÍPULOS CONTRA JESUS", "uma acusação" | Marcos 4:38 "Mestre, não te importas que morramos?" | o texto traz uma pergunta; ler como acusação é a leitura do próprio vídeo (resposta 3, "A acusação no lugar da oração") |
 | Descrição: "o barco se enchia de água" | Marcos 4:37 "de forma que este foi se enchendo de água" | confere |
 | Descrição: "os outros barcos no mesmo mar" | Marcos 4:36 "Outros barcos também o acompanhavam" | confere |
 | Descrição e legenda: "o travesseiro na popa" | Marcos 4:38 "Jesus estava na popa, dormindo com a cabeça sobre um travesseiro" | confere |
