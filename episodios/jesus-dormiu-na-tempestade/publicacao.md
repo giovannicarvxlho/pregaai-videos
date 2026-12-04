@@ -17,7 +17,9 @@ O longo antigo está no ar desde 16/11. Subir o novo com o mesmo título e a mes
 ### Vídeo longo: `youtube/longo.mp4`
 
 **Título**
-> POR QUE JESUS DORMIU NA TEMPESTADE? (4 RESPOSTAS DE MARCOS 4)
+> POR QUE JESUS DORMIU NA TEMPESTADE? O ERRO DELES
+
+Escolhido pelo Giovanni em 2026-12-04, entre 3 no molde do da Jezabel (palavra negativa sustentada pelo texto). O título antigo, "POR QUE JESUS DORMIU NA TEMPESTADE? (4 RESPOSTAS DE MARCOS 4)", teve 1,8% de cliques nas impressões em novembro. 48 letras: cabe nas 2 linhas do feed do celular, com a frase de busca no começo.
 
 **Miniaturas para o "Testar e comparar"**
 
@@ -28,12 +30,12 @@ O longo antigo está no ar desde 16/11. Subir o novo com o mesmo título e a mes
 
 **Descrição**
 ```
-Jesus dormiu enquanto o barco se enchia de água no meio de uma tempestade mortal.
+Por que Jesus dormiu na tempestade enquanto o barco se enchia de água, e qual foi o erro dos discípulos quando o acordaram?
 
 📱 Quer ler a Bíblia todo dia e não sabe por onde começar? O PregaAI monta um plano de leitura sob medida pra você: pregaai.com/?utm_source=youtube&utm_medium=descricao
 No iPhone: app.pregaai.com
 
-Entenda por que Jesus dormiu na tempestade em Marcos 4:35-41 e as quatro respostas que essa travessia revela para a sua vida até hoje: os outros barcos no mesmo mar, o travesseiro na popa, a acusação dos discípulos e a pergunta que Jesus fez depois que o vento parou.
+Em Marcos 4:35-41, essa travessia revela quatro respostas para a sua vida até hoje: os outros barcos no mesmo mar, o travesseiro na popa, a acusação dos discípulos e a pergunta que Jesus fez depois que o vento parou.
 
 📖 Base bíblica: Marcos 4:35-41 (NVI)
 
@@ -108,6 +110,7 @@ Sem vídeo novo: o Instagram não recebe o longo, e os curtos da tempestade já 
 
 | Texto | NVI | Situação |
 |---|---|---|
+| Título e descrição: "O ERRO DELES", "o erro dos discípulos" | Marcos 4:40 "Por que vocês estão com tanto medo? Ainda não têm fé?" | é a leitura do vídeo (o medo que apagou a confiança na palavra dada), não palavra do texto |
 | Descrição: "o barco se enchia de água" | Marcos 4:37 "de forma que este foi se enchendo de água" | confere |
 | Descrição: "os outros barcos no mesmo mar" | Marcos 4:36 "Outros barcos também o acompanhavam" | confere |
 | Descrição e legenda: "o travesseiro na popa" | Marcos 4:38 "Jesus estava na popa, dormindo com a cabeça sobre um travesseiro" | confere |
