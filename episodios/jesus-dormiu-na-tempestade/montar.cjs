@@ -1,6 +1,6 @@
 // Monta o scenes.js deste episódio ("Por que Jesus dormiu na tempestade?", Marcos 4:35-41) a partir das peças em cenas/:
 //   cenas/comum.js   personagens, mar, barco, tempestade, mapa, pergaminho, selos, cartões e memória (vale para todos os blocos)
-//   cenas/1.js ... cenas/7.js   um bloco de cenas cada, no formato:
+//   cenas/1.js ... cenas/9.js   um bloco de cenas cada, no formato:
 //       const BLOCO_3 = (() => { ...funções...; return { cenas: [{ a, b, f, ref, dark, cut }, ...], som: [[t, 'nome', vol], ...] }; })();
 //     O bloco k cobre de LIMITES[k - 1] a LIMITES[k] (comum.js). Bloco que ainda não existe vira um cartão de espera.
 //   cenas/_catalogo.js   o catálogo das peças comuns (só para revisar: node .../ver.cjs _catalogo)
@@ -14,7 +14,7 @@ const path = require('path');
 
 const AQUI = __dirname;
 const RAIZ = path.join(AQUI, '..', '..');
-const N = 8;
+const N = 9;
 const ler = (f) => fs.readFileSync(path.join(AQUI, 'cenas', f), 'utf8');
 const existe = (k) => fs.existsSync(path.join(AQUI, 'cenas', `${k}.js`));
 const espera = (k) => `const BLOCO_${k} = { cenas: [{ a: LIMITES[${k - 1}], b: LIMITES[${k}], f: (t) => aguarda(t, ${k}), ref: null, dark: true }], som: [] };\n`;
@@ -26,7 +26,7 @@ if (k == null) {
   let s = cab + ler('comum.js') + '\n';
   for (let i = 1; i <= N; i++) s += `\n// ====================================================================== bloco ${i}\n` + (existe(i) ? ler(`${i}.js`) : espera(i)) + '\n';
   s += `\n// ====================================================================== linha do tempo
-const scFim = (t) => endCard(t, AUDIO_END + 0.2, ['Marcos 4']);
+const scFim = (t) => telaFinal(t, AUDIO_END + 0.2);
 const SCENES = [...comLegenda([${Array.from({ length: N }, (_, i) => `...BLOCO_${i + 1}.cenas`).join(', ')}]),
   { a: AUDIO_END + 0.2, b: DURATION + 1, f: scFim, ref: null, end: true, cut: true }];
 // efeitos sonoros de cada bloco, no instante da animação: [t, 'nome', volume]

@@ -16,7 +16,7 @@
 //  1. limites e fala
 //     LIMITES[k]                    início do bloco k + 1 (bloco k vai de LIMITES[k - 1] a LIMITES[k])
 //     bocaDe(t, i)                  abertura da boca (0 a 1) de quem fala a frase i inteira
-//     falaEntre(t, a, b)            idem, só entre os instantes a e b (ex.: de wt(33, 'Mestre') a fim(33))
+//     falaEntre(t, a, b)            idem, só entre os instantes a e b (ex.: de wt(37, 'Mestre') a fim(37))
 //     wt(i, 'palavra', d = 0)       instante da palavra na frase i (do SEGS; funciona na hora em que o bloco carrega)
 //     PI, mix(corA, corB, k), mix3([c0, c1, c2], k), suave(pontos, fechado), tinta(cor, op)
 //  2. personagens: JESUS, DISC(i) (os 12 discípulos, i de 0 a 11), MOLHADO(c), HOJE, POVO(i), PELE
@@ -67,7 +67,8 @@
 //     lupa(x, y, r, op, o)          círculo de luz que escurece o resto (o.escuro, o.cabo, o.aro)
 //     cartaoVersiculo(t, t0, texto, ref, o)   cartão de versículo (cena inteira; palavras caindo, uma por uma)
 //     capitulo(t, t0, n, pergunta, o)         cartão de capítulo "1ª RESPOSTA" (cena inteira)
-//  7. memória, legenda e espera: memoria(inner, t, t0, o), PE_LEGENDA, comLegenda(cenas), aguarda(t, k), SONS
+//  7. memória, legenda, tela final e espera: memoria(inner, t, t0, o), PE_LEGENDA, comLegenda(cenas), telaFinal(t, t0),
+//     aguarda(t, k), SONS
 //  8. figurante e multidão: figP(x, y, s, c, t, o), multidao(t, o)
 //  9. hoje: quartoHoje(t, o) (quarto à noite com chuva na janela), celular(x, y, s, tela, rot)
 //
@@ -93,7 +94,7 @@
 // Início de cada bloco de cenas (montar.cjs): bloco k vai de LIMITES[k - 1] a LIMITES[k].
 // 1 o gancho (frases 0-7) · 2 a 1ª resposta: a praia e os outros barcos (8-19) · 3 a 2ª: a tempestade e o sono (20-30)
 // 4 a 3ª: o grito (31-39) · 5 o mar se cala (40-47) · 6 a 4ª: a pergunta (48-52) · 7 o fim (53-57; o cartão final vem depois)
-const LIMITES = [0, at(8), at(20), at(31), at(40), at(48), at(53), at(58), AUDIO_END + 0.2]; // bloco 8: a chamada do fim
+const LIMITES = [0, at(8), at(20), at(31), at(35), at(44), at(52), at(57), at(62), AUDIO_END + 0.2]; // bloco 4: a pausa do app; bloco 9: a chamada do fim
 // abertura da boca de quem fala a frase i (ou um trecho dela), medida na narração
 const bocaDe = (t, i) => falar(t, seg(i), fim(i));
 const falaEntre = (t, a, b) => falar(t, a, b);
@@ -922,6 +923,26 @@ const PE_LEGENDA = `<defs><linearGradient id="jzPeLeg" x1="0" y1="0" x2="0" y2="
 function comLegenda(cenas) {
   // a tela final (end) não tem legenda nem a sombra dela
   return cenas.map((c) => (c.end ? c : { ...c, dark: true, f: (t) => { const r = c.f(t); return { svg: r.svg + PE_LEGENDA, html: r.html || '' }; } }));
+}
+// Tela final (a dos curtos desde 2026-11-30; neste longo, pedido do Giovanni em 2026-12-04): o logo do PregaAI uma vez
+// só, "Faça seu plano sob medida", o selo oficial da Google Play e o endereço do iPhone, centralizados no 16:9, sem as
+// referências e sem o cartão com o ícone. Mesma animação do cartaoPlano() de me-afastei-de-deus/cenas/curto.js.
+function telaFinal(t, t0) {
+  const lt = t - t0;
+  const swim = E.out(prog(lt, 0.0, 0.9)), fx = lerp(-420, 0, swim), wig = Math.sin(lt * 9) * 6 * (1 - swim * 0.7);
+  const wm = E.out(prog(lt, 0.55, 1.05)), hd = E.out(prog(lt, 0.85, 1.25)), bd = pop(lt, 1.2, 0.45), ip = E.out(prog(lt, 1.6, 2.0)), lg = E.out(prog(lt, 1.8, 2.2));
+  const up = (p) => `opacity:${f1(clamp(p) * 100) / 100};transform:translateY(${f1((1 - p) * 20)}px)`;
+  const html = `<div class="end" style="left:0;right:0;width:auto;top:200px">
+    <div class="logo">
+      <svg class="fish" viewBox="0 0 400 200" style="transform:translateX(${f1(fx)}px) rotate(${f1(wig)}deg)">${fishGlyph(C.b500, C.paper)}</svg>
+      <svg class="wm" viewBox="0 0 651 100" preserveAspectRatio="none" style="opacity:${wm};transform:translateX(${f1((1 - wm) * 40)}px)">${wordmark(C.ink)}</svg>
+    </div>
+    <div class="end-head" style="${up(hd)};margin-top:56px;font-size:72px">Faça seu plano sob medida</div>
+    <img class="play" src="assets/google-play-badge.png" style="margin-top:56px;width:520px;opacity:${f1(clamp(bd) * 100) / 100};transform:scale(${f1(bd * 100) / 100})">
+    <div class="end-web" style="${up(ip)};margin-top:40px">No iPhone: <b>app.pregaai.com</b></div>
+  </div>
+  <div class="legal" style="left:0;right:0;width:auto;opacity:${lg}">Google Play e o logotipo do Google Play são marcas da Google LLC.</div>`;
+  return { svg: `<rect width="${W}" height="${H}" fill="${C.paper}"/>`, html };
 }
 // Cartão de espera (para bloco ainda sem cenas): fundo escuro com o número do bloco.
 function aguarda(t, k) {
@@ -2105,13 +2126,147 @@ const BLOCO_3 = (() => {
 
 
 // ====================================================================== bloco 4
-// Bloco 4: a 3ª resposta, "O grito" (frases 31 a 39; de LIMITES[3] a LIMITES[4]). Marcos 4:37-38.
+// Bloco 4: a pausa rápida, com a chamada do app (frases 31 a 34; texto aprovado pelo Giovanni em 2026-12-04). De
+// LIMITES[3] (at(31)) a LIMITES[4] (at(35)). Mesmo desenho da pausa aprovada em me-afastei-de-deus (cenas/5.js).
+// Planos: a última cena do bloco 3 (Jesus dormindo) congela com o sinal de pausa; a pessoa de hoje, de dia, na sala,
+// tira o celular do bolso; o celular de perto, com o app PregaAI montando o plano de leitura; o celular de lado e o
+// símbolo de link ("o link tá na descrição", e na versão do TikTok "na bio": o desenho serve para as duas); o
+// pergaminho com os selos 1 e 2 e os lugares vazios do 3 e do 4, que batem em "grito" e em "pergunta".
+const BLOCO_4 = (() => {
+  const V = (s, wx, wy, z = 1, sh = [0, 0]) => cam(s, wx, wy, z, 960 - wx + sh[0], 540 - wy + sh[1]);
+  const brilho = (x, y, r, op, id = 'jzGlow') => (op > 0.01 ? `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r)}" fill="url(#${id})" opacity="${r3(Math.min(1, op))}"/>` : '');
+  // A sala de dia: parede clara, janela com o céu, uma planta, o sofá. Chão a partir de y 820.
+  function sala(t) {
+    let s = rect(-600, -500, 3120, 1400, '#E8DCCB') + rect(-600, 820, 3120, 800, '#B98A62') + `<line x1="-600" y1="820" x2="2520" y2="820" ${stk(6)}/>`;
+    for (let i = 0; i < 9; i++) s += `<line x1="${-600 + i * 360}" y1="820" x2="${-900 + i * 420}" y2="1480" stroke="#9A6E4A" stroke-width="4" opacity="0.6"/>`;
+    s += `<rect x="1280" y="160" width="420" height="420" rx="10" fill="#BFE0F8" ${stk(7)}/><line x1="1490" y1="160" x2="1490" y2="580" ${stk(6)}/><line x1="1280" y1="370" x2="1700" y2="370" ${stk(6)}/>` + cloud(1390 + Math.sin(t * 0.3) * 20, 260, 0.5);
+    s += `<path d="M 1270 150 L 1250 600 L 1320 600 Z M 1710 150 L 1730 600 L 1660 600 Z" fill="#C9744A" ${stk(5)}/>` + brilho(1490, 370, 420, 0.25, 'jzGlowW');
+    s += `<path d="M 240 820 L 270 690 L 350 690 L 380 820 Z" fill="#C46A3A" ${stk(5)}/>` + [[-30, -120], [10, -150], [40, -110], [-50, -90], [60, -80]].map(([dx, dy], i) => `<ellipse cx="${310 + dx}" cy="${680 + dy * 0.6}" rx="26" ry="60" fill="${i % 2 ? '#6E8A4E' : '#7E9A5A'}" ${stk(4)} transform="rotate(${dx * 0.6} ${310 + dx} ${680 + dy * 0.6})"/>`).join('');
+    s += `<rect x="560" y="560" width="900" height="200" rx="40" fill="#5A7A8E" ${stk(7)}/><rect x="520" y="660" width="980" height="180" rx="36" fill="#6A8A9E" ${stk(7)}/>` +
+      `<rect x="500" y="600" width="120" height="250" rx="40" fill="#5A7A8E" ${stk(7)}/><rect x="1400" y="600" width="120" height="250" rx="40" fill="#5A7A8E" ${stk(7)}/>` + rect(560, 840, 30, 50, '#3A2A22', stk(4)) + rect(1430, 840, 30, 50, '#3A2A22', stk(4));
+    return s;
+  }
+  // a tela do app: o peixe e o nome, "Seu plano" e os dias do plano marcando, um a um, a partir de t0
+  function telaApp(t, t0) {
+    const lt = t - t0;
+    let g = `<rect x="-64" y="-128" width="128" height="256" fill="#F8F6F1"/>`;
+    const lg = E.out(prog(lt, 0, 0.4));
+    g += `<g opacity="${r3(lg)}"><svg x="-54" y="-118" width="34" height="17" viewBox="0 0 400 200">${fishGlyph(C.b500, C.paper)}</svg><svg x="-16" y="-115" width="66" height="11" viewBox="0 0 651 100" preserveAspectRatio="none">${wordmark(C.ink)}</svg></g>`;
+    g += `<text x="-54" y="-80" font-family="Geist" font-weight="800" font-size="14" fill="${C.ink}" opacity="${r3(E.out(prog(lt, 0.3, 0.7)))}">Seu plano</text>`;
+    for (let i = 0; i < 5; i++) {
+      const k = E.out(prog(lt, 0.6 + i * 0.35, 0.9 + i * 0.35)), y = -60 + i * 36, ok = prog(lt, 1.1 + i * 0.35, 1.3 + i * 0.35);
+      if (k <= 0) continue;
+      g += `<g opacity="${r3(k)}" transform="translate(${f1((1 - k) * 30)} 0)"><rect x="-56" y="${y}" width="112" height="28" rx="8" fill="#FFFFFF" stroke="#D9D3C8" stroke-width="2"/>` +
+        `<circle cx="-40" cy="${y + 14}" r="8" fill="${ok > 0.5 ? C.b500 : '#FFFFFF'}" stroke="${C.b500}" stroke-width="2.5"/>` + (ok > 0.5 ? `<path d="M -44 ${y + 14} l 3 4 l 6 -8" stroke="#FFFFFF" stroke-width="2.5" fill="none" stroke-linecap="round"/>` : '') +
+        `<rect x="-26" y="${y + 8}" width="${50 + (i % 3) * 12}" height="5" rx="2.5" fill="#B9B2A6"/><rect x="-26" y="${y + 17}" width="${30 + (i % 2) * 14}" height="4" rx="2" fill="#D9D3C8"/></g>`;
+    }
+    return g;
+  }
+
+  // ---------------------------------------------------------------- 31. "Mas antes, uma pausa rápida."
+  // A última cena do bloco 3 congela, perde a cor e escurece; o sinal de pausa entra no meio com um estalo.
+  function scPausa(t) {
+    const t0 = LIMITES[3], congela = typeof BLOCO_3 === 'undefined' ? null : BLOCO_3.cenas.find((c) => c.a <= t0 - 0.05 && c.b > t0 - 0.05);
+    const k = E.out(prog(t, t0, t0 + 0.35)), ic = EZ.over(prog(t, t0 + 0.15, t0 + 0.45));
+    const fundo = congela ? congela.f(t0 - 0.05).svg : '';
+    let s = `<g filter="url(#jzSepia)">${fundo}</g>` + `<rect x="-200" y="-200" width="2320" height="1480" fill="#120E16" opacity="${r3(0.55 * k)}"/>`;
+    s += `<g transform="translate(960 470) scale(${r3(ic)})"><circle r="120" fill="#FFF6E8" ${stk(8)}/><rect x="-46" y="-56" width="30" height="112" rx="8" fill="${OL}"/><rect x="16" y="-56" width="30" height="112" rx="8" fill="${OL}"/></g>`;
+    return { svg: s, html: '' };
+  }
+
+  // ---------------------------------------------------------------- 32. o celular e o app
+  // Plano médio: na sala, ele tira o celular do bolso e olha; corte para o celular de perto, com o plano montando.
+  const T32 = wt(32, 'aplicativo') - 0.2;
+  function scSofa(t) {
+    const tira = E.inOut(prog(t, at(32), at(32) + 0.8));
+    let s = sala(t);
+    const P = { x: 1000, y: 880, s: 1.05 };
+    const mao = [lerp(96, 38, tira), lerp(-120, -196, tira)]; // o celular fica na altura do peito, abaixo do queixo
+    s += fig({ ...P, c: HOJE, t, bob: Math.sin(t * 2) * 2,
+      face: { look: [lerp(0.6, 0.15, tira), lerp(0.2, 1, tira)], lid: 0.2 * tira, curve: 0.1, brow: [[-0.2, 0.3], [-0.2, 0.3]], blink: piscar(t, 1.7) },
+      armR: { to: mao, hand: 'mitt', front: true, prop: (x, y) => celular(x - 4, y - 46, 0.42, `<rect x="-64" y="-128" width="128" height="256" fill="#F8F6F1"/>` + `<svg x="-30" y="-20" width="60" height="30" viewBox="0 0 400 200">${fishGlyph(C.b500, C.paper)}</svg>`, -8) },
+      armL: { to: [-70, -200], front: true } }).tudo;
+    return out(cam(s, 1000, 560, 1.15 + 0.08 * prog(t, at(32), T32)), { vig: 0.9 });
+  }
+  function maoCelular(t, x, y, s, tela) {
+    let g = `<path d="M 700 1180 C 700 980 760 900 860 880 L 1080 880 C 1180 900 1240 980 1240 1180 Z" fill="${HOJE.skin}" ${stk(7)}/>`;
+    g += `<path d="M 520 1300 L 620 960 L 760 960 L 700 1300 Z" fill="${HOJE.robe}" ${stk(7)}/>`;
+    g += celular(960, 470, 2.55, tela, Math.sin(t * 1.3) * 1.5);
+    g += [-1, 1].map((sd) => `<ellipse cx="${960 + sd * 198}" cy="${f1(640 + Math.sin(t * 1.3) * 4)}" rx="40" ry="62" fill="${HOJE.skin}" ${stk(6)}/>`).join('');
+    return G(x, y, s, `<g transform="translate(-960 -470)">${g}</g>`);
+  }
+  function scTela(t) {
+    let s = rect(-600, -500, 3120, 2100, '#2F3B4A') + brilho(960, 520, 900, 0.3, 'jzGlowW');
+    s += maoCelular(t, 960, 470, 1, telaApp(t, T32 + 0.1));
+    return out(cam(s, 960, 520, 1 + 0.05 * prog(t, T32, at(33))), { vig: 1.1 });
+  }
+
+  // ---------------------------------------------------------------- 33. "O link tá na descrição." (TikTok: "na bio.")
+  // A mão com o celular vai para a esquerda e encolhe; à direita, o símbolo de link (dois elos) entra com um estalo e
+  // pulsa. Sem seta: o mesmo desenho serve para a descrição do YouTube e para a bio do TikTok.
+  function elos(op) {
+    const elo = (rot) => `<g transform="rotate(${rot})"><rect x="-150" y="-62" width="200" height="124" rx="62" fill="none" stroke="${OL}" stroke-width="58"/><rect x="-150" y="-62" width="200" height="124" rx="62" fill="none" stroke="${C.b500}" stroke-width="34"/></g>`;
+    return OP(op, `<g transform="rotate(-35)"><g transform="translate(-50 0)">${elo(0)}</g><g transform="translate(50 0) rotate(180)">${elo(0)}</g></g>`);
+  }
+  function scLink(t) {
+    const t0 = at(33), vai = E.inOut(prog(t, t0, t0 + 0.45)), lk = pop(t, t0 + 0.25, 0.4), pulsa = 1 + 0.05 * Math.sin((t - t0) * 6) * clamp(prog(t, t0 + 0.65, t0 + 0.9));
+    let s = rect(-600, -500, 3120, 2100, '#2F3B4A') + brilho(960, 520, 900, 0.3, 'jzGlowW');
+    s += maoCelular(t, lerp(960, 640, vai), lerp(470, 500, vai), lerp(1, 0.78, vai), telaApp(t, T32 + 0.1));
+    if (lk > 0.01) s += brilho(1370, 470, 380, 0.55 * clamp(lk)) + G(1370, 470, lk * pulsa, elos(clamp(lk * 2)));
+    return out(s, { vig: 1.1 });
+  }
+
+  // ---------------------------------------------------------------- 34. "Agora faltam duas respostas..."
+  // O pergaminho de Marcos 4 na mesa, com os selos 1 e 2 e os lugares vazios do 3 e do 4 (círculos tracejados);
+  // o selo 3 bate em "grito" (um relâmpago curto no fundo) e o 4 em "pergunta". A câmera desce devagar até os selos.
+  function mesa(t) {
+    let s = rect(-600, -500, 3120, 2100, '#2E1F16');
+    for (let i = 0; i < 12; i++) s += `<path d="M -600 ${i * 160 - 300} C 300 ${i * 160 - 340} 1500 ${i * 160 - 260} 2520 ${i * 160 - 310}" stroke="#23170F" stroke-width="7" fill="none" opacity="0.7"/>`;
+    return s + brilho(960, 470, 1100, 0.32 + 0.03 * Math.sin(t * 3)) + ciscos(t, -200, -200, 2300, 1400, 24, 3, '#F6D9A0');
+  }
+  const PY = 430, T34 = { g: wt(34, 'grito', -0.12), p: wt(34, 'pergunta', -0.12) };
+  function scDuas(t) {
+    const p3 = prog(t, T34.g, T34.g + 0.5), p4 = prog(t, T34.p, T34.p + 0.5);
+    const seloPos = (i) => [-330 + i * 220, 292];
+    let s = mesa(t) + pergaminhoMarcos(t, { y: PY, selos: 2 + p3 + (p3 >= 1 ? p4 : 0), seloS: 0.55 });
+    // os lugares vazios do 3 e do 4, que somem quando o selo bate
+    for (const [i, p] of [[2, p3], [3, p4]]) {
+      const [x, y] = seloPos(i), op = 1 - clamp(p * 3);
+      if (op > 0.01) s += `<circle cx="${960 + x}" cy="${PY + y}" r="66" fill="#000" opacity="${r3(0.18 * op)}"/><circle cx="${960 + x}" cy="${PY + y}" r="66" fill="none" stroke="#E4B750" stroke-width="6" stroke-dasharray="14 12" opacity="${r3(0.85 * op * (0.75 + 0.25 * Math.sin(t * 5 + i)))}"/>`;
+    }
+    const z = lerp(1.0, 1.16, E.inOut(prog(t, at(34), LIMITES[4]))), cy = lerp(470, 560, E.inOut(prog(t, at(34), LIMITES[4])));
+    const sh = [tremor(t, T34.g + 0.15, 7, 0.3), tremor(t, T34.p + 0.15, 7, 0.3)].reduce((a, b) => [a[0] + b[0], a[1] + b[1]], [0, 0]);
+    const fl = clamp(1 - prog(t, T34.g + 0.1, T34.g + 0.45)) * (t >= T34.g + 0.1 ? 1 : 0);
+    return out(V(s, 960, cy, z, sh) + (fl > 0.01 ? `<rect width="${W}" height="${H}" fill="#E6EEFF" opacity="${r3(0.22 * fl)}"/>` : ''), { vig: 1.35 });
+  }
+
+  // ---------------------------------------------------------------- linha do tempo
+  const cenas = [
+    { a: LIMITES[3], b: at(32), f: scPausa, ref: null, cut: true, dark: true },
+    { a: at(32), b: T32, f: scSofa, ref: null, cut: true },
+    { a: T32, b: at(33), f: scTela, ref: null, cut: true, dark: true },
+    { a: at(33), b: at(34), f: scLink, ref: null, dark: true },
+    { a: at(34), b: LIMITES[4], f: scDuas, ref: null, cut: true, dark: true },
+  ];
+  const som = [
+    [LIMITES[3] + 0.15, 'sugada', 0.3], [LIMITES[3] + 0.3, 'toque', 0.5],
+    [at(32) + 0.1, 'pano', 0.35], [at(32) + 0.7, 'toque', 0.4],
+    [T32, 'whoosh2', 0.35], [T32 + 0.1, 'notificacao', 0.35], ...[0, 1, 2, 3, 4].map((i) => [T32 + 1.2 + i * 0.35, 'toque', 0.28]),
+    [at(33) + 0.05, 'whoosh2', 0.3], [at(33) + 0.3, 'toque', 0.45],
+    [at(34) + 0.05, 'whoosh2', 0.3], [T34.g + 0.12, 'carimbo', 0.5], [T34.g + 0.15, 'trovao', 0.22], [T34.p + 0.12, 'carimbo', 0.5],
+  ];
+  return { cenas, som };
+})();
+
+
+// ====================================================================== bloco 5
+// Bloco 5: a 3ª resposta, "O grito" (frases 35 a 43; de LIMITES[4] a LIMITES[5]). Marcos 4:37-38.
 // Planos: o cartão da 3ª resposta; a montagem do pânico (os discípulos desesperados no barco, a água subindo até os
 // joelhos, a vela rasgando, e o corte para Jesus dormindo); eles vão pela água até a popa, sacodem Jesus, e o mais velho
 // grita "Mestre, não te importas que morramos?" (boca a partir de "Mestre"); o cartão do versículo; o close dele,
 // ofegante; os discípulos em volta de Jesus; o dedo apontado para o peito de Jesus; o grito visto de baixo, do lugar de
 // Jesus (boca a partir de "Você"); a pessoa de hoje no quarto, com o celular apagado, olhando para cima.
-const BLOCO_4 = (() => {
+const BLOCO_5 = (() => {
   // ================================================================ utilidades (as mesmas do bloco 3)
   const V = (s, wx, wy, z = 1, sh = [0, 0]) => cam(s, wx, wy, z, 960 - wx + sh[0], 540 - wy + sh[1]);
   const zl = (p, z0, z1) => Math.exp(lerp(Math.log(z0), Math.log(z1), p));
@@ -2127,14 +2282,14 @@ const BLOCO_4 = (() => {
 
   // ================================================================ tempos
   const T = {
-    cap: LIMITES[3], panico: at(32), agua: wt(32, 'água', -0.25), vela: wt(32, 'vento', -0.2), dorme: wt(32, 'e', -0.2),
-    corre: at(33), sacode: wt(33, 'sacudiram', -0.2), grito: wt(33, 'Mestre', -0.3), verso: at(34), fecha: at(35),
-    volta: at(36), dedo: at(37), voce: at(38), hoje: at(39), tela: wt(39, 'nossa', -0.4), olha: wt(39, 'silêncio', -0.3), fim: LIMITES[4],
+    cap: LIMITES[4], panico: at(36), agua: wt(36, 'água', -0.25), vela: wt(36, 'vento', -0.2), dorme: wt(36, 'e', -0.2),
+    corre: at(37), sacode: wt(37, 'sacudiram', -0.2), grito: wt(37, 'Mestre', -0.3), verso: at(38), fecha: at(39),
+    volta: at(40), dedo: at(41), voce: at(42), hoje: at(43), tela: wt(43, 'nossa', -0.4), olha: wt(43, 'silêncio', -0.3), fim: LIMITES[5],
   };
-  const tRasga = wt(32, 'rasgando'), tSacode = wt(33, 'sacudiram'), tAcorda = wt(33, 'clamaram');
-  const tRaio33 = wt(33, 'morramos', -0.05), tRaio38 = wt(38, 'morrer', -0.05);
-  const tAponta = wt(37, 'acusaram'), tCoracao = wt(37, 'coração');
-  const tLonge39 = wt(39, 'problema'), tRaio39 = wt(39, 'Deus', -0.15);
+  const tRasga = wt(36, 'rasgando'), tSacode = wt(37, 'sacudiram'), tAcorda = wt(37, 'clamaram');
+  const tRaio33 = wt(37, 'morramos', -0.05), tRaio38 = wt(42, 'morrer', -0.05);
+  const tAponta = wt(41, 'acusaram'), tCoracao = wt(41, 'coração');
+  const tLonge39 = wt(43, 'problema'), tRaio39 = wt(43, 'Deus', -0.15);
 
   // ================================================================ peças deste bloco
   // céu e mar da tempestade (de fundo), com o relâmpago atrás do mar
@@ -2178,7 +2333,7 @@ const BLOCO_4 = (() => {
     g += `<path d="M ${f1(hx - dy * 22 - dx * 8)} ${f1(hy + dx * 22 - dy * 8)} q ${f1(dx * 14)} ${f1(dy * 14)} ${f1(dx * 26 - dy * 4)} ${f1(dy * 26 + dx * 4)}" fill="none" stroke="${OL}" stroke-width="5" stroke-linecap="round"/>`;
     return g;
   }
-  // o mastro e a vela rasgada vistos de baixo (o fundo do plano do grito, frase 38)
+  // o mastro e a vela rasgada vistos de baixo (o fundo do plano do grito, frase 42)
   function mastroDeBaixo(t) {
     const sw = Math.sin(t * 1.3) * 3;
     let g = `<g transform="rotate(${f1(sw)} 1500 1300)">`;
@@ -2189,7 +2344,7 @@ const BLOCO_4 = (() => {
   }
 
   // ================================================================ 31. o cartão da 3ª resposta
-  const scCartao = (t) => capitulo(t, at(31), 3, 'O grito');
+  const scCartao = (t) => capitulo(t, at(35), 3, 'O grito');
 
   // ================================================================ 32. a montagem do pânico
   // (a) "O pânico tomou conta": o barco cheio de gente desesperada, a câmera inclinada e balançando
@@ -2278,7 +2433,7 @@ const BLOCO_4 = (() => {
   // (c) "Mestre, não te importas que morramos?": de perto, o mais velho grita para Jesus (a boca a partir de "Mestre");
   // o relâmpago em "morramos"
   function scGrito(t) {
-    const boca = falaEntre(t, wt(33, 'Mestre'), fim(33)), I = luzRelampago(t, tRaio33), [tx, ty] = tremor(t, tRaio33, 10, 0.35);
+    const boca = falaEntre(t, wt(37, 'Mestre'), fim(37)), I = luzRelampago(t, tRaio33), [tx, ty] = tremor(t, tRaio33, 10, 0.35);
     const [px, py] = BARCO.POPA, om = BARCO.OMBRO;
     const velho = fig({ x: px, y: py, s: 1, c: MOLHADO(DISC(0)), t, lean: -12 + 2 * Math.sin(t * 5), face: { blink: piscar(t, 0), wide: 0.9, brow: [[-0.6, 0.6], [-0.6, 0.6]], curve: -0.3, mw: 30, open: boca, look: [-0.7, 0.35], sweat: true },
       armL: { to: [om[0] - px, om[1] - py], hand: 'open' }, armR: { to: [230, -400 + 30 * Math.sin(t * 4)], hand: 'open' } }).tudo;
@@ -2290,7 +2445,7 @@ const BLOCO_4 = (() => {
   }
 
   // ================================================================ 34. "Repara no peso dessa frase": o versículo, palavra por palavra
-  const scVerso = (t) => cartaoVersiculo(t, at(34), 'Mestre, não te importas | que morramos?', 'Marcos 4:38', { passo: 0.2 });
+  const scVerso = (t) => cartaoVersiculo(t, at(38), 'Mestre, não te importas | que morramos?', 'Marcos 4:38', { passo: 0.2 });
 
   // ================================================================ 35. "Eles não pediram o milagre": o close do que gritou, ofegante
   function scOfega(t) {
@@ -2336,7 +2491,7 @@ const BLOCO_4 = (() => {
   // ================================================================ 38. "Você não liga se a gente morrer aqui?": do lugar de Jesus, de baixo,
   // o mais velho debruçado, gritando (boca a partir de "Você"); o relâmpago em "morrer"
   function scVoce(t) {
-    const boca = falaEntre(t, wt(38, 'Você'), fim(38)), I = luzRelampago(t, tRaio38), [tx, ty] = tremor(t, tRaio38, 12, 0.4);
+    const boca = falaEntre(t, wt(42, 'Você'), fim(42)), I = luzRelampago(t, tRaio38), [tx, ty] = tremor(t, tRaio38, 12, 0.4);
     const ab = Math.sin(t * 3.2);
     let s = ceuTempestade(t, { y: 1300, flash: I, vento: 150, seed: 61 }) + relampago(t, tRaio38, { x: 420, y0: -60, y1: 1100, flash: 0.3 });
     s += mastroDeBaixo(t);
@@ -2372,7 +2527,7 @@ const BLOCO_4 = (() => {
     const I = luzRelampago(t, tRaio39), Q = quartoHoje(t, { flash: I, celular: false });
     const sobe = E.inOut(prog(t, T.olha, T.olha + 0.6));
     const s = Q.fundo + pessoa(t, { mao: [26, -184], maoL: [-26, -178], face: { blink: piscar(t, 6), look: L2([0.2, 0.8], [0.85, -1], sobe), faceDy: lerp(6, -14, sobe), brow: [[-0.55, 0.45 + 0.3 * sobe], [-0.55, 0.45 + 0.3 * sobe]], curve: -0.3 } }) + Q.frente;
-    const u = E.inOut(prog(t, wt(39, 'falta', -0.3), T.fim - 0.1));
+    const u = E.inOut(prog(t, wt(43, 'falta', -0.3), T.fim - 0.1));
     return out(V(s, lerp(1040, 960, u), lerp(455, 540, u), zl(u, 1.7, 1.0)), { vig: 1.35 });
   }
 
@@ -2397,7 +2552,7 @@ const BLOCO_4 = (() => {
   ];
   // efeitos no instante da animação: [t, nome, volume] e camas [t, nome, volume, duração]
   const som = [
-    [at(31) + 0.3, 'tambor', 0.55],                                                        // o selo da 3ª resposta
+    [at(35) + 0.3, 'tambor', 0.55],                                                        // o selo da 3ª resposta
     // a tempestade, do pânico ao grito, e de novo do close ao grito visto de baixo
     [T.panico, 'chuva', 0.45, T.verso - T.panico], [T.panico, 'vento_a', 0.5, T.verso - T.panico],
     [T.panico, 'coracao', 0.35], [T.panico + 0.75, 'baque', 0.4], [T.panico + 0.75, 'agua', 0.45],
@@ -2412,20 +2567,20 @@ const BLOCO_4 = (() => {
     [tAponta - 0.3, 'whoosh2', 0.4], [tCoracao, 'coracao', 0.5],
     [tRaio38, 'trovao', 0.8],
     // o quarto: a chuva na janela, o trovão longe, o sino no silêncio
-    [T.hoje, 'chuva', 0.3, T.fim - T.hoje], [tLonge39, 'trovao', 0.3], [wt(39, 'silêncio'), 'sino_grave', 0.35], [tRaio39, 'trovao', 0.4],
+    [T.hoje, 'chuva', 0.3, T.fim - T.hoje], [tLonge39, 'trovao', 0.3], [wt(43, 'silêncio'), 'sino_grave', 0.35], [tRaio39, 'trovao', 0.4],
   ];
   return { cenas, som };
 })();
 
 
-// ====================================================================== bloco 5
-// Bloco 5: o mar se cala (frases 40 a 47; de LIMITES[4] = at(40) a LIMITES[5] = at(48)). Marcos 4:39.
+// ====================================================================== bloco 6
+// Bloco 6: o mar se cala (frases 44 a 51; de LIMITES[5] = at(44) a LIMITES[6] = at(52)). Marcos 4:39.
 // Jesus se levanta na popa, passa pelos discípulos que tiram água com baldes, vai até a proa, olha a tempestade,
-// estende o braço e diz "Aquiete-se! Acalme-se!" (boca nas palavras dele). No golpe final da música (at(43) - 0,3) o
+// estende o braço e diz "Aquiete-se! Acalme-se!" (boca nas palavras dele). No golpe final da música (at(47) - 0,3) o
 // corte seco: a chuva para no ar e cai, o manto desce, a vela murcha, a onda some. Depois a bonança: o céu abre, o mar
 // fica como espelho sob as estrelas; uma onda que achata de uma vez; o barco imóvel com o reflexo; e a tela dividida
 // que varre do caos ao silêncio. Sem halo e sem raio saindo da mão: o poder aparece só na tempestade obedecendo.
-const BLOCO_5 = (() => {
+const BLOCO_6 = (() => {
   // ================================================================ utilidades
   const V = (s, wx, wy, z = 1, sh = [0, 0]) => cam(s, wx, wy, z, 960 - wx + sh[0], 540 - wy + sh[1]);
   const L2 = (a, b, p) => [lerp(a[0], b[0], p), lerp(a[1], b[1], p)];
@@ -2436,16 +2591,16 @@ const BLOCO_5 = (() => {
 
   // ================================================================ tempos
   const T = {
-    ini: LIMITES[4], olhaCima: wt(40, 'Jesus') - 0.1, sobe: wt(40, 'levantou') - 0.25,
-    passa: at(41), baldes: sub(41, 2)[0] - 0.2,
-    olha: at(42), repr: wt(42, 'repreendeu') - 0.2, braco: wt(42, 'repreendeu'), aq: wt(42, 'Aquiete-se') - 0.25,
-    tc: at(43) - 0.3, // o golpe final da música: o vento para (corte seco)
-    cai: wt(43, 'Na'), parou: wt(43, 'parou'),
-    bon: at(44), onda: at(45), snap: wt(45, 'aos') - 0.05, imovel: at(46), divide: at(47), varre: wt(47, 'no') - 0.15, silencio: wt(47, 'silêncio') - 0.1,
-    fim: LIMITES[5],
+    ini: LIMITES[5], olhaCima: wt(44, 'Jesus') - 0.1, sobe: wt(44, 'levantou') - 0.25,
+    passa: at(45), baldes: sub(45, 2)[0] - 0.2,
+    olha: at(46), repr: wt(46, 'repreendeu') - 0.2, braco: wt(46, 'repreendeu'), aq: wt(46, 'Aquiete-se') - 0.25,
+    tc: at(47) - 0.3, // o golpe final da música: o vento para (corte seco)
+    cai: wt(47, 'Na'), parou: wt(47, 'parou'),
+    bon: at(48), onda: at(49), snap: wt(49, 'aos') - 0.05, imovel: at(50), divide: at(51), varre: wt(51, 'no') - 0.15, silencio: wt(51, 'silêncio') - 0.1,
+    fim: LIMITES[6],
   };
   // os relâmpagos (cada um com o trovão no mesmo instante)
-  const RAIO = { sobe: T.sobe + 0.55, passa: T.passa + 1.3, olhou: wt(42, 'olhou') + 0.15, vento: wt(42, 'vento'), aq: wt(42, 'Aquiete-se'), ac: wt(42, 'Acalme-se'), pausa: fim(42) + 0.3, caos: wt(47, 'caos') - 0.1 };
+  const RAIO = { sobe: T.sobe + 0.55, passa: T.passa + 1.3, olhou: wt(46, 'olhou') + 0.15, vento: wt(46, 'vento'), aq: wt(46, 'Aquiete-se'), ac: wt(46, 'Acalme-se'), pausa: fim(46) + 0.3, caos: wt(51, 'caos') - 0.1 };
 
   // ================================================================ peças deste bloco
   // Jesus de pé (sem halo): rosto sereno, olhando para a frente; o manto batendo no vento (vento 0 a 1)
@@ -2624,7 +2779,7 @@ const BLOCO_5 = (() => {
   const FIRME = { brow: [[0.18, 0.15], [0.18, 0.15]], curve: 0, lid: 0.1 };
   const ENQ_AQ = (t) => ({ wx: 1330, wy: 440, z: lerp(1.08, 1.2, E.inOut(prog(t, T.aq, T.tc))) });
   function scAquiete(t) {
-    const fl = luzDe(t, [RAIO.aq, RAIO.ac, RAIO.pausa]), boca = falaEntre(t, wt(42, 'Aquiete-se'), fim(42));
+    const fl = luzDe(t, [RAIO.aq, RAIO.ac, RAIO.pausa]), boca = falaEntre(t, wt(46, 'Aquiete-se'), fim(46));
     const { B, gente } = cenaProa(t, { armR: BRACO, boca, look: [0.9, -0.45], vento: 0.75, face: FIRME, semPiscar: true });
     const h = lerp(430, 560, E.inOut(prog(t, T.aq, T.tc)));
     let s = fundoTormenta(t, { y: 560, flash: fl, bravo: 1 }) + ondaGigante(t, 1980, 640, h, { seed: 5 }) + B.tudo(gente) + ondaFrente(t, { y: B.y + 30, bravo: 1, hora: 'tempestade', d: 0.9 });
@@ -2632,7 +2787,7 @@ const BLOCO_5 = (() => {
     s += vento(t, { ang: 186, n: 16, op: 0.45, sp: 2300, seed: 6 }) + chuva(t, { n: 260, op: 0.58, ang: -20 });
     s += relampago(t, RAIO.aq, { x: 1750, y1: 560 }) + relampago(t, RAIO.ac, { x: 1350, y1: 560, seed: 41 }) + relampago(t, RAIO.pausa, { x: 1800, y1: 560, seed: 77, raio: false });
     const e = ENQ_AQ(t), sh = L2(tremor(t, RAIO.aq, 9, 0.4), tremor(t, RAIO.ac, 9, 0.4), 0.5);
-    const crescendo = prog(t, fim(42), T.tc), sh2 = [Math.sin(t * 71) * 5 * crescendo, Math.cos(t * 59) * 4 * crescendo];
+    const crescendo = prog(t, fim(46), T.tc), sh2 = [Math.sin(t * 71) * 5 * crescendo, Math.cos(t * 59) * 4 * crescendo];
     return out(V(s, e.wx, e.wy, e.z, [sh[0] * 2 + sh2[0], sh[1] * 2 + sh2[1]]), { vig: 1.5 });
   }
 
@@ -2752,13 +2907,13 @@ const BLOCO_5 = (() => {
 })();
 
 
-// ====================================================================== bloco 6
-// Bloco 6: a 4ª resposta, a pergunta (frases 48 a 52; de LIMITES[5] = at(48) a LIMITES[6] = at(53)). Marcos 4:40 e 4:35.
+// ====================================================================== bloco 7
+// Bloco 7: a 4ª resposta, a pergunta (frases 52 a 56; de LIMITES[6] = at(52) a LIMITES[7] = at(57)). Marcos 4:40 e 4:35.
 // O cartão "4ª RESPOSTA"; o mar em paz e os discípulos encharcados; Jesus se vira para eles e pergunta com calma (boca
 // a partir de "Por que"); a memória em sépia da praia ao anoitecer e o "Vamos atravessar" (boca nas palavras dele); o
 // mapa: a rota até a outra margem, o barco no meio da tempestade e a chegada; o barco real enchendo de água; e as duas
 // luzes: a lamparina perto de Jesus que continua acesa no vento e a lamparina na mão de um discípulo que o vento apaga.
-const BLOCO_6 = (() => {
+const BLOCO_7 = (() => {
   // ================================================================ utilidades
   const V = (s, wx, wy, z = 1, sh = [0, 0]) => cam(s, wx, wy, z, 960 - wx + sh[0], 540 - wy + sh[1]);
   const L2 = (a, b, p) => [lerp(a[0], b[0], p), lerp(a[1], b[1], p)];
@@ -2773,12 +2928,12 @@ const BLOCO_6 = (() => {
 
   // ================================================================ tempos
   const T = {
-    cap: LIMITES[5],
-    paz: at(49), vira: wt(49, 'olhou') - 0.1, olha: wt(49, 'Jesus') - 0.25, fala: wt(49, 'Por') - 0.3, ainda: wt(49, 'Ainda') - 0.3, fe: wt(49, 'fé'),
-    mem: at(50), vamos: wt(50, 'Vamos') - 0.35,
-    mapa: at(51), chegar: wt(51, 'chegar'), lado: wt(51, 'lado'), balanca: sub(51, 2)[0] - 0.25, enche: sub(51, 3)[0] - 0.25, mas: wt(51, 'mas') - 0.25, deus: wt(51, 'Deus'),
-    luz: at(52), apaga0: wt(52, 'mas') - 0.25, apagou: wtN(52, 'apagou', 2), duas: wt(52, 'palavra') - 0.3,
-    fim: LIMITES[6],
+    cap: LIMITES[6],
+    paz: at(53), vira: wt(53, 'olhou') - 0.1, olha: wt(53, 'Jesus') - 0.25, fala: wt(53, 'Por') - 0.3, ainda: wt(53, 'Ainda') - 0.3, fe: wt(53, 'fé'),
+    mem: at(54), vamos: wt(54, 'Vamos') - 0.35,
+    mapa: at(55), chegar: wt(55, 'chegar'), lado: wt(55, 'lado'), balanca: sub(55, 2)[0] - 0.25, enche: sub(55, 3)[0] - 0.25, mas: wt(55, 'mas') - 0.25, deus: wt(55, 'Deus'),
+    luz: at(56), apaga0: wt(56, 'mas') - 0.25, apagou: wtN(56, 'apagou', 2), duas: wt(56, 'palavra') - 0.3,
+    fim: LIMITES[7],
   };
   const RAIO = { balanca: T.balanca + 0.35, enche: T.enche + 0.5, luz: T.luz + 0.9, duas: T.duas + 1.2 };
   const luzDe = (t, lista) => lista.reduce((m, x) => Math.max(m, luzRelampago(t, x)), 0);
@@ -2821,7 +2976,7 @@ const BLOCO_6 = (() => {
   const noiteCalma = (t, o = {}) => ceu('noite', t, { luaX: o.luaX ?? 1500, luaY: o.luaY ?? 170 }) + montanhas(t, { y: o.y ?? 600, hora: 'noite', alto: 0.55 }) + marGal(t, { y: o.y ?? 600, bravo: 0, hora: 'noite', reflexo: o.luaX ?? 1500, estrelas: 50 });
 
   // ================================================================ 48. o cartão da 4ª resposta
-  const scCartao = (t) => capitulo(t, at(48), 4, 'A pergunta');
+  const scCartao = (t) => capitulo(t, at(52), 4, 'A pergunta');
 
   // ================================================================ 49. só depois que tudo ficou em paz, Jesus pergunta
   // (a) "Só depois que tudo ficou em paz": o barco parado no espelho, os pingos caindo da vela e das roupas
@@ -2854,7 +3009,7 @@ const BLOCO_6 = (() => {
   }
   // (c) "Por que vocês estão com tanto medo?": de perto, ele pergunta com calma (sem bronca); a mão aberta para eles
   function scPergunta(t) {
-    const boca = falaEntre(t, wt(49, 'Por'), fim(49));
+    const boca = falaEntre(t, wt(53, 'Por'), fim(53));
     const { B, barco } = barcoCalmo(t, { ...PERTO, j: jesusPerto(t, { boca, armR: { to: [120, -210], hand: 'open' }, look: [0.85, 0.35], face: { brow: [[-0.22, 0.2], [-0.22, 0.2]], curve: 0.04 } }), d: () => ({ look: [0.85, -0.5] }) });
     const s = noiteCalma(t, { y: 560, luaX: 300, luaY: 170 }) + barco;
     const [hx, hy] = B.pos(560, BARCO.PROA[1] - 398);
@@ -2862,7 +3017,7 @@ const BLOCO_6 = (() => {
   }
   // (d) "Ainda não têm fé?": os dois juntos; ele ainda fala, e eles baixam os olhos no "fé"
   function scAinda(t) {
-    const boca = falaEntre(t, wt(49, 'Por'), fim(49)), baixa = E.inOut(prog(t, T.fe - 0.3, T.fe + 0.3));
+    const boca = falaEntre(t, wt(53, 'Por'), fim(53)), baixa = E.inOut(prog(t, T.fe - 0.3, T.fe + 0.3));
     const { barco } = barcoCalmo(t, { ...PERTO, j: jesusPerto(t, { boca, armR: { to: [110, -180], hand: 'open' }, look: [0.85, 0.35], face: { brow: [[-0.22, 0.2], [-0.22, 0.2]], curve: 0.04 } }),
       d: (k) => ({ look: L2([0.85, -0.5], [0.4, 0.8], baixa), lid: 0.45 * baixa, wide: lerp(0.6, 0.2, baixa), brow: [[-0.6, 0.5], [-0.6, 0.5]] }) });
     const s = noiteCalma(t, { y: 560, luaX: 300, luaY: 170 }) + barco;
@@ -2884,7 +3039,7 @@ const BLOCO_6 = (() => {
   }
   // (b) "Vamos atravessar para o outro lado": de perto, ele aponta o outro lado do mar (boca nas palavras dele)
   function scVamos(t) {
-    const u = prog(t, T.vamos, T.mapa), aponta = EZ.over(prog(t, T.vamos + 0.2, T.vamos + 0.55)), boca = falaEntre(t, wt(50, 'Vamos'), fim(50));
+    const u = prog(t, T.vamos, T.mapa), aponta = EZ.over(prog(t, T.vamos + 0.2, T.vamos + 0.55)), boca = falaEntre(t, wt(54, 'Vamos'), fim(54));
     const B = barcoGal(t, { x: 820, y: 960, s: 0.9, rot: balanco(t, 0.05).rot * 0.5, vela: 'enrolada', hora: 'tarde', remos: false });
     const J = fig({ x: 300, y: BARCO.PISO, s: 1, c: JESUS, t, face: { blink: piscar(t, 5), look: [0.9, -0.1], curve: 0.18, open: boca },
       armR: { to: L2([110, -150], [300, -400], aponta), hand: aponta > 0.5 ? 'point' : 'mitt' }, armL: { to: [-100, -150], hand: 'mitt' } }).tudo;
@@ -3048,14 +3203,14 @@ const BLOCO_6 = (() => {
 })();
 
 
-// ====================================================================== bloco 7
-// Bloco 7: o fim (frases 53 a 57; de LIMITES[6] = at(53) a LIMITES[7] = at(58), onde começa a chamada do bloco 8,
+// ====================================================================== bloco 8
+// Bloco 8: o fim (frases 57 a 61; de LIMITES[7] = at(57) a LIMITES[8] = at(62), onde começa a chamada do bloco 9,
 // pelo montar.cjs). Marcos 4:41 e a memória de Marcos 2:11-12.
 // Os discípulos olham para Jesus, apavorados, e depois uns para os outros, cochichando a pergunta (bocas); a memória em
 // sépia de Jesus curando um doente que se levanta da maca; o céu de estrelas descendo até o mar parado; os quatro
 // selos que se juntam no pergaminho; a pessoa de hoje vendo a chuva parar na janela; o barco no mar calmo ao
 // amanhecer, Jesus sentado entre os discípulos, o silêncio dele; e o sol nascendo, o barco chegando à outra margem.
-const BLOCO_7 = (() => {
+const BLOCO_8 = (() => {
   // ================================================================ utilidades
   const V = (s, wx, wy, z = 1, sh = [0, 0]) => cam(s, wx, wy, z, 960 - wx + sh[0], 540 - wy + sh[1]);
   const L2 = (a, b, p) => [lerp(a[0], b[0], p), lerp(a[1], b[1], p)];
@@ -3063,12 +3218,12 @@ const BLOCO_7 = (() => {
 
   // ================================================================ tempos
   const T = {
-    ini: LIMITES[6], apav: wt(53, 'apavorados'), olhando: wt(53, 'olhando') - 0.25, quem: wt(53, 'Quem') - 0.3,
-    cura: at(54), curar: wt(54, 'curar'), mas: wt(54, 'mas') - 0.25,
-    selos: at(55), junta: wt(55, 'junta'), quatro: wt(55, 'quatro'), entende: wt(55, 'entende') - 0.25, claro: wt(55, 'noite') - 0.3,
-    aurora: at(56), com: wt(56, 'com') - 0.25, silencio: wt(56, 'o') - 0.3,
-    sol: at(57), chega: wt(57, 'palavra'),
-    fim: LIMITES[7],
+    ini: LIMITES[7], apav: wt(57, 'apavorados'), olhando: wt(57, 'olhando') - 0.25, quem: wt(57, 'Quem') - 0.3,
+    cura: at(58), curar: wt(58, 'curar'), mas: wt(58, 'mas') - 0.25,
+    selos: at(59), junta: wt(59, 'junta'), quatro: wt(59, 'quatro'), entende: wt(59, 'entende') - 0.25, claro: wt(59, 'noite') - 0.3,
+    aurora: at(60), com: wt(60, 'com') - 0.25, silencio: wt(60, 'o') - 0.3,
+    sol: at(61), chega: wt(61, 'palavra'),
+    fim: LIMITES[8],
   };
 
   // ================================================================ peças deste bloco
@@ -3131,8 +3286,8 @@ const BLOCO_7 = (() => {
   // (c) "Quem é este...?": dois deles cochicham, de perto; o mais novo pergunta com a mão do lado da boca, o mais velho
   // completa, os dois espiando Jesus (fora do quadro, à direita)
   function scCochicho(t) {
-    const bA = falaEntre(t, wt(53, 'Quem'), wt(53, 'até') - 0.05), bB = falaEntre(t, wt(53, 'até'), fim(53));
-    const espia = Math.sin(PI * prog(t, wt(53, 'vento') - 0.1, wt(53, 'mar') + 0.5));
+    const bA = falaEntre(t, wt(57, 'Quem'), wt(57, 'até') - 0.05), bB = falaEntre(t, wt(57, 'até'), fim(57));
+    const espia = Math.sin(PI * prog(t, wt(57, 'vento') - 0.1, wt(57, 'mar') + 0.5));
     const { B, barco } = barcoNoite(t, { d: (k) => {
       if (k === 2) return { lean: -4, tilt: -5, face: { look: L2([-0.9, 0.1], [0.9, -0.4], espia), open: bA, brow: [[-0.3, 0.8], [-0.3, 0.8]] }, armL: { to: [-118, -335], hand: 'open' } };
       if (k === 1) return { lean: 3, tilt: 5, face: { look: L2([0.9, 0.1], [0.9, -0.4], espia), open: bB, brow: [[-0.3, 0.8], [-0.3, 0.8]] } };
@@ -3291,19 +3446,19 @@ const BLOCO_7 = (() => {
 })();
 
 
-// ====================================================================== bloco 8
-// Bloco 8: a chamada do fim (frases 58 a 60; texto aprovado pelo Giovanni em 2026-12-04). De LIMITES[7] = at(58) a
-// LIMITES[8] = AUDIO_END + 0,2, quando entra sozinho o cartão final com o app. Mesmo desenho da chamada aprovada no
+// ====================================================================== bloco 9
+// Bloco 9: a chamada do fim (frases 62 a 64; texto aprovado pelo Giovanni em 2026-12-04). De LIMITES[8] = at(62) a
+// LIMITES[9] = AUDIO_END + 0,2, quando entra sozinho o cartão final com o app. Mesmo desenho da chamada aprovada no
 // "Me afastei de Deus" (cenas/9.js de lá): lembrar de alguém, mandar o vídeo, o amigo recebe, o botão de inscrição.
 // Planos: a pessoa de hoje, de manhã, na janela com o mar calmo, lembra de alguém (balão com o amigo sentado debaixo
 // de uma nuvem de chuva: o problema que não passa); ela manda o vídeo pelo celular e o avião de papel atravessa a
 // tela; no quarto do amigo, à noite, com chuva na janela, o celular acende e ilumina o rosto dele; o botão de
 // inscrição é apertado e vira "inscrito".
-const BLOCO_8 = (() => {
+const BLOCO_9 = (() => {
   const brilho = (x, y, r, op, id = 'jzGlow') => (op > 0.01 ? `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r)}" fill="url(#${id})" opacity="${r3(op)}"/>` : '');
   // o amigo do balão e do quarto: roupa de hoje, outras cores
   const AMIGO = { skin: '#A86B3C', hair: '#1E1612', hairType: 'short', beard: true, beardLen: 4, robe: '#8E3A3A', tee: '#2A2A30', jeans: '#3A3A44', shoe: '#2A2A30', moderno: true };
-  const T = { lembra: at(58), envia: at(59), toca: wt(59, 'compartilha', 0.4), recebe: wt(59, 'sem', -0.15), inscreve: at(60), fim: LIMITES[8] };
+  const T = { lembra: at(62), envia: at(63), toca: wt(63, 'compartilha', 0.4), recebe: wt(63, 'sem', -0.15), inscreve: at(64), fim: LIMITES[9] };
 
   // o avião de papel
   const aviao = (x, y, rot, s) => `<g transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(rot)}) scale(${r3(s)})"><path d="M -60 0 L 60 -30 L 0 30 Z" fill="#FFFFFF" ${stk(5)}/><path d="M 60 -30 L -10 10 L 0 30 Z" fill="#D9D3C8" ${stk(4)}/></g>`;
@@ -3388,7 +3543,7 @@ const BLOCO_8 = (() => {
   // ---------------------------------------------------------------- 60. "E se inscreve no canal pra ver mais histórias da Bíblia contadas assim."
   // O botão de inscrição grande, vermelho; uma mão toca, ele vira cinza com o sino; brilho e partículas.
   function scInscreve(t) {
-    const t0 = T.inscreve, toca = wt(60, 'inscreve', 0.15), vira = prog(t, toca, toca + 0.15), bt = 1 - 0.08 * Math.sin(clamp(prog(t, toca - 0.08, toca + 0.18)) * PI);
+    const t0 = T.inscreve, toca = wt(64, 'inscreve', 0.15), vira = prog(t, toca, toca + 0.15), bt = 1 - 0.08 * Math.sin(clamp(prog(t, toca - 0.08, toca + 0.18)) * PI);
     const some = E.in(prog(t, T.fim - 0.5, T.fim));
     let s = rect(-600, -500, 3120, 2100, '#F4EFE6') + brilho(960, 470, 700, 0.25);
     const ent = EZ.over(prog(t, t0, t0 + 0.4));
@@ -3406,24 +3561,24 @@ const BLOCO_8 = (() => {
 
   // ---------------------------------------------------------------- linha do tempo
   const cenas = [
-    { a: LIMITES[7], b: T.envia, f: scLembra, ref: null, cut: true },
+    { a: LIMITES[8], b: T.envia, f: scLembra, ref: null, cut: true },
     { a: T.envia, b: T.recebe, f: scEnvia, ref: null, cut: true, dark: true },
     { a: T.recebe, b: T.inscreve, f: scRecebe, ref: null, cut: true, dark: true },
-    { a: T.inscreve, b: LIMITES[8], f: scInscreve, ref: null, cut: true },
+    { a: T.inscreve, b: LIMITES[9], f: scInscreve, ref: null, cut: true },
   ];
   const som = [
     [T.lembra, 'passaros', 0.25, T.envia - T.lembra], [T.lembra + 0.4, 'toque', 0.3],
     [T.toca, 'toque', 0.45], [T.toca + 0.1, 'whoosh2', 0.45],
     [T.recebe, 'chuva', 0.3, T.inscreve - T.recebe], [T.recebe + 0.25, 'notificacao', 0.45],
-    [wt(60, 'inscreve', 0.15), 'toque', 0.5], [wt(60, 'inscreve', 0.2), 'ceu_abre', 0.25],
+    [wt(64, 'inscreve', 0.15), 'toque', 0.5], [wt(64, 'inscreve', 0.2), 'ceu_abre', 0.25],
   ];
   return { cenas, som };
 })();
 
 
 // ====================================================================== linha do tempo
-const scFim = (t) => endCard(t, AUDIO_END + 0.2, ['Marcos 4']);
-const SCENES = [...comLegenda([...BLOCO_1.cenas, ...BLOCO_2.cenas, ...BLOCO_3.cenas, ...BLOCO_4.cenas, ...BLOCO_5.cenas, ...BLOCO_6.cenas, ...BLOCO_7.cenas, ...BLOCO_8.cenas]),
+const scFim = (t) => telaFinal(t, AUDIO_END + 0.2);
+const SCENES = [...comLegenda([...BLOCO_1.cenas, ...BLOCO_2.cenas, ...BLOCO_3.cenas, ...BLOCO_4.cenas, ...BLOCO_5.cenas, ...BLOCO_6.cenas, ...BLOCO_7.cenas, ...BLOCO_8.cenas, ...BLOCO_9.cenas]),
   { a: AUDIO_END + 0.2, b: DURATION + 1, f: scFim, ref: null, end: true, cut: true }];
 // efeitos sonoros de cada bloco, no instante da animação: [t, 'nome', volume]
-const SOM = [...BLOCO_1.som, ...BLOCO_2.som, ...BLOCO_3.som, ...BLOCO_4.som, ...BLOCO_5.som, ...BLOCO_6.som, ...BLOCO_7.som, ...BLOCO_8.som];
+const SOM = [...BLOCO_1.som, ...BLOCO_2.som, ...BLOCO_3.som, ...BLOCO_4.som, ...BLOCO_5.som, ...BLOCO_6.som, ...BLOCO_7.som, ...BLOCO_8.som, ...BLOCO_9.som];
