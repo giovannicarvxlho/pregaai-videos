@@ -33,20 +33,21 @@ const BLOCO_2 = (() => {
 
   // ================================================================ peças deste bloco
   const hsB = (u) => 200 + 70 * Math.pow(Math.abs(u) / BARCO.L, 3); // a altura da borda do barco em u
-  const REMO = 50; // ângulo de descanso dos remos (mais deitado: os cabos ficam na altura do peito de quem rema)
+  const REMO = 60; // ângulo de descanso dos remos (mais deitado: os cabos ficam na altura do peito de quem rema)
   // o cabo do remo u (o mesmo cálculo do barcoGal), em coordenadas do barco
   function cabo(u, fz, remada) {
     const a = ((REMO + 16 * Math.sin(remada + fz)) * PI) / 180, py = -hsB(u) + 4;
     return [u + Math.sin(a) * 170, py - Math.cos(a) * 170];
   }
   // Remador sentado no banco atrás do remo u (fz: a fase do remo no barcoGal, 0 para u = -150 e 1.3 para u = 480), de
-  // frente para a popa (à esquerda), com as duas mãos no cabo; o corpo vai e volta com a remada.
+  // frente para a popa (à esquerda), com as duas mãos no cabo, na frente do peito; o corpo vai e volta com a remada.
+  // Senta um pouco mais alto que os outros (y PISO + 60): o banco do remador, e o peito fica acima da borda.
   function remador(t, c, u, fz, remada, i, o = {}) {
-    const x = u + (o.dx ?? 290), y = BARCO.PISO + 120, [hx, hy] = cabo(u, fz, remada);
+    const x = u + (o.dx ?? 150), y = BARCO.PISO + 60, [hx, hy] = cabo(u, fz, remada);
     const lean = -7 * Math.cos(remada + fz), ln = (lean * PI) / 180;
     const loc = (dx, dy) => [dx * Math.cos(ln) + dy * Math.sin(ln), -dx * Math.sin(ln) + dy * Math.cos(ln)];
     return fig({ x, y, s: 1, c, t, lean, face: { blink: piscar(t, i), look: [-0.7, 0.05], ...(o.face || {}) },
-      armL: { to: loc(hx - x - 10, hy - y + 6), hand: 'fist' }, armR: { to: loc(hx - x + 22, hy - y), hand: 'fist', front: true } }).tudo;
+      armL: { to: loc(hx - x - 24, hy - y + 4), hand: 'fist' }, armR: { to: loc(hx - x + 24, hy - y), hand: 'fist' } }).tudo;
   }
   // rosto de medo (boca fechada: só quem fala uma frase citada mexe a boca)
   const medo = (t, i, o = {}) => ({ blink: piscar(t, i), wide: 0.75, brow: [[-0.7, 0.55], [-0.7, 0.55]], curve: -0.5, mw: 20, ...o });
@@ -77,8 +78,8 @@ const BLOCO_2 = (() => {
   // Jesus sentado no barco ensinando (Marcos 4:1), virado para a praia (à esquerda): a mão aberta vai e volta devagar.
   // Boca fechada: a narração conta, ele não fala uma frase citada aqui.
   const jesusEnsina = (t, x) => fig({ x, y: BARCO.PISO + 120, s: 1, c: JESUS, t, flip: true,
-    face: { blink: piscar(t, 40), look: [0.8, 0.05], curve: 0.35, brow: [[-0.15, 0.3], [-0.15, 0.3]] },
-    armR: { to: [150 + 26 * Math.sin(t * 2.1), -330 + 24 * Math.sin(t * 1.6 + 1)], hand: 'open' } }).tudo;
+    face: { blink: piscar(t, 40), look: [-0.8, 0.05], curve: 0.35, brow: [[-0.15, 0.3], [-0.15, 0.3]] },
+    armR: { to: [235 + 20 * Math.sin(t * 2.1), -300 + 30 * Math.sin(t * 1.6 + 1)], hand: 'open' } }).tudo;
   // mesa de madeira escura (o pergaminho e as lamparinas ficam nela)
   function mesa(t, luz = 0.32) {
     let s = rect(-600, -500, 3120, 2100, '#2E1F16');
@@ -97,21 +98,24 @@ const BLOCO_2 = (() => {
   // ================================================================ 9. um dia inteiro de pregação (Marcos 4:1)
   // A praia à esquerda com a multidão; Jesus sentado no barco, perto da margem, ensinando. O dia passa: o sol atravessa
   // o céu do lago (leste) para o lado da praia (oeste), as nuvens correm e a luz esquenta.
+  const BX = 1500, BS = 0.62, PRAIA = { lado: 'esq', yh: 540, topo: 640, base: 1000 };
+  const POVO_PRAIA = { x0: -120, x1: 700, y0: 630, y1: 880, fileiras: 3, n: 7, s0: 0.32, s1: 0.58, c: POVO, olhar: 1, seed: 12 };
   function scDia(t) {
     const k = prog(t, T.dia, T.anoit), ke = E.inOut(k), u = lerp(0.12, 0.8, k);
     const sx = lerp(1780, 140, u), sy = 600 - 520 * Math.sin(PI * u);
-    let s = ceu('dia', t * 7) + OP(ke * 0.9, ceu('tarde', t, { sol: false })) + sol(sx, sy, mix('#FFF8DC', '#FFE6A8', ke));
+    const kc = E.in(k);
+    let s = ceu('dia', t * 7) + OP(kc * 0.95, ceu('tarde', t, { sol: false })) + sol(sx, sy, mix('#FFF8DC', '#FFE6A8', ke));
     s += montanhas(t, { y: 540 }) + OP(ke, montanhas(t, { y: 540, hora: 'tarde' }));
     s += marGal(t, { y: 540, bravo: 0.08, reflexo: sx }) + OP(ke, marGal(t, { y: 540, bravo: 0.08, hora: 'tarde', reflexo: sx }));
-    const B = barcoGal(t, { x: 1520, y: 840, s: 0.5, rot: balanco(t, 0.05).rot, vela: 'enrolada', remos: false, luz: lerp(1, 0.93, ke) });
+    const B = barcoGal(t, { x: BX, y: 840, s: BS, rot: balanco(t, 0.05).rot, vela: 'enrolada', remos: false, luz: lerp(1, 0.93, ke) });
     const gente = jesusEnsina(t, -420) +
-      fig({ x: 260, y: BARCO.PISO + 120, s: 1, c: DISC(1), t, face: { blink: piscar(t, 1), look: [-0.8, 0] } }).tudo +
-      fig({ x: 600, y: BARCO.PISO + 120, s: 1, c: DISC(2), t, face: { blink: piscar(t, 2), look: [-0.8, 0.1] } }).tudo;
+      fig({ x: 200, y: BARCO.PISO + 120, s: 1, c: DISC(1), t, face: { blink: piscar(t, 1), look: [-0.8, 0] } }).tudo +
+      fig({ x: 480, y: BARCO.PISO + 120, s: 1, c: DISC(2), t, face: { blink: piscar(t, 2), look: [-0.8, 0.1] } }).tudo;
     s += B.tudo(gente) + ondaFrente(t, { y: 850, bravo: 0.08, d: 0.6 });
-    s += praia(t, { lado: 'esq', yh: 540, topo: 760, base: 1220 }) + OP(ke, praia(t, { lado: 'esq', yh: 540, topo: 760, base: 1220, hora: 'tarde' }));
-    s += multidao(t, { x0: -160, x1: 900, y0: 640, y1: 880, fileiras: 3, n: 7, s0: 0.32, s1: 0.56, c: POVO, olhar: 1, seed: 12 });
+    s += praia(t, PRAIA) + OP(ke, praia(t, { ...PRAIA, hora: 'tarde' }));
+    s += multidao(t, POVO_PRAIA);
     s += tinta('#F2B07A', 0.16 * ke);
-    return out(V(s, lerp(930, 990, ke), 520, lerp(1.1, 1.0, ke)));
+    return out(V(s, lerp(940, 1010, ke), 540, lerp(1.0, 1.08, ke)));
   }
 
   // ================================================================ 10. ao anoitecer, Jesus olhou para os discípulos
@@ -121,22 +125,21 @@ const BLOCO_2 = (() => {
     const k = prog(t, T.anoit, T.vamos), ch = E.inOut(prog(t, T.anoit + 0.15, T.olhou + 0.05));
     let s = ceu('sangue', t, { solX: 330, solY: lerp(380, 450, k) }) + montanhas(t, { y: 540, hora: 'tarde' });
     s += marGal(t, { y: 540, bravo: 0.08, hora: 'tarde', reflexo: 330 });
-    const B = barcoGal(t, { x: 1520, y: 840, s: 0.5, rot: balanco(t, 0.05).rot, vela: 'enrolada', remos: false, hora: 'tarde', luz: 0.86 });
+    const B = barcoGal(t, { x: BX, y: 840, s: BS, rot: balanco(t, 0.05).rot, vela: 'enrolada', remos: false, hora: 'tarde', luz: 0.86 });
     // Jesus: vira (espelha passando pelo perfil) e depois se levanta
     const gi = prog(t, T.olhou, T.olhou + 0.3), up = E.out(prog(t, T.deu - 0.15, T.deu + 0.3)), jx = -420;
     const J = fig({ x: jx, y: lerp(BARCO.PISO + 120, BARCO.PISO, up), s: 1, c: JESUS, t, flip: gi < 0.5,
-      face: { blink: piscar(t, 41), look: gi < 0.5 ? [0.8, 0.05] : [0.85, lerp(0.05, 0.2, up)], curve: lerp(0.3, 0, gi), brow: [[0.15 * up, 0.25], [0.15 * up, 0.25]] },
-      armR: gi < 0.5 ? { to: [150, -330 + 20 * Math.sin(t * 1.6)], hand: 'open' } : { to: [110, -150], hand: 'mitt' }, armL: { to: [-100, -150], hand: 'mitt' } }).tudo;
+      face: { blink: piscar(t, 41), look: gi < 0.5 ? [-0.8, 0.05] : [0.85, lerp(0.05, 0.2, up)], curve: lerp(0.3, 0, gi), brow: [[0.15 * up, 0.25], [0.15 * up, 0.25]] },
+      armR: gi < 0.5 ? { to: [235, -300 + 20 * Math.sin(t * 1.6)], hand: 'open' } : { to: [110, -150], hand: 'mitt' }, armL: { to: [-100, -150], hand: 'mitt' } }).tudo;
     const olha = E.inOut(prog(t, T.olhou + 0.1, T.olhou + 0.45));
     const gente = giraX(jx, Math.abs(Math.cos(PI * gi)), J) +
-      fig({ x: 260, y: BARCO.PISO + 120, s: 1, c: DISC(1), t, face: { blink: piscar(t, 1), look: [-0.8, lerp(0, -0.3, up)], wide: 0.3 * olha } }).tudo +
-      fig({ x: 600, y: BARCO.PISO + 120, s: 1, c: DISC(2), t, face: { blink: piscar(t, 2), look: [-0.85, lerp(0.1, -0.25, up)], wide: 0.3 * olha } }).tudo;
+      fig({ x: 200, y: BARCO.PISO + 120, s: 1, c: DISC(1), t, face: { blink: piscar(t, 1), look: [-0.8, lerp(0, -0.3, up)], wide: 0.3 * olha } }).tudo +
+      fig({ x: 480, y: BARCO.PISO + 120, s: 1, c: DISC(2), t, face: { blink: piscar(t, 2), look: [-0.85, lerp(0.1, -0.25, up)], wide: 0.3 * olha } }).tudo;
     s += B.tudo(gente) + ondaFrente(t, { y: 850, bravo: 0.08, hora: 'tarde', d: 0.6 });
-    s += praia(t, { lado: 'esq', yh: 540, topo: 760, base: 1220, hora: 'tarde' });
-    s += multidao(t, { x0: -160, x1: 900, y0: 640, y1: 880, fileiras: 3, n: 7, s0: 0.32, s1: 0.56, c: POVO, olhar: 1, seed: 12 });
+    s += praia(t, { ...PRAIA, hora: 'tarde' }) + multidao(t, POVO_PRAIA);
     s += tinta('#E0806A', 0.2);
-    const [cx, cy] = L2([930, 520], [1440, 620], ch);
-    return out(V(s, cx, cy, lerp(1.0, 1.85, ch) + 0.04 * prog(t, T.olhou, T.vamos)), { vig: 1.2 });
+    const [cx, cy] = L2([1100, 540], [1450, 620], ch);
+    return out(V(s, cx, cy, lerp(1.2, 1.75, ch) + 0.04 * prog(t, T.olhou, T.vamos)), { vig: 1.2 });
   }
 
   // ================================================================ 11. "Vamos atravessar para o outro lado."
@@ -175,7 +178,7 @@ const BLOCO_2 = (() => {
     s += `<g transform="translate(900 600) scale(${r3(sc)}) translate(-900 -600)">${m}</g>`;
     // o barco na frente, remando para a direita
     const rem = t * 3.4, B = barcoGal(t, { x: lerp(980, 1380, ke), y: 880, s: 0.46, rot: balanco(t, 0.1).rot, vela: 'enrolada', hora: 'tarde', luz: 0.86, remo: REMO, remada: rem });
-    const gente = fig({ x: -700, y: BARCO.PISO + 120, s: 1, c: JESUS, t, flip: true, face: { blink: piscar(t, 43), look: [0.9, 0], curve: 0.3 } }).tudo +
+    const gente = fig({ x: -700, y: BARCO.PISO + 120, s: 1, c: JESUS, t, flip: true, face: { blink: piscar(t, 43), look: [-0.9, 0], curve: 0.3 } }).tudo +
       remador(t, DISC(0), -150, 0, rem, 0) + remador(t, DISC(2), 480, 1.3, rem, 2);
     s += B.tudo(gente) + ondaFrente(t, { y: 900, bravo: 0.1, hora: 'tarde', d: 0.6 }) + tinta('#E0806A', 0.16);
     return out(V(s, 960, 560, 1.0 + 0.03 * k), { vig: 1.2 });
@@ -190,13 +193,13 @@ const BLOCO_2 = (() => {
     s += `<path d="M -700 592 L ${f1(lerp(560, 470, k))} 590 Q ${f1(lerp(600, 510, k))} 604 ${f1(lerp(560, 470, k))} 612 L -700 614 Z" fill="${HORAS.tarde.areia}" ${stk(4)}/>`;
     s += multidao(t, { x0: -120, x1: lerp(520, 430, k), y0: 600, y1: 604, fileiras: 1, n: 9, s0: 0.1, s1: 0.1, c: POVO, seed: 8, bracos: 0.6 });
     s += marGal(t, { y: 614, bravo: 0.12, hora: 'tarde', reflexo: 300, ox: -t * 40 });
-    const B = barcoGal(t, { x: 1150, y: 960, s: 0.74, rot: balanco(t, 0.12).rot, vela: 'enrolada', hora: 'tarde', luz: lerp(0.86, 0.74, k), remo: REMO, remada: rem });
+    const B = barcoGal(t, { x: 1080, y: 960, s: 0.74, rot: balanco(t, 0.12).rot, vela: 'enrolada', hora: 'tarde', luz: lerp(0.86, 0.74, k), remo: REMO, remada: rem });
     const senta = E.inOut(prog(t, T.jeito - 0.2, T.jeito + 0.5));
     const gente = fig({ x: -760, y: BARCO.PISO + 120 + 8 * senta, s: 1, c: JESUS, t, lean: -4 * senta,
-        face: { blink: piscar(t, 44), look: L2([0.6, 0.1], [0.2, 0.25], senta), curve: 0.2, brow: [[-0.1, 0.2], [-0.1, 0.2]] }, armR: { to: [120, -150], hand: 'mitt' }, armL: { to: [-110, -150], hand: 'mitt' } }).tudo +
+        face: { blink: piscar(t, 44), look: L2([0.6, 0.1], [0.2, 0.25], senta), curve: 0.3, brow: [[0.05, 0.15], [0.05, 0.15]] }, armR: { to: [120, -150], hand: 'mitt' }, armL: { to: [-110, -150], hand: 'mitt' } }).tudo +
       remador(t, DISC(0), -150, 0, rem, 0) + remador(t, DISC(2), 480, 1.3, rem, 2);
     s += B.tudo(gente) + ondaFrente(t, { y: 980, bravo: 0.12, hora: 'tarde', d: 0.6 }) + tinta('#C0708A', lerp(0.16, 0.26, k));
-    return out(V(s, lerp(780, 840, k), 610, 1.12), { vig: 1.3 });
+    return out(V(s, lerp(940, 990, k), 600, 1.04), { vig: 1.3 });
   }
 
   // ================================================================ 13. Marcos registra um detalhe (Marcos 4:36)
@@ -246,11 +249,11 @@ const BLOCO_2 = (() => {
   function scDuas(t) {
     const k = prog(t, T.duas, T.prim);
     let s = mesa(t, 0.12) + rect(-600, 700, 3120, 900, '#3A281C') + `<line x1="-600" y1="700" x2="2520" y2="700" ${stk(6)}/>`;
-    [[720, T.l1], [1200, T.l2]].forEach(([x, tl], i) => {
+    [[760, T.l1], [1160, T.l2]].forEach(([x, tl], i) => {
       const p = prog(t, tl - 0.04, tl + 0.18), ap = 1 - E.out(p), fl = Math.sin(PI * prog(t, tl, tl + 0.45));
       s += brilho(x, 600, 420 * (1 + 0.5 * fl), 0.35 * (1 - ap) + 0.45 * fl) + `<ellipse cx="${x}" cy="702" rx="130" ry="14" fill="#000" opacity="0.35"/>` + lamparina(x, 700, 1.7, t + i, ap);
     });
-    return out(V(s, 960, 600, lerp(1.12, 1.2, k)), { vig: 1.5 });
+    return out(V(s, 960, 620, lerp(1.45, 1.55, k)), { vig: 1.5 });
   }
 
   // ================================================================ 16. a tempestade não pegou só os discípulos
@@ -266,9 +269,9 @@ const BLOCO_2 = (() => {
     const tira = tiraAgua(t, MOLHADO(DISC(1)), 640, 1, 0.3);
     s += B.tudo(jesusNaPopa(t) + noMastro(t, MOLHADO(DISC(3)), 3) + tira.fig) + B.dentro(tira.agua) + ondaFrente(t, { y: by + 14, bravo: 1, hora: 'tempestade' });
     s += respingo(t, T.temp + 0.2, ...B.pos(1000, -120), { s: 0.8, dir: 0.4, seed: 4 }) + respingo(t, T.discip - 0.2, 1340, 700, { s: 0.5, dir: -0.3, seed: 9 });
-    const [cx, cy] = L2([660, 600], [960, 540], rev);
-    return out(V(s, cx, cy, lerp(1.65, 1.0, rev), tremor(t, T.temp, 16, 0.4)) + chuva(t, { n: 220, op: 0.55, ang: 18 }) +
-      vento(t, { n: 6, op: 0.35, seed: 3 }) + escurece(0) + OP(0.35 * fl, rect(0, 0, 1920, 1080, '#E6EEFF')), { vig: 1.4 });
+    const [cx, cy] = L2([560, 610], [960, 540], rev);
+    return out(V(s, cx, cy, lerp(1.6, 1.0, rev), tremor(t, T.temp, 16, 0.4)) + chuva(t, { n: 220, op: 0.55, ang: 18 }) +
+      vento(t, { n: 6, op: 0.35, seed: 3 }) + OP(0.35 * fl, rect(0, 0, 1920, 1080, '#E6EEFF')), { vig: 1.4 });
   }
 
   // ================================================================ 17. outros barcos enfrentaram o mesmo vento no mesmo lugar
@@ -301,7 +304,7 @@ const BLOCO_2 = (() => {
     let s = ceu('sangue', t, { solX: 200, solY: 520 }) + montanhas(t, { y: 640, hora: 'tarde', alto: 0.45, seed: 77 });
     s += marGal(t, { y: 640, bravo: 0.1, hora: 'tarde', reflexo: 200, ox: -vai * 120 });
     const B = barcoGal(t, { x: lerp(820, 980, vai), y: 920, s: 0.66, rot: balanco(t, 0.08).rot * 0.6, vela: 'enrolada', hora: 'tarde', luz: 0.86, remo: REMO, remada: rem });
-    const J = fig({ x: 760, y: BARCO.PISO, s: 1, c: JESUS, t, lean: 3, face: { blink: piscar(t, 46), look: [0.9, -0.1], brow: [[0.1, 0.35], [0.1, 0.35]] },
+    const J = fig({ x: 960, y: BARCO.PISO, s: 1, c: JESUS, t, lean: 3, face: { blink: piscar(t, 46), look: [0.9, -0.1], brow: [[0.1, 0.35], [0.1, 0.35]] },
       armR: { to: [250, -380], hand: 'point' }, armL: { to: [-90, -160], hand: 'mitt' } }).tudo;
     const gente = remador(t, DISC(0), -150, 0, rem, 0, { face: { look: [0.6, -0.1] } }) + remador(t, DISC(2), 480, 1.3, rem, 2, { face: { look: [0.7, -0.2] } }) + J;
     s += B.tudo(gente) + ondaFrente(t, { y: 940, bravo: 0.1, hora: 'tarde', d: 0.6 });
@@ -314,8 +317,8 @@ const BLOCO_2 = (() => {
   function scMapa(t) {
     const ro = E.inOut(prog(t, T.estavam - 0.1, T.lado + 0.2)), tp = E.out(prog(t, T.mar - 0.1, T.mar + 0.4)), mk = E.out(prog(t, T.lado, T.lado + 0.35));
     const s = mapaGalileia(t, { rota: ro, tempestade: tp, marca: mk });
-    const [bx, by] = rotaMapa(ro), z = lerp(1.0, 1.22, E.inOut(prog(t, T.mapa, T.fim)));
-    return out(V(s, lerp(960, (bx + 960) / 2, 0.6), lerp(500, (by + 480) / 2, 0.5), z), { vig: 1.3 });
+    const z = lerp(1.0, 1.12, E.inOut(prog(t, T.mapa, T.fim)));
+    return out(V(s, 960, 470, z), { vig: 1.3 });
   }
 
   // ================================================================ linha do tempo
