@@ -7,18 +7,28 @@
 html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #111; }
 svg { position: absolute; inset: 0; }
 /* O longo subiu no Instagram com a miniatura 16:9 do YouTube, e a grade 3:4 cortou o rosto e o texto (2026-12-04).
-   Esta é a versão em pé: a arte da miniatura recortada no homem assustado, sem texto (regra de 2026-12-03); o rosto
-   fica no miolo 3:4 (y 240 a 1680). A capa do curto 1 já usa a outra metade da arte (a rainha e o crânio). */
+   Versão em pé no mesmo padrão da capa do longo do me-afastei-de-deus (pedido do Giovanni, 2026-12-04): o retrato do
+   boneco do vídeo bem grande, luz quente atrás, vinheta, sem texto; o rosto no miolo 3:4 (y 240 a 1680). */
 </style>
 </head>
 <body>
 <svg id="art" viewBox="0 0 1080 1920" width="1080" height="1920"></svg>
 <script src="data.js"></script>
 <script src="../../lib.js"></script>
+<script src="../../boneco-lib.js"></script>
 <script src="../../capa-lib.js"></script>
+<script src="scenes.js"></script>
+<script src="capas.js"></script>
 <script>
-const arte = new Image(); arte.src = 'miniatura-arte.jpg';
-window.ready = arte.decode().then(() => { document.getElementById('art').innerHTML = capaArte('miniatura-arte.jpg', 2752, 1536, { cx: 2120 }); });
+function capaInstagramLongo() {
+  let s = `<defs><linearGradient id="ilF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1C1424"/><stop offset="0.55" stop-color="#3A2230"/><stop offset="1" stop-color="#1A1014"/></linearGradient></defs><rect x="-200" y="-200" width="1480" height="2320" fill="url(#ilF)"/>`;
+  // a janela do palácio atrás dela (2 Reis 9:30)
+  s += `<path d="M 60 1920 L 60 700 Q 540 180 1020 700 L 1020 1920" fill="#24161C" stroke="#0E0A0C" stroke-width="14"/>`;
+  s += capaLuz(540, 900, 900, '#FF9A4A', 0.8);
+  s += `<g transform="translate(540 1250) scale(1.72) rotate(-2)">${rainhaRetrato({ olhar: [0, 0.12], luz: '#FFC27A' })}</g>`;
+  return s + `<defs><radialGradient id="ilV" cx="50%" cy="50%" r="75%"><stop offset="0.5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.55"/></radialGradient></defs><rect x="0" y="0" width="1080" height="1920" fill="url(#ilV)"/>`;
+}
+window.ready = Promise.resolve().then(() => { document.getElementById('art').innerHTML = DEFS + BONECO_DEFS + capaInstagramLongo(); });
 </script>
 </body>
 </html>
