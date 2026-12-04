@@ -1,0 +1,27 @@
+# Prompt da arte da miniatura B do longo (miniatura-b-arte.jpg, 16:9), padrão de 2026-12-03 (AGENTS.md, "Capa e miniatura").
+# Para gerar no ChatGPT: anexe episodios/jezabel-historia/miniatura-arte.jpg como Imagem 1 e cole o texto abaixo da linha.
+#   Momento: Jesus se levanta, repreende o vento e diz ao mar "Aquiete-se! Acalme-se!" (Marcos 4:39)
+#   Herói: um discípulo jovem, encharcado, de joelhos na água do barco  Emoção: espanto  Luz: o luar rompendo as nuvens
+#   Motivo para clicar: espetáculo (a ordem que cala o mar)  Diferente da miniatura A em: momento, herói, emoção e luz
+#   Conferido na NVI: ele se levantou, repreendeu o vento e disse ao mar "Aquiete-se! Acalme-se!"; o vento se aquietou e
+#   fez-se completa bonança (4:39). Jesus de costas: as regras do canal não põem Jesus em close com emoção.
+-----------------------------------------------------------------------------------------------------------------------
+
+WHAT TO CREATE: A YouTube thumbnail, 16:9 landscape, for a Bible-story video, with NO text. Story (Mark 4:39): in the middle of a furious night storm on the Sea of Galilee, Jesus stood up in the boat, rebuked the wind and said to the waves, "Quiet! Be still!", and the wind died down and it was completely calm.
+
+ROLE OF THE REFERENCE:
+- Image 1 controls ONLY the visual style: this stylized 3D animated feature-film look, the expressive adult faces, the rich materials, the saturated colors and the high contrast. Do NOT copy its characters, setting or composition.
+
+COMPOSITION: one continuous full-bleed scene, no split panels. Keep everything important inside the central area, with some empty margin on the left and right edges and at the very top and bottom (the image will be cropped).
+- RIGHT THIRD, very large (head and shoulders fill about 45% of the image height): A YOUNG DISCIPLE in his early twenties, short beard, soaked dark curly hair, wet beige tunic, kneeling in the water inside the boat. Expression: total astonishment, eyes wide open, eyebrows high, mouth open. He looks up and toward the left, at the man standing at the bow.
+- LEFT TWO THIRDS, in the middle ground, seen FROM BEHIND: JESUS standing at the bow of the small wooden fishing boat, cream tunic and terracotta-red cloak, one arm stretched out toward the sea, palm open. We do not see his face.
+- BACKGROUND, the action of the story: a giant wave right in front of the bow is flattening and falling down, and the storm clouds are tearing open into a big round hole where bright moonlight breaks through and falls on the sea, which is turning smooth like a mirror.
+Only these 3 elements: the astonished disciple, Jesus from behind, the sea going calm under the moonlight.
+
+EXACT TEXT: none. No letters, no captions, no numbers, no logos, no watermark, no arrows, no circles, no borders, no frames.
+
+VISUAL STYLE: still from a high-end stylized 3D animated feature film, same style as Image 1. A BRIGHT, luminous moonlit night, not a dark image: dark violet storm clouds at the edges, a big opening of silver-white moonlight in the center, strong cool light from behind Jesus as a rim light on his silhouette and cloak, soft warm fill light on the disciple's face from a small oil lamp. High contrast. Palette: about 50% deep violet and storm blue, 35% silver moonlight on the water, 15% warm gold and terracotta (lamp light, the cloak).
+
+RESTRICTIONS: no halos, no glowing aura and no magic rays from Jesus's hand; Jesus is seen from behind and his face is not visible; no other boats, no extra people, no modern objects; correct anatomy (faces, eyes, exactly five fingers on each hand); nothing essential in the bottom-right corner (the video length).
+
+QUALITY: sharp focus on the disciple's face and on the silhouette of Jesus; few large shapes with strong silhouettes, readable when reduced to 10% of its size.

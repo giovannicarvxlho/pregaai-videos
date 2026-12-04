@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>capa-tiktok: tempestade</title>
+<style>
+html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #111; }
+svg { position: absolute; inset: 0; }
+/* Capa do longo no TikTok: arte do GPT, sem texto; o que importa no miolo 3:4 (y 240 a 1680), nada essencial no canto de baixo à esquerda.
+   A arte vem do prompt capa-tiktok-arte.prompt.txt (padrão de 2026-12-03); o recorte cobre o quadro, centrado em cx, cy. */
+</style>
+</head>
+<body>
+<svg id="art" viewBox="0 0 1080 1920" width="1080" height="1920"></svg>
+<script src="data.js"></script>
+<script src="../../lib.js"></script>
+<script src="../../boneco-lib.js"></script>
+<script src="../../capa-lib.js"></script>
+<script>
+
+const arte = new Image(); arte.src = 'capa-tiktok-arte.jpg';
+window.ready = arte.decode().then(() => {
+  document.getElementById('art').innerHTML = capaArte('capa-tiktok-arte.jpg', arte.naturalWidth, arte.naturalHeight, { W: 1080, H: 1920 });
+});
+</script>
+</body>
+</html>
