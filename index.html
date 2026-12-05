@@ -163,13 +163,13 @@ html.recorte, .recorte body, .recorte #root { width: 1080px; height: 1920px; bac
    ficava na faixa do céu, em y 640, logo abaixo do título). A referência fica logo acima da legenda. */
 .foco .titulo { display: none; }
 .foco .ref { top: 1236px; color: #E9E8E4; text-shadow: 0 0 3px #000, 0 2px 10px rgba(0, 0, 0, 0.8); }
-.foco .cap { top: 1290px; width: 780px; -webkit-text-stroke: 1.5px rgba(0, 0, 0, 0.85); paint-order: stroke fill;
+.foco .cap, .anton .cap { top: 1290px; width: 780px; -webkit-text-stroke: 1.5px rgba(0, 0, 0, 0.85); paint-order: stroke fill;
   text-shadow: 0 0 3px #000, 0 0 3px #000, 0 3px 0 rgba(0, 0, 0, 0.9), 0 6px 18px rgba(0, 0, 0, 0.85); }
 /* desde 2026-12-01 (pedido do Giovanni, com um exemplo): nos curtos, legenda em Anton, maiúsculas, maior (84 px), branca
    com borda preta grossa; a palavra falada continua azul */
-.foco .cap { font: 400 84px/1.08 Anton; letter-spacing: 0.01em; text-transform: uppercase; color: #FFFFFF; width: 860px;
+.foco .cap, .anton .cap { font: 400 84px/1.08 Anton; letter-spacing: 0.01em; text-transform: uppercase; color: #FFFFFF; width: 860px;
   -webkit-text-stroke: 12px #000; paint-order: stroke fill; text-shadow: 0 5px 0 #000, 0 8px 16px rgba(0, 0, 0, 0.6); }
-.foco .cap .now { color: #6FB1FC; }
+.foco .cap .now, .anton .cap .now { color: #6FB1FC; }
 /* texto do gancho no 1º quadro (decisão do Giovanni em 12/11/2026): a frase do gancho escrita na tela do quadro 0
    até ~3 s, no terço de cima, dentro da zona segura; some antes do título fixo entrar */
 .gancho { position: absolute; left: 70px; right: 70px; top: 290px; height: 280px; display: flex; align-items: center; justify-content: center;
@@ -212,6 +212,8 @@ if (WIDE) {
   if (CHEIA) { document.documentElement.classList.add('cheia'); st.setAttribute('width', 1268); st.setAttribute('height', 713.25); }
   if (FOCO) { document.documentElement.classList.add('foco'); st.setAttribute('width', 1080); st.setAttribute('height', 1920); }
 }
+// Curto nativo com a legenda dos curtos (Anton, regra de 01/12/2026): const LEGENDA_ANTON = true no data.js.
+if (!WIDE && typeof LEGENDA_ANTON !== 'undefined' && LEGENDA_ANTON) document.documentElement.classList.add('anton');
 // Num corte que tirou capítulos, o cartão final cita só as referências que ficaram.
 if (REFS) { const cartao = endCard; endCard = (t, t0, refs, o) => cartao(t, t0, REFS, o); }
 // Tamanho do quadro que sai no vídeo (o render e o preview usam isto).

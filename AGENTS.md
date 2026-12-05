@@ -125,6 +125,13 @@ Pedido dele: o roteiro, o gancho e o vídeo têm que melhorar a cada episódio. 
 
 ## Vídeo (aprovado em 28/10/2026, referência: `episodios/morte-de-acabe`)
 
+**Ajustes do Giovanni em 2026-12-05, depois do curto `reis-magos-dois-anos`** (ele publicou assim mesmo; valem para os próximos):
+- **Roteiro com um objetivo só:** "o roteiro ficou meio sem objetivo, não vai reter". O curto abria com "por que dois anos?", gastava o meio com a casa contra a manjedoura, e a resposta chegava fraca aos 40 s. Antes de mostrar o roteiro, confira que cada frase empurra a pergunta do gancho e que a resposta paga a promessa; desvio que não serve à pergunta sai.
+- **Mãos sem dedos** ("é melhor retirar os dedos dos personagens"): no `boneco-lib.js` a mão é uma luva redonda em toda pose, e o gesto fica no braço. Não desenhe dedos em peça de cena.
+- **Braço sem quebrar** ("às vezes ficam quebrados"): o cotovelo trocava de lado de uma vez no meio do gesto; o `arm()` agora muda de lado aos poucos. Na cena, a mão não atravessa o ombro em linha reta (contorne com uma chave no meio) nem aponta para dentro do próprio corpo; revise os gestos em quadros seguidos, não só um por cena.
+- **Trilha com mais emoção e volume mais bem regulado**, com os vídeos do Peter Jordan como inspiração: a medir em vídeos dele que o Giovanni indicar (nível da música contra a voz, onde ela sobe e onde some) antes do próximo som. Até lá, a música sobe nas pausas e nas viradas e não fica num nível só.
+- **Mais zoom in e out:** cada plano com movimento de câmera (aproxima na fala forte, afasta para revelar, empurrão rápido no corte), não só o empurrão lento de sempre.
+
 - Desenho com traço de tinta e os personagens de `lib.js`. **Poucos elementos por cena**: sem contadores, selos, brilhos ou cartões por cima da ilustração. O cartão final com a Google Play e o banner de CTA (06/11) são as exceções.
 - Legenda só com o texto, sem cartão. A palavra que está sendo falada fica azul. A referência bíblica aparece pequena no alto, só quando a passagem muda.
 - Roteiro curto: ~110 palavras e cenas de 1 a 4 s. Narração gerada em velocidade 1,0, com `SPEED = 1.25` no `data.js`.
