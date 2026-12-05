@@ -1,0 +1,29 @@
+# Prompt da arte da miniatura D do longo (miniatura-d-arte.jpg), no formato da seção 9 do manual de thumbnail do MARK1.
+# Pareia com o título "O FILHO PRÓDIGO VOLTOU POR CAUSA DISSO": a imagem mostra o "isso" (a comida dos porcos), e o
+# vídeo paga a promessa ("o que fez ele cair em si foi a fome", narração linha 39).
+# Para gerar no ChatGPT: anexe episodios/jezabel-historia/miniatura-arte.jpg como Imagem 1 e cole o texto abaixo da linha.
+# Briefing:
+#   Momento: o filho cuidando de porcos, com vontade de comer as vagens que os porcos comiam (Lucas 15:15-16)
+#   Herói: o filho  Emoção: fome desesperada  Luz: meio-dia forte, céu ciano (não o escuro e laranja da miniatura A)
+#   Diferente da capa do Short (o anel) em: momento (antes da volta), emoção (fome, não espanto), sem o pai
+#   Conferido na NVI: ele desejava comer as vagens dos porcos e ninguém lhe dava nada; a arte não mostra ele comendo.
+-----------------------------------------------------------------------------------------------------------------------
+
+WHAT TO CREATE: A YouTube thumbnail, 16:9 landscape, for a Bible-story video, with NO text. Story (Luke 15:13-17): a young man wasted his whole inheritance in a distant country. A severe famine came, and he was sent to the fields to feed pigs. He longed to fill his stomach with the carob pods the pigs were eating, but no one gave him anything.
+
+ROLE OF THE REFERENCE:
+- Image 1 controls ONLY the visual style: this stylized 3D animated feature-film look, the expressive adult faces, the rich materials, the saturated colors and the high contrast. Do NOT copy its characters, setting or composition.
+
+COMPOSITION: one continuous full-bleed scene, no split panels. Keep everything important inside the central area, with some empty margin on the left and right edges and at the very top and bottom (the image will be cropped).
+- LEFT HALF, very large (his head and shoulders fill about 45% of the image height): THE SON, a young man in his early twenties, no beard, short messy dark hair, thin face with hollow cheeks, dirt and dust on his face, torn and patched brown tunic. Expression: desperate hunger, eyes wide and fixed on the food, eyebrows pulled together and up, lips slightly parted, one hand pressed on his empty stomach. He is looking at the trough.
+- CENTER-RIGHT, in the foreground, big and in sharp focus: a rough wooden pig trough overflowing with long dark-brown carob pods, the pods clearly readable as food. His other hand hovers just above the pods, hesitating, not touching them.
+- RIGHT, behind the trough, slightly out of focus: one big pink pig eating the pods with its snout in the trough.
+Only these 3 elements: the son, the trough with the pods, the pig.
+
+EXACT TEXT: none. No letters, no captions, no numbers, no logos, no watermark, no arrows, no circles, no borders, no frames.
+
+VISUAL STYLE: still from a high-end stylized 3D animated feature film, same style as Image 1. BRIGHT HARSH MIDDAY, not sunset and not night: saturated clear cyan sky, strong white-yellow sunlight from above and behind as a rim light on his hair and shoulders, soft fill light on his face, dry dusty field. High contrast. Palette: about 50% cyan sky and cool shadows, 35% warm yellow and earthy brown (sunlight, dust, pods, trough), 15% pig pink.
+
+RESTRICTIONS: he is NOT eating and does NOT hold a pod; no other people; no father, no house; no halos; no modern objects; no mud covering the face; correct anatomy (faces, eyes, exactly five fingers on each hand); nothing essential in the bottom-right corner (the video length covers it).
+
+QUALITY: sharp focus on the son's face and on the carob pods; few large shapes with strong silhouettes, readable when reduced to 10% of its size.
