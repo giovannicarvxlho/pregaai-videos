@@ -184,12 +184,25 @@ function head(o) {
 function arm(S, T, c, a = {}) {
   const L1 = a.l1 || 92, L2 = a.l2 || 88, W_ = a.w || 46;
   let dx = T[0] - S[0], dy = T[1] - S[1], d = Math.hypot(dx, dy);
+  // mão em cima do ombro: o ângulo do braço vira de uma vez; a mão é empurrada um pouco para fora e para baixo. Mesmo
+  // assim, um gesto cuja mão passa rente ao ombro (a menos de ~60) ainda gira o braço depressa: na cena, faça a mão
+  // contornar o ombro com uma chave no meio (kf2), em vez de uma reta que passa por cima dele.
+  const sd0 = S[0] < 0 ? -1 : 1;
+  if (d < 40) { dx += sd0 * 0.7 * (40 - d); dy += 0.7 * (40 - d); d = Math.hypot(dx, dy); }
   const dmax = L1 + L2 - 1; if (d > dmax) { dx *= dmax / d; dy *= dmax / d; d = dmax; } if (d < 14) d = 14;
   const A = Math.acos(clamp((L1 * L1 + d * d - L2 * L2) / (2 * L1 * d), -1, 1)), base = Math.atan2(dy, dx);
-  let dir = a.bend ?? 'fora';
-  if (typeof dir !== 'number') { const fora = (Math.cos(base + A) - Math.cos(base - A)) * (S[0] < 0 ? -1 : 1) > 0 ? 1 : -1; dir = dir === 'dentro' ? -fora : fora; }
-  const ang = base + dir * A;
-  const El = [S[0] + L1 * Math.cos(ang), S[1] + L1 * Math.sin(ang)], Hn = [S[0] + dx, S[1] + dy];
+  // Cotovelo: das duas posições possíveis, a mais para fora e um pouco para baixo. Antes era uma ou outra, e o cotovelo
+  // trocava de lado de uma vez no meio do gesto (braço "quebrado", Giovanni em 2026-12-05); agora, perto do empate, ele
+  // passa pela linha do braço (o braço estica por um instante) em vez de pular.
+  const pos = (k) => [S[0] + L1 * Math.cos(base + k * A), S[1] + L1 * Math.sin(base + k * A)];
+  let El;
+  if (typeof a.bend === 'number') El = pos(a.bend);
+  else {
+    const nota = (k) => sd0 * Math.cos(base + k * A) + 0.35 * Math.sin(base + k * A);
+    let w = clamp((nota(1) - nota(-1)) / 0.5 + 0.5); w = w * w * (3 - 2 * w); if (a.bend === 'dentro') w = 1 - w;
+    const P = pos(1), M = pos(-1); El = [M[0] + (P[0] - M[0]) * w, M[1] + (P[1] - M[1]) * w];
+  }
+  const Hn = [S[0] + dx, S[1] + dy];
   const fa = Math.atan2(Hn[1] - El[1], Hn[0] - El[0]), sl = c.bare ? c.skin : c.sleeve || shade(c.robe, 0.84);
   const ln = (p, q, col, w) => `<line x1="${f1(p[0])}" y1="${f1(p[1])}" x2="${f1(q[0])}" y2="${f1(q[1])}" stroke="${col}" stroke-width="${f1(w)}" stroke-linecap="round"/>`;
   const Wr = [Hn[0] - Math.cos(fa) * 12, Hn[1] - Math.sin(fa) * 12];
@@ -197,16 +210,13 @@ function arm(S, T, c, a = {}) {
   if (!c.bare) { const cu = [Hn[0] - Math.cos(fa) * 30, Hn[1] - Math.sin(fa) * 30], nx = -Math.sin(fa), ny = Math.cos(fa), hw = (W_ - 5) / 2 - 2; g += `<line x1="${f1(cu[0] - nx * hw)}" y1="${f1(cu[1] - ny * hw)}" x2="${f1(cu[0] + nx * hw)}" y2="${f1(cu[1] + ny * hw)}" stroke="${c.trim || shade(sl, 0.75)}" stroke-width="9"/>`; }
   return g + hand(Hn, fa, c.skin, a.hand || 'mitt', a);
 }
+// Mão sem dedos (Giovanni, 2026-12-05: "as mãos dos personagens estão bugando, é melhor retirar os dedos"): uma luva
+// redonda em toda pose; hand ('mitt', 'open', 'point', 'fist') só muda o tamanho, e o gesto fica no braço.
 function hand(Hn, fa, skin, kind, a = {}) {
-  const [x, y] = Hn, cx = Math.cos(fa), sy = Math.sin(fa), side = a.thumb ?? 1;
-  const cap = (x0, y0, x1, y1, w) => `<line x1="${f1(x0)}" y1="${f1(y0)}" x2="${f1(x1)}" y2="${f1(y1)}" stroke="${OL}" stroke-width="${w + 10}" stroke-linecap="round"/><line x1="${f1(x0)}" y1="${f1(y0)}" x2="${f1(x1)}" y2="${f1(y1)}" stroke="${skin}" stroke-width="${w}" stroke-linecap="round"/>`;
+  const [x, y] = Hn, r = kind === 'fist' ? 23 : 25;
   let g = '';
   if (a.prop && a.propBack) g += a.prop(x, y, fa);
-  if (kind === 'point') g += cap(x, y, x + cx * 46, y + sy * 46, 13);
-  if (kind === 'open') for (let k = -1.5; k <= 1.5; k++) { const an = fa + k * 0.34; g += cap(x, y, x + Math.cos(an) * 38, y + Math.sin(an) * 38, 9); }
-  if (kind !== 'fist') g += `<circle cx="${f1(x - sy * side * 17 - cx * 2)}" cy="${f1(y + cx * side * 17 - sy * 2)}" r="10" fill="${skin}" ${stk(5)}/>`;
-  g += `<circle cx="${f1(x)}" cy="${f1(y)}" r="23" fill="${skin}" ${stk(5.5)}/>`;
-  if (kind === 'fist') g += `<path d="M ${f1(x + cx * 10 - sy * 10)} ${f1(y + sy * 10 + cx * 10)} l ${f1(cx * 9)} ${f1(sy * 9)} M ${f1(x + cx * 13)} ${f1(y + sy * 13)} l ${f1(cx * 9)} ${f1(sy * 9)} M ${f1(x + cx * 10 + sy * 10)} ${f1(y + sy * 10 - cx * 10)} l ${f1(cx * 9)} ${f1(sy * 9)}" fill="none" ${stk(3.5)} opacity="0.55"/>`;
+  g += `<circle cx="${f1(x)}" cy="${f1(y)}" r="${r}" fill="${skin}" ${stk(5.5)}/>`;
   if (a.prop && !a.propBack) g += a.prop(x, y, fa);
   return g;
 }
