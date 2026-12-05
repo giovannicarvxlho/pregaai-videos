@@ -1,6 +1,6 @@
 # Por que Herodes matou os meninos de até dois anos? (Mateus 2:1-16; Lucas 2:16)
 
-**Status: aguardando validação do Giovanni.** Versão 4 (2026-12-05: "presépio" trocado por "a cena de Natal", para não soar católico, pedido do Giovanni ("esse vídeo não está meio católico?"; "sim, faz a troca"); a chamada do app vai no meio, como a pausa dos dois últimos longos, sem pedir envio nem inscrição (pedidos do Giovanni no mesmo dia); a v3 trouxe a chamada falada; a v2 tinha a estrela e "a conta de Herodes não foi de uma noite"; a v1, do mesmo dia, abria com a pergunta e o presépio numa frase só, de 6,5 s). Mesmo tema de `episodios/reis-magos` (v3 de 25/11, nunca publicada no YouTube), com gancho novo a pedido do Giovanni ("não achei que ficou bom o gancho"). Curto escrito do zero, vertical, ~924 caracteres com a pausa do app: ~54 s de fala com `SPEED = 1.25` e ~60 s com o cartão final (estimado pelo ritmo do v3; medir no `data.js`).
+**Status: aguardando validação do Giovanni.** Versão 4 (2026-12-05: "presépio" trocado por "a cena de Natal", para não soar católico, pedido do Giovanni ("esse vídeo não está meio católico?"; "sim, faz a troca"); a chamada do app vai no fim, com o texto da pausa dos dois últimos longos, sem pedir envio nem inscrição (pedidos do Giovanni no mesmo dia); a v3 trouxe a chamada falada; a v2 tinha a estrela e "a conta de Herodes não foi de uma noite"; a v1, do mesmo dia, abria com a pergunta e o presépio numa frase só, de 6,5 s). Mesmo tema de `episodios/reis-magos` (v3 de 25/11, nunca publicada no YouTube), com gancho novo a pedido do Giovanni ("não achei que ficou bom o gancho"). Curto escrito do zero, vertical, ~900 caracteres com a chamada do app: ~52 s de fala com `SPEED = 1.25` e ~57 s com o cartão final (estimado pelo ritmo do v3; medir no `data.js`).
 
 ## Aposta
 - **Gancho:** "Por que Herodes mandou matar os meninos de até dois anos? Na cena de Natal, os magos acham um bebê na manjedoura." (tipo: pergunta-paradoxo, "por que" sobre o contraste entre a cena de Natal e o texto; escolhido pelo Giovanni para testar a leitura 32 do MARK1, fora do sorteio)
@@ -32,17 +32,16 @@ Nota de 0 a 3: (a) a coisa estranha ou a ação nos 3 s iniciais (a leitura 32 n
 
 Por que Herodes mandou matar os meninos de até dois anos? Na cena de Natal, os magos acham um bebê na manjedoura. Em Mateus, eles acham o menino numa casa. E, antes, Herodes fez uma pergunta a eles em segredo.
 
-Ele chamou os magos e quis saber o tempo exato em que a estrela tinha aparecido. "Ao entrarem na casa, viram o menino com Maria, sua mãe." A manjedoura é a cena dos pastores, em Lucas.
+Ele chamou os magos e quis saber o tempo exato em que a estrela tinha aparecido. "Ao entrarem na casa, viram o menino com Maria, sua mãe." Numa casa. A manjedoura é a cena dos pastores, em Lucas.
 
-**(Pausa do app, no molde dos longos "Me afastei de Deus" e da tempestade)** Mas antes, uma pausa rápida. Se você quer ler a Bíblia todo dia e não sabe por onde começar, o aplicativo Prega aí monta um plano de leitura sob medida pra você. O link tá na bio. Agora, a resposta: por que dois anos?
-
-Os magos não voltaram. E Herodes, furioso, mandou matar os meninos de dois anos pra baixo, de acordo com o que eles tinham dito. Dois anos. A conta saiu do que eles contaram da estrela. Mateus não diz quanto tempo tinha passado.
+Os magos não voltaram a Herodes. E ele, furioso, mandou matar os meninos de dois anos pra baixo, de acordo com o que os magos tinham dito. Dois anos. A conta saiu do que eles contaram da estrela. Mateus não diz quanto tempo tinha passado.
 
 Neste Natal, lembra o que os magos fizeram quando acharam o menino: "prostrando-se, o adoraram".
 
-### A pausa do app (pedido do Giovanni em 2026-12-05: "o CTA deve ser para o pregaai, não precisa pedir para compartilhar nem curtir"; "não está como fizemos nos dois últimos longos, ficaram ótimos")
-Mesmo texto da pausa da tempestade (`pausa/narracao.txt`), no meio, antes da resposta, e fechando com o gancho de volta ("Agora, a resposta: por que dois anos?"). No YouTube Shorts o link da descrição não é clicável: lá, "O link tá na bio." vira "É só procurar Prega aí na Google Play." (uma frase a mais, ~25 créditos). A tela final dos curtos (logo, "Faça seu plano sob medida", selo da Google Play e "No iPhone: app.pregaai.com") fica no fim. Para caber em 60 s, saíram "A estrela foi adiante deles...", "Mas a conta de Herodes não foi de uma noite.", o 2º "Numa casa." e "a Herodes". Estimado: ~60 s com o cartão final; se passar, o cartão encurta para ~5 s.
-- **Contra (dados do canal, leitura 10):** pedido falado no meio custou de 20% a 50% de quem estava assistindo em 5 de 5 vídeos medidos; num curto, a pausa cai aos ~23 s. O gancho de volta no fim da pausa é o que tenta segurar.
+**(Chamada do app)** Se você quer ler a Bíblia todo dia e não sabe por onde começar, o aplicativo Prega aí monta um plano de leitura sob medida pra você. O link tá na bio.
+
+### A chamada do app (pedidos do Giovanni em 2026-12-05: "o CTA deve ser para o pregaai, não precisa pedir para compartilhar nem curtir"; o texto da pausa dos dois últimos longos; "é melhor no final por ser um curto")
+O texto da pausa da tempestade (`pausa/narracao.txt`), sem "Mas antes, uma pausa rápida" e sem o gancho de volta, no fim. No YouTube Shorts o link da descrição não é clicável: lá, "O link tá na bio." vira "É só procurar Prega aí na Google Play." (uma frase a mais, ~25 créditos). A tela final dos curtos (logo, "Faça seu plano sob medida", selo da Google Play e "No iPhone: app.pregaai.com") entra durante a chamada. Estimado: ~57 s com o cartão final.
 
 ## Quadros (tempos do vídeo, estimados pelo ritmo da v3)
 Regra que veio das leituras 32 e 33: o 1º quadro mostra a coisa concreta da 1ª frase acontecendo, com o personagem grande; nada de símbolo nem de figura parada.
@@ -50,9 +49,9 @@ Regra que veio das leituras 32 e 33: o 1º quadro mostra a coisa concreta da 1ª
 - **3,4 a 6,6 s, "Na cena de Natal...":** corte seco para a cena de Natal de sempre (de peça ou cartão, sem cara de presépio de igreja), claro e quente: manjedoura, bebê, três magos de coroa ajoelhados, estrela em cima. É o que o público conhece.
 - **6,3 a 11,9 s, "Em Mateus... numa casa":** a manjedoura some e as paredes de uma casa sobem em volta; Maria com o menino. Em "em segredo", corte para o close de Herodes inclinado, falando baixo com os magos.
 - **12 a 23 s:** o trono; pela janela, a estrela; Herodes pergunta, dedo erguido; a estrela anda à frente dos magos e para sobre uma casa (sem fala); dentro da casa, os magos diante de Maria com o menino; em "a manjedoura é a cena dos pastores", tela dividida: a casa (Mateus) e a manjedoura com os pastores (Lucas).
-- **23 a 35 s, a pausa do app:** a família na sala enfeitada para o Natal, alguém abrindo a Bíblia no celular; em "por que dois anos?", volta o quadro 0, Herodes.
-- **35 a 49 s:** os magos saem por outro caminho; Herodes furioso dando a ordem (sem mostrar violência); "Dois anos": a estrela no céu e Herodes contando nos dedos; a casa de Belém, quieta, de noite.
-- **49 a 54 s:** os magos prostrados diante do menino, luz quente. Tela final dos curtos.
+- **23 a 37 s:** os magos saem por outro caminho; Herodes na janela, depois o mesmo plano do quadro 0 (o laço do começo fecha), furioso, dando a ordem (sem mostrar violência); "Dois anos": a estrela no céu e Herodes contando nos dedos; a casa de Belém, quieta, de noite.
+- **37 a 43 s:** os magos prostrados diante do menino, luz quente.
+- **43 a 51 s, a chamada do app:** a família na sala enfeitada para o Natal, alguém abrindo a Bíblia no celular; a tela final dos curtos entra durante a chamada.
 
 ## Conferência na NVI (`assets/bible/nvi.json` do `pregaai`, 2026-12-05)
 | Frase | Texto |
