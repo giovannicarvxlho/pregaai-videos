@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Capa do curto: Herodes faz a conta</title>
+<style>
+html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #111; }
+svg { position: absolute; inset: 0; -webkit-font-smoothing: antialiased; }
+/* Capa do curto no TikTok e no Instagram: arte do GPT (prompt em curto-1-capa-arte.prompt.txt), sem texto; tudo o que
+   importa no miolo 3:4 (y 240 a 1680); nada essencial no canto de baixo à esquerda (o contador de views da grade).
+   ARTE_CX: o ponto da arte que fica no centro do quadro (ajuste quando a arte chegar). */
+</style>
+</head>
+<body>
+<svg id="art" viewBox="0 0 1080 1920" width="1080" height="1920"></svg>
+<script src="data.js"></script>
+<script src="../../lib.js"></script>
+<script src="../../boneco-lib.js"></script>
+<script src="../../capa-lib.js"></script>
+<script>
+const ARTE = 'curto-1-capa-arte.jpg', ARTE_CX = 512;
+const arte = new Image(); arte.src = ARTE;
+window.ready = arte.decode().then(() => { document.getElementById('art').innerHTML = capaArte(ARTE, arte.naturalWidth, arte.naturalHeight, { cx: ARTE_CX }); });
+</script>
+</body>
+</html>

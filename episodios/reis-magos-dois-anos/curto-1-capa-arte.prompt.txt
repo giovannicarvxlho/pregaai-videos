@@ -1,0 +1,29 @@
+# Prompt da arte da capa do curto (curto-1-capa-arte.jpg), no padrão de 2026-12-03 (modelos/capa-arte.prompt.txt).
+# Para gerar no ChatGPT: anexe episodios/jezabel-historia/miniatura-arte.jpg como Imagem 1 e cole o texto abaixo da linha.
+#   Momento: Herodes faz a conta do tempo que os magos deram da estrela (Mateus 2:7, 16)  Herói: Herodes  Emoção: cálculo frio e raivoso
+#   Luz: noite, tocha quente de um lado e a luz fria da estrela na janela do outro
+#   Diferente da capa do curto antigo do tema (reis-magos, "REIS MAGOS ERAM 3?", os três reis): outro herói (o rei mau), outra
+#   emoção (ameaça, não curiosidade) e nenhum texto.
+#   Conferido na NVI: Herodes chamou os magos em segredo e soube deles o tempo exato em que a estrela apareceu (2:7); depois,
+#   mandou matar os meninos de dois anos para baixo, de acordo com essa informação (2:16). Os dois dedos são a conta, não um
+#   fato a mais; a capa não mostra soldados nem violência.
+-----------------------------------------------------------------------------------------------------------------------
+
+WHAT TO CREATE: A vertical cover image (portrait, 2:3) for a short Bible-story video, with NO text. Story (Matthew 2:7-16): King Herod secretly asked the Magi the exact time the star had appeared. When they did not come back to him, he was furious and used that time to decide the age of the boys in Bethlehem he ordered to be killed: two years old and under.
+
+ROLE OF THE REFERENCE:
+- Image 1 controls ONLY the visual style: this stylized 3D animated feature-film look, the expressive adult faces, the rich materials, the saturated colors and the high contrast. Do NOT copy its characters, setting or composition.
+
+COMPOSITION: one continuous full-bleed scene, no split panels. Keep everything important inside the central area, with some empty margin on the left and right edges and at the very top and bottom (the image will be cropped).
+- CENTER, upper half, very large (his head and shoulders fill about 40% of the image height): KING HEROD, a man in his sixties, thick dark-grey beard, heavy gold crown with red and blue stones, deep wine-red royal robe with gold trim. Expression: cold, calculating fury: eyes narrowed and fixed, one eyebrow lowered, jaw clenched, a thin cruel half-smile. He is looking straight at the viewer.
+- CENTER-RIGHT, in the foreground, big and in sharp focus: his raised hand with exactly TWO fingers up (index and middle), heavy gold rings, as if counting.
+- BACKGROUND LEFT, smaller and slightly out of focus: an arched palace window at night with one bright white star shining in it.
+Only these 3 elements: Herod, the two-finger hand, the window with the star.
+
+EXACT TEXT: none. No letters, no captions, no numbers, no logos, no watermark, no arrows, no circles, no borders, no frames.
+
+VISUAL STYLE: still from a high-end stylized 3D animated feature film, same style as Image 1. A BRIGHT, luminous night, not a dark image: deep blue night through the window, strong warm orange torchlight from the right as a rim light on the crown and beard, cool white starlight touching the left side of his face. High contrast. Palette: about 50% deep red and wine (robe, palace walls in torchlight), 35% cool night blue, 15% gold accent (crown, rings, star).
+
+RESTRICTIONS: no soldiers, no children, no blood, no weapons, no violence; no Magi in the image; no halos; no extra people; no modern objects; correct anatomy (face, eyes, exactly five fingers on the hand, two raised and three folded); nothing essential in the bottom-left corner.
+
+QUALITY: sharp focus on Herod's face and on the two raised fingers; few large shapes with strong silhouettes, readable when reduced to 10% of its size.
