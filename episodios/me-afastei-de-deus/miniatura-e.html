@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Miniatura E: O filho pródigo voltou por causa disso</title>
+<style>
+@font-face { font-family: 'Gasoek One'; src: url(../../node_modules/@expo-google-fonts/gasoek-one/400Regular/GasoekOne_400Regular.ttf); }
+html, body { margin: 0; width: 1280px; height: 720px; overflow: hidden; background: #111; }
+svg { position: absolute; inset: 0; -webkit-font-smoothing: antialiased; }
+</style>
+</head>
+<body>
+<!-- Arte da miniatura D (GPT) com a comida dos porcos escondida: desfoque e interrogação, sem seta (a seta cruzava a mão) (mistério visual,
+     aula 01 do curso). Pareia com o título "O FILHO PRÓDIGO VOLTOU POR CAUSA DISSO". -->
+<svg id="art" viewBox="0 0 1920 1080" width="1280" height="720" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <filter id="borra" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="30"/></filter>
+    <filter id="pena"><feGaussianBlur stdDeviation="14"/></filter>
+    <mask id="cocho" maskUnits="userSpaceOnUse" x="0" y="0" width="1920" height="1080"><path d="M 360 1120 L 400 900 Q 900 862 1420 846 L 1500 790 L 1960 775 L 1960 1120 Z" fill="#fff" filter="url(#pena)"/></mask>
+  </defs>
+  <image href="miniatura-d-arte.jpg" x="0" y="0" width="1920" height="1080.6" preserveAspectRatio="none"/>
+  <g mask="url(#cocho)">
+    <rect x="0" y="700" width="1920" height="380" fill="#6b4426"/>
+    <image href="miniatura-d-arte.jpg" x="-120" y="-70" width="2160" height="1216" preserveAspectRatio="none" filter="url(#borra)"/>
+  </g>
+  <text x="1080" y="1072" font-family="Gasoek One" font-size="300" text-anchor="middle" fill="#FFD21E" stroke="#111" stroke-width="24" paint-order="stroke" style="filter: drop-shadow(0 10px 14px rgba(0,0,0,0.6))">?</text>
+</svg>
+<script>
+window.SIZE = [1280, 720];
+window.ready = document.fonts.load("100px 'Gasoek One'").then(() => document.fonts.ready);
+</script>
+</body>
+</html>
