@@ -1,6 +1,6 @@
 # Por que Herodes matou os meninos de até dois anos? (Mateus 2:1-16; Lucas 2:16)
 
-**Status: aguardando validação do Giovanni.** Versão 4 (2026-12-05: "presépio" trocado por "a cena de Natal", para não soar católico, pedido do Giovanni ("esse vídeo não está meio católico?"; "sim, faz a troca"); a v3 trouxe a chamada falada no fim; a v2 tinha a estrela e "a conta de Herodes não foi de uma noite"; a v1, do mesmo dia, abria com a pergunta e o presépio numa frase só, de 6,5 s). Mesmo tema de `episodios/reis-magos` (v3 de 25/11, nunca publicada no YouTube), com gancho novo a pedido do Giovanni ("não achei que ficou bom o gancho"). Curto escrito do zero, vertical, ~1.000 caracteres com a chamada: ~55 s de fala com `SPEED = 1.25` e ~59 s com o cartão final no YouTube (~55 s no TikTok e no Instagram) (estimado pelo ritmo do v3; medir no `data.js`).
+**Status: aguardando validação do Giovanni.** Versão 4 (2026-12-05: "presépio" trocado por "a cena de Natal", para não soar católico, pedido do Giovanni ("esse vídeo não está meio católico?"; "sim, faz a troca"); a chamada do fim pede o app, sem pedir envio nem inscrição (pedido do Giovanni no mesmo dia); a v3 trouxe a chamada falada; a v2 tinha a estrela e "a conta de Herodes não foi de uma noite"; a v1, do mesmo dia, abria com a pergunta e o presépio numa frase só, de 6,5 s). Mesmo tema de `episodios/reis-magos` (v3 de 25/11, nunca publicada no YouTube), com gancho novo a pedido do Giovanni ("não achei que ficou bom o gancho"). Curto escrito do zero, vertical, ~920 caracteres com a chamada: ~52 s de fala com `SPEED = 1.25` e ~58 s com o cartão final (estimado pelo ritmo do v3; medir no `data.js`).
 
 ## Aposta
 - **Gancho:** "Por que Herodes mandou matar os meninos de até dois anos? Na cena de Natal, os magos acham um bebê na manjedoura." (tipo: pergunta-paradoxo, "por que" sobre o contraste entre a cena de Natal e o texto; escolhido pelo Giovanni para testar a leitura 32 do MARK1, fora do sorteio)
@@ -38,11 +38,11 @@ Os magos não voltaram a Herodes. E ele, furioso, mandou matar os meninos de doi
 
 Neste Natal, lembra o que os magos fizeram quando acharam o menino: "prostrando-se, o adoraram".
 
-### Chamada (no molde do "Me afastei de Deus" e da tempestade, pedido do Giovanni em 2026-12-05: "quero o CTA no mesmo padrão dos últimos vídeos")
+### Chamada do app (pedido do Giovanni em 2026-12-05: "o CTA deve ser para o pregaai, não precisa pedir para compartilhar nem curtir e nem nada")
 
-Lembrou de alguém que ama o Natal? Compartilha esse vídeo com essa pessoa. Sem cobrança nenhuma, só manda. E se inscreve no canal pra ver mais histórias da Bíblia contadas assim.
+Se você quer ler essa história direto na Bíblia, um pouco por dia, o aplicativo Prega aí monta um plano de leitura sob medida pra você. O link tá na bio.
 
-Na versão do TikTok e do Instagram, termina em "Sem cobrança nenhuma, só manda.", sem a frase do canal (como a da tempestade). Para caber em 60 s com a chamada, saíram da v2 "A estrela foi adiante deles e parou sobre o lugar onde estava o menino." (vira só imagem) e "Mas a conta de Herodes não foi de uma noite.". Estimado: ~61 s no YouTube e ~57 s no TikTok e no Instagram, com o cartão final; se a narração real passar de 60 s no YouTube, o cartão encurta de 5,7 s para ~5 s.
+No molde da pausa do app da tempestade (2026-12-04). No YouTube Shorts, o link da descrição não é clicável: a última frase vira "É só procurar Prega aí na Google Play." (uma frase a mais na narração, ~25 créditos). A tela final dos curtos (logo, "Faça seu plano sob medida", selo da Google Play e "No iPhone: app.pregaai.com") entra durante a chamada. Para caber, saíram da v2 "A estrela foi adiante deles e parou sobre o lugar onde estava o menino." (vira só imagem) e "Mas a conta de Herodes não foi de uma noite.". Estimado: ~58 s com o cartão final.
 
 ## Quadros (tempos do vídeo, estimados pelo ritmo da v3)
 Regra que veio das leituras 32 e 33: o 1º quadro mostra a coisa concreta da 1ª frase acontecendo, com o personagem grande; nada de símbolo nem de figura parada.
@@ -54,7 +54,7 @@ Regra que veio das leituras 32 e 33: o 1º quadro mostra a coisa concreta da 1ª
 - **23,3 a 31,3 s:** os magos saem por outro caminho; Herodes na janela esperando, depois o mesmo plano do quadro 0 (o laço do começo fecha), furioso, dando a ordem. Sem mostrar violência.
 - **31,3 a 37,1 s, "Dois anos":** a estrela no céu e Herodes contando nos dedos; depois a casa de Belém, quieta, de noite.
 - **37,1 a 43,9 s:** uma família na sala enfeitada para o Natal; corte para os magos prostrados diante do menino, luz quente.
-- **43,9 a 55,1 s, a chamada:** a família na sala de Natal, alguém pegando o celular; o cartão final do app entra no fim da fala.
+- **~43 a 52 s, a chamada do app:** a família na sala de Natal, alguém abrindo a Bíblia no celular; a tela final dos curtos entra durante a chamada.
 
 ## Conferência na NVI (`assets/bible/nvi.json` do `pregaai`, 2026-12-05)
 | Frase | Texto |
