@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Miniatura H: O filho pródigo voltou por causa disso</title>
+<style>
+@font-face { font-family: 'Gasoek One'; src: url(../../node_modules/@expo-google-fonts/gasoek-one/400Regular/GasoekOne_400Regular.ttf); }
+html, body { margin: 0; width: 1280px; height: 720px; overflow: hidden; background: #111; }
+svg { position: absolute; inset: 0; -webkit-font-smoothing: antialiased; }
+</style>
+</head>
+<body>
+<!-- Receita da opção 4 da Jezabel (pedido do Giovanni, 2026-12-05): a arte da miniatura D recortada de perto, com a
+     comida dos porcos fora do quadro, a seta vermelha de contorno branco, a interrogação que brilha, a moldura em
+     degradê e o selo do canal. Pareia com o título "O FILHO PRÓDIGO VOLTOU POR CAUSA DISSO". -->
+<svg id="art" viewBox="0 0 1920 1080" width="1280" height="720" preserveAspectRatio="xMidYMid slice"></svg>
+<script src="../../lib.js"></script>
+<script src="../../capa-lib.js"></script>
+<script>
+// peças da miniatura da Jezabel (episodios/jezabel-historia/capas.js, opção 4)
+function moldura(W = 1920, H = 1080) {
+  const id = 'md' + (++_capaId), r = 40, m = 14;
+  const rr = `M ${m + r} ${m} H ${W - m - r} A ${r} ${r} 0 0 1 ${W - m} ${m + r} V ${H - m - r} A ${r} ${r} 0 0 1 ${W - m - r} ${H - m} H ${m + r} A ${r} ${r} 0 0 1 ${m} ${H - m - r} V ${m + r} A ${r} ${r} 0 0 1 ${m + r} ${m} Z`;
+  return `<defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE600"/><stop offset="0.5" stop-color="#FF9A00"/><stop offset="1" stop-color="#FF3B00"/></linearGradient></defs>` +
+    `<path d="M -50 -50 H ${W + 50} V ${H + 50} H -50 Z ${rr}" fill="#111111" fill-rule="evenodd"/><path d="${rr}" fill="none" stroke="url(#${id})" stroke-width="26"/>`;
+}
+function seloCanal(x, y) {
+  return `<g transform="translate(${x} ${y})"><rect x="0" y="0" width="300" height="70" rx="16" fill="#FFFFFF" stroke="${CAPA.ink}" stroke-width="6"/>` +
+    `<g transform="translate(16 13) scale(0.22)">${fishGlyph('#2383E2', '#FFFFFF')}</g><g transform="translate(112 21) scale(0.27)">${wordmark('#14213D')}</g></g>`;
+}
+// Seta vermelha de contorno branco, no estilo das capas do Ei Nerd: uma curva só (quadrática) com a ponta alinhada à
+// direção final da curva. (x0, y0) início, (cx, cy) controle, (x1, y1) a ponta.
+function seta(x0, y0, cx, cy, x1, y1, o = {}) {
+  const w = o.w || 26, L = o.ponta || 74, a = Math.atan2(y1 - cy, x1 - cx), ux = Math.cos(a), uy = Math.sin(a);
+  const bx = x1 - ux * L * 0.8, by = y1 - uy * L * 0.8;                       // onde o corpo termina, dentro da ponta
+  const p1 = [x1 - ux * L - uy * L * 0.62, y1 - uy * L + ux * L * 0.62], p2 = [x1 - ux * L + uy * L * 0.62, y1 - uy * L - ux * L * 0.62];
+  const corpo = `M ${x0} ${y0} Q ${cx} ${cy} ${f1(bx)} ${f1(by)}`, ponta = `M ${x1} ${y1} L ${f1(p1[0])} ${f1(p1[1])} L ${f1(p2[0])} ${f1(p2[1])} Z`;
+  return `<g filter="drop-shadow(0 6px 6px rgba(0,0,0,0.35))"><path d="${corpo}" fill="none" stroke="#FFFFFF" stroke-width="${w + 18}" stroke-linecap="round"/><path d="${ponta}" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="18" stroke-linejoin="round"/>` +
+    `<path d="${corpo}" fill="none" stroke="#E5191E" stroke-width="${w}" stroke-linecap="round"/><path d="${ponta}" fill="#E5191E" stroke="#E5191E" stroke-width="4" stroke-linejoin="round"/></g>`;
+}
+// Crânio (sem o maxilar de baixo), de frente e um pouco virado, no traço do canal. (x, y) = o meio.
+function interrogacaoBrilho(cx, cy, sz, rot = 0) {
+  const id = 'ib' + (++_capaId), y = f1(cy + sz * 0.36), t = `x="${cx}" y="${y}" text-anchor="middle" font-family="'Gasoek One'" font-size="${sz}" transform="rotate(${rot} ${cx} ${cy})"`;
+  return `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.55" stop-color="#FFF27A"/><stop offset="1" stop-color="#FFC400"/></linearGradient><filter id="${id}f" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="${f1(sz * 0.11)}"/></filter></defs>` +
+    `<text ${t} fill="#FFE600" stroke="#FFE600" stroke-width="${f1(sz * 0.34)}" stroke-linejoin="round" filter="url(#${id}f)" opacity="0.95">?</text>` +
+    `<text ${t} fill="url(#${id})" stroke="${CAPA.ink}" stroke-width="${f1(sz * 0.1)}" stroke-linejoin="round" paint-order="stroke fill">?</text>`;
+}
+// O contorno do crânio na arte, em pixels da arte (traçado à mão sobre uma grade), e uma curva suave por ele.
+const CRANIO_PTS = [[320, 75], [380, 82], [430, 100], [470, 125], [505, 165], [530, 200], [542, 240], [550, 280], [560, 300], [575, 320], [588, 345], [585, 365], [566, 378], [562, 400], [565, 465], [572, 492], [584, 520], [585, 550], [572, 574], [530, 583], [450, 588], [350, 588], [285, 582], [240, 576], [200, 567], [160, 550], [130, 520], [105, 480], [85, 430], [75, 380], [72, 330], [80, 290], [100, 250], [135, 200], [170, 160], [210, 125], [250, 97], [290, 80]].map(([x, y]) => [x + 740, y + 940]);
+const K = Number(new URLSearchParams(location.search).get('k') || 1.5), X0 = 340;   // zoom e o x da arte na borda esquerda
+function miniH() {
+  let s = `<image href="miniatura-d-arte.jpg" x="${-X0 * K}" y="0" width="${1672 * K}" height="${941 * K}"/>`;
+  s += seta(1290, 220, 1500, 480, 1405, 745, { w: 36, ponta: 100 }) + interrogacaoBrilho(1430, 905, 180, 10);
+  return s + moldura() + seloCanal(46, 40);
+}
+window.SIZE = [1280, 720];
+const arte = new Image(); arte.src = 'miniatura-d-arte.jpg';
+window.ready = Promise.all([document.fonts.load("100px 'Gasoek One'"), arte.decode()]).then(() => { document.getElementById('art').innerHTML = miniH(); return document.fonts.ready; });
+</script>
+</body>
+</html>
