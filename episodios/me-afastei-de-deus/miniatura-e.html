@@ -10,18 +10,24 @@ svg { position: absolute; inset: 0; -webkit-font-smoothing: antialiased; }
 </style>
 </head>
 <body>
-<!-- Arte da miniatura D (GPT) com a comida dos porcos escondida: desfoque e interrogação, sem seta (a seta cruzava a mão) (mistério visual,
+<!-- Arte da miniatura D (GPT) com a comida dos porcos escondida: desfoque, interrogação e a seta vermelha grossa (mistério visual,
      aula 01 do curso). Pareia com o título "O FILHO PRÓDIGO VOLTOU POR CAUSA DISSO". -->
 <svg id="art" viewBox="0 0 1920 1080" width="1280" height="720" preserveAspectRatio="xMidYMid slice">
   <defs>
     <filter id="borra" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="30"/></filter>
     <filter id="pena"><feGaussianBlur stdDeviation="14"/></filter>
     <mask id="cocho" maskUnits="userSpaceOnUse" x="0" y="0" width="1920" height="1080"><path d="M 360 1120 L 400 900 Q 900 862 1420 846 L 1500 790 L 1960 775 L 1960 1120 Z" fill="#fff" filter="url(#pena)"/></mask>
+    <marker id="ponta" viewBox="0 0 10 10" refX="3" refY="5" markerWidth="2.5" markerHeight="2.5" orient="auto"><path d="M 0 0 L 10 5 L 0 10 Z" fill="#FF1E1E" stroke="#111" stroke-width="0.9" stroke-linejoin="round"/></marker>
+    <marker id="pontaSombra" viewBox="0 0 10 10" refX="3" refY="5" markerWidth="2.7" markerHeight="2.7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 Z" fill="#111"/></marker>
   </defs>
   <image href="miniatura-d-arte.jpg" x="0" y="0" width="1920" height="1080.6" preserveAspectRatio="none"/>
   <g mask="url(#cocho)">
     <rect x="0" y="700" width="1920" height="380" fill="#6b4426"/>
     <image href="miniatura-d-arte.jpg" x="-120" y="-70" width="2160" height="1216" preserveAspectRatio="none" filter="url(#borra)"/>
+  </g>
+  <g style="filter: drop-shadow(0 10px 12px rgba(0,0,0,0.55))">
+    <path d="M 1235 150 Q 1270 520 1450 755" fill="none" stroke="#111" stroke-width="84" stroke-linecap="round"/>
+    <path d="M 1235 150 Q 1270 520 1450 755" fill="none" stroke="#FF1E1E" stroke-width="60" stroke-linecap="round" marker-end="url(#ponta)"/>
   </g>
   <text x="1080" y="1072" font-family="Gasoek One" font-size="300" text-anchor="middle" fill="#FFD21E" stroke="#111" stroke-width="24" paint-order="stroke" style="filter: drop-shadow(0 10px 14px rgba(0,0,0,0.6))">?</text>
 </svg>
