@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Capa do curto 1: Por que Pilatos lavou as mãos?</title>
+<style>
+html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #111; }
+svg { position: absolute; inset: 0; }
+/* Capa do curto 1 no TikTok e no Instagram (node capa.cjs pilatos-lavou-as-maos curto-1-capa), com o boneco do vídeo.
+   Diferente das miniaturas do longo (Pilatos na bacia na luz dourada; Pilatos e Jesus na janela azul) e da capa do longo
+   no TikTok e no Instagram (a bacia com o monte ao fundo): aqui é o depois, Pilatos olhando as próprias mãos molhadas,
+   com medo, numa luz vermelha e escura, e a multidão gritando lá embaixo, em silhueta ("a água não lavou nada", fim do
+   curto; Mateus 27:24). Sem texto; o rosto e as mãos no miolo 3:4 (y 240 a 1680). */
+</style>
+</head>
+<body>
+<svg id="art" viewBox="0 0 1080 1920" width="1080" height="1920"></svg>
+<script src="data.js"></script>
+<script src="../../lib.js"></script>
+<script src="../../boneco-lib.js"></script>
+<script src="../../capa-lib.js"></script>
+<script src="scenes.js"></script>
+<script>
+function capaCurto1() {
+  const t = 2.1;
+  let s = `<defs><linearGradient id="c1F" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1A0709"/><stop offset="0.55" stop-color="#4A1014"/><stop offset="1" stop-color="#140608"/></linearGradient></defs><rect x="-200" y="-200" width="1480" height="2320" fill="url(#c1F)"/>`;
+  s += capaLuz(540, 760, 900, '#E0352B', 0.75);
+  // a multidão lá embaixo, em silhueta, de braços erguidos
+  s += multidao(t, { x0: -60, x1: 1140, y0: 1700, y1: 1930, fileiras: 2, n: 7, s0: 0.9, s1: 1.2, c: POVO, seed: 7, bracos: 0.95, sil: '#0E0405', silFileiras: 2 });
+  // Pilatos olhando as próprias mãos molhadas, erguidas na frente do rosto
+  const face = { look: [0.0, 0.55], wide: 0.95, blink: 0, curve: -0.7, mw: 22, brow: [[-0.9, 0.7], [-0.9, 0.7]] };
+  const P = { x: 540, y: 2050, s: 2.7 };
+  const mL = [-46, -262], mR = [52, -258];
+  const L = fig({ ...P, c: PILATOS, t, face, tilt: 4, armL: { to: mL, hand: 'open' }, armR: { to: mR, hand: 'open' } });
+  s += L.sombra + L.tras + L.pes + L.corpo + L.ombros + L.cabeca + L.bracoL + L.bracoR;
+  const q = (p) => [P.x + p[0] * P.s, P.y + p[1] * P.s];
+  const a = q(mL), b = q(mR);
+  s += gotas(t, a[0], a[1] + 22 * P.s, 4, P.s, 0.1, true, 1) + gotas(t, b[0], b[1] + 22 * P.s, 4, P.s, 0.55, true, 1);
+  return s + `<defs><radialGradient id="c1V" cx="50%" cy="48%" r="72%"><stop offset="0.5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.65"/></radialGradient></defs><rect x="0" y="0" width="1080" height="1920" fill="url(#c1V)"/>`;
+}
+window.ready = Promise.resolve().then(() => { document.getElementById('art').innerHTML = DEFS + BONECO_DEFS + PL_DEFS + capaCurto1(); });
+</script>
+</body>
+</html>

@@ -10,7 +10,8 @@ Longo de ~8:52 no molde do viral das 7 frases na cruz (mesma estrutura, abertura
 
 | Quando | Vídeo | Capa |
 |---|---|---|
-| a definir com o Giovanni | `youtube/longo.mp4` | `youtube/miniatura-a.jpg` (b no Testar e comparar) |
+| 2026-12-08 16:00 | `youtube/longo.mp4` | `youtube/miniatura-a.jpg` (b no Testar e comparar) |
+| 2026-12-09 18:00 | `youtube/curto-01.mp4` (Shorts, 53 s) | quadro de ~1 s (o monte com as cruzes e o texto do gancho), escolhido no app |
 
 ### Vídeo longo: `youtube/longo.mp4`
 
@@ -66,6 +67,39 @@ por que pilatos lavou as mãos, pilatos lavou as mãos, pôncio pilatos, julgame
 Qual das 7 tentativas de Pilatos mais te surpreendeu? Comenta aqui embaixo 👇 Se quiser ler os quatro evangelhos com um plano diário simples, baixe o PregaAI: pregaai.com/?utm_source=youtube&utm_medium=comentario (no iPhone: app.pregaai.com)
 ```
 
+### Shorts
+
+#### Curto 1: `youtube/curto-01.mp4`
+
+Recorte do longo (layout foco, 53 s com a tela final), com as frases aprovadas pelo Giovanni em 2026-12-07: abre com o gancho do longo e termina em "é esse sangue que limpa". Texto na tela no 1º quadro: "POR QUE ELE LAVOU AS MÃOS?".
+
+**Título**
+> POR QUE PILATOS LAVOU AS MÃOS?
+
+**Descrição**
+```
+Por que Pilatos lavou as mãos?
+
+Histórias bíblicas em menos de 1 minuto: Pilatos viu que não estava conseguindo nada e que estava começando um tumulto. Mandou trazer água, lavou as mãos diante da multidão e disse: "Estou inocente do sangue deste homem; a responsabilidade é de vocês." Marcos conta o motivo sem rodeio: ele quis agradar a multidão. Soltou Barrabás, mandou açoitar Jesus e o entregou para ser crucificado.
+
+A água não lavou nada. E o sangue que ele não quis nas mãos é justamente o que a Bíblia diz que limpa: "O sangue de Jesus, seu Filho, nos purifica de todo pecado."
+
+📖 Base bíblica: Mateus 27:24-26; Marcos 15:15; 1 João 1:7 (NVI)
+
+Se a decisão era dele, por que você acha que Pilatos nunca disse não? 👇
+
+#históriasbíblicas #shorts #fé #bíblia #pilatos
+
+Google Play e o logotipo do Google Play são marcas da Google LLC.
+```
+
+**Capa:** escolha no app o quadro de ~1 s (o monte com as cruzes e "POR QUE ELE LAVOU AS MÃOS?"). **Vídeo relacionado:** o longo "POR QUE PILATOS LAVOU AS MÃOS? AS 7 TENTATIVAS" (no ar desde 08/12). **Configurações:** "Conteúdo para crianças": Não; "Conteúdo alterado ou sintético": Sim.
+
+**Comentário fixado**
+```
+📱 Quer ler os quatro evangelhos, um pouco por dia? O PregaAI monta um plano de leitura sob medida pra você. Na Google Play: procure PregaAI. No iPhone: app.pregaai.com
+```
+
 ## TikTok
 
 **Quando postar**
@@ -73,6 +107,7 @@ Qual das 7 tentativas de Pilatos mais te surpreendeu? Comenta aqui embaixo 👇 
 | Quando | Vídeo | Capa |
 |---|---|---|
 | a definir com o Giovanni (sozinho no dia) | `tiktok/longo.mp4` | `tiktok/longo-capa.jpg` |
+| um dia depois do longo no TikTok, 18:00 (sugestão; nunca no mesmo dia do longo) | `tiktok/curto-01.mp4` | `tiktok/curto-01-capa.jpg` |
 
 ### Longo: `tiktok/longo.mp4`
 
@@ -103,6 +138,30 @@ Google Play e o logotipo do Google Play são marcas da Google LLC.
 
 **Configurações:** divulgação de conteúdo comercial ligada (a legenda e a fala citam o app); rótulo de conteúdo gerado por IA ligado; comentários, dueto e costura ligados; sem música do app.
 
+### Curto 1: `tiktok/curto-01.mp4`
+
+**Legenda**
+```
+POR QUE PILATOS LAVOU AS MÃOS? Ele disse: "Estou inocente do sangue deste homem."
+
+Pilatos quis agradar a multidão (Marcos 15:15). Soltou Barrabás, mandou açoitar Jesus e o entregou para ser crucificado. A água não lavou nada.
+
+📖 Base bíblica: Mateus 27:24-26; Marcos 15:15; 1 João 1:7
+
+Se a decisão era dele, por que você acha que Pilatos nunca disse não? 👇
+
+#históriasbíblicas #pilatos #jesus #fé #bíblia
+
+Na Google Play: procure PregaAI | No iPhone: app.pregaai.com
+Google Play e o logotipo do Google Play são marcas da Google LLC.
+```
+
+**Capa:** `tiktok/curto-01-capa.jpg` (Pilatos olhando as próprias mãos molhadas, com medo, na luz vermelha, e a multidão em silhueta; sem texto). **Resposta do perfil ao primeiro comentário:**
+```
+📱 Quer ler os quatro evangelhos, um pouco por dia? Na Google Play: procure PregaAI. No iPhone: app.pregaai.com (link na bio).
+```
+**Configurações:** divulgação de conteúdo comercial ligada (a legenda e a tela final citam o app); rótulo de conteúdo gerado por IA ligado; comentários, dueto e costura ligados; sem música do app.
+
 ## Instagram
 
 A regra é o Instagram não receber o longo (Reel com mais de 3 min não é recomendado a quem não segue). Se você postar assim mesmo, como fez com a Jezabel e o "Me afastei de Deus", use o vídeo do TikTok (a fala diz "link na bio") e a capa em pé, nunca a miniatura 16:9.
@@ -113,6 +172,31 @@ A regra é o Instagram não receber o longo (Reel com mais de 3 min não é reco
 
 **Capa:** `instagram/longo-capa.jpg` (Pilatos com as mãos pingando sobre a bacia e o monte com as cruzes ao fundo, sem texto; o rosto fica no miolo 3:4 da grade).
 
+**Quando postar**
+
+| Quando | Vídeo | Capa |
+|---|---|---|
+| 2026-12-09 19:00 | `instagram/curto-01.mp4` | `instagram/curto-01-capa.jpg` |
+
+### Curto 1: `instagram/curto-01.mp4`
+
+**Legenda**
+```
+POR QUE PILATOS LAVOU AS MÃOS?
+
+Ele mandou trazer água, lavou as mãos diante da multidão e disse: "Estou inocente do sangue deste homem." Mas quis agradar a multidão e entregou Jesus para ser crucificado. A água não lavou nada.
+
+📖 Mateus 27:24-26; Marcos 15:15; 1 João 1:7
+
+Se a decisão era dele, por que você acha que Pilatos nunca disse não? 👇
+
+#históriasbíblicas #fé #bíblia #pilatos
+
+Google Play e o logotipo do Google Play são marcas da Google LLC.
+```
+
+**Capa:** `instagram/curto-01-capa.jpg` (a mesma do TikTok). **Configurações:** "Informação de IA" ligado (obrigatório: a narração tem voz realista); "Compartilhar no feed" ligado. Link da bio: `pregaai.com/?utm_source=instagram&utm_medium=bio`.
+
 ## Conferência na NVI
 
 | Texto | NVI | Situação |
@@ -122,3 +206,7 @@ A regra é o Instagram não receber o longo (Reel com mais de 3 min não é reco
 | As sete tentativas (devolver o caso, Herodes, Barrabás, açoitar e soltar, "levem vocês", César, a água) | João 18:31; Lucas 23:6-12; Mateus 27:15-23; Lucas 23:16, 22 e João 19:1-5; João 19:6; João 19:12-15; Mateus 27:24 | a contagem em sete é a leitura do vídeo, não do texto |
 | "em nenhuma delas ele disse não" | Marcos 15:15 (quis agradar a multidão) | leitura do vídeo, coerente com o texto |
 | "Que é a verdade?" (miniatura B) | João 18:38 | confere |
+| "Estou inocente do sangue deste homem; a responsabilidade é de vocês" (curto) | Mateus 27:24 | confere |
+| "Soltou Barrabás, mandou açoitar Jesus e o entregou para ser crucificado" (curto) | Mateus 27:26; Marcos 15:15 | confere |
+| "Pilatos quis agradar a multidão" (curto) | Marcos 15:15 | confere |
+| "O sangue de Jesus, seu Filho, nos purifica de todo pecado" (curto) | 1 João 1:7 | confere (a primeira metade do versículo, "se andamos na luz", fica fora, como no roteiro) |

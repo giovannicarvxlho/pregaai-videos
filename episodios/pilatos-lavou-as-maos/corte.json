@@ -1,0 +1,69 @@
+{
+ "fonte": "pilatos-lavou-as-maos",
+ "saidas": [
+  {
+   "nome": "pilatos-lavou-as-maos-curto-1-ig",
+   "layout": "foco",
+   "cta": false,
+   "cartao": 5,
+   "refs": [
+    "Mateus 27",
+    "Marcos 15",
+    "1 João 1:7"
+   ],
+   "folga": 0.2,
+   "inicio": 0,
+   "cartao_inicio": 526.6,
+   "gancho": "POR QUE ELE LAVOU AS *MÃOS*?",
+   "frases": [
+    0,
+    89,
+    90,
+    91,
+    96,
+    97,
+    111,
+    113,
+    114,
+    115
+   ],
+   "foco": {
+    "padrao": {
+     "cx": 960
+    },
+    "cena": {
+     "124": {
+      "cx": 1080
+     },
+     "135": {
+      "cx": 520
+     },
+     "136": {
+      "cx": 700,
+      "ate": {
+       "cx": 1617
+      }
+     },
+     "162": {
+      "cx": 420,
+      "ate": {
+       "cx": 1500
+      }
+     }
+    },
+    "frase": {
+     "0": {
+      "cx": 1240,
+      "cy": 728,
+      "z": 1.53,
+      "ate": {
+       "cx": 560,
+       "cy": 728,
+       "z": 1.53
+      }
+     }
+    }
+   }
+  }
+ ]
+}
