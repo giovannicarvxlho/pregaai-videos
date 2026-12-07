@@ -1,6 +1,6 @@
 # Por que Pilatos lavou as mãos? As 7 tentativas (longo)
 
-**Status: aguardando validação do Giovanni.** Versão 2 (2026-12-07). Substitui a versão 1 (curto de 59 s) a pedido do Giovanni: "esse vídeo será um vídeo do mesmo tamanho do viral. Quero seguir a mesma estrutura do vídeo viral". Longo 16:9 no molde de `sete-frases-na-cruz` (Fórmula v6, M1 a M10). 7102 caracteres: ~8:36 de fala a 1,0 (826 por minuto, a taxa do viral) e ~8:55 com o cartão final. O viral tem 8:38. ~3.600 créditos da ElevenLabs no v4 Turbo.
+**Status: aprovado pelo Giovanni em 2026-12-07** ("Faça o vídeo completo por favor"; a pausa do app no meio a pedido dele: "coloque aquele CTA rápido que fizemos nos últimos vídeos no meio do vídeo"). Versão 2 (2026-12-07). Substitui a versão 1 (curto de 59 s) a pedido do Giovanni: "esse vídeo será um vídeo do mesmo tamanho do viral. Quero seguir a mesma estrutura do vídeo viral". Longo 16:9 no molde de `sete-frases-na-cruz` (Fórmula v6, M1 a M10). 7102 caracteres: ~8:36 de fala a 1,0 (826 por minuto, a taxa do viral) e ~8:55 com o cartão final. O viral tem 8:38. ~3.600 créditos da ElevenLabs no v4 Turbo.
 
 ## Aposta
 - **Gancho:** "Por que o homem que mandou crucificar Jesus lavou as mãos? Ele disse: 'Estou inocente do sangue deste homem.' Naquele mesmo dia, perto do meio-dia, o sol deixou de brilhar. E um soldado romano perfurou o lado de Jesus com uma lança." (tipo: pergunta-paradoxo de "por que", seguida da escada de acontecimentos do viral; gancho do Giovanni)
@@ -24,7 +24,7 @@
 6. Detalhe de estudo a cada 20 a 40 s: a água só em Mateus, os líderes fora do palácio, Herodes e Pilatos amigos, o recado só em Mateus, o gesto da lei de Moisés, a placa em três línguas.
 7. Cena com diálogo: Barrabás, "Eis o homem", "De onde você vem?".
 8. Frases de virada: "Queriam a morte." · "Não tinha." · "Agora, quem estava em julgamento era o próprio Pilatos." · "Era pra soltar a si mesmo." · "E em nenhuma delas ele disse não." · "A água não lavou nada."
-9. Pedido só no fim, numa frase (o envio e o app juntos). Sem pedido no meio, sem recapitular e sem "se inscreve".
+9. ~~Pedido só no fim, numa frase. Sem pedido no meio~~ Pausa rápida do app no meio, depois da 3ª tentativa (pedido do Giovanni em 2026-12-07, no molde da tempestade e do "Me afastei de Deus"); no fim, o envio e o app numa frase. Sem recapitular e sem "se inscreve".
 10. Termina pagando o gancho e numa frase para quem carrega culpa.
 
 ## Para ler
@@ -40,6 +40,8 @@
 **2ª tentativa: outro juiz.** Mas os acusadores insistiram: "Ele está subvertendo o povo em toda a Judeia. Começou na Galileia e chegou até aqui." Galileia. Pilatos ouviu essa palavra e viu uma saída. A Galileia era de Herodes. E Herodes estava em Jerusalém naqueles dias. Essa foi a segunda tentativa: mandar Jesus pra outro juiz. Herodes ficou muito alegre. Fazia tempo que queria ver Jesus, e esperava ver algum milagre. Fez pergunta atrás de pergunta. Jesus não respondeu nenhuma. Então Herodes e os soldados zombaram dele, vestiram Jesus com um manto esplêndido e mandaram de volta pra Pilatos. E Lucas guarda um detalhe estranho: Herodes e Pilatos eram inimigos. Naquele dia, viraram amigos. O caso voltou pras mãos de Pilatos.
 
 **3ª tentativa: Barrabás.** A terceira tentativa foi um costume da festa: o governador soltava um preso que a multidão escolhesse. Pilatos pôs dois nomes na frente do povo. Jesus. E Barrabás, um preso muito conhecido. Ele sabia que tinham entregado Jesus por inveja. E foi aí, sentado no tribunal, que ele recebeu um recado da própria mulher: "Não se envolva com este inocente, porque hoje, em sonho, sofri muito por causa dele." Só Mateus conta esse recado. Guarda essa palavra: inocente. Enquanto isso, os chefes dos sacerdotes convenciam a multidão. "Qual dos dois vocês querem que eu solte?" "Barrabás!" "Que farei então com Jesus?" "Crucifica-o!" "Por quê? Que crime ele cometeu?" E eles gritavam ainda mais alto.
+
+**Pausa rápida (nova, 2026-12-07, pedido do Giovanni).** **Mas antes, uma pausa rápida. Se você quer ler a Bíblia todo dia e não sabe por onde começar, o aplicativo Prega aí monta um plano de leitura sob medida pra você. O link tá na descrição. Agora faltam quatro tentativas. E a última é a da água.** (No TikTok: "O link tá na bio.")
 
 **4ª tentativa: castigar e soltar.** A quarta tentativa é a mais dura de ouvir. Pilatos disse: "Eu o castigarei e depois o soltarei." E mandou açoitar Jesus. Os soldados teceram uma coroa de espinhos e puseram na cabeça dele. Vestiram uma capa de púrpura. Chegavam perto e diziam: "Salve, rei dos judeus!" E batiam no rosto dele. Depois, Pilatos levou Jesus pra fora, de coroa e capa. "Vejam, eu o estou trazendo a vocês, para que saibam que não acho nele motivo algum de acusação." E disse: "Eis o homem!" O plano era castigar e soltar. Não deu certo. Os chefes dos sacerdotes e os guardas gritaram: "Crucifica-o! Crucifica-o!"
 

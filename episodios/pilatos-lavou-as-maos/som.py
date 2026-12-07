@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Som do gancho de "Por que Pilatos lavou as mãos?" (molde: herodes-dois-anos/som.py): música, efeitos e mixagem em
+# Som do longo "Por que Pilatos lavou as mãos?" (o gancho aprovado e as sete tentativas) (molde: herodes-dois-anos/som.py): música, efeitos e mixagem em
 # cima do vídeo já renderizado (o vídeo não é recodificado).
 #
 #   node episodios/pilatos-lavou-as-maos/tempos_som.cjs     (efeitos das cenas -> som.json)
@@ -197,6 +197,7 @@ def celular(x, quanto=1.0):
 # ------------------------------------------------------------------ música
 cues = T['SOM']
 TP, TF, TS, TM = vt(T['T_PERF']), vt(T['T_FIM']), vt(T['T_SETE']), vt(T['T_MEIO'])
+L = [vt(x) for x in T['LIMITES']]               # início de cada bloco de cenas (montar.cjs)
 JD, JZ, MA = 'jesus-dormiu-na-tempestade/sons/', 'jezabel-historia/sons/', 'me-afastei-de-deus/sons/'
 # (início, fim, peça, ponto da peça que cai no início, entrada, saída, nível): o nível é em LU em relação à voz
 # enquanto ela fala; ('pico', dB) acerta o pico do trecho em relação ao pico da voz (trecho sem fala).
@@ -206,7 +207,60 @@ MUSICA_ = [
     (TP - 0.05, TS + 0.4, JD + 'gancho', 41.6 - (fim(9) + 0.1) + TP - 0.05, 0.35, 0.6, -14),   # o pulso de pizzicato nasce no golpe e segue sem parar pelos rolos
     (TS - 0.2, fim(9) + 0.25, JD + 'gancho', 41.6 - (fim(9) + 0.1) + TS - 0.2, 0.6, 0.3, -11.5),      # o mesmo, mais alto, nas sete marcas; acaba sem resolver
     (seg(10) - 0.4, TF + 0.05, JD + 'grito', 17.0, 0.7, 0.5, -15.5),  # violoncelo grave e lento: "não lavou nada"
-    (TF - 0.72, DUR, JZ + 'carmelo', 82.22 - 0.72, 0.5, 1.4, ('pico', -10)),  # a batida grave e escura depois de "nada"
+    (TF - 0.72, L[1] + 4.0, JZ + 'carmelo', 82.22 - 0.72, 0.5, 1.4, ('pico', -10)),  # a batida grave e escura depois de "nada"
+    # ---- o resto do vídeo: um trecho por clima, e um golpe de orquestra no cartão de cada tentativa (o 'capitulo' das
+    # peças, que abre com o golpe), alinhado com a marca que bate (início do cartão + 0,3 s)
+    # 2. quem era Pilatos: cordas frias e tensas; depois cordas graves escuras ("só ele podia mandar alguém pra cruz")
+    (L[1] - 0.2, L[1] + 16.6, MA + 'irmao', 3.9, 1.2, 0.8, -15),
+    (L[1] + 16.2, L[2] + 0.1, MA + 'irmao', 29.6, 0.8, 0.8, -15),
+    # 3. a manhã: estrada vazia e melancólica; o chão que eles não pisam, sombrio
+    (L[2] - 0.3, L[2] + 14.2, MA + 'longe', 3.9, 0.8, 0.8, -15.5),
+    (L[2] + 13.9, L[3] + 0.3, JZ + 'carmelo', 29.1, 0.8, 0.3, -15),
+    # 4. 1ª tentativa: o golpe, o pizzicato nervoso e o duduk do diálogo a sós
+    (L[3] + 0.25, L[4] + 0.1, MA + 'conserto', 0.0, 0.01, 0.6, -14),
+    # 5. 2ª tentativa: a trama (pizzicato e oud zombeteiro) até Herodes; o golpe no cartão; ironia fria nos "amigos"
+    (L[4] - 0.2, seg(40) - 0.2, JZ + 'vinha', 30.7, 0.8, 0.8, -15),
+    (at(36) + 0.25, at(36) + 3.0, JD + 'praia', 0.0, 0.01, 0.8, -12),
+    (seg(40) - 0.5, L[5] + 0.1, JZ + 'vinha', 80.3, 0.8, 0.5, -14.5),
+    # 6. 3ª tentativa: o golpe; o pulso e o crescendo místico do sonho; os tambores da multidão até o clímax no grito
+    (L[5] + 0.25, L[5] + 3.4, JD + 'grito', 0.0, 0.01, 0.6, -12),
+    (L[5] + 3.2, seg(50) - 0.2, JZ + 'jeu', 14.2, 0.8, 0.8, -15),
+    (seg(50) - 0.4, L[6] + 0.05, JZ + 'carmelo', 19.4 - (seg(56) - seg(50) + 0.4), 0.6, 0.12, -11),
+    # 7. a pausa do app: harpa calma; a tensão volta em "faltam quatro tentativas"
+    (L[6] + 0.1, L[7] + 0.4, JD + 'pausa', 12.7 - (at(60) - L[6] - 0.1), 0.3, 0.6, -15),
+    # 8. 4ª tentativa: o golpe e o fôlego preso; o violoncelo pesado do açoite e da coroa; o acorde suspenso em "Eis o
+    #    homem!"; o grande crescendo que termina num golpe depois de "Crucifica-o!"
+    (L[7] + 0.25, L[7] + 12.8, MA + 'vergonha', 0.0, 0.01, 0.8, -14.5),
+    (L[7] + 12.4, seg(68) - 0.2, MA + 'irmao', 45.4, 0.8, 0.8, -15),
+    (seg(68) - 0.4, seg(70) + 0.4, JZ + 'carmelo', 29.1, 0.6, 0.8, -15),   # (o 'aberto' do irmao saiu mudo na geração)
+    (fim(70) + 0.25 - 7.3, L[8] + 0.2, JD + 'repreensao', 7.2, 1.0, 0.4, -11.5),
+    # 9. 5ª tentativa: o golpe e o bordão sombrio; o coração do medo; o silêncio de Jesus (cordas serenas); a batida
+    #    escura em "Não tinha."
+    (L[8] + 0.25, seg(73) + 0.5, JD + 'tempestade', 0.0, 0.01, 0.8, -14),
+    (seg(73) + 0.2, seg(75) - 0.1, JZ + 'carmelo', 38.6, 0.6, 0.8, -14),
+    (seg(75) - 0.3, fim(80) + 0.15 - 6.0, JD + 'tempestade', 34.8, 0.8, 0.8, -15.5),
+    (fim(80) + 0.15 - 6.4, L[9] + 0.6, JZ + 'carmelo', 81.1, 0.6, 0.5, -13),
+    # 10. 6ª tentativa: o golpe; a tensão que cresce; o tema escuro e régio em "quem estava em julgamento era o próprio
+    #     Pilatos"; os tambores que param de uma vez depois de "Não temos rei, senão César."
+    (L[9] + 0.25, L[9] + 4.1, MA + 'longe', 0.0, 0.01, 0.6, -12.5),
+    (L[9] + 3.9, fim(86) - 8.0, JZ + 'ato1', 29.8 - (seg(84) - 0.15 - L[9] - 3.9), 0.8, 1.2, -14),
+    (fim(86) + 0.3 - 10.6, fim(86) + 0.3, JZ + 'fecho', 22.3, 1.0, 0.05, -12.5),
+    # 11. 7ª tentativa: o golpe solene; as cordas graves; o bordão e o duduk do gancho quando ele lava as mãos; o
+    #     pizzicato do gancho nas lembranças; o lamento do violoncelo; silêncio em "Sete tentativas"; um golpe depois de "não"
+    (L[10] + 0.25, seg(90) - 0.2, MA + 'salvacao', 0.0, 0.01, 0.8, -14),
+    (seg(90) - 0.4, seg(92) - 0.2, JZ + 'ato1', 4.8, 0.8, 0.8, -13.5),
+    (seg(92) - 0.4, seg(96) - 0.2, JD + 'gancho', 7.9, 0.6, 0.8, -15),
+    (seg(96) - 0.4, fim(97) + 0.6, JZ + 'vinha', 70.4, 0.8, 1.0, -14),
+    (fim(99) + 0.12, seg(100) + 0.7, JD + 'praia', 0.0, 0.01, 1.0, ('pico', -12)),
+    # 12. a placa: o pulso e a revelação mística ("virou a placa da cruz"); as trevas e a lança: julgamento grave
+    (seg(100) - 0.2, seg(106) - 0.3, JZ + 'jeu', 14.2, 1.4, 0.8, -15),
+    (seg(106) - 0.5, L[12] + 0.4, JZ + 'vinha', 90.9, 0.8, 0.6, -13.5),
+    # 13. o fim: cordas reverentes e o violoncelo frágil ("a água não lavou nada"); o acorde maior que cresce no versículo;
+    #     mais baixo debaixo do pedido; a harpa da tela final
+    (L[12] + 0.1, seg(114) - 0.2, MA + 'salvacao', 29.3 - (seg(114) - 0.2 - L[12] - 0.1), 0.8, 0.8, -15),
+    (seg(114) - 0.4, seg(116) - 0.2, MA + 'salvacao', 29.3 - 0.2, 0.4, 0.8, -12.5),
+    (seg(116) - 0.4, AUDIO_END + 0.6, MA + 'salvacao', 29.3 + (seg(116) - 0.4 - seg(114) + 0.2), 0.8, 0.8, -17),
+    (AUDIO_END + 0.2, DUR, MA + 'festa', 49.1, 0.6, 1.2, ('pico', -8)),
 ]
 if os.path.exists(os.path.join(SONS, 'trilha.mp3')): MUSICA_ = [(0.0, DUR, 'trilha', 0.0, 0.03, 1.5, -13)]
 else: print('  ! sem sons/trilha.mp3 (musica.py): trilha montada com peças de outros episódios')

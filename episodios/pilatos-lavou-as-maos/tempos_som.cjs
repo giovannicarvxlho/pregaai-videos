@@ -11,7 +11,7 @@ const RAIZ = path.join(__dirname, '..', '..');
   page.on('pageerror', (e) => console.error('ERRO:', e.message));
   await page.goto(url(path.join(RAIZ, 'index.html'), '?ep=' + 'pilatos-lavou-as-maos'));
   await page.evaluate(() => window.ready);
-  const d = await page.evaluate(() => ({ SOM: SOM(), SEGS: SEGS.map((s) => [s[0], s[1]]), AUDIO_END, DURATION, SPEED: typeof SPEED === 'undefined' ? 1 : SPEED, T_PERF: T_PERF(), T_MEIO: T_MEIO(), T_SETE: T_SETE(), T_FIM: T_FIM() }));
+  const d = await page.evaluate(() => ({ SOM: SOM(), SEGS: SEGS.map((s) => [s[0], s[1]]), AUDIO_END, DURATION, SPEED: typeof SPEED === 'undefined' ? 1 : SPEED, T_PERF: T_PERF(), T_MEIO: T_MEIO(), T_SETE: T_SETE(), T_FIM: T_FIM(), LIMITES }));
   await browser.close();
   d.SOM.sort((a, b) => a[0] - b[0]);
   fs.writeFileSync(path.join(__dirname, 'som.json'), JSON.stringify(d));

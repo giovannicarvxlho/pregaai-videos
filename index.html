@@ -170,6 +170,9 @@ html.recorte, .recorte body, .recorte #root { width: 1080px; height: 1920px; bac
 .foco .cap, .anton .cap { font: 400 84px/1.08 Anton; letter-spacing: 0.01em; text-transform: uppercase; color: #FFFFFF; width: 860px;
   -webkit-text-stroke: 12px #000; paint-order: stroke fill; text-shadow: 0 5px 0 #000, 0 8px 16px rgba(0, 0, 0, 0.6); }
 .foco .cap .now, .anton .cap .now { color: #6FB1FC; }
+/* desde 2026-12-07 (Giovanni, no longo de Pilatos: "faça questão de colocar isso no contexto para que eu não tenha que pedir
+   isso novamente"): o longo 16:9 também usa a legenda em Anton, no mesmo desenho, na faixa de baixo */
+html.wide.anton:not(.foco) .cap { top: 868px; width: 1500px; font-size: 74px; line-height: 1.08; -webkit-text-stroke: 11px #000; }
 /* texto do gancho no 1º quadro (decisão do Giovanni em 12/11/2026): a frase do gancho escrita na tela do quadro 0
    até ~3 s, no terço de cima, dentro da zona segura; some antes do título fixo entrar */
 .gancho { position: absolute; left: 70px; right: 70px; top: 290px; height: 280px; display: flex; align-items: center; justify-content: center;
@@ -212,8 +215,9 @@ if (WIDE) {
   if (CHEIA) { document.documentElement.classList.add('cheia'); st.setAttribute('width', 1268); st.setAttribute('height', 713.25); }
   if (FOCO) { document.documentElement.classList.add('foco'); st.setAttribute('width', 1080); st.setAttribute('height', 1920); }
 }
-// Curto nativo com a legenda dos curtos (Anton, regra de 01/12/2026): const LEGENDA_ANTON = true no data.js.
-if (!WIDE && typeof LEGENDA_ANTON !== 'undefined' && LEGENDA_ANTON) document.documentElement.classList.add('anton');
+// Legenda em Anton (regra de 01/12/2026 nos curtos; desde 2026-12-07 também no longo 16:9) é o padrão de todo episódio.
+// const LEGENDA_ANTON = false no data.js volta à legenda antiga. Os recortes vertical e cheia (layouts fora de uso) ficam como eram.
+if ((typeof LEGENDA_ANTON === 'undefined' || LEGENDA_ANTON) && !(RECORTE && !FOCO)) document.documentElement.classList.add('anton');
 // Num corte que tirou capítulos, o cartão final cita só as referências que ficaram.
 if (REFS) { const cartao = endCard; endCard = (t, t0, refs, o) => cartao(t, t0, REFS, o); }
 // Tamanho do quadro que sai no vídeo (o render e o preview usam isto).
