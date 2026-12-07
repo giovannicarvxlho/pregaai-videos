@@ -9,7 +9,8 @@
 #   python3 episodios/pilatos-lavou-as-maos/tiktok.py voz
 #       grava out/pl/tk/ (data.js com a legenda nova, scenes.js do vídeo inteiro e narration.mp3 com a frase trocada)
 #   T0=<T0> T1=<T1> bash build.sh ../out/pl/tk                                       -> out/pl/tk-<T0>.mp4
-#   VIDEO_VOZ=out/pl/tk/narration.mp3 python3 episodios/pilatos-lavou-as-maos/som.py --so-audio  (grava o -som.wav; renomeie
+#   (a narração crua é ~12 dB mais baixa que a do render: iguale o volume antes, em out/pl/tk/voz.wav, ou os efeitos sobem)
+#   VIDEO_VOZ=out/pl/tk/voz.wav python3 episodios/pilatos-lavou-as-maos/som.py --so-audio  (grava o -som.wav; renomeie
 #       para out/pilatos-lavou-as-maos-som-tiktok.wav)
 #   python3 episodios/pilatos-lavou-as-maos/tiktok.py video
 #       junta o vídeo do YouTube (out/pilatos-lavou-as-maos-sem-trilha.mp4, o render só com a voz), a janela nova e o som do TikTok
