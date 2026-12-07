@@ -17,7 +17,7 @@ const SEGS = [
   [42.88, 46.88, 'E, no fim, você vai | entender por que aquela | água não lavou nada.', [[42.88, 44.04], [44.08, 45.28], [45.36, 46.88]], [42.88, 43.01, 43.12, 43.72, 43.96, 44.08, 44.48, 44.8, 45.0, 45.36, 45.84, 46.0, 46.48]],
 ];
 const AUDIO_END = 46.88;
-const DURATION = 47.6; // prévia: sem cartão final
+const DURATION = 49.3;
 // Acelera o vídeo inteiro no fim do build (a voz mantém o tom).
 const SPEED = 1;
 
