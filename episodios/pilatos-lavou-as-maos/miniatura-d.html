@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>miniatura-d: Pilatos lavou as mãos</title>
+<style>
+@font-face { font-family: 'Gasoek One'; src: url(../../node_modules/@expo-google-fonts/gasoek-one/400Regular/GasoekOne_400Regular.ttf); }
+html, body { margin: 0; width: 1280px; height: 720px; overflow: hidden; background: #111; }
+svg { position: absolute; inset: 0; }
+/* Miniatura D do longo (ESCALA=2 node capa.cjs pilatos-lavou-as-maos miniatura-d gera 2560x1440); desenho em miniaturas-cd.js. */
+</style>
+</head>
+<body>
+<svg id="art" viewBox="0 0 1920 1080" width="1280" height="720"></svg>
+<script src="data.js"></script>
+<script src="../../lib.js"></script>
+<script src="../../boneco-lib.js"></script>
+<script src="../../capa-lib.js"></script>
+<script src="scenes.js"></script>
+<script src="miniaturas-cd.js"></script>
+<script>
+window.SIZE = [1280, 720];
+window.ready = document.fonts.load("100px 'Gasoek One'").then(() => { document.getElementById('art').innerHTML = DEFS + BONECO_DEFS + PL_DEFS + miniaturaCD(false, true); return document.fonts.ready; });
+</script>
+</body>
+</html>
