@@ -20,56 +20,6 @@ function ganchoTxt(t, txt) {
 }
 
 // ================================================================ 1. GANCHO
-// Mãos de Pilatos lavadas na bacia, diante da multidão (Mateus 27:24). Mãos sem dedos.
-function maos(t, o = {}) {
-  const rub = Math.sin(t * 8) * 22, lift = Math.cos(t * 8) * 7;
-  let s = '';
-  // bacia de bronze, a água por cima
-  s += `<path d="M 470 740 Q 900 1120 1330 740 Z" fill="#C08A3E" stroke="${C.ink}" stroke-width="10" stroke-linejoin="round"/>
-    <path d="M 520 790 Q 900 1050 1280 790" fill="none" stroke="#E0B060" stroke-width="12" opacity="0.6"/>
-    <ellipse cx="900" cy="740" rx="430" ry="72" fill="${C.b400}" stroke="${C.ink}" stroke-width="10"/>
-    <ellipse cx="${f1(900 + Math.sin(t * 5) * 70)}" cy="748" rx="${f1(140 + 30 * Math.sin(t * 7))}" ry="16" fill="#fff" opacity="0.35"/>`;
-  // antebraços: a manga da toga entra pelas bordas de baixo, o pulso aparece, a mão sem dedos em cima da água
-  const hL = [820 + rub, 640 + lift], hR = [985 - rub, 650 - lift];
-  const arm = (x0, y0, h) => {
-    const dx = h[0] - x0, dy = h[1] - y0, L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L, w = [x0 + ux * (L - 120), y0 + uy * (L - 120)];
-    return `<line x1="${x0}" y1="${y0}" x2="${f1(w[0])}" y2="${f1(w[1])}" stroke="${C.ink}" stroke-width="178" stroke-linecap="round"/>
-      <line x1="${x0}" y1="${y0}" x2="${f1(w[0])}" y2="${f1(w[1])}" stroke="${TOGA}" stroke-width="160" stroke-linecap="round"/>
-      <line x1="${f1(w[0] - ux * 40 - uy * 78)}" y1="${f1(w[1] - uy * 40 + ux * 78)}" x2="${f1(w[0] - ux * 40 + uy * 78)}" y2="${f1(w[1] - uy * 40 - ux * 78)}" stroke="${FAIXA}" stroke-width="18"/>
-      <line x1="${f1(w[0])}" y1="${f1(w[1])}" x2="${f1(h[0])}" y2="${f1(h[1])}" stroke="${C.ink}" stroke-width="96" stroke-linecap="round"/>
-      <line x1="${f1(w[0])}" y1="${f1(w[1])}" x2="${f1(h[0])}" y2="${f1(h[1])}" stroke="${PILATOS.skin}" stroke-width="78" stroke-linecap="round"/>`;
-  };
-  const hand = (x, y, r, rot) => `<g transform="translate(${f1(x)} ${f1(y)}) rotate(${rot})"><ellipse rx="${f1(r * 1.25)}" ry="${r}" fill="${PILATOS.skin}" stroke="${C.ink}" stroke-width="9"/>
-    <ellipse cx="${f1(-r * 0.35)}" cy="${f1(-r * 0.4)}" rx="${f1(r * 0.45)}" ry="${f1(r * 0.2)}" fill="#fff" opacity="0.3"/></g>`;
-  s += arm(250, 1250, hL) + arm(1560, 1250, hR);
-  s += hand(hL[0], hL[1], 64, -25) + hand(hR[0], hR[1], 64, 25);
-  // fio de água da jarra caindo nas mãos
-  const wob = Math.sin(t * 14) * 5;
-  s += `<path d="M 742 300 C ${f1(770 + wob)} 420 ${f1(860 - wob)} 520 900 610" fill="none" stroke="${C.b300}" stroke-width="24" stroke-linecap="round" opacity="0.9"/>
-    <path d="M 742 300 C ${f1(770 + wob)} 420 ${f1(860 - wob)} 520 900 610" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity="0.7"/>`;
-  // jarra do servo, no alto à esquerda, inclinada
-  s += `<g transform="translate(620 250) rotate(35)"><path d="M -70 -60 Q -82 40 -40 90 L 40 90 Q 82 40 70 -60 Q 0 -90 -70 -60 Z" fill="#B87548" stroke="${C.ink}" stroke-width="9"/>
-    <path d="M 62 -45 L 132 -24 L 122 6 L 64 -8 Z" fill="#B87548" stroke="${C.ink}" stroke-width="9" stroke-linejoin="round"/>
-    <path d="M -58 10 Q 0 22 58 10" fill="none" stroke="#8D5432" stroke-width="10"/></g>`;
-  // respingos
-  for (let i = 0; i < 10; i++) {
-    const ph = (t * 1.6 + i * 0.31) % 1, a = (i % 2 ? 1 : -1) * (0.4 + (i % 5) * 0.25), d = 40 + 230 * ph;
-    s += `<circle cx="${f1(900 + Math.sin(a) * d)}" cy="${f1(620 - (1 - ph) * 110 * Math.cos(a) + ph * ph * 160)}" r="${f1(12 * (1 - ph))}" fill="${C.b300}" stroke="${C.ink}" stroke-width="3" opacity="${f1((1 - ph) * 100) / 100}"/>`;
-  }
-  return s;
-}
-function scMaos(t) {
-  // pátio do Pretório, quente e desfocado atrás
-  let s = `<rect x="-600" y="-600" width="${W + 1200}" height="${H + 1200}" fill="#E9DCC9"/>`;
-  s += `<circle cx="1500" cy="260" r="700" fill="${C.a300}" opacity="0.35"/>`;
-  for (const x of [180, 1500, 1800]) s += `<rect x="${x}" y="-100" width="150" height="1400" fill="#D9C7AE" stroke="#C9B497" stroke-width="10"/>`;
-  // multidão desfocada ao fundo (Mateus 27:24: "diante da multidão")
-  for (let i = 0; i < 9; i++) s += `<circle cx="${1080 + i * 110}" cy="${560 + (i % 2) * 30}" r="58" fill="#BFA88C" opacity="0.55"/><rect x="${1030 + i * 110}" y="${600 + (i % 2) * 30}" width="100" height="400" rx="50" fill="#BFA88C" opacity="0.55"/>`;
-  s += maos(t);
-  const z = 1.0 + 0.1 * E.inOut(prog(t, 0, 2.3));
-  return { svg: cam(s, 870, 640, z) + ganchoTxt(t, 'POR QUE PILATOS LAVOU AS MÃOS?'), html: '' };
-}
-
 // O monte com as três cruzes em silhueta, a multidão e os soldados ao pé (a imagem do viral).
 // O sol deixa de brilhar (Lucas 23:44-45); depois, já morto, a lança no lado (João 19:33-34).
 function golgota(t, o = {}) {
@@ -110,22 +60,87 @@ function multidao(t, dark) {
   s += person({ x: 820, y: 640, s: 0.56, sil: dark ? '#040404' : '#1A1714', noShadow: true, gear: { helmet: 'rom', armor: true, spear: 'r' }, armR: 22 });
   return s;
 }
-function scMonte(t) {
-  const tb = T_BRILHAR(), sunOp = 1 - 0.85 * E.inOut(prog(t, T_SOL() - 0.2, tb + 0.5));
-  const d = E.inOut(prog(t, T_SOL(), tb + 0.6));
-  let s = bgGloom(t, { seed: 801 }) + `<g opacity="${f1(sunOp * 100) / 100}">${sun(1500, 200, 60, t)}</g>` + golgota(t) + multidao(t, false) + soldadoLanca(t, false);
-  if (d > 0) s += `<g opacity="${f1(d * 100) / 100}">${bgDark(t)}${golgota(t, { dark: true })}${multidao(t, true)}${soldadoLanca(t, true)}</g>`;
-  // câmera: entra devagar; na lança, aproxima rápido da cruz do meio
-  const zIn = E.inOut(prog(t, seg(3) - 0.2, T_PERF() + 0.3));
-  const z = 1.0 + 0.05 * prog(t, seg(1), seg(3)) + 0.85 * zIn;
+// A cena do gancho, em terceira pessoa: o terraço do palácio do governador, Pilatos lavando as mãos em primeiro plano
+// e, ao fundo, depois dos telhados e da muralha, o monte da crucificação (montagem: Mateus 27:24 e João 19:17-18).
+const GX = 1230, GY = 470, GS = 0.52; // onde o monte de golgota() fica no quadro, e a escala
+const gw = (x, y) => [GX + (x - 960) * GS, GY + (y - 560) * GS]; // coordenada do golgota() -> quadro
+function casas(seed, y0, rows) {
+  const R = rng(seed);
+  let s = '';
+  for (let r = 0; r < rows; r++) {
+    const y = y0 + r * 46, h0 = 50 + r * 10;
+    for (let x = -60 + (r % 2) * 40; x < W + 60;) {
+      const w = 70 + R() * 70, h = h0 + R() * 40, c = ['#E7DCCB', '#DCCDB6', '#EFE6D8', '#D2C1A8'][Math.floor(R() * 4)];
+      s += `<rect x="${f1(x)}" y="${f1(y - h)}" width="${f1(w)}" height="${f1(h + 40)}" fill="${c}" stroke="${C.ink}" stroke-width="4"/>
+        <rect x="${f1(x + w * 0.7)}" y="${f1(y - h + 2)}" width="${f1(w * 0.3 - 2)}" height="${f1(h + 38)}" fill="#000" opacity="0.08"/>`;
+      if (R() > 0.45) s += `<rect x="${f1(x + w * 0.22)}" y="${f1(y - h + 16)}" width="12" height="16" rx="3" fill="${C.g700}"/>`;
+      x += w + 6 + R() * 10;
+    }
+  }
+  return s;
+}
+function muralha(y) {
+  let s = `<rect x="-60" y="${y - 70}" width="${W + 120}" height="90" fill="#CDBB9F" stroke="${C.ink}" stroke-width="5"/>`;
+  for (let x = -40; x < W + 40; x += 56) s += `<rect x="${x}" y="${y - 96}" width="32" height="30" fill="#CDBB9F" stroke="${C.ink}" stroke-width="5"/>`;
+  return s;
+}
+function terraco(t) {
+  // piso de pedra e o parapeito do terraço, com uma coluna à esquerda
+  let s = `<rect x="-80" y="830" width="${W + 160}" height="400" fill="#E3D5BF" stroke="${C.ink}" stroke-width="6"/>`;
+  s += `<rect x="-80" y="760" width="${W + 160}" height="74" fill="#EDE3D2" stroke="${C.ink}" stroke-width="6"/><rect x="-80" y="760" width="${W + 160}" height="16" fill="#fff" opacity="0.4"/>`;
+  for (let x = 40; x < W; x += 170) s += `<line x1="${x}" y1="834" x2="${x - 120}" y2="1100" stroke="#CDBDA4" stroke-width="4"/>`;
+  s += `<rect x="40" y="-60" width="150" height="900" fill="#EFE6D8" stroke="${C.ink}" stroke-width="6"/><rect x="150" y="-60" width="40" height="900" fill="#000" opacity="0.08"/>
+    <rect x="20" y="790" width="190" height="50" fill="#E3D5BF" stroke="${C.ink}" stroke-width="6"/>`;
+  return s;
+}
+function pilatosLavando(t, x, y, k) {
+  // Pilatos de frente, as duas mãos juntas sobre a bacia; um servo derrama a água da jarra (mãos sem dedos)
+  const rub = Math.sin(t * 8);
+  const bx = x + 55 * k, by = y - 70 * k;
+  // suporte e bacia atrás das mãos
+  let s = `<rect x="${f1(bx - 9 * k)}" y="${f1(by)}" width="${f1(18 * k)}" height="${f1(70 * k)}" fill="#8C6A3E" stroke="${C.ink}" stroke-width="5"/>
+    <path d="M ${f1(bx - 62 * k)} ${f1(by - 12 * k)} Q ${f1(bx)} ${f1(by + 36 * k)} ${f1(bx + 62 * k)} ${f1(by - 12 * k)} Z" fill="#C08A3E" stroke="${C.ink}" stroke-width="6"/>
+    <ellipse cx="${f1(bx)}" cy="${f1(by - 12 * k)}" rx="${f1(62 * k)}" ry="${f1(11 * k)}" fill="${C.b400}" stroke="${C.ink}" stroke-width="5"/>`;
+  s += person({ ...PILATOS, x, y, s: k, look: 1, t, armL: -32 + 5 * rub, armR: 42 - 5 * rub });
+  s += `<path d="M ${f1(x - 30 * k)} ${f1(y - 166 * k)} L ${f1(x + 42 * k)} ${f1(y - 40 * k)}" stroke="${FAIXA}" stroke-width="${f1(13 * k)}" stroke-linecap="round"/>`;
+  // servo à direita da bacia, a jarra erguida
+  const sx = x + 200 * k;
+  s += person({ ...man(6), robe: C.g500, x: sx, y, s: k * 0.92, look: -1, t, armL: 150, armR: 25 });
+  const jx = sx - 75 * k, jy = y - 222 * k;
+  s += `<g transform="translate(${f1(jx)} ${f1(jy)}) rotate(-40) scale(${f1(k * 0.42)})"><path d="M -60 -55 Q -72 35 -35 80 L 35 80 Q 72 35 60 -55 Q 0 -80 -60 -55 Z" fill="#B87548" stroke="${C.ink}" stroke-width="11"/><path d="M -60 -40 L -118 -24 L -110 0 L -60 -8 Z" fill="#B87548" stroke="${C.ink}" stroke-width="11" stroke-linejoin="round"/></g>`;
+  const wob = Math.sin(t * 14) * 3, sp = [jx - 44 * k, jy - 6 * k], hit = [x + 52 * k, y - 96 * k];
+  s += `<path d="M ${f1(sp[0])} ${f1(sp[1])} Q ${f1(sp[0] - 8 * k + wob)} ${f1((sp[1] + hit[1]) / 2)} ${f1(hit[0])} ${f1(hit[1])}" fill="none" stroke="${C.b300}" stroke-width="${f1(7 * k)}" stroke-linecap="round"/>`;
+  for (let i = 0; i < 5; i++) {
+    const ph = (t * 1.8 + i * 0.2) % 1, a = (i % 2 ? 1 : -1) * (0.5 + i * 0.2);
+    s += `<circle cx="${f1(hit[0] + Math.sin(a) * 50 * k * ph)}" cy="${f1(hit[1] - 18 * k * (1 - ph) + ph * ph * 40 * k)}" r="${f1(4 * k * (1 - ph))}" fill="${C.b300}"/>`;
+  }
+  return s;
+}
+function scPalacio(t) {
+  const tb = T_BRILHAR(), sunOp = 1 - 0.85 * E.inOut(prog(t, wordTime(2, 'meio') - 0.2, tb + 0.4));
+  const d = E.inOut(prog(t, wordTime(2, 'meio'), tb + 0.5));
+  // fundo: céu, o monte com as cruzes (com a lança), a multidão, a muralha e os telhados
+  let s = bgGloom(t, { seed: 801 }) + `<g opacity="${f1(sunOp * 100) / 100}">${sun(1640, 170, 56, t)}</g>`;
+  const ghill = (dark) => `<g transform="translate(${f1(GX - 960 * GS)} ${f1(GY - 560 * GS)}) scale(${GS})">${golgota(t, { dark })}${multidao(t, dark)}${soldadoLanca(t, dark)}</g>`;
+  s += ghill(false);
+  if (d > 0) s += `<g opacity="${f1(d * 100) / 100}">${bgDark(t)}${ghill(true)}</g>`;
+  s += muralha(640) + casas(31, 700, 3);
+  s += terraco(t) + pilatosLavando(t, 420, 1010, 1.45);
+  // escuridão sobre a cidade e o terraço (as trevas cobriram toda a terra, Lucas 23:44)
+  if (d > 0) s += `<defs><linearGradient id="trevaBaixo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B0D12" stop-opacity="0"/><stop offset="0.03" stop-color="#0B0D12" stop-opacity="1"/></linearGradient></defs>
+    <rect x="-600" y="490" width="${W + 1200}" height="${H + 600}" fill="url(#trevaBaixo)" opacity="${f1(d * 0.8 * 100) / 100}"/>`;
+  // câmera: abre no terraço, empurra devagar para o monte; na lança, voa até a cruz do meio
+  const push = E.inOut(prog(t, 2.0, seg(3) - 0.2)), zIn = E.inOut(prog(t, seg(3) - 0.1, T_PERF() + 0.25));
+  const [cx1, cy1] = gw(990, 430);
+  const cx = lerp(lerp(960, 1080, push), cx1, zIn), cy = lerp(lerp(540, 500, push), cy1, zIn);
+  const z = lerp(1.0 + 0.22 * push, 3.1, zIn);
   const shake = prog(t, T_PERF() + 0.05, T_PERF() + 0.12) * (1 - prog(t, T_PERF() + 0.12, T_PERF() + 0.6));
-  let svg = cam(s, lerp(960, 1000, zIn), lerp(470, 440, zIn), z, Math.sin(t * 60) * 10 * shake, Math.cos(t * 53) * 7 * shake);
-  // o branco da batida e a tela preta antes do contexto
+  let svg = cam(s, cx, cy, z, Math.sin(t * 60) * 10 * shake, Math.cos(t * 53) * 7 * shake);
   const flash = prog(t, T_PERF() + 0.08, T_PERF() + 0.12) * (1 - prog(t, T_PERF() + 0.12, T_PERF() + 0.45));
   if (flash > 0) svg += `<rect width="${W}" height="${H}" fill="#fff" opacity="${f1(flash * 0.35 * 100) / 100}"/>`;
   const black = E.inOut(prog(t, fim(3) + 0.05, fim(3) + 0.35));
   if (black > 0) svg += `<rect width="${W}" height="${H}" fill="#000" opacity="${f1(black * 100) / 100}"/>`;
-  return { svg, html: '' };
+  return { svg: svg + ganchoTxt(t, 'POR QUE PILATOS LAVOU AS MÃOS?'), html: '' };
 }
 
 // ================================================================ A LACUNA: cada evangelho guardou um pedaço
@@ -208,8 +223,7 @@ function scAgua(t) {
 }
 
 const SCENES = [
-  { a: 0, b: seg(1) - 0.1, f: scMaos, ref: null },
-  { a: seg(1) - 0.1, b: seg(4) - 0.15, f: scMonte, ref: [[seg(1) - 0.1, 'Mateus 27:24'], [seg(2), 'Lucas 23:44-45'], [seg(3), 'João 19:34']], dark: (t) => t > (T_SOL() + T_BRILHAR()) / 2 },
+  { a: 0, b: seg(4) - 0.15, f: scPalacio, ref: [[seg(1), 'Mateus 27:24'], [seg(2), 'Lucas 23:44-45'], [seg(3), 'João 19:34']], dark: (t) => t > (wordTime(2, 'meio') + T_BRILHAR()) / 2 },
   { a: seg(4) - 0.15, b: seg(9) - 0.2, f: scEvangelhos, ref: null },
   { a: seg(9) - 0.2, b: seg(10) - 0.2, f: scSete, ref: null },
   { a: seg(10) - 0.2, b: DURATION + 1, f: scAgua, ref: null, dark: true },
