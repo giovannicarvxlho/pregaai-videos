@@ -24,8 +24,8 @@ Longo de ~8:52 no molde do viral das 7 frases na cruz (mesma estrutura, abertura
 
 | Ordem | Arquivo | Texto | Motivo para clicar |
 |---|---|---|---|
-| 1 | `youtube/miniatura-a.jpg` | sem texto | espetáculo: Pilatos com as mãos pingando sobre a bacia, a multidão lá embaixo (completa o título) |
-| 2 | `youtube/miniatura-b.jpg` | sem texto | confronto: Pilatos e Jesus a sós no palácio, "Que é a verdade?" |
+| 1 | `youtube/miniatura-a.jpg` (de `miniatura-a-arte.html`) | PILATOS | arte do ChatGPT: Pilatos apavorado olhando as mãos molhadas sobre a bacia, a multidão ao fundo; o nome em serifa dourada (busca) |
+| 2 | `youtube/miniatura-b.jpg` (de `miniatura-a-inocente.html`) | INOCENTE? | a mesma arte com a palavra dele em pergunta (curiosidade) |
 
 **Descrição**
 ```
