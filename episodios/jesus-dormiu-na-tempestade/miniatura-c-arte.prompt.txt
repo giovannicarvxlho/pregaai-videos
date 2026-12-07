@@ -1,0 +1,29 @@
+# Prompt da arte da miniatura C do longo (miniatura-c-arte.jpg, 16:9), para trocar a embalagem do vídeo já publicado (2026-12-07).
+# Para gerar no ChatGPT: anexe episodios/jezabel-historia/miniatura-arte.jpg como Imagem 1 e cole o texto abaixo da linha.
+#   Momento: Jesus dormindo na popa, com a cabeça no travesseiro, enquanto o barco se enche de água (Marcos 4:37-38)
+#   Herói: Jesus dormindo, em close  Emoção: paz completa (o contraste com o caos é a curiosidade)  Luz: dourada da lamparina, quente e dominante
+#   Motivo para clicar: curiosidade ("como alguém dorme nisso?")
+#   Diferente das miniaturas A e B e do vizinho mais forte nos sugeridos (o dilúvio: mar azul-escuro e raio): a cor dominante é âmbar e dourado,
+#   não azul; um herói só, em close; sem discípulos gritando.
+#   Conferido na NVI: as ondas se lançavam sobre o barco, que ia se enchendo de água (4:37); Jesus estava na popa, dormindo com a cabeça
+#   sobre um travesseiro (4:38). A mão que vai sacudi-lo é a do momento seguinte: "Os discípulos o acordaram" (4:38).
+-----------------------------------------------------------------------------------------------------------------------
+
+WHAT TO CREATE: A YouTube thumbnail, 16:9 landscape, for a Bible-story video, with NO text. Story (Mark 4:37-38): at night a furious storm hit a small wooden fishing boat on the Sea of Galilee; the waves broke over it and it was filling with water. Jesus was in the stern, asleep, with his head on a cushion.
+
+ROLE OF THE REFERENCE:
+- Image 1 controls ONLY the visual style: this stylized 3D animated feature-film look, the expressive adult faces, the rich materials, the saturated colors and the high contrast. Do NOT copy its characters, setting or composition.
+
+COMPOSITION: one continuous full-bleed scene, no split panels. Keep everything important inside the central area, with some empty margin on the left and right edges and at the very top and bottom (the image will be cropped).
+- CENTER-RIGHT, very large, close-up (head and shoulders fill about 45% of the image height): JESUS, about thirty, long wet dark-brown hair, short beard, simple cream tunic and terracotta-red cloak, lying on his side in the stern with his head resting on a small leather cushion. Expression: deeply asleep and completely peaceful, eyes gently closed, eyebrows relaxed, mouth closed and soft. He is not afraid and not smiling.
+- LEFT and in the foreground, big and in sharp focus: a wave of seawater crashing over the side of the boat and splashing onto the deck right next to his face, with white spray frozen in the air.
+- UPPER LEFT, smaller and slightly out of focus: one disciple's wet hand reaching toward Jesus's shoulder, about to shake him (only the hand and forearm, no face).
+Only these 3 elements: Jesus asleep, the water crashing in, the reaching hand.
+
+EXACT TEXT: none. No letters, no captions, no numbers, no logos, no watermark, no arrows, no circles, no borders, no frames.
+
+VISUAL STYLE: still from a high-end stylized 3D animated feature film, same style as Image 1. Warm, bright and readable, not a dark image: a small clay oil lamp on the deck lights Jesus's face with a strong warm golden glow from the lower right; the storm is suggested only by the spray and a dim teal sky at the edges. High contrast. Palette: about 55% warm amber and gold (lamp light, wood, skin), 30% terracotta red (cloak) and cream, 15% cold teal (spray and sky at the edges).
+
+RESTRICTIONS: no halos, no glowing aura, no light rays coming from Jesus; Jesus is not awake, not standing and not stretching his hand toward the sea; no lightning bolt as the main element; no metal lanterns, no other boats, no modern objects; correct anatomy (faces, eyes, exactly five fingers on each hand, especially on the reaching hand); nothing essential in the bottom-right corner (the video length).
+
+QUALITY: sharp focus on Jesus's sleeping face and on the crashing water; few large shapes with strong silhouettes, readable when reduced to 10% of its size.
