@@ -1,0 +1,29 @@
+# Prompt da arte da capa do longo no TikTok (capa-tiktok-arte.jpg, vertical 2:3); mesma ideia da miniatura A, padrão de 2026-12-03.
+# Para gerar no ChatGPT: anexe episodios/jezabel-historia/miniatura-arte.jpg como Imagem 1 e cole o texto abaixo da linha.
+# De preferência na mesma conversa da miniatura A, pedindo "the same Pilate, now as a vertical image".
+#   Momento: Pilatos ergue as mãos molhadas da bacia (Mateus 27:24) e, lá longe, o monte com as três cruzes
+#   Herói: Pilatos  Emoção: culpa com medo  Luz: o céu que escurece ao meio-dia (Lucas 23:44-45), luz quente e baixa no rosto
+#   Diferente da miniatura A em: luz (o céu escuro do meio-dia, não a manhã) e o fundo (as cruzes, não a multidão)
+#   Conferido na NVI: a água e as mãos (Mateus 27:24); duas outras cruzes com criminosos (Lucas 23:32-33); trevas do
+#   meio-dia às três (Lucas 23:44). As duas coisas não aconteceram no mesmo instante: a arte junta o gesto e a consequência,
+#   como o gancho do vídeo, sem mostrar ninguém na cruz de perto.
+-----------------------------------------------------------------------------------------------------------------------
+
+WHAT TO CREATE: A vertical cover image (portrait, 2:3) for a Bible-story video, with NO text. Story (Matthew 27:24; Luke 23:33, 44): Pontius Pilate, the Roman governor, washed his hands in a basin in front of the crowd and said he was innocent of Jesus's blood. That same day Jesus was crucified between two criminals on a hill outside the city, and around noon the sky went dark.
+
+ROLE OF THE REFERENCE:
+- Image 1 controls ONLY the visual style: this stylized 3D animated feature-film look, the expressive adult faces, the rich materials, the saturated colors and the high contrast. Do NOT copy its characters, setting or composition.
+
+COMPOSITION: one continuous full-bleed scene, no split panels. Keep everything important inside the central area, with some empty margin on the left and right edges and at the very top and bottom (the image will be cropped).
+- CENTER, very large (head and shoulders fill about 40% of the image height): PONTIUS PILATE, a clean-shaven Roman man in his forties, short grey-brown hair, white toga with a dark wine-red border. Expression: guilt and fear, eyebrows raised and pulled together, eyes wide, mouth tight and turned down. He holds his two wet hands up in front of his chest, palms toward himself, staring at them; water drips from them.
+- LOWER THIRD, in the foreground, big and in sharp focus: a wide bronze basin of water under his hands, drops splashing.
+- UPPER THIRD, behind him, small and far away: a bare hill with three crosses in dark silhouette against a sky that is turning dark, the sun dimmed behind thin clouds.
+Only these 3 elements: Pilate, the basin, the hill with the three crosses.
+
+EXACT TEXT: none. No letters, no captions, no numbers, no logos, no watermark, no arrows, no circles, no borders, no frames.
+
+VISUAL STYLE: still from a high-end stylized 3D animated feature film, same style as Image 1. A dramatic but readable image, not a dark one: a deep blue-violet darkening sky, a low warm orange light from below and to the side lighting Pilate's face and hands as a rim light, the water catching cold blue highlights. High contrast. Palette: about 50% deep blue and violet (sky, shadow), 35% white and wine-red (the toga), 15% warm orange and clear blue (light and water).
+
+RESTRICTIONS: the crosses are tiny silhouettes, no visible bodies in detail, no blood anywhere (not in the water, not on the hands), no halos, no extra people, no modern objects; correct anatomy (faces, eyes, exactly five fingers on each hand); nothing essential in the bottom-left corner (the views counter on the profile grid).
+
+QUALITY: sharp focus on Pilate's face, his wet hands and the water; few large shapes with strong silhouettes, readable when reduced to 10% of its size.

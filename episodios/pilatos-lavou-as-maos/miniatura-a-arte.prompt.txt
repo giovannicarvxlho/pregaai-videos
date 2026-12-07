@@ -1,0 +1,28 @@
+# Prompt da arte da miniatura A do longo (miniatura-a-arte.jpg, 16:9), padrão de 2026-12-03 (AGENTS.md, "Capa e miniatura").
+# Para gerar no ChatGPT: anexe episodios/jezabel-historia/miniatura-arte.jpg como Imagem 1 e cole o texto abaixo da linha.
+#   Momento: Pilatos lava as mãos diante da multidão e diz "Estou inocente do sangue deste homem" (Mateus 27:24)
+#   Herói: Pilatos  Emoção: culpa com medo (ele se diz inocente, mas o rosto não acredita)  Luz: manhã dourada e dura
+#   Motivo para clicar: espetáculo (o gesto famoso, que completa o título "POR QUE PILATOS LAVOU AS MÃOS?")
+#   Diferente da miniatura B em: momento (o fim do julgamento, em público), herói sozinho, emoção e luz
+#   Conferido na NVI: "mandou trazer água, lavou as mãos diante da multidão" (27:24). O texto não diz quem trouxe a bacia
+#   nem que Jesus estava ao lado nesse instante: por isso Jesus fica fora desta arte.
+-----------------------------------------------------------------------------------------------------------------------
+
+WHAT TO CREATE: A YouTube thumbnail, 16:9 landscape, for a Bible-story video, with NO text. Story (Matthew 27:24): Pontius Pilate, the Roman governor of Judea, saw that he was getting nowhere and that a riot was starting. He had water brought, washed his hands in front of the crowd and said: "I am innocent of this man's blood."
+
+ROLE OF THE REFERENCE:
+- Image 1 controls ONLY the visual style: this stylized 3D animated feature-film look, the expressive adult faces, the rich materials, the saturated colors and the high contrast. Do NOT copy its characters, setting or composition.
+
+COMPOSITION: one continuous full-bleed scene on the stone balcony of the governor's palace, no split panels. Keep everything important inside the central area, with some empty margin on the left and right edges and at the very top and bottom (the image will be cropped).
+- RIGHT HALF, very large (head and shoulders fill about 45% of the image height): PONTIUS PILATE, a clean-shaven Roman man in his forties, short grey-brown hair, white toga with a dark wine-red border. Expression: guilt and fear behind a forced calm, eyebrows raised and pulled together, eyes wide and looking straight at the viewer, mouth tight and slightly turned down. His two hands are lifted just above a wide bronze basin, wet and dripping, held open in front of his chest (a clear, anatomically correct pair of hands, in sharp focus).
+- LOWER RIGHT, in the foreground, big and in sharp focus: the bronze basin full of water, drops falling from his fingers and making small splashes.
+- LEFT HALF, smaller and slightly out of focus, below the balcony: an angry crowd in a stone courtyard, many raised fists and open mouths, dust in the air.
+Only these 3 elements: Pilate, the basin with the water, the crowd.
+
+EXACT TEXT: none. No letters, no captions, no numbers, no logos, no watermark, no arrows, no circles, no borders, no frames.
+
+VISUAL STYLE: still from a high-end stylized 3D animated feature film, same style as Image 1. BRIGHT morning light: a pale gold sky, strong warm sunlight from the upper left as a rim light on Pilate, soft fill light on his face, and the water catching cold blue-white highlights. High contrast. Palette: about 50% warm gold and sandstone (sky, stone, light), 35% white and wine-red (the toga), 15% clear blue (the water).
+
+RESTRICTIONS: no Jesus, no crosses, no blood anywhere (not in the water, not on the hands), no servants, no soldiers in front of Pilate, no modern objects; correct anatomy (faces, eyes, exactly five fingers on each hand); nothing essential in the bottom-right corner (the video length): keep the basin slightly above and left of that corner.
+
+QUALITY: sharp focus on Pilate's face, on his wet hands and on the water; few large shapes with strong silhouettes, readable when reduced to 10% of its size.

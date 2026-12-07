@@ -92,6 +92,18 @@ function crownSvg(gems = ['#BB515E', '#2383E2'], glint = 0) {
   if (glint > 0.02) g += `<path d="M 52 -84 l 5 -17 l 5 17 l 17 5 l -17 5 l -5 17 l -5 -17 l -17 -5 Z" fill="#FFFBE6" opacity="${r3(glint)}" transform="rotate(${f1(glint * 40)} 57 -79)"/>`;
   return g;
 }
+// Coroa de espinhos (João 19:2; episodios/pilatos-lavou-as-maos): dois ramos trançados em volta da testa, com espinhos
+// curtos para fora. Sem sangue. Na cabeça: face { espinhos: true }.
+function coroaEspinhos() {
+  let g = '';
+  [0, 1].forEach((k) => {
+    let d = '';
+    for (let i = 0; i <= 24; i++) { const a = Math.PI * (1 + i / 24), x = Math.cos(a) * 112, y = -64 + Math.sin(a) * 20 + Math.sin(i * 1.7 + k * 2) * 7; d += `${i ? 'L' : 'M'} ${f1(x)} ${f1(y)} `; }
+    g += `<path d="${d}" fill="none" stroke="${OL}" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${k ? '#7A5634' : '#5E3F24'}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>`;
+  });
+  for (let i = 0; i < 11; i++) { const a = Math.PI * (1.04 + i * 0.092), x = Math.cos(a) * 112, y = -64 + Math.sin(a) * 20, ex = Math.cos(a) * 26, ey = -10 - Math.abs(Math.sin(a)) * 12; g += `<path d="M ${f1(x - 5)} ${f1(y)} L ${f1(x + ex * 0.6)} ${f1(y + ey)} L ${f1(x + 5)} ${f1(y)} Z" fill="#5E3F24" ${stk(3.5)}/>`; }
+  return g;
+}
 function head(o) {
   const sk = o.skin, hc = o.hair || '#191919', dy = o.faceDy || 0, bc = o.browCol || shade(hc, 0.75);
   const lk = o.look || [0, 0], lx = lk[0] * 13, ly = lk[1] * 9;
@@ -176,6 +188,7 @@ function head(o) {
     g += `<circle cx="0" cy="-166" r="10" fill="#E2B467" ${stk(4.5)}/>`;
   }
   if (o.crown) g += `<g transform="translate(0 ${f1(-90 - (o.crownDy || 0))}) rotate(${f1(o.crownRot || 0)})">${crownSvg(o.gems, o.glint || 0)}</g>`;
+  if (o.espinhos) g += coroaEspinhos();
   return { back, front: g };
 }
 
@@ -247,6 +260,14 @@ function torso(c) {
   } else if (c.costume === 'rei') {
     g += `<path d="M 0 -250 L 0 -40" stroke="${shade(robe, 0.8)}" stroke-width="5"/><path d="M -100 -332 Q 0 -232 100 -332 Z" fill="url(#jzGold)" ${stk(4.5)}/>`;
     g += `<path d="M -124 -190 L 124 -190 L 124 -162 L -124 -162 Z" fill="url(#jzGold)" ${stk(4.5)}/><path d="M -124 -74 L 124 -74" stroke="${tr}" stroke-width="12"/>`;
+  } else if (c.costume === 'romano') {
+    // autoridade romana (episodios/pilatos-lavou-as-maos): túnica clara com duas listras estreitas e a toga atravessada
+    // do ombro (à esquerda de quem vê) ao quadril, com a barra colorida e a fivela dourada
+    const tg = c.toga || '#FBF7EE', li = c.listra || '#8E2F45';
+    g += `<path d="M 46 -330 L 42 -40 M 84 -330 L 80 -40" fill="none" stroke="${li}" stroke-width="9"/><path d="M -124 -64 L 124 -64" stroke="${shade(robe, 0.8)}" stroke-width="6"/>`;
+    g += `<path d="M -130 -344 L -6 -344 L 132 -168 L 132 -30 L 30 -30 L -130 -214 Z" fill="${tg}" ${stk(5)}/>`;
+    g += `<path d="M -112 -300 Q 0 -190 104 -52 M -76 -336 Q 40 -220 128 -110 M -128 -262 Q -40 -170 62 -36" fill="none" stroke="${shade(tg, 0.82)}" stroke-width="5" stroke-linecap="round"/>`;
+    g += `<path d="M -130 -214 L 30 -30" stroke="${li}" stroke-width="13"/><circle cx="-66" cy="-316" r="16" fill="url(#jzGold)" ${stk(4.5)}/><circle cx="-66" cy="-316" r="6" fill="${li}"/>`;
   } else if (c.costume === 'moderno' || c.moderno) {
     // roupa de hoje (episodios/me-afastei-de-deus): jaqueta aberta (cor do robe) sobre camiseta, calça jeans até os pés
     const tee = c.tee || '#E9E4DA', jeans = c.jeans || '#2E3A52';

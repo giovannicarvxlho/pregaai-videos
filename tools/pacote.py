@@ -133,6 +133,11 @@ if longo:
     if longo_tiktok:
         pega(o(f'{ep}-tiktok.mp4') if os.path.exists(o(f'{ep}-tiktok.mp4')) else o(f'{ep}.mp4'), 'tiktok/longo.mp4')
         pega(o(f'{ep}-capa-tiktok.jpg'), 'tiktok/longo-capa.jpg')
+    # o longo no Instagram, só quando o publicacao.md o programa lá (a regra é não ir; quando vai, leva a versão do
+    # TikTok, que diz "link na bio", e a capa em pé, nunca a miniatura 16:9: regra de 2026-12-04)
+    if os.path.exists(pub) and 'instagram/longo.mp4' in open(pub, encoding='utf-8').read():
+        pega(o(f'{ep}-tiktok.mp4') if os.path.exists(o(f'{ep}-tiktok.mp4')) else o(f'{ep}.mp4'), 'instagram/longo.mp4')
+        pega(o(f'{ep}-capa-instagram-longo.jpg'), 'instagram/longo-capa.jpg')
     pega(os.path.join(epd, 'legenda.srt'), 'youtube/legenda.srt')
     for m in sorted(glob.glob(o(f'{ep}-miniatura*.jpg'))):
         pega(m, 'youtube/' + os.path.basename(m)[len(ep) + 1:])

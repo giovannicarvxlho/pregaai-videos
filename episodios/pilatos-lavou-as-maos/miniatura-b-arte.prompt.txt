@@ -1,0 +1,30 @@
+# Prompt da arte da miniatura B do longo (miniatura-b-arte.jpg, 16:9), padrão de 2026-12-03 (AGENTS.md, "Capa e miniatura").
+# Para gerar no ChatGPT: anexe episodios/jezabel-historia/miniatura-arte.jpg como Imagem 1 e cole o texto abaixo da linha.
+# De preferência na mesma conversa em que saiu a miniatura A, para o Pilatos ficar parecido.
+#   Momento: Pilatos, a sós com Jesus dentro do palácio, pergunta "Que é a verdade?" (João 18:37-38)
+#   Herói: Pilatos  Emoção: inquietação, um homem poderoso que não sabe o que fazer  Luz: interior escuro, um feixe de sol pela janela
+#   Motivo para clicar: confronto (o governador e o preso, frente a frente); a mais arriscada das duas, sobe em segundo
+#   Diferente da miniatura A em: momento (o começo do julgamento, a sós), dois personagens, emoção e luz
+#   Conferido na NVI: Pilatos entrou no palácio e chamou Jesus (18:33); Jesus disse que veio "para testemunhar da verdade"
+#   (18:37); Pilatos perguntou "Que é a verdade?" e saiu (18:38). Jesus estava amarrado desde a manhã (Marcos 15:1). Regra
+#   do canal: Jesus sem close com expressão forte e sem halo; aqui ele fica de costas para a luz, calmo, em plano médio.
+-----------------------------------------------------------------------------------------------------------------------
+
+WHAT TO CREATE: A YouTube thumbnail, 16:9 landscape, for a Bible-story video, with NO text. Story (John 18:33-38): early in the morning, inside his palace, the Roman governor Pontius Pilate called Jesus, who had been brought to him with his hands tied, to talk alone. Jesus said he came into the world to testify to the truth. Pilate asked: "What is truth?"
+
+ROLE OF THE REFERENCE:
+- Image 1 controls ONLY the visual style: this stylized 3D animated feature-film look, the expressive adult faces, the rich materials, the saturated colors and the high contrast. Do NOT copy its characters, setting or composition.
+
+COMPOSITION: one continuous full-bleed scene in a dim stone hall of the palace, no split panels. Keep everything important inside the central area, with some empty margin on the left and right edges and at the very top and bottom (the image will be cropped).
+- LEFT HALF, very large in the foreground (head and shoulders fill about 45% of the image height): PONTIUS PILATE, a clean-shaven Roman man in his forties, short grey-brown hair, white toga with a dark wine-red border. Expression: uneasy and troubled, one eyebrow raised and the other pulled down, eyes narrowed, mouth half open as if he just asked a question he cannot answer. He is turned three-quarters toward the right, looking at Jesus.
+- RIGHT HALF, in the middle ground, smaller, calm and clearly visible: JESUS standing, full upper body, simple cream tunic, brown hair and beard, his wrists tied in front of him with a plain rope. Face calm and serene, mouth closed, looking back at Pilate with a steady gaze. A single shaft of morning sunlight from a high window falls between the two men, with dust floating in it.
+- Background, dark and out of focus: tall stone columns.
+Only these 3 elements: Pilate, Jesus, the shaft of light between them.
+
+EXACT TEXT: none. No letters, no captions, no numbers, no logos, no watermark, no arrows, no circles, no borders, no frames.
+
+VISUAL STYLE: still from a high-end stylized 3D animated feature film, same style as Image 1. A dim interior, but readable, not a dark image: the warm gold shaft of sunlight is the brightest thing in the frame, it lights the side of Pilate's face as a rim light and the edge of Jesus's shoulders; cool deep blue shadows in the hall. High contrast. Palette: about 50% deep blue-grey (stone, shadow), 30% warm gold (the light), 20% white and wine-red (the toga).
+
+RESTRICTIONS: no halos, no glowing aura, no light coming from Jesus; Jesus is not smiling, not frowning, not wounded, no crown of thorns, no purple robe, no blood; no soldiers, no crowd, no modern objects; correct anatomy (faces, eyes, exactly five fingers on each hand); nothing essential in the bottom-right corner (the video length).
+
+QUALITY: sharp focus on Pilate's face and on Jesus's face; few large shapes with strong silhouettes, readable when reduced to 10% of its size.

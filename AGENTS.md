@@ -134,6 +134,7 @@ Pedido dele: o roteiro, o gancho e o vídeo têm que melhorar a cada episódio. 
 
 - Desenho com traço de tinta e os personagens de `lib.js`. **Poucos elementos por cena**: sem contadores, selos, brilhos ou cartões por cima da ilustração. O cartão final com a Google Play e o banner de CTA (06/11) são as exceções.
 - Legenda só com o texto, sem cartão. A palavra que está sendo falada fica azul. A referência bíblica aparece pequena no alto, só quando a passagem muda.
+- **Legenda em Anton em todo vídeo, longo e curto, desde 2026-12-07** (Giovanni, no longo de Pilatos: "A legenda não está no novo padrão que eu havia solicitado uma vez... faça questão de colocar isso no contexto para que eu não tenha que pedir isso novamente"): maiúsculas, branca com borda preta grossa e sombra, a palavra falada em azul (`#6FB1FC`); nos curtos, 84 px na faixa segura de baixo (regra de 01/12); no longo 16:9, 74 px em y ~868 a ~1040 (`html.wide.anton .cap` no `index.html`). É o padrão do `index.html` para todo episódio, sem nada no `data.js`; `const LEGENDA_ANTON = false` só para refazer um episódio antigo com a legenda antiga. Rosto e mão que importam ficam acima de y 840 no longo.
 - Roteiro curto: ~110 palavras e cenas de 1 a 4 s. Narração gerada em velocidade 1,0, com `SPEED = 1.25` no `data.js`.
 - Narração humanizada: escreva como quem conta para um amigo ("pra", "tá", "você", pergunta direta), com frases curtas. Nada de tom de locutor.
 

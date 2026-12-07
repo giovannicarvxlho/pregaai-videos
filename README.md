@@ -104,6 +104,7 @@ Os Shorts não mudam: sem `FORMAT`, tudo continua em 1080×1920.
 
 - **Identidade**: os tokens vêm de `docs/design.md` e `src/constants/theme.ts` do app. São o fundo `#F8F7F4`, o azul `#2383E2` com a escala pastel (300 `#AAD1FF`, 600 `#0675D3`), borda de 1 px com sombra dura sem blur e o peixe e o wordmark de `src/components/ui/FishGlyph.tsx`. Personagens com traço de tinta `#37352F`.
 - **Zonas seguras**: o TikTok e o Shorts cobrem o topo (até ~160 px), a coluna direita (x > ~950 entre y 900 e 1560) e a faixa de baixo (y > ~1500). A legenda fica entre 1286 e ~1450.
+- **Legenda**: Anton, maiúsculas, branca com borda preta e a palavra falada em azul, em todo episódio (padrão do `index.html` desde 2026-12-07; `const LEGENDA_ANTON = false` no `data.js` volta à antiga).
 - **Pouca coisa na tela**: ilustração, legenda só com o texto e a referência bíblica discreta no alto, só quando a passagem muda. Sem cartões, selos ou contadores por cima da cena (o cartão final é a exceção).
 - **Texto visível sem travessão** (decisão do Giovanni em 15/10/2026). Use ponto, vírgula, dois-pontos ou parênteses.
 - **Número na tela só com fonte real**, como no app.
