@@ -2,25 +2,38 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<title>miniatura-a: Pilatos lavou as mãos</title>
+<title>miniatura-a-arte: Pilatos lavou as mãos</title>
 <style>
+@font-face { font-family: 'Cinzel'; font-weight: 900; src: url(../../node_modules/@expo-google-fonts/cinzel/900Black/Cinzel_900Black.ttf); }
 html, body { margin: 0; width: 1280px; height: 720px; overflow: hidden; background: #111; }
 svg { position: absolute; inset: 0; }
-/* Miniatura do longo no YouTube (ESCALA=2 node capa.cjs pilatos-lavou-as-maos miniatura-a-arte gera 2560x1440): arte do GPT, sem texto; nada no canto de baixo à direita.
-   A arte vem do prompt miniatura-a-arte.prompt.txt (padrão de 2026-12-03); o recorte cobre o quadro, centrado em cx, cy. */
+/* Miniatura A do longo no YouTube (ESCALA=2 node capa.cjs pilatos-lavou-as-maos miniatura-a-arte gera 2560x1440): arte do
+   ChatGPT (miniatura-a-arte.prompt.txt, refeito em 2026-12-07 com o padrão dos canais grandes de animação bíblica que o
+   Giovanni mostrou: rosto 3D grande com emoção extrema, objeto da história em primeiro plano, luz de cinema) e só o nome
+   da história, em serifa dourada (Cinzel), no lado oposto ao rosto. Nada no canto de baixo à direita. */
 </style>
 </head>
 <body>
-<svg id="art" viewBox="0 0 1280 720" width="1280" height="720"></svg>
+<svg id="art" viewBox="0 0 1920 1080" width="1280" height="720"></svg>
 <script src="data.js"></script>
 <script src="../../lib.js"></script>
-<script src="../../boneco-lib.js"></script>
 <script src="../../capa-lib.js"></script>
 <script>
 window.SIZE = [1280, 720];
+// O nome em serifa dourada, com sombra escura larga para ler sobre o céu claro e a multidão.
+function nomeOuro(txt, x, y, size) {
+  const base = `x="${x}" y="${y}" font-family="Cinzel" font-weight="900" font-size="${size}" letter-spacing="${size * 0.02}"`;
+  return `<defs><linearGradient id="ouro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF1B8"/><stop offset="0.45" stop-color="#F2C24E"/><stop offset="1" stop-color="#B9771C"/></linearGradient>` +
+    `<filter id="somb" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur stdDeviation="${size * 0.09}"/></filter></defs>` +
+    `<text ${base} fill="#000" opacity="0.85" filter="url(#somb)" stroke="#000" stroke-width="${size * 0.12}">${txt}</text>` +
+    `<text ${base} fill="url(#ouro)" stroke="#3A1E08" stroke-width="${size * 0.035}" paint-order="stroke fill">${txt}</text>`;
+}
 const arte = new Image(); arte.src = 'miniatura-a-arte.jpg';
-window.ready = arte.decode().then(() => {
-  document.getElementById('art').innerHTML = capaArte('miniatura-a-arte.jpg', arte.naturalWidth, arte.naturalHeight, { W: 1280, H: 720 });
+window.ready = Promise.all([arte.decode(), document.fonts.load("900 100px Cinzel")]).then(() => {
+  document.getElementById('art').innerHTML = capaArte('miniatura-a-arte.jpg', arte.naturalWidth, arte.naturalHeight, { W: 1920, H: 1080 }) +
+    `<defs><linearGradient id="esq" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity="0.45"/><stop offset="0.5" stop-color="#000" stop-opacity="0"/></linearGradient></defs><rect width="1920" height="1080" fill="url(#esq)"/>` +
+    nomeOuro('PILATOS', 120, 300, 190);
+  return document.fonts.ready;
 });
 </script>
 </body>
