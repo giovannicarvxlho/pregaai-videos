@@ -66,7 +66,7 @@ De 3 a 5 quadros por dia. Para cada 10 stories, 1 de app.
 Toda resposta de figurinha ou de story recebe uma mensagem de volta, curta e pessoal, em até 24 h. Modelos:
 - Pergunta da caixa: "Boa pergunta. Vou responder num vídeo essa semana; te aviso quando sair."
 - Enquete de perdão (UMA LUTA): "Não é fácil mesmo. Jesus disse isso na hora da maior dor dele. Fico orando por você hoje."
-- Pergunta sobre o app: "É um plano de leitura sob medida, com devocional todo dia. Dá pra testar 7 dias grátis: pregaai.com"
+- Pergunta sobre o app: "É um plano de leitura bíblica sob medida. O link está aqui: pregaai.com"
 
 ## Como medir (Insights de cada story, 24 h depois)
 - Quem saiu no 1º quadro e quem foi até o fim da sequência.
