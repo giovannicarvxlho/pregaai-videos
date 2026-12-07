@@ -1,0 +1,29 @@
+# Prompt da arte da miniatura D do longo (miniatura-d-arte.jpg, 16:9), para trocar a embalagem do vídeo já publicado (2026-12-07).
+# Para gerar no ChatGPT: anexe episodios/jezabel-historia/miniatura-arte.jpg como Imagem 1 e cole o texto abaixo da linha.
+#   Momento: logo depois que o mar se calou, os discípulos apavorados se perguntam "Quem é este?" (Marcos 4:39-41)
+#   Herói: um discípulo pescador, em close  Emoção: pavor reverente, espanto  Luz: noite clara de lua, mar liso como espelho, céu limpo
+#   Motivo para clicar: mistério (o mar parado e o rosto apavorado sem a causa à vista)
+#   Diferente das miniaturas A e B e dos vizinhos nos sugeridos: não há tempestade; o mar está liso e o céu limpo, o contrário do feed
+#   de tempestades e raios; Jesus aparece de costas, pequeno, sem rosto.
+#   Conferido na NVI: Jesus repreendeu o vento e disse ao mar "Aquiete-se! Acalme-se!", o vento se aquietou e fez-se completa bonança (4:39);
+#   eles ficaram apavorados e perguntavam uns aos outros: "Quem é este que até o vento e o mar lhe obedecem?" (4:41).
+-----------------------------------------------------------------------------------------------------------------------
+
+WHAT TO CREATE: A YouTube thumbnail, 16:9 landscape, for a Bible-story video, with NO text. Story (Mark 4:39-41): in the middle of a furious storm at night, Jesus rebuked the wind and said to the waves "Quiet! Be still!". The wind died down and it was completely calm. The disciples were terrified and asked each other: "Who is this? Even the wind and the waves obey him!"
+
+ROLE OF THE REFERENCE:
+- Image 1 controls ONLY the visual style: this stylized 3D animated feature-film look, the expressive adult faces, the rich materials, the saturated colors and the high contrast. Do NOT copy its characters, setting or composition.
+
+COMPOSITION: one continuous full-bleed scene inside the small wooden fishing boat, no split panels. Keep everything important inside the central area, with some empty margin on the left and right edges and at the very top and bottom (the image will be cropped).
+- LEFT HALF, very large in the foreground (head and shoulders fill about 45% of the image height): A DISCIPLE, a weathered fisherman in his thirties, thick dark beard, hair and tunic still soaked and dripping. Expression: awestruck terror, eyes very wide, eyebrows raised high, mouth slightly open, breath held; he is staring past the viewer toward the right.
+- RIGHT HALF, smaller, in the middle ground and seen from behind: JESUS standing in the boat, a simple cream tunic and terracotta-red cloak, one arm lowering after speaking to the sea; we do not see his face.
+- Around and behind them, big: the sea suddenly flat as a mirror, perfectly still, reflecting the full moon; a few last drops falling from the sail.
+Only these 3 elements: the terrified disciple, Jesus from behind, the mirror-still sea.
+
+EXACT TEXT: none. No letters, no captions, no numbers, no logos, no watermark, no arrows, no circles, no borders, no frames.
+
+VISUAL STYLE: still from a high-end stylized 3D animated feature film, same style as Image 1. A BRIGHT, luminous moonlit night, not a dark image: clear sky with a large bright full moon, strong silver-white moonlight from the upper right as a rim light on the disciple, and the warm golden glow of a small clay oil lamp on his face from below. High contrast. Palette: about 50% luminous silver-blue (sky and mirror sea, light, not navy), 35% warm gold and skin tones, 15% terracotta red (Jesus's cloak).
+
+RESTRICTIONS: no storm, no lightning, no big waves (the storm is over); no halos, no glowing aura, no light rays coming from Jesus; Jesus's face is not visible; no other boats, no metal lanterns, no modern objects; correct anatomy (faces, eyes, exactly five fingers on each hand); nothing essential in the bottom-right corner (the video length).
+
+QUALITY: sharp focus on the disciple's face; few large shapes with strong silhouettes, readable when reduced to 10% of its size.
