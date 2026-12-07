@@ -247,6 +247,14 @@ function torso(c) {
   } else if (c.costume === 'rei') {
     g += `<path d="M 0 -250 L 0 -40" stroke="${shade(robe, 0.8)}" stroke-width="5"/><path d="M -100 -332 Q 0 -232 100 -332 Z" fill="url(#jzGold)" ${stk(4.5)}/>`;
     g += `<path d="M -124 -190 L 124 -190 L 124 -162 L -124 -162 Z" fill="url(#jzGold)" ${stk(4.5)}/><path d="M -124 -74 L 124 -74" stroke="${tr}" stroke-width="12"/>`;
+  } else if (c.costume === 'romano') {
+    // autoridade romana (episodios/pilatos-lavou-as-maos): túnica clara com duas listras estreitas e a toga atravessada
+    // do ombro (à esquerda de quem vê) ao quadril, com a barra colorida e a fivela dourada
+    const tg = c.toga || '#FBF7EE', li = c.listra || '#8E2F45';
+    g += `<path d="M 46 -330 L 42 -40 M 84 -330 L 80 -40" fill="none" stroke="${li}" stroke-width="9"/><path d="M -124 -64 L 124 -64" stroke="${shade(robe, 0.8)}" stroke-width="6"/>`;
+    g += `<path d="M -130 -344 L -6 -344 L 132 -168 L 132 -30 L 30 -30 L -130 -214 Z" fill="${tg}" ${stk(5)}/>`;
+    g += `<path d="M -112 -300 Q 0 -190 104 -52 M -76 -336 Q 40 -220 128 -110 M -128 -262 Q -40 -170 62 -36" fill="none" stroke="${shade(tg, 0.82)}" stroke-width="5" stroke-linecap="round"/>`;
+    g += `<path d="M -130 -214 L 30 -30" stroke="${li}" stroke-width="13"/><circle cx="-66" cy="-316" r="16" fill="url(#jzGold)" ${stk(4.5)}/><circle cx="-66" cy="-316" r="6" fill="${li}"/>`;
   } else if (c.costume === 'moderno' || c.moderno) {
     // roupa de hoje (episodios/me-afastei-de-deus): jaqueta aberta (cor do robe) sobre camiseta, calça jeans até os pés
     const tee = c.tee || '#E9E4DA', jeans = c.jeans || '#2E3A52';
