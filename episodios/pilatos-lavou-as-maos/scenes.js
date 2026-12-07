@@ -26,15 +26,24 @@ const HERODES = { skin: '#C68B59', hair: '#2A1D16', hairType: 'short', beard: tr
 // Jesus: só de longe e pequeno (ou em silhueta); túnica clara
 const JESUS = { skin: '#B97A4A', hair: '#2F2622', hairType: 'wild', beard: true, beardLen: 16, robe: '#EFE6D6', sash: '#C9A45A', shoe: '#5A3A22' };
 
-// Texto do gancho no 1º quadro, no terço de cima (Anton, branco com borda preta), até ~2 s.
+// Texto do gancho no 1º quadro, no terço de cima, até ~3 s (Giovanni, 2026-12-07: "o texto inicial devia ficar mais
+// destacado"). Duas linhas em Anton: a de cima branca, a de baixo maior e dourada (o degradê das miniaturas do canal),
+// com borda preta grossa, sombra dura e uma faixa escura atrás, porque o céu do começo é claro. Já está inteiro no
+// quadro 0; entra com um soco de escala, dá um pulso quando a voz diz "mãos" e sai subindo.
 function ganchoTxt(t, txt) {
-  const op = 1 - prog(t, 1.9, 2.15);
+  const sai = prog(t, 2.75, 3.05), op = 1 - sai;
   if (op <= 0) return '';
-  const y = 150 + 14 * (1 - E.out(prog(t, 0, 0.35)));
-  return `<g opacity="${r3(op)}" font-family="Anton" font-size="104" text-anchor="middle" letter-spacing="1">
-    <text x="960" y="${f1(y + 8)}" fill="#000" opacity="0.35">${txt}</text>
-    <text x="960" y="${f1(y)}" fill="none" stroke="#111" stroke-width="18" stroke-linejoin="round">${txt}</text>
-    <text x="960" y="${f1(y)}" fill="#fff">${txt}</text></g>`;
+  const [l1, l2] = txt.split('|');
+  const k = lerp(1.14, 1, EZ.over(prog(t, 0, 0.32))) * (1 + 0.05 * Math.sin(PI * prog(t, pw(0, 'mãos') - 0.05, pw(0, 'mãos') + 0.3)));
+  const dy = -40 * E.in(sai), linha = (x, y, fs, fill, txt_) =>
+    `<text x="${x}" y="${y + 12}" font-size="${fs}" fill="#000" opacity="0.55">${txt_}</text>` +
+    `<text x="${x}" y="${y}" font-size="${fs}" fill="none" stroke="#0B0B0B" stroke-width="${f1(fs * 0.2)}" stroke-linejoin="round">${txt_}</text>` +
+    `<text x="${x}" y="${y}" font-size="${fs}" fill="${fill}">${txt_}</text>`;
+  return `<defs><linearGradient id="plOuro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF07A"/><stop offset="0.55" stop-color="#FFC21A"/><stop offset="1" stop-color="#FF9F0A"/></linearGradient>` +
+    `<linearGradient id="plTopo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0.62"/><stop offset="0.7" stop-color="#000" stop-opacity="0.3"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient></defs>` +
+    `<rect width="${W}" height="430" fill="url(#plTopo)" opacity="${r3(op)}"/>` +
+    `<g opacity="${r3(op)}" transform="translate(960 ${f1(220 + dy)}) scale(${r3(k)}) translate(-960 -220)" font-family="Anton" text-anchor="middle" letter-spacing="2">` +
+    `<g transform="rotate(-2.5 960 220)">${linha(960, 158, 122, '#FFFFFF', l1)}${linha(960, 328, 172, 'url(#plOuro)', l2)}</g></g>`;
 }
 
 // ====================================================================== 1. O GANCHO: a sacada do palácio
@@ -42,6 +51,9 @@ function ganchoTxt(t, txt) {
 // o monte da crucificação (montagem: Mateus 27:24, Lucas 23:44-45 e João 19:34). Poucos elementos: o arco, a
 // balaustrada, Pilatos e a bacia; fora, o céu, a cidade e o monte.
 const T_MEIO = () => pw(2, 'meiodia'), T_BRILHAR = () => pw(2, 'brilhar'), T_PERF = () => pw(3, 'perfurou');
+// a passagem da cruz para a bacia: sem preto, a câmera mergulha na cruz e o corte cai no movimento (Giovanni, 2026-12-07:
+// o preto depois da lança quebrava o ritmo; o único corte forte é o do fim do gancho)
+const T_CORTE = () => fim(3) + 0.15;
 // o monte é desenhado num espaço próprio (topo em (960, 560)) e entra no cenário pequeno e longe
 const GX = 1235, GY = 452, GS = 0.3;
 const gw = (x, y) => [GX + (x - 960) * GS, GY + (y - 560) * GS]; // ponto do monte -> cenário
@@ -261,7 +273,7 @@ function scPalacio(t) {
   const p2 = E.inOut(prog(t, tM - 0.2, seg(3) - 0.15));
   let cx = lerp(960 - 235 * perto, 1000, p2), cy = lerp(540 + 44 * perto, 506, p2), z = lerp(1 + 0.07 * pouso + 0.36 * perto + 0.02 * prog(t, 0, tM), 1.2, p2);
   const soco = t < T + 0.02 ? 0 : 0.5 * EZ.snap(prog(t, T + 0.02, T + 0.14)) * (1 - 0.55 * E.inOut(prog(t, T + 0.14, T + 0.7)));
-  cx = lerp(cx, mx, zIn); cy = lerp(cy, my, zIn); z = lerp(z, 5.2, zIn) + soco + 0.4 * prog(t, T + 0.14, fim(3) + 0.4);
+  cx = lerp(cx, mx, zIn); cy = lerp(cy, my, zIn); z = (lerp(z, 5.2, zIn) + soco + 0.4 * prog(t, T + 0.14, fim(3) + 0.4)) * (1 + 1.5 * E.in(prog(t, T_CORTE() - 0.34, T_CORTE())));
   const [sx, sy] = tremor(t, T + 0.1, 24, 0.5);
   const kF = lerp(0.9, 1, zIn), ver = (inner, k, kz) => olhar(inner, 960 + (cx - 960) * k, 540 + (cy - 540) * k, 1 + (z - 1) * kz, sx, sy);
   let svg = PL_DEFS + ver(far, kF, kF);
@@ -282,10 +294,8 @@ function scPalacio(t) {
       g += `<path d="M ${f1(px + Math.cos(a - wd) * r1)} ${f1(py + Math.sin(a - wd) * r1)} L ${f1(px + Math.cos(a) * r2)} ${f1(py + Math.sin(a) * r2)} L ${f1(px + Math.cos(a + wd) * r1)} ${f1(py + Math.sin(a + wd) * r1)} Z"/>`; }
     svg += `<g fill="#F2F5FF" opacity="${r3((1 - ri) * 0.85)}">${g}</g>`;
   }
-  const fecha = E.inOut(prog(t, fim(3) - 0.42, fim(3) + 0.2));
-  if (fecha > 0) svg += iris(px, py, lerp(1300, 0, fecha));
   const r = out(svg, { vig: 0.9 + 0.5 * d });
-  return { svg: r.svg + PE_LEGENDA + ganchoTxt(t, 'POR QUE PILATOS LAVOU AS MÃOS?'), html: '' };
+  return { svg: r.svg + PE_LEGENDA + ganchoTxt(t, 'POR QUE PILATOS|LAVOU AS MÃOS?'), html: '' };
 }
 
 // ====================================================================== 2. A LACUNA: cada evangelho guardou um pedaço
@@ -356,7 +366,7 @@ function scEvangelhos(t) {
   const tMat = pw(4, 'mateus'), junta = E.inOut(prog(t, seg(9) + 0.1, seg(9) + 1.1));
   let s = fundoMesa(t, 1);
   // 1º a bacia sozinha; some quando o rolo de Mateus chega
-  const solo = (1 - prog(t, tMat - 0.25, tMat + 0.1));
+  const solo = (1 - prog(t, tMat - 0.25, tMat + 0.1));  // a bacia já está lá no corte
   if (solo > 0.01) { const z = 1 + 0.1 * E.inOut(prog(t, seg(4) - 0.2, tMat)); s += OP(solo, G(960, 560, z, brilho(0, 60, 620, 0.5 + 0.25 * pp(t, pw(4, 'água'), 0.3)) + baciaGrande(t, { cai: T_GOTAS() }))); }
   const vez = [[tMat - 0.1, seg(5) - 0.1], [seg(6), seg(7) - 0.2], null, [seg(7), seg(8) - 0.2], [seg(8), seg(9) - 0.1]];
   const ativo = (a) => (a ? E.inOut(prog(t, a[0] - 0.05, a[0] + 0.3)) * (1 - E.inOut(prog(t, a[1], a[1] + 0.3))) : 0);
@@ -377,9 +387,10 @@ function scEvangelhos(t) {
     s += rolo(x, ROLO.y, k, b.nome, dentro, { hl, dim: algum * (1 - hlAll[i]), cheio, rot, dy, abre });
   });
   if (junta > 0.3) s += brilho(960, ROLO.y, 700, 0.5 * E.inOut(prog(t, seg(9) + 0.8, seg(9) + 1.6)));
-  const z = 1.0 + 0.04 * prog(t, seg(4), seg(9)) + 0.08 * junta;
+  const chega = 1 - EZ.snap(prog(t, T_CORTE(), T_CORTE() + 0.55));
+  const z = 1.0 + 0.04 * prog(t, seg(4), seg(9)) + 0.08 * junta + 0.42 * chega;
   const fade = prog(t, sub(9, 2)[0] - 0.45, sub(9, 2)[0] - 0.22);
-  const r = out(olhar(s, 960, 540, z) + iris(960, 580, 1500 * E.out(prog(t, seg(4) - 0.15, seg(4) + 0.6))) + (fade > 0 ? `<rect width="${W}" height="${H}" fill="#000" opacity="${r3(fade)}"/>` : ''), { vig: 1.3 });
+  const r = out(olhar(s, 960, 540, z) + (chega > 0.6 ? `<rect width="${W}" height="${H}" fill="#FFE2A8" opacity="${r3((chega - 0.6) * 0.5)}"/>` : '') + (fade > 0 ? `<rect width="${W}" height="${H}" fill="#000" opacity="${r3(fade)}"/>` : ''), { vig: 1.3 });
   return { svg: r.svg + PE_LEGENDA, html: '' };
 }
 
@@ -465,7 +476,7 @@ const SOM = () => {
   s.push([0.05, 'lavar', 0.48, t0 - 0.05], [t1 + 0.4, 'lavar', 0.5, tM + 0.5 - (t1 + 0.4)]);
   s.push([t0 + 0.16, 'sai_agua', 0.5], [t0 + 0.7, 'gota', 0.42], [t0 + 1.25, 'gota', 0.34], [t0 + 1.9, 'gota', 0.28], [t1 + 0.42, 'entra_agua', 0.42]);
   s.push([tM + 0.2, 'rajada', 0.62, seg(3) + 0.5 - (tM + 0.2)], [tM + 1.2, 'gota', 0.34], [tM + 2.1, 'gota', 0.26]);
-  s.push([seg(3) - 0.15, 'voo', 0.5, T - 0.1 - (seg(3) - 0.15)], [T + 0.02, 'lanca', 0.8], [T + 0.1, 'golpe', 1], [fim(3) - 0.42, 'fecha', 0.45]);
+  s.push([seg(3) - 0.15, 'voo', 0.5, T - 0.1 - (seg(3) - 0.15)], [T + 0.02, 'lanca', 0.8], [T + 0.1, 'golpe', 1], [T_CORTE() - 0.42, 'whoosh2', 0.5]);
   // 2. a mesa: a gota na bacia, os rolos desenrolando, a pena a cada pedaço que um evangelho guardou
   T_GOTAS().forEach((tg, i) => s.push([tg, 'gota', i ? 0.6 : 0.72]));
   [0, 1, 2, 3].forEach((i) => s.push([T_ROLO(i) + 0.08, 'pergaminho', i ? 0.4 : 0.55]));
@@ -482,8 +493,8 @@ const SOM = () => {
 };
 
 const SCENES = [
-  { a: 0, b: seg(4) - 0.15, f: scPalacio, ref: [[seg(1), 'Mateus 27:24'], [seg(2), 'Lucas 23:44-45'], [seg(3), 'João 19:34']], dark: true },
-  { a: seg(4) - 0.15, b: sub(9, 2)[0] - 0.22, f: scEvangelhos, ref: null, dark: true },
+  { a: 0, b: T_CORTE(), f: scPalacio, ref: [[seg(1), 'Mateus 27:24'], [seg(2), 'Lucas 23:44-45'], [seg(3), 'João 19:34']], dark: true },
+  { a: T_CORTE(), b: sub(9, 2)[0] - 0.22, f: scEvangelhos, ref: null, cut: true, dark: true },
   { a: sub(9, 2)[0] - 0.22, b: seg(10) - 0.2, f: scSete, ref: null, dark: true },
   { a: seg(10) - 0.2, b: DURATION + 1, f: scAgua, ref: null, dark: true },
 ];

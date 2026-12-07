@@ -9,8 +9,9 @@
 # O desenho da trilha (o que a música faz em cada momento do gancho):
 #   0 s         entra junto com a imagem: bordão grave e duduk sozinho (mistério), com um golpe grave bem baixo no 1º quadro
 #   o sol apaga  bordão sombrio que cresce, com o vento subindo; os pássaros do começo se calam
-#   a lança     a música some 0,3 s antes (o silêncio prepara o golpe), golpe na palavra "perfurou", lamento de violoncelo
-#   os rolos    pizzicato de mistério com pulso (a lista dos quatro evangelhos anda no ritmo), mais alto nas sete marcas,
+#   a lança     o bordão desce para dentro do golpe na palavra "perfurou" e o pulso de pizzicato nasce dele, sem silêncio
+#               nem preto (Giovanni, 2026-12-07: o ritmo segue até o corte do fim)
+#   os rolos    o mesmo pizzicato, com pulso (a lista dos quatro evangelhos anda no ritmo), mais alto nas sete marcas,
 #               e termina sem resolver em "sete vezes"
 #   o fim       quase nada (violoncelo grave e lento) debaixo de "aquela água não lavou nada" e uma batida grave depois de "nada"
 # - Voz: a trilha de áudio do próprio vídeo. Sempre na frente: a música abaixa enquanto a voz fala e sobe nas pausas.
@@ -201,9 +202,8 @@ JD, JZ, MA = 'jesus-dormiu-na-tempestade/sons/', 'jezabel-historia/sons/', 'me-a
 # enquanto ela fala; ('pico', dB) acerta o pico do trecho em relação ao pico da voz (trecho sem fala).
 MUSICA_ = [
     (0.0, 6.9, JZ + 'ato1', 4.8, 0.2, 0.9, -13),                      # noite: bordão de violoncelo e duduk sozinho
-    (6.2, TP - 0.3, JD + 'tempestade', 13.4 - (TP - 6.2), 0.9, 0.28, -10.5),  # bordão sombrio, nuvens se juntando; corta antes do golpe
-    (TP, seg(4) - 0.1, JZ + 'vinha', 72.4, 0.05, 0.6, -12),           # lamento de violoncelo depois do golpe
-    (seg(4) - 0.15, TS + 0.4, JD + 'gancho', 41.6 - (fim(9) + 0.1) + seg(4) - 0.15, 0.5, 0.6, -14),   # pizzicato de mistério: os quatro rolos
+    (6.2, TP + 0.12, JD + 'tempestade', 13.4 - (TP - 6.2), 0.9, 0.4, -10.5),  # bordão sombrio, nuvens se juntando; desce para dentro do golpe
+    (TP - 0.05, TS + 0.4, JD + 'gancho', 41.6 - (fim(9) + 0.1) + TP - 0.05, 0.35, 0.6, -14),   # o pulso de pizzicato nasce no golpe e segue sem parar pelos rolos
     (TS - 0.2, fim(9) + 0.25, JD + 'gancho', 41.6 - (fim(9) + 0.1) + TS - 0.2, 0.6, 0.3, -11.5),      # o mesmo, mais alto, nas sete marcas; acaba sem resolver
     (seg(10) - 0.4, TF + 0.05, JD + 'grito', 17.0, 0.7, 0.5, -15.5),  # violoncelo grave e lento: "não lavou nada"
     (TF - 0.72, DUR, JZ + 'carmelo', 82.22 - 0.72, 0.5, 1.4, ('pico', -10)),  # a batida grave e escura depois de "nada"
