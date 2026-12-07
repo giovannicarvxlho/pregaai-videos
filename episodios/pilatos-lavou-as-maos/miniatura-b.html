@@ -6,22 +6,44 @@
 <style>
 html, body { margin: 0; width: 1280px; height: 720px; overflow: hidden; background: #111; }
 svg { position: absolute; inset: 0; }
-/* Miniatura do longo no YouTube (ESCALA=2 node capa.cjs pilatos-lavou-as-maos miniatura-b gera 2560x1440): arte do GPT, sem texto; nada no canto de baixo à direita.
-   A arte vem do prompt miniatura-b-arte.prompt.txt (padrão de 2026-12-03); o recorte cobre o quadro, centrado em cx, cy. */
+/* Miniatura B do longo no YouTube (ESCALA=2 node capa.cjs pilatos-lavou-as-maos miniatura-b gera 2560x1440), feita com o
+   boneco do vídeo enquanto a arte do ChatGPT não chega (quando chegar, miniatura-b-arte.html a usa). Motivo: confronto.
+   Pilatos de perto à esquerda, desconfiado, e Jesus em silhueta contra a janela, à direita: os dois a sós dentro do
+   palácio, na madrugada fria ("Que é a verdade?", João 18:33-38). Jesus sem close de rosto (regra da miniatura).
+   Varia da A: o lado do herói, a luz fria e o lugar. Sem texto; nada no canto de baixo à direita. */
 </style>
 </head>
 <body>
-<svg id="art" viewBox="0 0 1280 720" width="1280" height="720"></svg>
+<svg id="art" viewBox="0 0 1920 1080" width="1280" height="720"></svg>
 <script src="data.js"></script>
 <script src="../../lib.js"></script>
 <script src="../../boneco-lib.js"></script>
 <script src="../../capa-lib.js"></script>
+<script src="scenes.js"></script>
 <script>
 window.SIZE = [1280, 720];
-const arte = new Image(); arte.src = 'miniatura-b-arte.jpg';
-window.ready = arte.decode().then(() => {
-  document.getElementById('art').innerHTML = capaArte('miniatura-b-arte.jpg', arte.naturalWidth, arte.naturalHeight, { W: 1280, H: 720 });
-});
+function miniaturaB() {
+  const t = 3.2;
+  let s = `<defs><linearGradient id="mbF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#121A30"/><stop offset="1" stop-color="#1E1A2A"/></linearGradient>` +
+    `<filter id="mbSil" x="-20%" y="-20%" width="140%" height="140%"><feFlood flood-color="#0A0E1C"/><feComposite in2="SourceAlpha" operator="in"/></filter></defs>` +
+    `<rect x="-200" y="-200" width="2320" height="1480" fill="url(#mbF)"/>`;
+  // a janela alta em arco, com o céu da madrugada, atrás de Jesus
+  s += capaLuz(1440, 520, 820, '#8FB8FF', 0.75);
+  s += `<path d="M 1170 960 L 1170 360 A 270 270 0 0 1 1710 360 L 1710 960 Z" fill="#CFE0FF" stroke="#0A0E1C" stroke-width="10"/>`;
+  s += `<path d="M 1170 960 L 1170 360 A 270 270 0 0 1 1710 360 L 1710 960 Z" fill="#FFFFFF" opacity="0.35"/>`;
+  s += ``;
+  s += `<rect x="-200" y="960" width="2320" height="400" fill="#141224"/>`;
+  // Jesus em silhueta, de pé contra a janela, as mãos amarradas na frente (João 18:12)
+  const J = jesusPreso({ x: 1440, y: 1010, s: 1.25, t, face: { look: [-0.6, 0] }, flip: true });
+  s += `<g filter="url(#mbSil)">${J.tudo}</g>`;
+  // Pilatos de perto, à esquerda, olhando para Jesus com uma sobrancelha erguida
+  s += capaLuz(560, 430, 620, '#7FA6E8', 0.5);
+  const face = { look: [0.7, -0.05], wide: 0.35, blink: 0, curve: -0.3, mw: 20, lid: 0.25, brow: [[0.5, 0.1], [-0.7, 0.7]] };
+  const P = fig({ x: 560, y: 1640, s: 2.55, c: PILATOS, t, face, tilt: 4 });
+  s += P.tudo;
+  return s + capaVinheta(0.6);
+}
+window.ready = Promise.resolve().then(() => { document.getElementById('art').innerHTML = DEFS + BONECO_DEFS + PL_DEFS + miniaturaB(); });
 </script>
 </body>
 </html>

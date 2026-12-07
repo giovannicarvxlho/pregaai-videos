@@ -6,22 +6,43 @@
 <style>
 html, body { margin: 0; width: 1280px; height: 720px; overflow: hidden; background: #111; }
 svg { position: absolute; inset: 0; }
-/* Miniatura do longo no YouTube (ESCALA=2 node capa.cjs pilatos-lavou-as-maos miniatura-a gera 2560x1440): arte do GPT, sem texto; nada no canto de baixo à direita.
-   A arte vem do prompt miniatura-a-arte.prompt.txt (padrão de 2026-12-03); o recorte cobre o quadro, centrado em cx, cy. */
+/* Miniatura A do longo no YouTube (ESCALA=2 node capa.cjs pilatos-lavou-as-maos miniatura-a gera 2560x1440), feita com o
+   boneco do vídeo enquanto a arte do ChatGPT não chega (quando chegar, miniatura-a-arte.html a usa). Motivo: espetáculo.
+   Pilatos grande à direita, com as mãos erguidas e pingando sobre a bacia, e a multidão em silhueta lá embaixo, à esquerda,
+   na luz dourada da manhã (Mateus 27:24; João 18:28). Sem texto; nada no canto de baixo à direita (a duração). */
 </style>
 </head>
 <body>
-<svg id="art" viewBox="0 0 1280 720" width="1280" height="720"></svg>
+<svg id="art" viewBox="0 0 1920 1080" width="1280" height="720"></svg>
 <script src="data.js"></script>
 <script src="../../lib.js"></script>
 <script src="../../boneco-lib.js"></script>
 <script src="../../capa-lib.js"></script>
+<script src="scenes.js"></script>
 <script>
 window.SIZE = [1280, 720];
-const arte = new Image(); arte.src = 'miniatura-a-arte.jpg';
-window.ready = arte.decode().then(() => {
-  document.getElementById('art').innerHTML = capaArte('miniatura-a-arte.jpg', arte.naturalWidth, arte.naturalHeight, { W: 1280, H: 720 });
-});
+// casas baixas da cidade, em silhueta clara, no horizonte (Jerusalém pela manhã)
+function cidadeLonge() {
+  let g = '';
+  [[-100, 120, 70], [60, 160, 95], [260, 110, 60], [420, 180, 120], [640, 130, 80], [820, 150, 100], [1010, 120, 70]].forEach(([x, w, h]) => { g += `<rect x="${x}" y="${700 - h}" width="${w}" height="${h + 20}" fill="#D99A66" opacity="0.55"/>`; });
+  return g;
+}
+function miniaturaA() {
+  const t = 3.2;
+  let s = `<defs><linearGradient id="maF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9A066"/><stop offset="0.55" stop-color="#F6CF92"/><stop offset="1" stop-color="#7A4A2E"/></linearGradient></defs><rect x="-200" y="-200" width="2320" height="1480" fill="url(#maF)"/>`;
+  s += capaLuz(640, 300, 900, '#FFF1C8', 0.9);
+  // a praça lá embaixo: o chão e a multidão em silhueta, de braços erguidos
+  s += `<path d="M -200 700 Q 500 640 1200 700 L 1200 1300 L -200 1300 Z" fill="#8A5A3C" opacity="0.6"/>`;
+  s += cidadeLonge();
+  s += multidao(t, { x0: -80, x1: 1100, y0: 850, y1: 950, fileiras: 3, n: 13, s0: 0.42, s1: 0.6, c: POVO, seed: 4, bracos: 0.9, sil: '#4A2A22', silFileiras: 3 });
+  // o parapeito da sacada
+  s += `<rect x="-200" y="900" width="2320" height="240" fill="#B48A62"/><rect x="-200" y="900" width="2320" height="18" fill="#E2C49A"/><line x1="-200" y1="900" x2="2120" y2="900" ${stk(6)}/>`;
+  s += capaLuz(1300, 420, 760, '#FFB25A', 0.7);
+  const face = { look: [-0.25, -0.05], wide: 0.8, blink: 0, curve: -0.6, mw: 24, brow: [[-0.8, 0.6], [-0.8, 0.6]] };
+  s += pilatosBacia(t, { x: 1270, y: 1330, s: 2.3 }, { maoL: MAO.mostraL, maoR: MAO.mostraR, face, agito: 0.4, pingam: 1, tilt: -3 });
+  return s + capaVinheta(0.55);
+}
+window.ready = Promise.resolve().then(() => { document.getElementById('art').innerHTML = DEFS + BONECO_DEFS + PL_DEFS + miniaturaA(); });
 </script>
 </body>
 </html>
