@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face { font-family: Geist; src: url(../../node_modules/@expo-google-fonts/geist/600SemiBold/Geist_600SemiBold.ttf); font-weight: 600; }
+@font-face { font-family: Geist; src: url(../../node_modules/@expo-google-fonts/geist/800ExtraBold/Geist_800ExtraBold.ttf); font-weight: 800; }
+@font-face { font-family: Lora; src: url(../../node_modules/@expo-google-fonts/lora/500Medium_Italic/Lora_500Medium_Italic.ttf); font-weight: 500; font-style: italic; }
+@font-face { font-family: Anton; src: url(../../node_modules/@expo-google-fonts/anton/400Regular/Anton_400Regular.ttf); }
+@font-face { font-family: 'Geist Mono'; src: url(../../node_modules/@expo-google-fonts/geist-mono/500Medium/GeistMono_500Medium.ttf); font-weight: 500; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { width: 1080px; height: 1920px; overflow: hidden; background: #0B1220; }
+#f { position: relative; width: 1080px; height: 1920px; overflow: hidden; color: #fff; font-family: Geist; -webkit-font-smoothing: antialiased; }
+.bg { position: absolute; inset: 0; background-size: cover; background-repeat: no-repeat; }
+.veu { position: absolute; inset: 0; }
+.bloco { position: absolute; left: 90px; right: 90px; }
+.olho { font: 600 34px/1 'Geist Mono'; letter-spacing: 0.12em; color: #6FB1FC; text-transform: uppercase; margin-bottom: 34px; }
+.tit { font: 400 118px/1.04 Anton; text-transform: uppercase; letter-spacing: 0.005em; text-shadow: 0 6px 24px rgba(0,0,0,.55); }
+.tit.m { font-size: 96px; }
+.tit.p { font-size: 84px; }
+.tit b { font-weight: 400; color: #6FB1FC; }
+.sub { font: 600 46px/1.32 Geist; margin-top: 40px; color: #E8EEF8; text-shadow: 0 3px 14px rgba(0,0,0,.6); }
+.cit { font: italic 500 66px/1.28 Lora; margin-top: 10px; text-shadow: 0 4px 18px rgba(0,0,0,.6); }
+.ref { font: 500 36px/1 'Geist Mono'; letter-spacing: 0.06em; color: #B9C6DA; margin-top: 34px; }
+.lista { margin-top: 56px; display: flex; flex-direction: column; gap: 40px; }
+.lista div { font: 800 50px/1.22 Geist; padding-left: 64px; position: relative; }
+.lista div::before { content: ''; position: absolute; left: 0; top: 16px; width: 30px; height: 30px; border-radius: 50%; background: #2383E2; box-shadow: 0 0 0 8px rgba(35,131,226,.25); }
+.lista small { display: block; font: 600 38px/1.3 Geist; color: #B9C6DA; margin-top: 6px; }
+.nota { font: 600 40px/1.3 Geist; color: #DCE6F5; text-align: center; }
+.marca { font: 500 26px/1.3 Geist; color: #8A99B2; text-align: center; }
+</style>
+</head>
+<body>
+<div id="f"></div>
+<script>
+// Stories do Instagram, semana 1 (2026-12-07). Um quadro por ?f=<id>.
+// Zona segura: nada importante acima de y 250 (barra do perfil) nem abaixo de y 1650 (resposta e envio).
+// As figurinhas (enquete, teste, caixa de perguntas, link) entram no app, no espaço vazio indicado no guia.md.
+const ESC = 'linear-gradient(180deg, rgba(8,14,28,.82) 0%, rgba(8,14,28,.35) 38%, rgba(8,14,28,.35) 62%, rgba(8,14,28,.9) 100%)';
+const NOITE = 'radial-gradient(ellipse 900px 900px at 50% 46%, rgba(255,178,30,.20), rgba(0,0,0,0) 70%), linear-gradient(180deg, #0B1220, #121C33 60%, #0B1220)';
+const AZUL = 'radial-gradient(ellipse 1000px 800px at 50% 40%, rgba(35,131,226,.35), rgba(0,0,0,0) 70%), linear-gradient(180deg, #0B1220, #0F1B33)';
+const cruzes = `<svg width="1080" height="420" viewBox="0 0 1080 420" style="position:absolute;left:0;bottom:250px;opacity:.9">
+  <path d="M0 420 C 260 300, 420 250, 540 250 C 660 250, 820 300, 1080 420 Z" fill="#05080F"/>
+  <g fill="#05080F"><rect x="530" y="60" width="20" height="200"/><rect x="480" y="110" width="120" height="18"/>
+  <rect x="381" y="150" width="14" height="130"/><rect x="348" y="182" width="80" height="12"/>
+  <rect x="685" y="150" width="14" height="130"/><rect x="652" y="182" width="80" height="12"/></g></svg>`;
+const seta = (x, y, r) => `<svg width="220" height="220" viewBox="0 0 220 220" style="position:absolute;left:${x}px;top:${y}px;transform:rotate(${r}deg)">
+  <path d="M30 30 C 110 40, 170 90, 180 180" fill="none" stroke="#6FB1FC" stroke-width="14" stroke-linecap="round"/>
+  <path d="M135 160 L 182 190 L 205 138" fill="none" stroke="#6FB1FC" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+const F = {
+  // Sequência 1: Comece aqui (destaque fixo; objetivo: respostas na caixa de perguntas)
+  '1-1': { bg: ['../../episodios/_canal/arte-fundo.jpg', '90% 50%'], veu: ESC, html: `
+    <div class="bloco" style="top:300px"><div class="olho">Bem-vindo ao PregaAI</div>
+    <div class="tit">Chegou<br><b>agora?</b></div>
+    <div class="sub">Aqui a Bíblia vira história. Contada em poucos minutos e conferida na Bíblia NVI.</div></div>` },
+  '1-2': { veu: AZUL, html: `
+    <div class="bloco" style="top:330px"><div class="olho">O que tem aqui</div>
+    <div class="tit m">Três jeitos de<br>ver a <b>Bíblia</b></div>
+    <div class="lista">
+      <div>Histórias em 1 minuto<small>Nos Reels, todo dia</small></div>
+      <div>O detalhe que quase ninguém percebe<small>A parte que passa batido na leitura</small></div>
+      <div>A história completa<small>No YouTube, com começo, meio e fim</small></div>
+    </div></div>` },
+  '1-3': { bg: ['../../episodios/_canal/arte-fundo.jpg', '8% 50%'], veu: ESC, html: `
+    <div class="bloco" style="top:300px"><div class="tit m">Qual história<br>você quer<br><b>ver agora?</b></div></div>
+    <div class="bloco" style="top:1500px"><div class="nota">A mais votada vira vídeo.</div></div>` },
+  '1-4': { veu: NOITE, html: `
+    <div class="bloco" style="top:320px"><div class="tit m">Qual parte da<br>Bíblia você<br><b>nunca entendeu?</b></div>
+    <div class="sub">Pode perguntar sem vergonha. As perguntas viram vídeo.</div></div>` },
+
+  // Sequência 2: Pilatos (objetivo: assistir ao vídeo completo)
+  '2-1': { bg: ['../../out/pilatos-lavou-as-maos-capa-instagram-longo.jpg', '50% 50%'], veu: ESC, html: `
+    <div class="bloco" style="top:300px"><div class="olho">Teste rápido</div>
+    <div class="tit p">Quem perguntou<br>a Jesus: <b>"Que é<br>a verdade?"</b></div></div>` },
+  '2-2': { bg: ['../../out/pilatos-lavou-as-maos-capa-instagram-longo.jpg', '50% 50%'], veu: 'linear-gradient(180deg, rgba(8,14,28,.9) 0%, rgba(8,14,28,.55) 45%, rgba(8,14,28,.92) 100%)', html: `
+    <div class="bloco" style="top:300px"><div class="olho">Foi Pilatos · João 18:38</div>
+    <div class="tit p">Depois ele<br><b>lavou as mãos</b><br>e disse:</div>
+    <div class="cit" style="margin-top:36px">"Estou inocente do sangue deste homem."</div>
+    <div class="ref">Mateus 27:24</div></div>` },
+  '2-3': { bg: ['../../out/pilatos-lavou-as-maos-capa-instagram-longo.jpg', '50% 50%'], veu: ESC, html: `
+    <div class="bloco" style="top:300px"><div class="olho">Juntando os 4 evangelhos</div>
+    <div class="tit">Ele tentou<br>se livrar de<br>Jesus <b>7 vezes</b></div>
+    <div class="sub">E aquela água não lavou nada. A história inteira está no próximo story.</div></div>` },
+
+  // Sequência 3: para mandar a alguém (objetivo: envios por mensagem)
+  '3-1': { veu: NOITE, html: cruzes + `
+    <div class="bloco" style="top:560px"><div class="olho">A primeira frase de Jesus na cruz</div>
+    <div class="cit" style="font-size:76px">"Pai, perdoa-lhes, pois não sabem o que estão fazendo."</div>
+    <div class="ref">Lucas 23:34</div></div>` },
+  '3-2': { veu: NOITE, html: `
+    <div class="bloco" style="top:320px"><div class="tit m">Perdoar quem<br>te feriu, pra<br>você, <b>é...</b></div></div>` },
+  '3-3': { veu: NOITE, html: cruzes + `
+    <div class="bloco" style="top:330px"><div class="tit m">Tem alguém que<br>precisa ouvir<br><b>isso hoje?</b></div>
+    <div class="sub">Manda esse story pra essa pessoa.</div></div>` + seta(820, 1430, 8) },
+
+  // Sequência 4: app (objetivo: toque no link)
+  '4-1': { veu: AZUL, html: `
+    <div class="bloco" style="top:320px"><div class="tit m">Você já começou<br>a ler a Bíblia e<br><b>parou no meio?</b></div></div>` },
+  '4-2': { veu: AZUL, html: `
+    <div class="bloco" style="top:620px"><div class="tit">Não é falta<br>de <b>fé.</b></div>
+    <div class="sub" style="font-size:54px">Quase sempre falta um plano que caiba no seu dia.</div></div>` },
+  '4-3': { veu: AZUL, html: `
+    <div class="bloco" style="top:300px;text-align:center">
+      <img src="../../assets/icon.png" style="width:190px;height:190px;border-radius:44px;box-shadow:0 14px 40px rgba(0,0,0,.45)">
+      <div style="font:800 64px/1 Geist;margin-top:30px">PregaAI</div>
+      <div class="tit m" style="margin-top:50px">Faça seu plano<br><b>sob medida</b></div>
+      <div class="sub" style="margin-top:30px">Devocional diário com IA.<br>7 dias grátis para testar.</div>
+      <img src="../../assets/google-play-badge.png" style="height:120px;margin-top:56px">
+      <div class="nota" style="margin-top:28px">No iPhone: app.pregaai.com</div>
+    </div>
+    <div class="bloco" style="top:1500px"><div class="nota" style="color:#6FB1FC;font-weight:800">Toque no link ↓</div></div>
+    <div class="bloco" style="top:1608px"><div class="marca">Google Play e o logotipo do Google Play são marcas da Google LLC.</div></div>` },
+  // Alternativa sem figurinha de link (manda para a bio: um toque a mais).
+  '4-3-bio': { veu: AZUL, html: `
+    <div class="bloco" style="top:300px;text-align:center">
+      <img src="../../assets/icon.png" style="width:190px;height:190px;border-radius:44px;box-shadow:0 14px 40px rgba(0,0,0,.45)">
+      <div style="font:800 64px/1 Geist;margin-top:30px">PregaAI</div>
+      <div class="tit m" style="margin-top:50px">Faça seu plano<br><b>sob medida</b></div>
+      <div class="sub" style="margin-top:30px">Devocional diário com IA.<br>7 dias grátis para testar.</div>
+      <img src="../../assets/google-play-badge.png" style="height:120px;margin-top:56px">
+      <div class="nota" style="margin-top:28px">No iPhone: app.pregaai.com</div>
+    </div>
+    <div class="bloco" style="top:1500px"><div class="nota" style="color:#6FB1FC;font-weight:800">Link na bio do perfil</div></div>
+    <div class="bloco" style="top:1608px"><div class="marca">Google Play e o logotipo do Google Play são marcas da Google LLC.</div></div>` },
+};
+
+const id = new URLSearchParams(location.search).get('f');
+const q = F[id], el = document.getElementById('f');
+if (!q) throw new Error('quadro não existe: ' + id);
+el.innerHTML = (q.bg ? `<div class="bg" style="background-image:url('${q.bg[0]}');background-position:${q.bg[1]}"></div>` : '')
+  + `<div class="veu" style="background:${q.veu}"></div>` + q.html;
+window.QUADROS = Object.keys(F);
+window.ready = document.fonts.ready.then(() => Promise.all([...document.images].map((i) => i.complete ? 0 : new Promise((r) => { i.onload = r; i.onerror = r; }))));
+</script>
+</body>
+</html>
