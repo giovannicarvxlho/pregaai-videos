@@ -442,7 +442,7 @@ function cartaoVersiculo(t, t0, texto, ref, o = {}) {
   const linhas = texto.split('|').map((x) => x.trim()), palavras = linhas.map((l) => l.split(/\s+/));
   const total = palavras.flat().length, fonte = (px) => `${px}px "Gasoek One"`;
   const larg = Math.max(...linhas.map((l) => measure('“' + l + '”', fonte(tam))));
-  const fs = Math.min(tam, (tam * 1560) / Math.max(1, larg)), esp = measure(' ', fonte(fs));
+  const fs = Math.min(o.tamMax ?? tam, (tam * (o.larg ?? 1560)) / Math.max(1, larg)), esp = measure(' ', fonte(fs));
   let tx = 0, ty = 0;
   for (let k = 0; k < total; k++) { const [a, b] = tremor(t, t0 + 0.35 + k * passo, 7, 0.25); tx += a; ty += b; }
   let s = `<rect x="-500" y="-400" width="2920" height="1900" fill="#1E1418"/><circle cx="960" cy="470" r="900" fill="url(#jzGlow)" opacity="${r3(0.2 + 0.05 * Math.sin(t * 2))}"/>`;
@@ -4452,7 +4452,10 @@ const BLOCO_13 = (() => {
     { a: at(113), b: at(114), f: scNada, ref: null, cut: true },
     { a: at(114), b: T_JUST, f: (t) => scLuz(t, false), ref: null, cut: true },
     { a: T_JUST, b: T_CARD, f: (t) => scLuz(t, true), ref: null, cut: true },
-    { a: T_CARD, b: at(115), f: (t) => cartaoVersiculo(t, T_CARD, 'O sangue de Jesus, seu Filho,|nos purifica de todo pecado', '1 JOÃO 1:7', { passo: PASSO }), ref: null, cut: true },
+    { a: T_CARD, b: at(115), f: (t) => (typeof FOCO !== 'undefined' && FOCO
+      // no curto em pé (layout foco), a janela tem ~600 px de largura: o versículo em 4 linhas estreitas, para não cortar
+      ? cartaoVersiculo(t, T_CARD, 'O sangue de|Jesus, seu Filho,|nos purifica|de todo pecado', '1 JOÃO 1:7', { passo: PASSO, larg: 520, tamMax: 130 })
+      : cartaoVersiculo(t, T_CARD, 'O sangue de Jesus, seu Filho,|nos purifica de todo pecado', '1 JOÃO 1:7', { passo: PASSO })), ref: null, cut: true },
     { a: at(115), b: at(116), f: scPia, ref: null, cut: true },
     { a: at(116), b: T_CEL, f: scPega, ref: null, cut: true },
     { a: T_CEL, b: T_APP, f: (t) => scTela(t, false), ref: null, cut: true },
