@@ -196,13 +196,13 @@ def celular(x, quanto=1.0):
 
 # ------------------------------------------------------------------ música
 cues = T['SOM']
-TP, TF, TS = vt(T['T_PERF']), vt(T['T_FIM']), vt(T['T_SETE'])
+TP, TF, TS, TM = vt(T['T_PERF']), vt(T['T_FIM']), vt(T['T_SETE']), vt(T['T_MEIO'])
 JD, JZ, MA = 'jesus-dormiu-na-tempestade/sons/', 'jezabel-historia/sons/', 'me-afastei-de-deus/sons/'
 # (início, fim, peça, ponto da peça que cai no início, entrada, saída, nível): o nível é em LU em relação à voz
 # enquanto ela fala; ('pico', dB) acerta o pico do trecho em relação ao pico da voz (trecho sem fala).
 MUSICA_ = [
-    (0.0, 6.9, JZ + 'ato1', 4.8, 0.2, 0.9, -13),                      # noite: bordão de violoncelo e duduk sozinho
-    (6.2, TP + 0.12, JD + 'tempestade', 13.4 - (TP - 6.2), 0.9, 0.4, -10.5),  # bordão sombrio, nuvens se juntando; desce para dentro do golpe
+    (0.0, TM - 1.0, JZ + 'ato1', 4.8, 0.2, 0.9, -13),                      # noite: bordão de violoncelo e duduk sozinho
+    (TM - 1.7, TP + 0.12, JD + 'tempestade', 13.4 - (TP - TM + 1.7), 0.9, 0.4, -10.5),  # bordão sombrio, nuvens se juntando; desce para dentro do golpe
     (TP - 0.05, TS + 0.4, JD + 'gancho', 41.6 - (fim(9) + 0.1) + TP - 0.05, 0.35, 0.6, -14),   # o pulso de pizzicato nasce no golpe e segue sem parar pelos rolos
     (TS - 0.2, fim(9) + 0.25, JD + 'gancho', 41.6 - (fim(9) + 0.1) + TS - 0.2, 0.6, 0.3, -11.5),      # o mesmo, mais alto, nas sete marcas; acaba sem resolver
     (seg(10) - 0.4, TF + 0.05, JD + 'grito', 17.0, 0.7, 0.5, -15.5),  # violoncelo grave e lento: "não lavou nada"

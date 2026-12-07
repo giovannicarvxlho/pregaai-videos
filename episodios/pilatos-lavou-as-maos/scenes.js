@@ -27,14 +27,14 @@ const HERODES = { skin: '#C68B59', hair: '#2A1D16', hairType: 'short', beard: tr
 const JESUS = { skin: '#B97A4A', hair: '#2F2622', hairType: 'wild', beard: true, beardLen: 16, robe: '#EFE6D6', sash: '#C9A45A', shoe: '#5A3A22' };
 
 // Texto do gancho no 1º quadro, no terço de cima, até ~3 s (Giovanni, 2026-12-07: "o texto inicial devia ficar mais
-// destacado"). Duas linhas em Anton: a de cima branca, a de baixo maior e dourada (o degradê das miniaturas do canal),
+// destacado"). Fica até o fim da pergunta falada. Duas linhas em Anton: a de cima branca, a de baixo maior e dourada (o degradê das miniaturas do canal),
 // com borda preta grossa, sombra dura e uma faixa escura atrás, porque o céu do começo é claro. Já está inteiro no
 // quadro 0; entra com um soco de escala, dá um pulso quando a voz diz "mãos" e sai subindo.
 function ganchoTxt(t, txt) {
-  const sai = prog(t, 2.75, 3.05), op = 1 - sai;
+  const sai = prog(t, fim(0) + 0.05, fim(0) + 0.35), op = 1 - sai;
   if (op <= 0) return '';
   const [l1, l2] = txt.split('|');
-  const k = lerp(1.14, 1, EZ.over(prog(t, 0, 0.32))) * (1 + 0.05 * Math.sin(PI * prog(t, pw(0, 'mãos') - 0.05, pw(0, 'mãos') + 0.3)));
+  const k = lerp(1.09, 1, EZ.over(prog(t, 0, 0.32))) * (1 + 0.05 * Math.sin(PI * prog(t, pw(0, 'mãos') - 0.05, pw(0, 'mãos') + 0.3)));
   const dy = -40 * E.in(sai), linha = (x, y, fs, fill, txt_) =>
     `<text x="${x}" y="${y + 12}" font-size="${fs}" fill="#000" opacity="0.55">${txt_}</text>` +
     `<text x="${x}" y="${y}" font-size="${fs}" fill="none" stroke="#0B0B0B" stroke-width="${f1(fs * 0.2)}" stroke-linejoin="round">${txt_}</text>` +
@@ -43,7 +43,7 @@ function ganchoTxt(t, txt) {
     `<linearGradient id="plTopo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0.62"/><stop offset="0.7" stop-color="#000" stop-opacity="0.3"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient></defs>` +
     `<rect width="${W}" height="430" fill="url(#plTopo)" opacity="${r3(op)}"/>` +
     `<g opacity="${r3(op)}" transform="translate(960 ${f1(220 + dy)}) scale(${r3(k)}) translate(-960 -220)" font-family="Anton" text-anchor="middle" letter-spacing="2">` +
-    `<g transform="rotate(-2.5 960 220)">${linha(960, 158, 122, '#FFFFFF', l1)}${linha(960, 328, 172, 'url(#plOuro)', l2)}</g></g>`;
+    `<g transform="rotate(-2.5 960 220)">${linha(960, 136, 86, '#FFFFFF', l1)}${linha(960, 326, 160, 'url(#plOuro)', l2)}</g></g>`;
 }
 
 // ====================================================================== 1. O GANCHO: a sacada do palácio
@@ -295,7 +295,7 @@ function scPalacio(t) {
     svg += `<g fill="#F2F5FF" opacity="${r3((1 - ri) * 0.85)}">${g}</g>`;
   }
   const r = out(svg, { vig: 0.9 + 0.5 * d });
-  return { svg: r.svg + PE_LEGENDA + ganchoTxt(t, 'POR QUE PILATOS|LAVOU AS MÃOS?'), html: '' };
+  return { svg: r.svg + PE_LEGENDA + ganchoTxt(t, 'POR QUE QUEM MANDOU CRUCIFICAR|LAVOU AS MÃOS?'), html: '' };
 }
 
 // ====================================================================== 2. A LACUNA: cada evangelho guardou um pedaço

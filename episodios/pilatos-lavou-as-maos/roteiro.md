@@ -3,10 +3,11 @@
 **Status: aguardando validação do Giovanni.** Versão 2 (2026-12-07). Substitui a versão 1 (curto de 59 s) a pedido do Giovanni: "esse vídeo será um vídeo do mesmo tamanho do viral. Quero seguir a mesma estrutura do vídeo viral". Longo 16:9 no molde de `sete-frases-na-cruz` (Fórmula v6, M1 a M10). 7102 caracteres: ~8:36 de fala a 1,0 (826 por minuto, a taxa do viral) e ~8:55 com o cartão final. O viral tem 8:38. ~3.600 créditos da ElevenLabs no v4 Turbo.
 
 ## Aposta
-- **Gancho:** "Por que Pilatos lavou as mãos? Ele disse: 'Estou inocente do sangue deste homem.' Naquele mesmo dia, perto do meio-dia, o sol deixou de brilhar. E um soldado romano perfurou o lado de Jesus com uma lança." (tipo: pergunta-paradoxo de "por que", seguida da escada de acontecimentos do viral; gancho do Giovanni)
+- **Gancho:** "Por que o homem que mandou crucificar Jesus lavou as mãos? Ele disse: 'Estou inocente do sangue deste homem.' Naquele mesmo dia, perto do meio-dia, o sol deixou de brilhar. E um soldado romano perfurou o lado de Jesus com uma lança." (tipo: pergunta-paradoxo de "por que", seguida da escada de acontecimentos do viral; gancho do Giovanni)
 - **Origem do tema:** canal (o viral das 7 frases: estrutura, imagem do monte em silhueta e o céu apagando; a Paixão tem o melhor clique dos longos, 2,8% a 5,2%) e ideia do Giovanni.
 - **O que muda em relação ao último vídeo do mesmo formato:** a imagem dos 10 s iniciais faz o que a voz diz, frase a frase, como no viral: as mãos na água, a cruz em silhueta em "sangue deste homem", o sol apagando, a lança e a tela preta.
-- **Texto no 1º quadro (de 0 a 3 s):** "POR QUE PILATOS *LAVOU AS MÃOS*?"
+- **Texto no 1º quadro (até o fim da pergunta falada, ~3,4 s):** "POR QUE QUEM MANDOU CRUCIFICAR *LAVOU AS MÃOS*?"
+- **Mudança de 2026-12-07 (aprovada pelo Giovanni: "aprovado, pode narrar a parte 1 de novo"):** a 1ª frase era "Por que Pilatos lavou as mãos?", e a 2ª ("Estou inocente") parecia responder a pergunta aos 5 s. Agora a pergunta leva o contraste (quem mandou crucificar se diz inocente), como pede a leitura 32. Contra: a pergunta termina em 3,4 s, e não em 1,8 s.
 - **Previsão (TikTok, 48 h):** 3 s 55% (45 a 62) · 10 s 38% (30 a 45) · 30 s 22% (16 a 28) · tempo médio 60 s (40 a 90) · views 15 mil (3 mil a 200 mil) · views de quem não segue 9 mil (2 mil a 180 mil) · terminou 3% (1 a 6). Confiança: baixa. Base: o viral (3 s 61%) e os longos da cruz e da Jezabel.
 - **Como ler o teste (um vídeo só, decisão do Giovanni):** o 3 s e o 10 s contra o viral e os longos de 13/11 em diante. Indício, não prova: tema, pergunta e imagem mudam juntos.
 - **Curtos:** a definir com o Giovanni (a regra é de 50 a 60 s; o melhor Reel e o melhor Short do canal foram o recorte de 2:45 do viral).
@@ -28,7 +29,7 @@
 
 ## Para ler
 
-**Gancho.** Por que Pilatos lavou as mãos? Ele disse: "Estou inocente do sangue deste homem." Naquele mesmo dia, perto do meio-dia, o sol deixou de brilhar. E um soldado romano perfurou o lado de Jesus com uma lança. Só que tem um detalhe que quase ninguém percebe: essa água só aparece em Mateus. Cada evangelho guardou um pedaço daquele julgamento. Mateus guardou a água e o recado da mulher de Pilatos. Lucas guardou a ida de Jesus até Herodes. João guardou a conversa a sós entre Pilatos e Jesus. E é juntando os quatro que aparece uma coisa estranha: o homem que mandou crucificar Jesus tentou se livrar dele sete vezes. E, no fim, você vai entender por que aquela água não lavou nada.
+**Gancho.** ~~Por que Pilatos lavou as mãos?~~ **Por que o homem que mandou crucificar Jesus lavou as mãos?** Ele disse: "Estou inocente do sangue deste homem." Naquele mesmo dia, perto do meio-dia, o sol deixou de brilhar. E um soldado romano perfurou o lado de Jesus com uma lança. Só que tem um detalhe que quase ninguém percebe: essa água só aparece em Mateus. Cada evangelho guardou um pedaço daquele julgamento. Mateus guardou a água e o recado da mulher de Pilatos. Lucas guardou a ida de Jesus até Herodes. João guardou a conversa a sós entre Pilatos e Jesus. E é juntando os quatro que aparece uma coisa estranha: o homem que mandou crucificar Jesus tentou se livrar dele sete vezes. E, no fim, você vai entender por que aquela água não lavou nada.
 
 **Quem era Pilatos.** Primeiro, entenda quem era Pilatos. Pôncio Pilatos era o governador romano da Judeia. E não era um homem mole. Uma vez, contaram a Jesus que Pilatos tinha misturado o sangue de uns galileus com os sacrifícios deles. E só ele podia mandar alguém pra cruz. Os próprios líderes disseram isso com todas as letras: "Nós não temos o direito de executar ninguém." Ou seja, aquele julgamento dependia de um homem só. Guarda esse detalhe. Ele vai pesar no fim.
 
@@ -89,7 +90,7 @@ Cuidados: (1) **"Sete tentativas" é a nossa contagem**, juntando os quatro evan
 
 ## Quadros (planejados; tempos estimados a 826 caracteres por minuto)
 16:9, no traço do viral e com o boneco articulado; todo plano com movimento de câmera; mãos sem dedos; sem sangue em close.
-- **0:00 a 0:02:** close nas mãos de Pilatos sobre a bacia, a água caindo; "POR QUE PILATOS *LAVOU AS MÃOS*?".
+- **0:00 a 0:02:** close nas mãos de Pilatos sobre a bacia, a água caindo; "POR QUE QUEM MANDOU CRUCIFICAR *LAVOU AS MÃOS*?".
 - **0:02 a 0:05:** "sangue deste homem": corte para o monte com as três cruzes em silhueta e soldados ao pé (a imagem do viral).
 - **0:05 a 0:08:** "o sol deixou de brilhar": o sol perde a luz e o céu escurece, como no viral.
 - **0:08 a 0:11:** "a lança": a silhueta do soldado ergue a lança e perfura; batida grave e tela preta.
