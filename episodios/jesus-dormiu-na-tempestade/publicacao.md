@@ -108,7 +108,7 @@ Google Play e o logotipo do Google Play são marcas da Google LLC.
 
 | Quando | Vídeo | Capa |
 |---|---|---|
-| a definir com o Giovanni | `instagram/longo.mp4` | `instagram/longo-capa.jpg` |
+| 2026-12-08 19:00 | `instagram/longo.mp4` | `instagram/longo-capa.jpg` |
 
 ### Longo: `instagram/longo.mp4` (2026-12-08)
 
@@ -131,7 +131,7 @@ Qual dessas 4 respostas mais falou com você? 👇
 
 **Capa:** `instagram/longo-capa.jpg` (1080×1920, de `capa-instagram-longo.html`): Jesus dormindo na popa com a lamparina, a cena do próprio vídeo, sem texto; o rosto fica no miolo 3:4 da grade. Ela sobe como capa personalizada na hora de publicar.
 
-**Configurações:** marcar como conteúdo com IA, se o app pedir; comentários ligados; sem música do app (o vídeo já tem trilha).
+**Configurações:** "Informação de IA" ligado (obrigatório: a narração tem voz realista); comentários ligados; sem música do app (o vídeo já tem trilha). Link da bio: `pregaai.com/?utm_source=instagram&utm_medium=bio`.
 
 ## Conferência na NVI
 
