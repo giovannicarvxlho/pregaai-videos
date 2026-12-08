@@ -1,0 +1,1133 @@
+// GERADO pelo montar.cjs a partir de cenas/: edite as peças em cenas/ e rode `node episodios/pedro-negou-jesus/montar.cjs`.
+// ====================================================================== comum.js
+// Peças comuns do longo "Por que Pedro negou Jesus? Os 7 momentos daquela noite" (16:9, 1920×1080), carregadas antes
+// dos blocos de cenas pelo montar.cjs. Mesmo padrão do comum.js de pilatos-lavou-as-maos e jesus-dormiu-na-tempestade:
+// as peças de céu, mar, barco, discípulos, selos, memória e legenda vêm do comum.js da tempestade (mesmo traço); as
+// peças novas deste episódio (Pedro de costas e em silhueta, fogueira, tocha, pátio, galo, cruz no monte, espada) estão
+// no fim, na seção 10. O boneco (fig), out(), kf, kf2, EZ, falar, piscar, tremor, ciscos, muro estão no boneco-lib.js
+// da raiz; cam, rect, shade, rng, prog, lerp, clamp, E, f1, olive, peixe, paes no lib.js.
+//
+// Quadro: x de 0 a 1920, y de 0 a 1080. A legenda (Anton, duas linhas) fica em y ~868 a ~1040: rosto e mão que importam
+// ficam acima de y 840. Os cenários desenham de x -600 a 2520 e y -500 a 1500, para a câmera poder afastar e tremer.
+// Regras do episódio: mãos sem dedos (o boneco já faz); braço sem quebrar (a mão não atravessa o ombro em linha reta);
+// todo plano com movimento de câmera; Jesus sem halo, rosto calmo, nunca em close com expressão forte; nada de sangue;
+// nada na tela que a Bíblia não diga; texto escrito só no gancho e nos selos numerados. Pedro fica de costas ou em
+// silhueta até a palavra "Pedro" (frase 7); dali em diante, de frente.
+//
+// ÍNDICE
+//  1. limites e fala: LIMITES, seg/fim/at/sub (boneco-lib), wt(i, 'palavra', d), pw(i, 'palavra', d), bocaDe, falaEntre,
+//     PI, mix, mix3, suave, tinta, olhar(svg, wx, wy, z, sx, sy), brilho(x, y, r, op, id)
+//  2. personagens: PEDRO, JESUS, DISC(i), POVO(i), MALCO, CRIADA, PARENTE, GUARDA(i)
+//  3. céu e mar (da tempestade): HORAS, ceu, vento, marGal, ondaFrente, respingo, montanhas, praia
+//  4. barco (da tempestade): BARCO, balanco, barcoGal, barquinho
+//  6. selos: medalha, seloN
+//  7. memória, legenda e espera: memoria, PE_LEGENDA, comLegenda, telaFinal, aguarda, SONS
+//  8. figurante e multidão: figP, multidao
+// 10. deste episódio: PN_DEFS, costas(o) (o boneco de costas), sil(svg, o) (silhueta com contorno de luz), luaCheia,
+//     cruzMonte, fogueira, fogoPatio, brasasPeixe, chamaTocha, tocha, guardaTocha, galo, espada, muroPatio, ganchoTxt
+//
+// SONS: lista som de cada bloco ([instante, 'nome', volume 0 a 1] ou [t, 'nome', vol, duração] para ambiente), da
+// biblioteca assets/sons/ (ver SONS) ou feitos no som.py do episódio: nome (o impacto do nome), marca, fim, passo_agua.
+
+// ---------------------------------------------------------------------- 1. limites e fala
+// bloco k = parte k do roteiro (narracao.txt); na prévia do gancho, só o bloco 1
+const LIMITES = [0, ...PARTS.slice(1).map((i) => SEGS[i][0] - 0.25), AUDIO_END + 0.2];
+// abertura da boca de quem fala a frase i (ou um trecho dela), medida na narração
+const bocaDe = (t, i) => falar(t, seg(i), fim(i));
+const falaEntre = (t, a, b) => falar(t, a, b);
+// palavra exata com folga para o gesto chegar junto. Lê o início de cada palavra direto do SEGS (5º item), e não do
+// wordTime do lib.js, porque o CHUNKS que ele usa só nasce no index.html depois do scenes.js: assim o wt também
+// funciona na hora em que o bloco carrega (na lista som, numa constante). Sem a palavra, devolve o início da frase.
+function wt(i, w, d = 0) {
+  const s = SEGS[i], ws = s[2].replace(/\|/g, ' ').split(/\s+/).filter(Boolean), ts = s[4];
+  const n = (x) => x.replace(/[^\p{L}]/gu, '').toLowerCase(), alvo = n(w);
+  if (ts) for (let k = 0; k < ws.length && k < ts.length; k++) if (n(ws[k]) === alvo) return ts[k] + d;
+  return s[0] + d;
+}
+// instante da palavra w na frase i, 0,04 s antes do início medido (= wordTime do lib.js, como no Pilatos)
+const pw = (i, w, d = 0) => wt(i, w, d - 0.04);
+// câmera: o ponto (wx, wy) do cenário vai para o centro do quadro, com zoom z e tremor (sx, sy)
+const olhar = (inner, wx, wy, z, sx = 0, sy = 0) => cam(inner, wx, wy, z, 960 - wx + sx, 540 - wy + sy);
+const brilho = (x, y, r, op, id = 'jzGlow') => (op > 0.01 ? `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(Math.max(1, r))}" fill="url(#${id})" opacity="${r3(op)}"/>` : '');
+const PI = Math.PI;
+// mistura de duas cores hex (k de 0 a 1) e de três (k de 0 a 1 passando pela do meio)
+const _hx = (h) => { const n = parseInt(h.slice(1), 16); return [n >> 16, (n >> 8) & 255, n & 255]; };
+const mix = (a, b, k) => { k = clamp(k); const A = _hx(a), B = _hx(b); return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * k).toString(16).padStart(2, '0')).join(''); };
+const mix3 = (c, k) => (k < 0.5 ? mix(c[0], c[1], k * 2) : mix(c[1], c[2], (k - 0.5) * 2));
+// curva suave passando pelos pontos ([[x, y], ...]); fechado: true fecha o desenho (Catmull-Rom em Bézier)
+function suave(p, fechado = false) {
+  const n = p.length, g = (i) => p[fechado ? (i + n) % n : clamp(i, 0, n - 1)];
+  let d = `M ${f1(p[0][0])} ${f1(p[0][1])}`;
+  for (let i = 0; i < (fechado ? n : n - 1); i++) {
+    const a = g(i - 1), b = g(i), c = g(i + 1), e = g(i + 2);
+    d += ` C ${f1(b[0] + (c[0] - a[0]) / 6)} ${f1(b[1] + (c[1] - a[1]) / 6)} ${f1(c[0] - (e[0] - b[0]) / 6)} ${f1(c[1] - (e[1] - b[1]) / 6)} ${f1(c[0])} ${f1(c[1])}`;
+  }
+  return d + (fechado ? ' Z' : '');
+}
+// tinge a cena inteira (multiplica as cores): noite, tempestade, entardecer. Ex.: tinta('#3A4A70', 0.6)
+const tinta = (cor, op) => (op <= 0.004 ? '' : `<rect x="-3000" y="-3000" width="8000" height="8000" fill="${cor}" opacity="${r3(Math.min(1, op))}" style="mix-blend-mode:multiply"/>`);
+
+// ---------------------------------------------------------------------- 2. personagens
+// Jesus: túnica clara e manto vermelho-terra (o mesmo visual dos outros longos). Sem halo.
+const JESUS = { skin: '#B97A4A', hair: '#2F2622', hairType: 'wild', beard: true, beardLen: 16, robe: '#EFE6D6', cloak: '#A8483A', sash: '#C9A45A', shoe: '#5A3A22' };
+const PELE = ['#A86B3C', '#E0AC69', '#8D5524', '#C68B59', '#B98256', '#D7A577'];
+// Os doze, pescadores da Galileia: roupas de trabalho em tons de terra, pano na cabeça ou cabelo curto, quase todos
+// de barba; dois de braço de fora (mangas arregaçadas: bare). O 0 é o mais velho (barba grisalha), bom para o close do
+// "pescador experiente" (frase 26). Os nomes não aparecem no vídeo: cada índice é sempre o mesmo homem.
+const DISCIPULOS = [
+  { skin: '#B98256', hair: '#9C958C', browCol: '#7A746C', hairType: 'cloth', cloth: '#D8C3A0', band: '#6E5A3A', beard: true, beardLen: 24, robe: '#7E5A3E', sash: '#C9A45A', shoe: '#4A3222' },
+  { skin: '#A86B3C', hair: '#241A14', hairType: 'short', beard: true, beardLen: 14, robe: '#6E7444', sash: '#8A5A33', shoe: '#4A3222', bare: true },
+  { skin: '#D7A577', hair: '#2A1D16', hairType: 'wild', robe: '#9A6A44', sash: '#5A4A3A', shoe: '#5A3A22' },
+  { skin: '#C68B59', hair: '#3A2A22', hairType: 'cloth', cloth: '#C9C2B0', band: '#4E5A6A', beard: true, beardLen: 10, robe: '#5A6A7A', sash: '#9C8268', shoe: '#3A2A22' },
+  { skin: '#8D5524', hair: '#1E1612', hairType: 'short', beard: true, beardLen: 4, robe: '#9A4E36', sash: '#D8C3A0', shoe: '#3A2A22' },
+  { skin: '#E0AC69', hair: '#5A4636', hairType: 'cloth', cloth: '#E8DFD3', band: '#9C8268', beard: true, beardLen: 8, robe: '#8A7A5A', sash: '#5A6A4A', shoe: '#5A3A22' },
+  { skin: '#B98256', hair: '#3A2A22', hairType: 'wild', beard: true, beardLen: 26, robe: '#5E4A3A', sash: '#A2653F', shoe: '#3A2A22', bare: true },
+  { skin: '#C08A5C', hair: '#2F2622', hairType: 'short', robe: '#6A7A5A', sash: '#C9A45A', shoe: '#4A3222' },
+  { skin: '#A86B3C', hair: '#5A4636', hairType: 'cloth', cloth: '#CDBFA6', band: '#5A3A22', beard: true, beardLen: 12, robe: '#B08A5A', sash: '#6E5A3A', shoe: '#4A3222' },
+  { skin: '#8D5524', hair: '#191919', hairType: 'short', beard: true, beardLen: 16, robe: '#4E5A4A', sash: '#B89A5A', shoe: '#2A2018' },
+  { skin: '#D7A577', hair: '#3A2A22', hairType: 'cloth', cloth: '#D9CEC0', band: '#8A4A3A', robe: '#8E6A5E', sash: '#E8D9B0', shoe: '#5A3A22' },
+  { skin: '#E0AC69', hair: '#6A3A22', hairType: 'short', beard: true, beardLen: 10, robe: '#7A6A52', sash: '#4E5A6A', shoe: '#4A3222' },
+];
+const DISC = (i) => DISCIPULOS[((i % 12) + 12) % 12];
+// a multidão da praia (Marcos 4:1): passe um índice (cada um sai diferente, sempre igual para o mesmo índice)
+const POVO = (i) => ({ skin: PELE[(i + 5) % 6], hair: ['#2A1D16', '#5A4636', '#3A2A22', '#9C958C'][i % 4], hairType: ['cloth', 'short', 'cloth', 'short'][i % 4], cloth: ['#E8DFD3', '#C9B48E', '#D8C3A0'][i % 3], band: ['#7B7471', '#9C8268', '#56654A'][i % 3], beard: i % 3 === 0, robe: ['#A88A6A', '#7E8A6A', '#8A6A5A', '#B8A07E', '#6A7A8A'][i % 5], sash: ['#7B5A3A', '#5A6A4A', '#8A4A3A'][i % 3], shoe: '#5A3A22' });
+
+// ---------------------------------------------------------------------- 3. céu e mar
+// Paleta por hora do dia. mar: [perto do horizonte, meio, perto da câmera]; morro: [longe, perto]; luz: quanto o barco
+// e os objetos escurecem (1 = cor cheia).
+const HORAS = {
+  dia: { ceu: 'dia', mar: ['#A6D2E8', '#4C8FB8', '#235A7C'], linha: '#EEF8FF', espuma: '#FFFFFF', reflexo: '#FFF6D8', morro: ['#AFC2A2', '#7F9A70'], areia: '#E8D2A6', luz: 1 },
+  tarde: { ceu: 'tarde', mar: ['#F4D2A0', '#A39098', '#3E5878'], linha: '#FFEBC8', espuma: '#FFF6E6', reflexo: '#FFE0A0', morro: ['#C9A088', '#8C6A5C'], areia: '#E4BC8C', luz: 0.93 },
+  noite: { ceu: 'noite', mar: ['#4A527C', '#232B4A', '#0D1124'], linha: '#A3B4D8', espuma: '#C8D2EA', reflexo: '#F3EBD2', morro: ['#302E48', '#1F1E32'], areia: '#4A4458', luz: 0.62 },
+  tempestade: { ceu: null, mar: ['#4C5C60', '#26363C', '#0C161A'], linha: '#90A4A8', espuma: '#E6EEEE', reflexo: '#DDE6F0', morro: ['#27302F', '#171E1F'], areia: '#3E3E3A', luz: 0.55 },
+  aurora: { ceu: 'aurora', mar: ['#F2C6A4', '#8C8EA8', '#34506C'], linha: '#FFE8CC', espuma: '#FFF4EA', reflexo: '#FFE0B0', morro: ['#8A7090', '#5C4C6A'], areia: '#D9B896', luz: 0.86 },
+};
+
+// céu: 'dia' | 'tarde' | 'sangue' | 'noite' | 'aurora' (o mesmo do me-afastei-de-deus). Para a tempestade, ceuTempestade.
+function ceu(tipo, t = 0, o = {}) {
+  if (tipo === 'aurora') {
+    const id = 'jdAur' + (UID++);
+    let s = `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A3050"/><stop offset="0.55" stop-color="#C98A7A"/><stop offset="1" stop-color="#F6D3A0"/></linearGradient><rect x="-600" y="-500" width="3120" height="2100" fill="url(#${id})"/>`;
+    if (o.sol !== false && o.solY != null) { const sx = o.solX ?? 960, sy = o.solY; s += `<circle cx="${sx}" cy="${sy}" r="320" fill="url(#jzGlowW)" opacity="0.55"/><circle cx="${sx}" cy="${sy}" r="64" fill="#FFF2CC"/>`; }
+    return s;
+  }
+  const id = { dia: 'jzSkyDay', tarde: 'jzSkyGold', sangue: 'jzSkyRed', noite: 'jzSkyNight' }[tipo] || 'jzSkyDay';
+  let s = `<rect x="-600" y="-500" width="3120" height="2100" fill="url(#${id})"/>`;
+  if (tipo === 'noite') {
+    const r = rng(o.seed || 7);
+    for (let i = 0; i < 110; i++) { const x = -400 + r() * 2720, y = -300 + r() * (o.yMax || 700), k = 0.5 + 0.5 * Math.sin(t * (1 + r() * 2) + i); s += `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(1.2 + r() * 2.2)}" fill="#F3EEDC" opacity="${r3((o.estrelas ?? 1) * (0.35 + 0.55 * k * r()))}"/>`; }
+    if (o.lua !== false) { const lx = o.luaX ?? 1560, ly = o.luaY ?? 150; s += `<circle cx="${lx}" cy="${ly}" r="190" fill="url(#jzGlowW)" opacity="0.35"/><circle cx="${lx}" cy="${ly}" r="54" fill="#F3EBD2"/><circle cx="${lx + 22}" cy="${ly - 12}" r="48" fill="#22223A"/>`; }
+  }
+  if (tipo === 'dia' && o.nuvens !== false) s += cloud(((200 + t * 12) % 2700) - 400, 150, 1.1) + cloud(((1300 + t * 8) % 2700) - 400, 90, 0.8) + cloud(((2100 + t * 10) % 2700) - 400, 230, 0.6);
+  if (tipo === 'dia' && o.solY != null) s += `<circle cx="${o.solX ?? 1500}" cy="${o.solY}" r="260" fill="url(#jzGlowW)" opacity="0.6"/><circle cx="${o.solX ?? 1500}" cy="${o.solY}" r="60" fill="#FFF8DC"/>`;
+  if (tipo === 'tarde' && o.sol !== false) { const sx = o.solX ?? 1500, sy = o.solY ?? 330; s += `<circle cx="${sx}" cy="${sy}" r="360" fill="url(#jzGlowW)" opacity="0.6"/><circle cx="${sx}" cy="${sy}" r="70" fill="#FFF6D6"/>`; }
+  if (tipo === 'sangue' && o.sol !== false) { const sx = o.solX ?? 1400, sy = o.solY ?? 560; s += `<circle cx="${sx}" cy="${sy}" r="420" fill="url(#jzGlow)" opacity="0.5"/><circle cx="${sx}" cy="${sy}" r="90" fill="#FFE2A0"/>`; }
+  return s;
+}
+
+// Rajadas de vento: linhas curvas e finas que atravessam o quadro (o vento que se vê). o.ang: direção (graus, 0 = para a
+// direita, positivo desce); o.n (8); o.sp (px/s, 1500); o.op (0.35); o.y0, o.y1 (faixa, 0 a 900); o.cor; o.seed.
+function vento(t, o = {}) {
+  const r = rng(o.seed || 13), n = o.n ?? 8, sp = o.sp ?? 1500, op = o.op ?? 0.35;
+  if (op <= 0.004) return '';
+  let s = '';
+  for (let i = 0; i < n; i++) {
+    const y = (o.y0 ?? 0) + r() * ((o.y1 ?? 900) - (o.y0 ?? 0)), w = 260 + r() * 420, a = 10 + r() * 22, v = sp * (0.7 + 0.6 * r());
+    const x = ((((r() * 3600 + t * v) % 3600) + 3600) % 3600) - 900, ph = r() * 6, k = 0.5 + 0.5 * Math.sin(t * 3 + ph);
+    s += `<path d="M ${f1(x)} ${f1(y)} q ${f1(w * 0.25)} ${f1(-a)} ${f1(w * 0.5)} 0 t ${f1(w * 0.5)} 0 q ${f1(-w * 0.12)} ${f1(-a * 1.6)} ${f1(-w * 0.04)} ${f1(-a * 2.2)}" fill="none" stroke="${o.cor || '#FFFFFF'}" stroke-width="${f1(4 + r() * 3)}" stroke-linecap="round" opacity="${r3(op * (0.5 + 0.5 * k))}"/>`;
+  }
+  return `<g transform="rotate(${f1(o.ang || 0)} 960 540)">${s}</g>`;
+}
+
+// Uma fileira de onda (interna: usada por marGal e ondaFrente; d de 0 no horizonte a 1 perto da câmera). É a onda de
+// Gerstner: os pontos se juntam nas cristas, que ficam agudas e tombadas para a frente (+x) com o bravo, e os vales
+// ficam largos (sem a linha dobrar sobre si mesma). A: altura da crista ao vale; lam: comprimento; pt(x0) dá o ponto
+// [x, y]; cristas(x0, x1) lista as cristas [x0 da crista, número dela].
+function _onda(t, yk, d, bv, ox, ph, amp = 1) {
+  const lam = 170 + 1150 * d, A = (4 + 250 * d) * (0.04 + 0.96 * bv) * amp, om = 0.9 + 1.4 * bv, k = (2 * PI) / lam;
+  const q = (0.08 + 0.67 * bv) / k, cl = (0.35 * bv) / k, ph2 = ph * 1.7, sh = ox * (0.25 + d);
+  const th = (x0) => k * (x0 + sh) - om * t + ph;
+  const pt = (x0) => { const a = th(x0), c = Math.cos(a); return [x0 - q * Math.sin(a) + cl * c, yk - A * 0.5 * (c + 0.22 * Math.cos(2.3 * a + ph2))]; };
+  const cristas = (x0, x1) => { const L = []; for (let m = Math.ceil(th(x0) / (2 * PI)); m <= Math.floor(th(x1) / (2 * PI)); m++) L.push([(2 * PI * m - ph + om * t) / k - sh, m]); return L; };
+  return { A, lam, k, pt, cristas, yk };
+}
+// desenha uma fileira: corpo cheio até o pé (mais claro na crista, mais escuro no vale), o contorno e, no mar bravo,
+// a espuma das cristas (de longe, um risco branco; de perto, a crista branca com a barra em gomos) e o borrifo
+function _fileira(t, w, P, cor, d, bv, x0, x1, fundo, k) {
+  const step = clamp(w.lam / 24, 8, 40), P_ = [];
+  for (let x = x0 - 200; x <= x1 + 200; x += step) P_.push(w.pt(x));
+  const lin = P_.map(([x, y], i) => `${i ? 'L' : 'M'} ${f1(x)} ${f1(y)}`).join(' ');
+  const id = 'jdOn' + (UID++);
+  let s = `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="0" y1="${f1(w.yk - w.A * 0.6)}" x2="0" y2="${f1(w.yk + w.A * 0.6 + 30)}"><stop offset="0" stop-color="${mix(cor, P.linha, 0.1 + 0.25 * bv)}"/><stop offset="1" stop-color="${shade(cor, 0.82)}"/></linearGradient>`;
+  s += `<path d="${lin} L ${x1 + 200} ${fundo} L ${x0 - 200} ${fundo} Z" fill="url(#${id})" stroke="${shade(cor, 0.62)}" stroke-width="${f1(1.5 + 3.5 * d)}" stroke-linejoin="round"/>`;
+  s += `<path d="${P_.map(([x, y], i) => `${i ? 'L' : 'M'} ${f1(x)} ${f1(y + 3 + 3 * d)}`).join(' ')}" fill="none" stroke="${P.linha}" stroke-width="${f1(2 + 3 * d)}" stroke-linecap="round" opacity="${r3((0.14 + 0.3 * bv) * (0.35 + 0.65 * d))}"/>`;
+  const fop = clamp((bv - 0.3) / 0.35) * (0.5 + 0.5 * d);
+  if (fop > 0.02 && d > 0.04) {
+    const kk = 1 / w.k, bd = shade(cor, 0.7);
+    w.cristas(x0 - 300, x1 + 300).forEach(([xc, m]) => {
+      const rr = rng(Math.abs(m * 31 + k * 7) + 1);
+      let g = '';
+      if (d < 0.3) {
+        // de longe: um risco de espuma deitado na crista
+        const p = []; for (let i = 0; i <= 6; i++) p.push(w.pt(xc + lerp(-0.9, 0.35, i / 6) * kk));
+        g += `<path d="${p.map(([x, y], i) => `${i ? 'L' : 'M'} ${f1(x)} ${f1(y + 1)}`).join(' ')}" fill="none" stroke="${P.espuma}" stroke-width="${f1(2 + 9 * d)}" stroke-linecap="round" stroke-linejoin="round"/>`;
+      } else {
+        // de perto: a crista branca, com a barra de baixo em três gomos que pingam
+        const n = 15, cima = [], baixo = [], fase = rr() * 2;
+        for (let i = 0; i <= n; i++) {
+          const u = i / n, [x, y] = w.pt(xc + lerp(-1.05, 0.62, u) * kk);
+          const esp = (w.A * 0.26 + 5) * Math.pow(Math.sin(PI * u), 0.6) * (0.5 + 0.5 * Math.abs(Math.cos(u * PI * 3 + fase)));
+          cima.push([x, y - 1.5]); baixo.push([x - 3, y + Math.max(2, esp)]);
+        }
+        baixo.reverse();
+        let dd = cima.map(([x, y], i) => `${i ? 'L' : 'M'} ${f1(x)} ${f1(y)}`).join(' ');
+        for (let i = 0; i < baixo.length - 1; i++) { const [ax, ay] = baixo[i], [bx, by] = baixo[i + 1]; dd += ` Q ${f1(ax)} ${f1(ay)} ${f1((ax + bx) / 2)} ${f1((ay + by) / 2)}`; }
+        g += `<path d="${dd} Z" fill="${P.espuma}" stroke="${bd}" stroke-width="${f1(1.5 + 2 * d)}" stroke-linejoin="round"/>`;
+        const [cx, cy] = w.pt(xc);
+        g += `<path d="M ${f1(cx - kk * 0.9)} ${f1(cy + w.A * 0.42)} q ${f1(kk * 0.3)} ${f1(w.A * 0.08)} ${f1(kk * 0.6)} 0 t ${f1(kk * 0.6)} 0" fill="none" stroke="${P.espuma}" stroke-width="${f1(2 + 2.5 * d)}" stroke-linecap="round" opacity="0.4"/>`;
+        for (let j = 0; j < 4; j++) { const qq = (((t * 1.2 + j * 0.25 + m * 0.21 + k * 0.13) % 1) + 1) % 1; g += `<circle cx="${f1(cx + kk * 0.2 + qq * kk * 1.6)}" cy="${f1(cy - Math.sin(qq * PI) * w.A * 0.35 - 4)}" r="${f1((2.5 + 6 * d) * (1 - qq * 0.7))}" fill="${P.espuma}" opacity="${r3(1 - qq)}"/>`; }
+      }
+      s += OP(fop, g);
+    });
+  }
+  return s;
+}
+// O mar da Galileia, do horizonte (o.y, padrão 560) até o pé do quadro, em fileiras de onda que vão de trás para a
+// frente. o.bravo: 0 = liso como espelho, 0,3 = vento, 0,6 = ondas grandes, 1 = tempestade (cristas altas de espuma e
+// borrifo). o.hora: 'dia' | 'tarde' | 'noite' | 'tempestade' | 'aurora'. o.ox: deslocamento lateral (a câmera andando
+// pelo mar: as fileiras da frente andam mais). o.reflexo: x da lua ou do sol, faz o rastro de luz no mar calmo (some
+// com o bravo). o.estrelas: n de estrelas refletidas (mar calmo à noite). o.linhas (14), o.seed, o.fundo (1500).
+function marGal(t, o = {}) {
+  const P = HORAS[o.hora || 'dia'], Y = o.y ?? 560, bv = clamp(o.bravo ?? 0), ox = o.ox || 0, fundo = o.fundo ?? 1500;
+  const x0 = -620, x1 = 2540, N = o.linhas || 14, r = rng(o.seed || 41);
+  const id = 'jdMar' + (UID++);
+  let s = `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="0" y1="${Y}" x2="0" y2="1200"><stop offset="0" stop-color="${P.mar[0]}"/><stop offset="0.45" stop-color="${P.mar[1]}"/><stop offset="1" stop-color="${P.mar[2]}"/></linearGradient>`;
+  s += `<rect x="${x0}" y="${Y}" width="${x1 - x0}" height="${fundo - Y + 200}" fill="url(#${id})"/>`;
+  // rastro de luz (lua ou sol) no mar calmo, por cima das fileiras (some quando o mar engrossa)
+  const refl = (o.reflexoOp ?? 1) * (1 - clamp(bv * 1.6));
+  const rastro = () => {
+    let g = `<line x1="${o.reflexo - 160}" y1="${Y + 5}" x2="${o.reflexo + 160}" y2="${Y + 5}" stroke="${P.reflexo}" stroke-width="5" stroke-linecap="round" opacity="${r3(0.6 * refl)}"/>`;
+    for (let j = 0; j < 30; j++) {
+      const u = j / 30, yy = Y + 6 + (1120 - Y) * Math.pow(u, 1.25), hw = (18 + 230 * u) * (0.5 + 0.5 * Math.sin(t * 2.3 + j * 1.9)), xx = o.reflexo + Math.sin(t * 1.7 + j) * 10 * (1 + bv * 3);
+      g += `<line x1="${f1(xx - hw)}" y1="${f1(yy)}" x2="${f1(xx + hw)}" y2="${f1(yy)}" stroke="${P.reflexo}" stroke-width="${f1(3 + 6 * u)}" stroke-linecap="round" opacity="${r3((0.85 - 0.4 * u) * refl)}"/>`;
+    }
+    return g;
+  };
+  for (let k = 0; k < N; k++) {
+    const u = (k + 1) / N, d = Math.pow(u, 1.15), yk = Y + 8 + (1320 - Y) * Math.pow(u, 1.5);
+    const w = _onda(t, yk, d, bv, ox, r() * 6.28);
+    s += _fileira(t, w, P, mix3(P.mar, 0.08 + 0.92 * d), d, bv, x0, x1, fundo, k);
+  }
+  if (o.reflexo != null && refl > 0.02) s += rastro();
+  // brilhos soltos e estrelas refletidas (mar calmo)
+  const cal = clamp(1 - bv / 0.55);
+  if (cal > 0.02) {
+    for (let i = 0; i < 46; i++) { const u = r(), yy = Y + 10 + (1080 - Y) * Math.pow(u, 1.3), wdt = 14 + 70 * u, xx = ((((r() * 3160 + t * (10 + 16 * u)) % 3160) + 3160) % 3160) - 620; s += `<line x1="${f1(xx)}" y1="${f1(yy)}" x2="${f1(xx + wdt)}" y2="${f1(yy)}" stroke="${P.linha}" stroke-width="${f1(2 + 3 * u)}" stroke-linecap="round" opacity="${r3(cal * 0.45 * (0.3 + 0.7 * Math.abs(Math.sin(t * 1.3 + i))))}"/>`; }
+    for (let i = 0; i < (o.estrelas || 0); i++) { const xx = -400 + r() * 2720, yy = Y + 20 + r() * (1060 - Y); s += `<circle cx="${f1(xx + Math.sin(t + i) * 3)}" cy="${f1(yy)}" r="${f1(1.5 + r() * 2.2)}" fill="#F3EEDC" opacity="${r3(cal * (0.3 + 0.45 * Math.abs(Math.sin(t * 1.4 + i * 2.3))))}"/>`; }
+  }
+  return s;
+}
+// Onda da frente: duas fileiras perto da câmera que passam por cima do fundo do casco (e dos pés de quem está na
+// água). o.y: a linha d'água (do barco, na tela); o.bravo; o.hora; o.d (0 a 1, quão perto: padrão 0.8); o.ox;
+// o.altura (multiplica a altura da onda, padrão 1); o.seed; o.fundo.
+function ondaFrente(t, o = {}) {
+  const P = HORAS[o.hora || 'dia'], bv = clamp(o.bravo ?? 0), d = o.d ?? 0.8, r = rng(o.seed || 77), fundo = o.fundo ?? 1500;
+  let s = '';
+  for (let k = 0; k < 2; k++) {
+    const dd = d + k * 0.12, w = _onda(t, (o.y ?? 760) + 18 + k * (40 + 60 * bv), dd, bv, o.ox || 0, r() * 6.28, (o.altura ?? 1) * (0.75 + 0.15 * k));
+    s += _fileira(t, w, P, mix3(P.mar, 0.55 + 0.4 * dd), dd, bv, -620, 2540, fundo, 20 + k);
+  }
+  return s;
+}
+// Respingo: a onda bate no costado e joga água para cima, de t0 a t0 + 1 s: uma coroa de línguas de espuma que sobem
+// em leque e caem, e gotas. (x, y): onde bate; o.s (tamanho, 1); o.n (gotas, 18); o.dir (-1 a 1: para que lado
+// espirra, 0 = para cima); o.altura (px, 340); o.cor; o.seed; o.dur. Som: 'agua' em t0.
+function respingo(t, t0, x, y, o = {}) {
+  const dt = t - t0, dur = o.dur ?? 1.0;
+  if (dt < 0 || dt > dur) return '';
+  const k = o.s ?? 1, r = rng(o.seed || Math.round(t0 * 37)), cor = o.cor || '#E8F0F2', bd = shade(cor, 0.62), dir = o.dir || 0, alt = (o.altura ?? 340) * k, p = dt / dur;
+  let s = '';
+  // línguas de espuma em leque: primeiro o contorno de todas (traço grosso), depois o recheio, para o traço ficar só
+  // em volta da coroa inteira
+  const lp = prog(dt, 0, dur * 0.7), sob = Math.sin(Math.min(1, lp * 1.25) * PI * 0.5) * (1 - Math.pow(lp, 3));
+  let formas = '';
+  for (let j = 0; j < 6; j++) {
+    const a = -PI / 2 + (j - 2.5) * 0.3 + dir * 0.45 + (r() - 0.5) * 0.15, L = alt * (0.45 + 0.55 * r()) * sob, wd = (26 + r() * 18) * k * (1 - lp * 0.5);
+    if (L < 6) continue;
+    const bx = x + (j - 2.5) * 22 * k, ex = bx + Math.cos(a) * L, ey = y + Math.sin(a) * L, nx = -Math.sin(a), ny = Math.cos(a);
+    formas += `<path d="M ${f1(bx - nx * wd)} ${f1(y - ny * wd * 0.3)} Q ${f1((bx + ex) / 2 - nx * wd * 0.9)} ${f1((y + ey) / 2 - ny * wd * 0.9)} ${f1(ex)} ${f1(ey)} Q ${f1((bx + ex) / 2 + nx * wd * 0.9)} ${f1((y + ey) / 2 + ny * wd * 0.9)} ${f1(bx + nx * wd)} ${f1(y + ny * wd * 0.3)} Z"/><circle cx="${f1(ex)}" cy="${f1(ey)}" r="${f1(wd * 0.7)}"/>`;
+  }
+  if (formas) s += OP(1 - lp * 0.6, `<g fill="${bd}" stroke="${bd}" stroke-width="${f1(7 * k)}" stroke-linejoin="round">${formas}</g><g fill="${cor}">${formas}</g>`);
+  // gotas
+  for (let i = 0; i < (o.n ?? 18); i++) {
+    const a = -PI / 2 + (r() - 0.5) * 1.9 + dir * 0.5, v = (520 + r() * 650) * k * (alt / (340 * k)), g = 2200 * k;
+    const px = x + (r() - 0.5) * 120 * k + Math.cos(a) * v * dt, py = y + Math.sin(a) * v * dt + 0.5 * g * dt * dt;
+    s += `<circle cx="${f1(px)}" cy="${f1(py)}" r="${f1((5 + r() * 9) * k * (1 - p * 0.6))}" fill="${cor}" opacity="${r3(1 - p)}" stroke="${bd}" stroke-width="${f1(2 * k)}"/>`;
+  }
+  return s;
+}
+
+// Os montes em volta do lago, no horizonte: duas cadeias (a de longe clara e sem traço, a de perto com traço de tinta e
+// riscos de encosta), com vales fundos em o.vales (x; padrão [460, 1460]) por onde o vento frio desce (ventoVale).
+// o.y: horizonte (a linha d'água, padrão 560); o.hora; o.alto (altura, padrão 1: ~230 px); o.seed; o.nevoa (0 a 1).
+function montanhas(t, o = {}) {
+  const P = HORAS[o.hora || 'dia'], Y = o.y ?? 560, al = o.alto ?? 1, vales = o.vales || [460, 1460], r = rng(o.seed || 61);
+  const ph = [r() * 6, r() * 6, r() * 6, r() * 6];
+  const vf = (x) => vales.reduce((m, v) => Math.min(m, 0.14 + 0.86 * E.sine(clamp(Math.abs(x - v) / 190))), 1);
+  const cadeia = (h, f, phk, comVale) => { let d = `M -640 ${Y + 30}`; for (let x = -640; x <= 2560; x += 20) { const n = 0.6 + 0.22 * Math.sin(x * f + ph[phk]) + 0.12 * Math.sin(x * f * 2.3 + ph[phk + 1]) + 0.06 * Math.sin(x * f * 5.1); d += ` L ${x} ${f1(Y + 4 - h * al * n * (comVale ? vf(x) : 1))}`; } return d + ` L 2560 ${Y + 30} Z`; };
+  let s = `<path d="${cadeia(150, 0.0021, 0, false)}" fill="${P.morro[0]}" stroke="${shade(P.morro[0], 0.85)}" stroke-width="3"/>`;
+  s += `<rect x="-640" y="${Y - 60}" width="3200" height="70" fill="${P.morro[0]}" opacity="${r3(0.35 * (o.nevoa ?? 0.5))}"/>`;
+  s += `<path d="${cadeia(230, 0.0016, 2, true)}" fill="${P.morro[1]}" ${stk(5, shade(P.morro[1], 0.55))}/>`;
+  // riscos de encosta (o traço de quem desenha o morro)
+  for (let i = 0; i < 22; i++) { const x = -500 + r() * 2900, h = 30 + r() * 60; s += `<path d="M ${f1(x)} ${f1(Y - h * al)} q ${f1(14 + r() * 20)} ${f1(h * 0.5 * al)} ${f1(10 + r() * 30)} ${f1(h * al)}" fill="none" stroke="${shade(P.morro[1], 0.7)}" stroke-width="4" stroke-linecap="round" opacity="0.55"/>`; }
+  return s;
+}
+// Praia de areia. o.lado: 'baixo' (faixa de areia de o.y até o pé, a água atrás), 'esq' ou 'dir' (a areia de um lado,
+// com a beira d'água na diagonal: de (o.topo, o.yh) no horizonte até (o.base, 1500) no pé). o.hora; o.seed.
+// A espuma da beira vai e volta devagar. Pedrinhas e conchas; tufos de capim no fundo.
+function praia(t, o = {}) {
+  const P = HORAS[o.hora || 'dia'], ar = P.areia, lado = o.lado || 'baixo', r = rng(o.seed || 83), vai = Math.sin(t * 1.4) * 10;
+  let corpo, beira;
+  if (lado === 'baixo') {
+    const Y = o.y ?? 800, by = (x) => Y + 10 * Math.sin(x * 0.004 + 1) + 6 * Math.sin(x * 0.011);
+    let d = `M -640 ${f1(by(-640))}`; for (let x = -620; x <= 2560; x += 40) d += ` L ${x} ${f1(by(x))}`;
+    corpo = `${d} L 2560 1600 L -640 1600 Z`;
+    let b = `M -640 ${f1(by(-640) - 6 + vai)}`; for (let x = -620; x <= 2560; x += 40) b += ` L ${x} ${f1(by(x) - 6 + vai + 4 * Math.sin(x * 0.03 + t * 2))}`;
+    beira = b;
+  } else {
+    const yh = o.yh ?? 560, sg = lado === 'esq' ? 1 : -1, top = o.topo ?? (lado === 'esq' ? 700 : 1220), bas = o.base ?? (lado === 'esq' ? 1500 : 420);
+    const bx = (y) => lerp(top, bas, (y - yh) / (1500 - yh)) + 18 * Math.sin(y * 0.012);
+    const fora = lado === 'esq' ? -640 : 2560;
+    let d = `M ${fora} ${yh}`; for (let y = yh; y <= 1600; y += 30) d += ` L ${f1(bx(y))} ${y}`;
+    corpo = `${d} L ${fora} 1600 Z`;
+    let b = `M ${f1(bx(yh) + sg * vai * 0.5)} ${yh}`; for (let y = yh + 30; y <= 1600; y += 30) b += ` L ${f1(bx(y) + sg * (vai + 4 * Math.sin(y * 0.03 + t * 2)))} ${y}`;
+    beira = b;
+  }
+  const id = 'jdAr' + (UID++);
+  let s = `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${shade(ar, 1.04)}"/><stop offset="1" stop-color="${shade(ar, 0.86)}"/></linearGradient>`;
+  s += `<path d="${corpo}" fill="url(#${id})" ${stk(6)}/>`;
+  s += `<path d="${beira}" fill="none" stroke="${shade(ar, 0.78)}" stroke-width="26" stroke-linecap="round" opacity="0.55"/>`;
+  s += `<path d="${beira}" fill="none" stroke="${P.espuma}" stroke-width="9" stroke-linecap="round" opacity="0.85"/>`;
+  // pedrinhas, conchas e tufos (dentro da areia)
+  const clip = 'jdArC' + (UID++);
+  let pe = '';
+  for (let i = 0; i < 40; i++) { const x = -600 + r() * 3100, y = 560 + r() * 940, q = r(); pe += q < 0.55 ? `<ellipse cx="${f1(x)}" cy="${f1(y)}" rx="${f1(7 + r() * 12)}" ry="${f1(4 + r() * 6)}" fill="${shade(ar, 0.8)}" stroke="${shade(ar, 0.55)}" stroke-width="3"/>` : q < 0.75 ? `<path d="M ${f1(x)} ${f1(y)} q 9 -14 18 0 Z" fill="${shade(ar, 1.12)}" stroke="${shade(ar, 0.6)}" stroke-width="2.5"/>` : `<path d="M ${f1(x)} ${f1(y)} q 3 -18 -2 -30 M ${f1(x + 9)} ${f1(y)} q 2 -20 8 -32" stroke="#7E8A4A" stroke-width="4.5" fill="none" stroke-linecap="round"/>`; }
+  s += `<clipPath id="${clip}"><path d="${corpo}"/></clipPath><g clip-path="url(#${clip})">${pe}</g>`;
+  return s;
+}
+
+// ---------------------------------------------------------------------- 4. barco
+// Pontos do barco, em coordenadas do barco (s = 1, sem girar): origem na linha d'água, no meio do casco; a proa
+// fica em +x (para a direita; flip: true vira), a popa em -x. O casco vai de x -1200 a 1200 (~8 m).
+//   PISO: y dos pés de quem está de pé dentro do barco · BANCO: y do assento dos remadores · BORDA: a borda do costado
+//   no meio (o casco esconde o que está abaixo dela) · DECK: o convés elevado da popa (x -1150 a -470), onde Jesus dorme
+//   TRAVESSEIRO: [x, y] do topo da almofada (onde a cabeça apoia; Jesus deitado vai de x -1050 a -530) · OMBRO: o ombro
+//   de Jesus deitado (onde a mão de quem o acorda pega) · POPA: de pé no piso, junto dos pés de Jesus (quem o acorda
+//   fica aqui, inclinado para a popa, desenhado depois de jesusNaPopa) ·
+//   MASTRO: [x, y] do pé do mastro (de pé ao lado dele: x ± 120) · MEIO, PROA: lugares de pé · LAMP: a lamparina
+//   pendurada na popa · TOPO: o alto do mastro.
+const BARCO = { L: 1200, PISO: -95, BANCO: -150, BORDA: -205, DECK: -262, TRAVESSEIRO: [-960, -300], OMBRO: [-871, -342], POPA: [-600, -95], MASTRO: [140, -95], MEIO: [-250, -95], PROA: [860, -105], LAMP: [-1236, -428], TOPO: [140, -1180] };
+// balanço do barco no mar: bravo 0 a 1; fase muda o ritmo (cada barco com a sua). Devolve { rot (graus), dy (px) }.
+function balanco(t, bravo = 0, fase = 0) {
+  const b = clamp(bravo);
+  return { rot: (0.8 + 10 * b) * Math.sin(t * (0.9 + 0.6 * b) + fase) + 3.5 * b * Math.sin(t * 2.3 + fase * 1.7), dy: (4 + 34 * b) * Math.sin(t * (1.1 + 0.5 * b) + fase * 1.3) };
+}
+// a almofada da popa (Marcos 4:38), com o topo em (x, y); k escurece (a luz da hora)
+function travesseiro(x, y, s = 1, k = 1) {
+  const c = shade('#A85A40', k), d = shade('#A85A40', k * 0.75);
+  return G(x, y, s, `<path d="M -96 40 C -106 18 -92 2 -70 0 C -30 -4 30 -4 74 0 C 98 4 106 22 94 42 C 60 52 -60 52 -96 40 Z" fill="${c}" ${stk(5)}/>` +
+    `<path d="M -66 12 Q 0 4 66 12 M -70 30 Q 0 24 70 30" fill="none" stroke="${d}" stroke-width="5" stroke-linecap="round"/><path d="M -80 10 Q -60 2 -36 2" fill="none" stroke="${shade('#E6A88A', k)}" stroke-width="5" stroke-linecap="round" opacity="0.7"/>`);
+}
+// lamparina de barro pendurada por três correntinhas num gancho em (x, y); acesa: 0 a 1 (chama e luz quente).
+// A luz vem antes (para ficar por baixo), a lamparina por cima.
+function lamparinaPendurada(x, y, s, t, acesa = 1) {
+  const fl = 1 + Math.sin(t * 17) * 0.08 + Math.sin(t * 7.3) * 0.06, k = clamp(acesa), sw = Math.sin(t * 1.7) * 4;
+  let g = `<path d="M 0 0 L ${f1(-22 + sw)} 64 M 0 0 L ${f1(sw)} 62 M 0 0 L ${f1(22 + sw)} 64" stroke="${OL}" stroke-width="3"/><circle r="6" fill="url(#jzBronze)" ${stk(3)}/>`;
+  g += `<g transform="translate(${f1(sw)} 64)"><path d="M -40 0 Q -40 26 0 28 Q 36 26 52 10 L 64 8 Q 70 0 62 -4 L 40 -2 Q 20 -8 0 -6 Q -30 -6 -40 0 Z" fill="#B8784A" ${stk(4.5)}/><ellipse cx="-4" cy="-2" rx="18" ry="5" fill="#6A3A22"/>`;
+  if (k > 0.05) g += `<path d="M 60 2 C 50 ${f1(-26 * fl * k)} 70 ${f1(-46 * fl * k)} 66 ${f1(-64 * fl * k)} C 82 ${f1(-40 * fl * k)} 80 -14 68 2 Z" fill="#FFB43C" ${stk(3)}/><path d="M 63 -2 C 60 ${f1(-20 * k)} 66 ${f1(-30 * k)} 65 ${f1(-40 * k)} C 72 ${f1(-28 * k)} 71 -12 66 -2 Z" fill="#FFF0B3"/>`;
+  g += `</g>`;
+  return OP(0.8 * k, `<circle cx="${f1(x + 60 * s)}" cy="${f1(y + 40 * s)}" r="${f1(300 * s * fl)}" fill="url(#jzGlow)"/>`) + G(x, y, s, g);
+}
+// O barco de pesca da Galileia (Marcos 4:36), de lado e um pouco de cima (dá para ver dentro): casco de tábuas, um
+// mastro com verga e vela quadrada, remos, convés elevado na popa com a almofada. Linha d'água em (o.x, o.y).
+// o: x, y, s (1 = 2.400 px de comprimento), rot (graus, o balanço; positivo afunda a proa), flip (proa para a esquerda),
+//    agua (0 a 1: a água dentro, sobe até a borda; fica nivelada mesmo com o barco inclinado), vela ('enrolada' | 'cheia' |
+//    'batendo' | 'rasgada'; padrão 'cheia'), rasgo (0 a 1, na 'rasgada': o tamanho do rasgo), vento (-1 a 1, para onde a
+//    vela enche; padrão 1), remos (padrão true), remo (ângulo, 30), remada (fase: os remos mexem), lamparina (0 a 1, a
+//    lamparina pendurada na popa acesa; sem a chave, não tem lamparina), hora (escurece com HORAS[hora].luz), luz (0 a 1,
+//    substitui), travesseiro (padrão true), cor (madeira), t (vela batendo, chama).
+// Devolve { tras, casco, frente, dentro(svg), pos(lx, ly) → [x, y] na tela, tudo(pessoas), rot, s, x, y }.
+function barcoGal(t, o = {}) {
+  const L = BARCO.L, s = o.s ?? 1, rot = o.rot || 0, fx = o.flip ? -1 : 1, X = o.x ?? 960, Y = o.y ?? 760;
+  const k = o.luz ?? HORAS[o.hora || 'dia'].luz, base = o.cor || '#9A6440';
+  const mad = shade(base, k), madC = shade(base, k * 1.18), madE = shade(base, k * 0.68), dentroC = shade(base, k * 0.5), linhaM = shade(base, k * 0.6);
+  const lona = shade('#EEE2C6', k), lonaE = shade('#C9B48E', k);
+  const hs = (u) => 200 + 70 * Math.pow(Math.abs(u) / L, 3);
+  const bw = (u) => 128 * Math.sqrt(Math.max(0, 1 - Math.pow(Math.abs(u) / (L + 10), 2.4)));
+  const yk = (u) => 70 - 125 * Math.pow(Math.abs(u) / L, 2.2);
+  const poli = (fn, a, b, n = 36) => { const p = []; for (let i = 0; i <= n; i++) { const u = lerp(a, b, i / n); p.push([u, fn(u)]); } return p; };
+  const M = (p) => p.map(([x, y], i) => `${i ? 'L' : 'M'} ${f1(x)} ${f1(y)}`).join(' ');
+  const Lp = (p) => p.map(([x, y]) => `L ${f1(x)} ${f1(y)}`).join(' ');
+  const perto = poli((u) => -hs(u), -L, L), longe = poli((u) => -hs(u) - bw(u), -L, L), quilha = poli(yk, L, -L);
+  // ---- tras: o lado de dentro (parede de longe), bancos, mastro, vela, convés da popa e almofada
+  let tr = `<path d="${M(longe)} ${Lp(perto.slice().reverse())} Z" fill="${dentroC}" ${stk(5)}/>`;
+  [0.35, 0.65].forEach((f) => { tr += `<path d="${M(poli((u) => -hs(u) - bw(u) * f, -L + 60, L - 60))}" fill="none" stroke="${shade(base, k * 0.38)}" stroke-width="5"/>`; });
+  for (let u = -1000; u <= 1050; u += 150) tr += `<line x1="${u}" y1="${f1(-hs(u) - bw(u) + 6)}" x2="${f1(u + 6)}" y2="${f1(-hs(u) + 10)}" stroke="${shade(base, k * 0.4)}" stroke-width="9" stroke-linecap="round"/>`;
+  tr += `<path d="${M(longe)}" fill="none" stroke="${madE}" stroke-width="12" stroke-linecap="round"/><path d="${M(longe)}" fill="none" ${stk(3.5)}/>`;
+  [-380, 470, 860].forEach((u) => { tr += `<path d="M ${u - 36} ${f1(-hs(u) - bw(u) * 0.92)} L ${u + 36} ${f1(-hs(u) - bw(u) * 0.92)} L ${u + 40} ${f1(-hs(u) + 14)} L ${u - 40} ${f1(-hs(u) + 14)} Z" fill="${madC}" ${stk(4)}/>`; });
+  // estais (cordas do alto do mastro à proa e à popa) e escotas
+  const TP = BARCO.TOPO;
+  tr += `<path d="M ${TP[0]} ${TP[1]} L ${L + 66} -396 M ${TP[0]} ${TP[1]} L ${-L - 40} -500" stroke="${shade('#5A4632', k)}" stroke-width="4" fill="none"/>`;
+  // mastro e vela
+  const vela = o.vela || 'cheia', vt = o.vento ?? 1, tt = o.t ?? t, rg = clamp(o.rasgo ?? (vela === 'rasgada' ? 1 : 0));
+  const VX0 = -330, VX1 = 610, VY0 = -1080, VY1 = -470;
+  if (vela === 'enrolada') {
+    tr += `<rect x="${VX0 - 10}" y="${VY0 - 4}" width="${VX1 - VX0 + 20}" height="58" rx="29" fill="${lona}" ${stk(5)}/>` + [-220, 40, 300, 520].map((u) => `<path d="M ${u} ${VY0 - 6} L ${u + 8} ${VY0 + 56}" stroke="${shade('#5A4632', k)}" stroke-width="7"/>`).join('');
+  } else {
+    const bate = vela === 'batendo' || vela === 'rasgada', a = bate ? 1 : 0;
+    const wv = (u, f, amp) => (bate ? Math.sin(tt * 13 + u * f) * amp + Math.sin(tt * 7.1 + u * f * 0.6) * amp * 0.6 : 0);
+    const bojo = vela === 'cheia' ? 70 * vt : 20 * vt;
+    // borda de baixo (ondula quando bate) e lado da frente
+    const baixo = []; for (let i = 0; i <= 12; i++) { const u = i / 12, x = lerp(VX1 + bojo * 0.6, VX0, u); baixo.push([x + wv(u, 9, 14) * 0.5, VY1 + Math.sin(u * PI) * (bate ? 26 : 46) + wv(u, 11, 34 * a)]); }
+    const frente = []; for (let i = 0; i <= 8; i++) { const u = i / 8; frente.push([VX1 + Math.sin(u * PI) * bojo + bojo * 0.6 * u + wv(u, 7, 22), lerp(VY0 + 4, VY1, u)]); }
+    const tras2 = []; for (let i = 0; i <= 8; i++) { const u = i / 8; tras2.push([VX0 + Math.sin(u * PI) * bojo * 0.4 + wv(u + 2, 8, 18), lerp(VY1, VY0 + 4, u)]); }
+    const contorno = `M ${VX0} ${VY0 + 4} L ${VX1} ${VY0 + 4} ${Lp(frente)} ${Lp(baixo)} ${Lp(tras2)} Z`;
+    let buraco = '';
+    if (rg > 0.01) {
+      const hx = 140, hy = -760, R = 60 + 230 * rg, rr = rng(19); let p = [];
+      for (let i = 0; i < 14; i++) { const an = (i / 14) * 2 * PI, q = (0.55 + 0.45 * rr()) * R; p.push([hx + Math.cos(an) * q * 1.25 + wv(i / 14, 9, 10), hy + Math.sin(an) * q * 0.8]); }
+      buraco = M(p) + ' Z';
+    }
+    const idv = 'jdVl' + (UID++);
+    tr += `<clipPath id="${idv}"><path d="${contorno} ${buraco}" clip-rule="evenodd"/></clipPath>`;
+    tr += `<g clip-path="url(#${idv})"><rect x="${VX0 - 100}" y="${VY0 - 50}" width="${VX1 - VX0 + 300}" height="${VY1 - VY0 + 200}" fill="${lona}"/>`;
+    for (let i = 1; i < 6; i++) { const x = lerp(VX0, VX1, i / 6); tr += `<path d="M ${f1(x)} ${VY0} Q ${f1(x + bojo * 0.9 + wv(i / 6, 5, 16))} ${f1((VY0 + VY1) / 2)} ${f1(x + bojo * 0.3)} ${VY1 + 50}" fill="none" stroke="${lonaE}" stroke-width="5"/>`; }
+    tr += `<rect x="${VX0 - 100}" y="${VY0 - 50}" width="${(VX1 - VX0) * 0.45}" height="${VY1 - VY0 + 200}" fill="#000" opacity="0.08"/></g>`;
+    tr += `<path d="${contorno}" fill="none" ${stk(6)}/>` + (buraco ? `<path d="${buraco}" fill="none" ${stk(5)}/>` : '');
+    // tiras soltas do rasgo, batendo no vento
+    if (rg > 0.2) for (let j = 0; j < 4; j++) { const sx = 40 + j * 70, sy = -760 + 60 + 120 * rg, lg = 90 + 60 * rg; tr += `<path d="M ${sx} ${f1(sy)} q ${f1(30 + Math.sin(tt * 14 + j) * 30)} ${f1(lg * 0.5)} ${f1(60 + Math.sin(tt * 11 + j * 2) * 40)} ${f1(lg)} l 16 -8 q ${f1(-14 + Math.sin(tt * 12 + j) * 20)} ${f1(-lg * 0.5)} ${f1(-50)} ${f1(-lg + 8)} Z" fill="${lona}" ${stk(4)}/>`; }
+    // escotas: dos cantos de baixo da vela até a borda
+    tr += `<path d="M ${f1(baixo[12][0])} ${f1(baixo[12][1])} L -560 ${f1(-hs(-560))} M ${f1(baixo[0][0])} ${f1(baixo[0][1])} L 920 ${f1(-hs(920))}" stroke="${shade('#5A4632', k)}" stroke-width="4"/>`;
+  }
+  tr += `<line x1="${TP[0]}" y1="-120" x2="${TP[0]}" y2="${TP[1]}" stroke="${OL}" stroke-width="40" stroke-linecap="round"/><line x1="${TP[0]}" y1="-120" x2="${TP[0]}" y2="${TP[1]}" stroke="${mad}" stroke-width="26" stroke-linecap="round"/><line x1="${TP[0] + 6}" y1="-130" x2="${TP[0] + 6}" y2="${TP[1] + 20}" stroke="${madE}" stroke-width="8"/>`;
+  tr += `<line x1="${VX0 - 30}" y1="${VY0}" x2="${VX1 + 30}" y2="${VY0}" stroke="${OL}" stroke-width="30" stroke-linecap="round"/><line x1="${VX0 - 30}" y1="${VY0}" x2="${VX1 + 30}" y2="${VY0}" stroke="${mad}" stroke-width="17" stroke-linecap="round"/>`;
+  tr += `<rect x="${TP[0] - 22}" y="${TP[1] - 30}" width="44" height="44" rx="10" fill="${madE}" ${stk(5)}/>`;
+  // convés elevado da popa (Jesus dorme aqui) e a almofada
+  tr += `<path d="M -470 -255 L -1150 -255 L -1118 -300 L -498 -300 Z" fill="${madC}" ${stk(5)}/>`;
+  [-270, -285].forEach((y) => { tr += `<line x1="-1135" y1="${y}" x2="-484" y2="${y}" stroke="${linhaM}" stroke-width="3.5" opacity="0.7"/>`; });
+  [-900, -700].forEach((u) => { tr += `<line x1="${u}" y1="-300" x2="${u - 6}" y2="-255" stroke="${linhaM}" stroke-width="3.5" opacity="0.7"/>`; });
+  tr += `<path d="M -470 -255 L -1150 -255 L -1150 -232 L -470 -232 Z" fill="${mad}" ${stk(5)}/>`;
+  if (o.travesseiro !== false) tr += travesseiro(BARCO.TRAVESSEIRO[0], BARCO.TRAVESSEIRO[1], 1, k);
+  // ---- casco: a água de dentro, o costado de perto (tábuas), a borda, a proa e a popa, os remos
+  let ca = '';
+  const ag = clamp(o.agua || 0);
+  if (ag > 0.01) {
+    const th = fx * Math.tan((rot * PI) / 180), yw = lerp(-140, -318, ag), id = 'jdAg' + (UID++);
+    let sup = []; for (let u = -470; u <= L; u += 40) sup.push([u, yw - u * th + 7 * Math.sin(u / 80 + tt * 4) + 4 * Math.sin(u / 33 - tt * 6)]);
+    ca += `<clipPath id="${id}"><path d="${M(longe)} ${Lp(quilha)} Z"/></clipPath><g clip-path="url(#${id})">`;
+    ca += `<path d="${M(sup)} L ${L} 120 L -470 120 Z" fill="${shade('#3E6A80', k)}" opacity="0.88"/>`;
+    ca += `<path d="${M(sup)}" fill="none" stroke="${shade('#BFD8E2', k)}" stroke-width="7" opacity="0.8"/>`;
+    for (let i = 0; i < 6; i++) { const u = -500 + i * 290 + Math.sin(tt * 2 + i) * 30; ca += `<path d="M ${f1(u)} ${f1(yw - u * th + 22)} q 30 -10 60 0" fill="none" stroke="${shade('#BFD8E2', k)}" stroke-width="4" opacity="0.6"/>`; }
+    ca += `</g>`;
+  }
+  const costado = `${M(perto)} L ${L + 4} ${f1(yk(L))} ${Lp(quilha)} Z`;
+  ca += `<path d="${costado}" fill="${mad}" ${stk(7)}/>`;
+  const idc = 'jdCs' + (UID++);
+  ca += `<clipPath id="${idc}"><path d="${costado}"/></clipPath><g clip-path="url(#${idc})">`;
+  [0.3, 0.55, 0.78].forEach((f) => { ca += `<path d="${M(poli((u) => lerp(-hs(u), yk(u), f), -L, L))}" fill="none" stroke="${linhaM}" stroke-width="5"/>`; });
+  ca += `<rect x="${-L - 50}" y="-40" width="${2 * L + 100}" height="200" fill="#0E1A22" opacity="0.22"/><path d="${M(poli((u) => -hs(u) + 26, -L, L))}" fill="none" stroke="${madC}" stroke-width="10" opacity="0.5"/>`;
+  for (let u = -1050; u <= 1050; u += 210) ca += `<circle cx="${u}" cy="${f1(-hs(u) + 40)}" r="5" fill="${linhaM}"/>`;
+  ca += `</g>`;
+  ca += `<path d="${M(perto)}" fill="none" stroke="${OL}" stroke-width="24" stroke-linecap="round"/><path d="${M(perto)}" fill="none" stroke="${madE}" stroke-width="12" stroke-linecap="round"/>`;
+  // proa (roda de proa) e popa (cadaste que sobe e enrola)
+  const proa = `M ${L - 6} ${f1(yk(L) + 4)} C ${L + 40} -120 ${L + 70} -280 ${L + 66} -400`, popa = `M ${-L + 6} ${f1(yk(-L) + 4)} C ${-L - 50} -180 ${-L - 70} -380 ${-L - 40} -500 Q ${-L - 20} -548 ${-L + 16} -530`;
+  [proa, popa].forEach((d) => { ca += `<path d="${d}" fill="none" stroke="${OL}" stroke-width="38" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${mad}" stroke-width="24" stroke-linecap="round"/>`; });
+  if (o.remos !== false) {
+    [[-150, 0], [480, 1.3]].forEach(([u, fz]) => {
+      const a = ((o.remo ?? 30) + (o.remada != null ? 16 * Math.sin(o.remada + fz) : 0)) * PI / 180, py = -hs(u) + 4;
+      const h = [u + Math.sin(a) * 170, py - Math.cos(a) * 170], p = [u - Math.sin(a) * 600, py + Math.cos(a) * 600];
+      ca += `<line x1="${f1(h[0])}" y1="${f1(h[1])}" x2="${f1(p[0])}" y2="${f1(p[1])}" stroke="${OL}" stroke-width="22" stroke-linecap="round"/><line x1="${f1(h[0])}" y1="${f1(h[1])}" x2="${f1(p[0])}" y2="${f1(p[1])}" stroke="${madC}" stroke-width="11" stroke-linecap="round"/>`;
+      ca += `<ellipse cx="${f1(p[0] + Math.sin(a) * 60)}" cy="${f1(p[1] - Math.cos(a) * 60)}" rx="22" ry="80" transform="rotate(${f1((-a * 180) / PI)} ${f1(p[0] + Math.sin(a) * 60)} ${f1(p[1] - Math.cos(a) * 60)})" fill="${madC}" ${stk(5)}/>`;
+      ca += `<circle cx="${u}" cy="${f1(py)}" r="12" fill="${madE}" ${stk(4)}/>`;
+    });
+  }
+  // ---- frente: a lamparina pendurada na popa e a luz dela
+  let fr = '';
+  if (o.lamparina != null && o.lamparina !== false) fr += lamparinaPendurada(BARCO.LAMP[0], BARCO.LAMP[1] - 70, 1, tt, +o.lamparina);
+  const tf = `translate(${f1(X)} ${f1(Y)}) rotate(${f1(rot)}) scale(${r3(s * fx)} ${r3(s)})`;
+  const W_ = (x) => (x ? `<g transform="${tf}">${x}</g>` : '');
+  const cr = Math.cos((rot * PI) / 180), sr = Math.sin((rot * PI) / 180);
+  const pos = (lx, ly) => [X + s * fx * lx * cr - s * ly * sr, Y + s * fx * lx * sr + s * ly * cr];
+  const R = { tras: W_(tr), casco: W_(ca), frente: W_(fr), dentro: W_, pos, rot, s, x: X, y: Y };
+  R.tudo = (pessoas = '') => R.tras + W_(pessoas) + R.casco + R.frente;
+  return R;
+}
+// Barco pequeno de longe (os outros barcos, Marcos 4:36): silhueta escura com mastro e vela, e uma lamparina acesa
+// na popa. Linha d'água em (x, y); ~300 px de comprimento em s = 1. o.rot (graus) ou o.bravo (0 a 1: balança sozinho);
+// o.vela ('cheia' | 'enrolada' | 'batendo'); o.lamp (0 a 1, padrão 1); o.cor (silhueta, padrão '#1A1C26'); o.flip;
+// o.gente (cabecinhas a bordo, padrão 3).
+function barquinho(x, y, s, t, o = {}) {
+  const bv = o.bravo || 0, ph = x * 0.013, cor = o.cor || '#1A1C26', aro = o.aro || shade(cor, 1.9), lamp = o.lamp ?? 1;
+  const rot = o.rot ?? (1 + 11 * bv) * Math.sin(t * (1.2 + 0.4 * bv) + ph), dy = (2 + 16 * bv) * Math.sin(t * 1.1 + ph * 1.7);
+  let g = '';
+  for (let i = 0; i < (o.gente ?? 3); i++) g += `<circle cx="${-70 + i * 55}" cy="-74" r="17" fill="${cor}"/><rect x="${-84 + i * 55}" y="-74" width="28" height="40" rx="8" fill="${cor}"/>`;
+  g += `<line x1="20" y1="-40" x2="20" y2="-300" stroke="${cor}" stroke-width="9"/>`;
+  const v = o.vela || 'cheia', bt = v === 'batendo' ? Math.sin(t * 12 + ph) * 14 : 0;
+  if (v === 'enrolada') g += `<rect x="-70" y="-292" width="190" height="22" rx="11" fill="${cor}"/>`;
+  else g += `<path d="M -70 -286 L 120 -286 Q ${f1(150 + bt)} -200 ${f1(126 + bt)} -120 Q 30 ${f1(-100 + bt)} -60 -120 Q -50 -200 -70 -286 Z" fill="${cor}" stroke="${aro}" stroke-width="3"/>`;
+  g += `<path d="M -160 -40 L 150 -40 Q 176 -60 186 -96 L 196 -96 Q 186 -14 120 10 L -110 10 Q -160 -6 -176 -70 L -164 -72 Q -164 -50 -160 -40 Z" fill="${cor}" stroke="${aro}" stroke-width="3"/>`;
+  let luz = '';
+  if (lamp > 0.02) { const fl = 1 + 0.12 * Math.sin(t * 15 + ph * 9); luz = `<circle cx="-150" cy="-96" r="${f1(70 * fl)}" fill="url(#jzGlow)" opacity="${r3(lamp)}"/><circle cx="-150" cy="-96" r="9" fill="#FFE2A0" opacity="${r3(lamp)}"/><line x1="-150" y1="-120" x2="-150" y2="-104" stroke="${cor}" stroke-width="3"/>`; }
+  return `<g transform="translate(${f1(x)} ${f1(y + dy * s)}) rotate(${f1(rot)}) scale(${r3(s * (o.flip ? -1 : 1))} ${r3(s)})">${g}${luz}</g>`;
+}
+const M_ = (p) => p.map(([x, y], i) => `${i ? 'L' : 'M'} ${f1(x)} ${f1(y)}`).join(' ');
+// O desenho da medalha dourada (centro em (0, 0), raio ~118): borda recortada, aro pontilhado e o texto no meio.
+// É a mesma do cartão de capítulo, para os selos do pergaminho e o selo do capítulo serem a mesma coisa.
+function medalha(txt, fs = 112) {
+  let g = '';
+  for (let i = 0; i < 18; i++) { const a = (i / 18) * 2 * PI; g += `<circle cx="${f1(Math.cos(a) * 112)}" cy="${f1(Math.sin(a) * 112)}" r="22" fill="#E8B84A" ${stk(7)}/>`; }
+  g += `<circle r="114" fill="url(#jzGold)"/><circle r="92" fill="none" stroke="#8A5A1A" stroke-width="5" stroke-dasharray="6 9"/>`;
+  g += `<path d="M -70 -62 Q -40 -92 0 -96" fill="none" stroke="#FFF6CF" stroke-width="9" stroke-linecap="round" opacity="0.7"/>`;
+  g += `<text x="0" y="${f1(fs * 0.34)}" text-anchor="middle" font-family="Gasoek One" font-size="${fs}" fill="#3A2410">${txt}</text>`;
+  return g;
+}
+// Selo dourado com o número n (1 a 4: as quatro respostas), centro em (x, y); s = 1 tem ~270 px de largura.
+function seloN(x, y, s, n, op = 1) {
+  return OP(op, G(x, y, s, medalha(String(n), 128)));
+}
+
+// ---------------------------------------------------------------------- 7. memória, legenda e espera
+// Película da memória: sépia, grão, riscos, luz tremendo, moldura escura e um clarão no começo.
+// inner: o svg da cena (coordenadas do quadro); t0: início da memória. Devolve { svg, html } (já é a cena inteira).
+function memoria(inner, t, t0, o = {}) {
+  let risc = '';
+  const r = rng(Math.floor(t * 12));
+  for (let i = 0; i < 4; i++) if (r() < 0.6) { const x = r() * W; risc += `<line x1="${f1(x)}" y1="0" x2="${f1(x + r() * 10 - 5)}" y2="${H}" stroke="#2A1E14" stroke-width="${f1(1.5 + r() * 2)}" opacity="${r3(0.2 + r() * 0.3)}"/>`; }
+  for (let i = 0; i < 34; i++) risc += `<circle cx="${f1(r() * W)}" cy="${f1(r() * H)}" r="${f1(1.5 + r() * 3.5)}" fill="#2A1E14" opacity="${r3(0.25 + r() * 0.35)}"/>`;
+  const mold = `<path fill-rule="evenodd" d="M -20 -20 L ${W + 20} -20 L ${W + 20} ${H + 20} L -20 ${H + 20} Z M 70 60 Q 70 30 100 30 L ${W - 100} 30 Q ${W - 70} 30 ${W - 70} 60 L ${W - 70} ${H - 60} Q ${W - 70} ${H - 30} ${W - 100} ${H - 30} L 100 ${H - 30} Q 70 ${H - 30} 70 ${H - 60} Z" fill="#1E150E"/>`;
+  const luz = `<rect width="${W}" height="${H}" fill="#000" opacity="${r3(0.05 + 0.05 * Math.sin(t * 31) * Math.sin(t * 7.3))}"/>`;
+  const clarao = o.semClarao ? '' : `<rect width="${W}" height="${H}" fill="#FFF8E8" opacity="${r3(0.85 * clamp(1 - prog(t, t0, t0 + 0.25)))}"/>`;
+  return { svg: BONECO_DEFS + `<g filter="url(#jzSepia)"><g transform="translate(${f1(Math.sin(t * 40) * 1.2)} ${f1(Math.cos(t * 33) * 1.2)})">${inner}</g></g>` + risc + luz + vig(1.5) + mold + clarao, html: '' };
+}
+// Legenda legível em qualquer fundo: um degradê escuro discreto no pé do quadro (sem cartão) e a legenda clara em
+// todas as cenas (dark), aplicados pelo montar.cjs a todos os blocos.
+const PE_LEGENDA = `<defs><linearGradient id="jzPeLeg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="0.55" stop-color="#000" stop-opacity="0.32"/><stop offset="1" stop-color="#000" stop-opacity="0.5"/></linearGradient></defs><rect x="0" y="790" width="${W}" height="${H - 790}" fill="url(#jzPeLeg)"/>`;
+function comLegenda(cenas) {
+  // a tela final (end) não tem legenda nem a sombra dela
+  return cenas.map((c) => (c.end ? c : { ...c, dark: true, f: (t) => { const r = c.f(t); return { svg: r.svg + PE_LEGENDA, html: r.html || '' }; } }));
+}
+// Tela final (a dos curtos desde 2026-11-30; neste longo, pedido do Giovanni em 2026-12-04): o logo do PregaAI uma vez
+// só, "Faça seu plano sob medida", o selo oficial da Google Play e o endereço do iPhone, centralizados no 16:9, sem as
+// referências e sem o cartão com o ícone. Mesma animação do cartaoPlano() de me-afastei-de-deus/cenas/curto.js.
+function telaFinal(t, t0) {
+  const lt = t - t0;
+  const swim = E.out(prog(lt, 0.0, 0.9)), fx = lerp(-420, 0, swim), wig = Math.sin(lt * 9) * 6 * (1 - swim * 0.7);
+  const wm = E.out(prog(lt, 0.55, 1.05)), hd = E.out(prog(lt, 0.85, 1.25)), bd = pop(lt, 1.2, 0.45), ip = E.out(prog(lt, 1.6, 2.0)), lg = E.out(prog(lt, 1.8, 2.2));
+  const up = (p) => `opacity:${f1(clamp(p) * 100) / 100};transform:translateY(${f1((1 - p) * 20)}px)`;
+  const html = `<div class="end" style="left:0;right:0;width:auto;top:200px">
+    <div class="logo">
+      <svg class="fish" viewBox="0 0 400 200" style="transform:translateX(${f1(fx)}px) rotate(${f1(wig)}deg)">${fishGlyph(C.b500, C.paper)}</svg>
+      <svg class="wm" viewBox="0 0 651 100" preserveAspectRatio="none" style="opacity:${wm};transform:translateX(${f1((1 - wm) * 40)}px)">${wordmark(C.ink)}</svg>
+    </div>
+    <div class="end-head" style="${up(hd)};margin-top:56px;font-size:72px">Faça seu plano sob medida</div>
+    <img class="play" src="assets/google-play-badge.png" style="margin-top:56px;width:520px;opacity:${f1(clamp(bd) * 100) / 100};transform:scale(${f1(bd * 100) / 100})">
+    <div class="end-web" style="${up(ip)};margin-top:40px">No iPhone: <b>app.pregaai.com</b></div>
+  </div>
+  <div class="legal" style="left:0;right:0;width:auto;opacity:${lg}">Google Play e o logotipo do Google Play são marcas da Google LLC.</div>`;
+  return { svg: `<rect width="${W}" height="${H}" fill="${C.paper}"/>`, html };
+}
+// Cartão de espera (para bloco ainda sem cenas): fundo escuro com o número do bloco.
+function aguarda(t, k) {
+  return out(`<rect width="${W}" height="${H}" fill="#1E1418"/>` + seloN(960, 440, 1.3, k) + `<text x="960" y="760" text-anchor="middle" font-family="Geist" font-weight="800" font-size="54" fill="#EADBB8">bloco ${k}</text>`);
+}
+// Sons de assets/sons/ para a lista som de cada bloco ([instante, 'nome', volume 0 a 1] ou [t, 'nome', vol, duração]).
+// Para esta história: trovao, chuva, vento_a, agua, whoosh2, baque, tambor, carimbo, sino_grave, riser, ceu_abre,
+// brisa, passaros, multidao, pano, passos_b, pergaminho, coracao, slam, sugada, tinido_a.
+const SONS = ['abertura', 'agarra', 'agua', 'arco', 'baque', 'biga', 'brasas', 'brisa', 'bufo_a', 'carimbo', 'ceu_abre', 'chicote_a', 'chuva', 'clamor',
+  'comer', 'coracao', 'corrida', 'corvos', 'escrita', 'espada', 'festa', 'flecha', 'fogo', 'fogo_cai', 'folhas', 'gole', 'grilos', 'lambida',
+  'moeda_cai', 'moedas', 'multidao', 'notificacao', 'oleo', 'ovelha', 'pano', 'passaros', 'passos_b', 'passos_terra', 'pedras', 'pena',
+  'pergaminho', 'pincel', 'porcos', 'porta', 'potinho_a', 'projetor', 'relincho', 'riser', 'rosnado', 'sino_grave', 'slam', 'sugada', 'taca',
+  'tambor', 'tinido_a', 'tocha', 'toque', 'trompa_a', 'trovao', 'vassoura', 'vento_a', 'vidro', 'whoosh2'];
+
+// ---------------------------------------------------------------------- 8. figurante e multidão
+// Figurante leve: para multidão de fundo (dezenas na tela). Pés em (x, y); ~260 px de altura em s = 1.
+// o: bracos (0 a 1, levantados: acenando), olhar (-1 a 1), bob, flip, sil (cor de silhueta), boca (0 a 1)
+function figP(x, y, s, c, t = 0, o = {}) {
+  const b = o.bracos || 0, bob = o.bob || 0, sil = o.sil, lk = (o.olhar || 0) * 6;
+  const robe = sil || c.robe, skin = sil || c.skin, hc = sil || c.hair || '#2A1D16', cl = sil || c.cloth || hc;
+  let g = '';
+  const braco = (sd) => { const a = (20 + b * 140) * PI / 180, ex = sd * (46 + Math.sin(a) * 60), ey = -172 + Math.cos(a) * 74; // 0 = caídos, 1 = para cima
+    return `<line x1="${sd * 46}" y1="-170" x2="${f1(ex)}" y2="${f1(ey)}" stroke="${OL}" stroke-width="30" stroke-linecap="round"/><line x1="${sd * 46}" y1="-170" x2="${f1(ex)}" y2="${f1(ey)}" stroke="${shade(robe, 0.85)}" stroke-width="18" stroke-linecap="round"/><circle cx="${f1(ex)}" cy="${f1(ey)}" r="13" fill="${skin}" ${stk(4)}/>`; };
+  g += `<path d="M -50 -186 Q -50 -200 -30 -200 L 30 -200 Q 50 -200 50 -186 L 64 -12 Q 64 0 52 0 L -52 0 Q -64 0 -64 -12 Z" fill="${robe}" ${stk(5)}/>`;
+  if (!sil && c.sash) g += `<rect x="-60" y="-110" width="120" height="16" fill="${c.sash}" ${stk(3)}/>`;
+  g += braco(-1) + braco(1);
+  const hy = -238;
+  if (c.hairType === 'cloth') g += `<path d="M -50 ${hy - 4} C -56 ${hy + 30} -58 ${hy + 50} -52 ${hy + 64} L 52 ${hy + 64} C 58 ${hy + 50} 56 ${hy + 30} 50 ${hy - 4} Z" fill="${cl}" ${stk(4)}/>`;
+  g += `<circle cx="0" cy="${hy}" r="46" fill="${skin}" ${stk(5)}/>`;
+  if (!sil) {
+    g += `<circle cx="${f1(-16 + lk)}" cy="${hy - 2}" r="5" fill="${C.d1}"/><circle cx="${f1(16 + lk)}" cy="${hy - 2}" r="5" fill="${C.d1}"/>`;
+    if (c.beard) g += `<path d="M -44 ${hy + 4} C -46 ${hy + 46} -20 ${hy + 64} 0 ${hy + 66} C 20 ${hy + 64} 46 ${hy + 46} 44 ${hy + 4} C 30 ${hy + 30} 16 ${hy + 32} 0 ${hy + 32} C -16 ${hy + 32} -30 ${hy + 30} -44 ${hy + 4} Z" fill="${hc}" ${stk(3.5)}/>`;
+    if (o.boca > 0.1) g += `<ellipse cx="${f1(lk * 0.4)}" cy="${hy + (c.beard ? 26 : 22)}" rx="9" ry="${f1(4 + 9 * o.boca)}" fill="#4A1A20" ${stk(3)}/>`;
+    else if (!c.beard) g += `<path d="M ${-10 + lk * 0.4} ${hy + 20} q 10 5 20 0" stroke="${C.d1}" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+  }
+  if (c.hairType === 'cloth') g += `<path d="M -50 ${hy - 6} C -52 ${hy - 50} -26 ${hy - 56} 0 ${hy - 56} C 26 ${hy - 56} 52 ${hy - 50} 50 ${hy - 6} C 30 ${hy - 22} -30 ${hy - 22} -50 ${hy - 6} Z" fill="${cl}" ${stk(4)}/>` + (sil ? '' : `<path d="M -48 ${hy - 16} C -30 ${hy - 30} 30 ${hy - 30} 48 ${hy - 16}" stroke="${c.band || '#7B7471'}" stroke-width="7" fill="none"/>`);
+  else if (c.hairType === 'wild') g += [-1, -0.5, 0, 0.5, 1].map((u) => `<circle cx="${f1(u * 40)}" cy="${f1(hy - 36 + Math.abs(u) * 14)}" r="22" fill="${hc}" ${stk(3.5)}/>`).join('');
+  else g += `<path d="M -48 ${hy - 4} C -50 ${hy - 50} 50 ${hy - 50} 48 ${hy - 4} C 36 ${hy - 26} -36 ${hy - 26} -48 ${hy - 4} Z" fill="${hc}" ${stk(4)}/>`;
+  return `<g transform="translate(${f1(x)} ${f1(y + bob)}) scale(${r3(s * (o.flip ? -1 : 1))} ${r3(s)})">${g}</g>`;
+}
+// Multidão em fileiras, do fundo para a frente. o: x0, x1, y0 (fileira do fundo), y1 (da frente), fileiras, n (por
+// fileira), s0, s1 (escala no fundo e na frente), c (i) => personagem (ex.: POVO), seed, bracos (0 a 1 ou função
+// (i, t)), pula (amplitude), olhar, sil e silFileiras (cor de silhueta para as fileiras do fundo), boca ((i, t) => 0 a 1)
+function multidao(t, o) {
+  const r = rng(o.seed || 9), fil = o.fileiras || 3, n = o.n || 8;
+  let s = '';
+  for (let f = 0; f < fil; f++) {
+    const u = fil === 1 ? 1 : f / (fil - 1), y = lerp(o.y0, o.y1, u), sc = lerp(o.s0 || 0.5, o.s1 || 0.9, u);
+    for (let j = 0; j < n; j++) {
+      const i = f * 100 + j, x = lerp(o.x0, o.x1, (j + 0.5 + (r() - 0.5) * 0.6) / n), ph = r() * 6;
+      const br = typeof o.bracos === 'function' ? o.bracos(i, t) : (o.bracos || 0) * (0.6 + 0.4 * Math.sin(t * 5 + ph));
+      const bob = -Math.abs(Math.sin(t * 6 + ph)) * (o.pula || 0) * sc;
+      s += figP(x, y + (r() - 0.5) * 12, sc, o.c(i), t, { bracos: br, bob, olhar: o.olhar ?? (r() - 0.5), flip: r() < 0.5, sil: f < (o.silFileiras || 0) ? o.sil : null, boca: o.boca ? o.boca(i, t) : 0 });
+    }
+  }
+  return s;
+}
+
+// ---------------------------------------------------------------------- 10. deste episódio
+// Pedro: pescador da Galileia, barba curta escura, cabelo curto, túnica marrom-terra e faixa escura. Sempre o mesmo.
+const PEDRO = { skin: '#C68B59', hair: '#2A1D16', hairType: 'short', beard: true, beardLen: 10, robe: '#8A5634', sash: '#4A3222', shoe: '#3A2A1E', browW: 11 };
+// Malco, o servo do sumo sacerdote (João 18:10), e o parente dele (João 18:26): pano na cabeça, roupa de servo
+const MALCO = { skin: '#B98256', hair: '#2A1D16', hairType: 'cloth', cloth: '#CFC2A8', band: '#6A5A44', robe: '#7A7466', sash: '#5A4A3A', shoe: '#4A3222' };
+const PARENTE = { skin: '#B07648', hair: '#241A14', hairType: 'cloth', cloth: '#BFB094', band: '#5A4A3A', beard: true, beardLen: 6, robe: '#6E6A5C', sash: '#4A3E30', shoe: '#3A2A1E' };
+// a criada (Mateus 26:71): cabelo coberto por um véu claro
+const CRIADA = { skin: '#D7A577', hair: '#2A1D16', hairType: 'cloth', cloth: '#E6DCC8', band: '#B8A47E', robe: '#8E6A5E', sash: '#C9B48E', shoe: '#5A3A22', blush: 0.3 };
+const GUARDA = (i) => ({ skin: PELE[(i + 2) % 6], hair: '#241A14', hairType: 'cloth', cloth: '#5A5246', band: '#3A342E', beard: i % 2 === 0, robe: ['#5A5248', '#4E4A42', '#625A4C'][i % 3], sash: '#2E2A24', shoe: '#2A2018' });
+
+// filtros deste episódio: silhueta escura (pnSil), contorno de luz quente do fogo (pnRimQ) e frio da lua (pnRimF), e o
+// degradê do calor da fogueira (pnFogo)
+const PN_DEFS = `<defs>
+  <filter id="pnSil" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0.06  0 0 0 0 0.04  0 0 0 0 0.05  0 0 0 1 0"/></filter>
+  <filter id="pnRimQ" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 0.66  0 0 0 0 0.32  0 0 0 1 0"/></filter>
+  <filter id="pnRimF" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0.58  0 0 0 0 0.64  0 0 0 0 0.8  0 0 0 1 0"/></filter>
+  <radialGradient id="pnFogo" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFF4C8" stop-opacity="0.95"/><stop offset="0.35" stop-color="#FFB040" stop-opacity="0.6"/><stop offset="1" stop-color="#FF5A10" stop-opacity="0"/></radialGradient>
+  <radialGradient id="pnLuzQ" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FF9A3C" stop-opacity="0.55"/><stop offset="1" stop-color="#FF7A20" stop-opacity="0"/></radialGradient>
+</defs>`;
+
+// Pedro (ou qualquer personagem) DE COSTAS: o mesmo fig, com a cabeça vista por trás (cabelo cobrindo, orelhas e um
+// pouco da nuca; a barba aparece só nas bordas do queixo). Braço que vai para a frente dele (para o fogo, para o peito)
+// fica atrás do corpo: passe back: true nesse braço. o: as opções do fig; o.luz: [-1 a 1, força] o lado da luz quente.
+function costas(o) {
+  const c = o.c, F = fig({ ...o, face: {}, c: { ...c, beard: false } });
+  const s = o.s || 1, fx = o.flip ? -1 : 1, wk = o.walk, sw = wk == null ? 0 : Math.sin(wk);
+  const bob = (o.bob || 0) - (wk == null ? 0 : Math.abs(sw) * 13), sq = o.squash || 0, lean = (o.lean || 0) + (wk == null ? 0 : sw * 4.5);
+  const hc = c.hair || '#2A1D16', luz = o.luz || [0, 0];
+  let h = `<ellipse cx="-100" cy="8" rx="17" ry="25" fill="${c.skin}" ${stk(5.5)}/><ellipse cx="100" cy="8" rx="17" ry="25" fill="${c.skin}" ${stk(5.5)}/>`;
+  if (c.hairType === 'cloth') h += `<path d="M -104 -20 C -118 40 -128 96 -116 138 L 116 138 C 128 96 118 40 104 -20 Z" fill="${c.cloth}" ${stk(6)}/>`;
+  h += `<circle r="100" fill="${c.hairType === 'cloth' ? c.cloth : hc}" ${stk(6.5)}/>`;
+  if (c.hairType !== 'cloth') h += `<path d="M -54 70 Q 0 104 54 70 Q 40 96 0 99 Q -40 96 -54 70 Z" fill="${shade(c.skin, 0.8)}"/>` +
+    `<path d="M -60 -60 Q -20 -40 -30 20 M 10 -80 Q 40 -40 26 30 M 56 -50 Q 70 -10 60 40" fill="none" stroke="${shade(hc, 1.6)}" stroke-width="5" stroke-linecap="round" opacity="0.5"/>`;
+  else h += `<path d="M -102 -34 C -70 -60 70 -60 102 -34" fill="none" stroke="${c.band || '#7B7471'}" stroke-width="13" stroke-linecap="round"/>`;
+  h += `<circle r="96.5" fill="url(#jzShHead)"/>`;
+  if (luz[1] > 0.01) h += `<path d="M ${f1(luz[0] * 30)} -96 A 98 98 0 0 ${luz[0] > 0 ? 1 : 0} ${f1(luz[0] * 98)} 20" fill="none" stroke="#FFB866" stroke-width="9" stroke-linecap="round" opacity="${r3(luz[1])}"/>`;
+  const nuca = `<g transform="translate(${f1(o.x)} ${f1(o.y)}) rotate(${f1(lean)}) scale(${r3(s * fx * (1 + sq * 0.6))} ${r3(s * (1 - sq))})"><g transform="translate(0 ${f1(bob)})"><g transform="translate(${f1(o.hx || 0)} ${f1(-398 + (o.hy || 0))}) rotate(${f1(o.tilt || 0)} 0 92)">${h}</g></g></g>`;
+  const R = { ...F, cabeca: nuca };
+  const bk = (a) => a && a.back, fr = (a) => a && a.front;
+  R.tudo = F.sombra + F.tras + F.pes + (bk(o.armL) ? F.bracoL : '') + (bk(o.armR) ? F.bracoR : '') + F.corpo +
+    (!bk(o.armL) && !fr(o.armL) ? F.bracoL : '') + (!bk(o.armR) && !fr(o.armR) ? F.bracoR : '') + F.ombros + nuca + (fr(o.armL) ? F.bracoL : '') + (fr(o.armR) ? F.bracoR : '');
+  return R;
+}
+// Silhueta: o desenho todo numa cor escura só, com um contorno de luz deslocado (dx, dy) do lado da luz. o.op: quanto
+// é silhueta (0 = o desenho normal; 1 = só a silhueta); o.rim: 'pnRimQ' (fogo) ou 'pnRimF' (lua); o.dx, o.dy; o.rimOp.
+function sil(g, o = {}) {
+  const k = clamp(o.op ?? 1), dx = o.dx ?? -5, dy = o.dy ?? -3, rk = (o.rimOp ?? 1) * k;
+  let s = '';
+  if (rk > 0.01) s += OP(rk, `<g transform="translate(${f1(dx)} ${f1(dy)})"><g filter="url(#${o.rim || 'pnRimQ'})">${g}</g></g>`);
+  if (k < 0.995) s += g;
+  if (k > 0.005) s += OP(k, `<g filter="url(#pnSil)">${g}</g>`);
+  return s;
+}
+// lua cheia (a Páscoa caía na lua cheia; a cena não diz nada além de noite) com o halo
+const luaCheia = (x, y, r = 58, op = 1) => OP(op, `<circle cx="${x}" cy="${y}" r="${f1(r * 4)}" fill="url(#jzGlowW)" opacity="0.32"/><circle cx="${x}" cy="${y}" r="${r}" fill="#F3EBD2"/><circle cx="${x - r * 0.3}" cy="${y - r * 0.15}" r="${f1(r * 0.22)}" fill="#E2D6B8" opacity="0.7"/><circle cx="${x + r * 0.32}" cy="${y + r * 0.3}" r="${f1(r * 0.16)}" fill="#E2D6B8" opacity="0.6"/>`);
+// o monte ao fundo com a cruz vazia no alto, em silhueta contra o céu (símbolo, como no gancho do Pilatos); x, y: o pé
+// da cruz no topo do monte; s: escala; o.rim: contorno de luz fria da lua (0 a 1); o.cor
+function cruzMonte(x, y, s, o = {}) {
+  const cor = o.cor || '#0E0C14', rim = o.rim ?? 0.6;
+  const monte = `<path d="M ${x - 1500 * s} ${y + 460 * s} C ${x - 900 * s} ${y + 120 * s} ${x - 300 * s} ${y + 10 * s} ${x} ${y} C ${x + 320 * s} ${y + 10 * s} ${x + 900 * s} ${y + 150 * s} ${x + 1500 * s} ${y + 460 * s} L ${x + 1500 * s} ${y + 1400} L ${x - 1500 * s} ${y + 1400} Z" fill="${cor}"/>`;
+  const cruz = (c) => G(x, y + 6 * s, s, `<rect x="-15" y="-420" width="30" height="426" rx="3" fill="${c}"/><rect x="-128" y="-330" width="256" height="28" rx="3" fill="${c}"/>`);
+  return (rim > 0.01 ? OP(rim, `<g transform="translate(-3 -3)">${cruz('#8E9CC0')}</g>`) : '') + cruz(cor) + monte;
+}
+// línguas de fogo (da jezabel-historia): base em y, largura w, altura h
+const _lingua = (x, y, w, h, lean, fill) => `<path d="M ${f1(x - w)} ${f1(y)} C ${f1(x - w)} ${f1(y - h * 0.45)} ${f1(x - w * 0.4 + lean * 0.5)} ${f1(y - h * 0.7)} ${f1(x + lean)} ${f1(y - h)} C ${f1(x + w * 0.4 + lean * 0.5)} ${f1(y - h * 0.7)} ${f1(x + w)} ${f1(y - h * 0.45)} ${f1(x + w)} ${f1(y)} Q ${f1(x)} ${f1(y + w * 0.3)} ${f1(x - w)} ${f1(y)} Z" fill="${fill}"/>`;
+function fogueira(x, y, w, h, t, seed, o = {}) {
+  const r = rng(seed), n = o.n || 7, vento = o.vento || 0;
+  let g = o.semHalo ? '' : brilho(x, y - h * 0.4, Math.max(w, h) * 0.9 * (o.halo || 1), Math.min(0.9, 0.55 * (o.halo || 1)) * (o.op ?? 1), 'pnFogo');
+  for (let k = 0; k < n; k++) {
+    const u = n === 1 ? 0.5 : k / (n - 1), ph = r() * 6.28, sp = 7 + r() * 6;
+    const hh = h * (0.5 + 0.5 * Math.sin(0.15 + u * 0.7 * PI + 0.15 * PI)) * (0.82 + 0.12 * Math.sin(t * sp + ph) + 0.07 * Math.sin(t * sp * 2.3 + ph));
+    const xx = x + (u - 0.5) * w * 0.9 + Math.sin(t * 5 + ph) * w * 0.015, ww = (w / n) * 0.95;
+    const ln = Math.sin(t * sp * 0.7 + ph) * ww * 0.5 + vento * hh * 0.3;
+    g += _lingua(xx, y, ww, hh, ln, '#E8502A') + _lingua(xx, y, ww * 0.68, hh * 0.74, ln * 0.8, '#FF9A3C') + _lingua(xx, y, ww * 0.36, hh * 0.46, ln * 0.6, '#FFE27A');
+  }
+  return OP(o.op ?? 1, g);
+}
+// centelhas que sobem da fogueira
+const centelhas = (cx, base, t, n, seed, w, alt = 600, op = 1) => { const r = rng(seed); let g = ''; for (let i = 0; i < n; i++) { const off = r(), sp = 0.35 + r() * 0.4, sx = (r() - 0.5) * w, ph = (t * sp + off) % 1; g += `<circle cx="${f1(cx + sx + Math.sin(t * 3 + i) * 22 + ph * 60 * (r() - 0.3))}" cy="${f1(base - ph * alt)}" r="${f1(2.5 + r() * 4)}" fill="${i % 3 ? '#FFC04A' : '#FFF0B3'}" opacity="${r3((1 - ph) * op)}"/>`; } return g; };
+// Fogueira do pátio (João 18:18; Lucas 22:55 "no meio do pátio"): roda de pedras, lenha cruzada, o fogo e as centelhas.
+// (x, y): o chão no meio da fogueira; s: escala (s = 1: ~300 px de largura); o.forca (0 a 2: o fogo maior ou menor);
+// o.luz (0 a 1: o calor no chão em volta). Desenhe o calor (luzFogo) antes das pessoas e a fogueira depois delas, se
+// ela estiver na frente.
+function fogoPatio(x, y, s, t, o = {}) {
+  const f = o.forca ?? 1;
+  let g = `<ellipse cx="${x}" cy="${y}" rx="${f1(170 * s)}" ry="${f1(40 * s)}" fill="#1E1612" ${stk(5 * s)}/>`;
+  const R = rng(5);
+  for (let i = 0; i < 11; i++) { const a = (i / 11) * 2 * PI, px = x + Math.cos(a) * 160 * s, py = y + Math.sin(a) * 36 * s; if (Math.sin(a) < -0.2) g += `<ellipse cx="${f1(px)}" cy="${f1(py)}" rx="${f1((26 + R() * 10) * s)}" ry="${f1(17 * s)}" fill="#5A524C" ${stk(4 * s)}/>`; }
+  g += `<path d="M ${f1(x - 120 * s)} ${f1(y + 6 * s)} L ${f1(x + 110 * s)} ${f1(y - 34 * s)} M ${f1(x - 110 * s)} ${f1(y - 34 * s)} L ${f1(x + 120 * s)} ${f1(y + 6 * s)}" stroke="${OL}" stroke-width="${f1(30 * s)}" stroke-linecap="round"/><path d="M ${f1(x - 120 * s)} ${f1(y + 6 * s)} L ${f1(x + 110 * s)} ${f1(y - 34 * s)} M ${f1(x - 110 * s)} ${f1(y - 34 * s)} L ${f1(x + 120 * s)} ${f1(y + 6 * s)}" stroke="#6B4426" stroke-width="${f1(20 * s)}" stroke-linecap="round"/>`;
+  g += fogueira(x, y - 8 * s, 230 * s * (0.8 + 0.2 * f), 250 * s * f, t, o.seed || 7, { n: 7, halo: 1.1 * (0.7 + 0.3 * f) });
+  for (let i = 0; i < 11; i++) { const a = (i / 11) * 2 * PI, px = x + Math.cos(a) * 160 * s, py = y + Math.sin(a) * 36 * s; if (Math.sin(a) >= -0.2) g += `<ellipse cx="${f1(px)}" cy="${f1(py)}" rx="${f1((28 + R() * 10) * s)}" ry="${f1(19 * s)}" fill="#6A625A" ${stk(4 * s)}/><path d="M ${f1(px - 14 * s)} ${f1(py - 10 * s)} q ${f1(14 * s)} ${f1(-8 * s)} ${f1(26 * s)} 0" fill="none" stroke="#FFB060" stroke-width="${f1(4 * s)}" stroke-linecap="round" opacity="0.6"/>`; }
+  g += centelhas(x, y - 120 * s, t, 16, 31, 180 * s, 520 * s * f, Math.min(1, f));
+  return g;
+}
+// o calor da fogueira no chão e nas paredes (desenhe antes das pessoas)
+const luzFogo = (x, y, r, t, op = 1) => brilho(x, y, r * (1 + 0.04 * Math.sin(t * 11) + 0.03 * Math.sin(t * 17)), op * (0.9 + 0.1 * Math.sin(t * 13)), 'pnLuzQ');
+// Brasas com peixe em cima e pão ao lado (João 21:9): fogo baixo, dois peixes sobre uma grelha de gravetos.
+function brasasPeixe(x, y, s, t) {
+  let g = brilho(x, y - 30 * s, 260 * s, 0.6, 'pnFogo') + `<ellipse cx="${x}" cy="${f1(y + 4 * s)}" rx="${f1(130 * s)}" ry="${f1(26 * s)}" fill="#3A2A20" ${stk(4 * s)}/>`;
+  for (let k = 0; k < 9; k++) g += `<circle cx="${f1(x + (k - 4) * 26 * s)}" cy="${f1(y - 6 * s + Math.sin(k * 2.3) * 6 * s)}" r="${f1(15 * s)}" fill="${k % 3 ? '#E2541E' : '#FFB43C'}" opacity="${r3(0.75 + 0.25 * Math.sin(t * 6 + k))}"/>`;
+  g += fogueira(x, y - 8 * s, 200 * s, 70 * s, t, 13, { n: 6, semHalo: true });
+  g += `<path d="M ${f1(x - 140 * s)} ${f1(y - 56 * s)} L ${f1(x + 140 * s)} ${f1(y - 56 * s)} M ${f1(x - 128 * s)} ${f1(y - 40 * s)} L ${f1(x - 128 * s)} ${f1(y)} M ${f1(x + 128 * s)} ${f1(y - 40 * s)} L ${f1(x + 128 * s)} ${f1(y)}" stroke="#5A3A22" stroke-width="${f1(10 * s)}" stroke-linecap="round"/>`;
+  g += peixe(x - 60 * s, y - 72 * s, 1.25 * s, 0, '#C9A27C') + peixe(x + 64 * s, y - 70 * s, 1.25 * s, 0, '#B98E66');
+  g += paes(x + 230 * s, y - 4 * s, 0.9 * s, 3);
+  return g;
+}
+// chama de tocha (em qualquer escala) e a tocha num cabo; (x, y): a ponta do cabo
+const chamaTocha = (x, y, t, k = 1) => `<path d="M ${f1(x)} ${f1(y)} C ${f1(x - 30 * k)} ${f1(y - 34 * k)} ${f1(x - 4 * k)} ${f1(y - 70 * k)} ${f1(x + Math.sin(t * 9) * 6 * k)} ${f1(y - (110 + Math.sin(t * 15) * 10) * k)} C ${f1(x + 24 * k)} ${f1(y - 60 * k)} ${f1(x + 32 * k)} ${f1(y - 30 * k)} ${f1(x)} ${f1(y)} Z" fill="#FFB43C" ${stk(5 * k)}/><path d="M ${f1(x)} ${f1(y - 6 * k)} C ${f1(x - 12 * k)} ${f1(y - 26 * k)} ${f1(x)} ${f1(y - 46 * k)} ${f1(x + 2 * k)} ${f1(y - 64 * k)} C ${f1(x + 12 * k)} ${f1(y - 42 * k)} ${f1(x + 12 * k)} ${f1(y - 24 * k)} ${f1(x)} ${f1(y - 6 * k)} Z" fill="#FFF0B3"/>`;
+const tocha = (x, y, t, k = 1, h = 150) => brilho(x, y - 50 * k, 240 * k, 0.75, 'pnFogo') + `<line x1="${f1(x)}" y1="${f1(y)}" x2="${f1(x - 6 * k)}" y2="${f1(y + h * k)}" stroke="${OL}" stroke-width="${f1(16 * k)}" stroke-linecap="round"/><line x1="${f1(x)}" y1="${f1(y)}" x2="${f1(x - 6 * k)}" y2="${f1(y + h * k)}" stroke="#6B4426" stroke-width="${f1(8 * k)}" stroke-linecap="round"/>` + chamaTocha(x, y, t, k);
+// guarda de longe, em silhueta, com a tocha erguida (figP, a mão em (x + 106·s, y - 172·s) com bracos = 0.5)
+function guardaTocha(x, y, s, t, i, o = {}) {
+  const sil_ = o.sil || '#120E12';
+  return figP(x, y, s, GUARDA(i), t, { bracos: 0.5, sil: sil_, flip: !!o.flip }) + tocha(x + (o.flip ? -106 : 106) * s, y - 190 * s, t + i, s * 1.6, 70);
+}
+// o galo em silhueta (de lado, olhando para a direita), pés em (x, y); s = 1: ~120 px de altura
+function galo(x, y, s, cor = '#0C0A0E', o = {}) {
+  const fl = o.flip ? -1 : 1;
+  const g = `<path d="M -10 -40 C -60 -44 -70 -90 -54 -118 C -40 -96 -38 -80 -30 -74 C -40 -104 -26 -124 -10 -126 C -14 -100 -8 -86 0 -80 C 4 -100 14 -110 24 -108 C 18 -90 18 -76 22 -66 C 36 -80 40 -100 44 -112 C 52 -100 54 -84 50 -70 C 56 -76 66 -84 70 -98 C 78 -88 76 -70 62 -58 C 70 -48 72 -40 66 -30 C 50 -12 20 -10 -10 -40 Z" fill="${cor}"/>` +
+    `<path d="M 50 -70 C 60 -96 64 -112 78 -116 C 94 -118 100 -104 96 -92 L 112 -88 L 96 -82 C 94 -70 84 -62 74 -60 Z" fill="${cor}"/><path d="M 78 -116 q 4 -14 12 -10 q 6 -10 12 -2 q 8 -4 8 6 Z" fill="${cor}"/><path d="M 88 -80 q 6 12 0 18 q -8 -6 -4 -16 Z" fill="${cor}"/>` +
+    `<path d="M 10 -22 L 6 0 M 30 -20 L 34 0 M 0 0 L 14 0 M 28 0 L 42 0" stroke="${cor}" stroke-width="6" stroke-linecap="round"/>`;
+  return `<g transform="translate(${f1(x)} ${f1(y)}) scale(${r3(s * fl)} ${r3(s)})">${g}</g>`;
+}
+// a espada curta na mão (prop do braço: arm(..., { prop: espada(...) })): a lâmina segue o ângulo ang (graus) dado,
+// ou o do antebraço (ang null). Sem sangue.
+const espada = (ang = null, brilho_ = 0) => (x, y, fa) => {
+  const a = ang == null ? fa : (ang * PI) / 180, dx = Math.cos(a), dy = Math.sin(a), nx = -dy, ny = dx;
+  const p0 = [x - dx * 26, y - dy * 26], p1 = [x + dx * 36, y + dy * 36], p2 = [x + dx * 250, y + dy * 250];
+  let g = `<path d="M ${f1(p1[0] + nx * 13)} ${f1(p1[1] + ny * 13)} L ${f1(p2[0] - dx * 20 + nx * 8)} ${f1(p2[1] - dy * 20 + ny * 8)} L ${f1(p2[0])} ${f1(p2[1])} L ${f1(p2[0] - dx * 20 - nx * 8)} ${f1(p2[1] - dy * 20 - ny * 8)} L ${f1(p1[0] - nx * 13)} ${f1(p1[1] - ny * 13)} Z" fill="#C9CCD2" ${stk(5)}/>`;
+  g += `<line x1="${f1(p1[0] + dx * 10)}" y1="${f1(p1[1] + dy * 10)}" x2="${f1(p2[0] - dx * 30)}" y2="${f1(p2[1] - dy * 30)}" stroke="#F4F6FA" stroke-width="4" stroke-linecap="round" opacity="0.8"/>`;
+  g += `<line x1="${f1(p1[0] + nx * 30)}" y1="${f1(p1[1] + ny * 30)}" x2="${f1(p1[0] - nx * 30)}" y2="${f1(p1[1] - ny * 30)}" stroke="${OL}" stroke-width="16" stroke-linecap="round"/><line x1="${f1(p1[0] + nx * 30)}" y1="${f1(p1[1] + ny * 30)}" x2="${f1(p1[0] - nx * 30)}" y2="${f1(p1[1] - ny * 30)}" stroke="#8A6A3A" stroke-width="8" stroke-linecap="round"/>`;
+  g += `<line x1="${f1(p0[0])}" y1="${f1(p0[1])}" x2="${f1(p1[0])}" y2="${f1(p1[1])}" stroke="${OL}" stroke-width="18" stroke-linecap="round"/><line x1="${f1(p0[0])}" y1="${f1(p0[1])}" x2="${f1(p1[0])}" y2="${f1(p1[1])}" stroke="#5A3A22" stroke-width="9" stroke-linecap="round"/>`;
+  if (brilho_ > 0.02) g += `<path d="M ${f1(p2[0] - dx * 60)} ${f1(p2[1] - dy * 60 - 28)} l 7 22 l 22 7 l -22 7 l -7 22 l -7 -22 l -22 -7 l 22 -7 Z" fill="#FFFFFF" opacity="${r3(brilho_)}"/>`;
+  return g;
+};
+// O pátio do sumo sacerdote à noite: o muro de pedra baixo (o céu, o monte e a cruz aparecem por cima), o chão de terra
+// batida e uma porta escura. o.y: o pé do muro (padrão 640); o.topo: o alto do muro (padrão 430); o.luz (0 a 1: o fogo
+// esquentando o muro); o.fx: x da fogueira (o calor no muro); o.porta: x da porta (null = sem porta).
+function muroPatio(t, o = {}) {
+  const y = o.y ?? 640, tp = o.topo ?? 430, fx = o.fx ?? 960, luz = o.luz ?? 1;
+  let s = muro(-700, tp, 2620, y + 4, { base: '#2C2730', line: '#18141A' }, 17, 64);
+  s += `<path d="M -700 ${tp} L 2620 ${tp}" ${stk(7, '#141016')}/><rect x="-700" y="${tp - 16}" width="3320" height="18" fill="#3A343C" ${stk(5, '#141016')}/>`;
+  if (o.porta != null) s += `<path d="M ${o.porta - 90} ${y} L ${o.porta - 90} ${tp + 50} Q ${o.porta} ${tp - 10} ${o.porta + 90} ${tp + 50} L ${o.porta + 90} ${y} Z" fill="#0E0B0E" ${stk(6, '#141016')}/>`;
+  s += brilho(fx, y - 120, 900, 0.5 * luz, 'pnLuzQ');
+  const id = 'pnChao' + (UID++);
+  s += `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A2E2A"/><stop offset="1" stop-color="#1C1614"/></linearGradient><rect x="-700" y="${y}" width="3320" height="1200" fill="url(#${id})"/><path d="M -700 ${y} L 2620 ${y}" ${stk(5, '#141016')}/>`;
+  const R = rng(91);
+  for (let i = 0; i < 30; i++) { const px = -600 + R() * 3000, py = y + 30 + R() * 700; s += `<ellipse cx="${f1(px)}" cy="${f1(py)}" rx="${f1(10 + R() * 18)}" ry="${f1(4 + R() * 6)}" fill="#2A221E" opacity="0.8"/>`; }
+  return s;
+}
+// Céu da noite com lua cheia, o monte e a cruz (o fundo do pátio e do caminho)
+function noiteCruz(t, o = {}) {
+  let s = ceu('noite', t, { lua: false, estrelas: 0.8, yMax: 520 });
+  s += luaCheia(o.luaX ?? 1500, o.luaY ?? 150, o.luaR ?? 54);
+  s += cruzMonte(o.cx ?? 620, o.cy ?? 300, o.cs ?? 0.42, { rim: o.rim ?? 0.7 });
+  return s;
+}
+
+// Texto do gancho no 1º quadro, no padrão do Pilatos (aprovado: "ficou TOP"): duas linhas em Anton, a de cima branca e a
+// de baixo maior e dourada, borda preta grossa, sombra dura e a faixa escura atrás; fica até o fim da 1ª frase e sobe ao
+// sair. Pulsa quando a voz diz o verbo ('negando').
+function ganchoTxt(t, txt, pulso = pw(0, 'negando')) {
+  const sai = prog(t, fim(0) + 0.05, fim(0) + 0.35), op = 1 - sai;
+  if (op <= 0) return '';
+  const [l1, l2] = txt.split('|');
+  const k = lerp(1.09, 1, EZ.over(prog(t, 0, 0.32))) * (1 + 0.05 * Math.sin(PI * prog(t, pulso - 0.05, pulso + 0.3)));
+  const dy = -40 * E.in(sai), linha = (x, y, fs, fill, txt_) =>
+    `<text x="${x}" y="${y + 12}" font-size="${fs}" fill="#000" opacity="0.55">${txt_}</text>` +
+    `<text x="${x}" y="${y}" font-size="${fs}" fill="none" stroke="#0B0B0B" stroke-width="${f1(fs * 0.2)}" stroke-linejoin="round">${txt_}</text>` +
+    `<text x="${x}" y="${y}" font-size="${fs}" fill="${fill}">${txt_}</text>`;
+  return `<defs><linearGradient id="pnOuro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF07A"/><stop offset="0.55" stop-color="#FFC21A"/><stop offset="1" stop-color="#FF9F0A"/></linearGradient>` +
+    `<linearGradient id="pnTopo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0.62"/><stop offset="0.7" stop-color="#000" stop-opacity="0.3"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient></defs>` +
+    `<rect width="${W}" height="430" fill="url(#pnTopo)" opacity="${r3(op)}"/>` +
+    `<g opacity="${r3(op)}" transform="translate(960 ${f1(220 + dy)}) scale(${r3(k)}) translate(-960 -220)" font-family="Anton" text-anchor="middle" letter-spacing="2">` +
+    `<g transform="rotate(-2.5 960 220)">${linha(960, 136, 86, '#FFFFFF', l1)}${linha(960, 326, 160, 'url(#pnOuro)', l2)}</g></g>`;
+}
+
+
+// ====================================================================== bloco 1
+// Bloco 1: o gancho (parte 1 do roteiro, frases 0 a 11), de LIMITES[0] = 0 a LIMITES[1].
+// Pedro fica de costas ou em silhueta até a palavra "Pedro" (frase 7): a escada (o pátio com a cruz no monte, o
+// juramento no caminho, a espada no jardim, "não conheço esse homem", o mar, "Tu és o Cristo") vai subindo sem mostrar o
+// rosto; em "Pedro" a fogueira se acende e o rosto aparece. Depois: o parente de Malco (com a memória do jardim), os sete
+// selos e as duas fogueiras (o pátio à noite e a praia ao amanhecer).
+// Fica fora de um IIFE só o que o tempos_som.cjs lê (T_PEDRO, T_MARCA, T_FIM).
+const T_PEDRO = () => pw(7, 'Pedro');                                   // o rosto aparece aqui (e o impacto do som)
+const T_MARCA = (n) => lerp(pw(9, 'passou') - 0.1, pw(9, 'momentos') + 0.35, (n - 1) / 6);
+const T_FIM = () => fim(11) + 0.14;
+
+const BLOCO_1 = (() => {
+  // ================================================================ utilidades
+  const V = olhar;
+  const L2 = (a, b, p) => [lerp(a[0], b[0], p), lerp(a[1], b[1], p)];
+  const escuro = (op, cor = '#05040A') => (op > 0.004 ? `<rect x="-3000" y="-3000" width="8000" height="8000" fill="${cor}" opacity="${r3(Math.min(1, op))}"/>` : '');
+  const O = (svg, o = {}) => out(PN_DEFS + svg, o);
+  // chão de terra e grama da tarde (Cesareia de Filipe)
+  const chaoTarde = (y) => { const id = 'pnCt' + (UID++), R = rng(33); let s = `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9A26A"/><stop offset="1" stop-color="#8A6A42"/></linearGradient><path d="M -700 ${y} C 200 ${y - 30} 1200 ${y + 20} 2620 ${y - 10} L 2620 1600 L -700 1600 Z" fill="url(#${id})" ${stk(5)}/>`; for (let i = 0; i < 34; i++) { const x = -600 + R() * 3000, yy = y + 30 + R() * 600; s += `<path d="M ${f1(x)} ${f1(yy)} q 3 -18 -2 -30 M ${f1(x + 9)} ${f1(yy)} q 2 -20 8 -32" stroke="#7E7A3A" stroke-width="4.5" fill="none" stroke-linecap="round"/>`; } return s; };
+  // oliveira escura da noite
+  const oliveiraNoite = (x, y, s) => olive(x, y, s, '#22301F', '#18241A', '#0A0C0A');
+  // as ondas que o pé faz na água (anéis que se abrem)
+  const aneis = (x, y, t, s, n = 3) => { let g = ''; for (let i = 0; i < n; i++) { const p = ((t * 0.9 + i / n) % 1); g += `<ellipse cx="${f1(x)}" cy="${f1(y)}" rx="${f1((40 + 170 * p) * s)}" ry="${f1((10 + 40 * p) * s)}" fill="none" stroke="#C8D2EA" stroke-width="${f1(5 * s)}" opacity="${r3(0.7 * (1 - p))}"/>`; } return g; };
+  // riscos de movimento do golpe (em leque, saindo do arco da espada)
+  const golpeRiscos = (cx, cy, r, a0, a1, p) => { if (p <= 0 || p >= 1) return ''; let g = ''; for (let i = 0; i < 5; i++) { const rr = r + i * 22, aa = lerp(a0, a1, clamp(p * 1.3 - i * 0.05)); g += `<path d="M ${f1(cx + Math.cos(a0) * rr)} ${f1(cy + Math.sin(a0) * rr)} A ${f1(rr)} ${f1(rr)} 0 0 1 ${f1(cx + Math.cos(aa) * rr)} ${f1(cy + Math.sin(aa) * rr)}" fill="none" stroke="#F2F5FF" stroke-width="${f1(10 - i * 1.5)}" stroke-linecap="round" opacity="${r3((1 - p) * 0.8)}"/>`; } return g; };
+
+  // ================================================================ tempos
+  const T = {
+    negando: pw(0, 'negando'),
+    jurado: pw(1, 'jurado'), mesmo: pw(1, 'mesmo'), nunca: pw(1, 'nunca'), negarei: pw(1, 'negarei'),
+    saca: pw(2, 'jardim') - 0.05, golpe: pw(2, 'cortou'), defender: pw(2, 'defender'),
+    galo: pw(3, 'galo'), cantar: pw(3, 'cantar'), nao: pw(3, 'não'), homem3: pw(3, 'homem'),
+    disc: pw(4, 'discípulo'),
+    saiu: pw(5, 'saiu'), andou: pw(5, 'andou'), agua: pw(5, 'água'),
+    tu: pw(6, 'tu'), cristo: pw(6, 'cristo'), vivo: pw(6, 'vivo'),
+    P: T_PEDRO(),
+    detalhe: pw(8, 'detalhe'), reconh: pw(8, 'reconheceram'), parente: pw(8, 'parente'), ferido: pw(8, 'ferido'),
+    sete: pw(9, 'sete'), cada: pw(10, 'cada'), pista: pw(10, 'pista'), porque: pw(10, 'porquê'),
+    livro: pw(11, 'livro'), joao: pw(11, 'joão'), duas: pw(11, 'duas'), fogueiras: pw(11, 'fogueiras'),
+  };
+  const C = [0, at(1), at(2), at(3), at(4), at(5), at(6), at(7), at(8), at(9), at(11), Math.max(LIMITES[1], DURATION)]; // cortes (na prévia a última vai até o fim do vídeo)
+
+  // ================================================================ 0. o pátio à noite, a cruz no monte, um homem de costas
+  // "Por que o homem que sacou a espada por Jesus acabou negando Jesus?" Texto do gancho por cima até o fim da frase.
+  function patio(t, o = {}) {
+    return noiteCruz(t, { cx: o.cx ?? 1730, cy: o.cy ?? 470, cs: o.cs ?? 0.5, luaX: o.luaX ?? 190, luaY: o.luaY ?? 150 }) +
+      muroPatio(t, { y: o.y ?? 700, topo: o.topo ?? 520, fx: o.fx ?? 1100, porta: o.porta ?? 260 });
+  }
+  function scAbre(t) {
+    const F = { x: 1130, y: 760 };
+    let s = patio(t) + luzFogo(F.x, F.y - 40, 760, t, 0.9);
+    // um guarda de longe, junto da porta, com a tocha
+    s += guardaTocha(390, 712, 0.62, t, 1, { flip: true });
+    s += fogoPatio(F.x, F.y, 0.95, t, { forca: 1 + 0.25 * pp(t, T.negando, 0.5) });
+    // Pedro de costas, aquecendo as mãos no fogo (João 18:18): a mão direita estendida para o fogo, a outra junto do corpo
+    const bob = Math.sin(t * 1.6) * 3;
+    const P = costas({ x: 880, y: 1080, s: 1.18, c: PEDRO, t, bob, tilt: 3 + Math.sin(t * 0.9) * 2, noShadow: true,
+      armR: { to: [182 + Math.sin(t * 2.2) * 6, -236], hand: 'open' }, armL: { to: [-40, -190], hand: 'mitt', back: true } });
+    s += sil(P.tudo, { op: 0.82, rim: 'pnRimQ', dx: 6, dy: -4 });
+    // câmera: pousa e empurra devagar para ele; um soco leve em "negando"
+    const z = lerp(1.0, 1.13, E.inOut(prog(t, 0, C[1]))) + 0.03 * EZ.snap(prog(t, T.negando, T.negando + 0.2)) * (1 - prog(t, T.negando + 0.2, T.negando + 1.2));
+    return O(V(s, lerp(960, 990, prog(t, 0, C[1])), lerp(540, 580, prog(t, 0, C[1])), z, ...tremor(t, T.negando, 5, 0.3)) +
+      ganchoTxt(t, 'POR QUE QUEM SACOU A ESPADA|POR JESUS O NEGOU?'), { vig: 1.45 });
+  }
+  // pulso que entra em t0 e some em d s (0 a 1 a 0)
+  const pp = (t, t0, d = 0.4) => Math.sin(PI * prog(t, t0, t0 + d));
+
+  // ================================================================ 1. o juramento no caminho do monte das Oliveiras
+  function scCaminho(t) {
+    const Y = 610;
+    let s = ceu('noite', t, { lua: false, estrelas: 0.9, yMax: 520 }) + luaCheia(1500, 150, 54) + montanhas(t, { y: Y, hora: 'noite', alto: 0.55 });
+    // o caminho de terra clara sob a lua, subindo para o monte
+    s += `<path d="M -700 ${Y} L 2620 ${Y} L 2620 1600 L -700 1600 Z" fill="#1E1E2C"/><path d="M 420 1600 C 700 1000 1000 760 1180 ${Y + 6} L 1300 ${Y + 6} C 1260 760 1300 1000 1600 1600 Z" fill="#3A3A4C" ${stk(5, '#121018')}/>`;
+    s += oliveiraNoite(230, 820, 2.4) + oliveiraNoite(1780, 760, 2.0) + oliveiraNoite(1560, 650, 1.1);
+    // os outros discípulos, atrás, em silhueta
+    [[1520, 760, 0.52, 1], [1630, 770, 0.5, 2], [980, 742, 0.46, 3]].forEach(([x, y, k, i]) => { s += figP(x, y, k, DISC(i), t, { sil: '#14121C', flip: i === 3 }); });
+    // Jesus de frente, calmo, olhando para Pedro (sem halo)
+    const jb = Math.sin(t * 1.3) * 2;
+    s += fig({ x: 1270, y: 900, s: 0.82, c: JESUS, t, bob: jb, noShadow: true, tilt: -3, face: { look: [-0.7, 0.15], blink: piscar(t, 2), brow: [[-0.25, 0.25], [-0.25, 0.25]], curve: -0.05, mw: 20 },
+      armL: { to: [-100, -140] }, armR: { to: [104, -140] } }).tudo;
+    s += brilho(1500, 150, 900, 0.12, 'jzGlowW');
+    // Pedro de costas, grande à esquerda: abre a mão para Jesus em "jurado"; em "nunca te negarei" fecha a mão no peito
+    const abre = E.inOut(prog(t, T.jurado - 0.3, T.jurado + 0.2)) * (1 - E.inOut(prog(t, T.nunca - 0.2, T.nunca + 0.25)));
+    const peito = E.inOut(prog(t, T.nunca - 0.2, T.nunca + 0.25));
+    const enfase = Math.sin(PI * prog(t, T.negarei - 0.05, T.negarei + 0.35));
+    const maoR = kf2(t, [[C[1], [110, -140]], [T.jurado - 0.3, [110, -140]], [T.jurado + 0.2, [196, -300], EZ.over], [T.nunca - 0.2, [190, -290]], [T.nunca + 0.1, [150, -250]], [T.nunca + 0.3, [40, -232]]]);
+    const P = costas({ x: 640, y: 1120, s: 1.28, c: PEDRO, t, noShadow: true, bob: Math.sin(t * 1.4) * 3 - 6 * enfase, lean: 2 * abre - 2 * enfase,
+      tilt: lerp(4, -6, abre) + 6 * enfase, luz: [1, 0.35],
+      armR: { to: [maoR[0], maoR[1] - 10 * enfase], hand: peito > 0.5 ? 'fist' : 'open', back: peito > 0.6 }, armL: { to: [-112, -140] } });
+    s += sil(P.tudo, { op: 0.5, rim: 'pnRimF', dx: 5, dy: -4 });
+    // câmera: aberta, aproxima do par durante o juramento e dá um empurrão em "negarei"
+    const ap = E.inOut(prog(t, T.mesmo - 0.2, T.negarei + 0.4)), soco = 0.04 * EZ.snap(prog(t, T.negarei, T.negarei + 0.15)) * (1 - prog(t, T.negarei + 0.15, C[2]));
+    const z = lerp(1.0, 1.16, ap) + 0.02 * prog(t, C[1], T.mesmo) + soco;
+    return O(V(s, lerp(930, 960, ap), lerp(560, 580, ap), z), { vig: 1.5 });
+  }
+
+  // ================================================================ 2. a espada no jardim (João 18:10). Sem sangue.
+  // Pedro (de costas, à esquerda) saca a espada, ergue e golpeia; o servo recua com a mão na orelha.
+  function jardim(t, o = {}) {
+    const Y = 640;
+    let s = ceu('noite', t, { lua: false, estrelas: 0.6, yMax: 500 }) + luaCheia(1650, 120, 44, 0.9);
+    s += `<path d="M -700 ${Y} C 200 ${Y - 40} 1400 ${Y + 20} 2620 ${Y - 20} L 2620 1600 L -700 1600 Z" fill="#17201A" ${stk(5, '#0A0C0A')}/>`;
+    s += oliveiraNoite(-60, 760, 3.2) + oliveiraNoite(1960, 720, 2.6) + oliveiraNoite(620, 660, 1.4) + oliveiraNoite(1420, 650, 1.2);
+    // os que vieram prender Jesus, com tochas, ao fundo (João 18:3)
+    s += guardaTocha(860, 730, 0.66, t, 0) + guardaTocha(1560, 742, 0.7, t, 2, { flip: true }) + guardaTocha(1760, 760, 0.74, t, 4, { flip: true });
+    s += brilho(1200, 720, 700, 0.3, 'pnLuzQ');
+    return s;
+  }
+  // o servo, de frente (olhando para Pedro, à esquerda); dor: 0 a 1 (a mão na orelha, recuando)
+  const servo = (t, x, y, s, dor, o = {}) => fig({ x, y, s, c: MALCO, t, flip: true, noShadow: true, lean: 9 * dor + (o.lean || 0), bob: Math.sin(t * 1.5) * 2,
+    face: { look: [lerp(0.6, 0.2, dor), 0.05], blink: dor > 0.5 ? 0.35 : piscar(t, 5), wide: lerp(0.15, 0.55, dor), brow: [[-0.6 * dor, 0.3 + 0.3 * dor], [-0.6 * dor, 0.3 + 0.3 * dor]], curve: -0.5 * dor, mouth: dor > 0.5 ? 'o' : null, open: 0.3 * dor, mw: 22 },
+    armR: { to: L2([112, -150], [96, -418], E.out(dor)), hand: dor > 0.5 ? 'open' : 'mitt' }, armL: { to: L2([-100, -150], [-150, -250], dor) } }).tudo;
+  // o golpe congelado (usado também na memória da frase 8)
+  function golpeCena(t, tGolpe, o = {}) {
+    const dor = E.out(prog(t, tGolpe + 0.04, tGolpe + 0.3));
+    let s = jardim(t);
+    s += servo(t, 1240, 900, 0.98, dor);
+    // Pedro: mão na cintura (a espada embainhada), saca, ergue e corta da direita para a esquerda do servo
+    const t0 = T.saca;
+    const mao = kf2(t, [[t0 - 0.4, [70, -150]], [t0, [60, -160]], [t0 + 0.35, [150, -300], EZ.out], [tGolpe - 0.32, [130, -470], E.inOut], [tGolpe - 0.06, [130, -470]], [tGolpe + 0.08, [236, -330], EZ.snap], [tGolpe + 0.9, [210, -300]], [tGolpe + 1.6, [170, -250]]]);
+    const ang = kf(t, [[t0, 100], [t0 + 0.35, -40], [tGolpe - 0.32, -100], [tGolpe - 0.06, -104], [tGolpe + 0.08, -30, EZ.snap], [tGolpe + 1.6, 20]]);
+    const brilhoE = Math.sin(PI * prog(t, t0 + 0.3, t0 + 0.7));
+    const P = costas({ x: 700, y: 1090, s: 1.22, c: PEDRO, t, noShadow: true, lean: kf(t, [[tGolpe - 0.3, -3], [tGolpe + 0.08, 7, EZ.snap], [tGolpe + 1.2, 3]]), tilt: kf(t, [[tGolpe - 0.3, -4], [tGolpe + 0.08, 8, EZ.snap]]),
+      armR: { to: mao, hand: 'fist', prop: espada(ang, brilhoE * 0.9) }, armL: { to: kf2(t, [[tGolpe - 0.3, [-110, -150]], [tGolpe + 0.08, [-150, -220], EZ.snap]]) }, luz: [1, 0.4] });
+    s += sil(P.tudo, { op: 0.42, rim: 'pnRimQ', dx: 5, dy: -3 });
+    // o risco do golpe
+    const pw_ = prog(t, tGolpe - 0.06, tGolpe + 0.22);
+    s += golpeRiscos(700 + 84 * 1.22, 1090 - 292 * 1.22, 260, -1.95, -0.35, pw_);
+    return s;
+  }
+  function scEspada(t) {
+    const tg = T.golpe;
+    let s = golpeCena(t, tg);
+    const flash = prog(t, tg + 0.05, tg + 0.08) * (1 - prog(t, tg + 0.08, tg + 0.35));
+    const soco = 0.12 * EZ.snap(prog(t, tg + 0.02, tg + 0.14)) * (1 - 0.6 * E.inOut(prog(t, tg + 0.14, tg + 0.9)));
+    const z = lerp(1.06, 1.12, prog(t, C[2], tg)) + soco + 0.03 * prog(t, tg, C[3]);
+    const [sx, sy] = tremor(t, tg + 0.06, 22, 0.45);
+    return O(V(s, lerp(980, 1010, prog(t, C[2], C[3])), 560, z, sx, sy) + (flash > 0 ? `<rect width="${W}" height="${H}" fill="#fff" opacity="${r3(flash * 0.35)}"/>` : ''), { vig: 1.5 });
+  }
+
+  // ================================================================ 3. "antes de o galo cantar": a criada aponta; Pedro nega (Mateus 26:71-72)
+  function scNega(t) {
+    const F = { x: 1080, y: 790 };
+    let s = patio(t, { cx: 520, cy: 470, cs: 0.46, luaX: 1260, luaY: 130 }) + galo(1640, 520, 1.15, '#0A080C');
+    s += luzFogo(F.x, F.y - 40, 760, t, 0.9);
+    // a criada aponta para ele
+    const aponta = E.out(prog(t, T.galo - 0.1, T.cantar));
+    s += fig({ x: 1440, y: 930, s: 0.95, c: CRIADA, t, flip: true, noShadow: true, lean: -3 * aponta, bob: Math.sin(t * 1.7) * 2,
+      face: { look: [0.85, 0.05], blink: piscar(t, 3), brow: [[0.45 * aponta, 0.1], [0.45 * aponta, 0.1]], curve: -0.15, mw: 20 },
+      armR: { to: L2([108, -140], [232, -318], aponta), hand: aponta > 0.5 ? 'point' : 'mitt' }, armL: { to: [-100, -140] } }).tudo;
+    s += fogoPatio(F.x, F.y, 0.85, t);
+    // Pedro, de costas: em "Não conheço esse homem" ergue as mãos abertas dos lados e balança a cabeça
+    const nega = E.out(prog(t, T.nao - 0.2, T.nao + 0.15)) * (1 - E.inOut(prog(t, fim(3) + 0.1, fim(3) + 0.6)));
+    const bal = nega * Math.sin((t - T.nao) * 9) * (1 - prog(t, T.homem3, fim(3) + 0.2));
+    const P = costas({ x: 700, y: 1100, s: 1.2, c: PEDRO, t, noShadow: true, tilt: 2 + 7 * bal, hx: 6 * bal, lean: -2 * nega, bob: Math.sin(t * 1.4) * 3,
+      armL: { to: L2([-110, -140], [-196, -296], nega), hand: 'open' }, armR: { to: L2([110, -140], [196, -296], nega), hand: 'open' }, luz: [1, 0.45] });
+    s += sil(P.tudo, { op: 0.6, rim: 'pnRimQ', dx: 6, dy: -4 });
+    // câmera: começa no galo do muro; em "cantar" corre até os dois; empurra na negação
+    const vai = E.inOut(prog(t, T.cantar - 0.05, T.cantar + 0.55));
+    const ap = E.inOut(prog(t, T.nao - 0.2, fim(3)));
+    const cx = lerp(1600, 1030, vai), cy = lerp(430, lerp(570, 560, ap), vai), z = lerp(lerp(1.7, 1.8, prog(t, C[3], T.cantar)), lerp(1.04, 1.16, ap), vai);
+    return O(V(s, cx, cy, z, ...tremor(t, T.nao, 6, 0.3)), { vig: 1.5 });
+  }
+
+  // ================================================================ 4. "E esse não era um discípulo qualquer": a câmera fecha na silhueta
+  function scSilhueta(t) {
+    let s = patio(t, { cx: 1600, cy: 520, cs: 0.4, luaX: 260 }) + luzFogo(1180, 640, 900, t, 1);
+    s += fogoPatio(1180, 680, 0.9, t, { forca: 1.15 });
+    const P = costas({ x: 900, y: 1330, s: 1.95, c: PEDRO, t, noShadow: true, bob: Math.sin(t * 1.2) * 3, tilt: 4,
+      armR: { to: [150, -200], hand: 'open', back: true }, armL: { to: [-60, -200], back: true } });
+    s += sil(P.tudo, { op: 1, rim: 'pnRimQ', dx: 7, dy: -6 });
+    const k = E.inOut(prog(t, C[4], C[5] + 0.2));
+    return O(V(s, lerp(940, 920, k), lerp(560, 520, k), lerp(1.0, 1.32, k)), { vig: 1.7 });
+  }
+
+  // ================================================================ 5. "Ele saiu do barco e andou sobre a água" (Mateus 14:29)
+  function scAgua(t) {
+    const Y = 560, t0 = C[5];
+    let s = ceu('noite', t, { lua: false, estrelas: 0.7, yMax: 480 }) + luaCheia(1180, 150, 50) + montanhas(t, { y: Y, hora: 'noite', alto: 0.45 });
+    s += marGal(t, { y: Y, bravo: 0.32, hora: 'noite', reflexo: 1180, reflexoOp: 0.9, seed: 52 });
+    // Jesus de pé sobre a água, ao longe, de frente
+    s += aneis(1500, 650, t, 0.35) + fig({ x: 1500, y: 650, s: 0.34, c: JESUS, t, noShadow: true, face: { look: [-0.2, 0.2], blink: piscar(t, 4) }, armR: { to: [150, -260], hand: 'open' }, armL: { to: [-104, -150] } }).tudo;
+    // Pedro andando, de costas, saindo de perto do barco na direção de Jesus
+    const u = E.inOut(prog(t, t0, C[6] + 0.3)), px = lerp(1000, 1140, u), py = lerp(900, 800, u), ps = lerp(0.84, 0.7, u);
+    s += aneis(px, py, t * 1.3, ps * 1.2, 2);
+    const wk = (t - t0) * 6.5;
+    const P = costas({ x: px, y: py, s: ps, c: PEDRO, t, noShadow: true, walk: wk, armL: { to: [-150, -170] }, armR: { to: [150, -175] }, tilt: -3 });
+    s += sil(P.tudo, { op: 0.55, rim: 'pnRimF', dx: 4, dy: -4 });
+    // o barco à esquerda, perto da câmera, com os outros olhando
+    const bl = balanco(t, 0.35, 0.8);
+    const B = barcoGal(t, { x: 250, y: 840 + bl.dy, s: 0.5, rot: bl.rot, vela: 'enrolada', hora: 'noite', remos: false, agua: 0.1 });
+    const gente = [[-300, 4], [60, 2], [420, 6]].map(([x, i]) => fig({ x, y: BARCO.PISO, s: 1, c: DISC(i), t, flip: true, noShadow: true, face: { look: [0.9, -0.3], wide: 0.5, blink: piscar(t, i), brow: [[-0.3, 0.5], [-0.3, 0.5]] }, armR: { to: [110, -150] } }).tudo).join('');
+    s += B.tudo(gente) + ondaFrente(t, { y: 860, bravo: 0.32, hora: 'noite', d: 0.85 });
+    s += vento(t, { op: 0.18, n: 6, ang: 6, y0: 120, y1: 700 });
+    const k = E.inOut(prog(t, t0, C[6]));
+    return O(V(s, lerp(900, 1060, k), lerp(600, 580, k), lerp(1.04, 1.14, k)), { vig: 1.5 });
+  }
+
+  // ================================================================ 6. "Tu és o Cristo, o Filho do Deus vivo" (Mateus 16:16)
+  function scCristo(t) {
+    const Y = 640;
+    let s = ceu('tarde', t, { solX: 1560, solY: 330 }) + montanhas(t, { y: Y, hora: 'tarde', alto: 0.7, seed: 64 }) + chaoTarde(Y + 10);
+    // outros discípulos ao fundo
+    [[300, 800, 0.62, 2], [450, 790, 0.6, 5], [1640, 800, 0.62, 7]].forEach(([x, y, k, i]) => { s += fig({ x, y, s: k, c: DISC(i), t, noShadow: false, flip: x > 960, face: { look: [x > 960 ? 0.6 : -0.6, 0], blink: piscar(t, i) } }).tudo; });
+    // Jesus de frente, calmo, olhando Pedro
+    s += fig({ x: 1240, y: 930, s: 1.02, c: JESUS, t, bob: Math.sin(t * 1.3) * 2, face: { look: [-0.75, 0.15], blink: piscar(t, 6), curve: 0.12, mw: 20 },
+      armL: { to: [-100, -140] }, armR: { to: [104, -140] } }).tudo;
+    s += brilho(1560, 330, 700, 0.18, 'jzGlowW');
+    // Pedro de costas, em primeiro plano à esquerda; em "Tu és o Cristo" estende a mão aberta para Jesus
+    const ab = E.inOut(prog(t, T.tu - 0.3, T.tu + 0.2));
+    const P = costas({ x: 560, y: 1220, s: 1.58, c: PEDRO, t, noShadow: true, bob: Math.sin(t * 1.4) * 3, tilt: lerp(3, -5, ab), lean: 2 * ab,
+      armR: { to: L2([112, -140], [204, -300], ab), hand: 'open' }, armL: { to: [-112, -140] }, luz: [1, 0.25] });
+    s += P.tudo;
+    const k = E.inOut(prog(t, C[6], C[7]));
+    return O(V(s, lerp(930, 1010, k), lerp(560, 545, k), lerp(1.0, 1.13, k)) + tinta('#2A1A3A', 0.12 * prog(t, T.vivo, C[7] + 0.2)), { vig: 1.3 });
+  }
+
+  // ================================================================ 7. "O nome dele era Pedro.": o rosto aparece em "Pedro"
+  // Pedro de frente, em silhueta contra o muro (a fogueira à esquerda, fora do quadro, só contorna); em "Pedro" o fogo
+  // se aviva, a luz pega o rosto, clarão quente, empurrão de câmera.
+  const rostoPedro = (t, o = {}) => ({ look: [-0.45, 0.25], blink: piscar(t, 1.3), brow: [[-0.55, 0.45], [-0.55, 0.45]], curve: -0.3, mw: 22, lid: 0.1, ...o });
+  function scNome(t) {
+    const tP = T.P, rev = E.out(prog(t, tP - 0.02, tP + 0.16)), aviva = pp(t, tP - 0.05, 0.9);
+    let s = patio(t, { cx: 1500, cy: 470, cs: 0.42, luaX: 300, luaY: 140, fx: 300, porta: 1500 });
+    s += luzFogo(330, 860, 1100 + 300 * aviva, t, 0.55 + 0.55 * rev);
+    const P = fig({ x: 980, y: 1215, s: 1.55, c: PEDRO, t, noShadow: true, bob: Math.sin(t * 1.3) * 3, tilt: -3 + 2 * Math.sin(t * 0.8),
+      face: rostoPedro(t), armL: { to: [-100, -140] }, armR: { to: [104, -140] } });
+    s += sil(P.tudo, { op: 1 - rev, rim: 'pnRimQ', dx: -7, dy: -4, rimOp: 1 });
+    // a luz do fogo no lado esquerdo dele (depois de revelado)
+    if (rev > 0.01) s += OP(rev, `<g style="mix-blend-mode:screen">${brilho(700, 560, 520, 0.42 + 0.2 * aviva, 'pnLuzQ')}</g>`);
+    s += fogoPatio(330, 940, 1.05, t, { forca: 1 + 0.9 * aviva });
+    const pre = E.inOut(prog(t, C[7], tP)), soco = 0.1 * EZ.snap(prog(t, tP, tP + 0.12)) * (1 - 0.5 * E.inOut(prog(t, tP + 0.12, tP + 0.8)));
+    const z = lerp(1.0, 1.1, pre) + soco + 0.03 * prog(t, tP, C[8]);
+    const [sx, sy] = tremor(t, tP, 14, 0.4);
+    const flash = t < tP ? 0 : 0.42 * (1 - prog(t, tP, tP + 0.5));
+    return O(V(s, lerp(930, 960, pre), lerp(560, 520, pre), z, sx, sy) + (flash > 0.004 ? `<rect width="${W}" height="${H}" fill="#FFE6B8" opacity="${r3(flash)}"/>` : ''), { vig: 1.6 - 0.3 * rev });
+  }
+
+  // ================================================================ 8. o parente de Malco (João 18:26), com a memória do jardim
+  function scParente(t) {
+    const F = { x: 1060, y: 820 }, ap = E.out(prog(t, T.reconh - 0.2, T.reconh + 0.25));
+    let s = patio(t, { cx: 560, cy: 470, cs: 0.44, luaX: 1300, luaY: 130, fx: F.x, porta: 1700 }) + luzFogo(F.x, F.y - 40, 800, t, 0.95);
+    // o parente de Malco, à direita, olhando Pedro; em "reconheceram" aponta
+    s += fig({ x: 1460, y: 1010, s: 1.08, c: PARENTE, t, flip: true, noShadow: true, lean: -3 * ap, bob: Math.sin(t * 1.5) * 2,
+      face: { look: [0.85, 0.1], blink: piscar(t, 8), lid: 0.25 * (1 - ap), brow: [[0.5 * ap, 0.05], [0.5 * ap, 0.05]], curve: -0.2, mw: 20 },
+      armR: { to: L2([108, -140], [236, -312], ap), hand: ap > 0.5 ? 'point' : 'mitt' }, armL: { to: [-100, -140] } }).tudo;
+    s += fogoPatio(F.x, F.y, 0.8, t);
+    // Pedro de frente, à esquerda, perto do fogo: quando é apontado, olha para ele, assustado
+    const susto = E.out(prog(t, T.reconh, T.reconh + 0.3));
+    const P = fig({ x: 640, y: 1150, s: 1.3, c: PEDRO, t, noShadow: true, bob: Math.sin(t * 1.3) * 3, tilt: lerp(-2, 5, susto), lean: -2 * susto,
+      face: rostoPedro(t, { look: L2([0.3, 0.45], [0.95, 0.05], susto), wide: 0.45 * susto, lid: 0.12 * (1 - susto), brow: [[-0.7, 0.5 + 0.2 * susto], [-0.7, 0.5 + 0.2 * susto]] }),
+      armL: { to: [-100, -140] }, armR: { to: L2([104, -140], [60, -210], susto), hand: 'fist' } });
+    s += P.tudo + OP(0.6, brilho(860, 500, 360, 0.4, 'pnLuzQ'));
+    // câmera: "um detalhe": devagar para o parente; no ponto, empurra; depois da memória, fecha em Pedro
+    const vai = E.inOut(prog(t, T.detalhe, T.reconh)), volta = E.inOut(prog(t, T.ferido - 0.2, C[9]));
+    const cx = lerp(lerp(900, 1120, vai), 760, volta), cy = lerp(560, 500, volta), z = lerp(1.0 + 0.1 * vai + 0.05 * EZ.snap(prog(t, T.reconh, T.reconh + 0.2)), 1.38, volta);
+    let cena = V(s, cx, cy, z, ...tremor(t, T.reconh, 6, 0.3));
+    // a memória: o golpe no jardim, em sépia, de "parente" até "ferido"
+    const m0 = T.parente - 0.05, m1 = T.ferido + 0.05;
+    if (t >= m0 && t < m1) {
+      const tm = T.golpe + 0.55 + (t - m0) * 0.25;                       // o instante logo depois do golpe, quase parado
+      const mem = memoria(olhar(golpeCena(tm, T.golpe), 1160, 560, lerp(1.25, 1.42, prog(t, m0, m1))), t, m0);
+      return { svg: PN_DEFS + mem.svg, html: '' };
+    }
+    const volta2 = 1 - prog(t, m1, m1 + 0.22);
+    return O(cena + (t >= m1 && volta2 > 0 ? `<rect width="${W}" height="${H}" fill="#FFF8E8" opacity="${r3(0.6 * volta2)}"/>` : ''), { vig: 1.5 });
+  }
+
+  // ================================================================ 9-10. sete momentos: sete selos acendem sobre ele
+  function scSete(t) {
+    const F = { x: 1300, y: 900 };
+    let s = patio(t, { cx: 260, cy: 520, cs: 0.4, luaX: 1700, luaY: 120, fx: F.x, porta: null, topo: 600, y: 780 }) + luzFogo(F.x, F.y - 40, 800, t, 0.9);
+    s += escuro(0.28) + brilho(960, 250, 900, 0.16 + 0.1 * prog(t, T_MARCA(1), T_MARCA(7) + 0.3));
+    const P = fig({ x: 860, y: 1170, s: 1.3, c: PEDRO, t, noShadow: true, bob: Math.sin(t * 1.2) * 3, tilt: 4,
+      face: rostoPedro(t, { look: [0.4, 0.6], lid: 0.3 }), armL: { to: [-60, -170], hand: 'mitt' }, armR: { to: [70, -175], hand: 'mitt' } });
+    s += P.tudo + OP(0.7, brilho(1100, 600, 420, 0.5, 'pnLuzQ'));
+    s += fogoPatio(F.x, F.y, 0.95, t);
+    // os sete selos em arco, por cima: cada um bate e assenta; em "cada um tem uma pista" pulsam na ordem
+    const bate = [1, 2, 3, 4, 5, 6, 7].reduce((a, n) => a + (t >= T_MARCA(n) ? Math.max(0, 1 - (t - T_MARCA(n)) / 0.22) : 0), 0);
+    for (let n = 1; n <= 7; n++) {
+      const a = (n - 4) / 3, x = 960 + a * 690, y = 150 + a * a * 150, tn = T_MARCA(n);
+      if (t < tn - 0.12) continue;
+      const k = EZ.snap(prog(t, tn - 0.12, tn + 0.1)), pu = Math.sin(PI * prog(t, T.cada + (n - 1) * 0.2, T.cada + (n - 1) * 0.2 + 0.45));
+      s += brilho(x, y, 150 * (1 + pu), 0.35 * (1 - prog(t, tn, tn + 0.5)) + 0.55 * pu) + seloN(x, y, 0.52 * lerp(1.8, 1, k) * (1 + 0.18 * pu) * (n === 7 ? 1.08 : 1), n, clamp(prog(t, tn - 0.12, tn)));
+    }
+    const z = lerp(1.06, 1.0, E.out(prog(t, C[9], T_MARCA(1)))) + 0.012 * bate + 0.05 * prog(t, T.cada, C[10]);
+    return O(V(s, 960, lerp(520, 500, prog(t, C[9], C[10])), z, ...tremor(t, T_MARCA(7), 8, 0.3)), { vig: 1.4 });
+  }
+
+  // ================================================================ 11. as duas fogueiras: o pátio à noite e a praia ao amanhecer (João 18:18; 21:9)
+  function scDuas(t) {
+    const aviva = pp(t, T.fogueiras - 0.05, 1.0);
+    // à esquerda, o pátio à noite
+    let A = patio(t, { cx: 260, cy: 470, cs: 0.4, luaX: 700, luaY: 140, fx: 480, porta: null }) + luzFogo(480, 760, 800, t, 1);
+    A += fogoPatio(480, 780, 1.0, t, { forca: 1 + 0.6 * aviva });
+    // à direita, a praia ao amanhecer: o mar, a areia, as brasas com peixe e o pão
+    let B = ceu('aurora', t, { solX: 1650, solY: 470 }) + marGal(t, { y: 560, bravo: 0.08, hora: 'aurora', reflexo: 1650, seed: 71 }) + praia(t, { lado: 'baixo', y: 720, hora: 'aurora' });
+    B += brasasPeixe(1420, 780, 1.3, t + 0.5) + OP(aviva, brilho(1420, 740, 320, 0.5 * aviva, 'pnFogo'));
+    const id = 'pnDv' + (UID++);
+    const mask = `<linearGradient id="${id}g" gradientUnits="userSpaceOnUse" x1="860" y1="0" x2="1060" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/></linearGradient><mask id="${id}" maskUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000"><rect x="-3000" y="-3000" width="8000" height="8000" fill="url(#${id}g)"/></mask>`;
+    const s = A + mask + `<g mask="url(#${id})">${B}</g>`;
+    // câmera: perto da fogueira do pátio; em "João" corre para a da praia; em "duas" abre e para entre as duas
+    const vai = E.inOut(prog(t, T.joao - 0.15, T.joao + 0.55)), abre = E.inOut(prog(t, T.duas - 0.25, T.fogueiras + 0.5));
+    const cx = lerp(lerp(500, 1420, vai), 960, abre), cy = lerp(660, 560, abre), z = lerp(lerp(1.55, 1.62, prog(t, C[10], T.joao)), 1.02, abre);
+    const fade = E.inOut(prog(t, T_FIM() + 0.2, DURATION - 0.05)), entra = 1 - prog(t, C[10], C[10] + 0.25);
+    return O(V(s, cx, cy, z) + escuro(Math.max(fade, entra)), { vig: 1.35 });
+  }
+
+  // ================================================================ linha do tempo
+  const cenas = [
+    { a: C[0], b: C[1], f: scAbre, ref: null, cut: true },
+    { a: C[1], b: C[2], f: scCaminho, ref: [[seg(1), 'Marcos 14:31']], cut: true },
+    { a: C[2], b: C[3], f: scEspada, ref: [[seg(2), 'João 18:10']], cut: true },
+    { a: C[3], b: C[4], f: scNega, ref: [[seg(3), 'Mateus 26:72']], cut: true },
+    { a: C[4], b: C[5], f: scSilhueta, ref: null, cut: true },
+    { a: C[5], b: C[6], f: scAgua, ref: [[seg(5), 'Mateus 14:29']], cut: true },
+    { a: C[6], b: C[7], f: scCristo, ref: [[seg(6), 'Mateus 16:16']], cut: true },
+    { a: C[7], b: C[8], f: scNome, ref: null, cut: true },
+    { a: C[8], b: C[9], f: scParente, ref: [[seg(8), 'João 18:26']], cut: true },
+    { a: C[9], b: C[10], f: scSete, ref: null, cut: true },
+    { a: C[10], b: C[11], f: scDuas, ref: [[seg(11), 'João 18:18; 21:9']], cut: true },
+  ];
+  // efeitos no instante da animação: [t, nome, volume] e camas de ambiente [t, nome, volume, duração]
+  const som = [
+    // 0. o pátio
+    [0, 'sino_grave', 0.36], [0, 'fogo', 0.36, C[1] + 0.2], [0, 'grilos', 0.4, C[1] + 0.2], [T.negando, 'brasas', 0.4],
+    // 1. o caminho: grilos, o pano do gesto
+    [C[1] - 0.15, 'whoosh2', 0.3], [C[1], 'grilos', 0.42, C[2] - C[1]], [C[1], 'vento_a', 0.26, C[2] - C[1]], [T.jurado - 0.25, 'pano', 0.32], [T.nunca - 0.15, 'pano', 0.3],
+    // 2. a espada
+    [C[2] - 0.15, 'whoosh2', 0.36], [C[2], 'tocha', 0.4, C[3] - C[2]], [C[2], 'grilos', 0.3, C[3] - C[2]], [T.saca + 0.05, 'espada', 0.62],
+    [T.golpe - 0.12, 'whoosh2', 0.55], [T.golpe + 0.05, 'corte', 0.7], [T.golpe + 0.12, 'agarra', 0.45],
+    // 3. a criada e a negação
+    [C[3] - 0.15, 'whoosh2', 0.32], [C[3], 'fogo', 0.36, C[5] - C[3]], [T.cantar, 'whoosh2', 0.42], [T.nao - 0.1, 'pano', 0.4], [T.nao, 'baque', 0.4],
+    // 4. a silhueta
+    [C[4], 'coracao', 0.5], [C[4] + 1.0, 'coracao', 0.42],
+    // 5. o mar: vento, os passos na água
+    [C[5] - 0.15, 'whoosh2', 0.36], [C[5], 'vento_a', 0.42, C[6] - C[5] + 0.2], [C[5], 'ondas', 0.5, C[6] - C[5] + 0.2],
+    ...[0, 1, 2, 3, 4, 5].map((i) => [C[5] + 0.2 + i * (PI / 6.5), 'passo_agua', 0.45]),
+    // 6. a tarde: brisa
+    [C[6] - 0.15, 'whoosh2', 0.3], [C[6], 'brisa', 0.36, C[7] - C[6]], [T.tu - 0.25, 'pano', 0.3],
+    // 7. o nome: o riser até "Pedro", o impacto e o fogo que se aviva
+    [C[7] - 0.15, 'whoosh2', 0.3], [C[7], 'fogo', 0.3, C[8] - C[7] + 0.5], [T.P - 1.5, 'voo', 0.55, 1.5], [T.P, 'nome', 1], [T.P - 0.02, 'fogo_sobe', 0.55],
+    // 8. o parente: o fogo baixo, a memória
+    [C[8], 'fogo', 0.32, C[9] - C[8]], [C[8], 'grilos', 0.3, C[9] - C[8]], [T.reconh, 'baque', 0.3], [T.parente - 0.4, 'sugada', 0.45],
+    [T.parente - 0.02, 'projetor', 0.32, T.ferido - T.parente + 0.1], [T.parente + 0.1, 'espada', 0.28], [T.ferido + 0.05, 'whoosh2', 0.45],
+    // 9-10. os sete selos
+    [C[9] - 0.15, 'whoosh2', 0.3], [C[9], 'fogo', 0.3, C[10] - C[9]], ...[1, 2, 3, 4, 5, 6, 7].map((n) => [T_MARCA(n), 'marca', 0.44 + 0.04 * n]), [T_MARCA(7) + 0.02, 'tambor', 0.55],
+    ...[1, 2, 3, 4, 5, 6, 7].map((n) => [T.cada + (n - 1) * 0.2, 'tique', 0.3]),
+    // 11. as duas fogueiras
+    [C[10], 'fogo', 0.36, T.joao - C[10] + 0.4], [T.joao - 0.15, 'whoosh2', 0.45], [T.joao + 0.1, 'brasas', 0.45, DURATION - T.joao], [T.joao + 0.1, 'ondas', 0.3, DURATION - T.joao],
+    [T.duas - 0.25, 'whoosh2', 0.35], [T.fogueiras, 'fogo_sobe', 0.5], [T_FIM(), 'fim', 1],
+  ];
+  return { cenas, som };
+})();
+
+
+// ====================================================================== linha do tempo
+// prévia do gancho: sem a tela final
+const SCENES = comLegenda([...BLOCO_1.cenas]);
+// efeitos sonoros de cada bloco, no instante da animação: [t, 'nome', volume] (função, como o tempos_som.cjs espera)
+const SOM = () => [...BLOCO_1.som];
