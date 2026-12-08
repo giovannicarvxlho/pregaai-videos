@@ -927,3 +927,309 @@ function figPedro(o) {
   F.tudo = F.tudo.replace(F.cabeca, cab); F.cabeca = cab;
   return F;
 }
+
+// ====================================================================== 12. peças do longo (blocos 2 a 10)
+// cena com os filtros do episódio; utilidades de tempo e de câmera
+const O_ = (svg, o = {}) => out(PN_DEFS + svg, o);
+const L2 = (a, b, p) => [lerp(a[0], b[0], p), lerp(a[1], b[1], p)];
+const pulso = (t, t0, d = 0.4) => Math.sin(PI * prog(t, t0, t0 + d));                 // 0 a 1 a 0 em d s
+const empurra = (t, t0, k, d = 0.9) => k * EZ.snap(prog(t, t0, t0 + 0.14)) * (1 - 0.6 * E.inOut(prog(t, t0 + 0.14, t0 + d)));
+const escurece = (op, cor = '#05040A') => (op > 0.004 ? `<rect x="-3000" y="-3000" width="8000" height="8000" fill="${cor}" opacity="${r3(Math.min(1, op))}"/>` : '');
+const clarao = (op, cor = '#FFF8E8') => (op > 0.004 ? `<rect width="${W}" height="${H}" fill="${cor}" opacity="${r3(Math.min(1, op))}"/>` : '');
+// câmera que vai de A a B ([cx, cy, z]) entre os instantes a e b
+const cmv = (t, a, b, A, B, ease = E.inOut) => { const k = ease(prog(t, a, b)); return [lerp(A[0], B[0], k), lerp(A[1], B[1], k), lerp(A[2], B[2], k)]; };
+// lágrimas descendo do olho de um boneco de frente (passe as mesmas opções o do fig/figPedro)
+const lagrima = (o, t, op = 1) => (op < 0.02 ? '' : _cab(o, [-1, 1].map((sd, i) => {
+  const lk = (o.face && o.face.look) || [0, 0], ph = (t * 0.6 + i * 0.47) % 1, x = sd * 37 + lk[0] * 13, y = 16 + lk[1] * 9 + ph * 78;
+  return `<path d="M ${f1(x)} ${f1(y)} q -8 13 0 19 q 8 -6 0 -19 Z" fill="#A9D6F7" stroke="#24405E" stroke-width="2.5" opacity="${r3(op * (1 - ph * 0.7))}"/>`;
+}).join('')));
+// pedra solta e rochedo (traço de tinta): base em (x, y), largura w, altura h
+function pedra(x, y, w, h, cor = '#6E6458', seed = 1) {
+  const r = rng(seed), P = [];
+  for (let i = 0; i <= 10; i++) { const a = PI + (i / 10) * PI; P.push([x + Math.cos(a) * w * (0.5 + 0.08 * r()), y + Math.sin(a) * h * (0.85 + 0.25 * r())]); }
+  return `<path d="${suave(P)} L ${f1(x + w * 0.5)} ${f1(y)} Z" fill="${cor}" ${stk(5)}/><path d="M ${f1(x - w * 0.25)} ${f1(y - h * 0.7)} q ${f1(w * 0.15)} ${f1(-h * 0.2)} ${f1(w * 0.3)} ${f1(-h * 0.1)}" fill="none" stroke="${shade(cor, 1.25)}" stroke-width="5" stroke-linecap="round" opacity="0.6"/>`;
+}
+
+// ---------------------------------------------------------------- personagens do longo
+const PEDRO_VELHO = { ...PEDRO, hair: '#BDB6AC', browCol: '#8E877E' };
+const JOAO = DISC(2), TIAGO = DISC(1);                      // João: o mais novo, sem barba
+// o sumo sacerdote (João 18:19): turbante claro, manto escuro, faixa dourada
+const SUMO = { skin: '#C08A5C', hair: '#7A6A5A', browCol: '#6A5A4A', hairType: 'cloth', cloth: '#ECE4D0', band: '#C9A45A', beard: true, beardLen: 24, robe: '#33416E', cloak: '#5A3A62', sash: '#C9A45A', shoe: '#3A2A1E' };
+// as mulheres do túmulo (Marcos 16:1)
+const MULHER = (i) => ({ skin: PELE[(i + 1) % 6], hair: '#2A1D16', hairType: 'cloth', cloth: ['#E6DCC8', '#C9B48E', '#D9CCD8'][i % 3], band: ['#8A6A5A', '#5A6A7A', '#9C8268'][i % 3], robe: ['#8E5A5E', '#5E6A8A', '#7A6A4A'][i % 3], sash: '#C9B48E', shoe: '#5A3A22', blush: 0.2 });
+// a pessoa de hoje (a mesma da tempestade e do Pilatos)
+const HOJE = { skin: '#D7A577', hair: '#2A1D16', hairType: 'short', robe: '#3A5A8E', sash: null, trim: null, shoe: '#E8E2D6', moderno: true };
+
+// ---------------------------------------------------------------- deitado e sentado (da tempestade)
+function deita(o, rot, px, py, kx = 1, ky = 1, extra = '') {
+  const s = o.s || 1, L = (o.pedro ? figPedro : fig)({ ...o, x: 0, y: 190 * s, noShadow: true });
+  const fino = (x) => (x ? `<g transform="scale(${r3(kx)} ${r3(ky)})">${x}</g>` : '');
+  const gira = (x) => (x ? `<g transform="translate(${f1(px)} ${f1(py)}) rotate(${f1(rot)})">${x}</g>` : '');
+  const ex = extra ? fino(`<g transform="translate(0 ${f1(190 * s)}) scale(${r3(s)})">${extra}</g>`) : '';
+  const R = { tras: gira(fino(L.tras)), pes: gira(fino(L.pes)), corpo: gira(fino(L.corpo)), ombros: gira(fino(L.ombros)), bracoL: gira(fino(L.bracoL)), bracoR: gira(fino(L.bracoR)), cabeca: gira(L.cabeca), extra: gira(ex) };
+  const bk = (a) => a && a.back, fr = (a) => a && a.front;
+  R.tudo = R.tras + (bk(o.armL) ? R.bracoL : '') + (bk(o.armR) ? R.bracoR : '') + R.pes + R.corpo + (!bk(o.armL) && !fr(o.armL) ? R.bracoL : '') + (!bk(o.armR) && !fr(o.armR) ? R.bracoR : '') + R.ombros + R.cabeca + R.extra + (fr(o.armL) ? R.bracoL : '') + (fr(o.armR) ? R.bracoR : '');
+  return R;
+}
+// sentado no chão: o.y = chão; os joelhos dobrados cobrem a barriga. o.k: 0 de pé, 1 sentado. o.pedro: usa o figPedro.
+function sentado(o) {
+  const s = o.s || 1, c = o.c, D = 140, k = o.k ?? 1;
+  const L = (o.pedro ? figPedro : fig)({ ...o, y: o.y + D * s * k, noShadow: true });
+  const id = 'pnSt' + (UID++);
+  const clip = `<clipPath id="${id}"><rect x="-3000" y="-3000" width="8000" height="${f1(3000 + o.y + 2)}"/></clipPath>`;
+  const ky = -112, kx = 50, rob = shade(c.robe, 0.94);
+  const perna = (sd) => `<path d="M ${sd * kx - 50} 2 L ${sd * kx - 56} ${ky + 34} Q ${sd * kx} ${ky - 34} ${sd * kx + 56} ${ky + 34} L ${sd * kx + 50} 2 Z" fill="${rob}" ${stk(6)}/><path d="M ${sd * kx - 36} ${ky + 20} Q ${sd * kx} ${ky - 6} ${sd * kx + 36} ${ky + 20}" fill="none" stroke="${shade(rob, 0.8)}" stroke-width="5" stroke-linecap="round"/>`;
+  const pes = [-1, 1].map((sd) => `<ellipse cx="${sd * (kx + 16)}" cy="-8" rx="34" ry="18" fill="${c.shoe || '#5A3A22'}" ${stk(5.5)}/>`).join('');
+  const sombra = `<ellipse cx="${f1(o.x)}" cy="${f1(o.y + 4 * s)}" rx="${f1(160 * s)}" ry="${f1(22 * s)}" fill="#000" opacity="0.2"/>`;
+  const joelhos = G(o.x, o.y, s * (o.flip ? -1 : 1), `<g transform="scale(1 ${r3(Math.max(0.02, k))})">${pes + perna(-1) + perna(1)}</g>`);
+  const corpo = `${clip}<g clip-path="url(#${id})">${L.tras}${L.corpo}${L.ombros}</g>`;
+  const bk = (a) => a && a.back;
+  return { ...L, sombra, corpo, joelhos, tudo: sombra + (bk(o.armL) ? L.bracoL : '') + (bk(o.armR) ? L.bracoR : '') + corpo + L.cabeca + joelhos + (bk(o.armL) ? '' : L.bracoL) + (bk(o.armR) ? '' : L.bracoR) };
+}
+
+// ---------------------------------------------------------------- a pessoa de hoje e o app (da tempestade e do Pilatos)
+function celular(x, y, s, tela = '', rot = 0) {
+  const g = `<rect x="-76" y="-148" width="152" height="296" rx="24" fill="#1E1E24" ${stk(6)}/>` +
+    `<rect x="-64" y="-128" width="128" height="256" rx="10" fill="#F4F1EA"/>` + `<g>${tela}</g>` + `<rect x="-20" y="-140" width="40" height="7" rx="3.5" fill="#3A3A44"/>`;
+  return G(x, y, s, g, rot);
+}
+// a sala de dia (chão a partir de y 820); o.noite: 0 a 1 (escurece e acende o abajur)
+function salaHoje(t, o = {}) {
+  const nt = clamp(o.noite || 0);
+  let s = rect(-600, -500, 3120, 1400, mix('#E8DCCB', '#3A3444', nt)) + rect(-600, 820, 3120, 800, mix('#B98A62', '#4A3A30', nt)) + `<line x1="-600" y1="820" x2="2520" y2="820" ${stk(6)}/>`;
+  for (let i = 0; i < 9; i++) s += `<line x1="${-600 + i * 360}" y1="820" x2="${-900 + i * 420}" y2="1480" stroke="${mix('#9A6E4A', '#3A2A22', nt)}" stroke-width="4" opacity="0.6"/>`;
+  s += `<rect x="1280" y="160" width="420" height="420" rx="10" fill="${mix('#BFE0F8', '#1A2240', nt)}" ${stk(7)}/>` + (nt < 0.5 ? cloud(1390 + Math.sin(t * 0.3) * 20, 260, 0.5) : `<circle cx="1600" cy="250" r="30" fill="#F3EBD2" opacity="${r3(nt)}"/>`) + `<line x1="1490" y1="160" x2="1490" y2="580" ${stk(6)}/><line x1="1280" y1="370" x2="1700" y2="370" ${stk(6)}/>`;
+  s += `<path d="M 1270 150 L 1250 600 L 1320 600 Z M 1710 150 L 1730 600 L 1660 600 Z" fill="${mix('#C9744A', '#5A3A2A', nt)}" ${stk(5)}/>` + brilho(1490, 370, 420, 0.25 * (1 - nt), 'jzGlowW');
+  s += `<path d="M 240 820 L 270 690 L 350 690 L 380 820 Z" fill="#C46A3A" ${stk(5)}/>` + [[-30, -120], [10, -150], [40, -110], [-50, -90], [60, -80]].map(([dx, dy], i) => `<ellipse cx="${310 + dx}" cy="${680 + dy * 0.6}" rx="26" ry="60" fill="${i % 2 ? '#6E8A4E' : '#7E9A5A'}" ${stk(4)} transform="rotate(${dx * 0.6} ${310 + dx} ${680 + dy * 0.6})"/>`).join('');
+  s += `<rect x="560" y="560" width="900" height="200" rx="40" fill="#5A7A8E" ${stk(7)}/><rect x="520" y="660" width="980" height="180" rx="36" fill="#6A8A9E" ${stk(7)}/>` +
+    `<rect x="500" y="600" width="120" height="250" rx="40" fill="#5A7A8E" ${stk(7)}/><rect x="1400" y="600" width="120" height="250" rx="40" fill="#5A7A8E" ${stk(7)}/>` + rect(560, 840, 30, 50, '#3A2A22', stk(4)) + rect(1430, 840, 30, 50, '#3A2A22', stk(4));
+  if (nt > 0.01) s += tinta('#4A4A7A', 0.35 * nt) + `<rect x="1580" y="460" width="16" height="300" fill="#3A3A40" ${stk(4)}/><path d="M 1520 470 L 1656 470 L 1630 380 L 1546 380 Z" fill="#F2D9A0" ${stk(5)}/>` + brilho(1588, 470, 520, 0.55 * nt, 'pnLuzQ');
+  return s;
+}
+// a tela do app: o peixe e o nome, "Seu plano" e os dias do plano marcando, um a um, a partir de t0
+function telaApp(t, t0) {
+  const lt = t - t0;
+  let g = `<rect x="-64" y="-128" width="128" height="256" fill="#F8F6F1"/>`;
+  const lg = E.out(prog(lt, 0, 0.4));
+  g += `<g opacity="${r3(lg)}"><svg x="-54" y="-118" width="34" height="17" viewBox="0 0 400 200">${fishGlyph(C.b500, C.paper)}</svg><svg x="-16" y="-115" width="66" height="11" viewBox="0 0 651 100" preserveAspectRatio="none">${wordmark(C.ink)}</svg></g>`;
+  g += `<text x="-54" y="-80" font-family="Geist" font-weight="800" font-size="14" fill="${C.ink}" opacity="${r3(E.out(prog(lt, 0.3, 0.7)))}">Seu plano</text>`;
+  for (let i = 0; i < 5; i++) {
+    const k = E.out(prog(lt, 0.6 + i * 0.35, 0.9 + i * 0.35)), y = -60 + i * 36, ok = prog(lt, 1.1 + i * 0.35, 1.3 + i * 0.35);
+    if (k <= 0) continue;
+    g += `<g opacity="${r3(k)}" transform="translate(${f1((1 - k) * 30)} 0)"><rect x="-56" y="${y}" width="112" height="28" rx="8" fill="#FFFFFF" stroke="#D9D3C8" stroke-width="2"/>` +
+      `<circle cx="-40" cy="${y + 14}" r="8" fill="${ok > 0.5 ? C.b500 : '#FFFFFF'}" stroke="${C.b500}" stroke-width="2.5"/>` + (ok > 0.5 ? `<path d="M -44 ${y + 14} l 3 4 l 6 -8" stroke="#FFFFFF" stroke-width="2.5" fill="none" stroke-linecap="round"/>` : '') +
+      `<rect x="-26" y="${y + 8}" width="${50 + (i % 3) * 12}" height="5" rx="2.5" fill="#B9B2A6"/><rect x="-26" y="${y + 17}" width="${30 + (i % 2) * 14}" height="4" rx="2" fill="#D9D3C8"/></g>`;
+  }
+  return g;
+}
+// as duas mãos segurando o celular de perto (a tela em 960, 470, escala 2,55)
+function maoCelular(t, x, y, s, tela) {
+  let g = `<path d="M 700 1180 C 700 980 760 900 860 880 L 1080 880 C 1180 900 1240 980 1240 1180 Z" fill="${HOJE.skin}" ${stk(7)}/>`;
+  g += `<path d="M 520 1300 L 620 960 L 760 960 L 700 1300 Z" fill="${HOJE.robe}" ${stk(7)}/>`;
+  g += celular(960, 470, 2.55, tela, Math.sin(t * 1.3) * 1.5);
+  g += [-1, 1].map((sd) => `<ellipse cx="${960 + sd * 198}" cy="${f1(640 + Math.sin(t * 1.3) * 4)}" rx="40" ry="62" fill="${HOJE.skin}" ${stk(6)}/>`).join('');
+  return G(x, y, s, `<g transform="translate(-960 -470)">${g}</g>`);
+}
+// o símbolo de link (dois elos), centro em (0, 0)
+function elos(op) {
+  const elo = `<rect x="-150" y="-62" width="200" height="124" rx="62" fill="none" stroke="${OL}" stroke-width="58"/><rect x="-150" y="-62" width="200" height="124" rx="62" fill="none" stroke="${C.b500}" stroke-width="34"/>`;
+  return OP(op, `<g transform="rotate(-35)"><g transform="translate(-50 0)">${elo}</g><g transform="translate(50 0) rotate(180)">${elo}</g></g>`);
+}
+
+// ---------------------------------------------------------------- cartões (cena inteira)
+const _fundoCartao = (t, T, seed) => {
+  let s = `<rect x="-500" y="-400" width="2920" height="1900" fill="#1E1418"/><circle cx="960" cy="470" r="900" fill="url(#jzGlow)" opacity="${r3(0.2 + 0.05 * Math.sin(t * 2))}"/>`;
+  const r = rng(seed);
+  for (let i = 0; i < 40; i++) { const x = r() * 1920, y = r() * 1080, k = 0.5 + 0.5 * Math.sin(t * (0.6 + r()) + i); s += `<circle cx="${f1(x)}" cy="${f1(y - T * 12 * r())}" r="${f1(1.5 + r() * 3)}" fill="#F6D9A0" opacity="${r3(0.12 + 0.25 * k)}"/>`; }
+  return s;
+};
+// Cartão de cada momento, como o da tentativa no Pilatos: os sete selos numa fila (os de antes acesos, o de agora
+// batendo com um anel, os que faltam tracejados), "3º MOMENTO" em dourado e o nome dele, palavra por palavra.
+// O selo bate em t0 + 0,3 s (som 'marca' + 'tambor'); o nome aparece até t0 + 1,1 s.
+function momento(t, t0, n, titulo) {
+  const T = t - t0, [tx, ty] = tremor(t, t0 + 0.3, 9, 0.3);
+  let s = _fundoCartao(t, T, 31 + n);
+  for (let i = 1; i <= 7; i++) {
+    const x = 960 + (i - 4) * 190, y = 240;
+    if (i < n) s += seloN(x, y, 0.46, i);
+    else if (i === n) {
+      const tn = t0 + 0.3;
+      if (t >= tn - 0.12) { const an = prog(t, tn, tn + 0.55); if (an < 1) s += `<circle cx="${x}" cy="${y}" r="${f1(60 + 110 * an)}" fill="none" stroke="#FFE08A" stroke-width="${f1(10 * (1 - an))}" opacity="${r3(1 - an)}"/>`; s += brilho(x, y, 170, 0.5) + seloN(x, y, 0.46 * lerp(2.2, 1.12, EZ.snap(prog(t, tn - 0.12, tn + 0.06))) * (1 + 0.04 * Math.sin(T * 4)), i); }
+      else s += `<circle cx="${x}" cy="${y}" r="58" fill="none" stroke="#E4B750" stroke-width="5" stroke-dasharray="12 10" opacity="0.6"/>`;
+    } else s += `<circle cx="${x}" cy="${y}" r="58" fill="#000" opacity="0.2"/><circle cx="${x}" cy="${y}" r="58" fill="none" stroke="#E4B750" stroke-width="5" stroke-dasharray="12 10" opacity="0.45"/>`;
+  }
+  const op = clamp(prog(T, 0.2, 0.45));
+  s += `<text x="960" y="490" text-anchor="middle" font-family="Gasoek One" font-size="58" letter-spacing="7" fill="#E4B750" opacity="${r3(op)}">${n}º MOMENTO</text>`;
+  const ws = titulo.split(' ');
+  let txt = '';
+  ws.forEach((w, k) => { const a = clamp(prog(T, 0.45 + (k / ws.length) * 0.6, 0.6 + (k / ws.length) * 0.6)); txt += `<tspan opacity="${r3(a)}">${w} </tspan>`; });
+  s += `<text x="960" y="680" text-anchor="middle" font-family="Gasoek One" font-size="130" fill="#FFF6E8" stroke="#1E1418" stroke-width="12" paint-order="stroke">${txt}</text>`;
+  const z = 1 + 0.045 * prog(T, 0, 3) + 0.03 * (1 - EZ.snap(prog(T, 0.2, 0.4)));
+  return O_(cam(s, 960, 540, z, tx, ty), { vig: 1.3 });
+}
+// Cartão de pista ("Guarda essas duas palavras"): fundo escuro e quente, as palavras em Gasoek One, cada uma batendo
+// no seu instante (cresce, passa do tamanho e assenta, com um traço dourado embaixo). itens: [[texto, instante, cor?],
+// ...] lado a lado (ou o.coluna: um embaixo do outro). o.tam (150); o.risca: [índice, instante] risca o item.
+function pista(t, t0, itens, o = {}) {
+  const T = t - t0, tam = o.tam ?? 150, fonte = `${tam}px "Gasoek One"`, esp = o.esp ?? 120;
+  let s = _fundoCartao(t, T, o.seed || 51), sh = [0, 0];
+  const larg = itens.map(([w]) => measure(w, fonte)), tot = larg.reduce((a, b) => a + b, 0) + esp * (itens.length - 1);
+  let x = 960 - tot / 2;
+  itens.forEach(([w, tb, cor], i) => {
+    const cx = o.coluna ? 960 : x + larg[i] / 2, cy = o.coluna ? 470 + (i - (itens.length - 1) / 2) * tam * 1.25 : 500;
+    x += larg[i] + esp;
+    if (t < tb - 0.1) return;
+    const k = EZ.over(prog(t, tb - 0.1, tb + 0.2)), sc = lerp(1.7, 1, k), [a, b] = tremor(t, tb + 0.05, 8, 0.3); sh = [sh[0] + a, sh[1] + b];
+    s += brilho(cx, cy - tam * 0.3, tam * 2.2, 0.35 * (1 - prog(t, tb, tb + 0.8)) + 0.15);
+    s += `<g transform="translate(${f1(cx)} ${f1(cy)}) scale(${r3(sc)})" opacity="${r3(clamp(k * 2))}"><text x="0" y="0" text-anchor="middle" font-family="Gasoek One" font-size="${tam}" fill="${cor || '#FFF6E8'}" stroke="#1E1418" stroke-width="14" paint-order="stroke">${w}</text></g>`;
+    const u = E.out(prog(t, tb + 0.1, tb + 0.45));
+    if (u > 0) s += `<line x1="${f1(cx - larg[i] / 2 * u)}" y1="${f1(cy + 40)}" x2="${f1(cx + larg[i] / 2 * u)}" y2="${f1(cy + 40)}" stroke="#E4B750" stroke-width="10" stroke-linecap="round"/>`;
+    if (o.risca && o.risca[0] === i) { const rr = E.out(prog(t, o.risca[1], o.risca[1] + 0.3)); if (rr > 0) s += `<line x1="${f1(cx - larg[i] / 2 - 20)}" y1="${f1(cy - tam * 0.3)}" x2="${f1(cx - larg[i] / 2 - 20 + (larg[i] + 40) * rr)}" y2="${f1(cy - tam * 0.36)}" stroke="#D2463A" stroke-width="18" stroke-linecap="round"/>`; }
+  });
+  const z = 1 + 0.04 * prog(T, 0, 4);
+  return O_(cam(s, 960, 520, z, sh[0], sh[1]), { vig: 1.3 });
+}
+
+// ---------------------------------------------------------------- cenários do longo
+// O pátio (o mesmo do gancho): o céu com a cruz no monte (fundo) e o muro (frente)
+const pFundo = (t, o = {}) => noiteCruz(t, { cx: o.cx ?? 1480, cy: o.cy ?? 400, cs: o.cs ?? 0.62, lado: o.lado ?? -1, brilho: o.brilho || 0 });
+const pMuro = (t, o = {}) => muroPatio(t, { y: o.y ?? 720, topo: o.topo ?? 580, fx: o.fx ?? 1100, porta: o.porta === undefined ? 260 : o.porta });
+// O Getsêmani à noite (Mateus 26:36): o céu com a lua (fundo); o chão, as oliveiras e as pedras (frente). o.y: o chão;
+// o.luaX; o.arvores: [[x, base, s], ...]
+const _OLV = ['#22301F', '#18241A', '#0A0C0A'];
+function getsemani(t, o = {}) {
+  const Y = o.y ?? 640;
+  const fundo = ceu('noite', t, { lua: false, estrelas: 0.65, yMax: Y - 120, seed: o.seed || 9 }) + luaCheia(o.luaX ?? 1600, o.luaY ?? 130, 44, 0.95) + montanhas(t, { y: Y, hora: 'noite', alto: 0.35, seed: 91 });
+  let s = `<path d="M -700 ${Y} C 200 ${Y - 30} 1400 ${Y + 20} 2620 ${Y - 16} L 2620 1600 L -700 1600 Z" fill="#17201A" ${stk(5, '#0A0C0A')}/>`;
+  const R = rng(o.seed || 9);
+  for (let i = 0; i < 26; i++) { const x = -600 + R() * 3100, yy = Y + 30 + R() * 700; s += `<path d="M ${f1(x)} ${f1(yy)} q 3 -16 -2 -26 M ${f1(x + 8)} ${f1(yy)} q 2 -18 7 -28" stroke="#2C3A26" stroke-width="4" fill="none" stroke-linecap="round"/>`; }
+  (o.arvores || [[-120, 760, 2.2], [1960, 740, 2.4], [700, Y + 20, 1.1], [1350, Y + 10, 1.0]]).forEach(([x, b, k]) => { s += olive(x, b, k, ..._OLV); });
+  return { fundo, chao: s };
+}
+// A sala do jantar à noite (Marcos 14:15, "uma sala ampla, mobiliada"): parede de pedra clara, janela com a noite, duas
+// lamparinas, almofadas; a mesa baixa (frente) com o pão e o cálice. o.mesa: [x0, x1, y] (padrão [380, 1540, 860]).
+function salaCeia(t, o = {}) {
+  let f = rect(-600, -500, 3120, 2100, '#5E4A3A');
+  for (let r = 0; r < 12; r++) for (let c = 0; c < 14; c++) { const x = -600 + c * 240 + (r % 2) * 120, y = -460 + r * 110; f += `<rect x="${x}" y="${y}" width="232" height="102" rx="10" fill="${['#66503E', '#5A4636', '#6E5844'][(r * 7 + c * 3) % 3]}" stroke="#3E2E22" stroke-width="5"/>`; }
+  f += `<rect x="1300" y="120" width="300" height="360" rx="150" fill="#0E1426" ${stk(7)}/>` + `<circle cx="1490" cy="250" r="30" fill="#F3EBD2"/>` + `<rect x="1300" y="120" width="300" height="360" rx="150" fill="none" stroke="#4A3828" stroke-width="22"/>`;
+  f += rect(-600, 760, 3120, 840, '#3E2E24') + `<line x1="-600" y1="760" x2="2520" y2="760" ${stk(6)}/>`;
+  f += lamparina(330, 360, 0.9, t) + lamparina(1780, 380, 0.9, t + 1) + brilho(400, 340, 700, 0.75, 'pnLuzQ') + brilho(1850, 360, 700, 0.7, 'pnLuzQ');
+  f += `<rect x="290" y="364" width="120" height="20" rx="6" fill="#4A3828" ${stk(4)}/><rect x="1740" y="384" width="120" height="20" rx="6" fill="#4A3828" ${stk(4)}/>`;
+  const [x0, x1, y] = o.mesa || [380, 1540, 860];
+  let m = `<rect x="${x0}" y="${y - 40}" width="${x1 - x0}" height="40" rx="10" fill="#7A5634" ${stk(6)}/><rect x="${x0 + 20}" y="${y}" width="${x1 - x0 - 40}" height="${o.pe ?? 120}" fill="#5A3E26" ${stk(6)}/>`;
+  m += `<path d="M ${x0 + 40} ${y - 42} Q ${(x0 + x1) / 2} ${y - 58} ${x1 - 40} ${y - 42}" fill="none" stroke="#E8DCC0" stroke-width="10" stroke-linecap="round" opacity="0.5"/>`;
+  const mx = (x0 + x1) / 2;
+  m += paes(mx - 170, y - 40, 0.6) + `<path d="M ${mx + 120} ${y - 40} l 14 -50 l 36 0 l 14 50 Z M ${mx + 134} ${y - 90} q 22 -30 44 0" fill="#C9A45A" ${stk(4)}/>` + `<ellipse cx="${mx - 420}" cy="${y - 44}" rx="60" ry="14" fill="#B8784A" ${stk(4)}/><ellipse cx="${mx + 400}" cy="${y - 44}" rx="50" ry="12" fill="#B8784A" ${stk(4)}/>`;
+  return { fundo: f, mesa: m };
+}
+// O salão do sumo sacerdote (João 18:19-22): paredes de pedra escura, colunas, tochas na parede; a cadeira do sumo
+// sacerdote à esquerda (o.cadeira: x). Chão a partir de y 800.
+function salaoSumo(t, o = {}) {
+  let f = rect(-600, -500, 3120, 2100, '#3A302C');
+  for (let r = 0; r < 12; r++) for (let c = 0; c < 12; c++) { const x = -600 + c * 280 + (r % 2) * 140, y = -460 + r * 120; f += `<rect x="${x}" y="${y}" width="272" height="112" rx="8" fill="${['#433733', '#3C312D', '#4A3D38'][(r * 5 + c * 2) % 3]}" stroke="#241C1A" stroke-width="5"/>`; }
+  [200, 1000, 1800].forEach((x) => { f += `<rect x="${x - 60}" y="-500" width="120" height="1300" fill="#57483F" ${stk(6)}/><rect x="${x - 80}" y="760" width="160" height="40" fill="#4A3D35" ${stk(5)}/><rect x="${x - 30}" y="-500" width="20" height="1260" fill="#6A5A4E" opacity="0.6"/>`; });
+  f += rect(-600, 800, 3120, 800, '#2A2220') + `<line x1="-600" y1="800" x2="2520" y2="800" ${stk(6)}/>`;
+  for (let i = 0; i < 8; i++) f += `<line x1="${-600 + i * 420}" y1="800" x2="${-1000 + i * 520}" y2="1500" stroke="#1E1816" stroke-width="5"/>`;
+  [600, 1400].forEach((x, i) => { f += brilho(x, 300, 520, 0.8, 'pnLuzQ') + `<rect x="${x - 10}" y="340" width="20" height="60" fill="#3A2A22" ${stk(4)}/>` + chamaTocha(x, 340, t + i, 0.9); });
+  if (o.cadeira != null) f += throne(o.cadeira, 800, 1.05, '#6A4A2A');
+  return f;
+}
+// a n-ésima vez (1, 2...) que a palavra w aparece na frase i (pw só acha a primeira)
+function pwn(i, w, n = 2, d = 0) {
+  const s = SEGS[i], ws = s[2].replace(/\|/g, ' ').split(/\s+/).filter(Boolean), ts = s[4];
+  const nn = (x) => x.replace(/[^\p{L}]/gu, '').toLowerCase(), alvo = nn(w);
+  let c = 0;
+  if (ts) for (let k = 0; k < ws.length && k < ts.length; k++) if (nn(ws[k]) === alvo && ++c === n) return ts[k] + d - 0.04;
+  return pw(i, w, d);
+}
+// fim de tarde no campo (o mesmo de "Tu és o Cristo"): céu em degradê, sol baixo à direita, montes; o chão com capim.
+// Devolve { fundo, chao }. o.solX, o.solY, o.y (horizonte), o.frio (0 a 1: nuvem cobre o sol e a luz esfria)
+function campoTarde(t, o = {}) {
+  const Y = o.y ?? 640, SX = o.solX ?? 1640, SY = o.solY ?? 560, fr = clamp(o.frio || 0), id = 'pnTd' + (UID++);
+  let fundo = `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${mix('#5C6CA8', '#3A4466', fr)}"/><stop offset="0.38" stop-color="${mix('#C98C8C', '#7A6A7A', fr)}"/><stop offset="0.7" stop-color="${mix('#F4B477', '#A88A7A', fr)}"/><stop offset="1" stop-color="${mix('#FFE0A2', '#C8B09A', fr)}"/></linearGradient><rect x="-600" y="-500" width="3120" height="1600" fill="url(#${id})"/>`;
+  fundo += `<circle cx="${SX}" cy="${SY}" r="520" fill="url(#jzGlowW)" opacity="${r3(0.55 * (1 - fr))}"/><circle cx="${SX}" cy="${SY}" r="80" fill="#FFF4D2" opacity="${r3(1 - 0.7 * fr)}"/>`;
+  fundo += `<path d="M -600 300 Q 300 250 900 290 Q 1500 320 2400 270" fill="none" stroke="#F8D8B8" stroke-width="22" stroke-linecap="round" opacity="0.4"/>`;
+  if (fr > 0.01) fundo += OP(0.5 * fr, cloud(SX - 140 + 60 * Math.sin(t * 0.2), SY - 60, 1.6) + cloud(SX + 160, SY + 10, 1.2));
+  fundo += montanhas(t, { y: Y, hora: 'tarde', alto: 0.7, seed: 64 });
+  const id2 = 'pnCt' + (UID++);
+  let chao = `<linearGradient id="${id2}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${mix('#D8A868', '#8A7A6A', fr)}"/><stop offset="1" stop-color="${mix('#8A6A42', '#4A4038', fr)}"/></linearGradient><path d="M -700 ${Y + 10} C 200 ${Y - 20} 1200 ${Y + 30} 2620 ${Y} L 2620 1600 L -700 1600 Z" fill="url(#${id2})" ${stk(5)}/>`;
+  const R = rng(33); for (let i = 0; i < 30; i++) { const x = -600 + R() * 3000, yy = Y + 40 + R() * 600; chao += `<path d="M ${f1(x)} ${f1(yy)} q 3 -18 -2 -30 M ${f1(x + 9)} ${f1(yy)} q 2 -20 8 -32" stroke="#7E7A3A" stroke-width="4.5" fill="none" stroke-linecap="round"/>`; }
+  return { fundo, chao };
+}
+const sombraLonga = (x, y, s, L = 420) => `<path d="M ${f1(x + 60 * s)} ${f1(y)} C ${f1(x - L * 0.3 * s)} ${f1(y - 10 * s)} ${f1(x - L * s)} ${f1(y - 8 * s)} ${f1(x - L * 1.05 * s)} ${f1(y + 8 * s)} C ${f1(x - L * s)} ${f1(y + 26 * s)} ${f1(x - L * 0.3 * s)} ${f1(y + 26 * s)} ${f1(x + 60 * s)} ${f1(y + 14 * s)} Z" fill="#4A2A1A" opacity="0.32"/>`;
+// o rochedo (Mateus 16:18, "sobre esta pedra"): pé em (x, y), s = 1 com ~880 de largura; luz: 0 a 1 (o lado do sol dourado)
+function rochedo(x, y, s, luz = 1) {
+  let g = `<path d="M -440 0 C -450 -110 -400 -250 -320 -320 C -250 -410 -130 -470 -20 -462 C 110 -470 240 -410 320 -310 C 400 -220 440 -110 450 0 Z" fill="#8A6E54" ${stk(7)}/>`;
+  g += `<path d="M 40 -460 C 160 -440 270 -380 330 -300 C 400 -210 436 -110 446 -4 L 200 -4 C 230 -140 190 -330 40 -460 Z" fill="${mix('#8A6E54', '#F2C58A', luz * 0.7)}"/>`;
+  g += `<path d="M -330 -300 C -250 -260 -200 -200 -180 -120 M -60 -440 C -40 -380 -70 -300 -40 -240 M 140 -360 C 170 -300 160 -240 190 -180 M -250 -90 C -200 -70 -160 -76 -120 -60" fill="none" stroke="#5A4634" stroke-width="7" stroke-linecap="round"/>`;
+  g += `<path d="M -440 0 C -380 -14 -300 -10 -220 0 Z" fill="#6E5440"/>` + `<path d="M -300 -330 C -220 -400 -120 -440 -40 -440" fill="none" stroke="#C9A884" stroke-width="9" stroke-linecap="round" opacity="0.6"/>`;
+  return G(x, y, s, g);
+}
+
+// ====================================================================== 13. peças dos blocos 6 a 10
+// rosto de Pedro de frente, aflito (o mesmo do gancho)
+const caraPedro = (t, o = {}) => ({ look: [-0.3, 0.6], blink: piscar(t, 1.3), lid: 0.3, brow: [[-0.45, 0.25], [-0.45, 0.25]], curve: -0.35, mw: 20, ...o });
+// A frente da casa do sumo sacerdote à noite (João 18:15-16): muro alto de pedra com a porta em arco no meio (o.px), duas
+// tochas na parede, o pátio aceso lá dentro. Devolve { fundo, frente }: o fundo (céu, muro, o vão da porta com a luz do
+// pátio) vai antes das pessoas que entram; a frente (o arco e a folha da porta) depois delas. o.abre: 0 (fechada) a 1;
+// o.y: o chão (padrão 860); o.luz (0 a 1: a luz do pátio pelo vão).
+function fachada(t, o = {}) {
+  const px = o.px ?? 960, Y = o.y ?? 860, tp = 150, ab = clamp(o.abre ?? 0), luz = o.luz ?? 1, PW = 200, PT = 330;
+  let fundo = noiteCruz(t, { cx: o.cruzX ?? 1650, cy: 120, cs: 0.36, lado: -1 });
+  fundo = `<g transform="translate(0 -60)">${fundo}</g>`;
+  let fr = muro(-700, tp, 2620, Y + 4, { base: '#3A3238', line: '#1C171C' }, 23, 70);
+  fr += `<rect x="-700" y="${tp - 22}" width="3320" height="24" fill="#4A4248" ${stk(5, '#141016')}/>`;
+  const vao = `M ${px - PW / 2} ${Y} L ${px - PW / 2} ${PT + 70} Q ${px} ${PT - 20} ${px + PW / 2} ${PT + 70} L ${px + PW / 2} ${Y} Z`;
+  fr += `<path d="${vao}" fill="#2A1A12"/>` + OP(luz * (0.35 + 0.65 * ab), `<path d="${vao}" fill="#C8783A"/>` + brilho(px, Y - 120, 260, 0.8, 'pnFogo'));
+  fr += brilho(px, Y - 60, 700, 0.35 * luz * ab, 'pnLuzQ');
+  [px - 330, px + 330].forEach((x, i) => { fr += brilho(x, 400, 420, 0.75, 'pnLuzQ') + `<rect x="${x - 14}" y="440" width="28" height="60" rx="6" fill="#2A2020" ${stk(4)}/>` + chamaTocha(x, 440, t + i * 1.7, 1.1); });
+  const id = 'pnCalc' + (UID++);
+  fr += `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A3034"/><stop offset="1" stop-color="#1A1416"/></linearGradient><rect x="-700" y="${Y}" width="3320" height="900" fill="url(#${id})"/><path d="M -700 ${Y} L 2620 ${Y}" ${stk(5, '#141016')}/>`;
+  fr += `<path d="M ${px - PW / 2 - 40} ${Y + 4} L ${px - 300} ${Y + 700} L ${px + 300} ${Y + 700} L ${px + PW / 2 + 40} ${Y + 4} Z" fill="#C8783A" opacity="${r3(0.14 * luz * ab)}"/>`;
+  // o arco de pedra e a folha da porta (de madeira, abre para dentro: encolhe na largura)
+  let fe = `<path d="M ${px - PW / 2 - 36} ${Y} L ${px - PW / 2 - 36} ${PT + 64} Q ${px} ${PT - 64} ${px + PW / 2 + 36} ${PT + 64} L ${px + PW / 2 + 36} ${Y} L ${px + PW / 2} ${Y} L ${px + PW / 2} ${PT + 70} Q ${px} ${PT - 20} ${px - PW / 2} ${PT + 70} L ${px - PW / 2} ${Y} Z" fill="#5A4E50" ${stk(6, '#141016')}/>`;
+  const fw = PW * (1 - 0.85 * ab);
+  if (fw > 2) {
+    const x0 = px - PW / 2;
+    fe += `<path d="M ${x0} ${Y} L ${x0} ${PT + 70} Q ${f1(x0 + fw * 0.5)} ${f1(PT + 10 - 30 * (fw / PW))} ${f1(x0 + fw)} ${f1(PT + 70 - 50 * (fw / PW))} L ${f1(x0 + fw)} ${Y} Z" fill="${mix('#6A4A2E', '#3A2A1E', ab)}" ${stk(6)}/>`;
+    for (let k = 1; k < 4; k++) fe += `<line x1="${f1(x0 + (fw * k) / 4)}" y1="${PT + 70}" x2="${f1(x0 + (fw * k) / 4)}" y2="${Y - 6}" stroke="#3A2618" stroke-width="5"/>`;
+    fe += `<circle cx="${f1(x0 + fw * 0.82)}" cy="${Y - 230}" r="9" fill="#C9A45A" ${stk(3)}/>`;
+  }
+  return { fundo: fundo + fr, frente: fe };
+}
+// Corta da cena para uma memória (em sépia) e volta, com chicote de câmera e clarão (o mesmo do gancho).
+// normal: () => { svg, html } (a cena de agora, já pronta); mem: (t) => svg da memória (coordenadas do quadro).
+function comMem(t, m0, m1, normal, mem, WH = 0.13) {
+  if (t >= m0 && t < m1) {
+    const M = memoria(mem(t), t, m0, { semClarao: true });
+    const ent = 1 - prog(t, m0, m0 + WH), sai = prog(t, m1 - WH, m1);
+    const desl = (ent > 0 ? 700 * ent * ent : 0) - (sai > 0 ? 700 * sai * sai : 0), fl = Math.max(ent, sai);
+    return { svg: PN_DEFS + `<g ${Math.abs(desl) > 5 ? 'filter="url(#pnWhip)"' : ''} transform="translate(${f1(desl)} 0)">${M.svg}</g>` + clarao(0.8 * fl), html: '' };
+  }
+  const pre = prog(t, m0 - WH, m0), pos_ = 1 - prog(t, m1, m1 + WH);
+  const desl = (t < m0 ? -700 * pre * pre : 0) + (t >= m1 ? 700 * pos_ * pos_ : 0), fl = t < m0 ? pre : (t >= m1 ? pos_ : 0);
+  const r = normal();
+  if (Math.abs(desl) < 1 && fl < 0.01) return r;
+  return { svg: `<g ${Math.abs(desl) > 5 ? 'filter="url(#pnWhip)"' : ''} transform="translate(${f1(desl)} 0)">${r.svg}</g>` + clarao(0.7 * fl), html: r.html || '' };
+}
+// a lança do soldado (prop do braço, em pé): ponta para cima
+const lanca = (x, y) => `<line x1="${f1(x)}" y1="${f1(y + 200)}" x2="${f1(x)}" y2="${f1(y - 420)}" stroke="${OL}" stroke-width="24" stroke-linecap="round"/><line x1="${f1(x)}" y1="${f1(y + 200)}" x2="${f1(x)}" y2="${f1(y - 420)}" stroke="#6A4A2E" stroke-width="12" stroke-linecap="round"/><path d="M ${f1(x)} ${f1(y - 520)} L ${f1(x + 26)} ${f1(y - 430)} L ${f1(x)} ${f1(y - 410)} L ${f1(x - 26)} ${f1(y - 430)} Z" fill="#C9CCD2" ${stk(5)}/>`;
+// o soldado (Mateus 26:58: "os guardas"): capacete de bronze e manto vermelho
+const SOLDADO = { skin: '#B98256', hair: '#2A1D16', hairType: 'cloth', cloth: '#9A7A3A', band: '#C9A45A', beard: true, beardLen: 8, robe: '#7A2E26', cloak: '#5A2420', sash: '#3A2A1E', shoe: '#2A1E16' };
+// o outro discípulo (João 18:15), sem nome no vídeo: jovem, sem barba, manto azul-acinzentado
+const OUTRO = { skin: '#D7A577', hair: '#3A2A22', hairType: 'short', robe: '#5A6A8A', sash: '#C9B48E', shoe: '#4A3222' };
+// O pátio por dentro (João 18:18): o muro com a janela acesa da casa (o.jan: x; o salão do interrogatório) e a fogueira
+// no meio (o.fx, o.fy, o.fs). Devolve { fundo, chao, fogo } (o fogo vai depois de quem está atrás dele).
+function patioDentro(t, o = {}) {
+  const fx = o.fx ?? 960, fy = o.fy ?? 820, fs = o.fs ?? 0.9, jan = o.jan, Y = o.y ?? 740, tp = o.topo ?? 450;
+  const fundo = noiteCruz(t, { cx: o.cruzX ?? 1500, cy: o.cruzY ?? 360, cs: o.cs ?? 0.55, lado: -1 });
+  let chao = muroPatio(t, { y: Y, topo: tp, fx, porta: o.porta ?? null, luz: 1 });
+  if (jan != null) {
+    const jl = o.janLuz ?? 1;
+    chao += `<rect x="${jan - 110}" y="${tp + 80}" width="220" height="170" rx="12" fill="#1A1210" ${stk(6, '#141016')}/>` + OP(jl, `<rect x="${jan - 100}" y="${tp + 90}" width="200" height="150" rx="8" fill="#E8A050"/>` + brilho(jan, tp + 165, 340, 0.6, 'pnFogo'));
+    chao += `<line x1="${jan}" y1="${tp + 90}" x2="${jan}" y2="${tp + 240}" ${stk(6, '#141016')}/><line x1="${jan - 100}" y1="${tp + 165}" x2="${jan + 100}" y2="${tp + 165}" ${stk(6, '#141016')}/>`;
+    if (o.janFig) chao += OP(jl, `<g filter="url(#pnSil)">${o.janFig}</g>`);
+  }
+  chao += luzFogo(fx, fy - 40, 900 * fs, t, 0.95);
+  return { fundo, chao, fogo: fogoPatio(fx, fy, fs, t, { forca: o.forca ?? 1 }) };
+}

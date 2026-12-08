@@ -1,23 +1,27 @@
 #!/usr/bin/env python3
-# Som da prévia do gancho de "Por que Pedro negou Jesus?" (molde: pilatos-lavou-as-maos/som.py): música, efeitos e mixagem
+# Som do vídeo longo de "Por que Pedro negou Jesus?" (molde: pilatos-lavou-as-maos/som.py): música, efeitos e mixagem
 # em cima do vídeo já renderizado (o vídeo não é recodificado).
+#   node episodios/pedro-negou-jesus/montar.cjs && bash build.sh pedro-negou-jesus
+#   mv out/pedro-negou-jesus.mp4 out/pedro-negou-jesus-sem-trilha.mp4
 #   node episodios/pedro-negou-jesus/tempos_som.cjs     (efeitos das cenas -> som.json)
-#   bash build.sh pedro-negou-jesus && mv out/pedro-negou-jesus.mp4 out/pedro-negou-jesus-sem-trilha.mp4
 #   python3 episodios/pedro-negou-jesus/som.py          (out/pedro-negou-jesus-sem-trilha.mp4 -> out/pedro-negou-jesus.mp4)
 #   --so-fundo   grava também o fundo (música + efeitos, sem a voz), para medir
 #
 # O desenho da trilha:
-#   0 s até "Pedro"  a música entra baixa no 1º quadro e cresce frase a frase (um trecho por frase, cada um mais alto),
-#                    sempre abaixo da voz; um riser fecha em "Pedro"
-#   "Pedro"          impacto (grave, corpo e um brilho sintetizado) e a música sai logo depois
-#   frase 8          quase silêncio: só o fogo (o detalhe do parente de Malco)
-#   frases 9 a 11    o pizzicato de suspense volta baixo, um pouco mais alto nos sete selos, até a batida grave do fim
-# - Voz: a trilha de áudio do próprio vídeo. Sempre na frente: a música abaixa enquanto a voz fala.
-# - Música: nenhuma chamada à ElevenLabs. Só trechos de peças já geradas para outros episódios (jezabel-historia/ato1,
-#   jesus-dormiu-na-tempestade/gancho).
+#   gancho (0 s ao fim(11))  a música entra baixa no 1º quadro e cresce frase a frase até "Pedro" (riser e impacto); o
+#                    fogo sozinho no detalhe do parente de Malco; o pizzicato de suspense nos sete momentos, até a batida
+#   os 7 momentos    um golpe de orquestra no cartão de cada um (menos o 1º, colado na batida do gancho) e um trecho de
+#                    música por clima, mais baixo que no gancho; silêncio onde a fala precisa de peso ("Não sou.", "Todos
+#                    fugiram.", "Pedro negou Jesus"); o galo canta mudo (nenhum som de galo, nem música no canto)
+#   pausa do app     harpa calma; a tensão volta em "faltam quatro momentos"
+#   fecho            o pizzicato do gancho na volta à pergunta; a virada quente em "E a Pedro."; a praia; o acorde maior
+#                    do fim e a harpa da tela final
+# - Voz: a trilha de áudio do próprio vídeo. Sempre na frente: a música abaixa enquanto a voz fala (DUCK) e sobe nas pausas.
+# - Música: nenhuma chamada à ElevenLabs. Só trechos de peças já geradas para outros episódios (jezabel-historia,
+#   jesus-dormiu-na-tempestade, me-afastei-de-deus, jezabel-detalhe).
 # - Efeitos: a lista SOM do scenes.js, da biblioteca assets/sons/; os que ela não tem (ondas, passo na água, o corte da
-#   espada, o impacto do nome, o fogo que se aviva, o tique, o canto do galo) são feitos aqui, a partir dela ou por síntese. O galo:
-#   a biblioteca não tem; é feito aqui por síntese (galo_canto).
+#   espada, o impacto do nome, o fogo que se aviva, o tique) são feitos aqui, a partir dela ou por síntese.
+#   Sem grilos e sem canto de galo (o dono rejeitou os dois).
 # - Mixagem: volume final em -14 LUFS, pico em -1,2 dBFS. Só numpy e ffmpeg.
 import json, os, subprocess, sys
 import numpy as np
@@ -184,9 +188,13 @@ falando = fala > 0.5
 JF = np.repeat(falando, SR // CR)[:N]; JF = np.concatenate([JF, np.zeros(N - len(JF), bool)])
 Lv = lufs(voz[JF])[0]
 
-def abaixar(x, medio=4.0, grave=0.8, agudo=1.5, peito=3.0):
+def abaixar(x, medio=4.0, grave=0.8, agudo=1.5, peito=3.0, i0=0):
+    """i0: onde x começa no vídeo (para abaixar só um trecho, sem processar o vídeo inteiro)."""
     lo_, hi_ = passa(x, hi=150), passa(x, lo=5000); pe = passa(x, hi=400) - lo_; me = x - lo_ - pe - hi_
-    return lo_ * db2(-grave * LENTA)[:, None] + pe * db2(-peito * LENTA)[:, None] + me * db2(-medio * LENTA)[:, None] + hi_ * db2(-agudo * LENTA)[:, None]
+    E = LENTA[i0:i0 + len(x)]
+    return lo_ * db2(-grave * E)[:, None] + pe * db2(-peito * E)[:, None] + me * db2(-medio * E)[:, None] + hi_ * db2(-agudo * E)[:, None]
+# a música abaixa mais que no gancho enquanto a voz fala, e sobe nas pausas e viradas
+DUCK = dict(medio=5.5, grave=1.0, agudo=2.0, peito=4.0)
 def celular(x, quanto=1.0):
     lo_ = passa(x, hi=170); pk = np.abs(lo_).max() * 0.3 + 1e-9
     h = passa(np.tanh(lo_ / pk) * pk, lo=230, hi=1500, ordem=2)
@@ -214,6 +222,81 @@ MUSICA_ += [
     (TS - 0.4, at(11) + 0.2, JD + 'gancho', 7.9 + TS - 0.4 - (at(9) - 0.2), 0.25, 0.4, -14.5),
     (at(11) - 0.1, TF + 0.1, JD + 'gancho', 7.9 + at(11) - 0.1 - (at(9) - 0.2), 0.4, 0.3, -16.5),
 ]
+# ---- o resto do vídeo (molde: pilatos-lavou-as-maos): um trecho por clima, mais baixo que no gancho; um golpe de orquestra
+# (o 'capitulo' das peças, que abre com o golpe) no cartão de cada momento, junto da marca (início do cartão + 0,3 s).
+# O momento 1 não leva golpe: a batida do fim do gancho cai 1 s antes. O galo canta mudo: nenhuma música marca o canto.
+MA = 'me-afastei-de-deus/sons/'
+DT = 'jezabel-detalhe/sons/'
+T_NAO93 = next(c[0] for c in cues if c[1] == 'tambor' and fim(92) < c[0] < fim(93) + 1)    # "Não conheço esse homem!" (3ª)
+T_VIDA36 = next(c[0] for c in cues if c[1] == 'sino_grave' and seg(36) < c[0] < fim(36) + 0.5)
+golpe_cap = lambda k, peca: (L[k] + 0.25, L[k] + 3.4, peca, 0.0, 0.01, 0.6, -13)
+MUSICA_ += [
+    # 1. a pedra: oud e ney pastorais (quem era Pedro); cordas frias (sofrer, a repreensão, "Satanás"); tambores rituais
+    #    que crescem até "negar e seguir"
+    (L[1] + 0.6, at(15) + 0.4, JZ + 'vinha', 0.6, 1.2, 0.8, -18),
+    (at(15) - 0.1, at(20) + 0.4, MA + 'irmao', 3.9, 0.8, 0.8, -18),
+    (at(20) - 0.2, L[2] - 0.2, JZ + 'carmelo', 0.5, 0.8, 1.2, -18),
+    # 2. o jantar: o golpe; violoncelo terno; a ameaça (a profecia do galo, "Satanás pediu"); um respiro de harpa em
+    #    "eu orei por você"; o pulso do caminho que cresce na insistência; o crescendo que fecha em "dar a vida"
+    golpe_cap(2, JD + 'tempestade'),
+    (L[2] + 3.2, at(28) + 0.3, MA + 'vergonha', 36.5, 0.8, 0.8, -19),
+    (at(28) - 0.1, at(31) - 0.3, JZ + 'carmelo', 38.6, 0.6, 0.8, -18),
+    (at(31) - 0.4, at(32) + 0.4, JD + 'bonanca', 5.6, 0.6, 0.8, -19),
+    (at(32) - 0.1, at(35) + 0.4, JZ + 'jeu', 14.2, 0.8, 1.0, -18),
+    (T_VIDA36 - 4.92, L[3] + 0.2, JD + 'repreensao', 4.08, 1.0, 0.4, -16),
+    # 3. o Getsêmani: o golpe; o lamento do duduk na oração; o violoncelo pesado da pergunta a Pedro; os tambores da
+    #    prisão, que param em "Guarde a espada!"; harpa na cura; a corrida da fuga, que some antes de "Todos fugiram."
+    golpe_cap(3, MA + 'vergonha'),
+    (L[3] + 3.2, at(40) + 0.3, JZ + 'carmelo', 62.9, 0.8, 0.8, -19),
+    (at(40) - 0.1, at(44) + 0.2, JD + 'grito', 16.1, 0.8, 0.8, -19),
+    (at(44) - 0.2, at(49) + 0.2, JZ + 'ato1', 47.8, 0.6, 0.6, -17),
+    (at(50) - 0.3, at(51) + 0.3, JZ + 'carmelo', 77.0, 0.6, 0.8, -19),
+    (at(51) - 0.1, fim(54) - 0.3, JZ + 'carmelo', 50.9, 0.6, 1.0, -18),
+    # a pausa do app: harpa calma; a tensão volta em "faltam quatro momentos"
+    (L[4] + 0.1, L[5] + 0.4, JD + 'pausa', 12.7 - (at(59) - L[4] - 0.1), 0.3, 0.6, -18),
+    # 4. a porta: o golpe; o pizzicato curioso de quem segue de longe; o acorde suspenso da pergunta da moça; silêncio em
+    #    "Não sou."; o violoncelo pesado em "foi pra uma moça"
+    golpe_cap(5, MA + 'longe'),
+    (L[5] + 3.2, at(66) + 0.3, JD + 'praia', 19.9, 0.8, 0.8, -19),
+    (at(66) - 0.1, at(67) - 0.15, JZ + 'ato1', 24.9, 0.6, 0.4, -18),
+    (fim(67) + 0.2, L[6] - 0.2, MA + 'irmao', 45.4, 0.8, 1.0, -19),
+    # 5. a fogueira: o golpe; o bordão frio da noite; o juízo grave lá dentro (o tapa); as cordas escuras do pátio; a
+    #    virada sinistra no juramento
+    golpe_cap(6, MA + 'conserto'),
+    (L[6] + 3.2, at(73) + 0.3, JD + 'tempestade', 4.8, 0.8, 0.8, -19),
+    (at(73) - 0.1, at(77) + 0.2, JZ + 'vinha', 90.9, 0.8, 0.8, -18),
+    (at(77) - 0.1, at(82) + 0.3, MA + 'irmao', 29.6, 0.8, 0.8, -18),
+    (at(82) - 0.1, L[7] + 0.2, JZ + 'carmelo', 81.1, 0.6, 0.6, -17),
+    # 6. o sotaque: o golpe; uma peça só que cresce o bloco inteiro (o cerco se fechando) e acaba numa batida no "Não" da
+    #    terceira negação
+    golpe_cap(7, JD + 'grito'),
+    (L[7] + 3.2, L[8] - 0.2, DT + 'musica_tensao', 40.08 - (T_NAO93 - L[7] - 3.2), 1.0, 1.2, -18),
+    # 7. o galo: o golpe; nada no canto (o galo é mudo); o espanto sagrado na 2ª vez; o violoncelo frágil no olhar e no
+    #    choro; o lamento da cruz; as cordas que ficam sem resolver em "E Pedro?"
+    golpe_cap(8, MA + 'salvacao'),
+    (L[8] + 3.0, at(96) + 0.3, JD + 'fim', 0.0, 0.8, 0.8, -19),
+    (at(96) - 0.1, fim(99) + 1.2, MA + 'salvacao', 16.0, 0.8, 1.5, -17),
+    (at(100) - 0.2, at(103) + 0.2, JZ + 'vinha', 71.4, 0.8, 0.8, -18),
+    (at(103) - 0.1, L[9] - 0.2, JZ + 'carmelo', 29.1, 0.8, 1.2, -19),
+    # o fecho: o pizzicato do gancho na volta à pergunta; o duduk lento da explicação (some antes de "Pedro negou Jesus");
+    # a virada quente que chega no pico em "E a Pedro."; o barco; a rede; o salto; a fogueira da praia; as três perguntas;
+    # o "quando for velho"; a promessa; o "siga-me"; Pentecostes; o acorde maior do fim e a harpa da tela final
+    (L[9] + 0.1, at(108) + 0.3, JD + 'gancho', 7.9, 0.4, 0.8, -18),
+    (at(108) - 0.1, at(114) - 0.2, MA + 'conserto', 13.2, 0.8, 1.0, -19),
+    (at(115) - 0.2, at(119) + 1.0, JZ + 'fecho', 15.0 - (seg(117) - at(115) + 0.2), 0.8, 1.0, -16),
+    (at(119) - 0.3, at(121) + 0.2, JD + 'praia', 14.7, 0.8, 0.8, -19),
+    (at(121) - 0.1, at(123) + 0.2, MA + 'procura2', 11.0, 0.6, 0.6, -18),
+    (at(123) - 0.1, at(124) + 0.3, MA + 'longe', 26.0, 0.4, 0.8, -17),
+    (at(124) - 0.1, at(128) + 0.2, JD + 'fim', 9.2, 0.8, 0.8, -18),
+    (at(128) - 0.1, at(136) + 0.2, JD + 'pergunta', 0.0, 0.6, 1.0, -17),
+    (at(136) - 0.1, at(138) + 0.2, JD + 'tempestade', 34.8, 0.8, 0.8, -19),
+    (at(138) - 0.1, at(140) + 0.2, MA + 'salvacao', 8.0, 0.8, 0.8, -18),
+    (at(140) - 0.1, at(144) + 0.2, JD + 'pergunta', 17.4, 0.6, 0.8, -18),
+    (at(144) - 0.1, at(150) - 0.1, JD + 'chamada', 0.5, 0.8, 1.0, -18),
+    (at(150) - 0.3, at(152) - 0.1, JD + 'fim', 21.4, 0.8, 1.0, -17),
+    (at(152) - 0.2, at(156) + 0.2, MA + 'salvacao', 28.0, 0.8, 1.2, -18),
+    (at(156) - 0.1, DUR, MA + 'festa', 49.1 - (AUDIO_END + 0.2 - at(156) + 0.1), 0.8, 1.5, -18),
+]
 
 def trecho(t0, t1, nome, off, ent, sai):
     x = lerc(nome); i0 = int(off * SR); n = int((t1 - t0) * SR)
@@ -225,14 +308,13 @@ for m_ in MUSICA_:
     (t0, t1, nome, off, ent, sai, alvo), curva = m_[:7], (m_[7] if len(m_) > 7 else None)
     t1 = min(t1, DUR); y = trecho(t0, t1, nome, off, ent, sai); i = int(t0 * SR); y = y[:N - i]
     if curva: y = y * db2(np.interp(t0 + np.arange(len(y)) / SR, [c[0] for c in curva], [c[1] for c in curva]))[:, None]
-    z = np.zeros((N, 2)); z[i:i + len(y)] = y
     j = np.zeros(N, bool); j[i:int(t1 * SR)] = True; jf = j & JF
     if isinstance(alvo, tuple): gl = dB(PV) + alvo[1] - dB(np.abs(y).max())
-    elif jf.sum() > SR * 1.5: gl = (Lv + alvo) - lufs(abaixar(z)[jf])[0]
+    elif jf.sum() > SR * 1.5: gl = (Lv + alvo) - lufs(abaixar(y, i0=i, **DUCK)[jf[i:i + len(y)]])[0]
     else: gl = (Lv + alvo) - lufs(y)[0]
     gl = float(np.clip(gl, -30, 12)); MUS[i:i + len(y)] += y * db2(gl); MUSICA.append((t0, t1, nome.split('/')[-1], gl))
 MUS = celular(eq(MUS, [(20, -4), (60, -1), (120, 0), (16000, 0)]), 1.0)
-BUS['musica'] = abaixar(MUS)
+BUS['musica'] = abaixar(MUS, **DUCK)
 
 # ------------------------------------------------------------------ efeitos feitos aqui (a biblioteca não tem)
 _AGUA = None
@@ -260,24 +342,6 @@ def fogo_sobe(t, vol):
     """A fogueira que se aviva: um sopro grave (o whoosh mais lento) e um estouro de brasas."""
     som('whoosh2', t - 0.1, pk=-30 + 24 * vol, taxa=0.7, lo=120, hi=4000)
     som('brasas', t, pk=-32 + 24 * vol, dur=1.2, sai=0.6)
-def galo_canto(t, vol):
-    """Canto de galo por síntese (a biblioteca não tem): quatro sílabas ("co-co-ri-cóóó") com glissando, série harmônica
-    áspera (aspereza a ~70 Hz), dois formantes, um pouco de sopro, e a sala (ele está longe, em cima do muro)."""
-    sil = [(0.00, 0.11, 560, 640), (0.15, 0.11, 600, 700), (0.30, 0.15, 700, 860), (0.49, 0.62, 820, 900)]
-    n = int(1.25 * SR); tt = np.arange(n) / SR; f = np.zeros(n); a = np.zeros(n)
-    for (t0, d, f0, f1_) in sil:
-        j = (tt >= t0) & (tt < t0 + d); u = (tt[j] - t0) / d
-        if d > 0.3: f[j] = f0 + (f1_ - f0) * np.sin(np.pi * np.minimum(1, u * 1.6) / 2) - 120 * np.clip((u - 0.65) / 0.35, 0, 1) ** 2
-        else: f[j] = f0 + (f1_ - f0) * u
-        a[j] = np.interp(u, [0, 0.12, 0.8, 1], [0, 1, 0.9, 0]) if d < 0.3 else np.interp(u, [0, 0.05, 0.75, 1], [0, 1, 0.85, 0])
-    f = np.where(f > 0, f, 600) * (1 + 0.012 * np.sin(2 * np.pi * 7 * tt))
-    fase = 2 * np.pi * np.cumsum(f) / SR
-    x = sum(np.sin(k * fase) / k ** 0.6 for k in range(1, 14))
-    x *= 1 + 0.35 * np.sin(2 * np.pi * 70 * tt)                       # aspereza
-    x = x * a + 0.12 * passa(rng.standard_normal(n), lo=1500, hi=6000) * a
-    x = passa(x, lo=450, hi=5200)
-    x = eq(np.stack([x, x], 1), [(300, -12), (900, 0), (1500, 4), (2300, 0), (3200, 3), (4500, -4), (8000, -14)])
-    som(None, t, pk=-30 + 24 * vol, x=x, rev=0.45, sai=0.1)
 def tique(t, vol):
     n = int(0.06 * SR); tt = np.arange(n) / SR; x = np.sin(2 * np.pi * 2400 * tt) * np.exp(-tt / 0.012)
     som(None, t, pk=-30 + 24 * vol, x=np.stack([x, x], 1), rev=0.2)
@@ -288,10 +352,9 @@ for c in cues:
     dur = c[3] if len(c) > 3 else None
     pk = -30 + 24 * vol
     try:
-        if nome == 'ondas': ondas(t, min(DUR, t + dur), vol)
+        if nome == 'ondas': ondas(t, min(DUR, t + (dur or 2.5)), vol)
         elif nome == 'passo_agua': passo_agua(t, vol)
         elif nome == 'tique': tique(t, vol)
-        elif nome == 'galo': galo_canto(t, vol)
         elif nome == 'fogo_sobe': fogo_sobe(t, vol)
         elif nome == 'corte':                                 # o golpe da espada: o corte rápido (a espada acelerada) e o ar
             som('espada', t, pk=pk, taxa=1.35, dur=0.35, sai=0.12, rev=0.2); som('chicote_a', t - 0.03, pk=pk - 8, taxa=1.2, dur=0.25, sai=0.1)

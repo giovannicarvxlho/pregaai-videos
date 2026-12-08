@@ -35,10 +35,10 @@ const BLOCO_1 = (() => {
     P: T_PEDRO(),
     detalhe: pw(8, 'detalhe'), reconh: pw(8, 'reconheceram'), parente: pw(8, 'parente'), homem8: pw(8, 'homem'), ferido: pw(8, 'ferido'),
     sete: pw(9, 'sete'), cada: pw(10, 'cada'), pista: pw(10, 'pista'), porque: pw(10, 'porquê'),
-    livro: pw(11, 'livro'), joao: pw(11, 'joão'), duas: pw(11, 'duas'), fogueiras: pw(11, 'fogueiras'),
+    nofim: pw(11, 'fim'), conta: pw(11, 'conta'), morrer: pw(11, 'morrer'),
   };
   T.galo2 = fim(3) - 0.45;                                               // o galo canta de novo no fim da frase
-  const C = [0, at(1), at(2), at(3), at(4), at(5), at(6), at(7), at(8), at(9), at(11), Math.max(LIMITES[1], DURATION)]; // cortes (na prévia a última vai até o fim do vídeo)
+  const C = [0, at(1), at(2), at(3), at(4), at(5), at(6), at(7), at(8), at(9), at(11), LIMITES[1]]; // cortes
 
   // ================================================================ o pátio: fundo (céu, lua, monte, cruz) e frente (muro)
   const patioFundo = (t, o = {}) => noiteCruz(t, { cx: o.cx ?? 1480, cy: o.cy ?? 400, cs: o.cs ?? 0.62, lado: o.lado ?? -1, brilho: o.brilho || 0 });
@@ -341,25 +341,26 @@ const BLOCO_1 = (() => {
     return O(V2(fundo, s, 960, lerp(520, 500, prog(t, C[9], C[10])), z, ...tremor(t, T_MARCA(7), 8, 0.3)) + selos, { vig: 1.4 });
   }
 
-  // ================================================================ 11. as duas fogueiras: o pátio à noite e a praia ao amanhecer (João 18:18; 21:9)
-  function scDuas(t) {
-    const aviva = pp(t, T.fogueiras - 0.05, 1.0), rev = prog(t, T.duas - 0.2, T.fogueiras + 0.4);
-    // à esquerda, o pátio à noite (luz azul da lua), com a cruz e o mesmo fogo
-    let A = noiteCruz(t, { cx: 330, cy: 450, cs: 0.5, lado: 1, brilho: 0.6 * rev }) + muroPatio(t, { y: 720, topo: 600, fx: 480, porta: null }) + luzFogo(480, 760, 800, t, 1);
-    A += fogoPatio(480, 780, 1.0, t, { forca: 1 + 0.6 * aviva }) + fagulhas(t, 330, 300, 300, 450, 12, 41);
-    A += `<rect x="-3000" y="-3000" width="8000" height="8000" fill="#3A5AA0" opacity="0.16" style="mix-blend-mode:multiply"/>`;
-    // à direita, a praia ao amanhecer: o mar, a areia, as brasas com peixe e o pão (luz dourada)
-    let B = ceu('aurora', t, { solX: 1650, solY: 470 }) + marGal(t, { y: 560, bravo: 0.08, hora: 'aurora', reflexo: 1650, seed: 71 }) + praia(t, { lado: 'baixo', y: 720, hora: 'aurora' });
-    B += luzFogo(1420, 760, 500, t, 0.7) + brasasPeixe(1420, 780, 1.3, t + 0.5) + OP(aviva, brilho(1420, 740, 320, 0.5 * aviva, 'pnFogo'));
-    B += `<g style="mix-blend-mode:screen">${brilho(1650, 470, 900, 0.3, 'jzGlow')}</g>` + ciscos(t, 1100, 300, 900, 500, 10, 44, '#FFF0C8');
-    const id = 'pnDv' + (UID++);
-    const mask = `<linearGradient id="${id}g" gradientUnits="userSpaceOnUse" x1="820" y1="0" x2="1100" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/></linearGradient><mask id="${id}" maskUnits="userSpaceOnUse" x="-3000" y="-3000" width="8000" height="8000"><rect x="-3000" y="-3000" width="8000" height="8000" fill="url(#${id}g)"/></mask>`;
-    const s = A + mask + `<g mask="url(#${id})">${B}</g>`;
-    // câmera: perto da fogueira do pátio; em "João" corre para a da praia; em "duas" abre e para entre as duas
-    const vai = E.inOut(prog(t, T.joao - 0.15, T.joao + 0.55)), abre = E.inOut(prog(t, T.duas - 0.25, T.fogueiras + 0.5));
-    const cx = lerp(lerp(500, 1420, vai), 960, abre), cy = lerp(660, 560, abre), z = lerp(lerp(1.55, 1.62, prog(t, C[10], T.joao)), 1.02, abre) + 0.015 * prog(t, T.fogueiras + 0.5, DURATION);
-    const fade = E.inOut(prog(t, T_FIM() + 0.2, DURATION - 0.05)), entra = 1 - prog(t, C[10], C[10] + 0.25);
-    return O(olhar(s, cx, cy, z) + escuro(Math.max(fade, entra)), { vig: 1.35 });
+  // ================================================================ 11. "E no fim, Jesus conta a Pedro como ele ia morrer." (João 21:18-19)
+  // A promessa do fim, sem mostrar a morte: a praia ao amanhecer, as brasas com peixe na areia e, ao longe, Jesus e Pedro
+  // andando pela beira d'água, de costas (João 21:20). Em "morrer" a luz esfria um pouco e a câmera para.
+  function scPromessa(t) {
+    const t0 = C[10], u = prog(t, t0, LIMITES[1]);
+    const fundo = ceu('aurora', t, { solX: 1500, solY: 470 }) + marGal(t, { y: 560, bravo: 0.06, hora: 'aurora', reflexo: 1500, seed: 71 });
+    let s = praia(t, { lado: 'baixo', y: 760, hora: 'aurora', seed: 85 });
+    // as pegadas na areia molhada, atrás dos dois
+    const anda = (t - t0) * 0.9, px = (k) => 1000 + 60 * k + 22 * anda;
+    for (let i = 0; i < 9; i++) { const x = 720 + i * 34 + 18 * anda * (i / 9), y = 792 + (i % 2) * 8; s += `<ellipse cx="${f1(x)}" cy="${f1(y)}" rx="9" ry="4" fill="#A88A6A" opacity="${r3(0.5 - i * 0.03)}"/>`; }
+    const J = costas({ x: px(3), y: 790, s: 0.3, c: JESUS, t, noShadow: true, walk: anda * 6 });
+    const P = costas({ x: px(0), y: 800, s: 0.31, c: PEDRO, t, noShadow: true, walk: anda * 6 + 1.3 });
+    s += `<ellipse cx="${f1(px(3))}" cy="792" rx="40" ry="6" fill="#7A5A4A" opacity="0.3"/><ellipse cx="${f1(px(0))}" cy="802" rx="40" ry="6" fill="#7A5A4A" opacity="0.3"/>` + J.tudo + P.tudo;
+    // as brasas com o peixe e o pão, perto da câmera (João 21:9)
+    s += luzFogo(380, 800, 480, t, 0.75) + brasasPeixe(380, 830, 1.2, t) + ciscos(t, 150, 450, 500, 350, 10, 44, '#FFC46A');
+    s += `<g style="mix-blend-mode:screen">${brilho(1500, 470, 900, 0.3, 'jzGlow')}</g>` + ciscos(t, 900, 300, 1100, 500, 12, 45, '#FFF0C8');
+    const frio = E.inOut(prog(t, T.morrer - 0.2, T.morrer + 0.6));
+    const z = lerp(1.02, 1.12, E.inOut(prog(t, t0, T.morrer + 0.3))) + empurra(t, T.morrer, 0.025, 1.2);
+    const entra = 1 - prog(t, t0, t0 + 0.25);
+    return O(V2(fundo, s, lerp(860, 980, E.inOut(prog(t, t0, T.morrer + 0.3))), lerp(600, 610, u), z, 0, 0, 0.35) + tinta('#3A4A7A', 0.28 * frio) + escuro(entra), { vig: 1.35 + 0.2 * frio });
   }
 
   // ================================================================ linha do tempo
@@ -374,7 +375,7 @@ const BLOCO_1 = (() => {
     { a: C[7], b: C[8], f: scNome, ref: null, cut: true },
     { a: C[8], b: C[9], f: scParente, ref: [[seg(8), 'João 18:26']], cut: true },
     { a: C[9], b: C[10], f: scSete, ref: null, cut: true },
-    { a: C[10], b: C[11], f: scDuas, ref: [[seg(11), 'João 18:18; 21:9']], cut: true },
+    { a: C[10], b: C[11], f: scPromessa, ref: [[seg(11), 'João 21:18-19']], cut: true },
   ];
   // efeitos no instante da animação: [t, nome, volume] e camas de ambiente [t, nome, volume, duração]
   const m0 = T.homem8 - 0.1, m1 = T.ferido + 0.22;
@@ -404,9 +405,8 @@ const BLOCO_1 = (() => {
     // 9-10. os sete selos
     [C[9] - 0.15, 'whoosh2', 0.3], [C[9], 'fogo', 0.3, C[10] - C[9]], ...[1, 2, 3, 4, 5, 6, 7].map((n) => [T_MARCA(n), 'marca', 0.44 + 0.04 * n]), [T_MARCA(7) + 0.02, 'tambor', 0.55],
     ...[1, 2, 3, 4, 5, 6, 7].map((n) => [T.cada + (n - 1) * 0.2, 'tique', 0.3]),
-    // 11. as duas fogueiras
-    [C[10], 'fogo', 0.36, T.joao - C[10] + 0.4], [T.joao - 0.15, 'whoosh2', 0.45], [T.joao + 0.1, 'brasas', 0.45, DURATION - T.joao], [T.joao + 0.1, 'ondas', 0.3, DURATION - T.joao],
-    [T.duas - 0.25, 'whoosh2', 0.35], [T.fogueiras, 'fogo_sobe', 0.5], [T_FIM(), 'fim', 1],
+    // 11. a praia ao amanhecer (a promessa)
+    [C[10] - 0.15, 'whoosh2', 0.36], [C[10], 'ondas', 0.32, C[11] - C[10]], [C[10], 'brasas', 0.3, C[11] - C[10]], [C[10] + 0.3, 'passaros', 0.25], [T.morrer, 'sino_grave', 0.32], [T_FIM(), 'fim', 0.8],
   ];
   return { cenas, som };
 })();
