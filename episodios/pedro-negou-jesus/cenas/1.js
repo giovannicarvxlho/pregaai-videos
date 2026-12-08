@@ -387,8 +387,8 @@ const BLOCO_1 = (() => {
     [C[2] - 0.15, 'whoosh2', 0.36], [C[2], 'tocha', 0.4, C[3] - C[2]], [T.saca + 0.05, 'espada', 0.62],
     [T.golpe - 0.12, 'whoosh2', 0.55], [T.golpe + 0.05, 'corte', 0.7], [T.golpe + 0.12, 'agarra', 0.45],
     // 3. o galo, a criada e a negação
-    [C[3] - 0.15, 'whoosh2', 0.32], [C[3], 'fogo', 0.36, C[5] - C[3]], [T.galo + 0.05, 'galo', 0.76], [T.disse - 0.3, 'whoosh2', 0.42], [T.nao - 0.25, 'passos_terra', 0.4], [T.nao - 0.1, 'pano', 0.4], [T.nao, 'baque', 0.4],
-    [T.galo2 + 0.05, 'galo', 0.52],
+    [C[3] - 0.15, 'whoosh2', 0.32], [C[3], 'fogo', 0.36, C[5] - C[3]], [T.disse - 0.3, 'whoosh2', 0.42], [T.nao - 0.25, 'passos_terra', 0.4], [T.nao - 0.1, 'pano', 0.4], [T.nao, 'baque', 0.4],
+   
     // 4. a silhueta
     [C[4], 'coracao', 0.5], [C[4] + 1.0, 'coracao', 0.42],
     // 5. o mar: vento, ondas, os passos na água
