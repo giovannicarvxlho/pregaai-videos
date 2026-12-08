@@ -289,6 +289,30 @@ const BLOCO_1 = (() => {
     return O(V(s, 960, lerp(500, 470, prog(t, t0, T.fim)), z), { vig: 1.4 });
   }
 
+
+  // Texto do gancho no 1º quadro, no padrão do longo de Pilatos (Giovanni, 2026-12-08: "quero que mude o gancho dessa
+  // história do barco tempestade, para colocar o texto"): pergunta de "por que" sobre o contraste, branca em cima e a
+  // linha principal em dourado, inclinada, sobre um degradê escuro no alto; fica até o fim da 1ª frase e sobe ao sair.
+  // Soma à fala ("Jesus dormiu enquanto o barco afundava...") sem repeti-la.
+  const GANCHO_TXT = 'POR QUE JESUS DORMIU|NA TEMPESTADE?';
+  function ganchoTxt(t) {
+    const sai = prog(t, fim(0) + 0.05, fim(0) + 0.35), op = 1 - sai;
+    if (op <= 0) return '';
+    const [l1, l2] = GANCHO_TXT.split('|'), tT = wt(0, 'tempestade');
+    const k = lerp(1.09, 1, EZ.over(prog(t, 0, 0.32))) * (1 + 0.05 * Math.sin(PI * prog(t, tT - 0.05, tT + 0.3)));
+    const dy = -40 * E.in(sai), linha = (x, y, fs, fill, txt) =>
+      `<text x="${x}" y="${y + 12}" font-size="${fs}" fill="#000" opacity="0.55">${txt}</text>` +
+      `<text x="${x}" y="${y}" font-size="${fs}" fill="none" stroke="#0B0B0B" stroke-width="${f1(fs * 0.2)}" stroke-linejoin="round">${txt}</text>` +
+      `<text x="${x}" y="${y}" font-size="${fs}" fill="${fill}">${txt}</text>`;
+    return `<defs><linearGradient id="jdOuro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF07A"/><stop offset="0.55" stop-color="#FFC21A"/><stop offset="1" stop-color="#FF9F0A"/></linearGradient>` +
+      `<linearGradient id="jdTopo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0.62"/><stop offset="0.7" stop-color="#000" stop-opacity="0.3"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient></defs>` +
+      `<rect width="${W}" height="430" fill="url(#jdTopo)" opacity="${r3(op)}"/>` +
+      `<g opacity="${r3(op)}" transform="translate(960 ${f1(220 + dy)}) scale(${r3(k)}) translate(-960 -220)" font-family="Anton" text-anchor="middle" letter-spacing="2">` +
+      `<g transform="rotate(-2.5 960 220)">${linha(960, 136, 86, '#FFFFFF', l1)}${linha(960, 326, 160, 'url(#jdOuro)', l2)}</g></g>`;
+  }
+  // as cenas que estão na tela durante a 1ª frase ganham o texto por cima
+  const comGancho = (c) => (c.a < fim(0) + 0.35 ? { ...c, f: (t) => { const r = c.f(t); return { ...r, svg: r.svg + ganchoTxt(t) }; } } : c);
+
   // ================================================================ linha do tempo
   const cenas = [
     { a: LIMITES[0], b: T.onda, f: scAbre, ref: null, cut: true },
@@ -301,7 +325,7 @@ const BLOCO_1 = (() => {
     { a: T.q4, b: T.hoje, f: scCalma, ref: null, cut: true },
     { a: T.hoje, b: T.ordem, f: scHoje, ref: null, cut: true },
     { a: T.ordem, b: T.fim, f: scOrdem, ref: null, cut: true },
-  ];
+  ].map(comGancho);
   // efeitos no instante da animação: [t, nome, volume] e camas de ambiente [t, nome, volume, duração]
   const som = [
     [0, 'abertura', 0.6], [T.raio0, 'trovao', 0.8], [0, 'chuva', 0.5, T.gelo], [0, 'vento_a', 0.45, T.gelo],
