@@ -33,7 +33,7 @@ Se 2026 foi assim pra você, 2027 não precisa ser. Baixa o aplicativo Prega aí
 
 **Texto do 1º quadro (teste em curso):** "POR QUE ELE PAROU EM GÊNESIS 3?"
 
-Fala de 43 s; com `SPEED = 1.05` (e não 1,2, que deixaria o Reel abaixo de 50 s), o gancho falado termina em 6,9 s. Na animação v4, a parte 2 termina com 5,4 s sem fala (`partes/pausas.json`, lido pelo `tools/juntar.py`): é a caminhada do Gênesis ao Apocalipse, só com imagem e música. Com isso o cartão final volta a durar ~5,7 s depois da fala (na v3 ele ficava ~12 s na tela) e o Reel tem 50,8 s.
+Fala de 43 s; com `SPEED = 1.05` (e não 1,2, que deixaria o Reel abaixo de 50 s), o gancho falado termina em 6,9 s. A parte 2 termina com 3,3 s sem fala (`partes/pausas.json`, lido pelo `tools/juntar.py`): é a caminhada do Gênesis ao Apocalipse, só com imagem e música. Eram 5,4 s na v4; o Giovanni pediu a caminhada mais curta em 2026-12-08 ("só aquele tempo caminhando que pode ser mais curto"), e ela caiu de 5 s para 3 s, com um compasso (2 s) cortado da mesma música, sem nova geração. O cartão final dura ~5,7 s depois da fala e o Reel tem 48,8 s, 1,2 s abaixo da regra de 50 a 60 s (a decidir com ele: esticar o cartão final ou deixar assim).
 
 ## O que cada frase promete e onde está no app (conferido no código do `pregaai` em 2026-12-08)
 - "Contou pro aplicativo Prega aí que tinha quinze minutos por dia e queria ler a Bíblia inteira no ano... ganhou um plano só pra ele": onboarding em conversa (minutos por dia e o pedido da pessoa); a IA gera o plano (`docs/pregaai-funcionalidades-para-influencer.md`, seções 3 e 8). O app já mostra o pedido de terminar a Bíblia em um ano na demo do onboarding (`DemoScreen.tsx`: "365 dias", 1.189 capítulos dão pouco mais de 3 por dia).

@@ -11,12 +11,12 @@ const SEGS = [
   [21.56, 25.04, 'E ganhou um plano | só pra ele: uns três | capítulos por dia.', [[21.56, 22.4], [22.44, 23.92], [24.0, 25.04]], [21.56, 21.68, 21.92, 22.04, 22.44, 22.64, 22.92, 23.56, 23.76, 24.0, 24.64, 24.8]],
   [25.64, 29.68, 'Cada dia lido, | a ofensiva cresce e aparece | um peixe novo no aquário.', [[25.64, 26.4], [26.68, 28.32], [28.4, 29.68]], [25.64, 25.92, 26.12, 26.68, 26.8, 27.32, 27.88, 28.0, 28.4, 28.52, 28.88, 29.16, 29.32]],
   [30.20, 34.08, 'A meta é chegar | em dezembro tendo lido | do Gênesis ao Apocalipse.', [[30.2, 31.2], [31.24, 32.4], [32.44, 34.08]], [30.2, 30.32, 30.84, 30.96, 31.24, 31.4, 31.84, 32.19, 32.44, 32.56, 33.24, 33.36]],
-  [39.64, 44.52, 'Se 2026 foi assim pra você, | 2027 não precisa ser.', [[39.64, 41.88], [42.28, 44.52]], [39.64, 39.8, 39.96, 40.88, 41.32, 41.48, 42.28, 43.48, 43.72, 44.28]],
-  [45.08, 47.64, 'Baixa o aplicativo PregaAI | e monta o seu plano.', [[45.08, 46.44], [46.6, 47.64]], [45.08, 45.28, 45.36, 45.96, 46.6, 46.76, 47.08, 47.19, 47.32]],
+  [37.54, 42.42, 'Se 2026 foi assim pra você, | 2027 não precisa ser.', [[37.54, 39.78], [40.18, 42.42]], [37.54, 37.7, 37.86, 38.78, 39.22, 39.38, 40.18, 41.38, 41.62, 42.18]],
+  [42.98, 45.54, 'Baixa o aplicativo PregaAI | e monta o seu plano.', [[42.98, 44.34], [44.5, 45.54]], [42.98, 43.18, 43.26, 43.86, 44.5, 44.66, 44.98, 45.09, 45.22]],
 ];
-const AUDIO_END = 47.64;
-const DURATION = 53.34; // fala + 5,7 s de cartão final: o Reel fica com ~50,8 s, dentro da regra de 50 a 60 s
-// Entre as partes 2 e 3 há 5,4 s sem fala (partes/pausas.json): a caminhada do Gênesis ao Apocalipse, só imagem e música.
+const AUDIO_END = 45.54;
+const DURATION = 51.24; // fala + 5,7 s de cartão final: o Reel fica com ~48,8 s (a caminhada sem fala caiu de 5 s para 3 s a pedido do Giovanni, 2026-12-08)
+// Entre as partes 2 e 3 há 3,3 s sem fala (partes/pausas.json): a caminhada do Gênesis ao Apocalipse, só imagem e música.
 // 1,05 e não 1,2: com este texto, mais velocidade tiraria o Reel da faixa de 50 a 60 s; abaixo disso, o gancho
 // (fim de "três" em 7,28 s de fala) passaria dos 7 s.
 const SPEED = 1.05;
