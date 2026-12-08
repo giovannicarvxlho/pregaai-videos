@@ -3,8 +3,8 @@
 Instagram só: o Reel no feed e os 3 stories no destaque. Roteiro v3 (2026-12-08): só o plano de leitura; o gravador de culto vai num vídeo à parte. Data: a definir pelo Giovanni (ele falou em 2026-12-09).
 
 Arquivos (pasta `instagram/` do pacote):
-- `reel.mp4`: o vídeo inteiro, ~50 s, para o feed.
-- `story-1.mp4` a `story-3.mp4`: o mesmo vídeo cortado entre as partes (14 s, 19 s e 17 s).
+- `reel.mp4`: o vídeo inteiro, 51 s, para o feed.
+- `story-1.mp4` a `story-3.mp4`: o mesmo vídeo cortado entre as partes (14 s, 24 s e 13 s).
 - `destaque-capa.jpg`: capa do destaque (peixe branco no azul da marca).
 - `reel-capa.jpg`: quando a arte do GPT chegar (prompt em `curto-1-capa-arte.prompt.txt`). Sem ela, escolher no app o quadro do calendário de 2027.
 

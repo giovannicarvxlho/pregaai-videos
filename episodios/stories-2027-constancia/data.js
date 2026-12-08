@@ -11,13 +11,14 @@ const SEGS = [
   [21.56, 25.04, 'E ganhou um plano | só pra ele: uns três | capítulos por dia.', [[21.56, 22.4], [22.44, 23.92], [24.0, 25.04]], [21.56, 21.68, 21.92, 22.04, 22.44, 22.64, 22.92, 23.56, 23.76, 24.0, 24.64, 24.8]],
   [25.64, 29.68, 'Cada dia lido, | a ofensiva cresce e aparece | um peixe novo no aquário.', [[25.64, 26.4], [26.68, 28.32], [28.4, 29.68]], [25.64, 25.92, 26.12, 26.68, 26.8, 27.32, 27.88, 28.0, 28.4, 28.52, 28.88, 29.16, 29.32]],
   [30.20, 34.08, 'A meta é chegar | em dezembro tendo lido | do Gênesis ao Apocalipse.', [[30.2, 31.2], [31.24, 32.4], [32.44, 34.08]], [30.2, 30.32, 30.84, 30.96, 31.24, 31.4, 31.84, 32.19, 32.44, 32.56, 33.24, 33.36]],
-  [35.04, 39.92, 'Se 2026 foi assim pra você, | 2027 não precisa ser.', [[35.04, 37.28], [37.68, 39.92]], [35.04, 35.2, 35.36, 36.28, 36.72, 36.88, 37.68, 38.88, 39.12, 39.68]],
-  [40.48, 43.04, 'Baixa o aplicativo PregaAI | e monta o seu plano.', [[40.48, 41.84], [42.0, 43.04]], [40.48, 40.68, 40.76, 41.36, 42.0, 42.16, 42.48, 42.59, 42.72]],
+  [39.64, 44.52, 'Se 2026 foi assim pra você, | 2027 não precisa ser.', [[39.64, 41.88], [42.28, 44.52]], [39.64, 39.8, 39.96, 40.88, 41.32, 41.48, 42.28, 43.48, 43.72, 44.28]],
+  [45.08, 47.64, 'Baixa o aplicativo PregaAI | e monta o seu plano.', [[45.08, 46.44], [46.6, 47.64]], [45.08, 45.28, 45.36, 45.96, 46.6, 46.76, 47.08, 47.19, 47.32]],
 ];
-const AUDIO_END = 43.04;
-const DURATION = 52.70; // fala + cartão final: o Reel fica com ~50,2 s, dentro da regra de 50 a 60 s
-// 1,05 e não 1,2: com o texto da v3 (mais curto), mais velocidade tiraria o Reel da faixa de 50 a 60 s; abaixo disso,
-// o gancho (fim de "três" em 7,28 s de fala) passaria dos 7 s.
+const AUDIO_END = 47.64;
+const DURATION = 53.34; // fala + 5,7 s de cartão final: o Reel fica com ~50,8 s, dentro da regra de 50 a 60 s
+// Entre as partes 2 e 3 há 5,4 s sem fala (partes/pausas.json): a caminhada do Gênesis ao Apocalipse, só imagem e música.
+// 1,05 e não 1,2: com este texto, mais velocidade tiraria o Reel da faixa de 50 a 60 s; abaixo disso, o gancho
+// (fim de "três" em 7,28 s de fala) passaria dos 7 s.
 const SPEED = 1.05;
 // Texto do gancho no 1º quadro (teste desde 2026-12-05); o trecho entre * fica em azul.
 const GANCHO = 'POR QUE ELE PAROU EM *GÊNESIS 3*?';
