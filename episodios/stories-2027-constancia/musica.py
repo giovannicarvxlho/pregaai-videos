@@ -20,11 +20,10 @@ GLOBAL = ['warm modern cinematic score for an animated short about a young man a
 NEG = ['vocals', 'singing', 'lyrics', 'spoken words', 'choir', 'rap', 'EDM', 'trap beats', 'electric guitar solo', 'dark', 'horror', 'prominent piano']
 SECOES = [
     ('promessa', 0.0, at(2), ['new year night, a hopeful promise, then a playful question', 'bright acoustic guitar strum and soft celesta, then a curious pause', 'light'], ['sad', 'dark']),
-    ('esquecido', at(2), at(5), ['the promise fades, weeks go by', 'gentle melancholic acoustic guitar picking and soft cello', 'a little wistful, slightly humorous', 'quiet'], ['drums', 'epic']),
-    ('virada', at(5), at(6), ['turning the page to a new year', 'rising strings swell and a soft cymbal roll into a warm downbeat', 'anticipation'], ['sad']),
-    ('rotina', at(6), at(9), ['a new daily habit, morning light', 'warm acoustic guitar groove with light hand percussion and pizzicato', 'happy, steady, gently building'], ['sad', 'dark']),
-    ('culto', at(9), at(12), ['in church, then remembering the sermon on monday', 'warm strings join the guitar, uplifting', 'emotional and bright'], ['dark', 'drums loud']),
-    ('fim', at(12), FIM, ['an invitation to the viewer', 'full warm strings and guitar, heartfelt peak, then gentle resolve', 'hopeful', 'fades out at the end'], ['dark', 'epic drums']),
+    ('esquecido', at(2), at(3), ['the promise fades, lost in the pages', 'gentle melancholic acoustic guitar picking and soft cello', 'a little wistful, slightly humorous', 'quiet'], ['drums', 'epic']),
+    ('virada', at(3), at(4), ['turning the page to a new year', 'rising strings swell and a soft cymbal roll into a warm downbeat', 'anticipation'], ['sad']),
+    ('plano', at(4), at(8), ['a new daily habit, morning light, a road ahead', 'warm acoustic guitar groove with light hand percussion and pizzicato, strings join toward the goal', 'happy, steady, gently building'], ['sad', 'dark']),
+    ('fim', at(8), FIM, ['an invitation to the viewer', 'full warm strings and guitar, heartfelt peak, then gentle resolve', 'hopeful', 'fades out at the end'], ['dark', 'epic drums']),
 ]
 
 def plano():

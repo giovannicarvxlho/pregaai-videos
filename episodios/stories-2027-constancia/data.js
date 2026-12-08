@@ -1,27 +1,24 @@
 // Narração da ElevenLabs. Tempos de cada palavra devolvidos pela própria API (tools/tempos.py --novo);
 // confira os blocos "|" da legenda (até ~28 letras) e marque "!" ou "*" onde precisar.
 // Índice da primeira frase de cada parte do roteiro.
-const PARTS = [0, 6, 9, 12];
+const PARTS = [0, 4, 8];
 const SEGS = [
-  [0.00, 2.48, 'O Mateus prometeu ler | a Bíblia todo dia.', [[0.0, 1.15], [1.2, 2.48]], [0.0, 0.08, 0.56, 1.0, 1.2, 1.28, 1.92, 2.16]],
-  [2.96, 6.88, 'Então por que, em março, | o marcador ainda | tava em Gênesis três?', [[2.96, 4.48], [4.68, 5.44], [5.6, 6.88]], [2.96, 3.2, 3.44, 3.88, 4.12, 4.68, 4.8, 5.28, 5.6, 5.84, 5.96, 6.48]],
-  [7.44, 10.64, 'Ele abria numa página | qualquer e não sabia | por onde seguir.', [[7.44, 8.48], [8.6, 10.0], [10.04, 10.64]], [7.44, 7.6, 7.92, 8.16, 8.6, 9.12, 9.36, 9.6, 10.04, 10.16, 10.4]],
-  [11.24, 14.48, 'No domingo, o pastor | pregou uma mensagem | que mexeu com ele.', [[11.24, 12.48], [12.56, 13.44], [13.52, 14.48]], [11.24, 11.36, 12.05, 12.16, 12.56, 12.8, 13.16, 13.52, 13.68, 14.16, 14.36]],
-  [15.04, 17.76, 'Na segunda, ele não | lembrava nem do versículo.', [[15.04, 16.24], [16.32, 17.76]], [15.04, 15.2, 16.0, 16.16, 16.32, 16.85, 17.0, 17.12]],
-  [18.40, 21.20, 'Em 2027, ele mudou duas coisas.', [[18.4, 21.2]], [18.4, 18.52, 19.84, 19.96, 20.4, 20.72]],
-  [22.16, 28.00, 'A primeira: contou | pro PregaAI que tinha | quinze minutos de manhã, | e ganhou um plano só pra ele.', [[22.16, 23.6], [23.68, 24.88], [24.96, 26.08], [26.4, 28.0]], [22.16, 22.24, 22.8, 23.68, 23.84, 24.48, 24.6, 24.96, 25.28, 25.68, 25.76, 26.4, 26.56, 26.8, 26.92, 27.28, 27.52, 27.84]],
-  [28.56, 31.76, 'Cada dia que termina, aparece | um peixe novo no aquário.', [[28.56, 30.24], [30.32, 31.76]], [28.56, 28.88, 29.08, 29.2, 29.92, 30.32, 30.48, 30.88, 31.16, 31.28]],
-  [32.32, 35.68, 'No fim de janeiro, | a tela dizia: um mês com Deus.', [[32.32, 33.12], [33.32, 35.68]], [32.32, 32.43, 32.56, 32.68, 33.32, 33.44, 33.68, 34.56, 34.8, 35.12, 35.28]],
-  [36.64, 39.52, 'A segunda: no culto, | ele aperta gravar.', [[36.64, 38.32], [38.48, 39.52]], [36.64, 36.72, 37.68, 37.76, 38.48, 38.64, 39.12]],
-  [40.00, 44.40, 'O PregaAI devolve o texto base, | os pontos principais | e como aplicar.', [[40.0, 41.92], [42.24, 43.44], [43.52, 44.4]], [40.0, 40.16, 40.72, 41.16, 41.36, 41.72, 42.24, 42.4, 42.8, 43.52, 43.76, 44.0]],
-  [44.96, 46.56, 'Na segunda-feira, ele lembra.', [[44.96, 46.56]], [44.96, 45.12, 46.04, 46.24]],
-  [47.60, 52.56, 'Se 2026 foi assim pra você, | 2027 não precisa ser.', [[47.6, 49.84], [50.24, 52.56]], [47.6, 47.76, 47.92, 48.96, 49.28, 49.44, 50.24, 51.52, 51.76, 52.32]],
-  [53.12, 55.12, 'Baixa o PregaAI | e monta o seu plano.', [[53.12, 53.92], [54.08, 55.12]], [53.12, 53.4, 53.52, 54.08, 54.24, 54.53, 54.6, 54.8]],
+  [0.00, 3.60, 'O Mateus prometeu ler | a Bíblia inteira em 2026.', [[0.0, 1.07], [1.12, 3.6]], [0.0, 0.08, 0.48, 0.92, 1.12, 1.2, 1.68, 2.4, 2.52]],
+  [4.12, 7.28, 'Então por que, em março, | ele ainda tava em Gênesis três?', [[4.12, 5.52], [5.6, 7.28]], [4.12, 4.4, 4.72, 4.96, 5.16, 5.6, 5.76, 6.04, 6.24, 6.36, 6.88]],
+  [7.84, 10.80, 'Ele abria numa página | qualquer e não sabia | por onde seguir.', [[7.84, 8.8], [8.88, 10.08], [10.16, 10.8]], [7.84, 8.0, 8.32, 8.56, 8.88, 9.44, 9.57, 9.76, 10.16, 10.32, 10.48]],
+  [11.52, 14.08, 'Em 2027, ele vai | fazer diferente.', [[11.52, 13.2], [13.28, 14.08]], [11.52, 11.64, 12.96, 13.09, 13.28, 13.48]],
+  [15.04, 21.04, 'Ele contou pro | aplicativo PregaAI | que tinha quinze minutos | por dia e queria ler | a Bíblia inteira no ano.', [[15.04, 15.67], [15.68, 16.96], [17.04, 18.24], [18.32, 19.52], [19.56, 21.04]], [15.04, 15.2, 15.6, 15.68, 16.32, 17.04, 17.2, 17.6, 17.92, 18.32, 18.48, 18.96, 19.12, 19.44, 19.56, 19.68, 20.08, 20.64, 20.8]],
+  [21.56, 25.04, 'E ganhou um plano | só pra ele: uns três | capítulos por dia.', [[21.56, 22.4], [22.44, 23.92], [24.0, 25.04]], [21.56, 21.68, 21.92, 22.04, 22.44, 22.64, 22.92, 23.56, 23.76, 24.0, 24.64, 24.8]],
+  [25.64, 29.68, 'Cada dia lido, | a ofensiva cresce e aparece | um peixe novo no aquário.', [[25.64, 26.4], [26.68, 28.32], [28.4, 29.68]], [25.64, 25.92, 26.12, 26.68, 26.8, 27.32, 27.88, 28.0, 28.4, 28.52, 28.88, 29.16, 29.32]],
+  [30.20, 34.08, 'A meta é chegar | em dezembro tendo lido | do Gênesis ao Apocalipse.', [[30.2, 31.2], [31.24, 32.4], [32.44, 34.08]], [30.2, 30.32, 30.84, 30.96, 31.24, 31.4, 31.84, 32.19, 32.44, 32.56, 33.24, 33.36]],
+  [35.04, 39.92, 'Se 2026 foi assim pra você, | 2027 não precisa ser.', [[35.04, 37.28], [37.68, 39.92]], [35.04, 35.2, 35.36, 36.28, 36.72, 36.88, 37.68, 38.88, 39.12, 39.68]],
+  [40.48, 43.04, 'Baixa o aplicativo PregaAI | e monta o seu plano.', [[40.48, 41.84], [42.0, 43.04]], [40.48, 40.68, 40.76, 41.36, 42.0, 42.16, 42.48, 42.59, 42.72]],
 ];
-const AUDIO_END = 55.12;
-const DURATION = 62.20; // fala + cartão final (5,9 s no vídeo final); o Reel fica com ~51,8 s
-// Acelera o vídeo inteiro no fim do build (a voz mantém o tom).
-const SPEED = 1.2;
+const AUDIO_END = 43.04;
+const DURATION = 52.70; // fala + cartão final: o Reel fica com ~50,2 s, dentro da regra de 50 a 60 s
+// 1,05 e não 1,2: com o texto da v3 (mais curto), mais velocidade tiraria o Reel da faixa de 50 a 60 s; abaixo disso,
+// o gancho (fim de "três" em 7,28 s de fala) passaria dos 7 s.
+const SPEED = 1.05;
 // Texto do gancho no 1º quadro (teste desde 2026-12-05); o trecho entre * fica em azul.
 const GANCHO = 'POR QUE ELE PAROU EM *GÊNESIS 3*?';
 // Sem o banner do app durante o vídeo (regra de 30/11/2026).
