@@ -431,14 +431,14 @@ function scMeta(t) {
 // A caminhada: do GÊNESIS (a placa ao lado dele) até a bandeira lá longe (APOCALIPSE). Enquanto anda, as placas dos
 // livros ficam para trás e o dia vai virando fim de tarde. É a meta, não o resultado: ele não chega.
 const GY = 1240, T_ANDA = fim(7) + 0.05, V_ANDA = 600, T_FIM_J = at(8);
-const LIVROS = [['ÊXODO', 640], ['SALMOS', 1240], ['ISAÍAS', 1840], ['MATEUS', 2440], ['ROMANOS', 3040]];
+const LIVROS = [['SALMOS', 470], ['ISAÍAS', 930], ['MATEUS', 1390]];
 const placa = (x, nome, k = 1, cor = '#FFFFFF') => `<g transform="translate(${f1(x)} ${GY})"><rect x="-11" y="-330" width="22" height="336" rx="6" fill="#8A6440" ${stk(6)}/><g transform="translate(0 -300) scale(${r3(k)})"><path d="M -170 -56 L 150 -56 L 196 0 L 150 56 L -170 56 Z" fill="${cor}" ${stk(7)}/><text x="-6" y="20" text-anchor="middle" font-family="Gasoek One" font-size="${nome.length > 6 ? 50 : 56}" fill="${AZUL}">${nome}</text></g></g>`;
 function scCaminho(t) {
   const T0 = T_CAMINHO, tG = wtp(7, 'gênesis'), tAp = wtp(7, 'apocalipse');
   const anda = Math.max(0, t - T_ANDA), mx = V_ANDA * (anda < 0.4 ? anda * anda / 0.8 : anda - 0.2), p = clamp((t - T_ANDA) / (T_FIM_J - T_ANDA)), andando = anda > 0;
   // câmera
   const chega = EZ.snap(prog(t, T0, T0 + 0.26));
-  const c = camK(t, [[T0, -120, 1010, 1.3, 960], [tAp - 0.16, -110, 1010, 1.36, 960], [tAp + 0.2, 230, 960, 0.92, 960], [T_ANDA, 240, 960, 0.94, 960], [T_ANDA + 1.3, 60, 990, 1.3, 1100], [T_FIM_J - 1.0, 80, 990, 1.36, 1100], [T_FIM_J, 250, 960, 1.04, 1060]]);
+  const c = camK(t, [[T0, -120, 1010, 1.3, 960], [tAp - 0.16, -110, 1010, 1.36, 960], [tAp + 0.2, 230, 960, 0.92, 960], [T_ANDA, 240, 960, 0.94, 960], [T_ANDA + 0.9, 60, 990, 1.3, 1100], [T_FIM_J - 0.8, 80, 990, 1.36, 1100], [T_FIM_J, 250, 960, 1.04, 1060]]);
   const camx = mx + c.fx - 900 * (1 - chega), hy = c.sy + (GY - c.fy) * c.z;
   // céu
   const ceu = grad(p, [[0, '#9CCBF3'], [0.45, '#CFE8F8'], [0.7, '#FCEBCB'], [1, '#FFD9A0']]), esc = (cor) => mix(cor, '#C98A5A', 0.18 * prog(p, 0.6, 1));
