@@ -1,9 +1,9 @@
 # Stories: "2027 não precisa ser igual" (o Mateus e o PregaAI)
 
-**Status: aguardando validação do Giovanni** (roteiro v1, 2026-12-08)
+**Status: aguardando validação do Giovanni** (roteiro v2, 2026-12-08: gancho trocado para a pergunta-paradoxo, pedido do Giovanni: "o mesmo gancho que entendemos ser o que retém melhor nos reels")
 
 ## Aposta
-- **Gancho:** "Março de 2026, e o marcador da Bíblia do Mateus ainda tá em Gênesis três." (tipo: cena estranha, detalhe concreto)
+- **Gancho:** "O Mateus prometeu ler a Bíblia todo dia. Então por que, em março, o marcador ainda tava em Gênesis três?" (tipo: pergunta-paradoxo, o molde das tentações, que teve o menor pulo do Instagram desde 09/11, 39,5%, e da leitura 32 do MARK1)
 - **Origem do tema:** outra (pedido do Giovanni, 2026-12-08: divulgar as funcionalidades do app nos destaques do Instagram e no feed)
 - **O que muda em relação ao último vídeo do mesmo formato:** primeiro vídeo do canal que é sobre o app, não sobre uma história bíblica; personagem de hoje, não bíblico.
 - **Previsão (stories, 7 dias):** sem base no canal (primeiro destaque da conta); a medir: toques para avançar, saídas e cliques no link por story. Confiança: baixa
@@ -21,10 +21,10 @@
 ## Para ler e validar
 
 **Story 1. 2026**
-Março de 2026, e o marcador da Bíblia do Mateus ainda tá em Gênesis três. Ele tinha prometido ler todo dia. No domingo, o pastor pregou uma mensagem que mexeu com ele. Na segunda, ele não lembrava nem do versículo. Em 2027, ele mudou duas coisas.
+**[mudou]** O Mateus prometeu ler a Bíblia todo dia. Então por que, em março, o marcador ainda tava em Gênesis três? Ele abria numa página qualquer e não sabia por onde seguir. **[fim do que mudou]** No domingo, o pastor pregou uma mensagem que mexeu com ele. Na segunda, ele não lembrava nem do versículo. Em 2027, ele mudou duas coisas.
 
 **Story 2. O plano**
-A primeira: parou de escolher na hora o que ler. Contou pro Prega aí que tinha quinze minutos de manhã, e ganhou um plano só pra ele. Cada dia que termina, aparece um peixe novo no aquário. No fim de janeiro, a tela dizia: um mês com Deus.
+**[mudou]** A primeira: contou pro Prega aí **[fim do que mudou]** que tinha quinze minutos de manhã, e ganhou um plano só pra ele. Cada dia que termina, aparece um peixe novo no aquário. No fim de janeiro, a tela dizia: um mês com Deus.
 
 **Story 3. O culto**
 A segunda: no culto, ele aperta gravar. O Prega aí devolve o texto base, os pontos principais e como aplicar. Na segunda-feira, ele lembra.
@@ -33,9 +33,9 @@ A segunda: no culto, ele aperta gravar. O Prega aí devolve o texto base, os pon
 Se 2026 foi assim pra você, 2027 não precisa ser. Baixa o Prega aí e monta o seu plano.
 *(cartão final: logo, "Faça seu plano sob medida", selo da Google Play, "No iPhone: app.pregaai.com")*
 
-**Texto do 1º quadro (teste em curso):** "POR QUE O PLANO MORRE EM MARÇO?"
+**Texto do 1º quadro (teste em curso):** "POR QUE ELE PAROU EM GÊNESIS 3?" (v1: "POR QUE O PLANO MORRE EM MARÇO?")
 
-~138 palavras; a conferir no `data.js` depois da narração (gancho falado até 7 s).
+~140 palavras (~54 s de fala, ~60 s com o cartão: no limite da regra de 50 a 60 s); a conferir no `data.js` depois da narração (gancho falado até 7 s).
 
 ## O que cada frase promete e onde está no app (conferido no código do `pregaai` em 2026-12-08)
 - "Contou pro Prega aí que tinha quinze minutos... ganhou um plano só pra ele": onboarding em conversa pergunta minutos por dia, dias da semana e componentes; a IA gera o plano (`docs/pregaai-funcionalidades-para-influencer.md`, seções 3 e 8).
@@ -52,7 +52,8 @@ Se 2026 foi assim pra você, 2027 não precisa ser. Baixa o Prega aí e monta o 
 - Efeitos: virar página, calendário, pop dos peixes, bolha, toque no botão de gravar.
 
 ## 10 aberturas candidatas (nota: a + b + c, de 0 a 3 cada)
-1. "Março de 2026, e o marcador da Bíblia do Mateus ainda tá em Gênesis três. Ele tinha prometido ler todo dia." (a3 b3 c2 = 8) **escolhida**
+v2: escolhida a pergunta-paradoxo, "O Mateus prometeu ler a Bíblia todo dia. Então por que, em março, o marcador ainda tava em Gênesis três?" (a1 b3 c3 = 7; a rubrica dá pouco em (a) a esta forma, como nas tentações). A 2ª frase começa a responder: "Ele abria numa página qualquer e não sabia por onde seguir."
+1. "Março de 2026, e o marcador da Bíblia do Mateus ainda tá em Gênesis três. Ele tinha prometido ler todo dia." (a3 b3 c2 = 8) escolhida na v1
 2. "No domingo, o pastor pregou uma mensagem que mexeu com o Mateus. Na segunda, ele não lembrava nem do versículo." (a2 b3 c2 = 7)
 3. "Quantos dias você abriu a Bíblia em 2026? O Mateus parou em Gênesis três." (a2 b2 c2 = 6)
 4. "O Mateus começou o ano com um plano de leitura. Durou nove dias." (a1 b3 c2 = 6)
