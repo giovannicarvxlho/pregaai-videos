@@ -1,12 +1,12 @@
 # Por que Pedro negou Jesus? Os 7 momentos daquela noite (longo)
 
-**Status: aguardando validação do Giovanni** (versão 1, 2026-12-08). Tema escolhido por ele em 2026-12-08 ("sim, escreve o roteiro de Pedro"), depois de pedir um tema da Paixão sem Judas; as outras opções eram Caifás e o silêncio de Jesus. Mesmo formato do longo de Pilatos: pergunta de "por que" no 1º quadro, cruz em silhueta no fundo da abertura, lista de 7 numerada, pausa rápida do app no meio, ~8 min.
+**Status: aguardando validação do Giovanni** (versão 1, 2026-12-08; 1ª frase trocada pelo Giovanni no mesmo dia: "acabou negando Jesus", no lugar de "negou Jesus pra uma criada"; a criada fica para a virada do 4º momento). Tema escolhido por ele em 2026-12-08 ("sim, escreve o roteiro de Pedro"), depois de pedir um tema da Paixão sem Judas; as outras opções eram Caifás e o silêncio de Jesus. Mesmo formato do longo de Pilatos: pergunta de "por que" no 1º quadro, cruz em silhueta no fundo da abertura, lista de 7 numerada, pausa rápida do app no meio, ~8 min.
 
 ## Aposta
-- **Gancho:** "Por que o homem que puxou a espada por Jesus negou Jesus pra uma criada? Horas antes, ele tinha jurado: 'Mesmo que seja preciso que eu morra contigo, nunca te negarei.' No jardim, cortou a orelha de um homem pra defender Jesus. E antes de o galo cantar, disse: 'Não conheço esse homem.'" (tipo: pergunta-paradoxo de "por que", seguida da escada de acontecimentos; nota 2)
+- **Gancho:** "Por que o homem que sacou a espada por Jesus acabou negando Jesus? Horas antes, ele tinha jurado: 'Mesmo que seja preciso que eu morra contigo, nunca te negarei.' No jardim, cortou a orelha de um homem pra defender Jesus. E antes de o galo cantar, disse: 'Não conheço esse homem.'" (tipo: pergunta-paradoxo de "por que", seguida da escada de acontecimentos; nota 2)
 - **Origem do tema:** canal (os longos do TikTok de 29/11 a 07/12: Jezabel 328.881 views, Pilatos 100.407 em ~1 dia, tempestade 31.798, Windsor em 2026-12-08; o de maior envio por view foi o que fala da vida de quem vê, a tempestade, com 0,95%, contra 0,57% do Pilatos).
 - **O que muda em relação ao último vídeo do mesmo formato (Pilatos):** o fim fala da vida de quem vê (falhar onde jurou que não ia falhar), como a tempestade; a lista são momentos de uma noite, não tentativas.
-- **Texto no 1º quadro (até o fim da pergunta falada):** "POR QUE QUEM PUXOU A ESPADA POR JESUS *O NEGOU*?" (contraste, leitura 32; repete a pergunta falada, como no Pilatos).
+- **Texto no 1º quadro (até o fim da pergunta falada):** "POR QUE QUEM SACOU A ESPADA POR JESUS *O NEGOU*?" (contraste, leitura 32; repete a pergunta falada, como no Pilatos).
 - **Imagem dos 10 s iniciais (leitura 33):** faz o que a voz diz, frase a frase: Pedro diante da criada à luz do fogo, a cruz em silhueta no fundo, a espada, o galo.
 - **Previsão (TikTok, 48 h):** 3 s 60% (50 a 68) · 10 s 40% (32 a 48) · 30 s 25% (18 a 32) · tempo médio 90 s (60 a 125) · views 40 mil (8 mil a 300 mil) · views de quem não segue 30 mil (5 mil a 280 mil) · terminou 3% (2 a 8) · envios por view 0,8% (0,4 a 1,2). Confiança: baixa. Base: os 3 longos do TikTok de 29/11 a 07/12 (tempo médio de 72 a 125 s; envios de 0,55% a 0,95%). Ressalva: a negação é conhecida, e um curto sobre ela já saiu em 04/11 (`pedro-nega`).
 - **Curtos:** a definir com o Giovanni (50 a 60 s). Candidatos: o 5º momento (lá dentro perguntavam pelos discípulos; lá fora, um discípulo dizia "não sou") e o fechamento (as duas fogueiras).
@@ -17,7 +17,7 @@
 ## Aberturas candidatas (nota de 0 a 3: estranho nas 2 primeiras palavras · 2ª frase continua a cena · promete explicar)
 | # | Abertura | Tipo | Nota |
 |---|---|---|---|
-| 1 | "Por que o homem que puxou a espada por Jesus negou Jesus pra uma criada? Horas antes, ele tinha jurado que morreria com ele." | pergunta-paradoxo | 2 (0·1·1) |
+| 1 | "Por que o homem que sacou a espada por Jesus acabou negando Jesus? Horas antes, ele tinha jurado que morreria com ele." | pergunta-paradoxo | 2 (0·1·1) |
 | 2 | "Um dos homens que reconheceram Pedro naquela noite era parente do homem que ele tinha ferido." | segredo | 3 (1·1·1) |
 | 3 | "Lá dentro, perguntavam a Jesus sobre os discípulos dele. Lá fora, um discípulo dizia: 'Não sou.'" | contraste | 3 (1·1·1) |
 | 4 | "No livro inteiro de João, só aparecem duas fogueiras. Numa, Pedro negou Jesus." | mistério | 3 (1·1·1) |
@@ -45,7 +45,7 @@ Escolhida: a 1, mesmo com nota 2. Motivo: é o molde que funcionou três vezes s
 
 ## Para ler
 
-**Gancho.** Por que o homem que puxou a espada por Jesus negou Jesus pra uma criada? Horas antes, ele tinha jurado: "Mesmo que seja preciso que eu morra contigo, nunca te negarei." No jardim, cortou a orelha de um homem pra defender Jesus. E antes de o galo cantar, disse: "Não conheço esse homem." Só que tem um detalhe que quase ninguém percebe: um dos que reconheceram Pedro naquela noite era parente do homem que ele tinha ferido. Naquela noite, Pedro passou por sete momentos. Em cada um tem uma pista do porquê. E no fim você vai entender por que, no livro inteiro de João, só aparecem duas fogueiras.
+**Gancho.** Por que o homem que sacou a espada por Jesus acabou negando Jesus? Horas antes, ele tinha jurado: "Mesmo que seja preciso que eu morra contigo, nunca te negarei." No jardim, cortou a orelha de um homem pra defender Jesus. E antes de o galo cantar, disse: "Não conheço esse homem." Só que tem um detalhe que quase ninguém percebe: um dos que reconheceram Pedro naquela noite era parente do homem que ele tinha ferido. Naquela noite, Pedro passou por sete momentos. Em cada um tem uma pista do porquê. E no fim você vai entender por que, no livro inteiro de João, só aparecem duas fogueiras.
 
 **1º momento: a promessa.** Primeiro, entenda quem era Pedro. Simão Pedro foi o discípulo que disse a Jesus: "Tu és o Cristo, o Filho do Deus vivo." E foi a ele que Jesus disse: "Você é Pedro, e sobre esta pedra edificarei a minha igreja." Na noite da Páscoa, depois do jantar, eles saíram para o monte das Oliveiras. E no caminho Jesus avisou: "Ainda esta noite todos vocês me abandonarão." Pedro respondeu na hora: "Ainda que todos te abandonem, eu nunca te abandonarei!" Jesus foi específico: "Ainda esta noite, antes que o galo cante, três vezes você me negará." Marcos conta que Pedro insistiu ainda mais: "Mesmo que seja preciso que eu morra contigo, nunca te negarei." E todos os outros disseram o mesmo. Lucas guardou mais uma frase de Jesus, só pra ele: "Simão, Simão, Satanás pediu vocês para peneirá-los como trigo. Mas eu orei por você." Guarda esse número: três. Ele vai aparecer de novo.
 
