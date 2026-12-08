@@ -1,15 +1,14 @@
 // Stories do PregaAI: "2027 não precisa ser igual" (o Mateus e o app). Vertical escrito do zero, boneco articulado do
-// boneco-lib.js. Uma narração, duas saídas: o Reel inteiro e o mesmo vídeo cortado em 4 stories (corte.json/stories).
+// boneco-lib.js. Uma narração, duas saídas: o Reel inteiro e o mesmo vídeo cortado em 3 stories, um por parte.
+// Roteiro v3 (2026-12-08): só o plano de leitura da Bíblia inteira; o gravador de culto vira um vídeo à parte.
 // As telas do app são redesenhadas no traço, com o texto e a estrutura reais do app (conferidos no repo pregaai em
-// 2026-12-08: StreakAquariumCard.tsx, ListenerDetailScreen.tsx). Nenhum número de resultado na tela.
+// 2026-12-08: StreakAquariumCard.tsx e o plano cronológico da DemoScreen.tsx). Nenhum número de resultado na tela.
 
 const _CHUNKS = buildChunks(SEGS);
 const wtp = (i, word) => { for (const c of _CHUNKS) if (c.seg === i) for (const x of c.words) if (x.w.replace(/[^\p{L}\p{N}]/gu, '').toLowerCase() === word.toLowerCase()) return x.t; throw new Error(`palavra não achada: ${i} ${word}`); };
 
 // ====================================================================== personagens
 const MATEUS = { skin: '#C68B59', hair: '#2A1E18', hairType: 'short', robe: '#2E6B9E', costume: 'moderno', tee: '#F1E9DC', jeans: '#2E3A52', shoe: '#2A2A2A' };
-const PASTOR = { skin: '#8D5524', hair: '#191919', hairType: 'short', beard: true, beardLen: 10, robe: '#3A3A48', costume: 'moderno', tee: '#FFFFFF', jeans: '#2A2A34', shoe: '#1E1E1E' };
-const IRMA = (i) => ({ skin: ['#E0AC69', '#A86B3C', '#C68B59'][i % 3], hair: ['#5A3A28', '#191919', '#2A1E18'][i % 3], hairType: i % 2 ? 'short' : 'jez', robe: ['#B5484E', '#5E6B4C', '#6B3A7A'][i % 3], costume: 'moderno', tee: '#F1E9DC', jeans: '#2E3A52', shoe: '#2A2A2A' });
 
 // ====================================================================== peças
 const AZUL = C.b500, UI_INK = '#37352F', UI_MUT = '#9B9A97', UI_SURF = '#F1F1EF';
@@ -86,26 +85,6 @@ const interrogacao = (x, y, s, p) => (p <= 0 ? '' : G(x, y, s * E.back(clamp(p))
 // selo numerado (A primeira / A segunda)
 const selo = (x, y, n, p) => (p <= 0 ? '' : G(x, y, E.back(clamp(p)), `<circle r="78" fill="${AZUL}" ${stk(8)}/><text x="0" y="40" text-anchor="middle" font-family="Gasoek One" font-size="116" fill="#FFFFFF">${n}</text>`));
 
-// igreja por dentro: parede quente, janela alta com a cruz de luz, púlpito e bancos
-function igreja(t, o = {}) {
-  let s = `<rect x="-300" y="-200" width="1700" height="2400" fill="#E2CDB0"/>`;
-  s += `<path d="M 420 1000 L 420 380 A 120 120 0 0 1 660 380 L 660 1000 Z" fill="#FFF1CF" ${stk(8)}/><path d="M 540 300 L 540 960 M 440 520 L 640 520" stroke="#E4B750" stroke-width="18"/>`;
-  s += `<path d="M 420 1000 L 120 2000 L 960 2000 L 660 1000 Z" fill="url(#jzBeam)" opacity="0.5"/>`;
-  s += `<rect x="-300" y="1060" width="1700" height="900" fill="#9C7A58"/><line x1="-300" y1="1060" x2="1400" y2="1060" ${stk(7)}/><rect x="-300" y="980" width="1700" height="80" fill="#B9946E" ${stk(6)}/>`;
-  return s;
-}
-const pulpito = (x, y, s) => G(x, y, s, `<path d="M -110 0 L -90 -260 L 90 -260 L 110 0 Z" fill="#8A6440" ${stk(7)}/><rect x="-130" y="-290" width="260" height="40" rx="8" fill="#6B4A33" ${stk(6)}/><path d="M -10 -210 L -10 -90 M -50 -170 L 30 -170" stroke="#E4B750" stroke-width="12" stroke-linecap="round"/>`);
-const banco = (y, x0 = -100, x1 = 1180, cor = '#7A5634') => `<rect x="${x0}" y="${y - 120}" width="${x1 - x0}" height="70" rx="12" fill="${cor}" ${stk(7)}/><rect x="${x0}" y="${y - 50}" width="${x1 - x0}" height="40" rx="10" fill="${shade(cor, 0.85)}" ${stk(6)}/>`;
-// cozinha de manhã: azulejo, janela clara, bancada
-function cozinha(t) {
-  let s = `<rect x="-300" y="-200" width="1700" height="2400" fill="#F3EBDD"/>`;
-  for (let r = 0; r < 7; r++) for (let c = 0; c < 9; c++) s += `<rect x="${c * 130 - 40}" y="${700 + r * 70}" width="126" height="66" fill="none" stroke="#E0D4C2" stroke-width="4"/>`;
-  s += `<rect x="90" y="250" width="380" height="380" rx="16" fill="#BFE0F7" ${stk(8)}/><circle cx="360" cy="380" r="60" fill="#FFE3A3"/><line x1="280" y1="250" x2="280" y2="630" ${stk(7)}/><line x1="90" y1="440" x2="470" y2="440" ${stk(7)}/>`;
-  s += calendario(800, 270, 0.82, 'SEGUNDA', '', { numSize: 1 }) + `<text x="800" y="470" text-anchor="middle" font-family="Geist" font-weight="800" font-size="90" fill="${UI_INK}">SEG</text>`;
-  s += `<rect x="-300" y="1180" width="1700" height="900" fill="#CDB48E"/><line x1="-300" y1="1180" x2="1400" y2="1180" ${stk(7)}/>`;
-  return s;
-}
-
 // ====================================================================== o celular grande e as telas do app
 // Tela em coordenadas próprias: 0..520 × 0..1080, fundo branco do app.
 function celularGrande(cx, cy, sc, tela, o = {}) {
@@ -117,36 +96,36 @@ function celularGrande(cx, cy, sc, tela, o = {}) {
 }
 const barraApp = (titulo) => `<rect x="0" y="0" width="520" height="150" fill="#FFFFFF"/><g transform="translate(34 86) scale(0.16)">${fishGlyph(AZUL, '#FFFFFF')}</g>` + txt(104, 126, titulo, 42, UI_INK, { w: 800 }) + `<line x1="0" y1="150" x2="520" y2="150" stroke="#EDECE9" stroke-width="3"/>`;
 // bolha de conversa (app à esquerda, cinza; pessoa à direita, azul)
-function bolha(y, linhas, lado, p) {
+function bolha(y, linhas, lado, p, fs = 42) {
   if (p <= 0) return '';
-  const w = 440, h = 36 + linhas.length * 56, x = lado === 'eu' ? 520 - 30 - w : 30, a = E.out(clamp(p));
+  const w = 440, h = 36 + linhas.length * (fs + 14), x = lado === 'eu' ? 520 - 30 - w : 30, a = E.out(clamp(p));
   let g = `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="26" fill="${lado === 'eu' ? AZUL : UI_SURF}"/>`;
-  linhas.forEach((l, i) => { g += txt(x + 30, y + 66 + i * 56, l, 42, lado === 'eu' ? '#FFFFFF' : UI_INK, { w: 600 }); });
+  linhas.forEach((l, i) => { g += txt(x + 30, y + 24 + fs + i * (fs + 14), l, fs, lado === 'eu' ? '#FFFFFF' : UI_INK, { w: 600 }); });
   return `<g opacity="${r3(a)}" transform="translate(0 ${f1((1 - a) * 30)})">${g}</g>`;
 }
 const digitando = (t, y) => `<rect x="30" y="${y}" width="120" height="64" rx="26" fill="${UI_SURF}"/>` + [0, 1, 2].map((i) => `<circle cx="${62 + i * 28}" cy="${y + 32}" r="9" fill="${UI_MUT}" opacity="${r3(0.4 + 0.6 * Math.max(0, Math.sin(t * 9 - i)))}"/>`).join('');
 function telaConversa(t, t0, tEu, tPlano) {
   let s = barraApp('PregaAI');
   s += bolha(200, ['Quanto tempo você', 'tem por dia?'], 'app', prog(t, t0, t0 + 0.35));
-  s += bolha(400, ['15 minutos,', 'de manhã'], 'eu', prog(t, tEu, tEu + 0.35));
-  if (t > tEu + 0.4 && t < tPlano - 0.1) s += digitando(t, 600);
+  s += bolha(400, ['15 minutos por dia.', 'Quero ler a Bíblia', 'inteira no ano.'], 'eu', prog(t, tEu, tEu + 0.35), 38);
+  if (t > tEu + 0.4 && t < tPlano - 0.1) s += digitando(t, 640);
   return s;
 }
-// plano: lista de dias com o que ler e os componentes (Leitura, Meditação, Oração), como no app
-function telaPlano(t, t0) {
+// plano: lista de dias com o que ler, como no app (o plano da demo do app: 365 dias, pouco mais de 3 capítulos por dia)
+function telaPlano(t, t0, t3) {
   let s = barraApp('Meu plano');
-  s += txt(34, 214, '15 min · de manhã', 36, UI_MUT, { w: 600 });
-  s += `<rect x="34" y="240" width="452" height="14" rx="7" fill="${UI_SURF}"/><rect x="34" y="240" width="${f1(452 * 0.04 * E.out(prog(t, t0 + 1.2, t0 + 2)))}" height="14" rx="7" fill="${AZUL}"/>`;
-  const dias = [['Dia 1', 'João 1', 'hoje'], ['Dia 2', 'João 2', ''], ['Dia 3', 'João 3', ''], ['Dia 4', 'João 4', ''], ['Dia 5', 'João 5', '']];
+  s += txt(34, 214, '365 dias · 15 min por dia', 34, UI_MUT, { w: 600 });
+  s += `<rect x="34" y="240" width="452" height="14" rx="7" fill="${UI_SURF}"/><rect x="34" y="240" width="${f1(452 * 0.02 * E.out(prog(t, t0 + 1.2, t0 + 2)))}" height="14" rx="7" fill="${AZUL}"/>`;
+  const dias = [['Dia 1', 'Gênesis 1 a 3', 'hoje'], ['Dia 2', 'Gênesis 4 a 6', ''], ['Dia 3', 'Gênesis 7 a 9', ''], ['Dia 4', 'Gênesis 10 a 12', ''], ['Dia 5', 'Gênesis 13 a 15', '']];
+  const real = pop(t, t3, 0.5);
   dias.forEach(([d, l, st], i) => {
     const p = E.out(prog(t, t0 + 0.15 + i * 0.12, t0 + 0.5 + i * 0.12)), y = 290 + i * 150;
-    let g = `<rect x="34" y="${y}" width="452" height="130" rx="18" fill="${i === 0 ? '#EAF3FD' : UI_SURF}" ${i === 0 ? `stroke="${AZUL}" stroke-width="4"` : ''}/>`;
-    g += txt(64, y + 50, d, 32, i === 0 ? AZUL : UI_MUT, { w: 700 }) + txt(64, y + 104, l, 46, UI_INK, { w: 800 });
+    let g = `<rect x="34" y="${y}" width="452" height="130" rx="18" fill="${i === 0 ? '#EAF3FD' : UI_SURF}" ${i === 0 ? `stroke="${AZUL}" stroke-width="${f1(4 + 4 * real)}"` : ''}/>`;
+    g += txt(64, y + 50, d, 32, i === 0 ? AZUL : UI_MUT, { w: 700 }) + txt(64, y + 104, l, 44, UI_INK, { w: 800 });
     if (st) g += `<rect x="352" y="${y + 36}" width="104" height="44" rx="22" fill="${AZUL}"/>` + txt(404, y + 68, 'Hoje', 30, '#FFFFFF', { anchor: 'middle' });
-    else g += ['L', 'M', 'O'].map((k, j) => `<circle cx="${380 + j * 38}" cy="${y + 66}" r="15" fill="#FFFFFF" stroke="#D9D8D4" stroke-width="3"/>`).join('');
     s += `<g opacity="${r3(p)}" transform="translate(${f1((1 - p) * 60)} 0)">${g}</g>`;
   });
-  s += txt(260, 1048, 'Leitura · Meditação · Oração', 30, UI_MUT, { anchor: 'middle', w: 600 });
+  s += txt(260, 1048, 'Bíblia inteira em um ano', 32, UI_MUT, { anchor: 'middle', w: 600 });
   return s;
 }
 // aquário da ofensiva: água com ondas, peixes que aparecem um a um, bolinhas da semana e a frase do app
@@ -186,31 +165,6 @@ function telaAquario(t, n, frase, o = {}) {
   });
   return s;
 }
-// gravação do culto: botão vermelho, onda e tempo
-function telaGravar(t, tG) {
-  let s = barraApp('Gravar culto');
-  const on = t >= tG, p = pop(t, tG, 0.3), dt = Math.max(0, t - tG);
-  s += txt(260, 330, on ? `00:0${Math.min(9, Math.floor(dt))}` : '00:00', 72, UI_INK, { anchor: 'middle', w: 800, font: 'Geist Mono' });
-  for (let i = 0; i < 24; i++) { const a = on ? 20 + 70 * Math.abs(Math.sin(t * 7 + i * 0.9) * Math.sin(t * 2.3 + i * 0.4)) : 6; s += `<rect x="${f1(56 + i * 17)}" y="${f1(520 - a / 2)}" width="9" height="${f1(a)}" rx="4" fill="${on ? '#E5484D' : '#D9D8D4'}"/>`; }
-  const r = 96 * (on ? 1 - 0.12 * p + 0.04 * Math.sin(t * 6) : 1);
-  s += `<circle cx="260" cy="800" r="${f1(130 + (on ? 20 * Math.sin(t * 6) : 0))}" fill="#E5484D" opacity="${on ? 0.15 : 0}"/><circle cx="260" cy="800" r="${f1(r)}" fill="#E5484D"/>`;
-  s += on ? `<rect x="226" y="766" width="68" height="68" rx="12" fill="#FFFFFF"/>` : `<circle cx="260" cy="800" r="34" fill="#FFFFFF"/>`;
-  s += txt(260, 1000, on ? 'Gravando' : 'Toque para gravar', 40, UI_MUT, { anchor: 'middle', w: 600 });
-  return s;
-}
-// resumo do culto (abas Resumo e Transcrição; texto base, pontos principais e aplicação, como no app)
-function telaResumo(t, tT, tP, tA) {
-  let s = barraApp('Culto de domingo');
-  s += `<rect x="34" y="180" width="452" height="64" rx="32" fill="${UI_SURF}"/><rect x="40" y="186" width="220" height="52" rx="26" fill="#FFFFFF"/>` + txt(150, 224, 'Resumo', 32, UI_INK, { anchor: 'middle' }) + txt(372, 224, 'Transcrição', 32, UI_MUT, { anchor: 'middle', w: 600 });
-  const bloco = (y, h, t0, titulo, corpo) => { const p = E.out(prog(t, t0, t0 + 0.4)); if (p <= 0) return ''; return `<g opacity="${r3(p)}" transform="translate(0 ${f1((1 - p) * 40)})"><rect x="34" y="${y}" width="452" height="${h}" rx="20" fill="${UI_SURF}"/>` + txt(60, y + 52, titulo, 32, AZUL, { w: 800, ls: 1 }) + corpo + '</g>'; };
-  s += bloco(276, 130, tT, 'TEXTO BASE', txt(60, y0(276) + 110, 'Salmos 119:105', 48, UI_INK, { w: 800 }));
-  let pts = '';
-  for (let i = 0; i < 3; i++) { const yy = 438 + 92 + i * 62; pts += `<circle cx="74" cy="${yy - 10}" r="9" fill="${AZUL}"/><rect x="100" y="${yy - 22}" width="${[330, 280, 310][i]}" height="22" rx="11" fill="#D9D8D4"/>`; }
-  s += bloco(438, 290, tP, 'PONTOS PRINCIPAIS', pts);
-  s += bloco(760, 210, tA, 'COMO APLICAR', `<rect x="60" y="836" width="390" height="22" rx="11" fill="#D9D8D4"/><rect x="60" y="878" width="330" height="22" rx="11" fill="#D9D8D4"/><rect x="60" y="920" width="250" height="22" rx="11" fill="#D9D8D4"/>`);
-  return s;
-}
-const y0 = (y) => y;
 // fundo atrás do celular grande: azul claro da marca, com luz
 const fundoApp = (t, cor = '#DCEBFA') => `<rect x="-300" y="-200" width="1700" height="2400" fill="${cor}"/><circle cx="540" cy="760" r="${f1(640 + 20 * Math.sin(t * 1.5))}" fill="#FFFFFF" opacity="0.55"/>`;
 
@@ -263,135 +217,81 @@ function scQualquer(t) {
   return out(cam(s, 540, 900, 1.05 + 0.06 * prog(t, T0, at(3))), { vig: 0.9 });
 }
 
-// ------------------------------------------------------------------ 3. "No domingo, o pastor pregou uma mensagem que mexeu com ele."
-function scDomingo(t) {
-  const T0 = at(3), tMx = wtp(3, 'mexeu');
-  let s = '';
-  const g = Math.sin(t * 3.2);
-  s = igreja(t) + fig({ x: 300, y: 1060, s: 0.85, c: PASTOR, t, bob: Math.sin(t * 2) * 2,
-    face: { look: [0.6, 0.1], curve: 0.4, open: 0.15 + 0.15 * Math.max(0, Math.sin(t * 11)), mw: 22, blink: piscar(t, 3) },
-    armR: { to: [lerp(130, 170, (g + 1) / 2), lerp(-260, -360, (g + 1) / 2)], hand: 'open', front: true }, armL: { to: [-110, -150] } }).tudo + pulpito(300, 1080, 0.9);
-  // bancos e gente
-  s += banco(1260, -100, 1180);
-  [[120, 0], [930, 2]].forEach(([x, i]) => { s += fig({ x, y: 1330, s: 0.95, c: IRMA(i), t, face: { look: [-0.5, -0.2], curve: 0.3, blink: piscar(t, i + 4) } }).tudo; });
-  const mx = E.out(prog(t, tMx - 0.1, tMx + 0.4));
-  s += fig({ x: 560, y: 1600, s: 1.5, c: MATEUS, t, tilt: lerp(0, -5, mx),
-    face: { look: [-0.6, -0.4], wide: 0.25 + 0.35 * mx, curve: lerp(0, 0.5, mx), brow: [[-0.3 * mx, 0.4], [-0.3 * mx, 0.4]], blink: piscar(t, 1) },
-    armR: { to: [lerp(110, 10, mx), lerp(-140, -270, mx)], hand: 'mitt', front: true }, armL: { to: [-110, -150] } }).tudo;
-  s += banco(1500, -100, 1180, '#6B4A33');
-  return out(cam(s, 540, 960, 1.0 + 0.06 * prog(t, T0, at(4))), { vig: 0.8 });
-}
-
-// ------------------------------------------------------------------ 4. "Na segunda, ele não lembrava nem do versículo."
-function scEsqueceu(t) {
-  const T0 = at(4), tL = wtp(4, 'versículo');
-  let s = cozinha(t);
-  // balão com as linhas da pregação que se apagam
-  const p = prog(t, T0 + 0.4, T0 + 0.8), some = prog(t, tL - 0.2, tL + 0.6);
-  let linhas = '';
-  for (let i = 0; i < 3; i++) linhas += `<rect x="${-120}" y="${-50 + i * 40}" width="${[250, 200, 230][i]}" height="18" rx="9" fill="#9B9A97" opacity="${r3(1 - clamp(some * 1.6 - i * 0.25))}"/>`;
-  linhas += `<text x="30" y="60" text-anchor="middle" font-family="Gasoek One" font-size="110" fill="${AZUL}" opacity="${r3(some)}">?</text>`;
-  s += balao(700, 620, 1.1, linhas, p);
-  s += fig({ x: 420, y: 1640, s: 1.6, c: MATEUS, t, tilt: 5 + Math.sin(t * 2) * 2,
-    face: { look: [0.6, -0.6], brow: [[-0.5, 0.3], [-0.5, 0.3]], curve: -0.25, lid: 0.15, blink: piscar(t, 2) },
-    armR: { to: [lerp(110, 60, E.inOut(prog(t, T0 + 0.6, T0 + 1.2))), lerp(-140, -470, E.inOut(prog(t, T0 + 0.6, T0 + 1.2))) + Math.sin(t * 14) * 8 * prog(t, T0 + 1.2, T0 + 1.4)], hand: 'mitt' },
-    armL: { to: [-40, -230], hand: 'mitt', front: true, prop: caneca } }).tudo;
-  return out(cam(s, 520, 920, 1.04 + 0.05 * prog(t, T0, at(5))), { vig: 0.7 });
-}
-
-// ------------------------------------------------------------------ 5. "Em 2027, ele mudou duas coisas."
-// A folha de 2026 cai do calendário grande e aparece 2027, com fogos; em "duas coisas", os selos 1 e 2.
+// ------------------------------------------------------------------ 3. "Em 2027, ele vai fazer diferente."
+// A folha de 2026 cai do calendário grande e aparece 2027, com fogos; em "diferente", a Bíblia sem poeira, de fita nova.
 function scVirada(t) {
-  const T0 = at(5), tA = wtp(5, '2027'), tD = wtp(5, 'duas');
+  const T0 = at(3), tA = wtp(3, '2027'), tD = wtp(3, 'diferente');
   let s = `<rect x="-300" y="-200" width="1700" height="2400" fill="#1E2240"/>` + stars(t, 50, 8, 1900, 0.9) + fogos(t, 540, 380, 1) + fogos(t + 0.8, 260, 900, 0.8) + fogos(t + 1.6, 830, 860, 0.8);
   s += calendario(540, 430, 2.0, 'JANEIRO', '2027', { numSize: 104 });
   const cai = E.in(prog(t, tA - 0.2, tA + 0.5));
   if (cai < 1) s += G(540 + 120 * cai, 430 + 900 * cai, 2.0, calendario(0, 0, 1, 'DEZEMBRO', '2026', { numSize: 104 }), 25 * cai);
-  s += selo(380, 1080, '1', prog(t, tD, tD + 0.35)) + selo(700, 1080, '2', prog(t, tD + 0.25, tD + 0.6));
-  return out(cam(s, 540, 860, 1.0 + 0.05 * prog(t, T0, at(6))), { vig: 1.0 });
+  const b = pop(t, tD - 0.1, 0.45);
+  if (b > 0) s += `<circle cx="540" cy="1120" r="${f1(260 * b)}" fill="url(#jzGlow)" opacity="0.7"/>` + biblia(540, 1170, 1.2 * b, { marcador: true, fita: 0.6 });
+  return out(cam(s, 540, kf(t, [[T0, 860], [tD - 0.2, 860], [tD + 0.5, 920]]), kf(t, [[T0, 1.0], [tD - 0.2, 1.05], [tD + 0.5, 1.12]])), { vig: 1.0 });
 }
 
-// ------------------------------------------------------------------ 6. "A primeira: contou pro PregaAI que tinha quinze minutos de manhã, e ganhou um plano só pra ele."
-const T_TELA6 = () => wtp(6, 'contou') + 0.1;
+// ------------------------------------------------------------------ 4. "Ele contou pro aplicativo PregaAI que tinha quinze minutos por dia e queria ler a Bíblia inteira no ano."
+const T_TELA6 = () => wtp(4, 'contou') + 0.1;
 function scPrimeira(t) {
-  const T0 = at(6);
+  const T0 = at(4);
   let s = quarto(t, { dia: true, id: 'c' });
   s += mesa(540, 1300, 900) + caneca(240, 1300);
   s += fig({ x: 560, y: 1640, s: 1.6, c: MATEUS, t, bob: Math.sin(t * 2) * 2,
     face: { look: [0.3, 0.9], curve: 0.4, blink: piscar(t, 1) },
     armR: { to: [100, -150], hand: 'mitt', front: true, prop: celMao(0) }, armL: { to: [-110, -150] } }).tudo;
   s += `<rect x="-300" y="1300" width="1700" height="60" fill="#8A6440" ${stk(7)}/>`;
-  s += selo(170, 460, '1', prog(t, T0 + 0.2, T0 + 0.55));
   const z = E.in(prog(t, T_TELA6() - 0.35, T_TELA6()));
   return out(cam(s, lerp(540, 600, z), lerp(900, 1100, z), 1.0 + 2.2 * z), { vig: 0.8 });
 }
+// 5. "E ganhou um plano só pra ele: uns três capítulos por dia." (a tela do plano, no mesmo plano do celular)
 function scConversa(t) {
-  const tEu = wtp(6, 'quinze') - 0.15, tPl = wtp(6, 'ganhou') - 0.1;
-  const tela = t < tPl ? telaConversa(t, T_TELA6() + 0.1, tEu, tPl) : telaPlano(t, tPl);
+  const tEu = wtp(4, 'quinze') - 0.15, tPl = wtp(5, 'ganhou') - 0.1, t3 = wtp(5, 'três') - 0.1;
+  const tela = t < tPl ? telaConversa(t, T_TELA6() + 0.1, tEu, tPl) : telaPlano(t, tPl, t3);
   let s = fundoApp(t) + celularGrande(540, 760, 0.98, tela);
-  return out(cam(s, 540, 760, 1.0 + 0.03 * prog(t, T_TELA6(), at(7))), { vig: 0.4 });
+  // em "três capítulos", a câmera chega perto do Dia 1
+  const z = E.inOut(prog(t, t3 - 0.2, t3 + 0.5));
+  return out(cam(s, lerp(540, 500, z), lerp(760, 600, z), lerp(1.0 + 0.03 * prog(t, T_TELA6(), t3), 1.25, z)), { vig: 0.4 });
 }
 
-// ------------------------------------------------------------------ 7. "Cada dia que termina, aparece um peixe novo no aquário."
-// Os peixes entram um a um no aquário (um por dia), e as bolinhas da semana enchem.
+// ------------------------------------------------------------------ 6. "Cada dia lido, a ofensiva cresce e aparece um peixe novo no aquário."
+// Os peixes entram um a um no aquário (um por dia), o número da ofensiva sobe e as bolinhas da semana enchem.
 function scAquario(t) {
-  const T0 = at(7), t1 = wtp(7, 'aparece'), dias = 1 + Math.floor(clamp(prog(t, t1, fim(7) + 0.2)) * 6.999);
-  const nasce = prog(t, t1 + (dias - 1) * ((fim(7) + 0.2 - t1) / 7), t1 + (dias - 1) * ((fim(7) + 0.2 - t1) / 7) + 0.35);
+  const T0 = at(6), t1 = wtp(6, 'cresce') - 0.1, dias = 1 + Math.floor(clamp(prog(t, t1, fim(6) + 0.2)) * 6.999);
+  const nasce = prog(t, t1 + (dias - 1) * ((fim(6) + 0.2 - t1) / 7), t1 + (dias - 1) * ((fim(6) + 0.2 - t1) / 7) + 0.35);
   const frase = t < t1 ? 'Conquiste seu primeiro peixe hoje' : dias >= 7 ? 'Uma semana no aquário' : 'Peixe diário conquistado';
   let s = fundoApp(t) + celularGrande(540, 760, 0.98, telaAquario(t, t < t1 ? 0 : dias, frase, { semana: t < t1 ? 0 : dias, nasce, dias: t < t1 ? 0 : dias }));
-  return out(cam(s, 540, 760, 1.03 + 0.03 * prog(t, T0, at(8))), { vig: 0.4 });
+  return out(cam(s, 540, 760, 1.03 + 0.05 * prog(t, T0, at(7))), { vig: 0.4 });
 }
 
-// ------------------------------------------------------------------ 8. "No fim de janeiro, a tela dizia: um mês com Deus."
-function scUmMes(t) {
-  const T0 = at(8), tM = wtp(8, 'mês') - 0.15, n = lerp(7, 30, E.inOut(prog(t, T0, tM)));
-  const frase = t >= tM ? 'Um mês com Deus' : 'Uma semana no aquário';
-  let s = fundoApp(t, '#D6E8F8') + celularGrande(540, 760, 0.98, telaAquario(t, n, frase, { semana: 7, dias: Math.floor(n), fraseOp: t >= tM ? E.out(prog(t, tM, tM + 0.3)) : 1 }));
-  // brilho em volta do celular quando a frase aparece
-  s = `<g>${s}</g>` + (t >= tM ? `<circle cx="540" cy="1000" r="${f1(300 + 300 * prog(t, tM, tM + 0.8))}" fill="none" stroke="#FFFFFF" stroke-width="12" opacity="${r3(0.7 * (1 - prog(t, tM, tM + 0.8)))}"/>` : '');
-  return out(cam(s, 540, lerp(760, 900, E.inOut(prog(t, tM - 0.2, tM + 0.6))), lerp(1.03, 1.25, E.inOut(prog(t, tM - 0.2, tM + 0.6)))), { vig: 0.4 });
+// ------------------------------------------------------------------ 7. "A meta é chegar em dezembro tendo lido do Gênesis ao Apocalipse."
+// Um caminho do GÊNESIS (embaixo) à bandeira do APOCALIPSE (no alto), com o calendário de dezembro de 2027 junto da
+// bandeira. É a meta, não o resultado: o traço azul só desenha o caminho, ninguém chega.
+const CAMINHO = 'M 260 1000 C 960 940 100 800 520 720 S 800 640 790 600';
+function scMeta(t) {
+  const T0 = at(7), tM = wtp(7, 'meta'), tD = wtp(7, 'dezembro'), tG = wtp(7, 'gênesis'), tAp = wtp(7, 'apocalipse');
+  let s = `<rect x="-300" y="-200" width="1700" height="2400" fill="#DCEBFA"/><circle cx="790" cy="480" r="${f1(420 + 20 * Math.sin(t * 1.5))}" fill="#FFFFFF" opacity="0.6"/>`;
+  s += `<rect x="-300" y="1180" width="1700" height="900" fill="#B9D7F2"/>`;
+  s += `<path d="${CAMINHO}" fill="none" stroke="#FFFFFF" stroke-width="64" stroke-linecap="round"/><path d="${CAMINHO}" fill="none" stroke="#C6DDF3" stroke-width="10" stroke-dasharray="4 30" stroke-linecap="round"/>`;
+  const d = E.inOut(prog(t, tG - 0.1, tAp + 0.5));
+  if (d > 0) s += `<path d="${CAMINHO}" pathLength="1" fill="none" stroke="${AZUL}" stroke-width="18" stroke-linecap="round" stroke-dasharray="${r3(d)} 1"/>`;
+  // começo: a Bíblia e GÊNESIS
+  s += biblia(260, 1010, 0.55, { marcador: true, fita: 0.5 });
+  const g = pop(t, tG - 0.1, 0.45);
+  s += G(260, 1110, 0.9 + 0.15 * g, `<text x="0" y="0" text-anchor="middle" font-family="Gasoek One" font-size="64" fill="${g > 0 ? AZUL : UI_INK}" stroke="#FFFFFF" stroke-width="10" paint-order="stroke">GÊNESIS</text>`);
+  // fim: a bandeira (meta), o APOCALIPSE e o calendário de dezembro de 2027
+  const b = pop(t, tM - 0.05, 0.5), w = Math.sin(t * 5) * 6;
+  if (b > 0) s += G(790, 600, b, `<line x1="0" y1="0" x2="0" y2="-260" stroke="${OL}" stroke-width="12" stroke-linecap="round"/><path d="M 0 -256 Q 70 ${f1(-276 + w)} 150 -236 Q 90 ${f1(-206 - w)} 0 -176 Z" fill="${AZUL}" ${stk(6)}/>`);
+  const c = pop(t, tD - 0.1, 0.45);
+  if (c > 0) s += G(300, 380, 0.7 * c, calendario(0, 0, 1, 'DEZEMBRO', '2027', { numSize: 104 }), -4);
+  const a = pop(t, tAp - 0.1, 0.45);
+  if (a > 0) s += G(760, 680, a, `<text x="0" y="0" text-anchor="middle" font-family="Gasoek One" font-size="64" fill="${AZUL}" stroke="#FFFFFF" stroke-width="10" paint-order="stroke">APOCALIPSE</text>`);
+  return out(cam(s, kf(t, [[T0, 540], [tG, 520], [tAp, 560]]), kf(t, [[T0, 820], [tG, 830], [tAp, 780]]), kf(t, [[T0, 1.0], [tG, 1.02], [tAp + 0.6, 1.06]])), { vig: 0.5 });
 }
 
-// ------------------------------------------------------------------ 9. "A segunda: no culto, ele aperta gravar."
-function scGravar(t) {
-  const T0 = at(9), tG = wtp(9, 'gravar') - 0.05, tC = wtp(9, 'culto');
-  if (t < tC + 0.5) {
-    // plano aberto: o culto, o pastor ao longe, Mateus no banco com o celular
-    let s = igreja(t) + fig({ x: 540, y: 1060, s: 0.75, c: PASTOR, t, face: { look: [0, 0.2], curve: 0.3, open: 0.12 + 0.12 * Math.max(0, Math.sin(t * 11)), mw: 22, blink: piscar(t, 3) } }).tudo + pulpito(540, 1080, 0.8);
-    s += banco(1260);
-    s += fig({ x: 760, y: 1560, s: 1.35, c: MATEUS, t, face: { look: [-0.4, -0.3], curve: 0.3, blink: piscar(t, 1) }, armR: { to: [100, -150], hand: 'mitt', front: true, prop: celMao(0) }, armL: { to: [-110, -150] } }).tudo;
-    s += banco(1520, -100, 1180, '#6B4A33') + selo(180, 460, '2', prog(t, T0 + 0.2, T0 + 0.55));
-    return out(cam(s, 600, 960, 1.0 + 0.04 * prog(t, T0, tC + 0.5)), { vig: 0.8 });
-  }
-  let s = fundoApp(t, '#F3DCD6') + celularGrande(540, 760, 0.98, telaGravar(t, tG));
-  return out(cam(s, 540, 780, 1.0 + 0.05 * prog(t, tC + 0.5, at(10))), { vig: 0.4 });
-}
-
-// ------------------------------------------------------------------ 10. "O PregaAI devolve o texto base, os pontos principais e como aplicar."
-function scResumo(t) {
-  const T0 = at(10), tT = wtp(10, 'texto') - 0.1, tP = wtp(10, 'pontos') - 0.1, tA = wtp(10, 'aplicar') - 0.15;
-  let s = fundoApp(t) + celularGrande(540, 760, 0.98, telaResumo(t, tT, tP, tA));
-  return out(cam(s, 540, kf(t, [[T0, 700], [tP, 760], [tA, 860]]), kf(t, [[T0, 1.05], [tP, 1.08], [tA, 1.1]])), { vig: 0.4 });
-}
-
-// ------------------------------------------------------------------ 11. "Na segunda-feira, ele lembra."
-// A mesma cozinha da cena 4, agora com a lâmpada acesa no balão (Salmos 119:105) e o sorriso.
-function scLembra(t) {
-  const T0 = at(11), tL = wtp(11, 'lembra') - 0.1;
-  let s = cozinha(t);
-  const p = prog(t, T0 + 0.2, T0 + 0.6), acende = pop(t, tL, 0.4);
-  const lamp = `<circle cx="20" cy="-10" r="${f1(70 + 40 * acende)}" fill="url(#jzGlow)" opacity="${r3(acende)}"/><path d="M -20 30 C -60 -10 -50 -90 20 -90 C 90 -90 100 -10 60 30 L 50 60 L -10 60 Z" fill="${acende > 0.3 ? '#FFE27A' : '#EDE8E1'}" ${stk(6)}/><rect x="-6" y="60" width="52" height="34" rx="8" fill="#9B9A97" ${stk(5)}/>`;
-  s += balao(700, 620, 1.1, lamp, p);
-  s += fig({ x: 420, y: 1640, s: 1.6, c: MATEUS, t, tilt: -3 + Math.sin(t * 2) * 2,
-    face: { look: [0.5, -0.5], curve: lerp(0.3, 0.9, acende), eyes: acende > 0.6 ? 'feliz' : null, blink: piscar(t, 2) },
-    armR: { to: [110, -150], hand: 'mitt', front: true, prop: celMao(0) }, armL: { to: [-60, -230], hand: 'mitt', front: true, prop: caneca } }).tudo;
-  return out(cam(s, 520, 920, 1.04 + 0.05 * prog(t, T0, at(12))), { vig: 0.7 });
-}
-
-// ------------------------------------------------------------------ 12. "Se 2026 foi assim pra você, 2027 não precisa ser."
+// ------------------------------------------------------------------ 8. "Se 2026 foi assim pra você, 2027 não precisa ser."
 // Mateus de frente, perto; em "você", a mão aberta para quem assiste; atrás, o calendário de 2027.
 function scVoce(t) {
-  const T0 = at(12), tV = wtp(12, 'você') - 0.15;
+  const T0 = at(8), tV = wtp(8, 'você') - 0.15;
   let s = quarto(t, { dia: true, id: 'd' });
   s += calendario(230, 330, 1.0, 'JAN 2027', '1');
   const m = E.out(prog(t, tV, tV + 0.4));
@@ -419,30 +319,25 @@ function cartaoPlano(t, t0) {
   <div class="legal" style="opacity:${lg}">Google Play e o logotipo do Google Play são marcas da Google LLC.</div>`;
   return { svg: `<rect width="${W}" height="${H}" fill="${C.paper}"/>`, html: corpo };
 }
-const T_APP = wtp(13, 'baixa') - 0.12;
+const T_APP = wtp(9, 'baixa') - 0.12;
 const scApp = (t) => cartaoPlano(t, T_APP);
 const PRELOAD = ['assets/google-play-badge.png'];
 
 // ------------------------------------------------------------------ linha do tempo (corte seco entre os planos)
-// Os stories são cortados nos intervalos entre as partes (fim da frase 5, 8 e 11): nenhuma cena atravessa esses pontos.
+// Os stories são cortados nos intervalos entre as partes (fim da frase 3 e 7): nenhuma cena atravessa esses pontos.
 const T_TELA = T_TELA6();
 // pontos de corte dos stories (no meio da pausa entre as partes); a cena de cada parte já começa ali
-const CORTES = [5, 8, 11].map((i) => (fim(i) + seg(i + 1)) / 2);
+const CORTES = [3, 7].map((i) => (fim(i) + seg(i + 1)) / 2);
 const SCENES = [
   { a: 0, b: at(1), f: scPromessa, ref: null, dark: true },
   { a: at(1), b: at(2), f: scMarco, ref: null, cut: true, dark: true },
   { a: at(2), b: at(3), f: scQualquer, ref: null, cut: true, dark: true },
-  { a: at(3), b: at(4), f: scDomingo, ref: null, cut: true, dark: true },
-  { a: at(4), b: at(5), f: scEsqueceu, ref: null, cut: true, dark: true },
-  { a: at(5), b: CORTES[0], f: scVirada, ref: null, cut: true, dark: true },
+  { a: at(3), b: CORTES[0], f: scVirada, ref: null, cut: true, dark: true },
   { a: CORTES[0], b: T_TELA, f: scPrimeira, ref: null, cut: true, dark: true },
-  { a: T_TELA, b: at(7), f: scConversa, ref: null, cut: true, dark: true },
-  { a: at(7), b: at(8), f: scAquario, ref: null, cut: true, dark: true },
-  { a: at(8), b: CORTES[1], f: scUmMes, ref: null, cut: true, dark: true },
-  { a: CORTES[1], b: at(10), f: scGravar, ref: null, cut: true, dark: true },
-  { a: at(10), b: at(11), f: scResumo, ref: null, cut: true, dark: true },
-  { a: at(11), b: CORTES[2], f: scLembra, ref: null, cut: true, dark: true },
-  { a: CORTES[2], b: T_APP, f: scVoce, ref: null, cut: true, dark: true },
+  { a: T_TELA, b: at(6), f: scConversa, ref: null, cut: true, dark: true },
+  { a: at(6), b: at(7), f: scAquario, ref: null, cut: true, dark: true },
+  { a: at(7), b: CORTES[1], f: scMeta, ref: null, cut: true, dark: true },
+  { a: CORTES[1], b: T_APP, f: scVoce, ref: null, cut: true, dark: true },
   { a: T_APP, b: AUDIO_END + 0.2, f: scApp, ref: null, cut: true, dark: false, semCta: true },
   { a: AUDIO_END + 0.2, b: DURATION + 1, f: scApp, ref: null, end: true, cut: true },
 ];
@@ -452,15 +347,11 @@ const SOM = [
   [0.0, 'abertura', 0.6], [0.2, 'festa', 0.35, at(1) - 0.2], [wtp(0, 'prometeu') - 0.1, 'whoosh2', 0.45],
   [at(1), 'whoosh2', 0.45], [wtp(1, 'março') - 0.5, 'pergaminho', 0.5], [wtp(1, 'março') - 0.1, 'pergaminho', 0.5], [wtp(1, 'gênesis') - 0.1, 'toque', 0.65],
   [at(2), 'pano', 0.4], [wtp(2, 'abria'), 'pergaminho', 0.45], [wtp(2, 'não'), 'toque', 0.5], [wtp(2, 'não') + 0.3, 'toque', 0.4],
-  [at(3), 'multidao', 0.18, at(4) - at(3)], [wtp(3, 'mexeu') - 0.1, 'coracao', 0.6],
-  [at(4), 'gole', 0.3], [wtp(4, 'versículo') - 0.1, 'sugada', 0.45],
-  [at(5), 'riser', 0.45], [wtp(5, '2027') - 0.2, 'pergaminho', 0.55], [wtp(5, '2027'), 'festa', 0.4, 1.6], [wtp(5, 'duas'), 'toque', 0.6], [wtp(5, 'duas') + 0.25, 'toque', 0.55],
-  [at(6) + 0.2, 'toque', 0.55], [T_TELA - 0.35, 'whoosh2', 0.5], [T_TELA + 0.1, 'notificacao', 0.45], [wtp(6, 'quinze') - 0.15, 'toque', 0.5], [wtp(6, 'ganhou') - 0.1, 'whoosh2', 0.4],
-  [at(7), 'agua', 0.3, at(9) - at(7)], [wtp(7, 'aparece'), 'potinho_a', 0.45],
-  [wtp(8, 'mês') - 0.15, 'ceu_abre', 0.4],
-  [at(9), 'multidao', 0.15, wtp(9, 'culto') + 0.5 - at(9)], [at(9) + 0.2, 'toque', 0.55], [wtp(9, 'culto') + 0.5, 'whoosh2', 0.4], [wtp(9, 'gravar') - 0.05, 'toque', 0.7],
-  [wtp(10, 'texto') - 0.1, 'toque', 0.45], [wtp(10, 'pontos') - 0.1, 'toque', 0.45], [wtp(10, 'aplicar') - 0.15, 'toque', 0.45],
-  [at(11), 'gole', 0.28], [wtp(11, 'lembra') - 0.1, 'tinido_a', 0.55],
-  [at(12), 'whoosh2', 0.4],
+  [at(3), 'riser', 0.45], [wtp(3, '2027') - 0.2, 'pergaminho', 0.55], [wtp(3, '2027'), 'festa', 0.4, 1.6], [wtp(3, 'diferente') - 0.1, 'ceu_abre', 0.35],
+  [at(4) + 0.2, 'toque', 0.55], [T_TELA - 0.35, 'whoosh2', 0.5], [T_TELA + 0.1, 'notificacao', 0.45], [wtp(4, 'quinze') - 0.15, 'toque', 0.5],
+  [wtp(5, 'ganhou') - 0.1, 'whoosh2', 0.4], [wtp(5, 'três') - 0.1, 'toque', 0.55],
+  [at(6), 'agua', 0.3, at(7) - at(6)], [wtp(6, 'cresce') - 0.1, 'potinho_a', 0.45],
+  [at(7), 'whoosh2', 0.4], [wtp(7, 'meta') - 0.05, 'toque', 0.55], [wtp(7, 'dezembro') - 0.1, 'pergaminho', 0.45], [wtp(7, 'gênesis') - 0.1, 'riser', 0.35], [wtp(7, 'apocalipse') - 0.1, 'tinido_a', 0.5],
+  [at(8), 'whoosh2', 0.4],
   [T_APP, 'notificacao', 0.5], [T_APP + 1.2, 'toque', 0.45],
 ];
