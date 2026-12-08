@@ -1313,11 +1313,11 @@ const BLOCO_1 = (() => {
   const m0 = T.homem8 - 0.1, m1 = T.ferido + 0.22;
   const som = [
     // 0. o pátio
-    [0, 'sino_grave', 0.36], [0, 'fogo', 0.38, C[1] + 0.2], [0, 'grilos', 0.4, C[1] + 0.2], [T.negando, 'brasas', 0.4],
-    // 1. o caminho: grilos, o pano do gesto
-    [C[1] - 0.15, 'whoosh2', 0.3], [C[1], 'grilos', 0.42, C[2] - C[1]], [C[1], 'vento_a', 0.26, C[2] - C[1]], [T.jurado - 0.25, 'pano', 0.32], [T.nunca - 0.15, 'pano', 0.3],
+    [0, 'sino_grave', 0.36], [0, 'fogo', 0.38, C[1] + 0.2], [T.negando, 'brasas', 0.4],
+    // 1. o caminho: vento, o pano do gesto
+    [C[1] - 0.15, 'whoosh2', 0.3], [C[1], 'vento_a', 0.26, C[2] - C[1]], [T.jurado - 0.25, 'pano', 0.32], [T.nunca - 0.15, 'pano', 0.3],
     // 2. a espada
-    [C[2] - 0.15, 'whoosh2', 0.36], [C[2], 'tocha', 0.4, C[3] - C[2]], [C[2], 'grilos', 0.3, C[3] - C[2]], [T.saca + 0.05, 'espada', 0.62],
+    [C[2] - 0.15, 'whoosh2', 0.36], [C[2], 'tocha', 0.4, C[3] - C[2]], [T.saca + 0.05, 'espada', 0.62],
     [T.golpe - 0.12, 'whoosh2', 0.55], [T.golpe + 0.05, 'corte', 0.7], [T.golpe + 0.12, 'agarra', 0.45],
     // 3. o galo, a criada e a negação
     [C[3] - 0.15, 'whoosh2', 0.32], [C[3], 'fogo', 0.36, C[5] - C[3]], [T.galo + 0.05, 'galo', 0.76], [T.disse - 0.3, 'whoosh2', 0.42], [T.nao - 0.25, 'passos_terra', 0.4], [T.nao - 0.1, 'pano', 0.4], [T.nao, 'baque', 0.4],
@@ -1332,7 +1332,7 @@ const BLOCO_1 = (() => {
     // 7. o nome: o riser até "Pedro", o impacto e o fogo que se aviva
     [C[7] - 0.15, 'whoosh2', 0.3], [C[7], 'fogo', 0.3, C[8] - C[7] + 0.5], [T.P - 1.5, 'voo', 0.55, 1.5], [T.P, 'nome', 1], [T.P - 0.02, 'fogo_sobe', 0.55],
     // 8. o parente: o fogo baixo; a memória entra e sai com chicote
-    [C[8], 'fogo', 0.32, C[9] - C[8]], [C[8], 'grilos', 0.3, C[9] - C[8]], [T.reconh, 'baque', 0.3], [T.reconh - 0.2, 'passos_terra', 0.3],
+    [C[8], 'fogo', 0.32, C[9] - C[8]], [T.reconh, 'baque', 0.3], [T.reconh - 0.2, 'passos_terra', 0.3],
     [m0 - 0.2, 'whoosh2', 0.5], [m0, 'projetor', 0.32, m1 - m0], [m0 + 0.1, 'espada', 0.28], [m1 - 0.12, 'whoosh2', 0.45],
     // 9-10. os sete selos
     [C[9] - 0.15, 'whoosh2', 0.3], [C[9], 'fogo', 0.3, C[10] - C[9]], ...[1, 2, 3, 4, 5, 6, 7].map((n) => [T_MARCA(n), 'marca', 0.44 + 0.04 * n]), [T_MARCA(7) + 0.02, 'tambor', 0.55],

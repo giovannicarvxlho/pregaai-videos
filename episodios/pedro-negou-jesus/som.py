@@ -10,7 +10,7 @@
 #   0 s até "Pedro"  a música entra baixa no 1º quadro e cresce frase a frase (um trecho por frase, cada um mais alto),
 #                    sempre abaixo da voz; um riser fecha em "Pedro"
 #   "Pedro"          impacto (grave, corpo e um brilho sintetizado) e a música sai logo depois
-#   frase 8          quase silêncio: só o fogo e os grilos (o detalhe do parente de Malco)
+#   frase 8          quase silêncio: só o fogo (o detalhe do parente de Malco)
 #   frases 9 a 11    o pizzicato de suspense volta baixo, um pouco mais alto nos sete selos, até a batida grave do fim
 # - Voz: a trilha de áudio do próprio vídeo. Sempre na frente: a música abaixa enquanto a voz fala.
 # - Música: nenhuma chamada à ElevenLabs. Só trechos de peças já geradas para outros episódios (jezabel-historia/ato1,
@@ -207,7 +207,7 @@ _esc = [at(i) for i in range(1, 8)] + [TP]
 CURVA = list(zip(_esc, [-5.0, -3.5, -2.0, -0.5, 0.5, 1.5, 2.5, 4.0]))
 MUSICA_ = [(0.0, TP + 0.05, JZ + 'ato1', A1, 0.3, 0.06, -17, CURVA)]
 MUSICA_ += [
-    # frase 8: quase nada, um resto do bordão bem baixo (o fogo e os grilos é que seguram)
+    # frase 8: quase nada, um resto do bordão bem baixo (o fogo é que segura)
     (at(8) + 1.2, at(9) + 0.2, JZ + 'ato1', 9.0, 1.5, 0.6, -27),
     # 9 a 11: o pizzicato de suspense, baixo; um pouco mais alto nos selos; termina antes da batida do fim
     (at(9) - 0.2, TS - 0.15, JD + 'gancho', 7.9, 0.5, 0.25, -17),
