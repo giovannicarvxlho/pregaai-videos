@@ -1,0 +1,25 @@
+# Capa do Reel "2027 não precisa ser igual" (o Mateus e o PregaAI). Briefing:
+#   Momento: março, o marcador da Bíblia ainda no começo do livro (o gancho do vídeo)  Herói: Mateus, jovem de hoje
+#   Emoção: sem graça, um sorriso amarelo de quem foi pego  Luz: noite, abajur quente
+#   Não é história bíblica: nenhuma cena da Bíblia na arte. A Bíblia é só o objeto.
+# Para gerar no ChatGPT: anexe episodios/jezabel-historia/miniatura-arte.jpg como Imagem 1 e cole o texto abaixo da linha.
+-----------------------------------------------------------------------------------------------------------------------
+
+WHAT TO CREATE: A vertical cover image (portrait, 2:3) for a short video, with NO text. Story: a young Brazilian man promised on New Year's Eve to read the Bible every day. It is now March, and the ribbon bookmark of his Bible is still stuck in the first pages of the book.
+
+ROLE OF THE REFERENCE:
+- Image 1 controls ONLY the visual style: this stylized 3D animated feature-film look, the expressive faces, the rich materials, the saturated colors and the high contrast. Do NOT copy its characters, setting or composition.
+
+COMPOSITION: one continuous full-bleed scene, no split panels. Keep everything important inside the central area, with some empty margin on the left and right edges and at the very top and bottom (the image will be cropped).
+- Upper center, very large (head and shoulders fill about 40% of the image height): a young Brazilian man, about 25, light brown skin, short dark hair, blue denim jacket over a cream t-shirt. Expression: embarrassed and caught, a crooked guilty smile, eyebrows raised in the middle, one hand scratching the back of his head. He is looking sideways at the book.
+- Lower center, in the foreground, big and in sharp focus: a closed leather Bible lying on a wooden desk, a thin layer of dust on the cover, and a red ribbon bookmark coming out of the very first pages, near the front cover (clearly at the beginning of the book).
+- Behind him, smaller and slightly out of focus: a wall calendar with a red top band (no readable letters or numbers).
+Only these 3 elements: the man, the dusty Bible with the bookmark, the calendar.
+
+EXACT TEXT: none. No letters, no captions, no numbers, no logos, no watermark, no arrows, no circles, no borders, no frames. The calendar shows no readable text.
+
+VISUAL STYLE: still from a high-end stylized 3D animated feature film, same style as Image 1. A cozy room at night, bright and luminous, not a dark image: deep blue-purple walls, strong warm amber light from a desk lamp on the right as a rim light on his face, soft fill light. High contrast. Palette: about 55% deep blue-purple, 30% warm amber, 15% red (the bookmark and the calendar band).
+
+RESTRICTIONS: no phone in the image; no halos; no extra people; correct anatomy (faces, eyes, exactly five fingers on each hand); nothing essential in the bottom-left corner (the views counter on the profile grid).
+
+QUALITY: sharp focus on his face and on the bookmark; few large shapes with strong silhouettes, readable when reduced to 10% of its size.

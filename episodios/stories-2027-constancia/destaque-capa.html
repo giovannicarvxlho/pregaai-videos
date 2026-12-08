@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Capa do destaque do Instagram: o peixe da marca</title>
+<style>
+html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #2383E2; }
+svg { position: absolute; inset: 0; }
+/* Capa do destaque: o Instagram mostra só o círculo do meio. Fundo azul da marca e o peixe branco no centro. */
+</style>
+</head>
+<body>
+<svg id="art" viewBox="0 0 1080 1920" width="1080" height="1920"></svg>
+<script src="data.js"></script>
+<script src="../../lib.js"></script>
+<script>
+document.getElementById('art').innerHTML = `<rect width="1080" height="1920" fill="${C.b500}"/><g transform="translate(290 835) scale(1.25)">${fishGlyph('#FFFFFF', C.b500)}</g>`;
+window.ready = Promise.resolve();
+</script>
+</body>
+</html>

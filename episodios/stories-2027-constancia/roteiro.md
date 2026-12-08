@@ -1,6 +1,6 @@
 # Stories: "2027 não precisa ser igual" (o Mateus e o PregaAI)
 
-**Status: aguardando validação do Giovanni** (roteiro v2, 2026-12-08: gancho trocado para a pergunta-paradoxo, pedido do Giovanni: "o mesmo gancho que entendemos ser o que retém melhor nos reels")
+**Status: aprovado pelo Giovanni em 2026-12-08 ("aprovado, pode produzir")** (roteiro v2, 2026-12-08: gancho trocado para a pergunta-paradoxo, pedido do Giovanni: "o mesmo gancho que entendemos ser o que retém melhor nos reels")
 
 ## Aposta
 - **Gancho:** "O Mateus prometeu ler a Bíblia todo dia. Então por que, em março, o marcador ainda tava em Gênesis três?" (tipo: pergunta-paradoxo, o molde das tentações, que teve o menor pulo do Instagram desde 09/11, 39,5%, e da leitura 32 do MARK1)
