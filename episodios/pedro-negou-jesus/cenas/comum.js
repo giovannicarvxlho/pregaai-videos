@@ -594,7 +594,7 @@ function multidao(t, o) {
 
 // ---------------------------------------------------------------------- 10. deste episódio
 // Pedro: pescador da Galileia, barba curta escura, cabelo curto, túnica marrom-terra e faixa escura. Sempre o mesmo.
-const PEDRO = { skin: '#C68B59', hair: '#2A1D16', hairType: 'short', beard: true, beardLen: 10, robe: '#8A5634', sash: '#4A3222', shoe: '#3A2A1E', browW: 11 };
+const PEDRO = { skin: '#C68B59', hair: '#2A1D16', hairType: null, mechas: true, beard: true, beardLen: 6, robe: '#8A5634', sash: '#4A3222', shoe: '#3A2A1E', browW: 11 };
 // Malco, o servo do sumo sacerdote (João 18:10), e o parente dele (João 18:26): pano na cabeça, roupa de servo
 const MALCO = { skin: '#B98256', hair: '#2A1D16', hairType: 'cloth', cloth: '#CFC2A8', band: '#6A5A44', robe: '#7A7466', sash: '#5A4A3A', shoe: '#4A3222' };
 const PARENTE = { skin: '#B07648', hair: '#241A14', hairType: 'cloth', cloth: '#BFB094', band: '#5A4A3A', beard: true, beardLen: 6, robe: '#6E6A5C', sash: '#4A3E30', shoe: '#3A2A1E' };
@@ -605,6 +605,7 @@ const GUARDA = (i) => ({ skin: PELE[(i + 2) % 6], hair: '#241A14', hairType: 'cl
 // filtros deste episódio: silhueta escura (pnSil), contorno de luz quente do fogo (pnRimQ) e frio da lua (pnRimF), e o
 // degradê do calor da fogueira (pnFogo)
 const PN_DEFS = `<defs>
+  <filter id="pnWhip" x="-20%" y="-5%" width="140%" height="110%"><feGaussianBlur stdDeviation="46 0"/></filter>
   <filter id="pnSil" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0.06  0 0 0 0 0.04  0 0 0 0 0.05  0 0 0 1 0"/></filter>
   <filter id="pnRimQ" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 0.66  0 0 0 0 0.32  0 0 0 1 0"/></filter>
   <filter id="pnRimF" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0.58  0 0 0 0 0.64  0 0 0 0 0.8  0 0 0 1 0"/></filter>
@@ -622,8 +623,9 @@ function costas(o) {
   const hc = c.hair || '#2A1D16', luz = o.luz || [0, 0];
   let h = `<ellipse cx="-100" cy="8" rx="17" ry="25" fill="${c.skin}" ${stk(5.5)}/><ellipse cx="100" cy="8" rx="17" ry="25" fill="${c.skin}" ${stk(5.5)}/>`;
   if (c.hairType === 'cloth') h += `<path d="M -104 -20 C -118 40 -128 96 -116 138 L 116 138 C 128 96 118 40 104 -20 Z" fill="${c.cloth}" ${stk(6)}/>`;
-  h += `<circle r="100" fill="${c.hairType === 'cloth' ? c.cloth : hc}" ${stk(6.5)}/>`;
-  if (c.hairType !== 'cloth') h += `<path d="M -54 70 Q 0 104 54 70 Q 40 96 0 99 Q -40 96 -54 70 Z" fill="${shade(c.skin, 0.8)}"/>` +
+  if (c.mechas) h += `<circle r="100" fill="${shade(c.skin, 0.85)}" ${stk(6.5)}/>` + cabeloCostas(hc);
+  else h += `<circle r="100" fill="${c.hairType === 'cloth' ? c.cloth : hc}" ${stk(6.5)}/>`;
+  if (c.mechas) {} else if (c.hairType !== 'cloth') h += `<path d="M -54 70 Q 0 104 54 70 Q 40 96 0 99 Q -40 96 -54 70 Z" fill="${shade(c.skin, 0.8)}"/>` +
     `<path d="M -60 -60 Q -20 -40 -30 20 M 10 -80 Q 40 -40 26 30 M 56 -50 Q 70 -10 60 40" fill="none" stroke="${shade(hc, 1.6)}" stroke-width="5" stroke-linecap="round" opacity="0.5"/>`;
   else h += `<path d="M -102 -34 C -70 -60 70 -60 102 -34" fill="none" stroke="${c.band || '#7B7471'}" stroke-width="13" stroke-linecap="round"/>`;
   h += `<circle r="96.5" fill="url(#jzShHead)"/>`;
@@ -647,28 +649,8 @@ function sil(g, o = {}) {
 }
 // lua cheia (a Páscoa caía na lua cheia; a cena não diz nada além de noite) com o halo
 const luaCheia = (x, y, r = 58, op = 1) => OP(op, `<circle cx="${x}" cy="${y}" r="${f1(r * 4)}" fill="url(#jzGlowW)" opacity="0.32"/><circle cx="${x}" cy="${y}" r="${r}" fill="#F3EBD2"/><circle cx="${x - r * 0.3}" cy="${y - r * 0.15}" r="${f1(r * 0.22)}" fill="#E2D6B8" opacity="0.7"/><circle cx="${x + r * 0.32}" cy="${y + r * 0.3}" r="${f1(r * 0.16)}" fill="#E2D6B8" opacity="0.6"/>`);
-// o monte ao fundo com a cruz vazia no alto, em silhueta contra o céu (símbolo, como no gancho do Pilatos); x, y: o pé
-// da cruz no topo do monte; s: escala; o.rim: contorno de luz fria da lua (0 a 1); o.cor
-function cruzMonte(x, y, s, o = {}) {
-  const cor = o.cor || '#0E0C14', rim = o.rim ?? 0.6;
-  const monte = `<path d="M ${x - 1500 * s} ${y + 460 * s} C ${x - 900 * s} ${y + 120 * s} ${x - 300 * s} ${y + 10 * s} ${x} ${y} C ${x + 320 * s} ${y + 10 * s} ${x + 900 * s} ${y + 150 * s} ${x + 1500 * s} ${y + 460 * s} L ${x + 1500 * s} ${y + 1400} L ${x - 1500 * s} ${y + 1400} Z" fill="${cor}"/>`;
-  const cruz = (c) => G(x, y + 6 * s, s, `<rect x="-15" y="-420" width="30" height="426" rx="3" fill="${c}"/><rect x="-128" y="-330" width="256" height="28" rx="3" fill="${c}"/>`);
-  return (rim > 0.01 ? OP(rim, `<g transform="translate(-3 -3)">${cruz('#8E9CC0')}</g>`) : '') + cruz(cor) + monte;
-}
 // línguas de fogo (da jezabel-historia): base em y, largura w, altura h
 const _lingua = (x, y, w, h, lean, fill) => `<path d="M ${f1(x - w)} ${f1(y)} C ${f1(x - w)} ${f1(y - h * 0.45)} ${f1(x - w * 0.4 + lean * 0.5)} ${f1(y - h * 0.7)} ${f1(x + lean)} ${f1(y - h)} C ${f1(x + w * 0.4 + lean * 0.5)} ${f1(y - h * 0.7)} ${f1(x + w)} ${f1(y - h * 0.45)} ${f1(x + w)} ${f1(y)} Q ${f1(x)} ${f1(y + w * 0.3)} ${f1(x - w)} ${f1(y)} Z" fill="${fill}"/>`;
-function fogueira(x, y, w, h, t, seed, o = {}) {
-  const r = rng(seed), n = o.n || 7, vento = o.vento || 0;
-  let g = o.semHalo ? '' : brilho(x, y - h * 0.4, Math.max(w, h) * 0.9 * (o.halo || 1), Math.min(0.9, 0.55 * (o.halo || 1)) * (o.op ?? 1), 'pnFogo');
-  for (let k = 0; k < n; k++) {
-    const u = n === 1 ? 0.5 : k / (n - 1), ph = r() * 6.28, sp = 7 + r() * 6;
-    const hh = h * (0.5 + 0.5 * Math.sin(0.15 + u * 0.7 * PI + 0.15 * PI)) * (0.82 + 0.12 * Math.sin(t * sp + ph) + 0.07 * Math.sin(t * sp * 2.3 + ph));
-    const xx = x + (u - 0.5) * w * 0.9 + Math.sin(t * 5 + ph) * w * 0.015, ww = (w / n) * 0.95;
-    const ln = Math.sin(t * sp * 0.7 + ph) * ww * 0.5 + vento * hh * 0.3;
-    g += _lingua(xx, y, ww, hh, ln, '#E8502A') + _lingua(xx, y, ww * 0.68, hh * 0.74, ln * 0.8, '#FF9A3C') + _lingua(xx, y, ww * 0.36, hh * 0.46, ln * 0.6, '#FFE27A');
-  }
-  return OP(o.op ?? 1, g);
-}
 // centelhas que sobem da fogueira
 const centelhas = (cx, base, t, n, seed, w, alt = 600, op = 1) => { const r = rng(seed); let g = ''; for (let i = 0; i < n; i++) { const off = r(), sp = 0.35 + r() * 0.4, sx = (r() - 0.5) * w, ph = (t * sp + off) % 1; g += `<circle cx="${f1(cx + sx + Math.sin(t * 3 + i) * 22 + ph * 60 * (r() - 0.3))}" cy="${f1(base - ph * alt)}" r="${f1(2.5 + r() * 4)}" fill="${i % 3 ? '#FFC04A' : '#FFF0B3'}" opacity="${r3((1 - ph) * op)}"/>`; } return g; };
 // Fogueira do pátio (João 18:18; Lucas 22:55 "no meio do pátio"): roda de pedras, lenha cruzada, o fogo e as centelhas.
@@ -680,8 +662,11 @@ function fogoPatio(x, y, s, t, o = {}) {
   let g = `<ellipse cx="${x}" cy="${y}" rx="${f1(170 * s)}" ry="${f1(40 * s)}" fill="#1E1612" ${stk(5 * s)}/>`;
   const R = rng(5);
   for (let i = 0; i < 11; i++) { const a = (i / 11) * 2 * PI, px = x + Math.cos(a) * 160 * s, py = y + Math.sin(a) * 36 * s; if (Math.sin(a) < -0.2) g += `<ellipse cx="${f1(px)}" cy="${f1(py)}" rx="${f1((26 + R() * 10) * s)}" ry="${f1(17 * s)}" fill="#5A524C" ${stk(4 * s)}/>`; }
-  g += `<path d="M ${f1(x - 120 * s)} ${f1(y + 6 * s)} L ${f1(x + 110 * s)} ${f1(y - 34 * s)} M ${f1(x - 110 * s)} ${f1(y - 34 * s)} L ${f1(x + 120 * s)} ${f1(y + 6 * s)}" stroke="${OL}" stroke-width="${f1(30 * s)}" stroke-linecap="round"/><path d="M ${f1(x - 120 * s)} ${f1(y + 6 * s)} L ${f1(x + 110 * s)} ${f1(y - 34 * s)} M ${f1(x - 110 * s)} ${f1(y - 34 * s)} L ${f1(x + 120 * s)} ${f1(y + 6 * s)}" stroke="#6B4426" stroke-width="${f1(20 * s)}" stroke-linecap="round"/>`;
-  g += fogueira(x, y - 8 * s, 230 * s * (0.8 + 0.2 * f), 250 * s * f, t, o.seed || 7, { n: 7, halo: 1.1 * (0.7 + 0.3 * f) });
+  // lenha: duas toras de trás (antes do fogo) e duas da frente (depois), com a ponta acesa para dentro
+  g += tora(x - 150 * s, y - 30 * s, x - 10 * s, y - 40 * s, 30 * s, t, 1) + tora(x + 150 * s, y - 28 * s, x + 10 * s, y - 42 * s, 30 * s, t, 2);
+  g += `<ellipse cx="${x}" cy="${f1(y - 14 * s)}" rx="${f1(110 * s)}" ry="${f1(26 * s)}" fill="#FF7A2A" opacity="${r3(0.55 + 0.2 * Math.sin(t * 6))}"/>`;
+  g += fogueira(x, y - 14 * s, 230 * s * (0.8 + 0.2 * f), 260 * s * f, t, o.seed || 7, { n: 6, halo: 1.1 * (0.7 + 0.3 * f) });
+  g += tora(x - 140 * s, y + 10 * s, x - 20 * s, y - 16 * s, 34 * s, t, 3) + tora(x + 140 * s, y + 12 * s, x + 24 * s, y - 14 * s, 34 * s, t, 4);
   for (let i = 0; i < 11; i++) { const a = (i / 11) * 2 * PI, px = x + Math.cos(a) * 160 * s, py = y + Math.sin(a) * 36 * s; if (Math.sin(a) >= -0.2) g += `<ellipse cx="${f1(px)}" cy="${f1(py)}" rx="${f1((28 + R() * 10) * s)}" ry="${f1(19 * s)}" fill="#6A625A" ${stk(4 * s)}/><path d="M ${f1(px - 14 * s)} ${f1(py - 10 * s)} q ${f1(14 * s)} ${f1(-8 * s)} ${f1(26 * s)} 0" fill="none" stroke="#FFB060" stroke-width="${f1(4 * s)}" stroke-linecap="round" opacity="0.6"/>`; }
   g += centelhas(x, y - 120 * s, t, 16, 31, 180 * s, 520 * s * f, Math.min(1, f));
   return g;
@@ -705,14 +690,6 @@ const tocha = (x, y, t, k = 1, h = 150) => brilho(x, y - 50 * k, 240 * k, 0.75, 
 function guardaTocha(x, y, s, t, i, o = {}) {
   const sil_ = o.sil || '#120E12';
   return figP(x, y, s, GUARDA(i), t, { bracos: 0.5, sil: sil_, flip: !!o.flip }) + tocha(x + (o.flip ? -106 : 106) * s, y - 190 * s, t + i, s * 1.6, 70);
-}
-// o galo em silhueta (de lado, olhando para a direita), pés em (x, y); s = 1: ~120 px de altura
-function galo(x, y, s, cor = '#0C0A0E', o = {}) {
-  const fl = o.flip ? -1 : 1;
-  const g = `<path d="M -10 -40 C -60 -44 -70 -90 -54 -118 C -40 -96 -38 -80 -30 -74 C -40 -104 -26 -124 -10 -126 C -14 -100 -8 -86 0 -80 C 4 -100 14 -110 24 -108 C 18 -90 18 -76 22 -66 C 36 -80 40 -100 44 -112 C 52 -100 54 -84 50 -70 C 56 -76 66 -84 70 -98 C 78 -88 76 -70 62 -58 C 70 -48 72 -40 66 -30 C 50 -12 20 -10 -10 -40 Z" fill="${cor}"/>` +
-    `<path d="M 50 -70 C 60 -96 64 -112 78 -116 C 94 -118 100 -104 96 -92 L 112 -88 L 96 -82 C 94 -70 84 -62 74 -60 Z" fill="${cor}"/><path d="M 78 -116 q 4 -14 12 -10 q 6 -10 12 -2 q 8 -4 8 6 Z" fill="${cor}"/><path d="M 88 -80 q 6 12 0 18 q -8 -6 -4 -16 Z" fill="${cor}"/>` +
-    `<path d="M 10 -22 L 6 0 M 30 -20 L 34 0 M 0 0 L 14 0 M 28 0 L 42 0" stroke="${cor}" stroke-width="6" stroke-linecap="round"/>`;
-  return `<g transform="translate(${f1(x)} ${f1(y)}) scale(${r3(s * fl)} ${r3(s)})">${g}</g>`;
 }
 // a espada curta na mão (prop do braço: arm(..., { prop: espada(...) })): a lâmina segue o ângulo ang (graus) dado,
 // ou o do antebraço (ang null). Sem sangue.
@@ -741,14 +718,6 @@ function muroPatio(t, o = {}) {
   for (let i = 0; i < 30; i++) { const px = -600 + R() * 3000, py = y + 30 + R() * 700; s += `<ellipse cx="${f1(px)}" cy="${f1(py)}" rx="${f1(10 + R() * 18)}" ry="${f1(4 + R() * 6)}" fill="#2A221E" opacity="0.8"/>`; }
   return s;
 }
-// Céu da noite com lua cheia, o monte e a cruz (o fundo do pátio e do caminho)
-function noiteCruz(t, o = {}) {
-  let s = ceu('noite', t, { lua: false, estrelas: 0.8, yMax: 520 });
-  s += luaCheia(o.luaX ?? 1500, o.luaY ?? 150, o.luaR ?? 54);
-  s += cruzMonte(o.cx ?? 620, o.cy ?? 300, o.cs ?? 0.42, { rim: o.rim ?? 0.7 });
-  return s;
-}
-
 // Texto do gancho no 1º quadro, no padrão do Pilatos (aprovado: "ficou TOP"): duas linhas em Anton, a de cima branca e a
 // de baixo maior e dourada, borda preta grossa, sombra dura e a faixa escura atrás; fica até o fim da 1ª frase e sobe ao
 // sair. Pulsa quando a voz diz o verbo ('negando').
@@ -766,4 +735,195 @@ function ganchoTxt(t, txt, pulso = pw(0, 'negando')) {
     `<rect width="${W}" height="430" fill="url(#pnTopo)" opacity="${r3(op)}"/>` +
     `<g opacity="${r3(op)}" transform="translate(960 ${f1(220 + dy)}) scale(${r3(k)}) translate(-960 -220)" font-family="Anton" text-anchor="middle" letter-spacing="2">` +
     `<g transform="rotate(-2.5 960 220)">${linha(960, 136, 86, '#FFFFFF', l1)}${linha(960, 326, 160, 'url(#pnOuro)', l2)}</g></g>`;
+}
+
+// ====================================================================== 11. peças da 2ª rodada (cruz, galo, fogo, Pedro)
+// curva suave (Catmull-Rom em Bézier) por uma lista de pontos; fechada ou aberta
+function curva(P, fechada = true) {
+  const n = P.length, g = (i) => P[fechada ? (i + n) % n : clamp(i, 0, n - 1)];
+  let d = `M ${f1(P[0][0])} ${f1(P[0][1])}`;
+  for (let i = 0; i < (fechada ? n : n - 1); i++) {
+    const p0 = g(i - 1), p1 = g(i), p2 = g(i + 1), p3 = g(i + 2);
+    d += ` C ${f1(p1[0] + (p2[0] - p0[0]) / 6)} ${f1(p1[1] + (p2[1] - p0[1]) / 6)} ${f1(p2[0] - (p3[0] - p1[0]) / 6)} ${f1(p2[1] - (p3[1] - p1[1]) / 6)} ${f1(p2[0])} ${f1(p2[1])}`;
+  }
+  return d + (fechada ? ' Z' : '');
+}
+// câmera com paralaxe: o fundo (céu, lua, monte, cruz) anda e aproxima menos que a frente (d = quanto o fundo acompanha)
+function V2(fundo, frente, cx, cy, z, sx = 0, sy = 0, d = 0.45) {
+  return olhar(fundo, 960 + (cx - 960) * d, 540 + (cy - 540) * d, 1 + (z - 1) * d, sx * d, sy * d) + olhar(frente, cx, cy, z, sx, sy);
+}
+// o calor do fogo num rosto ou num corpo (desenhe depois do personagem)
+const calor = (x, y, r, op) => (op > 0.01 ? `<g style="mix-blend-mode:screen">${brilho(x, y, r, op, 'pnLuzQ')}</g>` : '');
+// respiração: o peito sobe e desce (use em squash e bob)
+const resp = (t, ph = 0, k = 1) => Math.sin(t * 1.7 + ph) * k;
+
+// ---------------------------------------------------------------- a cruz
+// A cruz de madeira (com volume: o lado da lua mais claro, veios, as bordas em tinta), pé em (0, 0), 430 de altura.
+// lado: de onde vem a luz fria (-1 esquerda, 1 direita).
+function cruzMadeira(lado = -1, rim = 0.8) {
+  const post = `M -19 4 L -17 -428 L 17 -432 L 19 4 Z`, trave = `M -150 -312 L 150 -318 L 151 -284 L -149 -280 Z`;
+  let g = '';
+  // contorno de luz fria (rim), do lado da lua
+  if (rim > 0.01) g += `<g transform="translate(${f1(lado * 6)} -5)" opacity="${r3(rim)}"><path d="${post}" fill="#C8D4F2"/><path d="${trave}" fill="#C8D4F2"/></g>`;
+  g += `<path d="${post}" fill="#2E2220" ${stk(6, '#0A080C')}/><path d="${trave}" fill="#2E2220" ${stk(6, '#0A080C')}/>`;
+  // o lado claro (luar na madeira) e a sombra embaixo da trave
+  g += `<path d="M ${lado * 17} -428 L ${lado * 8} -428 L ${lado * 9} 2 L ${lado * 18} 2 Z" fill="#6A5A66" opacity="0.75"/>`;
+  g += `<path d="M -149 -312 L 150 -318 L 150 -306 L -149 -300 Z" fill="#6A5A66" opacity="0.7"/><path d="M -17 -282 L 17 -284 L 17 -262 L -17 -260 Z" fill="#0A080C" opacity="0.55"/>`;
+  // veios e o encaixe
+  g += `<path d="M -4 -410 q 3 60 -1 120 M 5 -250 q -3 90 2 200 M -120 -297 q 50 -4 100 -3 M 40 -300 q 50 -3 96 -6" fill="none" stroke="#4A3A3A" stroke-width="3.5" stroke-linecap="round"/>`;
+  return g;
+}
+// O monte com a cruz no alto. x, y: o pé da cruz no topo; s: escala (s = 1: cruz com 430 px); o.rim (0 a 1): luz fria
+// da lua; o.brilho (0 a 1): um leve brilho em volta da cruz (revelação e fim); o.lado da lua.
+function cruzMonte(x, y, s, o = {}) {
+  const cor = o.cor || '#1D1B2C', rim = o.rim ?? 0.8, lado = o.lado ?? -1;
+  const topo = `M ${f1(x - 1500 * s)} ${f1(y + 460 * s)} C ${f1(x - 900 * s)} ${f1(y + 120 * s)} ${f1(x - 300 * s)} ${f1(y + 4 * s)} ${f1(x)} ${f1(y)} C ${f1(x + 320 * s)} ${f1(y + 6 * s)} ${f1(x + 900 * s)} ${f1(y + 150 * s)} ${f1(x + 1500 * s)} ${f1(y + 460 * s)}`;
+  let g = '';
+  if ((o.brilho || 0) > 0.01) g += brilho(x, y - 230 * s, 420 * s, 0.28 * o.brilho, 'jzGlowW');
+  g += G(x, y + 4 * s, s, cruzMadeira(lado, rim));
+  g += `<path d="${topo} L ${f1(x + 1500 * s)} ${f1(y + 1400)} L ${f1(x - 1500 * s)} ${f1(y + 1400)} Z" fill="${cor}"/>`;
+  g += `<path d="${topo}" fill="none" stroke="#5E6890" stroke-width="${f1(Math.max(3, 7 * s))}" stroke-linecap="round" opacity="${r3(0.85 * rim)}"/>`;
+  // a pedra e a terra no pé da cruz
+  g += `<path d="M ${f1(x - 60 * s)} ${f1(y + 8 * s)} Q ${f1(x)} ${f1(y - 22 * s)} ${f1(x + 64 * s)} ${f1(y + 10 * s)} Z" fill="#221E2C"/>`;
+  return g;
+}
+// Céu da noite com a lua logo atrás da cruz (não é halo: é a lua no céu, e a trave corta o disco), o monte e a cruz.
+// o.cx, o.cy: o pé da cruz; o.cs: escala; o.brilho; o.luaR.
+function noiteCruz(t, o = {}) {
+  const cx = o.cx ?? 620, cy = o.cy ?? 300, cs = o.cs ?? 0.42, lado = o.lado ?? -1;
+  let s = ceu('noite', t, { lua: false, estrelas: 0.8, yMax: 520 });
+  const lx = cx + lado * 70 * cs, ly = cy - 350 * cs, lr = o.luaR ?? 125 * cs;
+  s += `<circle cx="${f1(lx)}" cy="${f1(ly)}" r="${f1(lr * 5.5)}" fill="url(#jzGlowW)" opacity="0.22"/>` + luaCheia(lx, ly, lr);
+  s += cruzMonte(cx, cy, cs, { rim: o.rim ?? 0.85, brilho: o.brilho || 0, lado });
+  return s;
+}
+
+// ---------------------------------------------------------------- o galo
+// Galo de lado, olhando para a direita, no traço de tinta: crista e barbela vermelhas, cauda escura com brilho
+// verde-azulado, peito cor de ferrugem, pescoço dourado, bico e pernas amarelas. Pés em (x, y); s = 1: ~190 px de altura.
+// o.canta: o instante em que ele canta (estica o pescoço, abre o bico, 3 arcos de som); o.flip; o.t0 fase.
+function galo(x, y, s, t = 0, o = {}) {
+  const fl = o.flip ? -1 : 1, tc = o.canta, ph = o.ph || 0;
+  // o canto: prepara (0 a 0,22 s), estica e canta (até 1,25 s), volta (até 1,6 s); quatro sílabas no bico
+  let est = 0, bico = 0, prep = 0, cant = 0;
+  if (tc != null) {
+    prep = Math.sin(PI * prog(t, tc - 0.3, tc + 0.02));
+    est = E.out(prog(t, tc - 0.05, tc + 0.2)) * (1 - E.inOut(prog(t, tc + 1.25, tc + 1.6)));
+    cant = prog(t, tc + 0.05, tc + 1.25) > 0 && prog(t, tc + 0.05, tc + 1.25) < 1 ? 1 : 0;
+    const u = prog(t, tc + 0.05, tc + 1.25);
+    const sil_ = u < 0.55 ? Math.abs(Math.sin(u / 0.55 * 3 * PI)) : 1 - 0.3 * Math.abs(Math.sin((u - 0.55) * 9));
+    bico = cant ? 0.35 + 0.65 * sil_ : 0;
+  }
+  const bicada = tc == null || t < tc - 0.5 || t > tc + 1.8 ? Math.max(0, Math.sin(t * 1.3 + ph) - 0.85) * 6 : 0;   // de vez em quando abaixa a cabeça
+  const pisc = piscar(t, 3 + ph);
+  // cabeça (centro) e o ângulo dela
+  const hx = 70 + 22 * est - 10 * prep, hy = -160 - 52 * est + 16 * prep + bicada * 6, ang = -26 * est + 6 * prep + bicada * 4;
+  const corpoRot = -9 * est + 4 * prep;
+  // cauda
+  const sw = Math.sin(t * 2.3 + ph) * 4 + 7 * est;
+  let cauda = '';
+  [[-0.9, 1.0], [-0.55, 0.92], [-0.2, 0.84], [0.15, 0.72], [0.45, 0.6]].forEach(([a, k], i) => {
+    const r0 = 120 * k, ex = -40 - Math.cos(a + 1.2) * r0, ey = -100 - Math.sin(a + 1.2) * r0 * 1.1;
+    const d = `M -30 -100 C ${f1(-50 - 20 * k)} ${f1(-150 - 50 * k)} ${f1(ex - 30)} ${f1(ey - 40)} ${f1(ex)} ${f1(ey + 10)} C ${f1(ex + 6)} ${f1(ey - 22)} ${f1(-44 - 6 * k)} ${f1(-150 - 30 * k)} -16 -100 Z`;
+    cauda += `<g transform="rotate(${f1(sw * (0.6 + i * 0.12))} -30 -100)"><path d="${d}" fill="${i % 2 ? '#1A1E2C' : '#222436'}" ${stk(5)}/><path d="M -30 -104 C ${f1(-48 - 18 * k)} ${f1(-146 - 46 * k)} ${f1(ex - 22)} ${f1(ey - 30)} ${f1(ex + 2)} ${f1(ey + 4)}" fill="none" stroke="#2E8C8E" stroke-width="5" stroke-linecap="round" opacity="0.75"/></g>`;
+  });
+  // pernas
+  const pernas = [[-4, 0], [22, 2]].map(([px]) => `<path d="M ${px} -52 L ${px + 2} -6 M ${px + 2} -4 l 20 4 M ${px + 2} -4 l -14 4 M ${px + 2} -4 l 6 6" fill="none" stroke="${OL}" stroke-width="13" stroke-linecap="round"/><path d="M ${px} -52 L ${px + 2} -6 M ${px + 2} -4 l 20 4 M ${px + 2} -4 l -14 4 M ${px + 2} -4 l 6 6" fill="none" stroke="#E8B030" stroke-width="6" stroke-linecap="round"/>`).join('');
+  // corpo, peito e asa
+  const corpo = `<path d="M -40 -96 C -46 -140 0 -150 40 -136 C 76 -124 90 -92 72 -66 C 54 -40 -10 -40 -32 -60 C -42 -70 -42 -84 -40 -96 Z" fill="#8A3A1E" ${stk(6)}/>` +
+    `<path d="M 40 -136 C 76 -124 90 -92 72 -66 C 60 -50 40 -46 28 -50 C 46 -70 50 -104 40 -136 Z" fill="#B85A2A"/>` +
+    `<path d="M -26 -112 C 0 -124 34 -116 44 -96 C 36 -76 4 -70 -20 -78 C -34 -86 -36 -104 -26 -112 Z" fill="#5E2A18" ${stk(4.5)}/>` +
+    `<path d="M -16 -100 q 14 -4 28 0 M -12 -88 q 14 -4 30 0" fill="none" stroke="#2E7A7A" stroke-width="4" stroke-linecap="round" opacity="0.8"/>`;
+  // pescoço (penas douradas) até a cabeça
+  const pesc = `<path d="M 26 -128 C 34 -144 ${f1(hx - 30)} ${f1(hy + 2)} ${f1(hx - 10)} ${f1(hy - 10)} L ${f1(hx + 14)} ${f1(hy + 8)} C ${f1(hx + 4)} ${f1(hy + 40)} 74 -112 70 -84 C 54 -96 36 -108 26 -128 Z" fill="#E08A2E" ${stk(5.5)}/>` +
+    `<path d="M ${f1(hx - 14)} ${f1(hy + 14)} q -6 18 -2 34 M ${f1(hx - 2)} ${f1(hy + 18)} q -4 22 0 40 M ${f1(hx + 8)} ${f1(hy + 20)} q -2 20 4 36" fill="none" stroke="#B0601E" stroke-width="4" stroke-linecap="round"/>`;
+  // a cabeça: crista, barbela, bico (abre), olho (pisca)
+  const ab = 14 * bico;
+  const cab = `<g transform="translate(${f1(hx)} ${f1(hy)}) rotate(${f1(ang)})">` +
+    `<path d="M -16 -16 C -14 -34 -6 -38 0 -28 C 2 -44 12 -46 16 -32 C 20 -46 32 -44 30 -28 C 40 -36 46 -26 36 -16 Z" fill="#D8322A" ${stk(5)}/>` +
+    `<path d="M 22 ${f1(4 + ab * 0.5)} C 18 ${f1(22 + ab * 0.5)} 30 ${f1(34 + ab * 0.5)} 34 ${f1(18 + ab * 0.5)} C 34 ${f1(10 + ab * 0.5)} 28 ${f1(4 + ab * 0.5)} 22 ${f1(4 + ab * 0.5)} Z" fill="#C82A24" ${stk(4.5)}/>` +
+    `<path d="M 30 -6 L ${f1(58)} ${f1(-2 - ab * 0.5)} L 30 4 Z" fill="#F2B530" ${stk(4)}/><path d="M 30 4 L ${f1(54)} ${f1(6 + ab)} L 28 10 Z" fill="#E0A020" ${stk(4)}/>` +
+    `<circle r="24" fill="#E8942E" ${stk(5.5)}/><path d="M 6 -14 C 26 -16 34 -2 30 12 C 20 18 8 14 4 4 Z" fill="#D8463A"/>` +
+    `<ellipse cx="16" cy="-4" rx="5.5" ry="${f1(Math.max(1, 5.5 * (1 - pisc)))}" fill="#FFB020" ${stk(2.5)}/>` + (pisc < 0.5 ? `<circle cx="17" cy="-4" r="2.6" fill="${C.d1}"/>` : '') + `</g>`;
+  // os arcos de som
+  let arcos = '';
+  if (cant) for (let k = 0; k < 3; k++) {
+    const u = ((t - tc) * 2.2 + k / 3) % 1, r = 30 + 70 * u, a0 = ((ang - 18) * PI) / 180, bx = hx + Math.cos(a0) * 60, by = hy + Math.sin(a0) * 60;
+    arcos += `<path d="M ${f1(bx + Math.cos(a0 - 0.6) * r)} ${f1(by + Math.sin(a0 - 0.6) * r)} A ${f1(r)} ${f1(r)} 0 0 1 ${f1(bx + Math.cos(a0 + 0.6) * r)} ${f1(by + Math.sin(a0 + 0.6) * r)}" fill="none" stroke="#FFF4DA" stroke-width="7" stroke-linecap="round" opacity="${r3(0.9 * (1 - u))}"/>`;
+  }
+  const g = `<ellipse cx="10" cy="2" rx="56" ry="9" fill="#000" opacity="0.25"/>` + pernas +
+    `<g transform="rotate(${f1(corpoRot)} 10 -60)">${cauda}${corpo}${pesc}${cab}</g>` + arcos;
+  return `<g transform="translate(${f1(x)} ${f1(y)}) scale(${r3(s * fl)} ${r3(s)})">${g}</g>`;
+}
+
+// ---------------------------------------------------------------- o fogo
+// Uma língua de fogo orgânica: base em (x, y), largura w, altura h; a borda ondula no tempo e a ponta balança.
+function _chama(x, y, w, h, t, ph, sp, vento = 0) {
+  const sway = (v) => (Math.sin(t * sp * 0.55 - v * 3.2 + ph) * 0.16 + Math.sin(t * sp * 1.3 - v * 5 + ph * 2) * 0.05) * w * Math.pow(v, 1.3) + vento * v * v * h * 0.25;
+  const hw = (v) => (w / 2) * Math.pow(1 - Math.pow(v, 1.5), 0.9) * (1 + 0.28 * Math.sin(PI * Math.min(1, v * 1.6)));
+  const wob = (v, k) => w * 0.07 * Math.sin(t * sp * 1.7 + v * 9 + ph + k) * Math.sin(PI * v);
+  const L = [], R = [];
+  [0, 0.18, 0.36, 0.54, 0.7, 0.84].forEach((v) => { const yy = y - v * h; L.push([x + sway(v) - hw(v) - wob(v, 0), yy]); R.unshift([x + sway(v) + hw(v) + wob(v, 2), yy]); });
+  const tip = [x + sway(1), y - h];
+  return curva([...L, tip, ...R, [x + w * 0.42, y + w * 0.1], [x, y + w * 0.16], [x - w * 0.42, y + w * 0.1]]);
+}
+// Fogueira de 3 camadas (vermelho-laranja fora, laranja, amarelo-branco no miolo), línguas que se soltam e sobem.
+// Mesma assinatura da antiga: base em (x, y), largura w, altura h; o.n línguas; o.halo; o.semHalo; o.vento; o.op.
+function fogueira(x, y, w, h, t, seed, o = {}) {
+  const r = rng(seed), n = o.n || 5, vento = o.vento || 0;
+  const L = [];
+  for (let k = 0; k < n; k++) {
+    const u = n === 1 ? 0.5 : k / (n - 1), mid = 1 - Math.abs(u - 0.5) * 2;
+    L.push({ x: x + (u - 0.5) * w * 0.62, w: w * (0.42 + 0.2 * mid), h: h * (0.5 + 0.5 * mid) * (0.88 + 0.08 * Math.sin(t * (7 + k) + k * 2.1) + 0.05 * Math.sin(t * 17 + k)), ph: r() * 6.28, sp: 6 + r() * 4 });
+  }
+  const camada = (kw, kh, fill, extra = '') => L.map((c) => `<path d="${_chama(c.x, y, c.w * kw, c.h * kh, t, c.ph, c.sp, vento)}" fill="${fill}" ${extra}/>`).join('');
+  let g = o.semHalo ? '' : brilho(x, y - h * 0.35, Math.max(w, h) * 1.0 * (o.halo || 1), Math.min(0.95, 0.6 * (o.halo || 1)) * (o.op ?? 1), 'pnFogo');
+  g += camada(1, 1, '#A8280E', `stroke="#7A1A0A" stroke-width="${f1(Math.max(3, w * 0.03))}" stroke-linejoin="round"`) + camada(1, 1, '#E8481C');
+  // línguas soltas que sobem e somem
+  for (let k = 0; k < 4; k++) { const p = (t * (1.3 + k * 0.17) + k * 0.31) % 1, c = L[(k * 2 + 1) % n], sz = (1 - p) * 0.3 + 0.1; g += `<path d="${_chama(c.x + Math.sin(t * 3 + k) * w * 0.05, y - c.h * (0.62 + 0.45 * p), c.w * sz, c.h * sz * 0.8, t, c.ph + k, c.sp)}" fill="${p < 0.5 ? '#FF8A2A' : '#E8481C'}" opacity="${r3(1 - p)}"/>`; }
+  g += camada(0.72, 0.74, '#FF8E2A') + camada(0.46, 0.5, '#FFC94A') + camada(0.24, 0.3, '#FFF3C8');
+  return OP(o.op ?? 1, g);
+}
+// lenha: tora com casca, ponta clara e a brasa acesa na ponta de dentro. De (x0, y0) a (x1, y1), espessura e.
+function tora(x0, y0, x1, y1, e, t, k = 0) {
+  const a = Math.atan2(y1 - y0, x1 - x0), nx = -Math.sin(a) * e / 2, ny = Math.cos(a) * e / 2, b = 0.6 + 0.4 * Math.sin(t * 5 + k * 1.7);
+  return `<path d="M ${f1(x0 + nx)} ${f1(y0 + ny)} L ${f1(x1 + nx)} ${f1(y1 + ny)} L ${f1(x1 - nx)} ${f1(y1 - ny)} L ${f1(x0 - nx)} ${f1(y0 - ny)} Z" fill="#5A3820" ${stk(Math.max(3, e * 0.16))}/>` +
+    `<path d="M ${f1(x0 + nx * 0.4)} ${f1(y0 + ny * 0.4)} L ${f1(x1 + nx * 0.4)} ${f1(y1 + ny * 0.4)}" stroke="#7A5232" stroke-width="${f1(e * 0.18)}" stroke-linecap="round"/>` +
+    `<ellipse cx="${f1(x0)}" cy="${f1(y0)}" rx="${f1(e * 0.32)}" ry="${f1(e * 0.5)}" transform="rotate(${f1((a * 180) / PI)} ${f1(x0)} ${f1(y0)})" fill="#C89058" ${stk(Math.max(2.5, e * 0.12))}/>` +
+    `<circle cx="${f1(x1)}" cy="${f1(y1)}" r="${f1(e * 0.55)}" fill="#FF6A1E" opacity="${r3(0.7 * b)}"/>`;
+}
+
+// ---------------------------------------------------------------- Pedro: cabelo com volume e mechas, barba definida
+const _cab = (o, inner) => { const s = o.s || 1, fx = o.flip ? -1 : 1, sq = o.squash || 0, wk = o.walk, sw = wk == null ? 0 : Math.sin(wk);
+  const bob = (o.bob || 0) - (wk == null ? 0 : Math.abs(sw) * 13), lean = (o.lean || 0) + (wk == null ? 0 : sw * 4.5);
+  return `<g transform="translate(${f1(o.x)} ${f1(o.y)}) rotate(${f1(lean)}) scale(${r3(s * fx * (1 + sq * 0.6))} ${r3(s * (1 - sq))})"><g transform="translate(0 ${f1(bob)})"><g transform="translate(${f1(o.hx || 0)} ${f1(-398 + (o.hy || 0))}) rotate(${f1(o.tilt || 0)} 0 92)">${inner}</g></g></g>`; };
+// cabelo de frente: a massa por cima com as bordas em mechas e a franja em três pontas que caem na testa
+function cabeloFrente(hc) {
+  const P = [];
+  for (let i = 0; i <= 14; i++) { const a = PI * (0.93 + i * 0.0814), r = 112 + (i % 2 ? 9 : -2); P.push([Math.cos(a) * r, Math.sin(a) * r - 4]); }
+  P.push([98, -10], [88, -40], [66, -60], [50, -50], [32, -72], [12, -60], [-6, -76], [-28, -62], [-50, -72], [-68, -58], [-88, -38], [-99, -8]);
+  const d = curva(P);
+  return `<path d="${d}" fill="${hc}" ${stk(6)}/>` +
+    `<path d="M -70 -84 Q -40 -104 -10 -100 M 10 -104 Q 46 -104 70 -82 M -84 -56 Q -60 -82 -34 -88 M 40 -88 Q 66 -82 82 -58 M -20 -84 q 8 -8 20 -6" fill="none" stroke="${shade(hc, 1.9)}" stroke-width="5" stroke-linecap="round" opacity="0.6"/>`;
+}
+// textura da barba curta (cachos nas laterais e no queixo, longe da boca)
+function barbaTex(hc, bL = 6) {
+  return `<path d="M -88 20 q -6 12 2 22 M -80 52 q -8 12 0 22 M -60 86 q -6 12 4 20 M 88 20 q 6 12 -2 22 M 80 52 q 8 12 0 22 M 60 86 q 6 12 -4 20 M -24 ${118 + bL} q 6 10 16 8 M 24 ${118 + bL} q -6 10 -16 8" fill="none" stroke="${shade(hc, 2.1)}" stroke-width="4.5" stroke-linecap="round" opacity="0.55"/>` +
+    `<path d="M -96 -4 C -104 70 -62 ${136 + bL} 0 ${140 + bL} C 62 ${136 + bL} 104 70 96 -4" fill="none" stroke="#0A0808" stroke-width="3" opacity="0.4"/>`;
+}
+// cabelo de costas: a cabeça toda de cabelo, com a borda em mechas e as pontas caindo na nuca
+function cabeloCostas(hc) {
+  const P = [];
+  for (let i = 0; i <= 12; i++) { const a = PI * (0.86 + i * 0.1067), r = 104 + (i % 2 ? 5 : 0); P.push([Math.cos(a) * r, Math.sin(a) * r]); }
+  P.push([96, 44], [70, 72], [52, 62], [34, 84], [14, 70], [-6, 86], [-26, 70], [-46, 84], [-62, 66], [-84, 70], [-98, 40]);
+  return `<path d="${curva(P)}" fill="${hc}" ${stk(6.5)}/>` +
+    `<path d="M -60 -70 Q -20 -50 -34 10 M 0 -96 Q 30 -50 16 20 M 50 -76 Q 74 -30 58 30 M -80 -20 Q -66 10 -74 46 M 80 -10 Q 70 20 78 50" fill="none" stroke="${shade(hc, 1.9)}" stroke-width="5" stroke-linecap="round" opacity="0.5"/>`;
+}
+// Pedro de frente: o fig com o cabelo novo por cima (o fig desenha sem cabelo; a barba fica dele, com a textura)
+function figPedro(o) {
+  const c = o.c || PEDRO, F = fig({ ...o, c: { ...c, hairType: null } });
+  const extra = _cab(o, barbaTex(c.hair, c.beardLen) + cabeloFrente(c.hair));
+  const cab = F.cabeca + extra;
+  F.tudo = F.tudo.replace(F.cabeca, cab); F.cabeca = cab;
+  return F;
 }

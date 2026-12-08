@@ -16,8 +16,8 @@
 # - Música: nenhuma chamada à ElevenLabs. Só trechos de peças já geradas para outros episódios (jezabel-historia/ato1,
 #   jesus-dormiu-na-tempestade/gancho).
 # - Efeitos: a lista SOM do scenes.js, da biblioteca assets/sons/; os que ela não tem (ondas, passo na água, o corte da
-#   espada, o impacto do nome, o fogo que se aviva, o tique) são feitos aqui, a partir dela ou por síntese. Sem galo:
-#   a biblioteca não tem e o sintetizado não convence.
+#   espada, o impacto do nome, o fogo que se aviva, o tique, o canto do galo) são feitos aqui, a partir dela ou por síntese. O galo:
+#   a biblioteca não tem; é feito aqui por síntese (galo_canto).
 # - Mixagem: volume final em -14 LUFS, pico em -1,2 dBFS. Só numpy e ffmpeg.
 import json, os, subprocess, sys
 import numpy as np
@@ -260,6 +260,24 @@ def fogo_sobe(t, vol):
     """A fogueira que se aviva: um sopro grave (o whoosh mais lento) e um estouro de brasas."""
     som('whoosh2', t - 0.1, pk=-30 + 24 * vol, taxa=0.7, lo=120, hi=4000)
     som('brasas', t, pk=-32 + 24 * vol, dur=1.2, sai=0.6)
+def galo_canto(t, vol):
+    """Canto de galo por síntese (a biblioteca não tem): quatro sílabas ("co-co-ri-cóóó") com glissando, série harmônica
+    áspera (aspereza a ~70 Hz), dois formantes, um pouco de sopro, e a sala (ele está longe, em cima do muro)."""
+    sil = [(0.00, 0.11, 560, 640), (0.15, 0.11, 600, 700), (0.30, 0.15, 700, 860), (0.49, 0.62, 820, 900)]
+    n = int(1.25 * SR); tt = np.arange(n) / SR; f = np.zeros(n); a = np.zeros(n)
+    for (t0, d, f0, f1_) in sil:
+        j = (tt >= t0) & (tt < t0 + d); u = (tt[j] - t0) / d
+        if d > 0.3: f[j] = f0 + (f1_ - f0) * np.sin(np.pi * np.minimum(1, u * 1.6) / 2) - 120 * np.clip((u - 0.65) / 0.35, 0, 1) ** 2
+        else: f[j] = f0 + (f1_ - f0) * u
+        a[j] = np.interp(u, [0, 0.12, 0.8, 1], [0, 1, 0.9, 0]) if d < 0.3 else np.interp(u, [0, 0.05, 0.75, 1], [0, 1, 0.85, 0])
+    f = np.where(f > 0, f, 600) * (1 + 0.012 * np.sin(2 * np.pi * 7 * tt))
+    fase = 2 * np.pi * np.cumsum(f) / SR
+    x = sum(np.sin(k * fase) / k ** 0.6 for k in range(1, 14))
+    x *= 1 + 0.35 * np.sin(2 * np.pi * 70 * tt)                       # aspereza
+    x = x * a + 0.12 * passa(rng.standard_normal(n), lo=1500, hi=6000) * a
+    x = passa(x, lo=450, hi=5200)
+    x = eq(np.stack([x, x], 1), [(300, -12), (900, 0), (1500, 4), (2300, 0), (3200, 3), (4500, -4), (8000, -14)])
+    som(None, t, pk=-30 + 24 * vol, x=x, rev=0.45, sai=0.1)
 def tique(t, vol):
     n = int(0.06 * SR); tt = np.arange(n) / SR; x = np.sin(2 * np.pi * 2400 * tt) * np.exp(-tt / 0.012)
     som(None, t, pk=-30 + 24 * vol, x=np.stack([x, x], 1), rev=0.2)
@@ -273,11 +291,12 @@ for c in cues:
         if nome == 'ondas': ondas(t, min(DUR, t + dur), vol)
         elif nome == 'passo_agua': passo_agua(t, vol)
         elif nome == 'tique': tique(t, vol)
+        elif nome == 'galo': galo_canto(t, vol)
         elif nome == 'fogo_sobe': fogo_sobe(t, vol)
         elif nome == 'corte':                                 # o golpe da espada: o corte rápido (a espada acelerada) e o ar
             som('espada', t, pk=pk, taxa=1.35, dur=0.35, sai=0.12, rev=0.2); som('chicote_a', t - 0.03, pk=pk - 8, taxa=1.2, dur=0.25, sai=0.1)
         elif nome == 'nome':                                  # "Pedro": golpe grave, sino e o brilho
-            golpe(t, pk=-11, cauda=2.0, estalo=-9); som('sino_grave', t, pk=-16, graves=True, rev=0.35, sai=1.0); brilho_nome(t + 0.03, -21)
+            golpe(t, pk=-8.5, cauda=2.0, estalo=-8); som('sino_grave', t, pk=-14, graves=True, rev=0.35, sai=1.0); brilho_nome(t + 0.03, -19)
         elif nome == 'voo':                                   # o voo da câmera: o fim do riser, que para de uma vez antes do golpe
             x = aparar(lerc('riser')); e_ = nivel(x, 0.01); x = x[:(int(np.nonzero(e_ > e_.max() * db2(-18))[0][-1]) + 1) * (SR // CR)]   # sem o silêncio do fim
             x = x[max(0, len(x) - int((dur + 0.25) * SR)):]; som(None, t + dur - 0.08 - len(x) / SR, pk=pk, x=x, ent=0.3, sai=0.015, rev=0.12)
