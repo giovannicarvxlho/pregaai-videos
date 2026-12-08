@@ -129,6 +129,17 @@ Qual dessas 4 respostas mais falou com você? 👇
 #históriasbíblicas #jesus #marcos4 #fé #bíblia
 ```
 
+**Comentário fixado** (o link no comentário do Instagram não é clicável, por isso vai para a bio)
+```
+Qual das 4 falou com você? Responde com o número 👇
+1. Os outros barcos na travessia
+2. Jesus dormindo na popa
+3. A acusação no lugar da oração
+4. A pergunta depois que o mar calou
+
+📱 Plano de leitura de Marcos 4, um pouco por dia: PregaAI, link na bio (no iPhone: app.pregaai.com)
+```
+
 **Capa:** `instagram/longo-capa.jpg` (1080×1920, de `capa-instagram-longo.html`): Jesus dormindo na popa com a lamparina, a cena do próprio vídeo, sem texto; o rosto fica no miolo 3:4 da grade. Ela sobe como capa personalizada na hora de publicar.
 
 **Configurações:** "Informação de IA" ligado (obrigatório: a narração tem voz realista); comentários ligados; sem música do app (o vídeo já tem trilha). Link da bio: `pregaai.com/?utm_source=instagram&utm_medium=bio`.
