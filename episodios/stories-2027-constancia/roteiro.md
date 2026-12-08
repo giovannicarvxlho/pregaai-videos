@@ -16,7 +16,7 @@
 
 ## Formato
 - 1080×1920, cena desenhada em 9:16 (não é recorte de longo), legenda em Anton no padrão dos curtos.
-- **Uma narração, duas saídas:** o Reel inteiro para o feed (~55 a 60 s com o cartão final, dentro da regra de 50 a 60 s) e o mesmo vídeo cortado em 4 stories, um por parte, para o destaque. Cada story fica com 10 a 20 s (o Instagram aceita até 60 s por story).
+- **Uma narração, duas saídas:** o Reel inteiro para o feed (~55 a 60 s com o cartão final, dentro da regra de 50 a 60 s) e o mesmo vídeo cortado em 3 stories, um por parte, para o destaque. Cada story fica com 13 a 24 s (o Instagram aceita até 60 s por story).
 - Stories: nada importante nos 250 px de cima (barra de progresso e perfil) nem nos ~300 px de baixo (campo de resposta). No story 4, um espaço vazio no miolo para o adesivo de link, colocado no app.
 
 ## Para ler e validar (v3)
@@ -33,7 +33,7 @@ Se 2026 foi assim pra você, 2027 não precisa ser. Baixa o aplicativo Prega aí
 
 **Texto do 1º quadro (teste em curso):** "POR QUE ELE PAROU EM GÊNESIS 3?"
 
-Fala de 43 s; com `SPEED = 1.05` (e não 1,2, que deixaria o Reel abaixo de 50 s), o gancho falado termina em 6,9 s e o Reel tem 50,2 s.
+Fala de 43 s; com `SPEED = 1.05` (e não 1,2, que deixaria o Reel abaixo de 50 s), o gancho falado termina em 6,9 s. Na animação v4, a parte 2 termina com 5,4 s sem fala (`partes/pausas.json`, lido pelo `tools/juntar.py`): é a caminhada do Gênesis ao Apocalipse, só com imagem e música. Com isso o cartão final volta a durar ~5,7 s depois da fala (na v3 ele ficava ~12 s na tela) e o Reel tem 50,8 s.
 
 ## O que cada frase promete e onde está no app (conferido no código do `pregaai` em 2026-12-08)
 - "Contou pro aplicativo Prega aí que tinha quinze minutos por dia e queria ler a Bíblia inteira no ano... ganhou um plano só pra ele": onboarding em conversa (minutos por dia e o pedido da pessoa); a IA gera o plano (`docs/pregaai-funcionalidades-para-influencer.md`, seções 3 e 8). O app já mostra o pedido de terminar a Bíblia em um ano na demo do onboarding (`DemoScreen.tsx`: "365 dias", 1.189 capítulos dão pouco mais de 3 por dia).
@@ -41,11 +41,12 @@ Fala de 43 s; com `SPEED = 1.05` (e não 1,2, que deixaria o Reel abaixo de 50 s
 - "A meta é chegar em dezembro...": é a meta do personagem, não um resultado do app.
 - Nada promete "grátis" nem número de resultado (regra do `PRODUCT.md`).
 
-## Plano visual (v3)
-- Mateus no boneco articulado (`boneco-lib.js`), roupa de hoje, mãos sem dedos.
-- S1: o réveillon de 2026 com a Bíblia levantada; a Bíblia empoeirada com a fita em "GÊNESIS 3" e o calendário virando até março; ele folheando sem rumo; a folha de 2026 cai, entra 2027 e a Bíblia limpa.
-- S2: o celular em close com as telas do app redesenhadas no traço (branco, azul `#2383E2`): a conversa, o plano de 365 dias com Gênesis 1 a 3 no Dia 1, o aquário da ofensiva ganhando peixes; depois, o caminho do GÊNESIS à bandeira do APOCALIPSE, com o calendário de dezembro de 2027.
-- S3: Mateus olha para a câmera; cartão final.
+## Plano visual (v4, 2026-12-08)
+Animação refeita a pedido do Giovanni ("não gostei muito da animação agora... retrabalhar ela, deixando MUITO MELHOR"), com o mesmo texto e a mesma voz da v3. O que a v3 tinha de fraco: 19 s seguidos sem o Mateus (celular num fundo azul e um diagrama), quase todo plano com uma pose parada e um empurrão lento, cartão final de ~12 s e cenário vazio.
+- Mateus no boneco articulado (`boneco-lib.js`), roupa de hoje, mãos sem dedos; aparece em quase todo plano e age (antecipação, reação, queda). Câmera com movimento em cada plano (aproxima, afasta, chicote).
+- S1: réveillon de 2026 num plano só: o rosto dele, a Bíblia erguida com confete, a batida na mesa, chicote até o calendário; as folhas de JAN e FEV voam, os dias passam na janela, a poeira e a teia chegam; ele reaparece atrás da mesa, sem graça, e o plano fecha na aba marcadora: GÊNESIS 3. Depois sopra a poeira, folheia, as dúvidas aparecem e ele desaba. A folha de DEZEMBRO 2026 é arrancada, entra JANEIRO 2027 com fogos; no quarto, ele pega o celular, decidido.
+- S2: manhã, café e celular; o selo do app; a conversa digitada e enviada na tela (as telas do app redesenhadas no traço, com o texto real do app); o plano entra, ele comemora; o Dia 1 abre nos 3 capítulos; ele lê e ganha o visto; no aquário, um peixe por dia mergulha até "Uma semana no aquário". A meta: a bandeira no morro e DEZEMBRO 2027; ele sai da placa GÊNESIS e anda (sem fala) pelas placas dos livros, com o dia virando noite, chuva, folhas, os meses passando e o cardume da ofensiva atrás; a bandeira (APOCALIPSE) fica mais perto, e ele não chega: é a meta, não o resultado.
+- S3: de pé, falando com quem assiste: o balão de 2026 (a Bíblia com poeira), a mão para a câmera em "você", o balão de 2027 (os peixes); em "não", ele afasta o 2026. O cartão final abre em círculo.
 
 ## 10 aberturas candidatas (nota: a + b + c, de 0 a 3 cada)
 v2: escolhida a pergunta-paradoxo, "O Mateus prometeu ler a Bíblia todo dia. Então por que, em março, o marcador ainda tava em Gênesis três?" (a1 b3 c3 = 7; a rubrica dá pouco em (a) a esta forma, como nas tentações). A 2ª frase começa a responder: "Ele abria numa página qualquer e não sabia por onde seguir."
