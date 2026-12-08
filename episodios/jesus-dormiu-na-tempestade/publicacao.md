@@ -104,7 +104,34 @@ Google Play e o logotipo do Google Play são marcas da Google LLC.
 
 ## Instagram
 
-Sem vídeo novo: o Instagram não recebe o longo, e os curtos da tempestade já foram publicados em 16, 17 e 20/11.
+**Quando postar**
+
+| Quando | Vídeo | Capa |
+|---|---|---|
+| a definir com o Giovanni | `instagram/longo.mp4` | `instagram/longo-capa.jpg` |
+
+### Longo: `instagram/longo.mp4` (2026-12-08)
+
+Pedido do Giovanni em 2026-12-08: o longo com o texto do gancho no 1º quadro ("POR QUE JESUS DORMIU / NA TEMPESTADE?"), no padrão do longo de Pilatos, para o Instagram. É a versão do TikTok ("O link tá na bio." na pausa do app e o fim em "só manda."), porque o Instagram também manda a pessoa para a bio. O vídeo tem 5 min: Reel com mais de 3 min não é recomendado a quem não segue a conta (ver "Especificações por rede" no `AGENTS.md`), então o alcance fica perto dos seguidores. Os curtos da tempestade já foram publicados em 16, 17 e 20/11.
+
+**Legenda**
+```
+Por que Jesus dormiu na tempestade? Veio um forte vendaval, as ondas se lançavam sobre o barco, que foi se enchendo de água, e Jesus dormia na popa, com a cabeça sobre um travesseiro.
+
+Os discípulos o acordaram: "Mestre, não te importas que morramos?" Uma ordem dele, e o mar se acalmou. Depois, Jesus perguntou por que eles tinham tanto medo.
+
+📖 Base bíblica: Marcos 4:35-41
+
+Qual dessas 4 respostas mais falou com você? 👇
+
+📱 Quer ler Marcos 4 inteiro, um pouco por dia? O PregaAI monta seu plano de leitura: link na bio.
+
+#históriasbíblicas #jesus #marcos4 #fé #bíblia
+```
+
+**Capa:** `instagram/longo-capa.jpg` (1080×1920, de `capa-instagram-longo.html`): Jesus dormindo na popa com a lamparina, a cena do próprio vídeo, sem texto; o rosto fica no miolo 3:4 da grade. Ela sobe como capa personalizada na hora de publicar.
+
+**Configurações:** marcar como conteúdo com IA, se o app pedir; comentários ligados; sem música do app (o vídeo já tem trilha).
 
 ## Conferência na NVI
 
