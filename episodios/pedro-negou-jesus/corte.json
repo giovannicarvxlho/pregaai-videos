@@ -1,0 +1,126 @@
+{
+ "fonte": "pedro-negou-jesus",
+ "saidas": [
+  {
+   "nome": "pedro-negou-jesus-curto-1-ig",
+   "layout": "foco",
+   "cta": false,
+   "cartao": 5,
+   "cartao_inicio": 567.32,
+   "refs": [
+    "João 13",
+    "Mateus 26",
+    "João 21"
+   ],
+   "folga": 0.2,
+   "inicio": 0.15,
+   "gancho": "COMO ELE IA *MORRER*?",
+   "frases": [
+    158,
+    159,
+    137,
+    138,
+    139,
+    140,
+    141,
+    142,
+    143,
+    144,
+    145,
+    146,
+    155
+   ],
+   "foco": {
+    "padrao": {
+     "cx": 960
+    },
+    "frase": {
+     "158": {
+      "cx": 680,
+      "ate": {
+       "cx": 1260
+      }
+     },
+     "159": {
+      "cx": 760
+     },
+     "137": {
+      "cx": 740
+     },
+     "142": {
+      "cx": 1240
+     },
+     "143": {
+      "cx": 1240
+     }
+    }
+   }
+  },
+  {
+   "nome": "pedro-negou-jesus-curto-2-ig",
+   "layout": "foco",
+   "cta": false,
+   "cartao": 5,
+   "cartao_inicio": 567.32,
+   "refs": [
+    "Mateus 16",
+    "Mateus 26"
+   ],
+   "folga": 0.2,
+   "inicio": 0.15,
+   "gancho": "QUEM PEDRO DEVIA *NEGAR*?",
+   "frases": [
+    160,
+    161,
+    15,
+    16,
+    17,
+    18,
+    19,
+    21,
+    23,
+    113,
+    114,
+    1,
+    155
+   ],
+   "foco": {
+    "padrao": {
+     "cx": 960
+    },
+    "frase": {
+     "160": {
+      "cx": 1060
+     },
+     "161": {
+      "cx": 420,
+      "ate": {
+       "cx": 820
+      }
+     },
+     "18": {
+      "cx": 1340
+     },
+     "19": {
+      "cx": 780
+     },
+     "113": {
+      "cx": 820,
+      "ate": {
+       "cx": 1100
+      }
+     },
+     "114": {
+      "cx": 820,
+      "ate": {
+       "cx": 1100
+      }
+     },
+     "1": {
+      "cx": 560
+     }
+    }
+   }
+  }
+ ]
+}

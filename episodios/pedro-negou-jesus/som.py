@@ -6,6 +6,7 @@
 #   node episodios/pedro-negou-jesus/tempos_som.cjs     (efeitos das cenas -> som.json)
 #   python3 episodios/pedro-negou-jesus/som.py          (out/pedro-negou-jesus-sem-trilha.mp4 -> out/pedro-negou-jesus.mp4)
 #   --so-fundo   grava também o fundo (música + efeitos, sem a voz), para medir
+#   --so-musica  grava também só a música, como entra no fundo (para os curtos)
 #
 # O desenho da trilha:
 #   gancho (0 s ao fim(11))  a música entra baixa no 1º quadro e cresce frase a frase até "Pedro" (riser e impacto); o
@@ -411,6 +412,8 @@ for (t0, t1, nome, gl) in MUSICA:
 jm = JF; print(f"  fundo inteiro (música + efeitos) na fala: {lufs(fundo[jm])[0] - lufs(voz[jm])[0]:+5.1f} LU em relação à voz")
 wav = SAIDA[:-4] + '.wav'; gravar(mix, wav)
 if '--so-fundo' in sys.argv: gravar(fundo_f, SAIDA[:-4] + '-fundo.wav')
+# só a música, no mesmo ganho e com a mesma redução do fundo (os curtos tocam a música a 50%, sem abaixar os efeitos)
+if '--so-musica' in sys.argv: gravar(BUS['musica'] * db2(g) * subir(red, len(fundo))[:, None], SAIDA[:-4] + '-musica.wav')
 # só a música, no mesmo ganho e com a mesma redução do fundo (os curtos podem abaixar a música sem abaixar os efeitos)
 if '--so-audio' not in sys.argv:
     video, saida = VIDEO, SAIDA

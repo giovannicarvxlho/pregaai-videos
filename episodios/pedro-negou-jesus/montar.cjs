@@ -3,6 +3,7 @@
 //   cenas/1.js ... cenas/N.js   um bloco de cenas cada (bloco k = parte k do roteiro), no formato:
 //       const BLOCO_3 = (() => { ...; return { cenas: [{ a, b, f, ref, dark, cut }, ...], som: [[t, 'nome', vol], ...] }; })();
 //     O bloco k cobre de LIMITES[k - 1] a LIMITES[k] (comum.js). Bloco que ainda não existe vira um cartão de espera.
+//   cenas/curto.js   as aberturas próprias dos curtos (frases depois do fim do longo), com trechos das cenas do longo
 //   N = número de partes do data.js (PARTS); na prévia do gancho, 1. Com o data.js da prévia (DURATION menos de 2 s depois
 //   da fala), o vídeo termina sem a tela final.
 //
@@ -30,7 +31,8 @@ if (k == null) {
   const blocos = Array.from({ length: N }, (_, i) => `...BLOCO_${i + 1}.cenas`).join(', ');
   s += `\n// ====================================================================== linha do tempo\n` + (PREVIA
     ? `// prévia do gancho: sem a tela final\nconst SCENES = comLegenda([${blocos}]);\n`
-    : `const scFim = (t) => telaFinal(t, AUDIO_END + 0.2);\nconst SCENES = [...comLegenda([${blocos}]),\n  { a: AUDIO_END + 0.2, b: DURATION + 1, f: scFim, ref: null, end: true, cut: true }];\n`);
+    : `const scFim = (t) => telaFinal(t, AUDIO_END + 0.2);\nconst SCENES = [...comLegenda([${blocos}]),\n  { a: AUDIO_END + 0.2, b: DURATION + 1, f: scFim, ref: null, end: true, cut: true }];\n` +
+      (existe('curto') ? ler('curto.js') + `\n// as aberturas dos curtos, depois do fim do longo (cenas/curto.js)\nSCENES.push(...curtoCenas(SCENES.slice()));\n` : ''));
   s += `// efeitos sonoros de cada bloco, no instante da animação: [t, 'nome', volume] (função, como o tempos_som.cjs espera)\nconst SOM = () => [${Array.from({ length: N }, (_, i) => `...BLOCO_${i + 1}.som`).join(', ')}];\n`;
   fs.writeFileSync(path.join(AQUI, 'scenes.js'), s);
   console.log(`scenes.js: ${N} bloco(s)${PREVIA ? ' (prévia, sem tela final)' : ''}`);
