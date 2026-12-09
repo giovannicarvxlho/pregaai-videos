@@ -495,10 +495,13 @@ function scVoce(t) {
 }
 
 // ------------------------------------------------------------------ cartão final dos curtos (regra de 2026-11-30)
+// Desde 2026-12-09 o app está na App Store: o selo dela vem primeiro (regra da Apple), com a mesma altura visível
+// do da Google Play (166 px; o PNG do Google tem 25 px de folga em cima e embaixo nessa largura), no lugar de
+// "No iPhone: app.pregaai.com", e a linha de marca da Apple entra no rodapé.
 function cartaoPlano(t, t0) {
   const lt = t - t0;
   const swim = E.out(prog(lt, 0.15, 1.0)), fx = lerp(-420, 0, swim), wig = Math.sin(lt * 9) * 6 * (1 - swim * 0.7);
-  const wm = E.out(prog(lt, 0.6, 1.1)), hd = E.out(prog(lt, 0.9, 1.3)), bd = pop(lt, 1.25, 0.45), ip = E.out(prog(lt, 1.65, 2.05)), lg = E.out(prog(lt, 1.85, 2.25));
+  const wm = E.out(prog(lt, 0.6, 1.1)), hd = E.out(prog(lt, 0.9, 1.3)), bd = pop(lt, 1.25, 0.45), gp = pop(lt, 1.45, 0.45), lg = E.out(prog(lt, 1.85, 2.25));
   const up = (p) => `opacity:${f1(clamp(p) * 100) / 100};transform:translateY(${f1((1 - p) * 20)}px)`;
   const corpo = `<div style="opacity:${f1(prog(lt, 0.1, 0.3) * 100) / 100}"><div class="end" style="top:330px">
     <div class="logo">
@@ -506,10 +509,10 @@ function cartaoPlano(t, t0) {
       <svg class="wm" viewBox="0 0 651 100" preserveAspectRatio="none" style="opacity:${wm};transform:translateX(${f1((1 - wm) * 40)}px)">${wordmark(C.ink)}</svg>
     </div>
     <div class="end-head" style="${up(hd)};margin-top:70px">Faça seu plano sob medida</div>
-    <img class="play" src="assets/google-play-badge.png" style="margin-top:70px;width:560px;opacity:${f1(clamp(bd) * 100) / 100};transform:scale(${f1(bd * 100) / 100})">
-    <div class="end-web" style="${up(ip)};margin-top:44px">No iPhone: <b>app.pregaai.com</b></div>
+    <img class="play" src="assets/app-store-badge.svg" style="margin-top:70px;width:auto;height:166px;opacity:${f1(clamp(bd) * 100) / 100};transform:scale(${f1(bd * 100) / 100})">
+    <img class="play" src="assets/google-play-badge.png" style="margin-top:17px;width:560px;opacity:${f1(clamp(gp) * 100) / 100};transform:scale(${f1(gp * 100) / 100})">
   </div>
-  <div class="legal" style="opacity:${lg}">Google Play e o logotipo do Google Play são marcas da Google LLC.</div></div>`;
+  <div class="legal" style="opacity:${lg}">Apple, o logotipo da Apple e App Store são marcas da Apple Inc.,<br>registradas nos EUA e em outros países.<br>Google Play e o logotipo do Google Play são marcas da Google LLC.</div></div>`;
   // a tela branca abre em círculo por cima do último plano
   const abre = E.out(prog(lt, 0, 0.42));
   const svg = abre >= 1 ? `<rect width="${W}" height="${H}" fill="${C.paper}"/>` : scVoce(t0 - 0.01).svg + `<circle cx="540" cy="900" r="${f1(1250 * abre)}" fill="${C.paper}"/>`;
@@ -517,7 +520,7 @@ function cartaoPlano(t, t0) {
 }
 const T_APP = wtp(9, 'baixa') - 0.12;
 const scApp = (t) => cartaoPlano(t, T_APP);
-const PRELOAD = ['assets/google-play-badge.png'];
+const PRELOAD = ['assets/app-store-badge.svg', 'assets/google-play-badge.png'];
 
 // ------------------------------------------------------------------ linha do tempo
 // Os stories são cortados em CORTES: o 1º termina na virada (fim da parte 1) e o 2º, no fim da caminhada (a pausa sem
@@ -564,7 +567,7 @@ const SOM = (() => {
     [T_ANDA, 'passos_terra', 0.5, T_FIM_J - T_ANDA], [T_ANDA, 'passaros', 0.35, T_FIM_J - T_ANDA],
     // pra você
     [at(8), 'whoosh2', 0.4], [w(8, '2026') - 0.08, 'toque', 0.45], [w(8, 'você') - 0.1, 'whoosh2', 0.3], [w(8, '2027') - 0.08, 'notificacao', 0.45], [w(8, 'não'), 'whoosh2', 0.4],
-    [T_APP, 'whoosh2', 0.5], [T_APP + 0.15, 'notificacao', 0.5], [T_APP + 1.25, 'toque', 0.45],
+    [T_APP, 'whoosh2', 0.5], [T_APP + 0.15, 'notificacao', 0.5], [T_APP + 1.25, 'toque', 0.45], [T_APP + 1.45, 'toque', 0.35],
   ];
   T_PEIXES.forEach((td, i) => L.push([td + 0.28, 'toque', 0.36 + i * 0.03]));
   LIVROS.forEach(([, x]) => L.push([T_ANDA + 0.2 + (x - 40) / V_ANDA, 'toque', 0.3]));
