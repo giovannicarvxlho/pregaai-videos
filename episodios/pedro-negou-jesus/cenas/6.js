@@ -18,12 +18,19 @@ const BLOCO_6 = (() => {
   const C = { espia: T.mas - 0.1 };
   const PX = 960;                                                         // a porta
   const fio = (t) => ciscos(t, -200, -100, 2300, 1200, 14, 61, '#DDE4FF');
-  // quem entra pela porta, de costas: de (x0, 1080) em escala k0 até o vão (PX + dx, 860) em 0,6·k0, e some lá dentro
+  // quem entra pela porta, de costas. Até t1 anda na frente do muro, de (x0, 1120) em escala k0 até a soleira (PX + dx,
+  // 866) em 0,56 (o tamanho de quem está na porta); depois passa pelo vão (atrás do batente e da folha, recortado no vão)
+  // e some lá dentro. Devolve { frente, dentro }: dentro vai entre o fundo e a frente da fachada.
+  const VAO = `M ${PX - 100} 900 L ${PX - 100} 400 Q ${PX} 310 ${PX + 100} 400 L ${PX + 100} 900 Z`;
   function entra(t, t0, t1, x0, dx, k0, c, i) {
-    const u = E.inOut(prog(t, t0, t1)), some = clamp(1 - prog(t, t1 - 0.1, t1 + 0.35));
-    if (some <= 0.01) return '';
-    const x = lerp(x0, PX + dx, u), y = lerp(1120, 868, u), s = lerp(k0, k0 * 0.55, u);
-    return OP(some, costas({ x, y, s, c, t, noShadow: true, walk: u > 0 && u < 1 ? (t - t0) * 7 + i : null, armL: { to: [-100, -140] }, armR: { to: [100, -140] }, luz: [0, 0] }).tudo);
+    const r = { frente: '', dentro: '' };
+    if (t < t0 - 0.05 || t > t1 + 0.8) return r;
+    const u = E.inOut(prog(t, t0, t1)), v = prog(t, t1, t1 + 0.8), some = 1 - prog(t, t1 + 0.35, t1 + 0.8);
+    const x = v > 0 ? lerp(PX + dx, PX + dx * 0.4, v) : lerp(x0, PX + dx, u), y = v > 0 ? lerp(866, 846, v) : lerp(1120, 866, u), s = v > 0 ? lerp(0.56, 0.48, v) : lerp(k0, 0.56, u);
+    const g = costas({ x, y, s, c, t, noShadow: true, walk: (t - t0) * 7 + i, armL: { to: [-100, -140] }, armR: { to: [100, -140] }, luz: [0, 0] }).tudo;
+    r.y = y; if (v <= 0) r.frente = g;
+    else { const id = 'pnVao' + (UID++); r.dentro = `<clipPath id="${id}"><path d="${VAO}"/></clipPath><g clip-path="url(#${id})">${OP(some, g)}</g>`; }
+    return r;
   }
   // a moça da porta com a lamparina na mão direita (João 18:17)
   const comLamp = (t, k = 0.55) => (x, y) => lamparina(x - 8, y + 18, k, t);
@@ -67,18 +74,21 @@ const BLOCO_6 = (() => {
   // ---------------------------------------------------------------- 63. o outro discípulo entra com Jesus no pátio
   function scEntram(t) {
     const { fundo, frente } = fachada(t, { px: PX, abre: 1 });
-    let s = fundo;
-    // o porteiro (um servo) ao lado da porta: em "conhecido" acena com a cabeça para o discípulo
-    const ac = pulso(t, T.conhecido + 0.2, 0.7);
     // Jesus entre dois guardas, e o outro discípulo atrás
-    s += entra(t, at(63) - 0.6, at(63) + 2.2, 1300, 40, 1.05, GUARDA(1), 0) + entra(t, at(63) - 0.2, at(63) + 2.6, 1050, 0, 1.05, JESUS, 1) + entra(t, at(63) + 0.1, at(63) + 3.0, 800, -40, 1.05, GUARDA(2), 2);
-    s += entra(t, T.conhecido - 0.2, T.patio + 0.4, 1320, 0, 0.92, OUTRO, 3);
-    s += frente;
-    s += fig({ x: PX + 250, y: 880, s: 0.6, c: POVO(7), t, flip: true, noShadow: true, tilt: 8 * ac, face: { look: [0.6, 0.3], blink: piscar(t, 5), curve: 0.2 * ac } }).tudo;
+    const W = [entra(t, at(63) - 0.6, at(63) + 2.2, 1300, 20, 1.05, GUARDA(1), 0), entra(t, at(63) - 0.2, at(63) + 2.6, 1050, 0, 1.05, JESUS, 1),
+      entra(t, at(63) + 0.1, at(63) + 3.0, 800, -20, 1.05, GUARDA(2), 2), entra(t, T.conhecido - 0.2, T.patio + 0.4, 1320, 0, 0.92, OUTRO, 3)];
+    let s = fundo + W.map((w) => w.dentro).join('') + frente;
+    // a moça que cuida da porta (João 18:16-17), com a lamparina, encostada no muro ao lado do vão: em "conhecido" acena
+    // com a cabeça para o discípulo (é a mesma moça que depois deixa Pedro entrar e pergunta)
+    const ac = pulso(t, T.conhecido + 0.2, 0.7);
+    s += fig({ x: PX + 185, y: 868, s: 0.5, c: CRIADA, t, flip: true, noShadow: true, tilt: 8 * ac, bob: resp(t, 2) * 2,
+      face: { look: [-0.6, 0.3], blink: piscar(t, 5), curve: 0.2 * ac }, armR: { to: [120, -200], hand: 'mitt', prop: comLamp(t, 0.6) }, armL: { to: [-100, -140] } }).tudo;
+    // quem anda na frente do muro passa na frente dela
+    s += W.slice().sort((a, b) => (a.y || 0) - (b.y || 0)).map((w) => w.frente).join('');
     // Pedro, longe, na quina do muro, em sombra
-    const P = figPedro({ x: 170, y: 1010, s: 0.8, c: PEDRO, t, noShadow: true, lean: 6, face: caraPedro(t, { look: [0.95, 0] }), armL: { to: [-100, -150] }, armR: { to: [100, -150] } });
+    const P = figPedro({ x: 360, y: 1010, s: 0.8, c: PEDRO, t, noShadow: true, lean: 6, face: caraPedro(t, { look: [0.95, 0] }), armL: { to: [-100, -150] }, armR: { to: [100, -150] } });
     s += sil(P.tudo, { op: 0.7, rim: 'pnRimQ', dx: 5, dy: -3 });
-    const [cx, cy, z] = cmv(t, at(63), T.entrou, [960, 640, 1.2], [1080, 620, 1.32]);
+    const [cx, cy, z] = cmv(t, at(63), T.entrou, [960, 640, 1.2], [1030, 620, 1.25]);
     return O_(V2('', s, cx, cy, z, 0, 0, 0.3), { vig: 1.5 });
   }
   // ---------------------------------------------------------------- 64. "E Pedro ficou do lado de fora da porta."
@@ -126,7 +136,7 @@ const BLOCO_6 = (() => {
     const olha = E.out(prog(t, T.perguntou - 0.3, T.perguntou + 0.2));
     const o = { x: 1150, y: 1090, s: 1.3, c: CRIADA, t, flip: true, noShadow: true, lean: -6 * olha, bob: resp(t, 2) * 2,
       face: { look: [-0.8, 0.05], blink: piscar(t, 4), lid: 0.35 * olha, brow: [[0.5 * olha, 0.15], [-0.2, 0.3]], curve: -0.15, mw: 20, open: 0.32 * bocaDe(t, 66) },
-      armR: { to: L2([110, -150], [150, -250], olha), hand: 'mitt', prop: comLamp(t, 0.9) }, armL: { to: [-100, -150] } };
+      armR: { to: L2([125, -165], [178, -195], olha), hand: 'mitt', prop: comLamp(t, 0.9) }, armL: { to: [-100, -150] } };
     s += fig(o).tudo + calor(1000, 560, 380, 0.5);
     // o ombro e a nuca de Pedro, cortados na borda esquerda
     s += sil(costas({ x: 350, y: 1560, s: 1.9, c: PEDRO, t, noShadow: true, bob: resp(t) * 3, armL: { to: [-100, -150] }, armR: { to: [100, -150] }, luz: [1, 0.6] }).tudo, { op: 0.75, rim: 'pnRimQ', dx: 8, dy: -4 });
@@ -138,7 +148,7 @@ const BLOCO_6 = (() => {
     const { fundo, frente } = fachada(t, { px: PX, abre: 1 });
     let s = olhar(fundo + frente, PX - 300, 560, 2.6) + escurece(0.3);
     const nega = E.out(prog(t, T.nao67 - 0.2, T.nao67 + 0.15)), bal = nega * Math.sin((t - T.nao67) * 9) * (1 - prog(t, T.sou + 0.1, T.sou + 0.6));
-    const o = { x: 920, y: 1330, s: 1.55, c: PEDRO, t, noShadow: true, tilt: -2 + 6 * bal, hx: 6 * bal, lean: -3 * nega, bob: resp(t) * 3,
+    const o = { x: 920, y: 1200, s: 1.45, c: PEDRO, t, noShadow: true, tilt: -2 + 6 * bal, hx: 6 * bal, lean: -3 * nega, bob: resp(t) * 3,
       face: caraPedro(t, { look: [0.6, 0.2], wide: 0.3 * nega, brow: [[-0.7, 0.55], [-0.7, 0.55]], open: 0.35 * bocaDe(t, 67) }),
       armL: { to: L2([-100, -140], [-190, -290], nega), hand: 'open' }, armR: { to: L2([104, -140], [190, -290], nega), hand: 'open' } };
     s += figPedro(o).tudo + calor(1200, 520, 420, 0.5);
@@ -175,7 +185,7 @@ const BLOCO_6 = (() => {
     { a: at(62), b: at(63), f: scSegue, ref: [[seg(62), 'Mateus 26:58']], cut: true },
     { a: at(63), b: at(64), f: scEntram, ref: [[seg(63), 'João 18:15']], cut: true },
     { a: at(64), b: at(65), f: scFora, ref: [[seg(64), 'João 18:16']], cut: true },
-    { a: at(65), b: at(66), f: scVolta, ref: null },
+    { a: at(65), b: at(66), f: scVolta, ref: null, cut: true },
     { a: at(66), b: at(67), f: scPergunta, ref: [[seg(66), 'João 18:17']], cut: true },
     { a: at(67), b: at(68), f: scNaoSou, ref: null, cut: true },
     { a: at(68), b: at(69), f: scSoldado, ref: null, cut: true },
