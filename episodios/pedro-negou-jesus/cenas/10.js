@@ -179,7 +179,7 @@ const BLOCO_10 = (() => {
     s += B.tudo(gente);
     if (lanca > 0) s += rede(BX + 300, BY - 60, BX + 300 + 420 * lanca, BY - 40, 60 + 160 * cheia, Math.round(26 * cheia), { t, seed: 122, id: 'pnRede' });
     s += ondaFrente(t, { y: 880, hora: 'aurora', d: 0.85 });
-    const [cx, cy, z] = cmv(t, at(121), T.encheu, [800, 620, 1.0], [1250, 640, 1.2]);
+    const [cx, cy, z] = cmv(t, T.lancar + 0.2, T.encheu, [800, 620, 1.0], [1250, 640, 1.2]);
     return O_(V2(fundo, s, cx, cy, z + empurra(t, T.encheu, 0.05), 0, 0, 0.35), { vig: 1.4 });
   }
   // ---------------------------------------------------------------- 123. "É o Senhor!" e Pedro se joga no mar
@@ -191,11 +191,13 @@ const BLOCO_10 = (() => {
     const pul = pt(t, T.jogou - 0.15, T.mar);
     let gente = fig({ x: -100, y: BARCO.PISO, s: 1, c: JOAO, t, flip: true, noShadow: true, face: { look: [0.9, 0], wide: 0.5 * ap, curve: 0.4 * ap, open: 0.4 * bocaDe(t, 123) * (t < T.jogou ? 1 : 0) }, armR: { to: L2([104, -140], [280, -280], ap), hand: 'point' }, armL: { to: [-100, -140] } }).tudo;
     if (pul <= 0) gente += figPedro({ x: -500, y: BARCO.PISO, s: 1.05, c: PEDRO, t, flip: true, noShadow: true, face: caraPedro(t, { look: [0.9, 0], wide: 0.6 * ap, lid: 0, curve: 0.3 * ap }), armL: { to: [-100, -140] }, armR: { to: [104, -140] } }).tudo;
-    let s = B.tudo(gente);
+    // o salto é desenhado dentro do barco (atrás do casco): enquanto está baixo, o casco cobre as pernas, como antes do salto
     if (pul > 0 && pul < 1) {
-      const x = lerp(BX - 0.62 * 500, BX - 760, pul), y = lerp(BY + 0.62 * BARCO.PISO, BY + 120, pul) - 260 * Math.sin(PI * pul);
-      s += figPedro({ x, y, s: 0.65, c: PEDRO, t, flip: true, noShadow: true, lean: -60 * pul, face: caraPedro(t, { look: [0.9, 0.3], wide: 0.6, curve: 0.4 }), armL: { to: [-200, -330], hand: 'open' }, armR: { to: [200, -330], hand: 'open' } }).tudo;
+      const bq = E.out(clamp(pul / 0.22)), k = 0.62;
+      const x = lerp(-500, -760 / k, pul), y = lerp(BARCO.PISO, 120 / k, pul) - (260 / k) * Math.sin(PI * pul);
+      gente += figPedro({ x, y, s: 1.05, c: PEDRO, t, flip: true, noShadow: true, lean: -60 * pul, face: caraPedro(t, { look: [0.9, 0.3], wide: 0.6, curve: 0.4 }), armL: { to: L2([-100, -140], [-230, -400], bq), hand: 'open' }, armR: { to: L2([104, -140], [230, -400], bq), hand: 'open' } }).tudo;
     }
+    let s = B.tudo(gente);
     s += respingo(t, T.mar, BX - 760, BY + 110, { s: 1.1 }) + ondaFrente(t, { y: 900, hora: 'aurora', d: 0.85 });
     const [cx, cy, z] = cmv(t, at(123), T.jogou, [1150, 600, 1.2], [880, 640, 1.05]);
     return O_(V2(fundo, s, cx, cy, z + empurra(t, T.mar, 0.05), ...tremor(t, T.mar, 6, 0.3), 0.35), { vig: 1.4 });
@@ -206,7 +208,7 @@ const BLOCO_10 = (() => {
     let s = chao + luzFogo(960, 900, 600, t, 0.75);
     s += sentado({ x: 1350, y: 960, s: 0.95, c: JESUS, t, flip: true, face: { look: [0.8, 0.4], blink: piscar(t, 4), curve: 0.25 }, armR: { to: [150, -200], hand: 'open' }, armL: { to: [-100, -140] } }).tudo;
     s += brasasPeixe(960, 960, 1.4, t) + ciscos(t, 700, 500, 500, 400, 12, 124, '#FFC46A');
-    const [cx, cy, z] = cmv(t, at(124), at(125), [960, 820, 1.5], [1080, 640, 1.1]);
+    const [cx, cy, z] = cmv(t, at(124), at(125), [960, 820, 1.5], [1080, 780, 1.1]);
     return O_(V2(fundo, s, cx, cy, z, 0, 0, 0.35), { vig: 1.4 });
   }
   // ---------------------------------------------------------------- 125. a palavra "fogueira" aparece duas vezes em João (cena inteira)
@@ -245,7 +247,7 @@ const BLOCO_10 = (() => {
     const passo = (a) => EZ.snap(pt(t, a - 0.05, a + 0.2));
     const k = passo(at(129)) + passo(at(130)) + passo(at(131));
     const [cx0, cy0, z0] = cmv(t, at(128), at(129), [960, 640, 1.0], [960, 620, 1.08]);
-    const cx = lerp(cx0, 1180, k / 3), cy = lerp(cy0, 600, k / 3), z = z0 + 0.22 * k;
+    const cx = lerp(cx0, 1290, k / 3), cy = lerp(cy0, 640, k / 3), z = z0 + 0.22 * k;
     return O_(V2(fundo, s, cx, cy, z, 0, 0, 0.35), { vig: 1.35 + 0.1 * k });
   }
   // ---------------------------------------------------------------- 132-133. "Pedro ficou magoado." "Senhor, tu sabes todas as coisas..."
@@ -267,7 +269,7 @@ const BLOCO_10 = (() => {
       [[520, 820, 1.2], [760, 860, 1.4], [1050, 830, 1.25], [1320, 870, 1.5], [900, 760, 0.9], [1500, 780, 1.0]].forEach(([x, y, k], i) => { s += sheep(x + Math.sin(t + i) * 8, y, k, t, i % 2 ? 1 : -1); });
       return O_(V2(fundo, s, 960, 620, 1.05 + 0.05 * pt(t, T.ovelhas, at(137)), 0, 0, 0.35), { vig: 1.3 });
     }
-    const { fundo, s } = fogoPraia(t, { j: { open: 0.32 * bocaDe(t, 136), curve: 0.15 }, jBraco: L2([104, -140], [200, -240], pt(t, T.cuide - 0.3, T.cuide)) });
+    const { fundo, s } = fogoPraia(t, { j: { open: 0.32 * bocaDe(t, 136), curve: 0.15 }, jBraco: L2([104, -140], [250, -268], E.inOut(pt(t, T.cuide - 0.35, T.cuide))) });
     return O_(V2(fundo, s, 760, 640, 1.45, 0, 0, 0.35), { vig: 1.45 });
   }
   // ---------------------------------------------------------------- 137. "Quando você era mais jovem, vestia-se e ia para onde queria."
@@ -287,8 +289,12 @@ const BLOCO_10 = (() => {
     let s = `<path d="M -700 820 C 0 790 900 840 2620 810 L 2620 1600 L -700 1600 Z" fill="#5A4A4E" ${stk(5)}/>`;
     const abre = E.out(pt(t, T.estendera - 0.2, T.maos + 0.3)), chega = E.inOut(pt(t, T.outra - 0.3, T.vestira)), leva = pt(t, T.levara - 0.1, at(139) + 0.5);
     const lx = -260 * E.in(leva);
-    s += sil(costas({ x: 960 + lx, y: 1150, s: 1.15, c: PEDRO_VELHO, t, noShadow: true, walk: leva > 0 ? (t - T.levara) * 5 : null, armL: { to: L2([-100, -150], [-260, -300], abre * (1 - leva)), hand: 'open' }, armR: { to: leva > 0 ? [180, -200] : L2([100, -150], [260, -300], abre), hand: 'open' }, luz: [0, 0.5] }).tudo, { op: 0.55, rim: 'pnRimQ', dx: 0, dy: -6 });
-    if (chega > 0) s += OP(clamp(chega * 2), figP(lerp(1500, 1160, chega) + lx, 1150, 1.0, POVO(4), t, { flip: true, sil: '#1A1418', bracos: 0.3 }));
+    // os braços abrem num arco a partir do ombro (sem passar pela pose de asa); ao ser levado, o direito vai para a mão do vulto
+    const arco = (sd, k) => { const a = lerp(1.45, -0.05, k), r = lerp(168, 174, k); return [sd * (84 + r * Math.cos(a)), -292 + r * Math.sin(a)]; };
+    const pega = E.inOut(clamp(leva / 0.35));
+    s += sil(costas({ x: 960 + lx, y: 1150, s: 1.15, c: PEDRO_VELHO, t, noShadow: true, walk: leva > 0 ? (t - T.levara) * 5 : null, armL: { to: arco(-1, abre * (1 - pega)), hand: 'open' }, armR: { to: L2(arco(1, abre), [230, -205], pega), hand: 'open' }, luz: [0, 0.5] }).tudo, { op: 0.55, rim: 'pnRimQ', dx: 0, dy: -6 });
+    const passo = (chega > 0 && chega < 1) || leva > 0 ? 10 * Math.abs(Math.sin(t * 9)) : 0;
+    if (chega > 0) s += OP(clamp(chega * 2), figP(lerp(1560, 1180, chega) + lx, 1150, 1.75, POVO(4), t, { flip: true, sil: '#1A1418', bracos: 0.3, bob: -passo }));
     if (chega > 0.9) s += `<path d="M ${f1(870 + lx)} ${f1(1150 - 120 * 1.15)} q 90 ${f1(16)} 180 0" stroke="#3A2A22" stroke-width="16" fill="none" stroke-linecap="round" opacity="${r3((chega - 0.9) * 10)}"/>`;
     s += `<g style="mix-blend-mode:screen">${brilho(960, 620, 900, 0.35, 'jzGlow')}</g>`;
     return O_(V2(fundo, s, 960, 640, lerp(1.0, 1.1, pt(t, at(138), at(139))), 0, 0, 0.35), { vig: 1.4 });
@@ -319,8 +325,9 @@ const BLOCO_10 = (() => {
     const { fundo, chao } = praiaCena(t, 'aurora');
     const vira = E.out(pt(t, T.siga144 - 0.4, T.siga144));
     let s = chao + brasasPeixe(500, 980, 0.8, t);
-    s += fig({ x: 1150, y: 1000, s: 1.1, c: JESUS, t, flip: true, noShadow: true, walk: t < T.siga144 - 0.4 ? t * 5 : null, face: { look: [0.85, 0.1], blink: piscar(t, 3), curve: 0.2, open: 0.3 * bocaDe(t, 144) * vira },
-      armR: { to: L2([104, -140], [-150, -250], vira), hand: 'open' }, armL: { to: [-100, -140] } }).tudo;
+    const chegou = E.out(pt(t, at(144), T.siga144 - 0.4));
+    s += fig({ x: lerp(1330, 1150, chegou), y: 1000, s: 1.1, c: JESUS, t, flip: true, noShadow: true, walk: chegou < 1 ? t * 7 : null, face: { look: [0.85, 0.1], blink: piscar(t, 3), curve: 0.2, open: 0.3 * bocaDe(t, 144) * vira },
+      armR: { to: L2([104, -140], [245, -290], vira), hand: 'open' }, armL: { to: [-100, -140] } }).tudo;
     s += sil(costas({ x: 650, y: 1250, s: 1.3, c: PEDRO, t, noShadow: true, armL: { to: [-100, -150] }, armR: { to: [100, -150] }, luz: [1, 0.5] }).tudo, { op: 0.4, rim: 'pnRimQ', dx: 6, dy: -4 });
     return O_(V2(fundo, s, 960, 620, 1.05 + 0.06 * vira, 0, 0, 0.35), { vig: 1.35 });
   }
@@ -344,7 +351,7 @@ const BLOCO_10 = (() => {
   }
   function scImporta(t) {
     const fala = t < at(149);
-    const { fundo, s, k } = andando(t, { andam: 0, jVira: true, jBoca: 0.32 * bocaDe(t, fala ? 148 : 149), jBraco: fala ? { to: [-150, -200], hand: 'open' } : { to: L2([104, -140], [-200, -260], pt(t, T.siga149 - 0.3, T.siga149)), hand: 'open' } });
+    const { fundo, s, k } = andando(t, { andam: 0, jVira: true, jBoca: 0.32 * bocaDe(t, fala ? 148 : 149), jBraco: fala ? { to: L2([104, -140], [240, -262], E.inOut(pt(t, at(148) + 0.2, at(148) + 0.7))), hand: 'open' } : { to: L2([240, -262], [245, -275], E.inOut(pt(t, T.siga149 - 0.3, T.siga149))), hand: 'point' } });
     const z = fala ? lerp(1.3, 1.4, pt(t, at(148), at(149))) : 1.85 + empurra(t, T.siga149, 0.06);
     return O_(V2(fundo, s, fala ? 1020 : 1180, fala ? 600 : 1000 - 398 * 1.05 + 40, z, 0, 0, 0.35), { vig: 1.4 });
   }
@@ -356,7 +363,7 @@ const BLOCO_10 = (() => {
     const fala = E.out(pt(t, T.levantou - 0.2, T.levantou + 0.3));
     s += figPedro({ x: 960, y: 640, s: 0.8, c: PEDRO, t, noShadow: true, face: caraPedro(t, { look: [0, 0.3], lid: 0, curve: 0.2, brow: [[0.4, 0.2], [0.4, 0.2]], open: 0.4 * bocaDe(t, 150) * fala }), armR: { to: L2([104, -140], [200, -380], fala), hand: 'open' }, armL: { to: L2([-100, -140], [-180, -260], fala), hand: 'open' } }).tudo;
     s += multidao(t, { x0: -300, x1: 2220, y0: 900, y1: 1220, fileiras: 3, n: 11, s0: 0.7, s1: 1.2, c: POVO, seed: 150, bracos: 0.15, olhar: 0 });
-    const [cx, cy, z] = cmv(t, at(150), T.multidao, [960, 520, 1.6], [960, 640, 1.0]);
+    const [cx, cy, z] = cmv(t, at(150), T.multidao, [960, 470, 1.6], [960, 640, 1.0]);
     return O_(V2(fundo, s, cx, cy, z, 0, 0, 0.35), { vig: 1.25 });
   }
   // ---------------------------------------------------------------- 151. cerca de três mil batizados (Atos 2:41)
@@ -373,7 +380,7 @@ const BLOCO_10 = (() => {
   // ---------------------------------------------------------------- 152-153. "Jesus não perguntou por que Pedro caiu. Perguntou se Pedro o amava."
   function scNaoPerguntou(t) {
     const { fundo, s } = fogoPraia(t, { j: { open: t >= at(153) ? 0.25 * bocaDe(t, 153) : 0 }, p: { look: [0.85, 0.1], lid: 0.1, curve: 0.1 } });
-    const [cx, cy, z] = t < at(153) ? cmv(t, at(152), at(153), [960, 640, 1.0], [960, 640, 1.06]) : cmv(t, at(153), at(154), [760, 980 + 140 - 398, 1.6], [760, 980 + 140 - 398, 1.7]);
+    const [cx, cy, z] = t < at(153) ? cmv(t, at(152), at(153), [960, 640, 1.0], [960, 640, 1.06]) : cmv(t, at(153), at(154), [970, 980 + 140 - 398, 1.35], [970, 980 + 140 - 398, 1.42]);
     return O_(V2(fundo, s, cx, cy, z, 0, 0, 0.35), { vig: 1.35 });
   }
   // ---------------------------------------------------------------- 154. "E depois disse: siga-me." Os dois andando pela praia ao sol

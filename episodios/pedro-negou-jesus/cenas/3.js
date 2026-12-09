@@ -43,21 +43,21 @@ const BLOCO_3 = (() => {
   // ---------------------------------------------------------------- 24. "Na noite da Páscoa, durante o jantar, Pedro perguntou: Senhor, para onde vais?"
   function scJantar(t) {
     const pg = E.out(prog(t, T.perguntou - 0.3, T.perguntou + 0.1));
-    const s = ceia(t, { p: { lean: 6 * pg, face: { open: 0.35 * bocaDe(t, 24) * pg, brow: [[-0.4 * pg, 0.4], [-0.4 * pg, 0.4]] }, armR: { to: L2([70, -170], [180, -250], pg), hand: 'open' } }, j: { face: { look: [lerp(0, 0.75, pg), 0.1] } } });
+    const s = ceia(t, { p: { lean: 6 * pg, face: { open: 0.35 * bocaDe(t, 24) * pg, brow: [[-0.4 * pg, 0.4], [-0.4 * pg, 0.4]] }, armR: { to: L2([70, -170], [140, -236], pg), hand: 'open' } }, j: { face: { look: [lerp(0, 0.75, pg), 0.1] } } });
     const [cx, cy, z] = cmv(t, C.ceia, at(25), [960, 520, 1.0], [1070, 560, 1.4]);
     return O_(olhar(s, cx, cy, z), { vig: 1.4 });
   }
   // ---------------------------------------------------------------- 25. "Para onde vou, vocês não podem me seguir agora, mas me seguirão mais tarde."
   function scResponde(t) {
     const fala = bocaDe(t, 25), mao = E.out(prog(t, T.seguirao - 0.3, T.seguirao + 0.1));
-    const s = ceia(t, { j: { face: { open: 0.3 * fala, curve: 0.1 }, armR: { to: L2([70, -170], [170, -230], mao), hand: 'open' } }, p: { face: { look: [-0.8, 0.1] } } });
+    const s = ceia(t, { j: { face: { open: 0.3 * fala, curve: 0.1 }, armR: { to: L2([70, -170], [128, -214], mao), hand: 'open' } }, p: { face: { look: [-0.8, 0.1] } } });
     const [cx, cy, z] = cmv(t, at(25), at(26), [1060, 540, 1.75], [1000, 545, 1.9]);
     return O_(olhar(s, cx, cy, z), { vig: 1.45 });
   }
   // ---------------------------------------------------------------- 26-27. "Senhor, por que não posso seguir-te agora? Darei a minha vida por ti!"
   function scInsiste(t) {
     const ab = E.out(prog(t, T.senhor26 - 0.3, T.senhor26));
-    const s = ceia(t, { p: { lean: 4, face: { open: 0.4 * bocaDe(t, 26), brow: [[-0.5, 0.45], [-0.5, 0.45]], curve: -0.2 }, armR: { to: L2([70, -170], [190, -240], ab), hand: 'open' }, armL: { to: L2([-70, -170], [-150, -230], ab), hand: 'open' } } });
+    const s = ceia(t, { p: { lean: 4, face: { open: 0.4 * bocaDe(t, 26), brow: [[-0.5, 0.45], [-0.5, 0.45]], curve: -0.2 }, armR: { to: L2([70, -170], [145, -235], ab), hand: 'open' }, armL: { to: L2([-70, -170], [-150, -230], ab), hand: 'open' } } });
     const [cx, cy, z] = cmv(t, at(26), at(27), [1180, 520, 2.0], [1190, 510, 2.15]);
     return O_(olhar(s, cx, cy, z), { vig: 1.45 });
   }
@@ -99,7 +99,7 @@ const BLOCO_3 = (() => {
   }
   function scSimao(t) {
     const mao = E.out(prog(t, T.simao - 0.25, T.simao + 0.1));
-    const s = ceia(t, { j: { lean: 4 * mao, face: { open: 0.3 * bocaDe(t, 30), look: [0.85, 0.05], brow: [[-0.4, 0.45], [-0.4, 0.45]], curve: -0.05 }, armR: { to: L2([70, -170], [190, -230], mao), hand: 'open' } }, p: { face: { look: [-0.8, 0.05], wide: 0.15 } } });
+    const s = ceia(t, { j: { lean: 4 * mao, face: { open: 0.3 * bocaDe(t, 30), look: [0.85, 0.05], brow: [[-0.4, 0.45], [-0.4, 0.45]], curve: -0.05 }, armR: { to: L2([70, -170], [135, -220], mao), hand: 'open' } }, p: { face: { look: [-0.8, 0.05], wide: 0.15 } } });
     const [cx, cy, z] = cmv(t, C.simao, C.peneira, [960, 520, 2.0], [990, 520, 2.2]);
     return O_(olhar(s, cx, cy, z + empurra(t, T.simao2, 0.03)), { vig: 1.5 });
   }
@@ -153,10 +153,12 @@ const BLOCO_3 = (() => {
     const { fundo, s: s0 } = caminho(t);
     let s = s0;
     s += fig({ x: 1420, y: 1000, s: 1.0, c: JESUS, t, flip: true, noShadow: true, bob: resp(t, 1) * 2, face: rostoJ(t, { look: [-0.8, 0.1], curve: -0.15, brow: [[-0.4, 0.45], [-0.4, 0.45]] }), armL: { to: [-100, -140] }, armR: { to: [104, -140] } }).tudo;
-    const peito = E.out(prog(t, T.nunca - 0.25, T.nunca + 0.05)), abre = E.out(prog(t, T.mesmo - 0.3, T.mesmo)) * (1 - peito);
+    // gestos com entrada e saída suaves (antes saltavam em 0,15 s); a mão vai ao peito por baixo, sem passar rente ao ombro
+    const peito = E.inOut(prog(t, T.nunca - 0.45, T.nunca + 0.05)), abre = E.inOut(prog(t, T.mesmo - 0.5, T.mesmo)) * (1 - peito);
+    const aberta = L2([104, -140], [236, -258], abre), noPeito = peito < 0.5 ? L2(aberta, [130, -195], peito * 2) : L2([130, -195], [36, -240], peito * 2 - 1);
     const P = { x: 700, y: 1100, s: 1.3, c: PEDRO, t, noShadow: true, bob: resp(t) * 3 - 8 * pulso(t, T.negarei, 0.35), lean: 2 - 3 * pulso(t, T.negarei, 0.4),
       face: rostoP(t, { look: [0.8, 0], brow: [[0.55, 0.15], [0.55, 0.15]], curve: -0.15, open: 0.4 * bocaDe(t, 33), wide: 0.2 }),
-      armR: { to: L2(L2([104, -140], [200, -280], abre), [36, -240], peito), hand: peito > 0.5 ? 'fist' : 'open', front: peito > 0.5 }, armL: { to: L2([-100, -140], [-180, -240], abre), hand: 'open' } };
+      armR: { to: peito > 0 ? noPeito : aberta, hand: peito > 0.5 ? 'fist' : 'open', front: peito > 0.5 }, armL: { to: L2([-100, -140], [-236, -258], abre), hand: "open" } };
     s += sil(figPedro(P).tudo, { op: 0.25, rim: 'pnRimF', dx: 5, dy: -4 });
     s += ciscos(t, -200, -100, 2300, 1200, 18, 4, '#DDE4FF');
     const [cx, cy, z] = cmv(t, at(33), at(34), [980, 560, 1.05], [860, 520, 1.25]);

@@ -110,7 +110,7 @@ const BLOCO_9 = (() => {
     const solu = Math.sin(t * 7) * prog(t, T.chorou, T.chorou + 0.4);
     const o = { x: 960, y: 1000, s: 1.3, c: PEDRO, t, k: desce, pedro: true, tilt: 8 * desce + 2 * solu, lean: 4 * desce, bob: 4 * solu,
       face: caraPedro(t, { look: [0, 0.8], lid: 0.6, blink: 0, brow: [[-0.9, 0.75], [-0.9, 0.75]], curve: -0.7, mw: 22, mouth: 'o', open: 0.25 + 0.1 * solu }),
-      armL: { to: [-80, -330], hand: 'mitt' }, armR: { to: [80, -330], hand: 'mitt' } };
+      hy: 62 * desce, armL: { to: [-40, -300], hand: 'mitt' }, armR: { to: [40, -300], hand: 'mitt' } };   // a cabeça baixa até as mãos, antebraços em pé (antes os cotovelos abriam na altura do ombro)
     s += sentado(o).tudo + lagrima(o.k ? { ...o, y: o.y + 140 * o.s * o.k } : o, t, prog(t, T.chorou - 0.2, T.chorou + 0.3));
     s += escurece(0.2, '#0A1430');
     const z = lerp(1.05, 1.3, E.inOut(prog(t, at(99), T1)));

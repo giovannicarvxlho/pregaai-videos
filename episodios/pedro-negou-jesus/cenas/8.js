@@ -64,7 +64,7 @@ const BLOCO_8 = (() => {
     const { fundo, chao, fogo } = patioDentro(t, { fx: 400, fy: 820, fs: 0.75 });
     const ap = E.out(prog(t, T.certamente - 0.2, T.certamente + 0.15));
     let s = chao + fogo;
-    s += fig({ x: 1180, y: 1300, s: 1.45, c: POVO(10), t, flip: true, noShadow: true, lean: -8 * ap, bob: resp(t, 2) * 2,
+    s += fig({ x: 1180, y: 1250, s: 1.45, c: POVO(10), t, flip: true, noShadow: true, lean: -8 * ap, bob: resp(t, 2) * 2,
       face: { look: [0.95, 0.05], blink: piscar(t, 6), lid: 0.25, brow: [[0.7 * ap, 0.05], [0.7 * ap, 0.05]], curve: -0.35, mw: 22, open: 0.38 * bocaDe(t, 85) },
       armR: { to: L2([108, -140], [270, -300], ap), hand: 'point' }, armL: { to: [-100, -150] } }).tudo + calor(1100, 560, 360, 0.45);
     s += sil(costas({ x: 330, y: 1500, s: 1.8, c: PEDRO, t, noShadow: true, bob: resp(t) * 3, armL: { to: [-100, -150] }, armR: { to: [100, -150] }, luz: [1, 0.5] }).tudo, { op: 0.75, rim: 'pnRimQ', dx: 8, dy: -4 });
@@ -77,9 +77,9 @@ const BLOCO_8 = (() => {
     const { fundo, chao, fogo } = patioDentro(t, { fx: 1500, fy: 840, fs: 0.75 });
     const ou = E.out(prog(t, T.modo - 0.3, T.modo + 0.1));
     let s = chao + fogo;
-    s += fig({ x: 760, y: 1290, s: 1.4, c: POVO(11), t, noShadow: true, tilt: -8 * ou, lean: 4 * ou, bob: resp(t, 3) * 2,
+    s += fig({ x: 760, y: 1220, s: 1.4, c: POVO(11), t, noShadow: true, tilt: -8 * ou, lean: 4 * ou, bob: resp(t, 3) * 2,
       face: { look: [0.6, 0.0], blink: piscar(t, 5), lid: 0.35 * ou, brow: [[0.5, 0.1], [-0.3, 0.4]], curve: 0.35 * ou, mw: 24, open: 0.3 * bocaDe(t, 86) },
-      armL: { to: L2([-100, -150], [-150, -430], ou), hand: 'open' }, armR: { to: L2([104, -150], [200, -250], ou * (0.5 + 0.5 * Math.sin(t * 4))), hand: 'open' } }).tudo + calor(900, 560, 360, 0.4);
+      armL: { to: L2([-100, -150], [-150, -430], ou), hand: 'open' }, armR: { to: L2([104, -150], [172, -215], ou * (0.75 + 0.25 * Math.sin(t * 4))), hand: 'open', bend: 'dentro' } }).tudo + calor(900, 560, 360, 0.4);
     const z = lerp(1.05, 1.18, prog(t, at(86), at(87)));
     return O_(V2(fundo, s, 900, 540, z, 0, 0, 0.35), { vig: 1.5 });
   }
@@ -117,7 +117,7 @@ const BLOCO_8 = (() => {
     const m0 = T.orelha - 0.08, m1 = Math.min(at(90) - 0.05, T.decepado + 0.65);
     return comMem(t, m0, m1, () => {
       const { fundo, chao, fogo } = patioDentro(t, { fx: 500, fy: 820, fs: 0.75 });
-      const s = chao + fogo + parente(t, { x: 1120, y: 1280, s: 1.45, aponta: 0 }) + calor(1060, 560, 360, 0.45);
+      const s = chao + fogo + parente(t, { x: 1120, y: 1240, s: 1.45, aponta: 0 }) + calor(1060, 560, 360, 0.45);
       const z = lerp(1.0, 1.12, prog(t, at(89), at(90)));
       return O_(V2(fundo, s, 1080, 540, z, 0, 0, 0.35), { vig: 1.5 });
     }, (tt) => doBloco4(10, lerp(seg(46) + 0.05, seg(46) + 1.2, prog(tt, m0, m1)), jardimAlt(tt)));

@@ -28,14 +28,15 @@ const BLOCO_5 = (() => {
     return G(x, y, s, `<rect x="-90" y="-26" width="180" height="52" rx="8" fill="#5A2E2A" ${stk(6)}/><rect x="-80" y="-18" width="160" height="10" fill="#EFE6D2"/><path d="M -10 -24 L -10 26 M 10 -24 L 10 26" stroke="#C9A45A" stroke-width="5"/>`);
   }
   function scSofa(t) {
-    const tc = pw(57, 'começar'), ts = pw(57, 'sabe'), coca = E.inOut(prog(t, ts - 0.35, ts + 0.1)) * (1 - E.inOut(prog(t, tc - 0.15, tc + 0.15)));
+    const tc = pw(57, 'começar'), ts = pw(57, 'sabe'), coca = E.inOut(prog(t, ts - 0.45, ts + 0.1)) * (1 - E.inOut(prog(t, tc - 0.3, tc + 0.1)));
     const tira = E.inOut(prog(t, tc + 0.05, tc + 0.55));
+    // a mão sobe pelo lado da cabeça e coça em cima (antes subia em linha reta pela frente do rosto)
     let s = salaHoje(t) + biblia(1290, 652, 0.9);
     const mao = [lerp(96, 38, tira), lerp(-120, -196, tira)];
     s += fig({ x: 1000, y: 880, s: 1.05, c: HOJE, t, bob: Math.sin(t * 2) * 2,
       face: { look: tira > 0.3 ? [lerp(0.6, 0.15, tira), lerp(0.4, 1, tira)] : [0.85, 0.55], lid: 0.2 * tira, curve: lerp(-0.25, 0.15, tira), brow: tira > 0.3 ? [[-0.2, 0.3], [-0.2, 0.3]] : [[0.4, 0.5], [-0.3, 0.2]], blink: piscar(t, 1.7) },
       armR: { to: mao, hand: 'mitt', front: true, prop: tira > 0.05 ? (x, y) => celular(x - 4, y - 46, 0.42, `<rect x="-64" y="-128" width="128" height="256" fill="#F8F6F1"/>` + `<svg x="-30" y="-20" width="60" height="30" viewBox="0 0 400 200">${fishGlyph(C.b500, C.paper)}</svg>`, -8) : null },
-      armL: { to: L2([-70, -200], [-70, -500], coca), hand: 'mitt', front: true } }).tudo;
+      armL: { to: coca < 0.5 ? L2([-70, -200], [-175, -330], coca * 2) : L2([-175, -330], [-112, -470], coca * 2 - 1), hand: 'mitt', front: true } }).tudo;
     return O_(cam(s, 1020, 560, 1.12 + 0.1 * prog(t, at(57), T57)), { vig: 0.9 });
   }
   function scTela(t) {

@@ -95,14 +95,14 @@ const BLOCO_2 = (() => {
     const anda = E.inOut(prog(t, T.chamou, T.repr)), andando = t > T.chamou && t < T.repr;
     let s = chao;
     [[200, 860, 0.7, 4], [400, 880, 0.72, 3], [-60, 870, 0.72, 7]].forEach(([x, y, k, i]) => { s += sentado({ x, y, s: k, c: DISC(i), t, face: { look: [0.8, -0.1], blink: piscar(t, i) } }).tudo; });
-    const xj = lerp(900, 1320, anda), xp = lerp(1060, 1500, anda), ph = (t - T.chamou) * 7;
-    s += fig({ x: xj, y: 960, s: 0.95, c: JESUS, t, noShadow: true, bob: resp(t, 1) * 2, walk: andando ? ph : null, face: rostoJ(t, { look: [0.8, 0.1] }), armL: { to: [-100, -140] }, armR: { to: [104, -140] } }).tudo;
-    // a mão de Pedro no braço de Jesus (a mão esquerda dele vai até o ombro direito de Jesus)
-    const puxa = E.out(prog(t, T.chamou - 0.2, T.chamou + 0.2)) * (1 - E.inOut(prog(t, T.repr - 0.1, T.repr + 0.3)));
     const fala = E.out(prog(t, T.repr - 0.1, T.repr + 0.3));
-    s += figPedro({ x: xp, y: 990, s: 1.0, c: PEDRO, t, flip: true, noShadow: true, bob: resp(t) * 2, walk: andando ? ph + 1.5 : null, lean: -3 * puxa,
+    const xj = lerp(860, 1280, anda), xp = lerp(1080, 1500, anda) + 60 * fala, ph = (t - T.chamou) * 7;
+    s += fig({ x: xj, y: 960, s: 0.95, c: JESUS, t, noShadow: true, bob: resp(t, 1) * 2, walk: andando ? ph : null, face: rostoJ(t, { look: [0.8, 0.1] }), armL: { to: [-100, -140] }, armR: { to: [104, -140] } }).tudo;
+    // a mão de Pedro segura o braço de Jesus (sem atravessar o peito dele); em "repreendê-lo" a mesma mão sobe, aberta, na direção do rosto
+    const puxa = E.out(prog(t, T.chamou - 0.2, T.chamou + 0.2)) * (1 - E.inOut(prog(t, T.repr - 0.1, T.repr + 0.3)));
+    s += figPedro({ x: xp, y: 990, s: 1.0, c: PEDRO, t, flip: true, noShadow: true, bob: resp(t) * 2, walk: andando ? ph + 1.5 : (fala > 0.02 && fala < 0.98 ? fala * PI : null), lean: -3 * puxa,
       face: rostoP(t, { look: [lerp(0.3, 0.9, fala), 0], brow: [[0.5 * fala, 0.1], [0.5 * fala, 0.1]], curve: -0.3 * fala, open: 0.35 * bocaDe(t, 16) * fala }),
-      armR: { to: L2([104, -140], [236, -250], puxa), hand: 'mitt' }, armL: { to: L2([-100, -140], [-150, -230], fala), hand: 'open' } }).tudo;
+      armR: { to: L2(L2([104, -140], [125, -232], puxa), [150, -292], fala), hand: 'open' }, armL: { to: [-100, -140] } }).tudo;
     const [cx, cy, z] = cmv(t, t0, C.nunca, [900, 560, 1.0], [1360, 520, 1.25]);
     return O_(V2(fundo, s, cx, cy, z, 0, 0, 0.3), { vig: 1.35 });
   }
@@ -132,14 +132,16 @@ const BLOCO_2 = (() => {
     const recua = E.out(prog(t, T.satanas, T.satanas + 0.35));
     const P = figPedro({ x: 560 - 40 * recua, y: 1100, s: 1.25, c: PEDRO, t, noShadow: true, bob: resp(t) * 3, lean: -5 * recua, tilt: 6 * recua,
       face: rostoP(t, { look: [0.8, -0.05], brow: [[lerp(0.6, -0.7, recua), 0.2 + 0.4 * recua], [lerp(0.6, -0.7, recua), 0.2 + 0.4 * recua]], curve: -0.35, wide: 0.55 * recua, open: 0.2 * recua }),
-      armL: { to: [-100, -150] }, armR: { to: L2([150, -230], [80, -200], recua), hand: 'open' } });
+      armL: { to: [-100, -150] }, armR: { to: L2([196, -215], [110, -185], recua), hand: 'open' } });
     s += P.tudo;
     const oJ = { x: 1330, y: 1060, s: 1.2, c: JESUS, t, flip: true, noShadow: true, bob: resp(t, 1) * 2, squash: 0, lean: -2 * firme };
-    const J = frente
-      ? fig({ ...oJ, face: rostoJ(t, { look: [-0.85, 0.05], brow: [[0.45 * firme, 0.1], [0.45 * firme, 0.1]], curve: -0.2 * firme, open: 0.35 * bocaDe(t, 18) }),
-        armR: { to: L2([104, -140], [-30, -290], firme * 0.0), hand: 'open' }, armL: { to: L2([-100, -140], [-236, -250], firme), hand: 'open' } })
-      : costas({ ...oJ, flip: false });
-    s += `<g transform="translate(${f1(1330 * (1 - sx))} 0) scale(${r3(Math.max(0.04, sx))} 1)">${J.tudo}</g>`;
+    // o giro: o corpo estreita até 70% e as costas viram frente numa fusão curta (antes encolhia até virar uma linha)
+    const Jf = fig({ ...oJ, face: rostoJ(t, { look: [-0.85, 0.05], brow: [[0.45 * firme, 0.1], [0.45 * firme, 0.1]], curve: -0.2 * firme, open: 0.35 * bocaDe(t, 18) }),
+      armR: { to: [104, -140], hand: 'open' }, armL: { to: L2([-100, -140], [-236, -250], firme), hand: 'open' } });
+    const Jc = costas({ ...oJ, flip: false });
+    const mf = E.inOut(prog(gira, 0.3, 0.7)), k = 0.7 + 0.3 * sx;
+    const J = { tudo: (mf < 1 ? OP(1 - mf, Jc.tudo) : '') + (mf > 0 ? OP(mf, Jf.tudo) : '') };
+    s += `<g transform="translate(${f1(1330 * (1 - k))} 0) scale(${r3(k)} 1)">${J.tudo}</g>`;
     const [cx, cy, z] = cmv(t, at(18), at(19), [980, 520, 1.12], [1020, 500, 1.2]);
     return O_(V2(fundo, s, cx, cy, z + empurra(t, T.satanas, 0.07), ...tremor(t, T.satanas, 7, 0.3), 0.3), { vig: 1.45 });
   }
@@ -166,7 +168,7 @@ const BLOCO_2 = (() => {
     s += pedra(980, 1040, 120, 70, '#5A4E44', 3);
     const tb = T.tropeco20, pe = kf2(t, [[tb - 0.5, [600, 1040]], [tb - 0.04, [900, 1030], E.in], [tb + 0.1, [930, 1000], EZ.snap], [tb + 0.6, [1010, 1010]]]);
     const rot = kf(t, [[tb - 0.5, 0], [tb - 0.04, 6], [tb + 0.1, -14, EZ.snap], [tb + 0.6, -6]]);
-    if (t > tb - 0.5) s += `<g transform="translate(${f1(pe[0])} ${f1(pe[1])}) rotate(${f1(rot)})"><rect x="-150" y="-260" width="70" height="250" rx="34" fill="${PEDRO.skin}" ${stk(6)}/><path d="M -190 -170 L -60 -170 L -40 -300 L -210 -300 Z" fill="${PEDRO.robe}" ${stk(6)}/><ellipse cx="-80" cy="0" rx="90" ry="34" fill="${PEDRO.shoe}" ${stk(6)}/><path d="M -140 -10 L -40 -30" stroke="#6A4A2A" stroke-width="8"/></g>`;
+    if (t > tb - 0.5) s += `<g transform="translate(${f1(pe[0])} ${f1(pe[1])}) rotate(${f1(rot)})"><rect x="-150" y="-400" width="70" height="390" rx="34" fill="${PEDRO.skin}" ${stk(6)}/><path d="M -205 -165 Q -128 -150 -48 -165 L -62 -760 L -192 -760 Z" fill="${PEDRO.robe}" ${stk(6)}/><ellipse cx="-80" cy="0" rx="90" ry="34" fill="${PEDRO.shoe}" ${stk(6)}/><path d="M -140 -10 L -40 -30" stroke="#6A4A2A" stroke-width="8"/></g>`;
     const po = prog(t, tb, tb + 0.9);
     if (po > 0 && po < 1) for (let i = 0; i < 7; i++) { const a = -PI * (0.15 + 0.7 * (i / 6)); s += `<circle cx="${f1(960 + Math.cos(a) * 160 * po)}" cy="${f1(1010 + Math.sin(a) * 90 * po)}" r="${f1(20 + 30 * po)}" fill="#B9A488" opacity="${r3(0.55 * (1 - po))}"/>`; }
     const desce = E.inOut(prog(t, T.virou20 - 0.1, T.pedra20b + 0.2));
@@ -200,9 +202,10 @@ const BLOCO_2 = (() => {
     const { fundo, s: s0 } = estrada(t);
     const sobe = E.inOut(prog(t, C.cruz, T.cruz + 0.5)), anda = prog(t, T.siga - 0.1, at(22) + 0.3);
     let s = s0;
-    s += costas({ x: lerp(1180, 1240, anda), y: lerp(900, 820, anda), s: lerp(0.5, 0.42, anda), c: JESUS, t, noShadow: true, walk: anda > 0 && anda < 1 ? (t - T.siga) * 7 : null }).tudo;
+    s += costas({ x: lerp(1180, 1285, anda), y: lerp(900, 700, anda), s: lerp(0.5, 0.32, anda), c: JESUS, t, noShadow: true, walk: anda > 0 && anda < 1 ? (t - T.siga) * 7 : null }).tudo;
     s += costas({ x: 760, y: 1200, s: 1.3, c: PEDRO, t, noShadow: true, bob: resp(t) * 2 }).tudo;
-    const cx = lerp(1000, 1300, sobe), cy = lerp(560, 460, sobe), z = lerp(1.15, 1.9, sobe) - 0.25 * E.inOut(anda);
+    // a câmera sobe até a cruz sem perder Jesus: ele sobe a estrada acima da legenda (antes a cabeça dele ficava sob ela)
+    const cx = lerp(1000, 1290, sobe), cy = lerp(560, 500, sobe), z = lerp(1.15, 1.5, sobe) - 0.15 * E.inOut(anda);
     return O_(V2(fundo, s, cx, cy, z, 0, 0, 0.55) + tinta('#3A2A4A', 0.12 * sobe), { vig: 1.4 });
   }
   // ---------------------------------------------------------------- 22. "Pois quem quiser salvar a sua vida, a perderá."

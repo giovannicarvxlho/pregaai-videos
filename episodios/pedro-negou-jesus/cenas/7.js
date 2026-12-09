@@ -59,7 +59,7 @@ const BLOCO_7 = (() => {
     const maos = E.inOut(prog(t, T.aquecendo - 0.5, T.aquecendo + 0.1));
     const o = { x: 1030, y: 1210, s: 1.35, c: PEDRO, t, noShadow: true, lean: -4 * maos, bob: resp(t) * 3, squash: 0.012 * resp(t), tilt: -3,
       face: caraPedro(t, { look: [-0.85, 0.35], lid: 0.35, curve: -0.2, brow: [[-0.3, 0.3], [-0.3, 0.3]] }),
-      armL: { to: L2([-100, -140], [-250, -320], maos), hand: 'open' }, armR: { to: L2([104, -140], [-70, -320], maos), hand: 'open', front: true } };
+      armL: { to: L2([-100, -140], [-240, -262], maos), hand: 'open' }, armR: { to: L2([104, -140], [-36, -232], maos), hand: 'open', front: true } };   // as mãos na altura do peito (antes a de trás tapava a boca)
     s += figPedro(o).tudo + brilhoRosto(880, 560, 420, t) + calor(800, 800, 380, 0.35);
     s += fogo + ciscos(t, 300, 300, 500, 500, 12, 72, '#FFC46A');
     const [cx, cy, z] = cmv(t, at(72), at(73), [900, 600, 1.05], [930, 560, 1.18]);
@@ -83,7 +83,7 @@ const BLOCO_7 = (() => {
     const ap = o.aponta ?? 0;
     s += fig({ x: 560, y: 960, s: 1.0, c: SUMO, t, noShadow: true, lean: 4 * ap, bob: resp(t, 3) * 2,
       face: { look: [0.85, 0.05], blink: piscar(t, 7), brow: [[0.6 * ap, 0.1], [0.6 * ap, 0.1]], curve: -0.35, mw: 22, open: o.boca || 0 },
-      armR: { to: L2([104, -150], [230, -280], ap), hand: ap > 0.5 ? 'point' : 'mitt' }, armL: { to: [-100, -150] } }).tudo;
+      armR: { to: L2([104, -150], [236, -268], ap), hand: ap > 0.5 ? 'point' : 'mitt', bend: 'dentro' }, armL: { to: [-100, -150] } }).tudo;
     const gira = o.gira || 0;
     const corda = (x, y) => `<path d="M ${f1(x - 30)} ${f1(y - 6)} q 30 22 60 0 M ${f1(x - 30)} ${f1(y + 8)} q 30 22 60 0" fill="none" stroke="#8A6A3A" stroke-width="7" stroke-linecap="round"/>`;
     const J = { x: 1180 - 24 * gira, y: 960, s: 1.0, c: JESUS, t, flip: true, noShadow: true, tilt: 14 * gira, hx: -10 * gira, lean: -5 * gira, bob: resp(t, 1) * 2,
@@ -147,7 +147,7 @@ const BLOCO_7 = (() => {
     const nega = E.out(prog(t, T.nao79 - 0.2, T.nao79 + 0.15));
     const { fundo, s } = patioPergunta(t, nega, 1, null);
     const z = lerp(1.45, 1.6, prog(t, at(79), at(80))) + empurra(t, T.nao79, 0.06);
-    return O_(V2(fundo, s, 640, 560, z, ...tremor(t, T.nao79, 7, 0.3), 0.35), { vig: 1.55 });
+    return O_(V2(fundo, s, 640, 612, z, ...tremor(t, T.nao79, 7, 0.3), 0.35), { vig: 1.55 });   // mais baixa: as mãos erguidas ficam inteiras no quadro
   }
   // ---------------------------------------------------------------- 80-81. a tela dividida: dentro Jesus, fora Pedro
   // Uma diagonal dourada divide o quadro: à esquerda, o salão (perguntam a Jesus sobre os discípulos); à direita, o
@@ -179,7 +179,7 @@ const BLOCO_7 = (() => {
       armR: { to: L2([104, -140], [150, -470], jura), hand: 'open' }, armL: { to: L2([-100, -140], [-150, -250], grita), hand: 'fist' } };
     s += figPedro(o).tudo + calor(960, 560, 420, 0.55);
     s += ciscos(t, 700, 200, 520, 600, 16, 82, '#FFC46A');
-    const [cx, cy, z] = cmv(t, at(82), T.jurou, [960, 560, 1.0], [960, 520, 1.22]);
+    const [cx, cy, z] = cmv(t, at(82), T.jurou, [960, 600, 1.0], [960, 625, 1.22]);   // o rosto acima da legenda no grito
     return O_(V2(fundo, s, cx, cy, z + 0.06 * grita + empurra(t, T.nao82, 0.05), ...tremor(t, T.nao82, 9, 0.35), 0.35), { vig: 1.55 + 0.2 * grita });
   }
   // ---------------------------------------------------------------- 83. "Guarda essa fogueira."

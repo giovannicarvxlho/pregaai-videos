@@ -101,7 +101,7 @@ const BLOCO_4 = (() => {
     const { fundo, chao } = getsemani(t, { arvores: [[300, 760, 2.0], [1960, 740, 2.4]] });
     let s = chao;
     s += fig({ x: 1100, y: 1180, s: 1.5, c: JESUS, t, flip: true, noShadow: true, bob: resp(t, 1) * 2.5, squash: 0.01 * resp(t, 1), face: rostoJ(t, { look: [-0.6, 0.35], open: 0.3 * bocaDe(t, 41), brow: [[-0.5, 0.5], [-0.5, 0.5]], curve: -0.1 }),
-      armL: { to: [-100, -140] }, armR: { to: L2([104, -140], [140, -250], prog(t, T.orem - 0.3, T.orem)), hand: 'open' } }).tudo;
+      armL: { to: [-100, -140] }, armR: { to: L2([104, -140], [150, -236], E.inOut(prog(t, T.orem - 0.4, T.orem))), hand: 'open', bend: 'dentro' } }).tudo;
     const [cx, cy, z] = cmv(t, at(41), at(42), [1060, 520, 1.05], [1080, 500, 1.18]);
     return O_(V2(fundo, sil(s, { op: 0.12, rim: LUA, dx: 5, dy: -4 }), cx, cy, z, 0, 0, 0.3), { vig: 1.55 });
   }
@@ -247,15 +247,15 @@ const BLOCO_4 = (() => {
     const { fundo, chao } = getsemani(t, { arvores: [[-200, 760, 2.4], [2000, 760, 2.4], [1000, 650, 1.1]] });
     let s = chao + brilho(1000, 600, 900, 0.55, 'pnLuzQ') + multidaoTochas(t, 1, 500);
     const corre = prog(t, T.fugiram51 - 0.9, at(52)), cr = (t - T.fugiram51 + 0.9) * 13;
-    // Jesus no meio, os guardas o seguram pelos braços
+    // Jesus no meio, os guardas o seguram pelos braços (a mão no braço dele, não cruzando a barriga)
     s += fig({ x: 980, y: 940, s: 0.85, c: JESUS, t, noShadow: true, bob: resp(t, 1) * 1.5, face: rostoJ(t, { look: [0, 0.3], curve: -0.2 }), armL: { to: [-80, -120] }, armR: { to: [80, -120] } }).tudo;
-    s += fig({ x: 800, y: 950, s: 0.85, c: GUARDA(1), t, noShadow: true, face: { look: [0.6, 0], brow: [[0.6, 0.1], [0.6, 0.1]] }, armR: { to: [250, -180], hand: 'fist' } }).tudo;
-    s += fig({ x: 1160, y: 950, s: 0.85, c: GUARDA(2), t, flip: true, noShadow: true, face: { look: [-0.6, 0], brow: [[0.6, 0.1], [0.6, 0.1]] }, armR: { to: [250, -180], hand: 'fist' } }).tudo;
+    s += fig({ x: 800, y: 950, s: 0.85, c: GUARDA(1), t, noShadow: true, face: { look: [0.6, 0], brow: [[0.6, 0.1], [0.6, 0.1]] }, armR: { to: [128, -232], hand: 'fist' } }).tudo;
+    s += fig({ x: 1160, y: 950, s: 0.85, c: GUARDA(2), t, flip: true, noShadow: true, face: { look: [-0.6, 0], brow: [[0.6, 0.1], [0.6, 0.1]] }, armR: { to: [128, -232], hand: 'fist' } }).tudo;
     // os discípulos correndo para longe (de costas), cada um para um lado
     [[560, 1060, -1, TIAGO, 0], [1400, 1060, 1, JOAO, 1], [300, 1120, -1, DISC(5), 2], [1700, 1120, 1, DISC(3), 3]].forEach(([x, y, sd, c, i]) => {
       if (corre <= 0) return;
       const k = E.in(corre), xx = x + sd * 900 * k, yy = y - 280 * k, sc = lerp(0.95, 0.5, k);
-      s += costas({ x: xx, y: yy, s: sc, c, t, noShadow: true, walk: cr + i, lean: sd * 8, armL: { to: [-150, -100 - 60 * Math.sin(cr + i)] }, armR: { to: [150, -100 + 60 * Math.sin(cr + i)] } }).tudo;
+      s += costas({ x: xx, y: yy, s: sc, c, t, noShadow: true, walk: cr + i, lean: sd * 8, armL: { to: [-125, -165 - 45 * Math.sin(cr + i)] }, armR: { to: [125, -165 + 45 * Math.sin(cr + i)] } }).tudo;
     });
     const [cx, cy, z] = cmv(t, at(51), at(52), [980, 600, 1.15], [980, 580, 0.98]);
     return O_(V2(fundo, s, cx, cy, z, 0, 0, 0.3), { vig: 1.5 });

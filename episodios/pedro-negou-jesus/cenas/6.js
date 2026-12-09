@@ -164,7 +164,7 @@ const BLOCO_6 = (() => {
     const o = { x: 1180, y: 1420, s: 2.0, c: SOLDADO, t, noShadow: true, bob: resp(t, 1) * 2,
       face: { look: [-0.4, 0.5], blink: piscar(t, 6), brow: [[0.5, 0.1], [0.5, 0.1]], curve: -0.3, mw: 22 }, armR: { to: [130, -170], hand: 'fist', prop: (x, y) => lanca(x, y) }, armL: { to: [-100, -150] } };
     s += sil(fig(o).tudo, { op: 0.15 + 0.85 * apaga, rim: 'pnRimQ', dx: -7, dy: -4 }) + calor(1100, 500, 400, 0.4 * (1 - apaga));
-    const [cx, cy, z] = cmv(t, at(68), T.nao68, [1120, 900, 1.25], [1080, 600, 1.0]);
+    const [cx, cy, z] = cmv(t, at(68), T.nao68, [1120, 795, 1.25], [1080, 600, 1.0]);                   // o capacete inteiro no quadro
     return O_(V2(fundo, s, cx, cy, z - 0.06 * apaga, 0, 0, 0.3), { vig: 1.6 });
   }
   // ---------------------------------------------------------------- 69. "Foi pra uma moça que cuidava da porta."

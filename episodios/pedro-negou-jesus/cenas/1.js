@@ -159,13 +159,13 @@ const BLOCO_1 = (() => {
     let s = patioMuro(t, { fx: F.x, porta: null, topo: 510 });
     s += galo(GALO.x, GALO.y, GALO.s, t, { canta: t < T.galo2 - 0.6 ? T.galo : T.galo2 });
     s += luzFogo(F.x, F.y - 40, 780, t, 0.95);
-    // a criada aponta com o braço inteiro, inclinada para ele
-    const aponta = E.out(prog(t, T.disse - 0.35, T.disse + 0.05));
-    s += fig({ x: 1440, y: 950, s: 0.95, c: CRIADA, t, flip: true, noShadow: true, lean: -6 * aponta, bob: resp(t, 2) * 2, squash: 0.01 * resp(t, 2),
-      face: { look: [0.9, 0.05], blink: piscar(t, 3), lid: 0.2 * aponta, brow: [[0.5 * aponta, 0.1], [0.5 * aponta, 0.1]], curve: -0.2, mw: 20, open: 0.25 * pp(t, T.disse, 0.5) },
-      armR: { to: L2([108, -140], esticado(-12), aponta), hand: 'point' }, armL: { to: [-100, -140] } }).tudo;
     s += calor(1380, 560, 220, 0.45);
     s += fogoPatio(F.x, F.y, 0.85, t);
+    // a criada aponta com o braço inteiro, inclinada para ele (em primeiro plano, baixa: no plano do galo a cabeça fica fora do quadro)
+    const aponta = E.out(prog(t, T.disse - 0.35, T.disse + 0.05));
+    s += fig({ x: 1520, y: 1165, s: 0.95, c: CRIADA, t, flip: true, noShadow: true, lean: -6 * aponta, bob: resp(t, 2) * 2, squash: 0.01 * resp(t, 2),
+      face: { look: [0.9, 0.05], blink: piscar(t, 3), lid: 0.2 * aponta, brow: [[0.5 * aponta, 0.1], [0.5 * aponta, 0.1]], curve: -0.2, mw: 20, open: 0.25 * pp(t, T.disse, 0.5) },
+      armR: { to: L2([108, -140], esticado(-12), aponta), hand: 'point' }, armL: { to: [-100, -140] } }).tudo;
     // Pedro, de costas: em "Não conheço esse homem" dá um passo para trás, ergue as mãos abertas e balança a cabeça
     const nega = E.out(prog(t, T.nao - 0.2, T.nao + 0.15)) * (1 - E.inOut(prog(t, fim(3) + 0.1, fim(3) + 0.6)));
     const passo = E.inOut(prog(t, T.nao - 0.25, T.nao + 0.25));
@@ -178,7 +178,7 @@ const BLOCO_1 = (() => {
     // câmera: começa no galo (que canta em "galo"); em "disse" corre até os dois; empurra na negação
     const vai = E.inOut(prog(t, T.disse - 0.3, T.disse + 0.3));
     const ap = E.inOut(prog(t, T.nao - 0.2, fim(3)));
-    const cx = lerp(lerp(1610, 1640, prog(t, C[3], T.disse)), 1040, vai), cy = lerp(lerp(330, 320, prog(t, C[3], T.disse)), lerp(580, 565, ap), vai);
+    const cx = lerp(lerp(1610, 1640, prog(t, C[3], T.disse)), 1040, vai), cy = lerp(lerp(330, 320, prog(t, C[3], T.disse)), lerp(640, 625, ap), vai);
     const z = lerp(lerp(1.65, 1.78, prog(t, C[3], T.disse)) + soco(t, T.galo, 0.06), lerp(1.04, 1.16, ap) + soco(t, T.nao, 0.04), vai);
     return O(V2(fundo, s, cx, cy, z, ...tremor(t, T.nao, 6, 0.3)), { vig: 1.5 });
   }
