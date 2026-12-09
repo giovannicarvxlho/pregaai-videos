@@ -1,10 +1,10 @@
 # Publicação: "2027 não precisa ser igual" (o Mateus e o PregaAI)
 
-Instagram só: o Reel no feed e os 3 stories no destaque. Roteiro v3 (2026-12-08): só o plano de leitura; o gravador de culto vai num vídeo à parte. Data: a definir pelo Giovanni (ele falou em 2026-12-09).
+Instagram só: o Reel no feed e os 4 stories no destaque. Roteiro v3 (2026-12-08): só o plano de leitura; o gravador de culto vai num vídeo à parte. Data: a definir pelo Giovanni (ele falou em 2026-12-09).
 
 Arquivos (pasta `instagram/` do pacote):
 - `reel.mp4`: o vídeo inteiro, 49 s, para o feed.
-- `story-1.mp4` a `story-3.mp4`: o mesmo vídeo cortado entre as partes (14 s, 22 s e 13 s).
+- `story-1.mp4` a `story-4.mp4`: o mesmo vídeo cortado entre as partes (14 s, 22 s, 5 s e 12 s). O story 4 é só o cartão do app, parado por mais 4 s, para o link não ficar por cima do vídeo (Giovanni, 2026-12-09: o adesivo de link não pode aparecer no vídeo inteiro).
 - `destaque-capa.jpg`: capa do destaque (peixe branco no azul da marca).
 - `reel-capa.jpg`: quando a arte do GPT chegar (prompt em `curto-1-capa-arte.prompt.txt`). Sem ela, escolher no app o quadro do calendário de 2027.
 
@@ -38,15 +38,15 @@ Quer testar? No Android, procura PregaAI na Google Play. No iPhone, abre app.pre
 
 ## Stories e destaque
 
-1. Postar os 3 stories em ordem, no mesmo dia, depois do Reel.
-2. No **story 3**, colocar o adesivo de **link** no espaço livre do cartão final, logo abaixo de "No iPhone: app.pregaai.com", com o endereço `pregaai.com/?utm_source=instagram&utm_medium=destaque` e o texto "Baixar o app". No Android, esse link abre a Play direto (pregaai-site#5).
-3. Criar o destaque com os 3 stories. Nome sugerido: **COMO FUNCIONA** (até 15 letras). Capa: `destaque-capa.jpg`.
+1. Postar os 4 stories em ordem, no mesmo dia, depois do Reel.
+2. Só no **story 4**, colocar o adesivo de **link** no espaço livre do cartão, logo abaixo de "No iPhone: app.pregaai.com", com o endereço `pregaai.com/?utm_source=instagram&utm_medium=destaque` e o texto "Baixar o app". No Android, esse link abre a Play direto (pregaai-site#5).
+3. Criar o destaque com os 4 stories. Nome: **APP** (COMO FUNCIONA, com 13 letras, corre o risco de aparecer cortado embaixo do círculo). Capa: `destaque-capa.jpg`.
 4. Ligar "Informação de IA" em cada story, se o app oferecer.
 
 **Contra registrado:** a fala diz "2026" e "2027"; no destaque, o vídeo envelhece em 2028. Refazer em dezembro de 2027. (Na v3 a fala está no futuro, "em 2027, ele vai fazer diferente", e não fala mais de um ano que ainda não começou.)
 
 ## O que medir (7 dias)
-- Stories: por story, avanços, saídas e respostas; no 3, cliques no link (Insights do story). A taxa de saída no story 1 diz se o vídeo de produto segura sem o gancho bíblico.
+- Stories: por story, avanços, saídas e respostas; no 4, cliques no link (Insights do story). A taxa de saída no story 1 diz se o vídeo de produto segura sem o gancho bíblico.
 - Reel: taxa de pulo e envios por alcance, contra os Reels de histórias.
 - Negócio: aberturas de `utm_medium=destaque` (tabela `analytics_events`, `site_visita`) e contas novas com "Instagram" no "Como você conheceu".
 
