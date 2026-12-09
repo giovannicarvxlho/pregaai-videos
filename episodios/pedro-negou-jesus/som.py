@@ -37,7 +37,7 @@ T['SOM'] = [[vt(c[0]), c[1], c[2] if len(c) > 2 else 0.6] + ([vt(c[3])] if len(c
 N = int(round(DUR * SR))
 seg = lambda i: SEGS[i][0]; fim = lambda i: SEGS[i][1]; at = lambda i: SEGS[i][0] - 0.25 / SP
 VIDEO = os.environ.get('VIDEO_VOZ') or os.path.join(RAIZ, 'out', EP + '-sem-trilha.mp4')   # VIDEO_VOZ: outro arquivo de onde tirar a voz (teste)
-SAIDA = os.path.join(RAIZ, 'out', EP + '.mp4')
+SAIDA = os.environ.get('SOM_SAIDA') or os.path.join(RAIZ, 'out', EP + '.mp4')   # SOM_SAIDA: outra saída (versão do Instagram)
 db2 = lambda x: 10 ** (x / 20)
 dB = lambda x: 20 * np.log10(np.maximum(x, 1e-9))
 rng = np.random.default_rng(7)
