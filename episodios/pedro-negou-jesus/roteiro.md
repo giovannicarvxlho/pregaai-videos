@@ -113,3 +113,39 @@ Escolhida: a 1, mesmo com nota 2. Motivo: é o molde que funcionou três vezes s
 - O roteiro não diz que Pedro teve medo: o texto não usa a palavra. A resposta do "por que" é a frase de Jesus no Getsêmani.
 - "Semanas depois": Atos 2 diz "chegando o dia de Pentecoste", sem contar dias; o vídeo não dá número.
 - Jesus é chamado de "um homem na praia" porque Jo 21:4 diz que os discípulos não o reconheceram.
+
+## Curtos recortados (aberturas aguardando validação do Giovanni, 2026-12-09)
+
+Tipos do sorteio (`motor.py sorteio`): curto 1, revelação adiada; curto 2, regra quebrada. Nota de 0 a 3: (a) ação ou coisa estranha nas duas primeiras palavras, (b) a 2ª frase continua a cena, (c) promete explicar algo.
+
+### Curto 1: "como ele ia morrer" (João 21:18-19)
+Recorte: abertura nova + frases 137 a 146 + 155 + cartão (~54 s). Texto no 1º quadro: "COMO ELE IA MORRER?"
+
+| # | Abertura | Nota |
+|---|---|---|
+| 1 | Jesus contou a um homem como ele ia morrer. O mesmo homem que tinha jurado morrer por ele. | 3 (escolhida) |
+| 2 | Jesus avisou um homem de como seria o fim dele. E o homem quis saber do fim de outro. | 3 (pede incluir 147 a 149 e passa de 60 s) |
+| 3 | Jesus descreveu a morte de um discípulo. E logo depois disse a ele: siga-me. | 2 |
+| 4 | Um homem jurou morrer por Jesus e não cumpriu. Depois, Jesus contou como ele ia morrer. | 2 |
+| 5 | Depois de ressuscitar, Jesus contou a um discípulo como ele ia morrer. | 1 |
+| 6 | "Estenderá as mãos, e outra pessoa o vestirá." Assim Jesus falou da morte de um amigo. | 2 |
+| 7 | Jesus falou da morte de um discípulo na beira de um lago. | 1 |
+| 8 | O discípulo que mais falhou ouviu de Jesus como ia morrer. | 1 |
+| 9 | Jesus deu a um homem uma notícia sobre a própria morte dele. | 1 |
+| 10 | Qual discípulo ouviu de Jesus como ia morrer? | 1 (pergunta de fato, fraca) |
+
+### Curto 2: "negar a pessoa certa" (Mateus 16:21-25 e 26:69-75)
+Recorte: abertura nova + frases 15 a 19, 21, 23, 113, 114, 1, 155 + cartão (~57 s). Texto no 1º quadro: "QUEM PEDRO DEVIA NEGAR?"
+
+| # | Abertura | Nota |
+|---|---|---|
+| 1 | Jesus mandou quem quisesse segui-lo negar uma pessoa. Pedro negou a pessoa errada. | 3 (escolhida) |
+| 2 | Jesus tinha dito: o discípulo não está acima do mestre. E Pedro chamou o mestre à parte pra repreender. | 3 (Mateus 10:24; a regra não volta no resto do curto) |
+| 3 | Pedro chamou Jesus à parte e repreendeu Jesus. | 2 |
+| 4 | Jesus deu uma ordem a quem quisesse segui-lo: negue-se a si mesmo. Pedro negou Jesus. | 2 (entrega o fim) |
+| 5 | No mesmo capítulo, Jesus chamou Pedro de pedra e de pedra de tropeço. | 2 (pede a frase 13, que depende do longo) |
+| 6 | Para seguir Jesus, era preciso negar alguém. Pedro negou. Mas não quem devia. | 2 |
+| 7 | Jesus chamou Pedro de Satanás. | 1 (sem a 2ª frase, pesa sem contexto) |
+| 8 | Uma regra pra seguir Jesus. Pedro quebrou duas vezes. | 1 ("duas vezes" é leitura nossa) |
+| 9 | Pedro ouviu a regra de Jesus e fez o contrário. | 1 |
+| 10 | Você sabe qual era a primeira regra pra seguir Jesus? | 0 (sim ou não) |
