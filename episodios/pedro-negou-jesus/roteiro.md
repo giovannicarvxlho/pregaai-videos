@@ -114,7 +114,7 @@ Escolhida: a 1, mesmo com nota 2. Motivo: é o molde que funcionou três vezes s
 - "Semanas depois": Atos 2 diz "chegando o dia de Pentecoste", sem contar dias; o vídeo não dá número.
 - Jesus é chamado de "um homem na praia" porque Jo 21:4 diz que os discípulos não o reconheceram.
 
-## Curtos recortados (aberturas aguardando validação do Giovanni, 2026-12-09)
+## Curtos recortados (aberturas aprovadas pelo Giovanni em 2026-12-09: "legal, você pode gerar os curtos")
 
 Tipos do sorteio (`motor.py sorteio`): curto 1, revelação adiada; curto 2, regra quebrada. Nota de 0 a 3: (a) ação ou coisa estranha nas duas primeiras palavras, (b) a 2ª frase continua a cena, (c) promete explicar algo.
 
