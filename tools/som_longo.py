@@ -54,6 +54,14 @@ def pecas():
 
 
 # ------------------------------------------------------------------ áudio
+MARCA = 'som_longo'
+def mixado(p):  # o vídeo saiu deste script (já tem música e efeitos)?
+    if not os.path.exists(p): return False
+    r = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format_tags=comment', '-of', 'csv=p=0', p],
+                       capture_output=True, text=True)
+    return r.stdout.strip() == MARCA
+
+
 def ler(p):
     raw = subprocess.check_output(['ffmpeg', '-v', 'error', '-i', p, '-vn', '-af', f'aresample={SR}', '-ac', '2', '-f', 'f32le', '-'])
     return np.frombuffer(raw, np.float32).reshape(-1, 2).astype(np.float64)
@@ -131,16 +139,21 @@ def main():
     corte = json.load(open(os.path.join(R, 'out', nome + '.corte.json')))
     tre = corte['trechos']
     cru, final = os.path.join(R, 'out', nome + '-sem-trilha.mp4'), os.path.join(R, 'out', nome + '.mp4')
-    if os.path.exists(final) and (not os.path.exists(cru) or os.path.getmtime(final) > os.path.getmtime(cru)): os.replace(final, cru)
+    # out/<nome>.mp4 novo do corte.cjs (só a voz) vira o cru; o que este script gravou (marcado no comment) não
+    if os.path.exists(final) and not mixado(final) and (not os.path.exists(cru) or os.path.getmtime(final) > os.path.getmtime(cru)):
+        os.replace(final, cru)
+    if mixado(cru): sys.exit(f'{cru} já tem música: refaça a voz com o corte.cjs (instagram_longo.py) antes')
 
     def vt(t):
-        """Tempo da narração da versão -> tempo do vídeo (fora dos trechos, a borda do trecho mais perto)."""
-        acc = 0.0
+        """Tempo da narração da versão -> tempo do vídeo. Os trechos podem vir fora de ordem (o gancho novo, gravado
+        depois do fim da narração, abre o vídeo); fora deles, a borda do trecho mais perto."""
+        acc, perto = 0.0, None
         for a, b in tre:
-            if t < a: return acc
-            if t <= b: return acc + t - a
+            if a <= t <= b: return acc + t - a
+            d, borda = (a - t, acc) if t < a else (t - b, acc + b - a)
+            if perto is None or d < perto[0]: perto = (d, borda)
             acc += b - a
-        return acc
+        return perto[1]
     def quando(x):
         if isinstance(x, str):
             if x[0] == 'v': return float(x[1:])
@@ -235,7 +248,7 @@ def main():
     wav = os.path.join(R, 'out', nome + '-som.wav'); gravar(mix, wav)
     if '--so-fundo' in sys.argv: gravar(fundo_f, os.path.join(R, 'out', nome + '-fundo.wav'))
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', cru, '-i', wav, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac',
-                    '-b:a', '256k', '-ar', str(SR), '-movflags', '+faststart', final], check=True)
+                    '-b:a', '256k', '-ar', str(SR), '-metadata', f'comment={MARCA}', '-movflags', '+faststart', final], check=True)
     print('->', os.path.relpath(final, R))
 
 
