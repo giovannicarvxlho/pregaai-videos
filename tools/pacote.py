@@ -1,8 +1,10 @@
 # Monta a pasta de entrega de um episódio, uma subpasta por rede social, pronta para subir no Drive:
 #   python3 tools/pacote.py <ep>
-# Cada pasta (youtube/, tiktok/, instagram/) leva os vídeos e as capas daquela rede; os textos das três redes vão
-# num arquivo só, publicacao.txt, na raiz do pacote, para copiar e colar nos apps (pedido do Giovanni em 13/11/2026:
-# "compilar tudo em um arquivo apenas"; antes, de 11/11, era um .txt por rede, e antes disso um .docx).
+# Cada pasta (youtube/, tiktok/, instagram/) leva os vídeos e as capas daquela rede e o texto dela,
+# publicacao-<rede>.txt, só com o que se copia (regra de 2026-12-09, com o Drive por rede); os textos das três
+# redes também vão num arquivo só, publicacao.txt, na raiz do pacote (pedido do Giovanni em 13/11/2026), que fica
+# só no zip. Só as seções "## YouTube", "## TikTok" e "## Instagram" do publicacao.md entram nos textos: o
+# calendário, as configurações e a conferência na NVI ficam em outras seções, só no repositório.
 # Gera também um .zip para subir tudo de uma vez. Não renderiza nada: rode antes o build.sh e o capa.cjs.
 #
 # O zip abre numa pasta só: dentro dele ficam direto youtube/, tiktok/ e instagram/, sem repetir o nome do
@@ -12,7 +14,7 @@
 # também é copiado para <pasta>/<AAAA-MM-DD>-<ep>/. Use uma pasta sincronizada pelo Google Drive para computador
 # (ex.: PACOTE_DRIVE=G:\Meu Drive\PregaAI\Pacotes), e o Drive sobe sozinho.
 # Drive na nuvem: com DRIVE_ENTREGA_CHAVE (a chave do Vault, ver tools/drive_entrega.py), o pacote sobe direto para
-# o Drive do Giovanni, em "Entregas do Mark"/<DD/MM/AA>/<AAAA-MM-DD>-<ep>/.
+# o Drive do Giovanni, em "Entregas do Mark"/<Rede>/A postar/<AAAA-MM-DD>-<ep>/ (uma pasta por rede, desde 2026-12-09).
 #
 # O que ele procura (os nomes que o build.sh e o capa.cjs geram):
 #   out/<ep>.mp4                    o longo. Se o episódio for um curto, é o curto 01.
@@ -178,6 +180,14 @@ for pasta, titulo in REDES.items():
 with open(os.path.join(dest, 'publicacao.txt'), 'w', encoding='utf-8-sig', newline='\n') as f:
     f.write(para_txt('\n\n'.join(partes) + '\n'))
 print('   publicacao.txt')
+# e um texto por rede, na pasta da rede, só com o que se copia (regra de 2026-12-09): é o que sobe para o Drive
+for pasta, titulo in REDES.items():
+    corpo = next((v for k, v in secoes.items() if k.lower().startswith(titulo.lower())), None)
+    if corpo is None or not os.path.isdir(os.path.join(dest, pasta)):
+        continue
+    with open(os.path.join(dest, pasta, f'publicacao-{pasta}.txt'), 'w', encoding='utf-8-sig', newline='\n') as f:
+        f.write(para_txt(f'## {titulo}\n' + corpo.rstrip() + '\n'))
+    print(f'   {pasta}/publicacao-{pasta}.txt')
 
 # ---------------------------------------------------------------- conferência
 if '<!--' in texto or re.search(r'<[^<>\n]{1,60}>', texto_limpo):
@@ -259,8 +269,8 @@ chave_drive = config('DRIVE_ENTREGA_CHAVE')
 if chave_drive:  # na nuvem: o pacote sobe direto para o Drive do Giovanni (tools/drive_entrega.py)
     from drive_entrega import subir
     try:
-        caminho_drive, pasta_drive = subir(dest, chave_drive)
-        print(f'drive: {caminho_drive} (pasta {pasta_drive})')
+        for rede, (caminho_drive, pasta_drive) in subir(dest, chave_drive).items():
+            print(f'drive: {caminho_drive} (pasta {pasta_drive})')
     except Exception as e:
         avisos.append(f'o pacote não subiu para o Drive: {e}')
 for a in avisos:

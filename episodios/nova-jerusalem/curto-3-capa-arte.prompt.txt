@@ -1,0 +1,26 @@
+# Prompt da arte da capa do curto 3 (curto-3-capa-arte.jpg, vertical 2:3), padrão de 2026-12-03.
+# Para gerar no ChatGPT: anexe episodios/jezabel-historia/miniatura-arte.jpg como Imagem 1 e cole o texto abaixo da linha.
+#   Momento: Apocalipse 21:4: "Ele enxugará dos seus olhos toda lágrima"; quem está chorando por alguém
+#   Herói: uma pessoa de hoje chorando, com uma lágrima no rosto e uma luz quente que chega até ela  Emoção: luto que vira esperança  Luz: noite azul com uma luz quente e dourada vindo de cima
+#   Diferente da miniatura do longo (João com espanto e a cidade dourada): outro herói (uma pessoa de hoje), outra emoção (luto e esperança), outra luz (noite azul com luz quente) e nenhuma cidade
+#   Conferido na NVI: Ap 21:4 (enxugará dos seus olhos toda lágrima; não haverá mais morte, nem tristeza, nem choro, nem dor). Sem figura de Deus e sem mão vinda do céu: a capa mostra só a pessoa e a luz.
+-----------------------------------------------------------------------------------------------------------------------
+
+WHAT TO CREATE: A vertical cover image (portrait, 2:3) for a Bible-story video, with NO text. Story (Revelation 21:4): "He will wipe every tear from their eyes. There will be no more death or mourning or crying or pain."
+
+ROLE OF THE REFERENCE:
+- Image 1 controls ONLY the visual style: this stylized 3D animated feature-film look, the expressive adult faces, the rich materials, the saturated colors and the high contrast. Do NOT copy its characters, setting or composition.
+
+COMPOSITION: one continuous full-bleed scene, no split panels. Keep everything important inside the central area, with some empty margin on the left and right edges and at the very top and bottom (the image will be cropped to 3:4 on the profile grid).
+- CENTER, very large (face and shoulders fill about 45% of the image height): a YOUNG ADULT MAN of today, simple dark sweater, holding a small framed photo of an elderly woman against his chest. One single tear runs down his cheek. Expression: grief turning into hope: eyes wet and red, eyebrows slightly raised in the middle, looking up toward the light, the corners of his mouth starting to soften.
+- FROM ABOVE: a soft warm golden light comes down and touches his face and the tear, which shines.
+- BACKGROUND, dark and out of focus: a living room at night, deep blue, with a window.
+Only these 3 elements: the man with the photo, the warm light from above, the dark night room.
+
+EXACT TEXT: none. No letters, no captions, no numbers, no logos, no watermark, no arrows, no circles, no borders, no frames.
+
+VISUAL STYLE: still from a high-end stylized 3D animated feature film, same style as Image 1. Moody night image: deep blue shadows, one strong warm golden light from above on the face. High contrast. Palette: about 55% deep night blue, 30% warm gold, 15% skin tones.
+
+RESTRICTIONS: no figure of God, no hand coming from the sky, no Jesus, no halos, no angels, no wings, no extra people, no crosses, no text on the photo, no phone; correct anatomy (faces, eyes, exactly five fingers on each hand if a hand shows); nothing essential in the bottom-left corner (the views counter on the profile grid).
+
+QUALITY: sharp focus on the face; few large shapes with strong silhouettes, readable when reduced to 10% of its size.

@@ -1,0 +1,26 @@
+# Prompt da arte da capa do curto 2 (curto-2-capa-arte.jpg, vertical 2:3), padrão de 2026-12-03.
+# Para gerar no ChatGPT: anexe episodios/jezabel-historia/miniatura-arte.jpg como Imagem 1 e cole o texto abaixo da linha.
+#   Momento: Levítico 16:2, 34 e 1 Reis 6:20: o Lugar Santíssimo, onde só o sumo sacerdote entrava, uma vez por ano
+#   Herói: o sumo sacerdote diante do véu  Emoção: temor reverente  Luz: escuro, com uma luz dourada saindo por trás do véu
+#   Diferente da miniatura do longo (João com espanto e a cidade dourada): outro herói (o sumo sacerdote), outra emoção (temor), outra luz (interior escuro, azul e dourado) e outro lugar (o templo)
+#   Conferido na NVI: Lv 16:2 (o sacerdote não pode entrar a qualquer hora no Lugar Santíssimo, atrás do véu); Lv 16:34 (uma vez por ano); 2 Cr 3:14 (o véu azul, roxo e vermelho, "com querubins desenhados nele"); Hb 9:7 (só o sumo sacerdote, uma vez por ano). As vestes seguem Êx 28 (peitoral com pedras, turbante).
+-----------------------------------------------------------------------------------------------------------------------
+
+WHAT TO CREATE: A vertical cover image (portrait, 2:3) for a Bible-story video, with NO text. Story (Leviticus 16:2, 34; 2 Chronicles 3:14): in the temple, behind a great curtain of blue, purple and crimson with cherubim worked into it, was the Most Holy Place. Only the high priest could go in, once a year.
+
+ROLE OF THE REFERENCE:
+- Image 1 controls ONLY the visual style: this stylized 3D animated feature-film look, the expressive adult faces, the rich materials, the saturated colors and the high contrast. Do NOT copy its characters, setting or composition.
+
+COMPOSITION: one continuous full-bleed scene, no split panels. Keep everything important inside the central area, with some empty margin on the left and right edges and at the very top and bottom (the image will be cropped to 3:4 on the profile grid).
+- LOWER CENTER, very large (head and shoulders fill about 40% of the image height): the HIGH PRIEST, a man with a dark beard, a white linen turban and a blue robe with a breastplate of twelve colored gemstones, seen in three-quarter view, standing right in front of the curtain, about to go in. Expression: reverent fear, eyes wide, eyebrows lifted, lips pressed together, holding his breath. Warm golden light from the gap in the curtain falls on one side of his face.
+- BEHIND HIM, filling the upper part: the huge heavy CURTAIN, deep blue, purple and crimson, with large golden cherubim woven into the fabric (only as a pattern on the cloth), and a thin vertical gap in the middle through which an intense golden light escapes.
+- AROUND: a dark stone interior, almost black.
+Only these 3 elements: the high priest, the curtain with the light, the dark interior.
+
+EXACT TEXT: none. No letters, no captions, no numbers, no logos, no watermark, no arrows, no circles, no borders, no frames.
+
+VISUAL STYLE: still from a high-end stylized 3D animated feature film, same style as Image 1. DARK, dramatic image: near-black surroundings, saturated royal blue and crimson curtain, one strong beam of warm golden light from the gap. High contrast. Palette: about 45% deep blue and purple, 30% black, 25% warm gold.
+
+RESTRICTIONS: no figure of God, no Jesus, no halos, no living angels (the cherubim are only a woven pattern on the curtain), no extra people, no crosses, no candles held in hand, no modern objects, no ark visible; correct anatomy (faces, eyes, exactly five fingers on each hand if a hand shows); nothing essential in the bottom-left corner (the views counter on the profile grid).
+
+QUALITY: sharp focus on the face; few large shapes with strong silhouettes, readable when reduced to 10% of its size.

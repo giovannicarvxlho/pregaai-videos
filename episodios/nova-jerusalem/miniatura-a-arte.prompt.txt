@@ -1,0 +1,30 @@
+# Prompt da arte da miniatura A do longo (miniatura-a-arte.jpg, 16:9), padrão de 2026-12-03 (AGENTS.md, "Capa e miniatura").
+# Para gerar no ChatGPT: anexe episodios/jezabel-historia/miniatura-arte.jpg como Imagem 1 e cole o texto abaixo da linha.
+#   Momento: João, levado a um monte grande e alto, vê a Cidade Santa descer do céu (Apocalipse 21:10-11)
+#   Herói: João  Emoção: espanto (a boca aberta, os olhos arregalados para cima)  Luz: dourada, vinda da cidade
+#   Motivo para clicar: espetáculo (a cidade enorme, que responde ao título "COMO VAI SER O CÉU?")
+#   Diferente da miniatura B em: herói (João, não o homem da nuvem), emoção (espanto, não surpresa cômica), luz (ouro)
+#   Conferido na NVI: a cidade desce do céu (21:2, 10), brilha como jaspe e é clara como cristal (21:11); muralha de jaspe
+#   e cidade de ouro puro, semelhante a vidro (21:18); cada porta, uma pérola (21:21); comprimento, largura e altura
+#   iguais (21:16). A idade de João não está no texto: o cabelo branco segue o boneco do vídeo. O anjo, o trono e Deus
+#   ficam fora da arte.
+-----------------------------------------------------------------------------------------------------------------------
+
+WHAT TO CREATE: A YouTube thumbnail, 16:9 landscape, for a Bible-story video, with NO text. Story (Revelation 21:10-11): John was carried to a great, high mountain and saw the Holy City, the New Jerusalem, coming down out of heaven. It shone like a very precious jewel, like jasper, clear as crystal.
+
+ROLE OF THE REFERENCE:
+- Image 1 controls ONLY the visual style: this stylized 3D animated feature-film look, the expressive adult faces, the rich materials, the saturated colors and the high contrast. Do NOT copy its characters, setting or composition.
+
+COMPOSITION: one continuous full-bleed scene on top of a high rocky mountain, no split panels. Keep everything important inside the central area, with some empty margin on the left and right edges and at the very top and bottom (the image will be cropped).
+- RIGHT HALF, very large (head and shoulders fill about 45% of the image height): JOHN, an elderly man with long white hair and a white beard, a simple brown wool tunic and cloak. Expression: overwhelming awe, eyes wide open and looking up to the upper left, eyebrows lifted high, mouth slightly open. The golden light from the city falls on his face.
+- UPPER LEFT, big and in sharp focus: the city coming down from an opening in the clouds: a perfect CUBE (exactly as tall as it is wide, NOT a castle, no towers, no spires, no domes), made of translucent gold like clear glass, glowing from inside, surrounded by a thick wall of pale green jasper; on the visible side, three tall arched gates, each one carved from a single giant white pearl with a soft sheen. Wide rays of golden light pour down from it through the clouds.
+- LOWER LEFT, smaller and slightly out of focus: the rocky mountain top and a sea of clouds far below.
+Only these 3 elements: John, the descending cube city, the mountain with the clouds.
+
+EXACT TEXT: none. No letters, no captions, no numbers, no logos, no watermark, no arrows, no circles, no borders, no frames.
+
+VISUAL STYLE: still from a high-end stylized 3D animated feature film, same style as Image 1. BRIGHT, luminous image: a deep blue sky turning to gold around the city, strong warm golden light from the upper left as a rim light on John, soft fill light on his face. High contrast. Palette: about 50% warm gold (the city, the light), 35% deep sky blue and white clouds, 15% pale jasper green and pearl white.
+
+RESTRICTIONS: no angel, no throne, no figure of God, no Jesus, no halos, no wings, no extra people, no crosses, no modern objects; the city must be a single cube, not a skyline and not a castle; correct anatomy (faces, eyes, exactly five fingers on each hand if a hand shows); nothing essential in the bottom-right corner (the video length): keep John's beard and shoulders above and left of that corner.
+
+QUALITY: sharp focus on John's face and on the city; few large shapes with strong silhouettes, readable when reduced to 10% of its size.

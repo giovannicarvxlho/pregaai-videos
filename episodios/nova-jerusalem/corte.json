@@ -1,0 +1,129 @@
+{
+ "fonte": "nova-jerusalem",
+ "saidas": [
+  {
+   "nome": "nova-jerusalem-curto-1-ig",
+   "layout": "foco",
+   "cta": false,
+   "cartao": 5,
+   "folga": 0.25,
+   "inicio": 0.15,
+   "gancho": "ONDE FOI PARAR A *ÁRVORE DA VIDA*?",
+   "frases": [
+    49,
+    50,
+    45,
+    46,
+    47,
+    48,
+    52,
+    53,
+    54,
+    55,
+    69
+   ],
+   "foco": {
+    "padrao": {
+     "cx": 960
+    },
+    "frase": {
+     "50": {
+      "cx": 1250,
+      "ate": {
+       "cx": 1000
+      }
+     },
+     "54": {
+      "cx": 1060
+     },
+     "55": {
+      "cx": 1060,
+      "ate": {
+       "cx": 1170
+      }
+     }
+    },
+    "cena": {
+     "72": {
+      "cx": 700,
+      "ate": {
+       "cx": 940
+      }
+     }
+    }
+   }
+  },
+  {
+   "nome": "nova-jerusalem-curto-2-ig",
+   "layout": "foco",
+   "cta": false,
+   "cartao": 5,
+   "folga": 0.25,
+   "inicio": 0.15,
+   "gancho": "POR QUE NÃO TEM *TEMPLO* NA CIDADE?",
+   "frases": [
+    5,
+    6,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    57,
+    66,
+    67
+   ],
+   "foco": {
+    "padrao": {
+     "cx": 960
+    },
+    "frase": {
+     "62": {
+      "cx": 1400,
+      "ate": {
+       "cx": 1000
+      }
+     }
+    }
+   }
+  },
+  {
+   "nome": "nova-jerusalem-curto-3-ig",
+   "layout": "foco",
+   "cta": false,
+   "cartao": 5,
+   "folga": 0.25,
+   "inicio": 0.15,
+   "gancho": "SE NÃO É NUMA NUVEM, COMO VAI SER O *CÉU*?",
+   "frases": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    37,
+    20,
+    21,
+    22,
+    73,
+    74,
+    75
+   ],
+   "foco": {
+    "padrao": {
+     "cx": 960
+    },
+    "frase": {
+     "0": {
+      "cx": 1050
+     },
+     "1": {
+      "cx": 1050
+     }
+    }
+   }
+  }
+ ]
+}

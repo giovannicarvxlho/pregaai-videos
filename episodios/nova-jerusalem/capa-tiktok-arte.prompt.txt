@@ -1,0 +1,27 @@
+# Prompt da arte da capa do longo no TikTok (capa-tiktok-arte.jpg, vertical 2:3), padrão de 2026-12-03.
+# Para gerar no ChatGPT: anexe episodios/jezabel-historia/miniatura-arte.jpg como Imagem 1 e cole o texto abaixo da linha.
+# Se a miniatura A já tiver saído boa, gere esta na mesma conversa e anexe também a miniatura A ("same character and city
+# as Image 2"), para o João e a cidade serem os mesmos.
+#   Momento: o mesmo da miniatura A (Apocalipse 21:10-11), em pé: a cidade em cima, o rosto de João embaixo
+#   Herói: João  Emoção: espanto  Luz: dourada, vinda da cidade
+#   Conferido na NVI: o mesmo da miniatura A.
+-----------------------------------------------------------------------------------------------------------------------
+
+WHAT TO CREATE: A vertical cover image (portrait, 2:3) for a Bible-story video, with NO text. Story (Revelation 21:10-11): John was carried to a great, high mountain and saw the Holy City, the New Jerusalem, coming down out of heaven. It shone like a very precious jewel, like jasper, clear as crystal.
+
+ROLE OF THE REFERENCE:
+- Image 1 controls ONLY the visual style: this stylized 3D animated feature-film look, the expressive adult faces, the rich materials, the saturated colors and the high contrast. Do NOT copy its characters, setting or composition.
+
+COMPOSITION: one continuous full-bleed scene on top of a high rocky mountain, no split panels. Keep everything important inside the central area, with some empty margin on the left and right edges and at the very top and bottom (the image will be cropped to 3:4 on the profile grid).
+- LOWER CENTER, very large (head and shoulders fill about 40% of the image height): JOHN, an elderly man with long white hair and a white beard, a simple brown wool tunic and cloak, seen from slightly below. Expression: overwhelming awe, eyes wide open looking straight up, eyebrows lifted high, mouth slightly open. The golden light from above falls on his face.
+- UPPER CENTER, big and in sharp focus: the city coming down from an opening in the clouds: a perfect CUBE (exactly as tall as it is wide, NOT a castle, no towers, no spires, no domes), made of translucent gold like clear glass, glowing from inside, with a thick pale green jasper wall and three tall arched gates on the visible side, each carved from a single giant white pearl. Rays of golden light pour down from it.
+- BEHIND JOHN, smaller and slightly out of focus: the rocky mountain top and a sea of clouds.
+Only these 3 elements: John, the descending cube city, the mountain with the clouds.
+
+EXACT TEXT: none. No letters, no captions, no numbers, no logos, no watermark, no arrows, no circles, no borders, no frames.
+
+VISUAL STYLE: still from a high-end stylized 3D animated feature film, same style as Image 1. BRIGHT, luminous image: deep blue sky turning to gold around the city, strong warm golden light from above as a rim light on John, soft fill light on his face. High contrast. Palette: about 50% warm gold, 35% deep sky blue and white clouds, 15% pale jasper green and pearl white.
+
+RESTRICTIONS: no angel, no throne, no figure of God, no Jesus, no halos, no wings, no extra people, no crosses, no modern objects; the city must be a single cube, not a skyline and not a castle; correct anatomy (faces, eyes, exactly five fingers on each hand if a hand shows); nothing essential in the bottom-left corner (the views counter on the profile grid).
+
+QUALITY: sharp focus on John's face and on the city; few large shapes with strong silhouettes, readable when reduced to 10% of its size.
