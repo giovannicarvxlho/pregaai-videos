@@ -1,5 +1,5 @@
 # Gera a narração na ElevenLabs pela API, com a voz e os ajustes aprovados.
-# Uso: python3 tools/narrar.py episodios/<ep>   (lê episodios/<ep>/narracao.txt)
+# Uso: python3 tools/narrar.py episodios/<ep> [--idioma en]   (lê episodios/<ep>/narracao.txt)
 #      python3 tools/narrar.py --checar          (só confere a chave, o plano e o saldo)
 # narracao.txt: o texto aprovado do jeito que a voz deve ler, uma frase por linha. Uma linha "---"
 # separa as partes. Com uma parte sai narration.mp3; com várias, partes/01.mp3, 02.mp3...
@@ -11,9 +11,13 @@
 # ElevenLabs devolve (endpoint with-timestamps). O tools/tempos.py monta o SEGS do data.js com eles, sem Whisper.
 import base64, json, os, sys, time, urllib.error, urllib.request
 
-VOZ = 'bJrNspxJVFovUxNBQ0wh'  # Marcelo Costa - Articulate and Balanced (Voice Library)
+# Voz por idioma. Episódio em inglês: pasta terminada em -en (ex.: episodios/pilatos-en) ou --idioma en.
+VOZES = {
+    'pt': 'bJrNspxJVFovUxNBQ0wh',  # Marcelo Costa - Articulate and Balanced (Voice Library)
+    'en': 'n8kTUi6dVrplENT9Un56',  # Brian, americano, natural e quente (escolhido pelo Giovanni em 2026-12-10)
+}
 # v4 Turbo: metade do crédito do v4 (0,5 por caractere); aprovado pelo Giovanni no teste de 06/11/2026.
-AJUSTES = {'model_id': 'eleven_v4_turbo', 'language_code': 'pt',
+AJUSTES = {'model_id': 'eleven_v4_turbo',
            'voice_settings': {'stability': 0.5, 'similarity_boost': 0.8, 'speed': 1.0}}
 API = 'https://api.elevenlabs.io'
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -77,6 +81,12 @@ if sys.argv[1] == '--checar':
 
 d = sys.argv[1].rstrip('/\\')
 refazer = '--refazer' in sys.argv
+idioma = sys.argv[sys.argv.index('--idioma') + 1] if '--idioma' in sys.argv else \
+    ('en' if os.path.basename(d).endswith('-en') else 'pt')
+if idioma not in VOZES:
+    sys.exit(f'✘ idioma {idioma} sem voz aprovada; os que existem: {", ".join(VOZES)}')
+VOZ = VOZES[idioma]
+AJUSTES['language_code'] = idioma
 txt = os.path.join(d, 'narracao.txt')
 if not os.path.exists(txt):
     sys.exit(f'✘ falta {txt}: o texto aprovado, uma frase por linha, "---" entre as partes')
@@ -91,7 +101,7 @@ total = sum(len(p) for p, _ in fazer)
 s = saldo()
 if s and total > s[1]:
     sys.exit(f'✘ precisa de {total} caracteres e restam {s[1]} no plano {s[0]}')
-print(f'gerando {len(fazer)} mp3, {total} caracteres' + (f' (restam {s[1]})' if s else ''), flush=True)
+print(f'gerando {len(fazer)} mp3 em {idioma}, {total} caracteres' + (f' (restam {s[1]})' if s else ''), flush=True)
 
 for texto, saida in fazer:
     for tentativa in range(4):  # 429 e 5xx são passageiros: tenta de novo com espera crescente
