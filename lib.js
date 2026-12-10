@@ -870,6 +870,8 @@ function verseCard(text, ref, p, size, center) {
 // O selo é o oficial em português (o mesmo de src/components/onboarding/PlayStoreCTA.tsx do app).
 // o.semApp: versão sem promoção do app (sem o cartão da Play), para vídeos que entram no
 // Programa de Recompensas do TikTok sem divulgação comercial (decisão de 04/11/2026).
+// Cartão final: os dois selos lado a lado, App Store primeiro (regra da Apple) e o da Google Play com a mesma altura
+// visível (o PNG da Google tem margem: 141 px de imagem = ~108 px de selo). Desde 2026-12-10 (o app está na App Store).
 function endCard(t, t0, refs, o = {}) {
   const lt = t - t0;
   const s = `<rect width="${W}" height="${H}" fill="${C.paper}"/>`;
@@ -887,12 +889,14 @@ function endCard(t, t0, refs, o = {}) {
     <div class="end-refs" style="${up(rf)}">${refs.map((r) => `<span>${r}</span>`).join('')}</div>
     ${o.semApp ? '' : `<div class="app" style="opacity:${f1(clamp(card) * 100) / 100};transform:scale(${f1(card * 100) / 100})">
       <div class="app-row"><img class="app-icon" src="assets/icon.png"><div><div class="app-name">PregaAI</div><div class="app-desc">Plano de leitura bíblica com IA</div></div></div>
-      <img class="play" src="assets/google-play-badge.png" style="opacity:${f1(clamp(badgeIn) * 100) / 100};transform:scale(${f1(badgeIn * 100) / 100})">
+      <div class="lojas" style="display:flex;align-items:center;justify-content:center;gap:18px;margin-top:34px;opacity:${f1(clamp(badgeIn) * 100) / 100};transform:scale(${f1(badgeIn * 100) / 100})">
+        <img src="assets/app-store-badge.svg" style="height:108px;width:auto"><img src="assets/google-play-badge.png" style="height:141px;width:auto">
+      </div>
     </div>`}
     ${o.web ? `<div class="end-web" style="${up(E.out(prog(lt, 1.9, 2.3)))}">No iPhone e na web: <b>${o.web}</b></div>` : ''}
     <div class="follow" style="${up(fol)}">Siga para a próxima história</div>
   </div>
-  ${o.semApp ? '' : `<div class="legal" style="opacity:${legal}">Google Play e o logotipo do Google Play são marcas da Google LLC.</div>`}`;
+  ${o.semApp ? '' : `<div class="legal" style="opacity:${legal}">Apple, o logotipo da Apple e App Store são marcas da Apple Inc., registradas nos EUA e em outros países.<br>Google Play e o logotipo do Google Play são marcas da Google LLC.</div>`}`;
   return { svg: s, html };
 }
 

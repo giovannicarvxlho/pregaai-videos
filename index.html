@@ -336,7 +336,9 @@ window.ready = (async () => {
   const fams = ['500 40px Geist', '600 40px Geist', '700 40px Geist', '800 40px Geist', '600 40px Lora', 'italic 500 40px Lora', '40px "Gasoek One"', '500 40px "Geist Mono"', '600 40px "Geist Mono"', '40px Anton'];
   await Promise.all(fams.map((f) => document.fonts.load(f)));
   // imagens que as cenas usam (const PRELOAD = [...] no scenes.js): carregadas antes do 1º quadro
-  if (typeof PRELOAD !== 'undefined') await Promise.all(PRELOAD.map((src) => { const im = new Image(); im.src = src; return im.decode().catch(() => {}); }));
+  // os selos e o ícone do cartão final (endCard) entram sempre, para o cartão não sair sem imagem no 1º quadro
+  const pre = ['assets/app-store-badge.svg', 'assets/google-play-badge.png', 'assets/icon.png'].concat(typeof PRELOAD !== 'undefined' ? PRELOAD : []);
+  await Promise.all(pre.map((src) => { const im = new Image(); im.src = src; return im.decode().catch(() => {}); }));
   await document.fonts.ready;
   return true;
 })();

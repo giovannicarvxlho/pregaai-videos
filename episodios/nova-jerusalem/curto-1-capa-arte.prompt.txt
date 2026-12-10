@@ -1,0 +1,26 @@
+# Prompt da arte da capa do curto 1 (curto-1-capa-arte.jpg, vertical 2:3), padrão de 2026-12-03.
+# Para gerar no ChatGPT: anexe episodios/jezabel-historia/miniatura-arte.jpg como Imagem 1 e cole o texto abaixo da linha.
+#   Momento: Apocalipse 22:1-2 e 22:17: o rio da água da vida e a árvore da vida; quem tem sede bebe de graça
+#   Herói: um viajante cansado bebendo do rio  Emoção: alívio  Luz: manhã clara, verde e azul
+#   Diferente da miniatura do longo (João com espanto e a cidade dourada): outro herói (o viajante), outra emoção (alívio), outra luz (manhã verde e azul) e nenhuma cidade dourada em primeiro plano
+#   Conferido na NVI: Ap 22:1-2 (rio claro como cristal, árvore da vida de cada lado, fruto todo mês, folhas para a cura das nações); Ap 22:17 ("quem tiver sede, venha; e quem quiser, beba de graça da água da vida"). Nada de querubim nem de espada na capa.
+-----------------------------------------------------------------------------------------------------------------------
+
+WHAT TO CREATE: A vertical cover image (portrait, 2:3) for a Bible-story video, with NO text. Story (Revelation 22:1-2, 17): a river of the water of life, clear as crystal, flows down the middle of the great street of the city; on each side of the river stands the tree of life, bearing fruit every month, with leaves for the healing of the nations. "Whoever is thirsty, let him come; whoever wishes, let him take the free gift of the water of life."
+
+ROLE OF THE REFERENCE:
+- Image 1 controls ONLY the visual style: this stylized 3D animated feature-film look, the expressive adult faces, the rich materials, the saturated colors and the high contrast. Do NOT copy its characters, setting or composition.
+
+COMPOSITION: one continuous full-bleed scene, no split panels. Keep everything important inside the central area, with some empty margin on the left and right edges and at the very top and bottom (the image will be cropped to 3:4 on the profile grid).
+- LOWER CENTER, very large (head and shoulders fill about 40% of the image height): a WEARY TRAVELER, a middle-aged man with a short dark beard, a dusty head cloth and a plain brown tunic, kneeling at the riverbank, lifting crystal-clear water to his mouth with both cupped hands. Expression: deep relief, eyes half closed, eyebrows relaxed, a small grateful smile starting. Drops of water sparkle on his hands and beard.
+- BEHIND HIM, upper center, in focus: the TREE OF LIFE, a large round green tree full of fruits of many colors (red, orange, purple, yellow), leaning over the shining crystal river.
+- FAR BACKGROUND, soft and out of focus: a bright golden street and pale walls, only suggested.
+Only these 3 elements: the traveler drinking, the tree of life over the river, the soft city background.
+
+EXACT TEXT: none. No letters, no captions, no numbers, no logos, no watermark, no arrows, no circles, no borders, no frames.
+
+VISUAL STYLE: still from a high-end stylized 3D animated feature film, same style as Image 1. BRIGHT, fresh morning image: clear blue sky, luminous turquoise water, rich greens, soft golden sunlight from above as a rim light on the traveler. High contrast. Palette: about 40% fresh green, 35% crystal blue and turquoise, 25% warm gold and skin tones.
+
+RESTRICTIONS: no angel, no cherubim, no sword, no throne, no figure of God, no Jesus, no halos, no wings, no extra people, no crosses, no modern objects, no snake; correct anatomy (faces, eyes, exactly five fingers on each hand if a hand shows); nothing essential in the bottom-left corner (the views counter on the profile grid).
+
+QUALITY: sharp focus on the face; few large shapes with strong silhouettes, readable when reduced to 10% of its size.

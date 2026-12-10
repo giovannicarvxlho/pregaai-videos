@@ -526,19 +526,24 @@ function selosLojas(lt, h = 124) {
     `<img src="assets/app-store-badge.svg" style="height:${h}px;width:auto;${sc(bd)}">` +
     `<img src="assets/google-play-badge.png" style="height:${f1(h * 1.307)}px;width:auto;${sc(gp)}"></div>`;
 }
-const LEGAL_LOJAS = 'Apple, o logotipo da Apple e App Store são marcas da Apple Inc., registradas nos EUA e em outros países.<br>Google Play e o logotipo do Google Play são marcas da Google LLC.';
+const LEGAL_LOJAS = 'Apple, o logotipo da Apple e App Store são marcas da Apple Inc., registradas nos EUA e em outros países.<br>Google Play, o logotipo do Google Play e Android são marcas da Google LLC.';
 function telaFinal(t, t0) {
   const lt = t - t0;
   const swim = E.out(prog(lt, 0.0, 0.9)), fx = lerp(-420, 0, swim), wig = Math.sin(lt * 9) * 6 * (1 - swim * 0.7);
   const wm = E.out(prog(lt, 0.55, 1.05)), hd = E.out(prog(lt, 0.85, 1.25)), lg = E.out(prog(lt, 1.8, 2.2));
   const up = (p) => `opacity:${f1(clamp(p) * 100) / 100};transform:translateY(${f1((1 - p) * 20)}px)`;
-  const html = `<div class="end" style="left:0;right:0;width:auto;top:210px">
+  // nos curtos (layout foco) o cartão sai em pé: os selos um embaixo do outro, como o cartaoPlano() de stories-2027-constancia
+  const vert = typeof FOCO !== 'undefined' && FOCO;
+  const selos = vert ? `<div style="display:flex;flex-direction:column;align-items:center;gap:22px">` +
+    `<img src="assets/app-store-badge.svg" style="height:150px;width:auto;opacity:${f1(clamp(pop(lt - 1.2, 0, 0.45)) * 100) / 100};transform:scale(${f1(pop(lt - 1.2, 0, 0.45) * 100) / 100})">` +
+    `<img src="assets/google-play-badge.png" style="height:${f1(150 * 1.307)}px;width:auto;opacity:${f1(clamp(pop(lt - 1.2, 0.2, 0.45)) * 100) / 100};transform:scale(${f1(pop(lt - 1.2, 0.2, 0.45) * 100) / 100})"></div>` : selosLojas(lt - 1.2, 124);
+  const html = `<div class="end" style="left:0;right:0;width:auto;top:${vert ? 360 : 210}px">
     <div class="logo">
       <svg class="fish" viewBox="0 0 400 200" style="transform:translateX(${f1(fx)}px) rotate(${f1(wig)}deg)">${fishGlyph(C.b500, C.paper)}</svg>
       <svg class="wm" viewBox="0 0 651 100" preserveAspectRatio="none" style="opacity:${wm};transform:translateX(${f1((1 - wm) * 40)}px)">${wordmark(C.ink)}</svg>
     </div>
     <div class="end-head" style="${up(hd)};margin-top:56px;font-size:72px">Faça seu plano sob medida</div>
-    <div style="margin-top:64px">${selosLojas(lt - 1.2, 124)}</div>
+    <div style="margin-top:${vert ? 80 : 64}px">${selos}</div>
   </div>
   <div class="legal" style="left:0;right:0;width:auto;opacity:${lg}">${LEGAL_LOJAS}</div>`;
   return { svg: `<rect width="${W}" height="${H}" fill="${C.paper}"/>`, html };
@@ -730,6 +735,8 @@ function muroPatio(t, o = {}) {
 // de baixo maior e dourada, borda preta grossa, sombra dura e a faixa escura atrás; fica até o fim da 1ª frase e sobe ao
 // sair. Pulsa quando a voz diz o verbo ('negando').
 function ganchoTxt(t, txt, pulso = pw(0, 'céu'), ate = fim(1)) {
+  // no curto recortado (layout foco) o texto do 1º quadro vem do corte.json; o do longo, deitado, sairia cortado
+  if (typeof FOCO !== 'undefined' && FOCO) return '';
   const sai = prog(t, ate + 0.05, ate + 0.35), op = 1 - sai;
   if (op <= 0) return '';
   const [l1, l2] = txt.split('|');
@@ -1303,7 +1310,9 @@ function nuvemG(x, y, s, t, o = {}) {
 function harpa(x, y, s, rot = 0) {
   let g = `<path d="M -60 0 C -90 -120 -70 -220 10 -250 C 70 -270 110 -230 100 -190 C 70 -170 40 -150 30 -100 L 20 0 Z" fill="none" stroke="${OL}" stroke-width="30" stroke-linejoin="round"/>`;
   g += `<path d="M -60 0 C -90 -120 -70 -220 10 -250 C 70 -270 110 -230 100 -190 C 70 -170 40 -150 30 -100 L 20 0 Z" fill="none" stroke="url(#jzGold)" stroke-width="18" stroke-linejoin="round"/>`;
-  for (let i = 0; i < 6; i++) { const x0 = -50 + i * 13; g += `<line x1="${x0}" y1="${-30 - i * 4}" x2="${x0 + 12}" y2="${-215 + i * 14}" stroke="#F6EEDC" stroke-width="3"/>`; }
+  // cordas escuras e um fundo claro por trás delas, para lerem contra o céu (brancas sumiam no azul)
+  g = `<path d="M -60 0 C -90 -120 -70 -220 10 -250 C 70 -270 110 -230 100 -190 C 70 -170 40 -150 30 -100 L 20 0 Z" fill="#FFF3D2" opacity="0.55"/>` + g;
+  for (let i = 0; i < 6; i++) { const x0 = -50 + i * 13; g += `<line x1="${x0}" y1="${-30 - i * 4}" x2="${x0 + 12}" y2="${-215 + i * 14}" stroke="#7A4E12" stroke-width="5" stroke-linecap="round"/>`; }
   return G(x, y, s, g, rot);
 }
 // régua de altura: de (x, y0) a (x, y1), subindo até k (0 a 1), com o rótulo no alto quando chega
@@ -1595,8 +1604,12 @@ function livroVida(x, y, s, t, k = 1) {
 // A luz do trono (Ap 21:3; 22:1): um clarão com raios e um anel suave; fala (0 a 1) faz a luz pulsar com a voz.
 function luzTrono(x, y, s, t, fala = 0) {
   const k = 0.85 + 0.15 * Math.sin(t * 1.4) + 0.25 * fala;
+  // sem disco de borda dura: luz que se espalha, com um brilho em cruz, para não ser lida como o sol (o vídeo diz que a
+  // cidade "não precisa de sol nem de lua", Ap 21:23)
   return raiosLuz(t, x, y, 0.8 * k, 6.2, 16, 1500 * s) + `<circle cx="${x}" cy="${y}" r="${f1(620 * s * k)}" fill="url(#njLuz)"/>` +
-    `<circle cx="${x}" cy="${y}" r="${f1(120 * s)}" fill="#FFFDF4"/>` + `<circle cx="${x}" cy="${y}" r="${f1(220 * s * (1 + 0.1 * fala))}" fill="none" stroke="#FFF4C8" stroke-width="${f1(10 * s)}" opacity="0.6"/>`;
+    `<circle cx="${x}" cy="${y}" r="${f1(260 * s * k)}" fill="url(#njLuz)"/>` +
+    `<g filter="url(#njBlur)" opacity="${r3(Math.min(1, 0.75 * k))}"><ellipse cx="${x}" cy="${y}" rx="${f1(760 * s * k)}" ry="${f1(9 * s + 3)}" fill="#FFFDF4"/>` +
+    `<ellipse cx="${x}" cy="${y}" rx="${f1(9 * s + 3)}" ry="${f1(430 * s * k)}" fill="#FFFDF4"/><circle cx="${x}" cy="${y}" r="${f1(60 * s)}" fill="#FFFFFF"/></g>`;
 }
 
 // ---------------------------------------------------------------- cartão de cada uma das 5 coisas que João viu

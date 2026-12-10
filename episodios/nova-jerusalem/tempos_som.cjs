@@ -11,7 +11,8 @@ const RAIZ = path.join(__dirname, '..', '..');
   page.on('pageerror', (e) => console.error('ERRO:', e.message));
   await page.goto(url(path.join(RAIZ, 'index.html'), '?ep=nova-jerusalem'));
   await page.evaluate(() => window.ready);
-  const d = await page.evaluate(() => ({ SOM: SOM(), SEGS: SEGS.map((s) => [s[0], s[1]]), AUDIO_END, DURATION, SPEED: typeof SPEED === 'undefined' ? 1 : SPEED, T_PEDRO: T_PEDRO(), T_SETE: T_MARCA(1), T_FIM: T_FIM(), LIMITES }));
+  const d = await page.evaluate(() => ({ SOM: SOM(), SEGS: SEGS.map((s) => [s[0], s[1]]), AUDIO_END, DURATION, SPEED: typeof SPEED === 'undefined' ? 1 : SPEED, T_PEROLA: T_PEROLA(), T_SILENCIO: T_SILENCIO(), T_FIM1: T_FIM1(), LIMITES,
+    PW: { face: pw(67, 'face'), gloria: pw(37, 'glória'), proprio: pw(75, 'próprio'), templo57: pw(57, 'templo'), faltam: pw(42, 'faltam'), sede: pw(69, 'sede'), enxugara: pw(73, 'enxugará'), lagrima75: pw(75, 'lágrima'), iguais8: pw(8, 'iguais'), sala65: pw(65, 'sala'), vida45: pw(45, 'vida'), maldicao55: pw(55, 'existir') } }));
   await browser.close();
   d.SOM.sort((a, b) => a[0] - b[0]);
   fs.writeFileSync(path.join(__dirname, 'som.json'), JSON.stringify(d));

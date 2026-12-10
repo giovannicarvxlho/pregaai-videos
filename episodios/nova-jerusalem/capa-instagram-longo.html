@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Capa do longo no Instagram: Como vai ser o céu?</title>
+<style>
+html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #111; }
+svg { position: absolute; inset: 0; }
+/* Padrão das capas do longo no Instagram (pedido do Giovanni, 2026-12-04; referências: me-afastei-de-deus e
+   jezabel-historia): o boneco do vídeo bem grande, luz quente atrás, vinheta, um elemento do lugar ao fundo e nenhum
+   texto. Aqui: João, de baixo, olhando para cima com espanto, e a cidade descendo do céu atrás dele (Apocalipse 21:10).
+   O rosto fica no miolo 3:4 (y 240 a 1680), e o canto de baixo à esquerda fica livre (o contador de views da grade). */
+</style>
+</head>
+<body>
+<svg id="art" viewBox="0 0 1080 1920" width="1080" height="1920"></svg>
+<script src="data.js"></script>
+<script src="../../lib.js"></script>
+<script src="../../boneco-lib.js"></script>
+<script src="../../capa-lib.js"></script>
+<script src="scenes.js"></script>
+<script>
+function capaInstagramLongo() {
+  let s = `<defs><linearGradient id="igCeu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14264A"/><stop offset="0.38" stop-color="#2E5A9A"/><stop offset="0.62" stop-color="#E9B860"/><stop offset="1" stop-color="#5A3A2A"/></linearGradient></defs>`;
+  s += `<rect x="0" y="0" width="1080" height="1920" fill="url(#igCeu)"/>`;
+  // a luz da cidade, os raios e as nuvens que se abrem
+  s += capaLuz(560, 520, 820, '#FFD27A', 0.85);
+  s += cidade(520, 760, 440, 0, { brilho: 1 });
+  s += nuvemG(160, 820, 1.1, 0, { seed: 3 }) + nuvemG(930, 840, 1.2, 0, { seed: 8 });
+  // João, de baixo, bem grande: espanto, olhando para a cidade
+  s += fig({ x: 560, y: 2560, s: 3.05, c: JOAO_V, t: 0, cloakWind: 0.3, noShadow: true,
+    face: { look: [-0.05, -0.95], wide: true, open: 0.55, mouth: 'o', brow: [[-0.35, 1.1], [-0.35, 1.1]] },
+    armR: { to: [120, 260] }, armL: { to: [-120, 260] } }).tudo;
+  s += capaLuz(560, 1240, 520, '#FFE6A8', 0.25);
+  return s + `<defs><radialGradient id="igV" cx="50%" cy="50%" r="75%"><stop offset="0.5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.55"/></radialGradient></defs><rect x="0" y="0" width="1080" height="1920" fill="url(#igV)"/>`;
+}
+window.ready = Promise.resolve().then(() => { document.getElementById('art').innerHTML = DEFS + BONECO_DEFS + PN_DEFS + NJ_DEFS + capaInstagramLongo(); });
+</script>
+</body>
+</html>

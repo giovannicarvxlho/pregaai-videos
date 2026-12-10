@@ -1,0 +1,30 @@
+# Prompt da arte da miniatura B do longo (miniatura-b-arte.jpg, 16:9), padrão de 2026-12-03 (AGENTS.md, "Capa e miniatura").
+# Para gerar no ChatGPT: anexe episodios/jezabel-historia/miniatura-arte.jpg como Imagem 1 e cole o texto abaixo da linha.
+#   Momento: a abertura do vídeo: a imagem que muita gente faz do céu (alguém sentado numa nuvem com uma harpa) diante
+#   da cidade que a Bíblia mostra descendo do céu (Apocalipse 21:2)
+#   Herói: o homem de hoje sentado na nuvem (o boneco "HOJE" do 1º quadro)  Emoção: surpresa, quase incredulidade
+#   Luz: dia claro, céu azul
+#   Motivo para clicar: contraste (o que a pessoa imagina contra o que o texto diz; completa "COMO VAI SER O CÉU?")
+#   Diferente da miniatura A em: herói, emoção, luz (dia azul, não ouro) e lado (rosto à esquerda)
+#   Conferido na NVI: a nuvem com harpa é a ideia que o vídeo desfaz no 1º quadro ("A Bíblia não promete eternidade numa
+#   nuvem"); a cidade em cubo, de ouro como vidro, com muralha de jaspe e portas de pérola (21:16, 18, 21).
+-----------------------------------------------------------------------------------------------------------------------
+
+WHAT TO CREATE: A YouTube thumbnail, 16:9 landscape, for a Bible-story video, with NO text. Idea: many people imagine heaven as sitting on a cloud playing a harp forever, but the Bible (Revelation 21) describes a huge city coming down out of heaven. The image shows that surprise.
+
+ROLE OF THE REFERENCE:
+- Image 1 controls ONLY the visual style: this stylized 3D animated feature-film look, the expressive adult faces, the rich materials, the saturated colors and the high contrast. Do NOT copy its characters, setting or composition.
+
+COMPOSITION: one continuous full-bleed sky scene, no split panels. Keep everything important inside the central area, with some empty margin on the left and right edges and at the very top and bottom (the image will be cropped).
+- LEFT HALF, very large (head and shoulders fill about 45% of the image height): a man in his thirties with short dark hair and a short beard, wearing a plain light-blue sweater, sitting on a small fluffy white cloud and holding a small golden harp against his chest. He has turned his head back over his shoulder toward the right. Expression: shocked surprise, eyes wide, eyebrows high, mouth open in an "O".
+- RIGHT HALF, big and in sharp focus, behind him: an immense city coming down from the sky: a perfect CUBE (exactly as tall as it is wide, NOT a castle, no towers, no spires), made of translucent gold like clear glass, glowing from inside, with a thick pale green jasper wall and tall arched gates each made of a single giant white pearl. It is so big that it does not fit in the frame.
+- LOWER PART, smaller and softer: a sea of white clouds with sunlight on top.
+Only these 3 elements: the man on the cloud with the harp, the cube city, the clouds.
+
+EXACT TEXT: none. No letters, no captions, no numbers, no logos, no watermark, no arrows, no circles, no borders, no frames.
+
+VISUAL STYLE: still from a high-end stylized 3D animated feature film, same style as Image 1. BRIGHT DAYTIME: a saturated blue sky, strong warm golden light coming from the city on the right as a rim light on the man, soft fill light on his face. High contrast. Palette: about 50% sky blue and cloud white, 35% warm gold (the city), 15% pearl white and jasper green.
+
+RESTRICTIONS: no halo and no wings on the man (he is not an angel), no angels, no throne, no figure of God, no Jesus, no crosses, no extra people, no modern objects except his sweater; the city must be a single cube, not a skyline and not a castle; correct anatomy (faces, eyes, exactly five fingers on each hand); nothing essential in the bottom-right corner (the video length).
+
+QUALITY: sharp focus on the man's face, the harp and the city; few large shapes with strong silhouettes, readable when reduced to 10% of its size.
