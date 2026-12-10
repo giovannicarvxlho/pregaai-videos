@@ -27,7 +27,8 @@ rampa = lambda m: np.sin(np.linspace(0, np.pi / 2, m)) ** 2
 pedacos = []
 for a, b in mapa['trechos']:
     i0, i1 = int(round(a * SR)), int(round(b * SR))
-    p = longo[i0:min(i1, n)].copy()
+    p = longo[max(i0, 0):min(i1, n)].copy()
+    if i0 < 0: p = np.concatenate([np.zeros((-i0, 2)), p])            # o curto 3 começa 0,15 s antes da 1ª fala do longo
     if i1 > n: p = np.concatenate([p, np.zeros((i1 - n, 2))])
     p[:F] *= rampa(F)[:, None]; p[-F:] *= rampa(F)[::-1][:, None]
     pedacos.append(p)
