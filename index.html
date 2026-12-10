@@ -292,7 +292,26 @@ function janelaFoco(t, cur, iCena) {
 const GANCHO_TXT = GANCHO_URL || (typeof GANCHO === 'string' ? GANCHO : '');
 // O gancho fica do quadro 0 até 3 s do vídeo final e some em 0,4 s. Só no vertical (recorte ou curto nativo).
 // Texto do gancho no 1º quadro: voltou em 2026-12-05 (Giovanni revogou a regra de 30/11, "nada escrito acima").
-const ganchoOp = (tv) => (GANCHO_TXT && (RECORTE || !WIDE) ? 1 - prog(tv, 2.6, 3.0) : 0);
+// No longo 16:9 o gancho só sai quando vem da URL (a versão do Instagram, montada pelo tools/instagram_longo.py), no
+// desenho aprovado no longo de Pilatos (2026-12-07): duas linhas em Anton separadas por "|", a 2ª maior e dourada, sobre
+// um degradê escuro no alto. Fica até gancho_ate (segundos do vídeo; padrão 3) e some em 0,3 s. Os longos antigos não mudam.
+const GANCHO_LARGO = WIDE && !RECORTE && !!GANCHO_URL, GANCHO_ATE = Number(Q.get('gancho_ate') || 3);
+const ganchoOp = (tv) => (GANCHO_LARGO ? 1 - prog(tv, GANCHO_ATE - 0.3, GANCHO_ATE) : GANCHO_TXT && (RECORTE || !WIDE) ? 1 - prog(tv, 2.6, 3.0) : 0);
+function ganchoLargo(tv, op) {
+  const [l1, l2] = GANCHO_TXT.split('|').map((x) => esc(x.trim()));
+  const sai = 1 - op, k = lerp(1.09, 1, ((p) => 1 + 3.4 * Math.pow(p - 1, 3) + 2.4 * Math.pow(p - 1, 2))(prog(tv, 0, 0.32))), dy = -40 * E.in(sai);
+  const linha = (y, fs, fill, txt) => (txt ? `<text x="960" y="${y + 12}" font-size="${fs}" fill="#000" opacity="0.55">${txt}</text>` +
+    `<text x="960" y="${y}" font-size="${fs}" fill="none" stroke="#0B0B0B" stroke-width="${f1(fs * 0.2)}" stroke-linejoin="round">${txt}</text>` +
+    `<text x="960" y="${y}" font-size="${fs}" fill="${fill}">${txt}</text>` : '');
+  // uma linha só: ela sai grande e dourada, no lugar da 2ª
+  const [a, b] = l2 ? [l1, l2] : ['', l1];
+  return `<svg viewBox="0 0 1920 1080" width="1920" height="1080" style="position:absolute;left:0;top:0">` +
+    `<defs><linearGradient id="gOuro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF07A"/><stop offset="0.55" stop-color="#FFC21A"/><stop offset="1" stop-color="#FF9F0A"/></linearGradient>` +
+    `<linearGradient id="gTopo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0.62"/><stop offset="0.7" stop-color="#000" stop-opacity="0.3"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient></defs>` +
+    `<rect width="1920" height="430" fill="url(#gTopo)" opacity="${f1(op * 1000) / 1000}"/>` +
+    `<g opacity="${f1(op * 1000) / 1000}" transform="translate(960 ${f1(220 + dy)}) scale(${f1(k * 1000) / 1000}) translate(-960 -220)" font-family="Anton" text-anchor="middle" letter-spacing="2">` +
+    `<g transform="rotate(-2.5 960 220)">${linha(136, 86, '#FFFFFF', a)}${linha(326, 160, 'url(#gOuro)', b)}</g></g></svg>`;
+}
 
 // t: tempo da narração (as cenas e a legenda); tv: tempo do vídeo final, diferente de t num vídeo cortado.
 window.renderFrame = (t, tv = t) => {
@@ -327,7 +346,10 @@ window.renderFrame = (t, tv = t) => {
   const cta = (CTA || ctaFixo || ctaCiclo) && !ch.end && !ch.semCta ? ctaFase(tv, { adia }) : null;
   const gop = ganchoOp(tv);
   const tituloOp = f1((cta ? 1 - cta.titulo : 1) * (1 - Math.min(1, gop * 2)) * 100) / 100;
-  const gancho = gop > 0 ? `<div class="gancho" style="opacity:${f1(gop * 100) / 100}"><div>${esc(GANCHO_TXT).replace(/\*(.+?)\*/g, '<span>$1</span>')}</div></div>` : '';
+  const gancho = gop <= 0 ? '' : GANCHO_LARGO ? ganchoLargo(tv, gop)
+    : `<div class="gancho" style="opacity:${f1(gop * 100) / 100}"><div>${esc(GANCHO_TXT).replace(/\*(.+?)\*/g, '<span>$1</span>')}</div></div>`;
+  // a referência do alto não aparece por baixo do gancho do longo
+  if (GANCHO_LARGO && gop > 0) ch.html = ch.html.replace(/<div class="ref"[^>]*>.*?<\/div>/, '');
   const titulo = RECORTE && TITULO && tituloOp > 0 && !ch.end
     ? `<div class="titulo" style="opacity:${tituloOp}"><div>${esc(TITULO).replace(/\*(.+?)\*/g, '<span>$1</span>')}</div></div>` : '';
   $chrome.innerHTML = gancho + titulo + ch.html + (cta ? ctaBanner(tv) : '');
