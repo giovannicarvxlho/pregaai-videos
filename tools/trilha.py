@@ -138,6 +138,16 @@ def impacto(tipo):
     return (s + 0.25 * np.convolve(ruido, np.ones(8) / 8, 'same')) / 1.6
 
 
+def media_movel(x, k):
+    """O mesmo que np.convolve(x, np.ones(k) / k, 'same'), por soma acumulada: com k de 1,5 s
+    a convolução direta levava dezenas de minutos num vídeo de 5 min ou mais."""
+    c = np.concatenate(([0.0], np.cumsum(x)))
+    m = np.arange(len(x))
+    hi = np.minimum(m + (k - 1) // 2, len(x) - 1)
+    lo = np.maximum(m + (k - 1) // 2 - k + 1, 0)
+    return (c[hi + 1] - c[lo]) / k
+
+
 def faixas(seg, roteiro, fr):
     n = int(seg * SR)
     secoes = roteiro['secoes']
@@ -190,7 +200,7 @@ def faixas(seg, roteiro, fr):
             fim = min(n, ini + janela, b + sobra)
             musica[ini:fim] += bloco[:fim - ini]
     k = int(1.5 * SR)  # suaviza as trocas de ganho entre trechos
-    ganho = np.convolve(np.pad(ganho, (k, k), mode='edge'), np.ones(k) / k, 'same')[k:-k]
+    ganho = media_movel(np.pad(ganho, (k, k), mode='edge'), k)[k:-k]
     musica *= ganho
     golpes = np.zeros(n)
     for x in roteiro.get('impactos', []):

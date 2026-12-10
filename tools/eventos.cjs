@@ -15,7 +15,7 @@ if (!ep) { console.error('uso: node tools/eventos.cjs <ep>'); process.exit(1); }
 const raiz = path.join(__dirname, '..');
 const ev = [];
 let atual = null;
-const ctx = { console, Math, document: { createElement: () => ({ getContext: () => ({}) }) }, window: {}, location: { search: '' },
+const ctx = { console, Math, document: { createElement: () => ({ getContext: () => ({ measureText: (t) => ({ width: String(t).length * 30 }) }) }) }, window: {}, location: { search: '' },
   __ev: (tipo, ...a) => { if (atual) ev.push([atual.t, atual.i, tipo, atual.n[tipo] = (atual.n[tipo] || 0) + 1, ...a]); } };
 vm.createContext(ctx);
 // o que o index.html define antes do lib.js (o longo, sem recorte)
