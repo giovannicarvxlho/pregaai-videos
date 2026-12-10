@@ -9,7 +9,7 @@
 COMO VAI SER O CÉU? O QUE A BÍBLIA MOSTRA SOBRE A NOVA JERUSALÉM
 ```
 
-**Miniatura:** `youtube/miniatura-a.jpg` (no Testar e comparar, junto com `youtube/miniatura-b.jpg`)
+**Miniatura:** `youtube/miniatura-b.jpg` (arte do ChatGPT, 2026-12-10; a A, do João no monte, ainda não foi gerada e entra no Testar e comparar quando vier)
 
 **Descrição**
 ```
@@ -108,7 +108,7 @@ O texto do pacote leva só o que se copia (regra de 2026-12-09); o resto fica aq
 
 | Quando (proposta) | Rede | Vídeo | Capa |
 |---|---|---|---|
-| 2026-12-11 16:00 | YouTube | longo (versão "link na descrição") | miniatura A; B no Testar e comparar |
+| 2026-12-11 16:00 | YouTube | longo (versão "link na descrição") | miniatura B; A no Testar e comparar quando vier |
 | 2026-12-11 19:00 | TikTok | longo (versão "link na bio") | `longo-capa.jpg` |
 | 2026-12-11 19:00 | Instagram | longo (versão "link na bio") | `longo-capa.jpg` |
 
