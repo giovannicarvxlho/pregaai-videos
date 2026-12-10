@@ -1,6 +1,6 @@
 # Como vai ser o céu? A cidade que João viu (longo 16:9, ~5:15)
 
-**Status: aguardando validação do Giovanni** (versão 2, 2026-12-10). Tema e formato pedidos por ele em 2026-12-10: adaptar um outlier que ele baixou (Nova Jerusalém, @tracos_da_biblia, 4:20, 16:9) "do mesmo tamanho mais ou menos". Exceção à regra do longo de ~15 min (01/12/2026), só neste episódio. Com o app na App Store desde 2026-12-09, a pausa do app e a chamada final dizem "iPhone e Android" e mandam para o link (descrição no YouTube, bio no TikTok e no Instagram), e o cartão leva os dois selos.
+**Status: aprovado pelo Giovanni em 2026-12-10** ("pode narrar e produzir", sobre a versão 2). Tema e formato pedidos por ele em 2026-12-10: adaptar um outlier que ele baixou (Nova Jerusalém, @tracos_da_biblia, 4:20, 16:9) "do mesmo tamanho mais ou menos". Exceção à regra do longo de ~15 min (01/12/2026), só neste episódio. Com o app na App Store desde 2026-12-09, a pausa do app e a chamada final dizem "iPhone e Android" e mandam para o link (descrição no YouTube, bio no TikTok e no Instagram), e o cartão leva os dois selos.
 
 Versão 2 (pedido dele em 2026-12-10: "validar se tudo está biblicamente correto", gancho visual nosso, texto no 1º quadro, CTA de sempre com a App Store): revisão bíblica com dois revisores independentes (dois erros de fato corrigidos, nove ajustes de cuidado), pausa do app no meio, chamada nova e o item "o chão" cortado para chegar mais perto do tamanho do outlier. O que mudou está em negrito em "Para ler" e listado logo abaixo dele.
 
