@@ -8,7 +8,7 @@ A pausa do app no meio ("Just search PregaAI on the App Store or Google Play") e
 
 ## YouTube
 
-**Vídeo:** `youtube/longo.mp4` · **Miniaturas:** `youtube/miniatura-a.jpg` (PILATE) e `youtube/miniatura-b.jpg` (INNOCENT?) no "Testar e comparar"; a A sobe primeiro.
+**Vídeo:** `youtube/longo.mp4` · **Miniaturas:** `youtube/miniatura-a-arte.jpg` (PILATE) e `youtube/miniatura-a-inocente.jpg` (INNOCENT?) no "Testar e comparar"; a A sobe primeiro.
 
 **Título**
 ```
@@ -54,7 +54,7 @@ Which of Pilate's seven attempts surprised you the most? Comment the number 👇
 
 ## TikTok
 
-**Vídeo:** `tiktok/longo.mp4` · **Capa:** `tiktok/capa.jpg`
+**Vídeo:** `tiktok/longo.mp4` · **Capa:** `tiktok/longo-capa.jpg`
 
 **Legenda**
 ```
@@ -68,7 +68,7 @@ If you want to read the Bible every day and don't know where to start, PregaAI b
 
 ## Instagram
 
-**Vídeo:** `instagram/longo.mp4` · **Capa:** `instagram/capa.jpg` (sobe pelo Meta Business Suite, que não aceita capa personalizada em vídeo acima de 90 s: depois de publicado, trocar em Editar, na miniatura, "Adicionar da galeria", se o app oferecer).
+**Vídeo:** `instagram/longo.mp4` · **Capa:** `instagram/longo-capa.jpg` (sobe pelo Meta Business Suite, que não aceita capa personalizada em vídeo acima de 90 s: depois de publicado, trocar em Editar, na miniatura, "Adicionar da galeria", se o app oferecer).
 
 **Legenda**
 ```
@@ -96,4 +96,4 @@ Send this to someone who needs to know that what water can't wash away, the bloo
 - Instagram: rótulo "Informação de IA" ligado (narração com voz da ElevenLabs).
 - TikTok: "Conteúdo gerado por IA" ligado; sem divulgação de conteúdo comercial (não há banner do app durante o vídeo, só a pausa narrada e a tela final).
 - YouTube: "Conteúdo alterado ou sintético" sim; idioma do vídeo inglês; público "não é para crianças".
-- Link da bio nas três contas: pregaai.com/en com `utm_source=<rede>&utm_medium=bio`. O app web abre em português, então o link nunca aponta para app.pregaai.com.
+- Link da bio nas três contas: pregaai.com/en com `utm_source=` com o nome da rede e `utm_medium=bio`. O app web abre em português, então o link nunca aponta para app.pregaai.com.
