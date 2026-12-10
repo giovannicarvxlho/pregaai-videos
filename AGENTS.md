@@ -39,6 +39,19 @@ O vídeo é **código**, não IA de vídeo ou de imagem. Cada quadro é um SVG d
 - **Cartão final com o app em todo vídeo** (Giovanni, 24/11/2026, depois de Lucas 15, Tentações e os curtos do nascimento saírem sem nenhuma chamada no fim): o longo e todo curto terminam com o `endCard()` (selo da Google Play e app.pregaai.com). No curto nativo, a última cena vai até `AUDIO_END + 0.2` e o cartão entra ali (`end: true`), com `DURATION` ~5,7 s depois da fala (referência: `morte-de-acabe`). No curto recortado, `"cartao": 5` e `"refs"` no `corte.json`; no layout `foco` o cartão sai em pé, sem o título fixo, e o `scFim` da origem leva `cut: true`, para não trazer a última cena do longo por baixo. Fica de fora só a versão vertical do longo no TikTok, que termina na última fala de propósito. O `npm test` recusa episódio ou curto `foco` sem cartão. Chamada falada do app no fim continua fora da regra: é mudança de roteiro e passa por ele.
 - O banner vai também nos curtos (foi nos da ressurreição; mantido em 07/11/2026, quando o Giovanni decidiu seguir as recomendações da análise: nas 10 aparições medidas no TikTok, o banner não derrubou a retenção). No TikTok, todo vídeo com o banner sai com a divulgação de conteúdo comercial ligada, o que pode tirar o vídeo do Programa de Recompensas (regra de 04/11 e decisão de 06/11 no MARK1).
 
+## Vídeos em inglês, EUA (Giovanni, 2026-12-10)
+
+O PregaAI está em inglês na Play e na App Store (v1.4.1) e o Giovanni decidiu começar os EUA pelo inglês, antes do espanhol ("vamos começar no inglês mesmo"). Contas: YouTube e Instagram @pregaai_english; TikTok @giovannicarvalho255, a renomear para pregaai_english.
+- **Adaptar o que já funcionou** (Giovanni: "quero adaptar as que já funcionaram"), na ordem combinada: Pilatos (1,7 mi no Instagram português), o da cruz ("ao meio-dia, o sol deixou de brilhar", 1,5 mi), a tempestade (264 mil), depois Jezabel, o do homem barbado, "Como vai ser o céu?" e o último da grade. O longo em inglês primeiro; os curtos saem recortados dele.
+- **Pasta:** `episodios/<ep>-en/`. O `narracao.txt` segue o português aprovado linha por linha (mesmas partes e frases), para as cenas da origem servirem sem redesenho. Referência: `episodios/pilatos-lavou-as-maos-en`.
+- **Voz:** Brian (ElevenLabs, escolhida pelo Giovanni entre 3 amostras), mesmos ajustes do Marcelo Costa; o `narrar.py` usa ela sozinho em pasta terminada em `-en`.
+- **Bíblia:** BSB, a versão padrão do app em inglês (KJV e WEB também estão no app), conferida na tabela `bible_verses` do banco do app (`translation = 'bsb'`). Nunca NVI nem NIV, nem redação da NIV. Referência na tela em inglês ("John 19:34"), e o cartão de versículo leva a sigla ("1 JOHN 1:7 · BSB").
+- **Nome do app:** na fala, "Prega A.I."; na tela e nos textos, PregaAI. A chamada é "search PregaAI on the App Store or Google Play": o app web abre em português, então nada aponta para app.pregaai.com. Link da bio e da descrição: pregaai.com/en.
+- **Tela final:** os selos oficiais em inglês, `assets/app-store-badge-en.svg` (Apple, "Download on the App Store", US-UK) e `assets/google-play-badge-en.png` (Google, "Get it on Google Play"), na mesma altura visível, App Store primeiro, com as linhas de marca das duas em inglês.
+- **Cenas copiadas da origem:** as palavras do `pw()`/`wt()` viram as palavras da frase em inglês (`'palavra#2'` = a 2ª vez na frase); palavra que não existe na frase vira `ERRO:` no preview. Todo texto da tela (cartões, rolos, mapa, placas, tela do celular) é traduzido.
+- **Textos de publicação:** inglês americano natural, sem "free", sem chamada de venda, sem travessão, hashtags em inglês.
+- Número na tela só com fonte americana verificável (Barna, American Bible Society, Center for Bible Engagement, Lifeway, Pew), mostrada ao Giovanni antes.
+
 ## Ciclo do episódio e entrega (Giovanni, 06/11/2026)
 
 O Giovanni quer o ciclo sempre assim, e no fim tudo de uma vez, separado, para subir no Drive e publicar depois.

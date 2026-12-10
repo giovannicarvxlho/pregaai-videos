@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Capa do longo no TikTok: Por que Pilatos lavou as mãos?</title>
+<style>
+html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #111; }
+svg { position: absolute; inset: 0; }
+/* Capa do longo no TikTok (2026-12-07, pedida antes de a arte do ChatGPT ficar pronta; quando ela chegar, capa-tiktok-arte.html a usa): a mesma da capa do Instagram. Padrão da capa do longo no Instagram (2026-12-04, referências me-afastei-de-deus e jezabel-historia): o retrato do
+   boneco do vídeo bem grande, luz quente atrás, vinheta, um elemento do lugar ao fundo e nenhum texto; o rosto no miolo
+   3:4 (y 240 a 1680). Aqui, Pilatos com as mãos erguidas e pingando sobre a bacia (Mateus 27:24) e, lá longe, o monte
+   com as três cruzes em silhueta contra o céu que escurece (Lucas 23:44). */
+</style>
+</head>
+<body>
+<svg id="art" viewBox="0 0 1080 1920" width="1080" height="1920"></svg>
+<script src="data.js"></script>
+<script src="../../lib.js"></script>
+<script src="../../boneco-lib.js"></script>
+<script src="../../capa-lib.js"></script>
+<script src="scenes.js"></script>
+<script>
+function capaInstagramLongo() {
+  const t = 3.2;
+  let s = `<defs><linearGradient id="ilF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#141A2E"/><stop offset="0.5" stop-color="#3A2634"/><stop offset="1" stop-color="#1A1014"/></linearGradient></defs><rect x="-200" y="-200" width="1480" height="2320" fill="url(#ilF)"/>`;
+  // o monte com as três cruzes, pequeno e frio, no alto à direita
+  s += `<g transform="translate(790 560) scale(0.55)"><path d="M -520 200 Q -200 -40 0 -30 Q 220 -40 520 200 Z" fill="#0C0F1C"/>` +
+       [[-150, 0.8], [0, 1], [150, 0.8]].map(([x, k]) => `<g transform="translate(${x} ${-30 - 4 * k}) scale(${k})"><rect x="-9" y="-190" width="18" height="190" fill="#0C0F1C"/><rect x="-62" y="-150" width="124" height="16" fill="#0C0F1C"/></g>`).join('') + `</g>`;
+  s += capaLuz(500, 980, 860, '#FF9A4A', 0.85);
+  const face = { look: [0.05, -0.1], wide: 0.75, blink: 0, curve: -0.6, mw: 24, brow: [[-0.8, 0.6], [-0.8, 0.6]] };
+  s += pilatosBacia(t, { x: 480, y: 2200, s: 2.9 }, { maoL: MAO.mostraL, maoR: MAO.mostraR, face, agito: 0.4, pingam: 1, tilt: 3 });
+  return s + `<defs><radialGradient id="ilV" cx="50%" cy="50%" r="75%"><stop offset="0.5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.55"/></radialGradient></defs><rect x="0" y="0" width="1080" height="1920" fill="url(#ilV)"/>`;
+}
+window.ready = Promise.resolve().then(() => { document.getElementById('art').innerHTML = DEFS + BONECO_DEFS + PL_DEFS + capaInstagramLongo(); });
+</script>
+</body>
+</html>

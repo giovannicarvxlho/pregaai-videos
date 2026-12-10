@@ -1,6 +1,6 @@
 # Pilatos lavou as mãos (inglês, EUA)
 
-**Status: aguardando validação do Giovanni.**
+**Status: aprovado pelo Giovanni em 2026-12-10** ("se estiver assim como no do português está ótimo"; o texto segue o português frase por frase, com as 6 mudanças listadas abaixo).
 
 ## Aposta
 - **Gancho:** "Why did the man who sent Jesus to the cross wash his hands?" (tipo: o mesmo do longo em português, pergunta de "por que" sobre o contraste)
