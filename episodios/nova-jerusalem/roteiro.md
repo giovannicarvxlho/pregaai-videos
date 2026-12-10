@@ -15,6 +15,20 @@
 - **Momento para mandar a alguém:** "Ele enxugará dos seus olhos toda lágrima." seguido de "Quem vai enxugar essa lágrima é ele mesmo."; e o par "No Éden, querubins guardando o caminho. No Apocalipse, a árvore no meio da rua, e as portas nunca fecham."
 - **Se errar, o que isso ensina:** se o 3 s ficar abaixo de 48%, a pergunta de busca sem paradoxo segura menos que o "por que" dos longos da Paixão; se as views ficarem na faixa e os envios passarem de 1%, o fim para quem está de luto é o que espalha.
 
+## Gancho visual (pedido do Giovanni em 2026-12-10: inspirado no outlier, com os nossos elementos)
+Mesmo padrão do Pilatos e do Pedro: a imagem faz o que a voz diz, frase a frase (leitura 33), com o traço de tinta e os personagens do canal, um movimento de câmera por plano e nada que não conte a história.
+- **Texto do 1º quadro** (`ganchoTxt`, Anton, linha de cima branca e a de baixo em ouro, até o fim da 2ª frase, ~4,5 s): "SE NÃO É NUMA NUVEM, | COMO VAI SER O CÉU?" (pergunta de "como" sobre o contraste, leitura 32; não entrega a resposta).
+- **"Como vai ser o céu?"** Céu claro de dia. O nosso boneco sentado numa nuvem grande, com uma harpa do lado, balançando os pés. Do outlier vem a ideia (a imagem que muita gente faz); a cena é nossa. A câmera empurra devagar. A harpa não vira piada: ela está em Ap 15:2.
+- **"A Bíblia não mostra ninguém sentado numa nuvem."** A nuvem se desfaz em fiapos e o boneco some junto, como névoa; a câmera sobe.
+- **"Ela mostra uma cidade descendo do céu."** A luz abre as nuvens e a cidade desce, dourada, com a muralha de jaspe brilhando (Ap 21:11, 18). A câmera acompanha a descida.
+- **"Com dois mil e duzentos quilômetros de altura."** A câmera afasta rápido para revelar: a cidade enorme sobre a linha do horizonte, e uma régua fina subindo até "2.200 KM" (o número vem de Ap 21:16).
+- **"Cada porta, uma pérola só."** Empurrão rápido para uma porta: um arco branco de pérola, com brilho de nácar.
+- **"E o homem que viu tudo escreveu uma frase estranha..."** Corte para João, velho, sentado numa pedra na ilha, o mar atrás, escrevendo num rolo à luz de uma lamparina.
+- **"Uma cidade de Deus sem templo."** De volta à cidade, por dentro: a rua de ouro e a luz por toda parte, com o centro vazio.
+- **A cruz:** não entra no gancho, porque a cena de Apocalipse 21 não tem cruz e o plano ficaria com duas ideias. Ela aparece em silhueta no monte em "O Cordeiro, no Apocalipse, é Jesus.", que é onde o texto liga a cidade a Jesus.
+- **Som da abertura** (padrão do Pedro): a trilha começa baixa e cresce pela escada até "uma pérola só"; ali, um impacto com brilho, e a música cai para quase nada em "Não vi templo algum", para a frase estranha entrar no silêncio.
+- **Pausa do app** (depois das portas, ~2:00): o cartão do app com os dois selos, "Baixar na App Store" primeiro e o da Google Play na mesma altura. Na versão do TikTok e do Instagram, a voz e a legenda dizem "O link tá na bio." (recorte da mesma voz, sem crédito novo, como no Pedro e no Pilatos); no YouTube, "O link tá na descrição.".
+
 ## O outlier, desmontado (motor, não tema)
 Vídeo de 4:20, 16:9, animação 2D com Jesus como professor, placas com números e uma criança na nuvem com harpa. Sem views, comentários nem tamanho do perfil: o Giovanni mandou o arquivo, sem o link.
 - **Gancho:** mito com "você" ("vai passar a eternidade numa nuvem?") desfeito em 12 s por um número concreto (2.200 km de altura) e pela promessa de "planta" da cidade (medidas, materiais, portas, o que corre na rua).
