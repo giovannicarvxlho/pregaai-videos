@@ -1,0 +1,33 @@
+# Prompt da arte da miniatura C do longo (miniatura-c-arte.jpg, 16:9), padrão de 2026-12-03 (AGENTS.md, "Capa e miniatura").
+# Para gerar no ChatGPT: anexe episodios/jezabel-historia/miniatura-arte.jpg como Imagem 1 e cole o texto abaixo da linha.
+# Uma arte para duas miniaturas do "Testar e comparar" (2026-12-11, depois do CTR de 2,3% da miniatura B, a da nuvem com harpa):
+#   miniatura-c.html (sem texto) e miniatura-c-texto.html (a mesma arte com "2.200 KM / DE ALTURA", pelo capaTexto()).
+#   Só o texto muda entre as duas: o teste mede se as palavras ajudam.
+#   Momento: João, no monte grande e alto, vê a Cidade Santa descer do céu (Apocalipse 21:10-11), e ela é enorme (21:16)
+#   Herói: João  Emoção: espanto  Luz: dourada, vinda da cidade, sobre céu azul
+#   O que muda em relação à B: um herói só, a cidade com ESCALA (montanhas e nuvens minúsculas embaixo dela, o topo
+#   cortado pelo alto do quadro) e nada de nuvem com harpa, que é o mito que o vídeo desfaz.
+#   Espaço vazio de céu no terço esquerdo, do meio para cima, para o texto da versão com texto.
+#   Conferido na NVI: a cidade desce do céu (21:2, 10), brilha como jaspe e é clara como cristal (21:11); muralha de jaspe
+#   e cidade de ouro puro, semelhante a vidro (21:18); cada porta, uma pérola (21:21); comprimento, largura e altura
+#   iguais, doze mil estádios (21:16, ~2.200 km). O anjo, o trono e Deus ficam fora da arte.
+-----------------------------------------------------------------------------------------------------------------------
+
+WHAT TO CREATE: A YouTube thumbnail, 16:9 landscape, for a Bible-story video, with NO text. Story (Revelation 21:10-16): John was carried to a great, high mountain and saw the Holy City, the New Jerusalem, coming down out of heaven. It shone like jasper, clear as crystal. Its length, width and height were equal: an immense cube about 2,200 km tall, far bigger than any mountain.
+
+ROLE OF THE REFERENCE:
+- Image 1 controls ONLY the visual style: this stylized 3D animated feature-film look, the expressive adult faces, the rich materials, the saturated colors and the high contrast. Do NOT copy its characters, setting or composition.
+
+COMPOSITION: one continuous full-bleed scene, no split panels. The point of the image is SCALE: the city must feel impossibly huge. Keep everything important inside the central area, with some empty margin on the left and right edges and at the very top and bottom (the image will be cropped).
+- RIGHT THIRD, in the foreground, large (head and shoulders fill about 40% of the image height): JOHN, an elderly man with long white hair and a white beard, a simple brown wool tunic and cloak, standing on a rocky mountain top. Expression: overwhelming awe, eyes wide open and looking up to the upper left, eyebrows lifted high, mouth open. Strong golden light from the city on his face.
+- CENTER, in the far distance, gigantic: the city, a perfect CUBE of translucent gold like clear glass, glowing from inside, with a wall of pale green jasper and tall arched gates of giant white pearl. It is so big that its TOP GOES OUT OF THE FRAME at the top of the image, and at its base whole mountain ranges and a sea of clouds look tiny, like pebbles and cotton. Wide golden rays of light come from it.
+- LEFT THIRD, from the middle up: open deep-blue sky with soft light, kept EMPTY (no objects, no clouds with detail), so a title can be placed there later.
+Only these 3 elements: John, the gigantic cube city with the tiny mountains at its base, the empty sky.
+
+EXACT TEXT: none. No letters, no captions, no numbers, no logos, no watermark, no arrows, no circles, no borders, no frames.
+
+VISUAL STYLE: still from a high-end stylized 3D animated feature film, same style as Image 1. BRIGHT, luminous image: deep blue sky turning to gold around the city, strong warm golden light from the city as a rim light on John, soft fill light on his face. High contrast. Palette: about 45% warm gold (the city, the light), 40% deep sky blue, 15% pale jasper green and pearl white.
+
+RESTRICTIONS: no person sitting on a cloud, no harp, no angel, no throne, no figure of God, no Jesus, no halos, no wings, no extra people, no crosses, no modern objects; the city must be a single cube, not a skyline and not a castle, no towers, no spires, no domes; correct anatomy (faces, eyes, exactly five fingers on each hand if a hand shows); nothing essential in the bottom-right corner (the video length): keep John's beard and shoulders above and left of that corner.
+
+QUALITY: sharp focus on John's face and on the edge of the city; few large shapes with strong silhouettes, readable when reduced to 10% of its size.
