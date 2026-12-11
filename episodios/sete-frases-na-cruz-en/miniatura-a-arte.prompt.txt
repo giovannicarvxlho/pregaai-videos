@@ -1,0 +1,28 @@
+# Prompt da arte da miniatura A do longo em inglês (miniatura-a-arte.jpg, 16:9), padrão de 2026-12-03 (AGENTS.md, "Capa e miniatura").
+# Para gerar no ChatGPT: anexe episodios/jezabel-historia/miniatura-arte.jpg como Imagem 1 e cole o texto abaixo da linha.
+#   Momento: o centurião, em frente à cruz, vê como Jesus morreu, a terra treme e as rochas racham (Marcos 15:39; Mateus 27:51, 54)
+#   Herói: o centurião  Emoção: espanto e medo  Luz: as trevas do meio-dia, com o sol escurecido atrás da cruz
+#   Motivo para clicar: espetáculo e confronto (o soldado que crucificou diante do que viu); sobe primeiro
+#   Conferido na BSB: o centurião estava "in front of Jesus" (Mc 15:39); ele e os que guardavam Jesus viram o terremoto e
+#   "were terrified" (Mt 27:54); "the rocks were split" (Mt 27:51); "the sun was darkened" (Lc 23:45). Regra do canal: Jesus
+#   sem close e sem expressão forte, sem halo; aqui só a silhueta da cruz, de longe.
+-----------------------------------------------------------------------------------------------------------------------
+
+WHAT TO CREATE: A YouTube thumbnail, 16:9 landscape, for a Bible-story video, with NO text. Story (Mark 15:39; Matthew 27:51-54): at noon the sun went dark over the land. When Jesus died on the cross, the earth quaked and the rocks were split. The Roman centurion standing in front of the cross saw it, was terrified, and said: "Truly this man was the Son of God!"
+
+ROLE OF THE REFERENCE:
+- Image 1 controls ONLY the visual style: this stylized 3D animated feature-film look, the expressive adult faces, the rich materials, the saturated colors and the high contrast. Do NOT copy its characters, setting or composition.
+
+COMPOSITION: one continuous full-bleed scene on a hill outside Jerusalem, no split panels. Keep everything important inside the central area, with some empty margin on the left and right edges and at the very top and bottom (the image will be cropped).
+- LEFT HALF, very large in the foreground (head and shoulders fill about 45% of the image height): a ROMAN CENTURION, a tough soldier in his forties, short dark hair, stubble, a scar on his chin, bronze helmet with a transverse red crest, red cloak, segmented armor. Expression: shock and fear, eyes wide open, eyebrows raised high, mouth open, face turned up and to the right toward the cross. A few small stones and dust float in the air in front of him from the earthquake.
+- RIGHT HALF, in the background, smaller: the central cross on the hilltop as a SILHOUETTE only, with the body of Jesus as a dark silhouette, head bowed, no details of the face; two smaller crosses farther away on each side. Behind the central cross, the darkened sun: a black disc with a bright gold ring of light around it.
+- On the ground between them: a big jagged crack splitting the rocks of the hill.
+Only these 3 elements: the centurion, the cross with the darkened sun, the split rock.
+
+EXACT TEXT: none. No letters, no captions, no numbers, no logos, no watermark, no arrows, no circles, no borders, no frames.
+
+VISUAL STYLE: still from a high-end stylized 3D animated feature film, same style as Image 1. An eerie midday darkness, but readable, not a black image: deep red-purple and indigo sky, the gold ring of the darkened sun is the brightest thing in the frame and lights the centurion's helmet and the side of his face as a strong rim light; soft warm fill on his face. High contrast. Palette: about 55% deep indigo and purple (sky, shadow), 30% warm gold and orange (the ring of light, the rim light), 15% red (crest and cloak).
+
+RESTRICTIONS: no halos, no glowing aura around Jesus, no visible face or wounds of Jesus, no blood; no other people in the foreground; no modern objects; correct anatomy (faces, eyes, exactly five fingers on each hand); nothing essential in the bottom-right corner (the video length).
+
+QUALITY: sharp focus on the centurion's face and on the darkened sun; few large shapes with strong silhouettes, readable when reduced to 10% of its size.

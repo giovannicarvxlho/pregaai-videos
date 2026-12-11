@@ -1,0 +1,29 @@
+# Prompt da arte da miniatura B do longo em inglês (miniatura-b-arte.jpg, 16:9), padrão de 2026-12-03 (AGENTS.md, "Capa e miniatura").
+# Para gerar no ChatGPT: anexe episodios/jezabel-historia/miniatura-arte.jpg como Imagem 1 e cole o texto abaixo da linha.
+#   Momento: o véu do templo se rasga de alto a baixo na hora em que Jesus morre (Mateus 27:51; Lucas 23:45)
+#   Herói: o próprio véu rasgando, com a luz passando pelo rasgo (o momento que o vídeo promete explicar)
+#   Emoção: assombro  Luz: interior escuro do templo, luz dourada forte saindo pelo rasgo
+#   Motivo para clicar: curiosidade ("why that torn veil still matters today", a promessa da abertura)
+#   Diferente da miniatura A em: sem rosto, outro lugar (dentro do templo), outra luz
+#   Conferido na BSB: "the veil of the temple was torn in two from top to bottom" (Mt 27:51). A Bíblia não diz quem estava
+#   no templo nessa hora: sem sacerdote assustado, sem pessoas.
+-----------------------------------------------------------------------------------------------------------------------
+
+WHAT TO CREATE: A YouTube thumbnail, 16:9 landscape, for a Bible-story video, with NO text. Story (Matthew 27:51): at the moment Jesus died on the cross, the huge veil inside the temple in Jerusalem, the curtain that closed off the Most Holy Place, was torn in two from top to bottom.
+
+ROLE OF THE REFERENCE:
+- Image 1 controls ONLY the visual style: this stylized 3D animated feature-film look, the rich materials, the saturated colors and the high contrast. Do NOT copy its characters, setting or composition.
+
+COMPOSITION: one continuous full-bleed scene inside the dark temple, no split panels, no people. Keep everything important inside the central area, with some empty margin on the left and right edges and at the very top and bottom (the image will be cropped).
+- CENTER, filling about 80% of the image height: an enormous heavy curtain of thick woven fabric in deep blue, purple and crimson with gold embroidered cherubim patterns, hanging from a gold rod near the ceiling. It is being torn in two FROM THE TOP DOWN: the jagged tear runs from the very top down to about two thirds of its height, the two edges pulling apart with frayed threads flying.
+- Through the tear: blinding warm gold-white light pours out toward the viewer, with visible rays and floating dust.
+- LEFT FOREGROUND, smaller and slightly out of focus: a tall golden seven-branched lampstand with small flames, bending in the wind of the tear.
+Only these 3 elements: the tearing veil, the light through the tear, the lampstand.
+
+EXACT TEXT: none. No letters, no captions, no numbers, no logos, no watermark, no arrows, no circles, no borders, no frames.
+
+VISUAL STYLE: still from a high-end stylized 3D animated feature film, same style as Image 1. Dark stone interior, but readable, not a black image: the light through the tear is the brightest thing in the frame and rims the torn edges of the fabric in gold; cool deep blue shadows elsewhere. High contrast. Palette: about 50% deep blue and purple (the veil, the shadows), 35% warm gold-white (the light, the embroidery), 15% crimson (the veil).
+
+RESTRICTIONS: no people, no faces, no priest, no hands, no figure inside the light, no cross, no angels; the tear starts at the TOP; no modern objects; nothing essential in the bottom-right corner (the video length).
+
+QUALITY: sharp focus on the torn edges and the light; few large shapes with strong silhouettes, readable when reduced to 10% of its size.
