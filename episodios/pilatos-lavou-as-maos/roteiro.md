@@ -102,3 +102,10 @@ Cuidados: (1) **"Sete tentativas" é a nossa contagem**, juntando os quatro evan
 - **1:42 a 7:03:** as sete tentativas, cada uma aberta pelo número na tela (a bolinha do viral): o pátio, Herodes no trono, o tribunal com Barrabás e o mensageiro, o açoite fora de quadro e "Eis o homem", o interior escuro e "De onde você vem?", o Pavimento de Pedra, a bacia.
 - **7:03 a 7:53:** a placa em três línguas; o monte de novo, as trevas, a lança.
 - **7:53 a 8:36:** a bacia vazia; a luz quente volta na frase final; pedido e cartão final.
+
+## Curto 2: as 7 tentativas em 2:46, só no YouTube (proposta de 2026-12-11, aguardando validação do Giovanni)
+Pedido do Giovanni em 2026-12-11: "conseguimos fazer uma versão daquele que pegou 100k no youtube? Para ver no que dá", com a versão estendida do Pilatos. Molde: o Short das 7 palavras (recorte de 2:45 do longo viral, lista fechada, 154 mil views no YouTube). Teste fora da regra de 50 a 60 s, só no YouTube; TikTok e Instagram seguem a regra.
+- Só frases já aprovadas do longo, sem narração nova: 0, 1, 5, 9, 10, 23, 24, 33 a 36, 42, 44, 51 a 54, 61 a 63, 70, 71 a 73, 81 a 84, 87, 88, 90, 91, 97 a 99, 113 a 115 (fala 160,7 s; vídeo 165,7 s com o cartão de 5 s).
+- Texto do 1º quadro: "NENHUM EVANGELHO TEM AS 7" (o do Short das 7 palavras; nenhum evangelho tem as 7 tentativas: João não tem Herodes nem a água, Lucas não tem a água, Mateus não tem Herodes).
+- Ficaram de fora, para caber em ~2:45: o recado da mulher de Pilatos e a palavra "inocente" (46 a 49, 92, 93), a conversa a sós (25 a 31) e a autoridade "dada de cima" (75 a 80).
+- Cartão final com os dois selos (regra de 2026-12-10), trocado no `telaFinal()` de `cenas/comum.js`.

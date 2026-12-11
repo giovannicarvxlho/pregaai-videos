@@ -515,24 +515,38 @@ function comLegenda(cenas) {
   // a tela final (end) não tem legenda nem a sombra dela
   return cenas.map((c) => (c.end ? c : { ...c, dark: true, f: (t) => { const r = c.f(t); return { svg: r.svg + PE_LEGENDA, html: r.html || '' }; } }));
 }
-// Tela final (a dos curtos desde 2026-11-30; neste longo, pedido do Giovanni em 2026-12-04): o logo do PregaAI uma vez
-// só, "Faça seu plano sob medida", o selo oficial da Google Play e o endereço do iPhone, centralizados no 16:9, sem as
-// referências e sem o cartão com o ícone. Mesma animação do cartaoPlano() de me-afastei-de-deus/cenas/curto.js.
+// Tela final com os dois selos (regra de 2026-12-10, o app na App Store desde 2026-12-09): o logo do PregaAI uma vez só,
+// "Faça seu plano sob medida", "Baixar na App Store" primeiro (regra da Apple) e o da Google Play ao lado, com a mesma
+// altura visível (o PNG da Google tem margem: 1,307 vezes a altura do selo da Apple), e as linhas de marca das duas no
+// pé. Mesma animação do cartaoPlano() de stories-2027-constancia (vertical), deitada no 16:9.
+const PRELOAD = ['assets/app-store-badge.svg', 'assets/google-play-badge.png'];
+function selosLojas(lt, h = 124) {
+  const bd = pop(lt, 0, 0.45), gp = pop(lt, 0.2, 0.45);
+  const sc = (p) => `opacity:${f1(clamp(p) * 100) / 100};transform:scale(${f1(p * 100) / 100})`;
+  return `<div style="display:flex;align-items:center;justify-content:center;gap:26px">` +
+    `<img src="assets/app-store-badge.svg" style="height:${h}px;width:auto;${sc(bd)}">` +
+    `<img src="assets/google-play-badge.png" style="height:${f1(h * 1.307)}px;width:auto;${sc(gp)}"></div>`;
+}
+const LEGAL_LOJAS = 'Apple, o logotipo da Apple e App Store são marcas da Apple Inc., registradas nos EUA e em outros países.<br>Google Play, o logotipo do Google Play e Android são marcas da Google LLC.';
 function telaFinal(t, t0) {
   const lt = t - t0;
   const swim = E.out(prog(lt, 0.0, 0.9)), fx = lerp(-420, 0, swim), wig = Math.sin(lt * 9) * 6 * (1 - swim * 0.7);
-  const wm = E.out(prog(lt, 0.55, 1.05)), hd = E.out(prog(lt, 0.85, 1.25)), bd = pop(lt, 1.2, 0.45), ip = E.out(prog(lt, 1.6, 2.0)), lg = E.out(prog(lt, 1.8, 2.2));
+  const wm = E.out(prog(lt, 0.55, 1.05)), hd = E.out(prog(lt, 0.85, 1.25)), lg = E.out(prog(lt, 1.8, 2.2));
   const up = (p) => `opacity:${f1(clamp(p) * 100) / 100};transform:translateY(${f1((1 - p) * 20)}px)`;
-  const html = `<div class="end" style="left:0;right:0;width:auto;top:200px">
+  // nos curtos (layout foco) o cartão sai em pé: os selos um embaixo do outro, como o cartaoPlano() de stories-2027-constancia
+  const vert = typeof FOCO !== 'undefined' && FOCO;
+  const selos = vert ? `<div style="display:flex;flex-direction:column;align-items:center;gap:22px">` +
+    `<img src="assets/app-store-badge.svg" style="height:150px;width:auto;opacity:${f1(clamp(pop(lt - 1.2, 0, 0.45)) * 100) / 100};transform:scale(${f1(pop(lt - 1.2, 0, 0.45) * 100) / 100})">` +
+    `<img src="assets/google-play-badge.png" style="height:${f1(150 * 1.307)}px;width:auto;opacity:${f1(clamp(pop(lt - 1.2, 0.2, 0.45)) * 100) / 100};transform:scale(${f1(pop(lt - 1.2, 0.2, 0.45) * 100) / 100})"></div>` : selosLojas(lt - 1.2, 124);
+  const html = `<div class="end" style="left:0;right:0;width:auto;top:${vert ? 360 : 210}px">
     <div class="logo">
       <svg class="fish" viewBox="0 0 400 200" style="transform:translateX(${f1(fx)}px) rotate(${f1(wig)}deg)">${fishGlyph(C.b500, C.paper)}</svg>
       <svg class="wm" viewBox="0 0 651 100" preserveAspectRatio="none" style="opacity:${wm};transform:translateX(${f1((1 - wm) * 40)}px)">${wordmark(C.ink)}</svg>
     </div>
     <div class="end-head" style="${up(hd)};margin-top:56px;font-size:72px">Faça seu plano sob medida</div>
-    <img class="play" src="assets/google-play-badge.png" style="margin-top:56px;width:520px;opacity:${f1(clamp(bd) * 100) / 100};transform:scale(${f1(bd * 100) / 100})">
-    <div class="end-web" style="${up(ip)};margin-top:40px">No iPhone: <b>app.pregaai.com</b></div>
+    <div style="margin-top:${vert ? 80 : 64}px">${selos}</div>
   </div>
-  <div class="legal" style="left:0;right:0;width:auto;opacity:${lg}">Google Play e o logotipo do Google Play são marcas da Google LLC.</div>`;
+  <div class="legal" style="left:0;right:0;width:auto;opacity:${lg}">${LEGAL_LOJAS}</div>`;
   return { svg: `<rect width="${W}" height="${H}" fill="${C.paper}"/>`, html };
 }
 // Cartão de espera (para bloco ainda sem cenas): fundo escuro com o número do bloco.
