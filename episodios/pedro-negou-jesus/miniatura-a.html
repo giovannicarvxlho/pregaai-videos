@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>miniatura-a: Por que Pedro negou Jesus?</title>
+<style>
+html, body { margin: 0; width: 1280px; height: 720px; overflow: hidden; background: #111; }
+svg { position: absolute; inset: 0; }
+/* Miniatura A do longo no YouTube (ESCALA=2 node capa.cjs pedro-negou-jesus miniatura-a gera 2560x1440): arte do ChatGPT
+   (miniatura-a-arte.prompt.txt), gerada pelo Giovanni em 2026-12-11. Momento: o galo canta depois da terceira negação, e
+   Pedro, ao lado da fogueira do pátio, percebe o que disse (Lucas 22:55-62). Sem texto (regra de 2026-12-03); noite azul
+   com o fogo quente no rosto. Nada no canto de baixo à direita (a duração). */
+</style>
+</head>
+<body>
+<svg id="art" viewBox="0 0 1920 1080" width="1280" height="720"></svg>
+<script src="data.js"></script>
+<script src="../../lib.js"></script>
+<script src="../../capa-lib.js"></script>
+<script>
+window.SIZE = [1280, 720];
+const arte = new Image(); arte.src = 'miniatura-a-arte.jpg';
+window.ready = arte.decode().then(() => {
+  document.getElementById('art').innerHTML = capaArte('miniatura-a-arte.jpg', arte.naturalWidth, arte.naturalHeight, { W: 1920, H: 1080 });
+});
+</script>
+</body>
+</html>
