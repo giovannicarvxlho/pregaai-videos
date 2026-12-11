@@ -1,0 +1,35 @@
+{
+ "fonte": "sete-frases-na-cruz-en",
+ "nome": "sete-frases-na-cruz-en",
+ "som": {
+  "musica": [
+   ["f0", "F12", "jezabel-detalhe/sons/musica_tensao", 0, -18, 0.05, 1.2],
+   ["f13", "F20", "jesus-dormiu-na-tempestade/sons/gancho", 7.9, -18, 0.8, 1.0],
+   ["f21", "F24", "jezabel-historia/sons/ato1", 0, -18, 1.0, 1.0],
+   ["f25", "F31", "jezabel-historia/sons/carmelo", 38.6, -18, 0.8, 1.0],
+   ["f32", "F40", "jezabel-historia/sons/vinha", 30.7, -19, 1.0, 1.0],
+   ["f41", "F48", "jezabel-historia/sons/vinha", 71.4, -18, 1.0, 1.2],
+   ["f49", "F59", "jezabel-detalhe/sons/musica_final", 0, -18, 1.0, 1.2],
+   ["f60", "F70", "me-afastei-de-deus/sons/salvacao", 5.9, -18, 1.0, 1.2],
+   ["f71", "F72", "me-afastei-de-deus/sons/pausa", 0, -18, 0.6, 1.0],
+   ["f73", "F80", "jesus-dormiu-na-tempestade/sons/pergunta", 0, -18, 0.8, 1.2],
+   ["f81", "F84", "jezabel-historia/sons/carmelo", 62.9, -18, 0.8, 1.0],
+   ["f85", "F89", "jezabel-historia/sons/jeu", 62.0, -18, 0.8, 1.0],
+   ["f90", "F95", "jezabel-historia/sons/fecho", 0, -18, 1.0, 1.2],
+   ["f96", "F97", "me-afastei-de-deus/sons/salvacao", 94.5, -18, 0.6, 1.0],
+   ["f98", "F100", "jesus-dormiu-na-tempestade/sons/grito", 16.1, -18, 0.8, 0.8],
+   ["f101", "F109", "jesus-dormiu-na-tempestade/sons/fim", 0, -18, 0.3, 1.2],
+   ["f110", "F112", "jezabel-historia/sons/jeu", 21.5, -18, 0.8, 1.0],
+   ["f113", "F124", "me-afastei-de-deus/sons/festa", 30.3, -18, 1.0, 1.2, "f121"],
+   ["f125", 510.9, "jesus-dormiu-na-tempestade/sons/chamada", 0, -19, 0.8, 1.5]
+  ],
+  "golpes": [
+   ["f13", "me-afastei-de-deus/sons/vergonha", 0, 3.5, -9],
+   ["f21", "jesus-dormiu-na-tempestade/sons/praia", 0, 3.0, -9],
+   ["f49", "jesus-dormiu-na-tempestade/sons/tempestade", 0, 3.5, -9],
+   ["f81", "jesus-dormiu-na-tempestade/sons/grito", 0, 3.2, -9],
+   ["f101", "me-afastei-de-deus/sons/salvacao", 0, 4.0, -9]
+  ],
+  "trilha": "episodios/sete-frases-na-cruz-en/trilha.json"
+ }
+}

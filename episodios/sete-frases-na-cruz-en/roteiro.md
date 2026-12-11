@@ -1,6 +1,6 @@
 # As 7 frases na cruz (inglês, EUA)
 
-**Status: aguardando validação do Giovanni.**
+**Status: aprovado pelo Giovanni em 2026-12-11** ("se for somente a tradução + CTA atualizado + Estilo novo, pode fazer já").
 
 Tradução do longo `sete-frases-na-cruz` (o viral de 1,2 mi no TikTok e o da cruz com 1,5 mi no Instagram @pregaai_portugues), frase por frase: o `narracao.txt` tem as mesmas 127 frases e as mesmas 11 partes do `SEGS` de lá (o episódio é anterior ao `narracao.txt`; a origem é o `data.js`), para as cenas servirem pelo índice.
 
