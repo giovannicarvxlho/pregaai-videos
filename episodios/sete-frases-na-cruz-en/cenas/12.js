@@ -15,7 +15,7 @@ const BLOCO_12 = (() => {
   const T_PASSO = pw(121, 'someone'), T_PARA = pw(121, 'deserved');
   const T_RASGA = pw(122, 'torn'), T_FUNDO = pw(122, 'moment') + 0.12, T_MORREU = pw(122, 'jesus');
   const T_OPEN = pw(123, 'open');
-  const T_TELA = pw(126, 'prega') - 0.25;
+  const T_TELA = pw(126, 'pregaai') - 0.25;
 
   // ---------------------------------------------------------------- as sete medalhas
   const MX = (n) => 960 + (n - 4) * 260, MY = 420, MS = 0.62;

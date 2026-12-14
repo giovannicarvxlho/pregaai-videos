@@ -3321,7 +3321,7 @@ const BLOCO_7 = (() => {
   const T0 = LIMITES[6], T1 = LIMITES[7];
   // ---------------------------------------------------------------- tempos
   const T_SOFA = pw(71, 'every') - 0.1;          // corte para a sala
-  const T_APP = pw(71, 'prega') - 0.2;           // corte para o celular de perto, com o app
+  const T_APP = pw(71, 'pregaai') - 0.2;           // corte para o celular de perto, com o app
   const T_BUSCA = at(72);                        // o celular vai para o lado e a busca entra
   const T_AS = pw(72, 'app'), T_GP = pw(72, 'google');
   // a pessoa de hoje (a mesma da tempestade e do Pilatos)
@@ -4386,7 +4386,7 @@ const BLOCO_12 = (() => {
   const T_PASSO = pw(121, 'someone'), T_PARA = pw(121, 'deserved');
   const T_RASGA = pw(122, 'torn'), T_FUNDO = pw(122, 'moment') + 0.12, T_MORREU = pw(122, 'jesus');
   const T_OPEN = pw(123, 'open');
-  const T_TELA = pw(126, 'prega') - 0.25;
+  const T_TELA = pw(126, 'pregaai') - 0.25;
 
   // ---------------------------------------------------------------- as sete medalhas
   const MX = (n) => 960 + (n - 4) * 260, MY = 420, MS = 0.62;
