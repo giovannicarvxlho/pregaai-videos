@@ -639,7 +639,8 @@ const BLOCO_1 = (() => {
     { a: at(8), b: at(9), f: scBaal, ref: '1 Kings 16:32', cut: true, dark: true },
     { a: at(9), b: T9, f: scCochicho, ref: '1 Kings 21:25', cut: true, dark: true },
     { a: T9, b: LIMITES[1], f: scEmpurra, ref: null, cut: true, dark: true },
-  ].map((c) => (c.a < fim(0) + 0.35 ? { ...c, f: (t) => { const r = c.f(t); return { svg: r.svg + ganchoTxt(t, 'WHY COULD NO ONE|BURY JEZEBEL?'), html: r.html || '' }; } } : c));
+    // no curto recortado (layout foco) o gancho vem do corte.json, porque este, em 16:9, sai cortado na janela vertical
+  ].map((c) => (c.a < fim(0) + 0.35 && !(typeof FOCO !== 'undefined' && FOCO) ? { ...c, f: (t) => { const r = c.f(t); return { svg: r.svg + ganchoTxt(t, 'WHY COULD NO ONE|BURY JEZEBEL?'), html: r.html || '' }; } } : c));
   // efeitos no instante da animação: [t, nome, volume, duração (ambiente)]
   const som = [
     [0, 'abertura', 0.7], [0, 'grilos', 0.45, 5.6], [0.1, 'tocha', 0.5, 5.4], [0.3, 'passos_terra', 0.55], [1.0, 'rosnado', 0.2],

@@ -1,0 +1,19 @@
+{
+ "fonte": "sete-frases-na-cruz-en",
+ "nome": "sete-frases-na-cruz-en-curto-2",
+ "som": {
+  "musica": [
+   [
+    "f60",
+    "v999",
+    "me-afastei-de-deus/sons/salvacao",
+    5.9,
+    -18,
+    0.05,
+    1.2
+   ]
+  ],
+  "golpes": [],
+  "trilha": "episodios/sete-frases-na-cruz-en/trilha.json"
+ }
+}

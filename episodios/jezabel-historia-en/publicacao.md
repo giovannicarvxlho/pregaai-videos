@@ -110,3 +110,14 @@ Send this to someone who was wronged and feels like no one saw. God saw. 🙏
 - YouTube: "Conteúdo alterado ou sintético" sim; idioma do vídeo inglês; categoria Educação; público "não é para crianças"; legenda em inglês pelo `legenda.srt` (Studio, Legendas, "Enviar arquivo", "Com tempo").
 - Link da bio nas três contas: pregaai.com/en com `utm_source=` com o nome da rede e `utm_medium=bio`. O app web abre em português, então nada aponta para app.pregaai.com.
 - Curtos: ficam para depois (os textos e cenas dos curtos 1 a 3 ainda estão em português no `cenas/curto*.js`).
+
+## TikTok: curtos de aquecimento da conta (2026-12-14)
+
+Pedido do Giovanni em 2026-12-14: a conta em inglês ainda está no aquecimento (não passou no antitrapaça do TikTok), então 7 curtos recortados dos três longos em inglês (Pilatos, a cruz, Jezabel), sem narração nova; podem ser simples. Cortes em `corte.json`; som pelo `tools/som_curto.py` (Pilatos, Jezabel) ou `tools/som_longo.py` com `som-curto-<n>.json` (a cruz).
+
+**Vídeo:** `tiktok/aquecimento-03.mp4` (`out/jezabel-historia-en-curto-1.mp4`)
+
+**Legenda**
+```
+WHY COULD NO ONE BURY JEZEBEL? Some men went out to bury a queen, and all they found was her skull, her feet and her hands. 📖 2 Kings 9 (BSB) What part of this story surprised you the most? 👇 #bible #biblestories #jezebel #oldtestament #faith
+```
