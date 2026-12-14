@@ -1,0 +1,11 @@
+# Prompt da arte da capa vertical do longo em inglês (capa-vertical-arte.jpg, 2:3): serve à capa do TikTok e à do Instagram.
+# Gerar na MESMA conversa do ChatGPT em que saiu a miniatura A (o centurião), para ele ficar igual.
+#   Momento, herói, emoção e luz: os da miniatura A (Marcos 15:39; Mateus 27:51, 54), recompostos na vertical.
+#   Na grade do perfil fica só o miolo 3:4: rosto no centro, nada no canto de baixo à esquerda (contador de views).
+-----------------------------------------------------------------------------------------------------------------------
+
+Now make a VERTICAL version (portrait, 2:3) of the same image, with the same centurion and the same lighting, and NO text.
+
+COMPOSITION: the centurion's head and shoulders in the CENTER of the image, very large (about 40% of the image height), face turned up toward the top of the image, eyes wide open, mouth open, terrified. In the upper part, behind him and smaller: the silhouette of the central cross on the hill and the darkened sun with its bright gold ring. In the lower part: the jagged crack in the rock. Keep the face inside the middle of the image (the top and bottom will be cropped on the profile grid) and keep the bottom-left corner free of anything important.
+
+Same restrictions as before: no halos, no visible face or wounds of Jesus, no blood, no other people in the foreground, no text, correct anatomy (exactly five fingers on each hand).
