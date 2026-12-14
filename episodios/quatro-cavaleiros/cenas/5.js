@@ -8,7 +8,7 @@ const BLOCO_5 = (() => {
   const K = 5, L = (j) => PARTS[K - 1] + j;           // frase j desta parte
   const T = {
     selo: pw(L(0), 'selo'), preto: pw(L(0), 'preto'),
-    arma: pw(L(1), 'arma'), carrega2: pwn(L(1), 'carrega', 2), balanca: pw(L(1), 'balança'),
+    arma: pw(L(1), 'arma'), aparece2: pwn(L(1), 'aparece', 2), balanca: pw(L(1), 'balança'),
     voz: pw(L(2), 'voz'), feira: pw(L(2), 'feira'), trigo: pw(L(2), 'trigo'), den1: pw(L(2), 'denário'),
     tres: pw(L(2), 'três'), quilos: pw(L(2), 'quilos'), cevada: pw(L(2), 'cevada'), den2: pwn(L(2), 'denário', 2),
     tabela: pw(L(3), 'tabela'), preco: pw(L(3), 'preço'),
@@ -19,7 +19,7 @@ const BLOCO_5 = (() => {
     ordem: pw(L(6), 'ordem'), nao: pw(L(6), 'não'), danifique: pw(L(6), 'danifique'), azeite: pw(L(6), 'azeite'), vinho: pw(L(6), 'vinho'),
     fome7: pw(L(7), 'fome'), recebe: pw(L(7), 'recebe'), ordem7: pw(L(7), 'ordem'),
   };
-  const C = [LIMITES[K - 1], T.preto, T.carrega2, at(L(2)), T.feira, T.tres, at(L(3)), at(L(4)), T.pagar, at(L(5)), T.pra5,
+  const C = [LIMITES[K - 1], T.preto, T.aparece2, at(L(2)), T.feira, T.tres, at(L(3)), at(L(4)), T.pagar, at(L(5)), T.pra5,
     at(L(6)), T.nao, at(L(7)), LIMITES[K]];
 
   // ---------------------------------------------------------------- peças do bloco

@@ -219,85 +219,87 @@ JD, JZ, JX, MA = 'jesus-dormiu-na-tempestade/sons/', 'jezabel-historia/sons/', '
 # enquanto ela fala; a curva é [(t, dB)] por cima do nível.
 golpe_cap = lambda k, peca: (L[k] + 0.25, L[k] + 3.4, peca, 0.0, 0.01, 0.6, -13)
 MUSICA_ = [
-    # ---- gancho. Até "Cordeiro": o "uncao" do jeu (cordas agudas e coro que sobem), com uma curva que cresce.
-    (0.0, TC + 0.05, JZ + 'jeu', 21.5, 0.15, 0.05, -16, [(0.0, -5.0), (TC - 0.6, 1.5), (TC, 3.0)]),
-    # o galope: os cavalos que só saem com o "Venha!" (taiko e metais, o "perseguicao" do jeu)
-    (at(1) - 0.3, at(4) + 0.2, JZ + 'jeu', 38.8, 0.3, 0.5, -17),
+    # ---- gancho. A pergunta: o "uncao" do jeu (cordas agudas e coro que sobem), com uma curva que cresce até o fim dela.
+    (0.0, at(1) + 0.2, JZ + 'jeu', 21.5, 0.15, 0.5, -16, [(0.0, -5.0), (fim(0) - 0.6, 1.5), (fim(0), 3.0), (at(1), 0.0)]),
+    # João diante do trono e o livro selado: o duduk sozinho (volta no choro da parte 2)
+    (at(1) - 0.1, at(3) + 0.2, MA + 'vergonha', 26.6, 0.4, 0.5, -19),
+    # os selos se abrem e os cavalos saem: o galope (taiko e metais, o "perseguicao" do jeu) até o amarelo
+    (at(3) - 0.3, at(7) + 0.2, JZ + 'jeu', 38.8, 0.3, 0.5, -17),
     # "Não é um anjo de guerra": a pressão ritual que cresce até "silêncio" e corta seco
-    (at(4) - 0.1, TSIL + 0.02, JZ + 'carmelo', 8.0, 0.4, 0.04, -17, [(at(4), -3.0), (TSIL, 2.5)]),
-    # (silêncio de verdade em "Meia hora.") o pizzicato do detalhe
-    (at(6) - 0.05, at(7) + 0.2, JD + 'gancho', 7.9, 0.3, 0.6, -18),
+    (at(7) - 0.1, TSIL + 0.02, JZ + 'carmelo', 8.0, 0.4, 0.04, -17, [(at(7), -3.0), (TSIL, 2.5)]),
+    # (silêncio de verdade depois de "silêncio") o pizzicato do detalhe
+    (at(9) - 0.05, at(10) + 0.2, JD + 'gancho', 7.9, 0.3, 0.6, -18),
     # Zacarias: a noite misteriosa, o duduk
-    (at(7) - 0.1, at(10) + 0.3, JZ + 'ato1', 2.0, 0.8, 0.8, -19),
+    (at(10) - 0.1, at(13) + 0.3, JZ + 'ato1', 2.0, 0.8, 0.8, -19),
     # "cavalos assim não andam por conta própria": o espanto sagrado; a harpa de "uma história vai ser contada"
-    (at(10) - 0.1, at(11) + 0.2, JD + 'fim', 0.0, 0.6, 0.6, -19),
-    (at(11) - 0.1, L[1] + 0.15, JD + 'gancho', 38.3, 0.4, 1.0, -18),
+    (at(13) - 0.1, at(14) + 0.2, JD + 'fim', 0.0, 0.6, 0.6, -19),
+    (at(14) - 0.1, L[1] + 0.15, JD + 'gancho', 38.3, 0.4, 1.0, -18),
     # ---- o rolo. Patmos: o mar calmo; o trono: cordas reverentes; a pergunta do anjo: o acorde que sobe sem resolver
-    (L[1] + 0.2, at(14) + 0.3, JD + 'bonanca', 0.0, 0.6, 0.8, -19),
-    (at(14) - 0.1, at(16) + 0.2, MA + 'salvacao', 5.9, 0.8, 0.6, -19),
-    (at(16) - 0.1, at(17) + 0.2, JZ + 'ato1', 24.9, 0.5, 0.5, -18),
+    (L[1] + 0.2, at(17) + 0.3, JD + 'bonanca', 0.0, 0.6, 0.8, -19),
+    (at(17) - 0.1, at(19) + 0.2, MA + 'salvacao', 5.9, 0.8, 0.6, -19),
+    (at(19) - 0.1, at(20) + 0.2, JZ + 'ato1', 24.9, 0.5, 0.5, -18),
     # ninguém, João chora: o duduk sozinho; o ancião: a luz suave
-    (at(17) - 0.1, at(20) + 0.2, MA + 'vergonha', 26.6, 0.6, 0.6, -19),
-    (at(20) - 0.1, at(22) + 0.1, JZ + 'carmelo', 76.6, 0.6, 0.4, -18),
+    (at(20) - 0.1, at(23) + 0.2, MA + 'vergonha', 26.6, 0.6, 0.6, -19),
+    (at(23) - 0.1, at(25) + 0.1, JZ + 'carmelo', 76.6, 0.6, 0.4, -18),
     # "o que ele vê é um Cordeiro": a revelação radiante, até as taças
-    (at(22) - 0.2, at(26) + 0.2, MA + 'salvacao', 29.3, 0.6, 0.8, -18),
+    (at(25) - 0.2, at(29) + 0.2, MA + 'salvacao', 29.3, 0.6, 0.8, -18),
     # o cântico: orquestra e coro; "Repara no motivo": solene
-    (at(26) - 0.2, at(27) + 0.2, MA + 'festa', 30.3, 0.6, 0.8, -17),
-    (at(27) - 0.1, L[2] - 0.1, JZ + 'fecho', 0.0, 0.8, 0.6, -19),
+    (at(29) - 0.2, at(30) + 0.2, MA + 'festa', 30.3, 0.6, 0.8, -17),
+    (at(30) - 0.1, L[2] - 0.1, JZ + 'fecho', 0.0, 0.8, 0.6, -19),
     # ---- 1º selo: o golpe do cartão; o tema régio do branco, com o golpe da peça no "Venha!"; o debate (pizzicato);
     #      "foi dada": a virada sombria que fecha num golpe
     golpe_cap(2, JD + 'praia'),
-    (PW['venha29'] - 0.1, at(32) + 0.2, JZ + 'ato1', 29.75, 0.05, 0.6, -17),
-    (at(32) - 0.1, at(35) + 0.2, JD + 'gancho', 18.0, 0.6, 0.6, -19),
-    (at(35) - 0.1, L[3] + 0.1, JZ + 'carmelo', 81.1, 0.5, 0.3, -18),
+    (PW['venha29'] - 0.1, at(35) + 0.2, JZ + 'ato1', 29.75, 0.05, 0.6, -17),
+    (at(35) - 0.1, at(38) + 0.2, JD + 'gancho', 18.0, 0.6, 0.6, -19),
+    (at(38) - 0.1, L[3] + 0.1, JZ + 'carmelo', 81.1, 0.5, 0.3, -18),
     # ---- 2º selo: o golpe; a guerra (cordas e taiko que não param); a paz tirada: o depois
     golpe_cap(3, JD + 'tempestade'),
-    (at(37) - 0.2, at(40) + 0.2, JD + 'grito', 3.2, 0.3, 0.6, -17),
-    (at(40) - 0.1, L[4] - 0.1, JZ + 'carmelo', 29.1, 0.6, 0.6, -19),
+    (at(40) - 0.2, at(43) + 0.2, JD + 'grito', 3.2, 0.3, 0.6, -17),
+    (at(43) - 0.1, L[4] - 0.1, JZ + 'carmelo', 29.1, 0.6, 0.6, -19),
     # ---- 3º selo: o golpe; a balança e a voz da feira (pizzicato da intriga); a vinha; "Não danifique": a ironia fria
     golpe_cap(4, MA + 'conserto'),
-    (at(42) - 0.1, at(45) + 0.2, JZ + 'vinha', 30.7, 0.6, 0.6, -19),
-    (at(45) - 0.1, at(47) + 0.2, JZ + 'vinha', 2.0, 0.6, 0.6, -19),
-    (at(47) - 0.1, L[5] - 0.1, JZ + 'vinha', 80.3, 0.6, 0.6, -18),
+    (at(45) - 0.1, at(48) + 0.2, JZ + 'vinha', 30.7, 0.6, 0.6, -19),
+    (at(48) - 0.1, at(50) + 0.2, JZ + 'vinha', 2.0, 0.6, 0.6, -19),
+    (at(50) - 0.1, L[5] - 0.1, JZ + 'vinha', 80.3, 0.6, 0.6, -18),
     # ---- 4º selo: o golpe; a Morte e o Hades (a peça escura que cresce); Ezequiel: o juízo, com o coro grave
     golpe_cap(5, MA + 'irmao'),
-    (at(50) - 0.2, at(52) + 0.2, JX + 'musica_tensao', 0.0, 0.4, 0.6, -17),
-    (at(52) - 0.1, L[6] - 0.1, JZ + 'vinha', 90.9, 0.6, 0.6, -18),
+    (at(53) - 0.2, at(55) + 0.2, JX + 'musica_tensao', 0.0, 0.4, 0.6, -17),
+    (at(55) - 0.1, L[6] - 0.1, JZ + 'vinha', 90.9, 0.6, 0.6, -18),
     # ---- a recapitulação: o pizzicato das pistas; o limite, firme; "o Cordeiro que foi morto": o calor, que corta
     #      no "Mas antes" (o quadro congela)
-    (L[6] + 0.1, at(58) + 0.2, MA + 'gancho', 8.6, 0.6, 0.6, -19),
-    (at(58) - 0.1, at(60) + 0.2, JD + 'praia', 36.1, 0.6, 0.6, -19),
-    (at(60) - 0.2, L[7] + 0.1, JZ + 'fecho', 16.4, 0.6, 0.15, -17),
+    (L[6] + 0.1, at(61) + 0.2, MA + 'gancho', 8.6, 0.6, 0.6, -19),
+    (at(61) - 0.1, at(63) + 0.2, JD + 'praia', 36.1, 0.6, 0.6, -19),
+    (at(63) - 0.2, L[7] + 0.1, JZ + 'fecho', 16.4, 0.6, 0.15, -17),
     # ---- a pausa do app: harpa calma a partir de "Se você quer ler"; a tensão volta em "Agora faltam três selos"
-    (at(62) - 0.6, L[8] + 0.3, MA + 'pausa', 12.4 - (at(64) - (at(62) - 0.6)), 0.3, 0.6, -19),
+    (at(65) - 0.6, L[8] + 0.3, MA + 'pausa', 12.4 - (at(67) - (at(65) - 0.6)), 0.3, 0.6, -19),
     # ---- 5º selo: o golpe; o lamento das almas debaixo do altar; o "até quando" de hoje; a veste branca, agridoce
     golpe_cap(8, MA + 'salvacao'),
-    (at(66) - 0.2, at(68) + 0.2, JX + 'musica_final', 0.0, 0.6, 0.6, -18),
-    (at(68) - 0.1, at(70) + 0.2, JD + 'grito', 28.1, 0.6, 0.6, -19),
-    (at(70) - 0.1, L[9] - 0.1, JD + 'pergunta', 26.4, 0.6, 0.6, -19),
+    (at(69) - 0.2, at(71) + 0.2, JX + 'musica_final', 0.0, 0.6, 0.6, -18),
+    (at(71) - 0.1, at(73) + 0.2, JD + 'grito', 28.1, 0.6, 0.6, -19),
+    (at(73) - 0.1, L[9] - 0.1, JD + 'pergunta', 26.4, 0.6, 0.6, -19),
     # ---- 6º selo: o golpe; o terremoto e o céu que se enrola (a tempestade); os reis (ameaça e fuga); o espanto
     #      diante do Cordeiro; a multidão de branco, que cresce até o abraço
     golpe_cap(9, JD + 'grito'),
-    (at(73) - 0.2, at(78) + 0.2, JD + 'tempestade', 13.4, 0.3, 0.8, -17),
-    (at(78) - 0.1, at(81) + 0.2, JZ + 'carmelo', 38.6, 0.6, 0.6, -18),
-    (at(81) - 0.1, at(83) + 0.2, JD + 'fim', 0.0, 0.6, 0.6, -19),
-    (at(83) - 0.2, L[10] + 0.15, MA + 'corrida2', 0.0, 0.6, 1.0, -17),
+    (at(76) - 0.2, at(81) + 0.2, JD + 'tempestade', 13.4, 0.3, 0.8, -17),
+    (at(81) - 0.1, at(84) + 0.2, JZ + 'carmelo', 38.6, 0.6, 0.6, -18),
+    (at(84) - 0.1, at(86) + 0.2, JD + 'fim', 0.0, 0.6, 0.6, -19),
+    (at(86) - 0.2, L[10] + 0.15, MA + 'corrida2', 0.0, 0.6, 1.0, -17),
     # ---- 7º selo: o golpe; a pressão que cresce até a citação e corta: silêncio de verdade até "Na Bíblia inteira"
     golpe_cap(10, MA + 'vergonha'),
-    (at(87) - 0.2, at(88) + 0.02, JZ + 'carmelo', 10.0, 0.4, 0.04, -17, [(at(87), -4.0), (at(88), 2.5)]),
+    (at(90) - 0.2, at(91) + 0.02, JZ + 'carmelo', 10.0, 0.4, 0.04, -17, [(at(90), -4.0), (at(91), 2.5)]),
     # o acorde suspenso; o incenso que sobe (o "repete", que cresce); a memória das taças; o pico em "diante do trono";
     # o fogo lançado, que fecha no golpe da peça no fim da frase
-    (at(90) - 0.1, at(93) + 0.2, MA + 'irmao', 79.0, 1.2, 0.6, -20),
-    (at(93) - 0.2, at(96) + 0.2, MA + 'salvacao', 56.8, 0.8, 0.6, -18),
-    (at(96) - 0.1, at(97) + 0.2, JD + 'pergunta', 12.1, 0.6, 0.5, -19),
-    (at(97) - 0.1, at(98) + 0.2, JZ + 'fecho', 16.4, 0.5, 0.5, -17),
-    (at(98) - 0.2, L[11] + 0.1, JD + 'repreensao', 14.5 - (fim(98) + 0.3 - (at(98) - 0.2)), 0.6, 0.4, -17),
+    (at(93) - 0.1, at(96) + 0.2, MA + 'irmao', 79.0, 1.2, 0.6, -20),
+    (at(96) - 0.2, at(99) + 0.2, MA + 'salvacao', 56.8, 0.8, 0.6, -18),
+    (at(99) - 0.1, at(100) + 0.2, JD + 'pergunta', 12.1, 0.6, 0.5, -19),
+    (at(100) - 0.1, at(101) + 0.2, JZ + 'fecho', 16.4, 0.5, 0.5, -17),
+    (at(101) - 0.2, L[11] + 0.1, JD + 'repreensao', 14.5 - (fim(101) + 0.3 - (at(101) - 0.2)), 0.6, 0.4, -17),
     # ---- o fecho: a volta ao começo; o motivo, que cresce até o clímax; "Se você ora há muito tempo": o amanhecer,
     #      com o pico nas orações; a harpa da chamada e da tela final
-    (L[11] + 0.1, at(101) + 0.2, MA + 'gancho', 4.5, 0.4, 0.6, -19),
-    (at(101) - 0.2, at(103) + 0.2, MA + 'vergonha', 51.4, 0.6, 0.8, -18),
-    (at(103) - 0.2, at(105) + 0.2, JD + 'fim', 21.4, 0.8, 1.0, -18),
-    (at(105) - 0.2, DUR, MA + 'festa', 38.8, 0.8, 1.5, -18, [(at(105), 0.0), (AUDIO_END, -1.0)]),
+    (L[11] + 0.1, at(104) + 0.2, MA + 'gancho', 4.5, 0.4, 0.6, -19),
+    (at(104) - 0.2, at(106) + 0.2, MA + 'vergonha', 51.4, 0.6, 0.8, -18),
+    (at(106) - 0.2, at(108) + 0.2, JD + 'fim', 21.4, 0.8, 1.0, -18),
+    (at(108) - 0.2, DUR, MA + 'festa', 38.8, 0.8, 1.5, -18, [(at(108), 0.0), (AUDIO_END, -1.0)]),
 ]
 
 def trecho(t0, t1, nome, off, ent, sai):

@@ -12,7 +12,7 @@ const RAIZ = path.join(__dirname, '..', '..');
   await page.goto(url(path.join(RAIZ, 'index.html'), '?ep=quatro-cavaleiros'));
   await page.evaluate(() => window.ready);
   const d = await page.evaluate(() => ({ SOM: SOM(), SEGS: SEGS.map((s) => [s[0], s[1]]), AUDIO_END, DURATION, SPEED: typeof SPEED === 'undefined' ? 1 : SPEED, T_CORDEIRO: T_CORDEIRO(), T_SILENCIO: T_SILENCIO(), T_FIM1: T_FIM1(), LIMITES,
-    PW: { venha1: pw(1, 'Venha'), cordeiro4: pw(4, 'Cordeiro'), cordeiro22: pw(22, 'Cordeiro'), venha29: pw(29, 'Venha'), venha36: pw(36, 'Venha'), morte50: pw(50, 'Morte'), silencio88: pw(88, 'silêncio'), oracoes104: pw(104, 'orações') } }));));
+    PW: { venha1: pw(4, 'Venha'), cordeiro4: pw(7, 'Cordeiro'), cordeiro22: pw(25, 'Cordeiro'), venha29: pw(32, 'Venha'), venha36: pw(39, 'Venha'), morte50: pw(53, 'Morte'), silencio88: pw(91, 'silêncio'), oracoes104: pw(107, 'orações') } }));));
   await browser.close();
   d.SOM.sort((a, b) => a[0] - b[0]);
   fs.writeFileSync(path.join(__dirname, 'som.json'), JSON.stringify(d));
