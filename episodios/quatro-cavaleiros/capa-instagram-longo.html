@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Capa do longo no Instagram: Os 4 cavaleiros do Apocalipse</title>
+<style>
+html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #111; }
+svg { position: absolute; inset: 0; }
+/* Padrão da capa do longo no Instagram (2026-12-04): o boneco do vídeo bem grande, luz quente atrás, vinheta, um
+   elemento do lugar ao fundo e nenhum texto; o rosto no miolo 3:4 (y 240 a 1680). Aqui, a abertura do vídeo: João
+   chorando no céu (Apocalipse 5:4), na luz do trono, com o livro dos sete selos pequeno na luz, atrás dele (5:1). */
+</style>
+</head>
+<body>
+<svg id="art" viewBox="0 0 1080 1920" width="1080" height="1920"></svg>
+<script src="data.js"></script>
+<script src="../../lib.js"></script>
+<script src="../../boneco-lib.js"></script>
+<script src="../../capa-lib.js"></script>
+<script src="scenes.js"></script>
+<script>
+function capaInstagramLongo() {
+  const t = 2.4;
+  let s = `<rect x="-200" y="-200" width="1480" height="2320" fill="#07060F"/>`;
+  s += `<g transform="translate(-420 0) scale(1 1.78)">${ceuApoc(t, { cor: '#5A4A6A', nevoa: 0.4, estrelas: 0.8, seed: 3 })}</g>`;
+  s += `<g style="mix-blend-mode:screen"><circle cx="760" cy="430" r="760" fill="url(#qcTrono)" opacity="0.85"/></g>`;
+  s += tronoLuz(760, 470, 0.55, t, { mar: 0, arco: 0.7 });
+  s += `<g style="mix-blend-mode:screen"><ellipse cx="300" cy="640" rx="190" ry="110" fill="url(#qcTrono)"/></g>` + livroSelado(300, 640, 0.42, t, { brilho: 0.7 });
+  const o = { x: 540, y: 2350, s: 2.75, c: JOAO_V, t, cloakWind: 0.12,
+    face: { look: [0.25, -0.25], blink: 0, lid: 0.15, brow: [[-1, 0.7], [-1, 0.7]], curve: -0.8, open: 0.18 },
+    armL: { to: [-104, -128] }, armR: { to: [104, -128] } };
+  s += fig(o).tudo + lagrima(o, t, 1);
+  return s + `<defs><radialGradient id="ilV" cx="50%" cy="50%" r="75%"><stop offset="0.5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.6"/></radialGradient></defs><rect x="0" y="0" width="1080" height="1920" fill="url(#ilV)"/>`;
+}
+window.ready = Promise.resolve().then(() => { document.getElementById('art').innerHTML = DEFS + BONECO_DEFS + QC_DEFS + PN_DEFS + NJ_DEFS + capaInstagramLongo(); });
+</script>
+</body>
+</html>
