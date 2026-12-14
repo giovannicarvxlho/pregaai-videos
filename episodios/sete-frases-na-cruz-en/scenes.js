@@ -3406,7 +3406,7 @@ const BLOCO_7 = (() => {
   // html da cena (como a telaFinal do comum): "Download on the App Store" em "App", "Get it on Google Play" em "Google",
   // com a mesma altura visível (o PNG da Google Play tem margem transparente: 1,5 × a altura e margem negativa).
   function busca(t) {
-    const txt = 'PregaAI', ini = pw(72, 'search') + 0.15, fimDig = Math.max(ini + 0.5, pw(72, 'ai') + 0.4);
+    const txt = 'PregaAI', ini = pw(72, 'search') + 0.15, fimDig = Math.max(ini + 0.5, pw(72, 'pregaai') + 1.1);
     const n = Math.round(clamp(prog(t, ini, fimDig)) * txt.length), cursor = Math.sin(t * 10) > 0 || n < txt.length;
     let g = `<rect x="-330" y="-62" width="660" height="124" rx="62" fill="#FFFFFF" stroke="${OL}" stroke-width="10"/>`;
     g += `<circle cx="-245" cy="-8" r="26" fill="none" stroke="#6B7280" stroke-width="10"/><path d="M -226 11 L -204 33" stroke="#6B7280" stroke-width="11" stroke-linecap="round"/>`;
@@ -3694,12 +3694,12 @@ const BLOCO_9 = (() => {
   }
 
   // ---------------------------------------------------------------- 81. "From noon until three in the afternoon, darkness came over all the land."
-  // O sol ao lado do alto da cruz perdendo a luz; a câmera recua devagar. Em "darkness", o geral: o Gólgota inteiro
+  // O sol perdendo a luz; a câmera recua devagar e mostra a cruz ao lado dele. Em "darkness", o geral: o Gólgota inteiro
   // escurece e a câmera abre, com a gente ao pé das cruzes olhando para o céu.
   function scSol(t) {
     const p = prog(t, K0, T_TREVAS), d = lerp(0.2, 0.55, E.inOut(p));
     const g = golgota(t, { d, vento: 0.2, jesus: { cabeca: 0.6 } });
-    return out(PL_DEFS + olhar(g.tudo, lerp(1210, 1090, E.inOut(p)), lerp(250, 320, E.inOut(p)), lerp(1.6, 1.3, E.out(p))), { vig: 1.2 });
+    return out(PL_DEFS + olhar(g.tudo, lerp(1300, 1090, E.inOut(p)), lerp(195, 320, E.inOut(p)), lerp(2.1, 1.3, E.inOut(p))), { vig: 1.2 });
   }
   const GENTE81 = [
     { x: 380, y: 1060, s: 0.9, c: POVO(0) }, { x: 560, y: 1095, s: 0.95, c: MULHER_J(3) }, { x: 1380, y: 1070, s: 0.92, c: SOLDADO(0), flip: true },

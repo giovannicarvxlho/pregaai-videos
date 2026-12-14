@@ -32,12 +32,12 @@ const BLOCO_9 = (() => {
   }
 
   // ---------------------------------------------------------------- 81. "From noon until three in the afternoon, darkness came over all the land."
-  // O sol ao lado do alto da cruz perdendo a luz; a câmera recua devagar. Em "darkness", o geral: o Gólgota inteiro
+  // O sol perdendo a luz; a câmera recua devagar e mostra a cruz ao lado dele. Em "darkness", o geral: o Gólgota inteiro
   // escurece e a câmera abre, com a gente ao pé das cruzes olhando para o céu.
   function scSol(t) {
     const p = prog(t, K0, T_TREVAS), d = lerp(0.2, 0.55, E.inOut(p));
     const g = golgota(t, { d, vento: 0.2, jesus: { cabeca: 0.6 } });
-    return out(PL_DEFS + olhar(g.tudo, lerp(1210, 1090, E.inOut(p)), lerp(250, 320, E.inOut(p)), lerp(1.6, 1.3, E.out(p))), { vig: 1.2 });
+    return out(PL_DEFS + olhar(g.tudo, lerp(1300, 1090, E.inOut(p)), lerp(195, 320, E.inOut(p)), lerp(2.1, 1.3, E.inOut(p))), { vig: 1.2 });
   }
   const GENTE81 = [
     { x: 380, y: 1060, s: 0.9, c: POVO(0) }, { x: 560, y: 1095, s: 0.95, c: MULHER_J(3) }, { x: 1380, y: 1070, s: 0.92, c: SOLDADO(0), flip: true },

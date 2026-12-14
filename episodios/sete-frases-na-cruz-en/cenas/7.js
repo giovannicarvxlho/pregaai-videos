@@ -93,7 +93,7 @@ const BLOCO_7 = (() => {
   // html da cena (como a telaFinal do comum): "Download on the App Store" em "App", "Get it on Google Play" em "Google",
   // com a mesma altura visível (o PNG da Google Play tem margem transparente: 1,5 × a altura e margem negativa).
   function busca(t) {
-    const txt = 'PregaAI', ini = pw(72, 'search') + 0.15, fimDig = Math.max(ini + 0.5, pw(72, 'ai') + 0.4);
+    const txt = 'PregaAI', ini = pw(72, 'search') + 0.15, fimDig = Math.max(ini + 0.5, pw(72, 'pregaai') + 1.1);
     const n = Math.round(clamp(prog(t, ini, fimDig)) * txt.length), cursor = Math.sin(t * 10) > 0 || n < txt.length;
     let g = `<rect x="-330" y="-62" width="660" height="124" rx="62" fill="#FFFFFF" stroke="${OL}" stroke-width="10"/>`;
     g += `<circle cx="-245" cy="-8" r="26" fill="none" stroke="#6B7280" stroke-width="10"/><path d="M -226 11 L -204 33" stroke="#6B7280" stroke-width="11" stroke-linecap="round"/>`;
