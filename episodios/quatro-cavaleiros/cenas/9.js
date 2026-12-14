@@ -20,7 +20,7 @@ const BLOCO_9 = (() => {
   const C = [T0, T.cavalo, at(L(1)), T.almas, at(L(2)), T.ate, T.esperaras, at(L(3)), at(L(4)), at(L(5)), T.e5, at(L(6)), T1];
 
   // ---------------------------------------------------------------- o lugar: o altar sobre o estrado, e debaixo dele
-  const DY = 560, FL = 1080; // topo do estrado (onde o altar assenta) e o chão
+  const DY = 470, FL = 960; // topo do estrado (onde o altar assenta) e o chão
   function ceu(t, o = {}) {
     return ceuApoc(t, { cor: o.cor || '#3A4A7A', nevoa: 0.6, seed: 95, estrelas: 0.7, luz: o.luz || [960, 260, 820, 0.3] });
   }
@@ -28,7 +28,7 @@ const BLOCO_9 = (() => {
   function estrado(t, azul = 1) {
     let s = `<rect x="470" y="${DY + 40}" width="980" height="${FL - DY}" fill="#161A2E"/>`;
     s += `<path d="M -700 ${FL - 120} L 2600 ${FL - 120} L 2600 1700 L -700 1700 Z" fill="#1E2034"/><path d="M -700 ${FL - 120} L 2600 ${FL - 120}" stroke="#4A4E70" stroke-width="4" opacity="0.6"/>`;
-    if (azul > 0.01) s += `<g style="mix-blend-mode:screen" filter="url(#qcBlur)"><ellipse cx="960" cy="${f1(830 + 6 * Math.sin(t * 0.8))}" rx="520" ry="250" fill="#6F92E0" opacity="${r3(0.34 * azul)}"/><ellipse cx="960" cy="700" rx="380" ry="120" fill="#A8C2F4" opacity="${r3(0.2 * azul)}"/></g>`;
+    if (azul > 0.01) s += `<g style="mix-blend-mode:screen" filter="url(#qcBlur)"><ellipse cx="960" cy="${f1(DY + 270 + 6 * Math.sin(t * 0.8))}" rx="520" ry="250" fill="#6F92E0" opacity="${r3(0.34 * azul)}"/><ellipse cx="960" cy="${DY + 140}" rx="380" ry="120" fill="#A8C2F4" opacity="${r3(0.2 * azul)}"/></g>`;
     return s;
   }
   // as colunas e a laje por cima (desenhadas depois das almas, que ficam no vão)
@@ -74,7 +74,7 @@ const BLOCO_9 = (() => {
   }
   // tudo junto: céu, o trono (luz, bem no alto), o altar no estrado, as almas no vão; o.raios: a luz calma que desce
   function mundo(t, o = {}) {
-    let s = estrado(t, o.azul ?? 1) + almas(t, o) + laje() + altarOuro(960, DY, 1.0, t, { brasa: o.brasa ?? 0.5 });
+    let s = estrado(t, o.azul ?? 1) + OP(o.almaOp ?? 1, almas(t, o)) + laje() + altarOuro(960, DY, 1.0, t, { brasa: o.brasa ?? 0.5 });
     if ((o.raios || 0) > 0.01) s += raiosLuz(t, 960, DY + 40, o.raios, 0.9, 9, 700);
     return s;
   }
@@ -82,7 +82,7 @@ const BLOCO_9 = (() => {
 
   // ---------------------------------------------------------------- j0. "O quinto selo não traz cavalo nenhum."
   // O cartão do 5º selo (o selo racha logo no começo da frase).
-  const scSelo = (t) => seloCartao(t, T0 - 0.1, 5, 'DEBAIXO DO ALTAR');
+  const scSelo = (t) => seloCartao(t, T0 - 0.1, 5, 'O ALTAR');
   // O vazio: o horizonte escuro, a névoa e, no meio dela, o vulto apagado de um cavalo que se desfaz; nada sai.
   function scVazio(t) {
     const t0 = C[1];
@@ -101,15 +101,15 @@ const BLOCO_9 = (() => {
   // ---------------------------------------------------------------- j1. "João vê, debaixo do altar, as almas..."
   // Do altar (a brasa acesa) a câmera desce até o vão debaixo dele, onde estão as almas.
   function scAltar(t) {
-    const t0 = C[2], p = E.inOut(prog(t, t0 + 0.15, T.altar + 0.35)), q = E.inOut(prog(t, T.altar + 0.35, C[3]));
-    const s = ceu(t) + mundo(t, { brasa: 0.6 });
-    return QC(olhar(s, 960, lerp(380, 620, p), lerp(1.3, 1.0, p) + 0.06 * q), { vig: 1.25 });
+    const t0 = C[2], p = E.inOut(prog(t, t0 + 0.1, T.debaixo + 0.25)), q = E.inOut(prog(t, T.debaixo + 0.25, C[3]));
+    const s = ceu(t) + mundo(t, { brasa: 0.6, almaOp: E.inOut(prog(t, T.debaixo, T.altar + 0.2)), azul: 0.3 + 0.7 * p });
+    return QC(olhar(s, 960, lerp(300, 590, p), lerp(1.3, 1.0, p) + 0.06 * q), { vig: 1.25 });
   }
   // As almas de perto, olhando para cima; a câmera empurra devagar.
   function scAlmas(t) {
     const t0 = C[3], p = E.inOut(prog(t, t0, C[4]));
     const s = ceu(t) + mundo(t, { brasa: 0.4 });
-    return QC(olhar(s, lerp(930, 990, p), 690, lerp(1.32, 1.45, p)), { vig: 1.3 });
+    return QC(olhar(s, lerp(930, 990, p), 675, lerp(1.32, 1.45, p)), { vig: 1.3 });
   }
 
   // ---------------------------------------------------------------- j2. Elas clamam: "Até quando, ó Soberano..."
@@ -119,22 +119,22 @@ const BLOCO_9 = (() => {
     const t0 = C[4], [tx, ty] = tremor(t, T.clamam + 0.1, 4, 0.3);
     const s = ceu(t) + mundo(t, { up: upClamam(t), brasa: 0.5 });
     const z = lerp(1.18, 1.28, E.inOut(prog(t, t0, C[5])));
-    return QC(olhar(s, 960, 700, z, tx, ty), { vig: 1.25 });
+    return QC(olhar(s, 960, 640, z, tx, ty), { vig: 1.25 });
   }
   // A câmera sobe do grupo, passa pelo altar e chega à luz do trono (só luz). O céu fica atrás, com paralaxe.
   function scSobe(t) {
     const t0 = C[5], p = E.inOut(prog(t, t0 + 0.1, T.soberano + 0.9));
-    const cy = lerp(700, -560, p), z = lerp(1.2, 0.95, p);
-    let fore = mundo(t, { up: upClamam(t), brasa: 0.6 }) + tronoLuz(960, -640, 0.78, t, { mar: 0, luz: 0.4 + 0.6 * p });
-    const fundo = `<g transform="translate(0 ${f1((700 - cy) * 0.12)})">${ceu(t, { luz: [960, 200, 900, 0.25 + 0.25 * p] })}</g>`;
+    const cy = lerp(640, -620, p), z = lerp(1.2, 0.95, p);
+    let fore = mundo(t, { up: upClamam(t), brasa: 0.6 }) + tronoLuz(960, -700, 0.78, t, { mar: 0, luz: 0.4 + 0.6 * p });
+    const fundo = `<g transform="translate(0 ${f1((640 - cy) * 0.12)})">${ceu(t, { luz: [960, 200, 900, 0.25 + 0.25 * p] })}</g>`;
     return QC(fundo + olhar(fore, 960, cy, z), { vig: 1.25 });
   }
   // As almas da frente de perto, de braços erguidos e a luz de cima no rosto; câmera lenta.
   function scVingar(t) {
     const t0 = C[6], p = E.inOut(prog(t, t0, C[7]));
     let s = ceu(t) + mundo(t, { up: upClamam(t), brasa: 0.5 });
-    s += `<g style="mix-blend-mode:screen">${brilho(960, 620, 520, 0.28 + 0.06 * Math.sin(t * 2), 'jzGlowW')}</g>`;
-    return QC(olhar(s, lerp(900, 1000, p), 760, lerp(1.7, 1.82, p)), { vig: 1.4 });
+    s += `<g style="mix-blend-mode:screen">${brilho(960, 540, 520, 0.28 + 0.06 * Math.sin(t * 2), 'jzGlowW')}</g>`;
+    return QC(olhar(s, lerp(900, 1000, p), 680, lerp(1.7, 1.82, p)), { vig: 1.4 });
   }
 
   // ---------------------------------------------------------------- j3. "Até quando. A pergunta que muita gente ainda faz."
@@ -172,7 +172,7 @@ const BLOCO_9 = (() => {
   function scLuz(t) {
     const t0 = C[8], rz = E.out(prog(t, t0 + 0.05, t0 + 1.1));
     const s = ceu(t, { luz: [960, 300, 900, 0.3 + 0.2 * rz] }) + mundo(t, { up: desce(t), raios: rz, olhar: [0, -0.7], sorriso: 0.15 * rz, brasa: 0.5 });
-    return QC(olhar(s, 960, 680, lerp(1.32, 1.16, E.inOut(prog(t, t0, C[9])))), { vig: 1.2 });
+    return QC(olhar(s, 960, 610, lerp(1.32, 1.16, E.inOut(prog(t, t0, C[9])))), { vig: 1.2 });
   }
 
   // ---------------------------------------------------------------- j5. "Cada um recebe uma veste branca. E ouve..."
@@ -183,14 +183,14 @@ const BLOCO_9 = (() => {
   function scVestes(t) {
     const t0 = C[9];
     const s = ceu(t) + mundo(t, { branco: branco(t), raios: 0.85, olhar: [0, -0.4], sorriso: 0.2, brasa: 0.5 });
-    return QC(olhar(s, 960, 740, lerp(1.25, 1.42, E.inOut(prog(t, t0, C[10])))), { vig: 1.2 });
+    return QC(olhar(s, 960, 660, lerp(1.25, 1.42, E.inOut(prog(t, t0, C[10])))), { vig: 1.2 });
   }
   // Mais aberto: de veste branca, elas se sentam para esperar; a câmera recua devagar.
   const senta = (t) => (i) => E.inOut(prog(t, T.esperar - 0.55 + (i < 10 ? i * 0.1 : 0.05 + (i - 10) * 0.08), T.esperar + 0.25 + (i < 10 ? i * 0.1 : 0.05 + (i - 10) * 0.08)));
   function scEsperam(t) {
     const t0 = C[10];
     const s = ceu(t) + mundo(t, { branco: () => 1, senta: senta(t), raios: 0.7, olhar: [0, -0.3], sorriso: 0.2, brasa: 0.5 });
-    return QC(olhar(s, 960, lerp(700, 730, E.inOut(prog(t, t0, C[11]))), lerp(1.14, 1.04, E.inOut(prog(t, t0, C[11])))), { vig: 1.2 });
+    return QC(olhar(s, 960, lerp(640, 660, E.inOut(prog(t, t0, C[11]))), lerp(1.14, 1.04, E.inOut(prog(t, t0, C[11])))), { vig: 1.2 });
   }
 
   // ---------------------------------------------------------------- j6. "Guarda esse 'até quando'."
@@ -199,7 +199,7 @@ const BLOCO_9 = (() => {
     const t0 = C[11], p = E.inOut(prog(t, t0, C[12])), b = pulso(t, T.quando6, 0.9);
     let s = ceu(t, { luz: [960, 300, 900, 0.35] }) + mundo(t, { branco: () => 1, senta: () => 1, raios: 0.5, olhar: [0, -0.3], sorriso: 0.2, brasa: 0.7 + 0.3 * b });
     s += `<g style="mix-blend-mode:screen">${brilho(960, DY - 320, 340, 0.5 + 0.3 * b, 'jzGlowW')}</g>`;
-    return QC(olhar(s, 960, lerp(430, 380, p), lerp(1.6, 1.75, p)), { vig: 1.4 });
+    return QC(olhar(s, 960, lerp(340, 290, p), lerp(1.6, 1.75, p)), { vig: 1.4 });
   }
 
   const cenas = [
