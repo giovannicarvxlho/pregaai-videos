@@ -139,8 +139,8 @@ const BLOCO_3 = (() => {
     const N = 6, per = 1.7;
     for (let i = 0; i < N; i++) {
       const sd = i % 2 ? 1 : -1, ph = ((t / per + i / N + 0.13 * i) % 1 + 1) % 1;
-      // nasce na testa (abaixo do cabelo), escorre pela bochecha e cai do queixo
-      const x0 = H[0] + sd * (30 + (i % 3) * 12) * s, y0 = H[1] - (34 - (i % 3) * 6) * s, x1 = H[0] + sd * (66 + (i % 3) * 6) * s, y1 = H[1] + 70 * s;
+      // nasce nas têmporas (longe dos olhos, para não parecer lágrima), escorre pela beira do rosto e cai
+      const x0 = H[0] + sd * (86 + (i % 3) * 3) * s, y0 = H[1] + (-4 + (i % 3) * 8) * s, x1 = H[0] + sd * (82 + (i % 3) * 3) * s, y1 = H[1] + 72 * s;
       const tam = 1.25 * s * (0.85 + 0.15 * (i % 3));
       if (ph < 0.5) { const u = E.in(ph / 0.5); g += gotaSvg(lerp(x0, x1, u), lerp(y0, y1, u), tam * (0.7 + 0.3 * u) * 1.4, k * clamp(ph * 8)); }
       else if (ph < 0.78) { const u = (ph - 0.5) / 0.28; g += gotaSvg(x1, lerp(y1, yChao, u * u), tam * 1.4, k); }
@@ -189,7 +189,7 @@ const BLOCO_3 = (() => {
     let s = chao + ajoelhado({ ...JJ, t, face: rostoOra(t, { look: [0, 0.7], lid: 0.5 }), bob: resp(t) * 2 });
     s += tela(0, '#000') + tinta(NOITE, 0.42);
     const k = E.inOut(prog(t, T.noite, T.noite + 1.5));
-    const cx = lerp(1420, 960, k), cy = lerp(240, 570, k), z = zl(k, 1.55, 1.06) + 0.05 * prog(t, T.noite + 1.5, T.ora);
+    const cx = lerp(1420, 960, k), cy = lerp(60, 570, k), z = zl(k, 1.55, 1.06) + 0.05 * prog(t, T.noite + 1.5, T.ora);
     return O3(V2(fundo, s, cx, cy, z, 0, 0, 0.35) + luar(960, 480, 520, 0.3), { vig: 1.5 });
   }
 
@@ -213,7 +213,7 @@ const BLOCO_3 = (() => {
   const Y_GOTA = JJ.y + 40;
   function scSuor(t) {
     const { fundo, s, bob } = cenaOra(t, { balanca: 0.4 });
-    const H = cabecaEm(JJ, { bob });
+    const H = cabecaEm({ ...JJ, y: JJ.y + 90 * JJ.s }, { bob }); // ajoelhado: o boneco desce 90·s
     const g = suor(t, H, JJ.s, Y_GOTA, clamp(prog(t, T.suor - 0.1, T.suor + 0.4)));
     const k = E.inOut(prog(t, T.suor, tCai));
     return O3(V2(fundo, s + g + luar(1000, 460, 380, 0.35), 960, lerp(566, 572, k), lerp(1.8, 2.02, k), 0, 0, 0.35), { vig: 1.55 });
@@ -221,7 +221,7 @@ const BLOCO_3 = (() => {
   // 22. "...falling to the ground.": corte para o pé da pedra; as gotas entram por cima e caem na terra
   function scGota(t) {
     const { fundo, s, bob } = cenaOra(t, { balanca: 0.4 });
-    const H = cabecaEm(JJ, { bob });
+    const H = cabecaEm({ ...JJ, y: JJ.y + 90 * JJ.s }, { bob }); // ajoelhado: o boneco desce 90·s
     const g = suor(t, H, JJ.s, Y_GOTA, 1) + suor(t + 0.55, H, JJ.s, Y_GOTA, 1);
     const k = E.inOut(prog(t, tCai, T.copo));
     return O3(V2(fundo, s + g + luar(980, 760, 420, 0.3), lerp(975, 965, k), lerp(735, 765, k), lerp(2.35, 2.6, k), 0, 0, 0.35), { vig: 1.55 });
@@ -279,10 +279,10 @@ const BLOCO_3 = (() => {
     const u = prog(t, T.judas - 0.3, tSwords + 0.2), xJ = lerp(420, 980, E.out(u)), anda = u < 0.98;
     let s = chao + tochasFundo(t, -380 + 300 * E.out(u), 800, 11, 0.5, { anda, passo: 110 });
     const ergue = (tt) => E.out(prog(t, tt - 0.2, tt + 0.15));
-    [[xJ - 330, 960, 0, espada, -55, tSwords], [xJ - 560, 940, 1, porrete, -70, tClubs], [xJ - 790, 965, 2, espada, -45, tSwords + 0.12], [xJ - 1010, 945, 3, porrete, -62, tClubs + 0.1]].forEach(([x, y, i, pr, a, tt], j) => {
+    [[xJ - 330, 960, 0, espada, -80, tSwords], [xJ - 560, 940, 1, porrete, -74, tClubs], [xJ - 790, 965, 2, espada, -84, tSwords + 0.12], [xJ - 1010, 945, 3, porrete, -70, tClubs + 0.1]].forEach(([x, y, i, pr, a, tt], j) => {
       const e = ergue(tt);
       s += F({ x, y, s: 0.86, c: GUARDA(i), t, noShadow: true, walk: anda ? (t - T.judas) * 6.5 + j : null, face: { look: [0.8, 0], blink: piscar(t, i + 1), brow: [[0.6, 0.1], [0.6, 0.1]], curve: -0.3 },
-        armR: { to: L2([108, -140], [150, -310], e), hand: 'fist', prop: pr(lerp(70, a, e)) }, armL: { to: [-100, -140] } });
+        armR: { to: L2([108, -140], [138, -318], e), hand: 'fist', prop: pr(lerp(70, a, e)) }, armL: { to: [-100, -140] } });
     });
     s += F({ x: xJ, y: 990, s: 0.95, c: JUDAS, t, noShadow: true, walk: anda ? (t - T.judas) * 6.5 + 3 : null, face: { look: [0.85, 0.05], blink: piscar(t, 0.4), lid: 0.2, brow: [[0.3, 0.1], [0.1, 0.2]], curve: -0.1 } });
     s += tinta(NOITE, 0.45) + calor(xJ - 600, 700, 900, 0.6) + calor(xJ, 640, 380, 0.3);
@@ -388,7 +388,7 @@ const BLOCO_3 = (() => {
       armR: { to: L2([96, -418], [140, -230], toca), hand: 'open' }, armL: { to: L2([-100, -150], [-140, -200], cura), hand: 'open' } });
     s += tinta(NOITE, 0.45) + calor(500, 620, 900, 0.5) + calor(1000, 600, 420, 0.22);
     const ox = M3.x - 100 * M3.s, oy = M3.y - 398 * M3.s;
-    if (luz > 0.01) s += luar(ox, oy, 300, 0.9 * luz) + `<g style="mix-blend-mode:screen">${brilho(ox, oy, 200, 0.7 * luz, 'jzGlowW')}</g>` + OP(luz, ciscos(t, ox - 120, oy - 160, 240, 260, 9, 30, '#FFF6D0'));
+    if (luz > 0.01) s += luar(ox, oy, 220, 0.7 * luz) + `<g style="mix-blend-mode:screen">${brilho(ox, oy, 130, 0.5 * luz, 'jzGlowW')}</g>` + OP(luz, ciscos(t, ox - 120, oy - 160, 240, 260, 9, 30, '#FFF6D0'));
     const k = E.inOut(prog(t, T.cura, T.um));
     return O3(V2(fundo, s, lerp(1000, 1060, k), lerp(560, 520, k), lerp(1.15, 1.38, k), 0, 0, 0.35), { vig: 1.45 });
   }
@@ -417,15 +417,13 @@ const BLOCO_3 = (() => {
   const lanca = (x, y, s, fl) => G(x, y, s, `<g transform="scale(${fl ? -1 : 1} 1)"><line x1="128" y1="0" x2="128" y2="-560" ${stk(12)}/><line x1="128" y1="0" x2="128" y2="-560" stroke="#7A5A3A" stroke-width="6"/><path d="M 111 -560 L 128 -630 L 145 -560 Z" fill="#B8BCC4" ${stk(4)}/></g>`);
   function scManha(t) {
     let s = pretorioFora(t, { hora: 'manha' }) + passaros(t, 4, 40, 7, '#5A3A30');
-    // os chefes dos sacerdotes no pé da escada (João 18:28)
-    [[330, 905, 0], [500, 915, 1], [1720, 910, 2]].forEach(([x, y, i], j) => { s += F({ x, y, s: 0.62, c: SACERDOTE(i), t, flip: x > 960, face: { look: [x > 960 ? 0.5 : -0.5, -0.7], blink: piscar(t, j + 0.6), brow: [[0.55, 0.1], [0.55, 0.1]], curve: -0.3 } }); });
     const olha = E.inOut(prog(t, tPilate - 0.3, tPilate + 0.3));
     s += F({ x: EJ3.x - 190, y: PRET.ESTRADO, s: 0.56, c: SOLDADO(0), t, face: { look: [0.6, 0], blink: piscar(t, 2) }, armR: { to: [128, -200], hand: 'fist' } }) + lanca(EJ3.x - 190, PRET.ESTRADO, 0.56 * 0.92, false);
     s += jesusPreso({ ...EJ3, t, face: { look: [0.75, 0.15], blink: piscar(t, 1.4), lid: 0.22, curve: 0.02, mw: 20 } }).tudo;
     s += F({ ...EP3, c: PILATOS, t, flip: true, face: { look: [lerp(0.2, 0.8, olha), lerp(0.4, 0.15, olha)], blink: piscar(t, 0.3), brow: [[0.15, 0.1], [0.15, 0.1]], curve: -0.15, mw: 22 },
       armL: { to: [-60, -210], hand: 'fist', front: true }, armR: { to: [56, -214], hand: 'fist', front: true } });
     const k = E.inOut(prog(t, T.manha, tPilate + 0.2)), g = E.inOut(prog(t, tGov - 0.3, T.tres));
-    const cx = lerp(lerp(1180, 960, k), 1040, g), cy = lerp(lerp(150, 470, k), 440, g), z = lerp(zl(k, 1.45, 1.28), 1.6, g);
+    const cx = lerp(lerp(1180, 960, k), 1040, g), cy = lerp(lerp(0, 470, k), 440, g), z = lerp(zl(k, 1.45, 1.28), 1.6, g);
     return out(olhar(s, cx, cy, z), { vig: 1.1 });
   }
 
@@ -446,7 +444,7 @@ const BLOCO_3 = (() => {
     const nega = BATE.reduce((m, b) => m + Math.sin((t - b) * 14) * 3 * pulso(t, b, 0.6), 0);
     const v = BATE.reduce((m, b) => Math.max(m, falaEntre(t, b - 0.05, b + 0.6)), 0);
     s += F({ ...EP33, c: PILATOS, t, tilt: nega, hx: nega * 0.6,
-      face: { look: [0, 0.35], blink: piscar(t, 0.3), open: v * 0.85, mw: 22, curve: -0.2, brow: [[-0.2, 0.4 + 0.2 * ab], [-0.2, 0.4 + 0.2 * ab]] },
+      face: { look: [0, 0.35], blink: piscar(t, 0.3), open: v * 0.7, mouth: v > 0.2 ? 'o' : null, mw: 22, curve: -0.2, brow: [[-0.2, 0.4 + 0.2 * ab], [-0.2, 0.4 + 0.2 * ab]] },
       armL: { to: L2([-40, -206], [-160, -262], ab), hand: 'open', front: ab < 0.3 }, armR: { to: L2([44, -210], [166, -258], ab), hand: 'open', front: ab < 0.3 } });
     const nB = BATE.filter((b) => t >= b - 0.06).length, zz = [1.25, 1.5, 1.8, 2.15];
     const z0 = nB === 0 ? zz[0] : lerp(zz[nB - 1], zz[nB], EZ.snap(prog(t, BATE[nB - 1] - 0.06, BATE[nB - 1] + 0.12)));
@@ -478,7 +476,7 @@ const BLOCO_3 = (() => {
     const w = multidaoGrita(t, k);
     const soco = empurra(t, tBarr, 0.1, 0.7);
     const amp = 9 * k, sx = Math.sin(t * 47) * amp + tremor(t, tBarr + 0.05, 16, 0.35)[0], sy = Math.cos(t * 39) * amp * 0.7;
-    return out(olhar(w, 960, 580, lerp(1.2, 1.36, E.inOut(prog(t, T.multi, T.solto))) + soco, sx, sy), { vig: 1.2 });
+    return out(olhar(w, 960, 640, lerp(1.2, 1.36, E.inOut(prog(t, T.multi, T.solto))) + soco, sx, sy), { vig: 1.2 });
   }
 
   // ================================================================ 35. "A bandit was set free. An innocent man was condemned."
@@ -516,9 +514,9 @@ const BLOCO_3 = (() => {
     const pega = E.inOut(prog(t, tCond - 0.3, tCond + 0.15)), frio = E.inOut(prog(t, tCond - 0.1, T.lava));
     s += jesusPreso({ ...PJ35, t, face: { look: [-0.25, lerp(0.35, 0.6, frio)], blink: piscar(t, 1.6), lid: lerp(0.22, 0.4, frio), curve: 0, mw: 20, brow: [[-0.15, 0.15], [-0.15, 0.15]] }, lean: -1.5 * pega }).tudo;
     // o soldado chega por trás, à direita, e põe a mão no ombro dele
-    const S = { x: 1330, y: PRET.ESTRADO, s: 0.62 };
+    const S = { x: 1350, y: PRET.ESTRADO, s: 0.62 };
     s += F({ ...S, c: SOLDADO(0), t, flip: true, lean: -3 * pega, face: { look: [0.75, 0.15], blink: piscar(t, 0.8), brow: [[0.4, 0], [0.4, 0]], curve: -0.25 },
-      armR: { to: kf2(t, [[tCond - 0.3, [110, -150]], [tCond - 0.05, [170, -230]], [tCond + 0.15, [196, -268], EZ.over]]), hand: 'fist' }, armL: { to: [-110, -150], hand: 'fist' } }) + lanca(S.x, S.y, 0.62 * 0.92, true);
+      armR: { to: kf2(t, [[tCond - 0.3, [110, -150]], [tCond - 0.05, [160, -236]], [tCond + 0.15, [190, -272], EZ.over]]), hand: 'fist' }, armL: { to: [-110, -150], hand: 'fist' } }) + lanca(S.x, S.y, 0.62 * 0.92, true);
     s += tinta('#6A7AA8', 0.35 * frio);
     const k = E.inOut(prog(t, T.conden, T.lava));
     return out(olhar(s, lerp(1180, 1160, k), lerp(400, 450, k), lerp(1.72, 1.95, k) + empurra(t, tCond, 0.05)), { vig: 1.15 + 0.3 * frio });
@@ -535,7 +533,7 @@ const BLOCO_3 = (() => {
     s += pilatosBacia(t, PB, { maoL: [lerp(-56, mL[0], ent), lerp(-158, mL[1], ent)], maoR: [lerp(66, mR[0], ent), lerp(-156, mR[1], ent)], agito: 0.3 + 0.7 * ent,
       face: { look: [0.1, 0.92], lid: 0.32, blink: piscar(t, 0.4), curve: -0.45, mw: 23, brow: [[-0.5, 0.4], [-0.5, 0.4]] }, tilt: 5, lean: 1.5, bob: Math.sin(t * 2.2) * 1.5 + Math.sin(t * 8.2) * 1.2 * ent });
     const ab = E.inOut(prog(t, pw(36, 'before') - 0.1, tCrowd36 + 0.4));
-    return out(olhar(s, lerp(945, 950, ab), lerp(500, 640, ab), zl(ab, 3.3, 1.55)), { vig: 1.2 });
+    return out(olhar(s, lerp(945, 950, ab), lerp(470, 640, ab), zl(ab, 2.9, 1.35) + 0.08 * prog(t, T.lava, pw(36, 'before') - 0.1)), { vig: 1.2 });
   }
   function scDiz(t) {
     let s = pretorioFora(t, { hora: 'dia' }) + praca(t, 0.15);

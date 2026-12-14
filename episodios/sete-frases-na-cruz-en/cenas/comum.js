@@ -520,9 +520,11 @@ function memoria(inner, t, t0, o = {}) {
 }
 // Legenda legível em qualquer fundo: um degradê escuro discreto no pé do quadro (sem cartão) e a legenda clara em
 // todas as cenas (dark), aplicados pelo montar.cjs a todos os blocos.
+// a referência do alto em claro com sombra (a mesma do layout foco), para ler sobre céu, frontão e cartão escuro
+const REF_CSS = '<style>.wide .ref{color:#F2F0EA;text-shadow:0 0 3px #000,0 2px 10px rgba(0,0,0,0.85)}</style>';
 function comLegenda(cenas) {
   // a tela final (end) não tem legenda nem a sombra dela
-  return cenas.map((c) => (c.end ? c : { ...c, dark: true, f: (t) => { const r = c.f(t); return { svg: r.svg + PE_LEGENDA, html: r.html || '' }; } }));
+  return cenas.map((c) => (c.end ? c : { ...c, dark: true, f: (t) => { const r = c.f(t); return { svg: r.svg + PE_LEGENDA, html: (r.html || '') + REF_CSS }; } }));
 }
 // Tela final (a dos curtos desde 2026-11-30; neste longo, pedido do Giovanni em 2026-12-04): o logo do PregaAI uma vez
 // só, "Faça seu plano sob medida", o selo oficial da Google Play e o endereço do iPhone, centralizados no 16:9, sem as

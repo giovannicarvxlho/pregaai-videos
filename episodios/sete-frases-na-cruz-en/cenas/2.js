@@ -17,11 +17,11 @@ const BLOCO_2 = (() => {
     publico: at(15), slow: pw(15, 'slow'), public: pw(15, 'public'), humil: pw(15, 'humiliate'),
     tres: at(16), slaves: pw(16, 'slaves'), rebels: pw(16, 'rebels'), bandits: pw(16, 'bandits'),
     cidadao: at(17), spared: pw(17, 'spared'), cicero: at(18), orator: pw(18, 'orator'), called: pw(18, 'called'),
-    cartao: pw(18, 'the#3'), golgota: at(19), ordinary: pw(19, 'ordinary'), vergonha: at(20), shameful: pw(20, 'shameful'), rome: pw(20, 'rome'),
+    cartao: pw(18, 'the#3') - 0.31, golgota: at(19), ordinary: pw(19, 'ordinary'), vergonha: at(20), shameful: pw(20, 'shameful'), rome: pw(20, 'rome'),
   };
 
   // ---------------------------------------------------------------- personagens deste bloco
-  const ESCRAVO = { skin: '#A86B3C', hair: '#1E1612', hairType: 'short', robe: '#9A8E78', sash: '#6E6450', shoe: '#4A3222', blush: 0.1 };
+  const ESCRAVO = { skin: '#D9A06A', hair: '#1E1612', hairType: 'short', robe: '#9A8E78', sash: '#6E6450', shoe: '#4A3222', blush: 0.1 };
   const REBELDE = { skin: '#C68B59', hair: '#2A1D16', hairType: 'wild', beard: true, beardLen: 8, robe: '#7A3A2E', sash: '#3A2618', shoe: '#3A2A1E', browCol: '#1E1612', browW: 12 };
   const BANDIDO = { ...BARRABAS };
   // cidadão romano: toga branca simples, sem a barra de autoridade de Pilatos
@@ -103,7 +103,7 @@ const BLOCO_2 = (() => {
       const face = { look: [lerp(0.2, 0.75, olha), lerp(0, -0.6, olha)], blink: piscar(t, i * 0.9), brow: [[-0.2 * olha, 0.3 * olha], [-0.2 * olha, 0.3 * olha]], curve: i === 2 ? 0.35 * fica : -0.15, smirk: i === 2 ? 0.6 * fica : 0 };
       const anda = fica < 0.99 ? (t * 8.5 + p.ph) * (1 - fica) : null;
       const o = { x, y: p.y, s: p.s, c: p.c, t, walk: anda, face, tilt: i === 1 ? 4 * olha : 2 * olha };
-      if (i === 2) o.armR = { to: kf2(t, [[T.humil - 0.4, [108, -128]], [T.humil - 0.1, [160, -250]], [T.humil + 0.25, [210, -390], EZ.over]]), hand: fica > 0.3 ? 'point' : 'mitt' };
+      if (i === 2) o.armR = { to: kf2(t, [[T.humil - 0.4, [108, -128]], [T.humil - 0.1, [180, -270]], [T.humil + 0.25, [252, -336], EZ.over]]), hand: fica > 0.3 ? 'point' : 'mitt' };
       s += fig(o).tudo;
     });
     const k = E.inOut(prog(t, T.public - 0.3, T.public + 0.8)), z2 = E.inOut(prog(t, T.humil - 0.2, T.humil + 0.6));
@@ -123,7 +123,7 @@ const BLOCO_2 = (() => {
       const tw = f.w(), luz = E.out(prog(t, tw - 0.06, tw + 0.2)), bate = t < tw ? 0 : Math.exp(-(t - tw) * 8);
       s += OP(luz, `<path d="M ${f.x - 150} -400 L ${f.x + 150} -400 L ${f.x + 330} ${Y + 40} L ${f.x - 330} ${Y + 40} Z" fill="url(#jzBeam)" opacity="0.9"/>` + brilho(f.x, 760, 420, 0.5) + `<ellipse cx="${f.x}" cy="${Y + 8}" rx="190" ry="26" fill="#FFE9B8" opacity="0.25"/>`);
       let L;
-      if (i === 0) L = jesusPreso({ x: f.x, y: Y, s: K, c: ESCRAVO, t, maos: [[-16, -236], [16, -234]], ponta: [70, -60], tilt: 4, bob: Math.sin(t * 1.7) * 2,
+      if (i === 0) L = jesusPreso({ x: f.x, y: Y, s: K, c: ESCRAVO, t, ponta: [70, -40], tilt: 4, bob: Math.sin(t * 1.7) * 2,
         face: { look: [0.1, 0.7], lid: 0.45, blink: piscar(t, 0.4), curve: -0.45, mw: 22, brow: [[-0.6, 0.45], [-0.6, 0.45]] } }).tudo;
       if (i === 1) L = fig({ x: f.x, y: Y, s: K, c: REBELDE, t, bob: Math.sin(t * 2.3) * 2, tilt: -3,
         face: { look: [-0.1, -0.1], blink: piscar(t, 1.4), brow: [[0.75, 0], [0.75, 0]], curve: -0.4, mw: 24, open: 0.15 },
@@ -133,19 +133,18 @@ const BLOCO_2 = (() => {
         armR: { to: [120, -158], hand: 'fist', prop: (x, y) => porrete(x, y), propBack: true }, armL: { to: [-100, -150], hand: 'fist' } }).tudo;
       s += OP(1 - luz, OP(0.7, sil(L))) + OP(luz, G(f.x, Y, 1 + 0.03 * bate, G(-f.x, -Y, 1, L)));
     });
-    const cx = kf(t, [[T.slaves - 0.1, 520], [T.rebels - 0.12, 960, E.inOut], [T.bandits - 0.12, 1400, E.inOut], [T.bandits + 0.4, 1400], [T.cidadao, 960, E.inOut]]);
-    const z = kf(t, [[T.tres, 1.36], [T.bandits + 0.4, 1.28], [T.cidadao, 1.0, E.inOut]]);
+    const cx = kf(t, [[T.slaves - 0.1, 520], [T.rebels - 0.12, 960, E.inOut], [T.bandits - 0.12, 1400, E.inOut], [T.bandits + 0.1, 1400], [T.cidadao, 1250, E.inOut]]);
+    const z = kf(t, [[T.tres, 1.36], [T.bandits + 0.1, 1.3], [T.cidadao, 1.14, E.inOut]]);
     const [sx, sy] = [0, 0].map((_, j) => TRES.reduce((a, f) => a + tremor(t, f.w(), 7, 0.25)[j], 0));
-    return out(olhar(s, cx, lerp(690, 700, prog(t, T.bandits, T.cidadao)), z, sx, sy), { vig: 1.5 });
+    return out(PL_DEFS + olhar(s, cx, lerp(690, 700, prog(t, T.bandits, T.cidadao)), z, sx, sy), { vig: 1.5 });
   }
 
   // ================================================================ 17. "A Roman citizen was spared from it."
   // Um cidadão romano de toga passa reto pela estrada, com as cruzes no morro atrás; em "spared" ele ergue a mão (o
-  // gesto de "não") e balança a cabeça, sem parar; o soldado de guarda só olha.
+  // gesto de "não") e balança a cabeça, sem parar.
   function scCidadao(t) {
     let s = campo(t);
     const dt = t - T.cidadao, x = 380 + 230 * dt, nao = E.inOut(prog(t, T.spared - 0.3, T.spared + 0.1)) * (1 - E.inOut(prog(t, fim(17) + 0.05, fim(17) + 0.45)));
-    s += soldado(1560, 960, 0.82, 1, t, true, { face: { look: [lerp(-0.2, -0.8, prog(t, T.cidadao, T.spared)), 0] } });
     const mao = kf2(t, [[T.spared - 0.3, [108, -128]], [T.spared - 0.05, [176, -236]], [T.spared + 0.2, [196, -344], EZ.over], [fim(17) + 0.05, [196, -344]], [fim(17) + 0.45, [108, -128]]]);
     s += fig({ x, y: 1010, s: 1.0, c: CIDADAO, t, walk: dt * 8.5, tilt: Math.sin((t - T.spared) * 11) * 5 * nao,
       face: { look: [lerp(-0.25, 0.7, nao), lerp(0.05, -0.25, nao)], lid: 0.3, blink: piscar(t, 0.6), brow: [[0.15, 0.2], [0.15, 0.2]], curve: -0.1, mw: 24 },
@@ -168,7 +167,7 @@ const BLOCO_2 = (() => {
     [140, 1780].forEach((x) => { s += `<rect x="${x - 95}" y="-900" width="190" height="2200" fill="#E9DDC4" ${stk(7)}/><rect x="${x + 40}" y="-900" width="55" height="2200" fill="#000" opacity="0.12"/>` + [-50, 0, 50].map((d) => `<line x1="${x + d}" y1="-890" x2="${x + d}" y2="1290" stroke="#CDBE9E" stroke-width="6"/>`).join(''); });
     return s;
   }
-  const TRIB = 840; // topo da tribuna
+  const TRIB = 930; // topo da tribuna
   function tribuna() {
     return `<path d="M 600 ${TRIB} L 1320 ${TRIB} L 1320 1500 L 600 1500 Z" fill="#D6C29E" ${stk(7)}/><rect x="570" y="${TRIB - 26}" width="780" height="40" rx="6" fill="#E8D8B6" ${stk(6)}/>` +
       `<path d="M 640 ${TRIB + 70} L 1280 ${TRIB + 70} M 640 ${TRIB + 210} L 1280 ${TRIB + 210}" stroke="#B49C76" stroke-width="6"/><rect x="600" y="${TRIB + 14}" width="720" height="26" fill="#000" opacity="0.12"/>`;
@@ -177,23 +176,23 @@ const BLOCO_2 = (() => {
     let s = forum(t);
     const fala = Math.round(Math.max(0, Math.sin(t * 10.5)) * 0.55 * 4) / 4 * (t > T.cicero + 0.3 ? 1 : 0), aponta = EZ.snap(prog(t, T.called - 0.05, T.called + 0.15));
     const ges = Math.sin(t * 3.1) * 22;
-    const maoR = kf2(t, [[T.cicero, [150, -250]], [T.cicero + 0.55, [212, -372], EZ.over], [T.called - 0.1, [216 + ges * 0.3, -372 + ges]], [T.called + 0.15, [246, -300], EZ.snap]]);
-    const C = { x: 960, y: 1080, s: 1.12 };
+    const maoR = kf2(t, [[T.cicero, [150, -250]], [T.cicero + 0.55, [212, -372], EZ.over], [T.called - 0.12, [212 + ges * 0.3, -372 + ges]], [T.called + 0.14, [170, -476], EZ.snap]]);
+    const C = { x: 960, y: 1060, s: 1.15 };
     s += fig({ ...C, c: CICERO, t, noShadow: true, lean: -2 * aponta, tilt: -3 + 4 * aponta + Math.sin(t * 2.2) * 1.5,
       face: { look: [0.35, 0.15], blink: piscar(t, 0.9), open: fala, brow: [[0.25 + 0.4 * aponta, 0.35], [0.25 + 0.4 * aponta, 0.35]], curve: -0.15, mw: 25 },
-      armR: { to: maoR, hand: aponta > 0.5 ? 'point' : 'open' }, armL: { to: [-128, (TRIB - C.y) / C.s - 6], hand: 'mitt' } }).tudo;
+      armR: { to: maoR, hand: 'open' }, armL: { to: [-128, (TRIB - C.y) / C.s - 6], hand: 'mitt' } }).tudo;
     s += tribuna();
     // a multidão embaixo, em silhueta
     const R = rng(7);
-    for (let i = 0; i < 11; i++) { const x = -220 + i * 230 + R() * 60, k = 1.15 + R() * 0.25; s += figP(x, 1290 + R() * 60, k, POVO(i), t, { sil: '#2A2026', bracos: R() < 0.3 ? 0.35 + 0.15 * Math.sin(t * 3 + i) : 0, bob: Math.sin(t * 2 + i) * 4 }); }
+    for (let i = 0; i < 11; i++) { const x = -220 + i * 230 + R() * 60, k = 1.15 + R() * 0.25; s += figP(x, 1320 + R() * 60, k, POVO(i), t, { sil: '#3A2C30', bracos: R() < 0.3 ? 0.35 + 0.15 * Math.sin(t * 3 + i) : 0, bob: Math.sin(t * 2 + i) * 4 }); }
     const p = E.inOut(prog(t, T.cicero, T.orator + 0.3)), soco = 0.05 * aponta;
-    return out(olhar(s, 960, lerp(760, 600, p), zl(p, 0.86, 1.18) + soco + 0.03 * prog(t, T.orator, T.cartao)), { vig: 1.25 });
+    return out(olhar(s, 960, lerp(780, 610, p), zl(p, 0.86, 1.16) + soco + 0.03 * prog(t, T.orator, T.cartao)), { vig: 1.25 });
   }
 
   // ================================================================ 18. o cartão: "The cruelest and most hideous punishment"
   // Não é Bíblia: sem referência no alto; a assinatura CICERO no cartão. A 1ª palavra bate com "the" e a última com
   // "punishment" (o passo acompanha a voz).
-  const C0 = pw(18, 'the#3') - 0.35 + 0.04, PASSO = (pw(18, 'punishment') - pw(18, 'the#3')) / 5;
+  const C0 = T.cartao, PASSO = (pw(18, 'punishment') - pw(18, 'the#3')) / 5;
   const scCartao = (t) => cartaoVersiculo(t, C0, 'The cruelest and most | hideous punishment', 'CICERO', { passo: PASSO });
 
   // ================================================================ 19. "So when Jesus went to the cross, he didn't receive an ordinary death."
@@ -207,8 +206,8 @@ const BLOCO_2 = (() => {
   }
 
   // ================================================================ 20. "He received the most shameful one Rome knew."
-  // De baixo: a multidão em silhueta na frente, olhando e apontando para as cruzes; à direita, um soldado com o
-  // estandarte vermelho de Roma (sem letras). Em "shameful" a câmera empurra; em "Rome" o estandarte entra em foco.
+  // A cruz em silhueta e, ao pé do monte, um soldado com o estandarte vermelho de Roma (sem letras). Em "shameful" a
+  // câmera empurra; em "Rome" chega mais perto do estandarte.
   function vexilo(x, y, h, t) {
     const top = y - h, sw = Math.sin(t * 2.1) * 7, w = 150, ch = 200;
     let s = `<line x1="${x}" y1="${y}" x2="${x}" y2="${top}" stroke="${OL}" stroke-width="16" stroke-linecap="round"/><line x1="${x}" y1="${y}" x2="${x}" y2="${top}" stroke="#7A5A3A" stroke-width="8" stroke-linecap="round"/>`;
@@ -220,17 +219,15 @@ const BLOCO_2 = (() => {
     return s;
   }
   function scVergonha(t) {
-    const g = golgota(t, { d: 0.22 });
+    const g = golgota(t, { d: 0.22, ladroes: false, sol: [560, 210] });
     let s = g.tudo;
-    // o soldado com o estandarte
-    const S = { x: 1600, y: 1130, s: 0.98 };
-    s += fig({ ...S, c: SOLDADO(1), t, flip: true, face: { look: [0.2, -0.5], blink: piscar(t, 1.2), brow: [[0.4, 0], [0.4, 0]], curve: -0.2, lid: 0.2 }, armR: { to: [110, -236], hand: 'fist', front: true }, armL: { to: [-104, -140], hand: 'fist' } }).tudo;
-    s = s.replace('', '') + vexilo(S.x - 110 * S.s, S.y - 40, 900, t) + fig({ ...S, c: SOLDADO(1), t, flip: true, noShadow: true, armR: { to: [110, -236], hand: 'fist' } }).bracoR;
-    // a multidão na frente, em silhueta, olhando para cima; alguns apontam
-    const R = rng(23);
-    for (let i = 0; i < 9; i++) { const x = -160 + i * 250 + R() * 70, k = 1.25 + R() * 0.3; s += figP(x, 1330 + R() * 50, k, POVO(i), t, { sil: '#1E161A', bracos: i % 3 === 1 ? 0.55 + 0.1 * Math.sin(t * 4 + i) : 0, bob: Math.sin(t * 2.4 + i) * 4 }); }
-    const p = E.inOut(prog(t, T.vergonha, T.shameful + 0.3)), q = E.inOut(prog(t, T.rome - 0.1, K1));
-    return out(PL_DEFS + olhar(s, lerp(960, 1080, q), lerp(560, 520, p), zl(p, 0.92, 1.08) + 0.06 * q), { vig: 1.4 });
+    // o soldado com o estandarte, ao pé do monte, à direita da cruz
+    const S = { x: 1480, y: 1010, s: 1.0 };
+    // o estandarte vai na mão (prop, no espaço do boneco), para a mão nunca escorregar da haste
+    s += fig({ ...S, c: SOLDADO(1), t, flip: true, face: { look: [0.25, -0.55], blink: piscar(t, 1.2), brow: [[0.4, 0], [0.4, 0]], curve: -0.2, lid: 0.2 },
+      armR: { to: [116, -236], hand: 'fist', front: true, propBack: true, prop: (x) => vexilo(x, -36, 900, t) }, armL: { to: [-104, -140], hand: 'fist' } }).tudo;
+    const p = E.inOut(prog(t, T.vergonha, T.shameful + 0.35)), q = E.inOut(prog(t, T.rome - 0.1, K1)), soco = t < T.shameful ? 0 : 0.05 * EZ.snap(prog(t, T.shameful, T.shameful + 0.14));
+    return out(PL_DEFS + olhar(s, lerp(960, 1060, p) + 40 * q, lerp(560, 500, p), zl(p, 0.95, 1.15) + soco + 0.05 * q), { vig: 1.4 });
   }
 
   // ================================================================ linha do tempo
@@ -256,7 +253,7 @@ const BLOCO_2 = (() => {
     [T.cicero, 'multidao', 0.22, T.cartao - T.cicero], [T.called - 0.05, 'whoosh2', 0.22],
     [C0 + 0.35, 'tambor', 0.45], ...Array.from({ length: palavras - 1 }, (_, k) => [C0 + 0.35 + (k + 1) * PASSO, 'baque', 0.18]),
     [T.golgota, 'vento_a', 0.3, T.vergonha - T.golgota],
-    [T.vergonha, 'multidao', 0.2, K1 - T.vergonha], [T.shameful - 0.04, 'sino_grave', 0.45], [T.rome - 0.05, 'trompa_a', 0.22],
+    [T.vergonha, 'vento_a', 0.24, K1 - T.vergonha], [T.shameful - 0.04, 'sino_grave', 0.45], [T.rome - 0.05, 'trompa_a', 0.22],
   ];
   return { cenas, som };
 })();
