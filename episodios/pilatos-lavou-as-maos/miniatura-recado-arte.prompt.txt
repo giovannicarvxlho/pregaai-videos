@@ -1,0 +1,34 @@
+# Prompt da arte da miniatura nova do longo (miniatura-recado-arte.jpg, 16:9), padrão de 2026-12-03 (AGENTS.md, "Capa e miniatura").
+# Para gerar no ChatGPT: anexe episodios/jezabel-historia/miniatura-arte.jpg como Imagem 1 e cole o texto abaixo da linha.
+# Se ainda existir a conversa em que saiu a miniatura A, gere nela, para o Pilatos ficar parecido.
+# Motivo (2026-12-14): o longo está com 1,30% de CTR, 91% das impressões nos sugeridos a 1,10%. A A e a B no ar usam a mesma
+# arte (Pilatos lavando as mãos), que mostra o que o título já diz. Esta entra no "Testar e comparar" contra a A atual.
+#   Momento: Pilatos, sentado no tribunal, recebe o recado da mulher: "Não se envolva com este inocente, porque hoje,
+#   em sonho, sofri muito por causa dele" (Mateus 27:19)
+#   Herói: Pilatos  Emoção: pavor contido (o homem mais poderoso do pátio, com medo de um sonho)  Luz: manhã cedo, fria
+#   Motivo para clicar: curiosidade (o detalhe que quase ninguém conhece e que o vídeo revela)
+#   Diferente da miniatura A em: momento (antes da água), ação (ouvir, não lavar), emoção (pavor, não culpa) e luz (fria, não dourada)
+#   Conferido na NVI: "Estando Pilatos sentado no tribunal, sua mulher lhe enviou esta mensagem" (27:19). O texto não diz
+#   como o recado chegou nem que foi escrito: por isso nada de carta nem de pergunta na mão; quem traz o recado é um servo
+#   que fala ao ouvido dele (leitura nossa de "enviou", a mesma do mensageiro nas cenas do vídeo). A mulher não estava lá:
+#   ela fica fora da arte. Jesus fica fora (regra do canal e foco no rosto de Pilatos).
+-----------------------------------------------------------------------------------------------------------------------
+
+WHAT TO CREATE: A YouTube thumbnail, 16:9 landscape, for a Bible-story video, with NO text. Story (Matthew 27:19): Pontius Pilate, the Roman governor of Judea, was sitting on the judgment seat during the trial of Jesus. His wife sent him a message: "Don't have anything to do with that innocent man, for I have suffered a great deal today in a dream because of him."
+
+ROLE OF THE REFERENCE:
+- Image 1 controls ONLY the visual style: this stylized 3D animated feature-film look, the expressive adult faces, the rich materials, the saturated colors and the high contrast. Do NOT copy its characters, setting or composition.
+
+COMPOSITION: one continuous full-bleed scene in an open stone courtyard of the governor's palace, no split panels. Keep everything important inside the central area, with some empty margin on the left and right edges and at the very top and bottom (the image will be cropped).
+- RIGHT HALF, very large (head and shoulders fill about 45% of the image height): PONTIUS PILATE, a clean-shaven Roman man in his forties, short grey-brown hair, white toga with a dark wine-red border, seated on a carved stone judgment seat. Expression: sudden dread behind a ruler's composure, eyes wide open and looking straight at the viewer, eyebrows raised and pulled together, lips slightly parted, the color drained from his face. One hand grips the arm of the stone seat hard (a clear, anatomically correct hand, in sharp focus).
+- RIGHT, just behind Pilate's shoulder, smaller and slightly out of focus: a palace servant in a plain beige tunic, leaning in and whispering into Pilate's ear, one hand raised beside his own mouth. His face is half in shadow.
+- LEFT HALF, small and soft in the background: the empty stone courtyard and a high wall with a narrow doorway, cold morning mist low on the ground.
+Only these 3 elements: Pilate on the judgment seat, the whispering servant, the misty courtyard.
+
+EXACT TEXT: none. No letters, no captions, no numbers, no logos, no watermark, no arrows, no circles, no borders, no frames. No scroll, no paper, no letter in anyone's hand.
+
+VISUAL STYLE: still from a high-end stylized 3D animated feature film, same style as Image 1. BRIGHT early morning, not a dark image: a pale cyan and silver sky, cool daylight on the stone, a strong warm sunrise rim light from the upper right on Pilate's hair and shoulder, soft fill light on his face. High contrast. Palette: about 55% cool cyan, silver and pale stone (sky, mist, courtyard), 30% white and wine-red (the toga), 15% warm sunrise orange (the rim light).
+
+RESTRICTIONS: no women anywhere (his wife is not in the scene), no Jesus, no crowd, no soldiers, no basin and no water, no blood, no crosses, no halos, no dream imagery or ghosts, no modern objects; correct anatomy (faces, eyes, exactly five fingers on each hand); nothing essential in the bottom-right corner (the video length): keep Pilate's hand on the seat above and left of that corner.
+
+QUALITY: sharp focus on Pilate's face and on his hand gripping the seat; few large shapes with strong silhouettes, readable when reduced to 10% of its size.
