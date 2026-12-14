@@ -1,0 +1,68 @@
+{
+ "fonte": "jezabel-historia-en",
+ "saidas": [
+  {
+   "nome": "jezabel-historia-en-curto-1",
+   "layout": "foco",
+   "cta": false,
+   "cartao": 5,
+   "folga": 0.2,
+   "inicio": 0,
+   "gancho": "WHY COULD NO ONE *BURY* JEZEBEL?",
+   "frases": [
+    0,
+    78,
+    79,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    92
+   ],
+   "foco": {
+    "padrao": {
+     "cx": 960
+    },
+    "cena": {
+     "0": {
+      "cx": 1616,
+      "cy": 560,
+      "z": 1.12,
+      "ate": {
+       "cx": 1440,
+       "cy": 540,
+       "z": 1
+      }
+     },
+     "1": {
+      "cx": 820,
+      "ate": {
+       "cx": 1180
+      }
+     },
+     "79": {
+      "cx": 700
+     },
+     "80": {
+      "cx": 870
+     },
+     "99": {
+      "cx": 900
+     },
+     "184": {
+      "cx": 960,
+      "z": 1,
+      "empurra": 0
+     },
+     "185": {
+      "cx": 960,
+      "z": 1,
+      "empurra": 0
+     }
+    }
+   }
+  }
+ ]
+}

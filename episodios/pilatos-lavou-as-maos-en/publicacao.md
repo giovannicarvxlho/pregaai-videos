@@ -97,3 +97,28 @@ Send this to someone who needs to know that what water can't wash away, the bloo
 - TikTok: "Conteúdo gerado por IA" ligado; sem divulgação de conteúdo comercial (não há banner do app durante o vídeo, só a pausa narrada e a tela final).
 - YouTube: "Conteúdo alterado ou sintético" sim; idioma do vídeo inglês; público "não é para crianças".
 - Link da bio nas três contas: pregaai.com/en com `utm_source=` com o nome da rede e `utm_medium=bio`. O app web abre em português, então o link nunca aponta para app.pregaai.com.
+
+## TikTok: curtos de aquecimento da conta (2026-12-14)
+
+Pedido do Giovanni em 2026-12-14: a conta em inglês ainda está no aquecimento (não passou no antitrapaça do TikTok), então 7 curtos recortados dos três longos em inglês (Pilatos, a cruz, Jezabel), sem narração nova; podem ser simples. Cortes em `corte.json`; som pelo `tools/som_curto.py` (Pilatos, Jezabel) ou `tools/som_longo.py` com `som-curto-<n>.json` (a cruz).
+
+**Vídeo:** `tiktok/aquecimento-01.mp4` (`out/pilatos-lavou-as-maos-en-curto-1.mp4`)
+
+**Legenda**
+```
+WHY DID PILATE WASH HIS HANDS? He said, "I am innocent of this man's blood." But the water didn't wash anything away. 📖 Matthew 27; Mark 15; 1 John 1:7 (BSB) What would you have done in his place? 👇 #bible #biblestories #jesus #pilate #faith
+```
+
+**Vídeo:** `tiktok/aquecimento-04.mp4` (`out/pilatos-lavou-as-maos-en-curto-2.mp4`)
+
+**Legenda**
+```
+WHO WARNED PILATE ABOUT JESUS? In the middle of the trial, his own wife sent him a message: "Have nothing to do with that innocent man." 📖 Matthew 27; Mark 15 (BSB) Why do you think he ignored her? 👇 #bible #biblestories #jesus #pilate #christian
+```
+
+**Vídeo:** `tiktok/aquecimento-06.mp4` (`out/pilatos-lavou-as-maos-en-curto-3.mp4`)
+
+**Legenda**
+```
+WHY DID PILATE SEND JESUS TO HEROD? He heard one word, Galilee, and saw a way out. 📖 Luke 23 (BSB) Why do you think Jesus didn't answer a single question? 👇 #bible #biblestories #jesus #herod #faith
+```

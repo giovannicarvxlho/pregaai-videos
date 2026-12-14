@@ -96,3 +96,28 @@ Send this to someone who needs to hear that the way is open. 🙏
 - YouTube: "Conteúdo alterado ou sintético" sim; idioma do vídeo inglês; público "não é para crianças".
 - Duração: ~8:31, abaixo dos ~15 min da regra do longo em português (é a tradução do longo aprovado; o `pacote.py` avisa).
 - Link da bio nas três contas: pregaai.com/en com `utm_source=` com o nome da rede e `utm_medium=bio`.
+
+## TikTok: curtos de aquecimento da conta (2026-12-14)
+
+Pedido do Giovanni em 2026-12-14: a conta em inglês ainda está no aquecimento (não passou no antitrapaça do TikTok), então 7 curtos recortados dos três longos em inglês (Pilatos, a cruz, Jezabel), sem narração nova; podem ser simples. Cortes em `corte.json`; som pelo `tools/som_curto.py` (Pilatos, Jezabel) ou `tools/som_longo.py` com `som-curto-<n>.json` (a cruz).
+
+**Vídeo:** `tiktok/aquecimento-02.mp4` (`out/sete-frases-na-cruz-en-curto-1.mp4`)
+
+**Legenda**
+```
+WHY WAS THE VEIL TORN? At the moment Jesus died, the veil of the temple was torn in two, from top to bottom. 📖 Matthew 27; Hebrews 9 and 10 (BSB) Send this to someone who needs to hear that the way is open 🙏 #bible #jesus #cross #faith #christian
+```
+
+**Vídeo:** `tiktok/aquecimento-05.mp4` (`out/sete-frases-na-cruz-en-curto-2.mp4`)
+
+**Legenda**
+```
+WHAT DID JESUS PROMISE A CRIMINAL? A man nailed to a cross, with no time left to fix anything. He only asked. And he heard: today. 📖 Matthew 27; Luke 23 (BSB) Send this to someone who thinks it's too late 🙏 #bible #jesus #cross #faith #christian
+```
+
+**Vídeo:** `tiktok/aquecimento-07.mp4` (`out/sete-frases-na-cruz-en-curto-3.mp4`)
+
+**Legenda**
+```
+WHAT DID JESUS SAY LAST? "It is finished." It's not the sentence of someone giving up. It's the sentence of someone who finished the work He came to do. 📖 Matthew 27; Luke 23; John 19 (BSB) Which of His last words means the most to you? 👇 #bible #jesus #cross #faith #christian
+```

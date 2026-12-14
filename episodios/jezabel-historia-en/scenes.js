@@ -378,13 +378,15 @@ function telaFinal(t, t0) {
   const swim = E.out(prog(lt, 0.0, 0.9)), fx = lerp(-420, 0, swim), wig = Math.sin(lt * 9) * 6 * (1 - swim * 0.7);
   const wm = E.out(prog(lt, 0.55, 1.05)), hd = E.out(prog(lt, 0.85, 1.25)), bd = pop(lt, 1.2, 0.45), gp = pop(lt, 1.4, 0.45), ip = E.out(prog(lt, 1.7, 2.1)), lg = E.out(prog(lt, 1.8, 2.2));
   const up = (p) => `opacity:${f1(clamp(p) * 100) / 100};transform:translateY(${f1((1 - p) * 20)}px)`;
-  const html = `<div class="end" style="left:0;right:0;width:auto;top:200px">
+  // nos curtos recortados (layout foco) o cartão sai em pé: título centrado e os selos um embaixo do outro
+  const vert = typeof FOCO !== 'undefined' && FOCO;
+  const html = `<div class="end" style="left:0;right:0;width:auto;top:${vert ? 360 : 200}px">
     <div class="logo">
       <svg class="fish" viewBox="0 0 400 200" style="transform:translateX(${f1(fx)}px) rotate(${f1(wig)}deg)">${fishGlyph(C.b500, C.paper)}</svg>
       <svg class="wm" viewBox="0 0 651 100" preserveAspectRatio="none" style="opacity:${wm};transform:translateX(${f1((1 - wm) * 40)}px)">${wordmark(C.ink)}</svg>
     </div>
-    <div class="end-head" style="${up(hd)};margin-top:48px;font-size:72px">Your Bible reading plan, made for you</div>
-    <div style="display:flex;justify-content:center;align-items:center;gap:40px;margin-top:56px">
+    <div class="end-head" style="${up(hd)};margin-top:48px;font-size:72px${vert ? ';text-align:center;padding:0 80px' : ''}">Your Bible reading plan, made for you</div>
+    <div style="display:flex;${vert ? 'flex-direction:column;gap:22px;margin-top:80px' : 'gap:40px;margin-top:56px'};justify-content:center;align-items:center">
       <img src="assets/app-store-badge-en.svg" style="height:150px;width:auto;opacity:${f1(clamp(bd) * 100) / 100};transform:scale(${f1(bd * 100) / 100})">
       <img src="assets/google-play-badge-en.png" style="height:225px;width:auto;margin:-37px;opacity:${f1(clamp(gp) * 100) / 100};transform:scale(${f1(gp * 100) / 100})">
     </div>
@@ -1106,7 +1108,8 @@ const BLOCO_1 = (() => {
     { a: at(8), b: at(9), f: scBaal, ref: '1 Kings 16:32', cut: true, dark: true },
     { a: at(9), b: T9, f: scCochicho, ref: '1 Kings 21:25', cut: true, dark: true },
     { a: T9, b: LIMITES[1], f: scEmpurra, ref: null, cut: true, dark: true },
-  ].map((c) => (c.a < fim(0) + 0.35 ? { ...c, f: (t) => { const r = c.f(t); return { svg: r.svg + ganchoTxt(t, 'WHY COULD NO ONE|BURY JEZEBEL?'), html: r.html || '' }; } } : c));
+    // no curto recortado (layout foco) o gancho vem do corte.json, porque este, em 16:9, sai cortado na janela vertical
+  ].map((c) => (c.a < fim(0) + 0.35 && !(typeof FOCO !== 'undefined' && FOCO) ? { ...c, f: (t) => { const r = c.f(t); return { svg: r.svg + ganchoTxt(t, 'WHY COULD NO ONE|BURY JEZEBEL?'), html: r.html || '' }; } } : c));
   // efeitos no instante da animação: [t, nome, volume, duração (ambiente)]
   const som = [
     [0, 'abertura', 0.7], [0, 'grilos', 0.45, 5.6], [0.1, 'tocha', 0.5, 5.4], [0.3, 'passos_terra', 0.55], [1.0, 'rosnado', 0.2],

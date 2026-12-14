@@ -1,0 +1,55 @@
+{
+ "fonte": "sete-frases-na-cruz-en",
+ "nome": "sete-frases-na-cruz-en-curto-3",
+ "som": {
+  "musica": [
+   [
+    "f83",
+    "F84",
+    "jezabel-historia/sons/carmelo",
+    71.38,
+    -18,
+    0.05,
+    1.0
+   ],
+   [
+    "f85",
+    "F85",
+    "jezabel-historia/sons/jeu",
+    62.0,
+    -18,
+    0.8,
+    1.0
+   ],
+   [
+    "f90",
+    "F95",
+    "jezabel-historia/sons/fecho",
+    0.0,
+    -18,
+    1.0,
+    1.2
+   ],
+   [
+    "f96",
+    "F97",
+    "me-afastei-de-deus/sons/salvacao",
+    94.5,
+    -18,
+    0.6,
+    1.0
+   ],
+   [
+    "f98",
+    "v999",
+    "jesus-dormiu-na-tempestade/sons/grito",
+    16.1,
+    -18,
+    0.8,
+    0.8
+   ]
+  ],
+  "golpes": [],
+  "trilha": "episodios/sete-frases-na-cruz-en/trilha.json"
+ }
+}
