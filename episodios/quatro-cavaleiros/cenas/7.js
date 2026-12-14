@@ -223,9 +223,11 @@ const BLOCO_7 = (() => {
     terra += `<circle cx="${cx - 90}" cy="${cy - 110}" r="${R * 0.9}" fill="#FFFFFF" opacity="0.08"/>`;
     // a sombra varre de 12 h até 3 h (um quarto)
     const a1 = -PI / 2 + (PI / 2) * varre, big = R - 3;
-    if (varre > 0.01) terra += `<path d="M ${cx} ${cy} L ${cx} ${cy - big} A ${big} ${big} 0 0 1 ${f1(cx + Math.cos(a1) * big)} ${f1(cy + Math.sin(a1) * big)} Z" fill="#0A0610" opacity="0.78"/>` +
+    if (varre > 0.01) terra += `<path d="M ${cx} ${cy} L ${cx} ${cy - big} A ${big} ${big} 0 0 1 ${f1(cx + Math.cos(a1) * big)} ${f1(cy + Math.sin(a1) * big)} Z" fill="#140A1E" opacity="0.66"/>` +
       `<path d="M ${cx} ${cy} L ${f1(cx + Math.cos(a1) * R)} ${f1(cy + Math.sin(a1) * R)}" stroke="#C9B45E" stroke-width="6" opacity="0.7"/>`;
     s += `<g clip-path="url(#${cl})">${terra}</g><circle cx="${cx}" cy="${cy}" r="${R}" fill="none" ${stk(8)}/>`;
+    // a borda do quarto escuro, em luz, para o quarto ler como fatia do círculo
+    if (varre > 0.01) s += `<path d="M ${cx} ${cy} L ${cx} ${cy - R} A ${R} ${R} 0 0 1 ${f1(cx + Math.cos(a1) * R)} ${f1(cy + Math.sin(a1) * R)} Z" fill="none" stroke="#C9B45E" stroke-width="7" stroke-linejoin="round" opacity="${r3(0.85 * Math.min(1, varre * 3))}"/>`;
     // os outros três quartos acendem
     if (claro > 0.01) s += `<g style="mix-blend-mode:screen" clip-path="url(#${cl})"><path d="M ${cx} ${cy} L ${cx + R} ${cy} A ${R} ${R} 0 1 1 ${cx} ${cy - R} Z" fill="#FFF1C0" opacity="${r3(0.28 * claro)}"/></g>`;
     const z = lerp(1.2, 1.35, E.inOut(prog(t, t0, T.quarto + 0.4))) - 0.3 * E.inOut(prog(t, T.nao - 0.1, C[9]));
