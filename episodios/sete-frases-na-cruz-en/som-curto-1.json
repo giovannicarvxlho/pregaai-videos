@@ -1,0 +1,46 @@
+{
+ "fonte": "sete-frases-na-cruz-en",
+ "nome": "sete-frases-na-cruz-en-curto-1",
+ "som": {
+  "musica": [
+   [
+    "f0",
+    "F2",
+    "jezabel-detalhe/sons/musica_tensao",
+    0,
+    -18,
+    0.05,
+    1.2
+   ],
+   [
+    "f101",
+    "F109",
+    "jesus-dormiu-na-tempestade/sons/fim",
+    0.0,
+    -18,
+    0.3,
+    1.2
+   ],
+   [
+    "f121",
+    "v999",
+    "me-afastei-de-deus/sons/festa",
+    30.3,
+    -18,
+    1.0,
+    1.2,
+    "f121"
+   ]
+  ],
+  "golpes": [
+   [
+    "f101",
+    "me-afastei-de-deus/sons/salvacao",
+    0,
+    4.0,
+    -9
+   ]
+  ],
+  "trilha": "episodios/sete-frases-na-cruz-en/trilha.json"
+ }
+}

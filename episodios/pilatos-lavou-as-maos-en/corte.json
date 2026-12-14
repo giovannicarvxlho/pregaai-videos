@@ -1,0 +1,197 @@
+{
+ "fonte": "pilatos-lavou-as-maos-en",
+ "saidas": [
+  {
+   "nome": "pilatos-lavou-as-maos-en-curto-1",
+   "layout": "foco",
+   "cta": false,
+   "cartao": 5,
+   "folga": 0.2,
+   "inicio": 0,
+   "gancho": "WHY DID HE WASH HIS *HANDS*?",
+   "frases": [
+    0,
+    89,
+    90,
+    91,
+    96,
+    97,
+    111,
+    113,
+    114,
+    115
+   ],
+   "foco": {
+    "padrao": {
+     "cx": 960
+    },
+    "cena": {
+     "124": {
+      "cx": 1080
+     },
+     "135": {
+      "cx": 520
+     },
+     "136": {
+      "cx": 700,
+      "ate": {
+       "cx": 1617
+      }
+     },
+     "162": {
+      "cx": 480,
+      "ate": {
+       "cx": 1440
+      }
+     }
+    },
+    "frase": {
+     "0": {
+      "cx": 1240,
+      "cy": 728,
+      "z": 1.53,
+      "ate": {
+       "cx": 560,
+       "cy": 728,
+       "z": 1.53
+      }
+     }
+    }
+   }
+  },
+  {
+   "nome": "pilatos-lavou-as-maos-en-curto-2",
+   "layout": "foco",
+   "cta": false,
+   "cartao": 5,
+   "folga": 0.2,
+   "inicio": 0,
+   "gancho": "WHO SENT PILATE THIS *MESSAGE*?",
+   "frases": [
+    47,
+    42,
+    43,
+    44,
+    45,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    90,
+    91,
+    92,
+    93
+   ],
+   "foco": {
+    "padrao": {
+     "cx": 960
+    },
+    "cena": {
+     "124": {
+      "cx": 1080
+     },
+     "135": {
+      "cx": 520
+     },
+     "136": {
+      "cx": 700,
+      "ate": {
+       "cx": 1617
+      }
+     },
+     "40": {
+      "cx": 800,
+      "ate": {
+       "cx": 1150
+      }
+     },
+     "53": {
+      "cx": 560,
+      "ate": {
+       "cx": 1360
+      }
+     },
+     "127": {
+      "cx": 760,
+      "ate": {
+       "cx": 1160
+      }
+     },
+     "128": {
+      "cx": 480,
+      "ate": {
+       "cx": 1420
+      }
+     }
+    }
+   }
+  },
+  {
+   "nome": "pilatos-lavou-as-maos-en-curto-3",
+   "layout": "foco",
+   "cta": false,
+   "cartao": 5,
+   "folga": 0.2,
+   "inicio": 0,
+   "gancho": "WHY SEND JESUS TO *HEROD*?",
+   "frases": [
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41
+   ],
+   "foco": {
+    "padrao": {
+     "cx": 960
+    },
+    "cena": {
+     "124": {
+      "cx": 1080
+     },
+     "135": {
+      "cx": 520
+     },
+     "136": {
+      "cx": 700,
+      "ate": {
+       "cx": 1617
+      }
+     },
+     "40": {
+      "cx": 800,
+      "ate": {
+       "cx": 1150
+      }
+     },
+     "53": {
+      "cx": 560,
+      "ate": {
+       "cx": 1360
+      }
+     },
+     "127": {
+      "cx": 760,
+      "ate": {
+       "cx": 1160
+      }
+     },
+     "128": {
+      "cx": 480,
+      "ate": {
+       "cx": 1420
+      }
+     }
+    }
+   }
+  }
+ ]
+}
