@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>miniatura-c: Como vai ser o céu? (arte do GPT, com 2.200 KM DE ALTURA)</title>
+<style>
+@font-face { font-family: 'Gasoek One'; src: url(../../node_modules/@expo-google-fonts/gasoek-one/400Regular/GasoekOne_400Regular.ttf); }
+html, body { margin: 0; width: 1280px; height: 720px; overflow: hidden; background: #111; }
+svg { position: absolute; inset: 0; }
+/* Miniatura C do longo (ESCALA=2 node capa.cjs nova-jerusalem miniatura-c): a arte do ChatGPT (miniatura-c-arte.prompt.txt),
+   sem texto. Par do teste: miniatura-c-texto.html, a mesma arte com "2.200 KM / DE ALTURA". */
+</style>
+</head>
+<body>
+<svg id="art" viewBox="0 0 1920 1080" width="1280" height="720"></svg>
+<script src="data.js"></script>
+<script src="../../lib.js"></script>
+<script src="../../capa-lib.js"></script>
+<script>
+window.SIZE = [1280, 720];
+const arte = new Image(); arte.src = 'miniatura-c-arte.jpg';
+window.ready = Promise.all([arte.decode(), document.fonts.load("100px 'Gasoek One'")]).then(() => {
+  document.getElementById('art').innerHTML = capaArte('miniatura-c-arte.jpg', arte.naturalWidth, arte.naturalHeight, { W: 1920, H: 1080 }) +
+    capaTexto([{ t: '2.200 KM', w: 760, fill: 'ouro' }, { t: 'DE ALTURA', w: 640 }], { x: 150, y: 150, rot: -3 });
+  return document.fonts.ready;
+});
+</script>
+</body>
+</html>

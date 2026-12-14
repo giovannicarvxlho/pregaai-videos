@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Capa do longo no Instagram: Jezebel</title>
+<style>
+html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #111; }
+svg { position: absolute; inset: 0; }
+/* Capa vertical do longo (node capa.cjs jezabel-historia-en capa-instagram-longo): recorte 9:16 da arte do ChatGPT aprovada no português
+   (episodios/jezabel-historia/miniatura-arte.jpg), centrado em Jezabel na janela, com o cão e o crânio embaixo (a capa do TikTok mostra o homem); o rosto dela fica no miolo 3:4
+   (y 240 a 1680). Sem texto (pedido do Giovanni, 2026-12-11, depois de recusar as capas desenhadas por código). */
+</style>
+</head>
+<body>
+<svg id="art" viewBox="0 0 1080 1920" width="1080" height="1920"></svg>
+<script src="data.js"></script>
+<script src="../../lib.js"></script>
+<script src="../../capa-lib.js"></script>
+<script>
+const arte = new Image(); arte.src = 'miniatura-arte.jpg';
+window.ready = arte.decode().then(() => {
+  document.getElementById('art').innerHTML = capaArte('miniatura-arte.jpg', arte.naturalWidth, arte.naturalHeight, { W: 1080, H: 1920, cx: 720 });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>miniatura-a-arte: Pilatos lavou as mãos</title>
+<style>
+@font-face { font-family: 'Cinzel'; font-weight: 900; src: url(../../node_modules/@expo-google-fonts/cinzel/900Black/Cinzel_900Black.ttf); }
+html, body { margin: 0; width: 1280px; height: 720px; overflow: hidden; background: #111; }
+svg { position: absolute; inset: 0; }
+/* Miniatura B do longo no YouTube (ESCALA=2 node capa.cjs jezabel-historia-en miniatura-b gera 2560x1440): a arte do ChatGPT aprovada no
+   português (episodios/jezabel-historia/miniatura-arte.jpg: o homem que foi enterrá-la, apavorado; Jezabel na janela; o cão e o
+   crânio, 2 Reis 9:30, 35), montada com capaArte(), no molde do pilatos-lavou-as-maos-en/miniatura-a-arte.html. Só o nome, em serifa dourada (Cinzel), embaixo à esquerda; o canto de baixo à direita fica livre. */
+</style>
+</head>
+<body>
+<svg id="art" viewBox="0 0 1920 1080" width="1280" height="720"></svg>
+<script src="data.js"></script>
+<script src="../../lib.js"></script>
+<script src="../../capa-lib.js"></script>
+<script>
+window.SIZE = [1280, 720];
+function nomeOuro(txt, x, y, size) {
+  const base = `x="${x}" y="${y}" font-family="Cinzel" font-weight="900" font-size="${size}" letter-spacing="${size * 0.02}"`;
+  return `<defs><linearGradient id="ouro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF1B8"/><stop offset="0.45" stop-color="#F2C24E"/><stop offset="1" stop-color="#B9771C"/></linearGradient>` +
+    `<filter id="somb" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur stdDeviation="${size * 0.09}"/></filter></defs>` +
+    `<text ${base} fill="#000" opacity="0.85" filter="url(#somb)" stroke="#000" stroke-width="${size * 0.12}">${txt}</text>` +
+    `<text ${base} fill="url(#ouro)" stroke="#3A1E08" stroke-width="${size * 0.035}" paint-order="stroke fill">${txt}</text>`;
+}
+const arte = new Image(); arte.src = 'miniatura-arte.jpg';
+window.ready = Promise.all([arte.decode(), document.fonts.load("900 100px Cinzel")]).then(() => {
+  document.getElementById('art').innerHTML = capaArte('miniatura-arte.jpg', arte.naturalWidth, arte.naturalHeight, { W: 1920, H: 1080 }) +
+    `<defs><linearGradient id="pe" x1="0" y1="0" x2="0" y2="1"><stop offset="0.55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.6"/></linearGradient></defs><rect width="1920" height="1080" fill="url(#pe)"/>` +
+    nomeOuro('JEZEBEL', 120, 960, 170);
+  return document.fonts.ready;
+});
+</script>
+</body>
+</html>
