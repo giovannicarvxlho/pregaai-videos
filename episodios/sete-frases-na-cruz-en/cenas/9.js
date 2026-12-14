@@ -55,12 +55,12 @@ const BLOCO_9 = (() => {
   const SOL = [1310, 170];
   const GENTE82 = [{ x: 520, y: 1215, s: 1.12, c: POVO(1) }, { x: 760, y: 1245, s: 1.18, c: MULHER_J(3) }, { x: 1010, y: 1230, s: 1.12, c: SOLDADO(0) }];
   function scOlhamCeu(t) {
-    const d = 0.84, ap = E.inOut(prog(t, T_APAGA - 0.1, T_APAGA + 0.7));
+    const d = 0.84, ap = lerp(0.3, 1, E.inOut(prog(t, T_APAGA - 0.1, T_APAGA + 0.7)));
     const g = golgota(t, { d, sol: false, vento: 0.35, jesus: { cabeca: 0.62 } });
     let sol = brilho(SOL[0], SOL[1], 380, 0.55 * (1 - ap), 'jzGlowW') + `<circle cx="${SOL[0]}" cy="${SOL[1]}" r="66" fill="${mix('#F4E6C8', '#262836', ap)}"/>`;
     if (ap > 0.02) sol += `<circle cx="${SOL[0]}" cy="${SOL[1]}" r="68" fill="none" stroke="#8790A8" stroke-width="${f1(5 * ap)}" opacity="${r3(0.6 * ap)}"/>`;
     const s = PL_DEFS + g.ceu + sol + g.chao + g.cruzes + olhando(t, GENTE82, SOL, d);
-    const sobe = E.inOut(prog(t, at(82) + 0.2, T_SOL - 0.05));
+    const sobe = E.inOut(prog(t, at(82) + 0.95, T_SOL - 0.1));
     const z = lerp(1.55, 1.3, sobe) + 0.06 * EZ.snap(prog(t, T_APAGA, T_APAGA + 0.3));
     return out(olhar(s, lerp(760, 1180, sobe), lerp(860, 300, sobe), z), { vig: 1.35 });
   }
@@ -74,9 +74,9 @@ const BLOCO_9 = (() => {
     const boca = kf(t, [[T_GRITO, 0], [T_GRITO + 0.15, 0.85, EZ.snap], [T_VOZ + 0.3, 0.7], [T_VOZ + 0.65, 0.1]]);
     const g = golgota(t, { d, vento: vt, jesus: { cabeca: cab, boca } });
     const ent = EZ.snap(prog(t, T_GRITO, T_GRITO + 0.35));
-    const z = lerp(1.35, 1.45, prog(t, at(83), T_GRITO)) + 0.45 * ent + 0.05 * prog(t, T_GRITO, T_FRASE);
+    const z = lerp(1.12, 1.2, prog(t, at(83), T_GRITO)) + 0.3 * ent + 0.05 * prog(t, T_GRITO, T_FRASE);
     const [sx, sy] = tremor(t, T_GRITO + 0.05, 24, 0.8);
-    return { svg: out(PL_DEFS + olhar(g.tudo, 960, lerp(390, 320, ent), z, sx, sy), { vig: 1.45 }).svg + vento(t, vt), html: '' };
+    return { svg: out(PL_DEFS + olhar(g.tudo, 960, lerp(410, 380, ent), z, sx, sy), { vig: 1.45 }).svg + vento(t, vt), html: '' };
   }
   // o cartão da 4ª frase, que fica até o primeiro "Eloi"
   const scCartao4 = (t) => capitulo(t, T_FRASE, 4, 'My God, My God, | why have You forsaken Me?', { aspas: true });
@@ -86,8 +86,8 @@ const BLOCO_9 = (() => {
   function scEloi(t) {
     const g = golgota(t, { d: 1, vento: 1, jesus: { cabeca: 0, boca: clamp(bocaDe(t, 84) * 1.3) } });
     const [sx, sy] = T_PALAVRAS.reduce((a, tp) => { const v = tremor(t, tp, 9, 0.3); return [a[0] + v[0], a[1] + v[1]]; }, [0, 0]);
-    const z = lerp(1.75, 2.05, E.inOut(prog(t, T_ELOI2, at(85))));
-    return { svg: out(PL_DEFS + olhar(g.tudo, 960, lerp(430, 360, E.inOut(prog(t, T_ELOI2, at(85)))), z, sx, sy), { vig: 1.45 }).svg + vento(t, 0.9), html: '' };
+    const z = lerp(1.45, 1.6, E.inOut(prog(t, T_ELOI2, at(85))));
+    return { svg: out(PL_DEFS + olhar(g.tudo, 960, lerp(385, 365, E.inOut(prog(t, T_ELOI2, at(85)))), z, sx, sy), { vig: 1.45 }).svg + vento(t, 0.9), html: '' };
   }
   // ---------------------------------------------------------------- 85. "Which means, "My God, My God, why have You forsaken Me?""
   // A câmera se afasta devagar até a cruz ficar pequena e sozinha no escuro; depois de "Me?", a cabeça baixa.
@@ -95,7 +95,7 @@ const BLOCO_9 = (() => {
     const cab = kf(t, [[T_ME + 0.5, 0.02], [at(86), 0.42]]);
     const g = golgota(t, { d: 1, vento: lerp(0.8, 0.3, prog(t, at(85), at(86))), jesus: { cabeca: cab } });
     const p = E.inOut(prog(t, at(85), at(86) + 0.3));
-    return { svg: out(PL_DEFS + olhar(g.tudo, 960, lerp(330, 520, p), lerp(2.1, 0.8, p)), { vig: 1.5 }).svg + vento(t, lerp(0.7, 0.2, p)), html: '' };
+    return { svg: out(PL_DEFS + olhar(g.tudo, 960, lerp(365, 520, p), lerp(1.6, 0.8, p)), { vig: 1.5 }).svg + vento(t, lerp(0.7, 0.2, p)), html: '' };
   }
 
   // ---------------------------------------------------------------- 86 a 88. o rolo do Salmo 22
@@ -112,10 +112,8 @@ const BLOCO_9 = (() => {
       return b;
     };
     let g = bloco(V1, -74, L1);
-    for (let i = 0; i < 5; i++) g += `<path d="M -124 ${-16 + i * 23} l ${226 - (i % 3) * 44} 0" stroke="#B8A27A" stroke-width="6" stroke-linecap="round" opacity="0.7"/>`;
-    g += bloco(V18, 114, L18);
-    g += `<path d="M -124 196 l 150 0" stroke="#B8A27A" stroke-width="6" stroke-linecap="round" opacity="0.7"/>`;
-    return g;
+    for (let i = 0; i < 5; i++) g += `<path d="M -124 ${4 + i * 23} l ${226 - (i % 3) * 44} 0" stroke="#B8A27A" stroke-width="6" stroke-linecap="round" opacity="0.7"/>`;
+    return g + bloco(V18, 140, L18);
   }
   const roloSalmo = (abre, L1, L18, hl = 0) => rolo(RC[0], RC[1], RK, 'Psalm 22', salmo(L1, L18), { abre, cheio: 1, hl });
   // 86. "Remember Psalm 22?": o rolo se abre de novo; em "Psalm" ele brilha; no fim da pergunta, a 1ª linha acende
@@ -135,30 +133,37 @@ const BLOCO_9 = (() => {
     const L18 = E.out(prog(t, T_ROUPA, T_ROUPA + 0.35));
     const s = fundoMesa(t, 0.75) + roloSalmo(1, 1, L18);
     const desce = E.inOut(prog(t, T_ROUPA - 0.75, T_ROUPA + 0.05));
-    const z = lerp(1.85, 1.95, prog(t, at(88), at(89))) + 0.05 * EZ.snap(prog(t, T_ROUPA, T_ROUPA + 0.3));
-    return out(olhar(s, 960, lerp(yRolo(-58), yRolo(136), desce), z), { vig: 1.3 });
+    const z = lerp(1.82, 1.88, prog(t, at(88), at(89))) + 0.04 * EZ.snap(prog(t, T_ROUPA, T_ROUPA + 0.3));
+    return out(olhar(s, 960, lerp(yRolo(-75), yRolo(190), desce), z), { vig: 1.3 });
   }
 
   // ---------------------------------------------------------------- 89. "Some of those standing there heard it and thought he was calling Elijah."
   // No escuro, ao pé da cruz: um cochicha no ouvido do outro (a mão do lado da boca); o outro escuta e, em "Elijah",
   // aponta para o céu (o braço sobe por fora, com uma chave no meio); a mulher ao lado olha para cima.
-  const A = { x: 690, y: 1085, s: 1 }, B = { x: 905, y: 1100, s: 1 }, Cm = { x: 1170, y: 1075, s: 0.95 };
+  const A = { x: 760, y: 1100, s: 0.92 }, B = { x: 975, y: 1080, s: 0.9 }, Cm = { x: 1300, y: 1050, s: 0.82 };
   function scElias(t) {
     const g = golgota(t, { d: 1, vento: 0.3, jesus: { cabeca: 0.42 } });
     const sobe = E.inOut(prog(t, T_ELIAS - 0.25, T_ELIAS + 0.3));
     const cochicha = 1 - E.inOut(prog(t, T_ELIAS - 0.1, T_ELIAS + 0.3));
-    let gente = fig({ ...A, c: POVO(0), t, lean: 6 * cochicha, hx: 14 * cochicha, tilt: 6 * cochicha, bob: Math.sin(t * 1.5) * 2,
-      face: { look: [lerp(0.8, 0.4, sobe), lerp(0.05, -0.85, sobe)], blink: piscar(t, 1.1), brow: [[-0.2, 0.3], [-0.2, 0.3]], open: 0.3 * falaEntre(t, seg(89), T_ELIAS - 0.15), mw: 16, wide: 0.2 * sobe },
-      armR: { to: kf2(t, [[at(89), [108, -128]], [at(89) + 0.35, [112, -230]], [at(89) + 0.65, [104, -326]], [T_ELIAS - 0.2, [104, -326]], [T_ELIAS + 0.2, [110, -150]]]), hand: 'mitt' } }).tudo;
+    // a mulher, atrás, à direita, olhando para a cruz
+    let gente = fig({ ...Cm, c: MULHER_J(1), t, bob: Math.sin(t * 1.4 + 1) * 2, flip: true,
+      face: { look: [0.45, -0.9], blink: piscar(t, 3.3), wide: 0.3, brow: [[-0.5, 0.5], [-0.5, 0.5]], curve: -0.3, mw: 18 },
+      armL: { to: [-30, -200], hand: 'mitt' }, armR: { to: [30, -196], hand: 'mitt' } }).tudo;
+    // quem escuta e aponta para o céu (o braço direito, do lado de fora, sobe com uma chave no meio)
     gente += fig({ ...B, c: POVO(2), t, bob: Math.sin(t * 1.5 + 2) * 2, hx: -6 * cochicha,
-      face: { look: [lerp(-0.85, 0.35, sobe), lerp(0.05, -0.95, sobe)], blink: piscar(t, 2.4), wide: 0.25 + 0.35 * sobe, brow: [[-0.3, 0.4 + 0.3 * sobe], [-0.3, 0.4 + 0.3 * sobe]], curve: -0.2, open: 0.35 * sobe, mw: 18 },
-      armR: { to: kf2(t, [[T_ELIAS - 0.3, [108, -128]], [T_ELIAS - 0.05, [210, -250]], [T_ELIAS + 0.25, [150, -540], EZ.over]]), hand: 'point' } }).tudo;
-    gente = fig({ ...Cm, c: MULHER_J(1), t, bob: Math.sin(t * 1.4 + 1) * 2, flip: true,
-      face: { look: [-0.25, -0.95], blink: piscar(t, 3.3), wide: 0.3, brow: [[-0.5, 0.5], [-0.5, 0.5]], curve: -0.3, mw: 18 },
-      armL: { to: [-30, -200], hand: 'mitt' }, armR: { to: [30, -196], hand: 'mitt' } }).tudo + gente;
+      face: { look: [lerp(-0.85, 0.3, sobe), lerp(0.05, -0.95, sobe)], blink: piscar(t, 2.4), wide: 0.25 + 0.35 * sobe, brow: [[-0.3, 0.4 + 0.3 * sobe], [-0.3, 0.4 + 0.3 * sobe]], curve: -0.2, open: 0.35 * sobe, mw: 18 },
+      armL: { to: [-108, -128], hand: 'mitt' },
+      armR: { to: kf2(t, [[T_ELIAS - 0.3, [108, -128]], [T_ELIAS - 0.05, [175, -215]], [T_ELIAS + 0.25, [230, -480], EZ.over]]), hand: 'point' } }).tudo;
+    // quem cochicha, na frente: inclinado para o outro, a mão do lado da boca
+    gente += fig({ ...A, c: POVO(0), t, lean: 6 * cochicha, hx: 14 * cochicha, tilt: 6 * cochicha, bob: Math.sin(t * 1.5) * 2,
+      face: { look: [lerp(0.85, 0.4, sobe), lerp(0.05, -0.85, sobe)], blink: piscar(t, 1.1), brow: [[-0.2, 0.3], [-0.2, 0.3]], open: 0.3 * falaEntre(t, seg(89), T_ELIAS - 0.15), mw: 16, wide: 0.2 * sobe },
+      armL: { to: [-108, -128], hand: 'mitt' },
+      armR: { to: kf2(t, [[at(89), [108, -128]], [at(89) + 0.35, [150, -228]], [at(89) + 0.65, [100, -322]], [T_ELIAS - 0.2, [100, -322]], [T_ELIAS + 0.25, [150, -228]], [T_ELIAS + 0.6, [108, -128]]]), hand: 'mitt' } }).tudo;
     const s = PL_DEFS + g.ceu + g.chao + g.cruzes + escurece(gente, 0.5);
-    const z = lerp(1.42, 1.58, E.inOut(prog(t, at(89), K1)));
-    return out(olhar(s, lerp(900, 930, sobe), lerp(650, 560, sobe), z), { vig: 1.4 });
+    // de perto nos dois; em "Elijah", a câmera abre e sobe junto com o braço, até a cruz no escuro
+    const cs = E.inOut(prog(t, T_ELIAS - 0.1, T_ELIAS + 0.9));
+    const z = lerp(1.45, 1.52, prog(t, at(89), T_ELIAS)) - 0.5 * cs + 0.03 * prog(t, T_ELIAS + 0.9, K1);
+    return out(olhar(s, lerp(900, 960, cs), lerp(830, 500, cs), z), { vig: 1.4 });
   }
 
   // ---------------------------------------------------------------- linha do tempo

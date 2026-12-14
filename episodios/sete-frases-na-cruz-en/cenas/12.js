@@ -72,7 +72,7 @@ const BLOCO_12 = (() => {
       `<ellipse cx="${VEU.cx}" cy="${VEU.y1 + 20}" rx="520" ry="90" fill="url(#jzGlowW)" opacity="${r3(0.8 * op)}"/>`;
   }
   // vistos de costas (silhuetas com contorno de luz). passo: o 2º avança um pouco (0 a 1); vai: ele anda até a abertura
-  const GENTE = [{ x: 500, y: 1100, s: 1.86 }, { x: 800, y: 1076, s: 1.7 }, { x: 1110, y: 1092, s: 1.8 }, { x: 1420, y: 1104, s: 1.9 }];
+  const GENTE = [{ x: 420, y: 1100, s: 1.86 }, { x: 800, y: 1076, s: 1.7 }, { x: 1300, y: 1092, s: 1.8 }, { x: 1580, y: 1104, s: 1.9 }];
   function genteDeCostas(t, luz, passo = 0, vai = 0) {
     let s = '';
     const um = (g, i, y, sc, bob) => {
@@ -80,7 +80,7 @@ const BLOCO_12 = (() => {
       return OP(0.7 + 0.3 * luz, figP(g.x - 4, y - 4, sc, c, t, { sil: cor, bob }) + figP(g.x + 4, y - 4, sc, c, t, { sil: cor, bob })) + figP(g.x, y, sc, c, t, { sil: '#150E10', bob });
     };
     // o que anda está mais longe da câmera: desenha primeiro, atrás dos outros
-    const g1 = GENTE[1], av = clamp(passo), x1 = lerp(g1.x, VEU.cx, E.inOut(vai)), y1 = g1.y - 46 * av - 120 * vai, s1 = g1.s * (1 - 0.05 * av) * (1 - 0.45 * vai);
+    const g1 = GENTE[1], av = clamp(passo), iv = E.inOut(vai), x1 = lerp(g1.x, VEU.cx, iv), y1 = lerp(g1.y - 46 * av, 960, iv), s1 = lerp(g1.s * (1 - 0.05 * av), 0.9, iv);
     const andando = (passo > 0 && passo < 1) || (vai > 0 && vai < 1);
     s += um({ ...g1, x: x1 }, 1, y1, s1, andando ? -Math.abs(Math.sin(t * 7)) * 10 * s1 : 0);
     GENTE.forEach((g, i) => { if (i !== 1) s += um(g, i, g.y, g.s, 0); });
@@ -91,16 +91,19 @@ const BLOCO_12 = (() => {
   function scFechado(t) {
     const passo = E.inOut(prog(t, T_PASSO, T_PARA));
     const p = E.inOut(prog(t, at(121), at(122)));
-    return out(olhar(veu(t, {}).tudo + vaza(0.55) + genteDeCostas(t, 0.15, passo), 960, lerp(540, 505, p), lerp(0.86, 0.95, p)), { vig: 1.45 });
+    return out(olhar(veu(t, {}).tudo + vaza(0.55) + genteDeCostas(t, 0.15, passo), 960, lerp(430, 445, p), lerp(0.9, 0.97, p)), { vig: 1.45 });
   }
-  // ---------------------------------------------------------------- 122. "It was torn the moment Jesus died." O rasgo, de perto, e a luz
+  // ---------------------------------------------------------------- 122. "It was torn the moment Jesus died." O rasgo de perto,
+  // a câmera descendo junto; corte no fim do rasgo para o plano aberto: o véu abre e a luz bate na gente
   function scRasga(t) {
-    const r = E.inOut(prog(t, T_RASGA, T_FUNDO)), ab = E.out(prog(t, T_FUNDO - 0.15, at(123) + 0.3)), luz = E.out(prog(t, T_FUNDO, T_MORREU + 0.4));
-    const yr = VEU.y0 + r * (VEU.y1 - VEU.y0), volta = E.inOut(prog(t, T_FUNDO - 0.05, T_MORREU + 0.45));
-    const cy = lerp(clamp(yr - 40, 120, 700), 505, volta), z = lerp(1.7, 0.95, volta);
-    const [a, b] = tremor(t, T_FUNDO, 8, 0.35);
-    const s = veu(t, { rasgo: r, abre: ab, treme: 0.4 * (1 - volta) }).tudo + caminhoLuz(0.7 * luz) + OP(volta, genteDeCostas(t, luz, 1));
-    return out(olhar(s, 960, cy, z, a, b), { vig: 1.4 - 0.3 * luz });
+    const r = E.inOut(prog(t, T_RASGA, T_FUNDO)), yr = VEU.y0 + r * (VEU.y1 - VEU.y0);
+    const s = veu(t, { rasgo: r, abre: 0.16 * r, treme: 0.4 }).tudo;
+    return out(olhar(s, 960, clamp(yr - 40, 120, 620), lerp(1.7, 1.6, r), ...tremor(t, T_RASGA, 5, 0.25)), { vig: 1.4 });
+  }
+  function scAbre(t) {
+    const ab = E.out(prog(t, T_FUNDO - 0.1, at(123) + 0.3)), luz = E.out(prog(t, T_FUNDO, T_MORREU + 0.4));
+    const s = veu(t, { rasgo: 1, abre: ab, treme: 0.4 * (1 - luz) }).tudo + caminhoLuz(0.7 * luz) + genteDeCostas(t, luz, 1);
+    return out(olhar(s, 960, 505, lerp(1.0, 0.95, E.out(prog(t, T_FUNDO, at(123)))), ...tremor(t, T_FUNDO, 8, 0.35)), { vig: 1.4 - 0.3 * luz });
   }
   // ---------------------------------------------------------------- 123. "The way is open." A luz forte; um deles anda para a abertura
   function scAberto(t) {
@@ -113,9 +116,10 @@ const BLOCO_12 = (() => {
   function scEntra(t) {
     const p = E.inOut(prog(t, at(124), at(125))), vai = prog(t, T_OPEN - 0.1, at(125) - 0.2);
     let s = veu(t, { rasgo: 1, abre: 1, luz: 1 }).tudo + caminhoLuz(0.95) + genteDeCostas(t, 1, 1, vai);
-    const z = lerp(1.1, 3.6, E.in(p));
-    const branco = `<rect width="${W}" height="${H}" fill="#FFF6E2" opacity="${r3(0.85 * E.in(prog(t, at(124) + 1.6, at(125))))}"/>`;
-    return { svg: out(olhar(s, 960, lerp(500, 520, p), z), { vig: 1.0 - 0.4 * p }).svg + branco, html: '' };
+    // a câmera vai atrás de quem entra: fecha nele, de costas na abertura, e a luz toma o quadro
+    const z = lerp(1.1, 2.6, p);
+    const branco = `<rect width="${W}" height="${H}" fill="#FFF6E2" opacity="${r3(0.85 * E.in(prog(t, at(124) + 1.8, at(125))))}"/>`;
+    return { svg: out(olhar(s, 960, lerp(500, 660, p), z), { vig: 1.0 - 0.4 * p }).svg + branco, html: '' };
   }
 
   // ---------------------------------------------------------------- 125. as três cruzes de longe, no entardecer (Marcos 15:42)
@@ -189,8 +193,9 @@ const BLOCO_12 = (() => {
     { a: K0, b: at(114), f: scSete, ref: null, cut: true },
     ...[114, 115, 116, 117, 118, 119].map((i) => ({ a: i === 114 ? at(114) : T_ACENDE[i - 114] - 0.3, b: T_ACENDE[i - 113] - 0.3, f: scSete, ref: null, cut: true })),
     { a: T_ACENDE[6] - 0.3, b: at(121), f: scSete, ref: null, cut: true },
-    { a: at(121), b: T_RASGA - 0.3, f: scFechado, ref: null, cut: true },
-    { a: T_RASGA - 0.3, b: at(123), f: scRasga, ref: [[T_RASGA, 'Mark 15:38']], cut: true },
+    { a: at(121), b: T_RASGA - 0.3, f: scFechado, ref: 'Mark 15:38', cut: true },
+    { a: T_RASGA - 0.3, b: T_FUNDO, f: scRasga, ref: null, cut: true },
+    { a: T_FUNDO, b: at(123), f: scAbre, ref: null, cut: true },
     { a: at(123), b: at(124), f: scAberto, ref: null, cut: true },
     { a: at(124), b: at(125), f: scEntra, ref: null },
     { a: at(125), b: at(126), f: scEntardecer, ref: null, cut: true },
