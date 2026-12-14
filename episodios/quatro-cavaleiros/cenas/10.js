@@ -135,11 +135,11 @@ const BLOCO_10 = (() => {
     return s;
   }
   // poeira subindo do chão (no tremor)
-  function poeira(t, t0, op, seed = 3, y = HZ + 40) {
+  function poeira(t, t0, op, seed = 3, y = HZ + 40, cr = 1) {
     if (op < 0.01) return '';
     const r = rng(seed);
     let s = '';
-    for (let i = 0; i < 12; i++) { const x = -600 + r() * 2900, dt = Math.max(0, t - t0 - r() * 0.4), rad = 40 + dt * 160 + r() * 40; s += puff(x, y + r() * 120 - dt * 60, rad, op * clamp(dt * 3) * (0.55 - 0.2 * clamp(dt / 2)), t, i, '#B49A80'); }
+    for (let i = 0; i < 12; i++) { const x = -600 + r() * 2900, dt = Math.max(0, t - t0 - r() * 0.4), rad = (40 + dt * 160 + r() * 40) * cr; s += puff(x, y + r() * 120 - dt * 60, rad, op * clamp(dt * 3) * (0.55 - 0.2 * clamp(dt / 2)), t, i, '#B49A80'); }
     return s;
   }
 
@@ -239,7 +239,7 @@ const BLOCO_10 = (() => {
   }
   function scFigueira(t) {
     const t0 = C[5], vt = 0.6 + 0.8 * clamp(prog(t, T.vento - 0.2, T.forte + 0.2));
-    let s = ceuTerra(0.92) + estrelas(t, 60, 8, 0.4);
+    let s = ceuTerra(0.92) + estrelas(t, 60, 8, 0.4) + `<rect x="-1000" y="${HZ - 2}" width="4000" height="600" fill="#2E3248"/>` + montes({ cor: '#34303E' });
     s += `<path d="M -1000 860 C -300 800 500 760 960 770 C 1400 780 2200 820 3000 860 L 3000 1700 L -1000 1700 Z" fill="#4E5A3E" ${stk(6)}/>`;
     s += figueira(t, 960, 790, 1.15, vt) + figosCaindo(t, 960, 790, 1.15, 800);
     s += vento(t, { n: 9, op: 0.18 + 0.25 * clamp(prog(t, T.vento - 0.2, T.forte)), y0: 0, y1: 900, ang: 8, sp: 1700, cor: '#E6EEF8', seed: 23 });
@@ -278,7 +278,7 @@ const BLOCO_10 = (() => {
     let s = `<rect x="-1000" y="-900" width="4000" height="2600" fill="url(#qc10Vazio)"/>`;
     s += `<ellipse cx="960" cy="${HZ}" rx="2400" ry="220" fill="#5A2A3A" opacity="0.35" filter="url(#qcBlur)"/>`;
     s += montes({ cor: '#4A3E52', rim: 0.6, rimCor: '#E8A0A0', dx: -320 * km, sk: Math.sin(km * PI) * 0.6 });
-    s += poeira(t, T.montanhas, 0.9, 5, HZ - 30);
+    s += poeira(t, T.montanhas, 0.45, 5, HZ - 30, 0.4);
     s += cidade(640, HZ + 18, 0.9, t, 0.6 * (1 - km * 0.5)) + planicie(t, { racha: 1, chao: '#3E3846', ilhaDx: 520 * ki, ilhaDy: -10 * Math.sin(ki * PI), ilhaCor: '#4A4A42', mar: '#26304A' });
     const [ax, ay] = tremor(t, T.montanhas, 24, 1.0), [bx, by] = tremor(t, T.saem, 18, 0.8), lx = Math.sin(t * 57) * 3, ly = Math.cos(t * 49) * 3;
     const [cx, cy, z] = cmv(t, T.ilhas - 0.25, T.ilhas + 0.35, [700, 470, 1.22], [2150, 640, 1.38], EZ.snap);
@@ -288,7 +288,7 @@ const BLOCO_10 = (() => {
   // ---------------------------------------------------------------- 6. e aí aparece gente
   // No escuro, a encosta de pedra com as bocas das cavernas; em "gente" aparecem as silhuetas correndo para elas.
   const BOCAS = [[430, 560, 120, 140], [1010, 500, 140, 160], [1560, 590, 110, 130]];
-  const CORRE = Array.from({ length: 8 }, (_, i) => { const r = rng(700 + i * 11), b = BOCAS[i % 3]; return { de: i % 2 ? 2400 + r() * 300 : -500 - r() * 300, para: b[0] + (r() - 0.5) * 60, by: b[1] + b[3] * 0.6, t0: -0.5 + i * 0.2 + r() * 0.15, s: 0.3 + r() * 0.06, c: POVO(i * 3 + 1) }; });
+  const CORRE = Array.from({ length: 8 }, (_, i) => { const r = rng(700 + i * 11), b = BOCAS[i % 3]; return { de: i % 2 ? 2400 + r() * 300 : -500 - r() * 300, para: b[0] + (r() - 0.5) * 60, by: b[1] + b[3] * 0.6, t0: -0.5 + i * 0.2 + r() * 0.15, s: 0.4 + r() * 0.06, c: POVO(i * 3 + 1) }; });
   function encosta(t) {
     let s = `<path d="M -1000 ${HZ + 140} C -400 300 200 140 900 120 C 1500 110 2200 240 3000 420 L 3000 1700 L -1000 1700 Z" fill="#3A3240" ${stk(7)}/>`;
     s += `<path d="M -400 500 q 80 -40 160 -20 M 700 260 q 70 -30 150 -10 M 1700 330 q 90 -10 170 30 M 200 720 q 60 -30 140 0" fill="none" stroke="#5A4E62" stroke-width="6" stroke-linecap="round"/>`;
@@ -367,24 +367,29 @@ const BLOCO_10 = (() => {
 
   // ---------------------------------------------------------------- 8. dentro da caverna
   // A boca da caverna recortada na rocha (fill evenodd); lá fora, o vazio escuro e uma luz (o.luz) em (o.lx, o.ly).
+  // a boca em arco: o chão reto em fy = my + 0.72 ry, a abóbada irregular por cima
   function boca(mx, my, rx, ry, seed = 3) {
-    const r = rng(seed), P = [];
-    for (let i = 0; i < 14; i++) { const a = (i / 14) * 2 * PI - PI / 2; let x = mx + Math.cos(a) * rx * (0.88 + 0.2 * r()), y = my + Math.sin(a) * ry * (0.85 + 0.22 * r()); if (Math.sin(a) > 0.3) y = Math.min(y, my + ry * 0.72); P.push([x, y]); }
-    return suave(P, true);
+    const r = rng(seed), fy = my + ry * 0.72, P = [[mx - rx, fy]];
+    for (let i = 1; i < 12; i++) { const a = PI + (i / 12) * PI; P.push([mx + Math.cos(a) * rx * (0.9 + 0.16 * r()), fy + Math.sin(a) * ry * 1.6 * (0.86 + 0.16 * r())]); }
+    P.push([mx + rx, fy]);
+    return suave(P, false) + ' Z';
   }
   function caverna(t, o) {
     const { mx, my, rx, ry } = o, lz = o.luz || 0, bd = boca(mx, my, rx, ry, o.seed || 3), id = 'qc10R' + (UID++);
     let s = `<rect x="-1000" y="-900" width="4000" height="2600" fill="url(#qc10Vazio)"/>`;
-    s += `<path d="M -1000 ${my + ry * 0.45} L ${mx - 500} ${my + ry * 0.1} L ${mx - 150} ${my + ry * 0.3} L ${mx + 250} ${my - ry * 0.05} L ${mx + 700} ${my + ry * 0.3} L 3000 ${my + ry * 0.2} L 3000 1700 L -1000 1700 Z" fill="#1E1A26" ${stk(5)}/>`;
+    s += `<path d="M -1000 ${my + ry * 0.45} L ${mx - 500} ${my + ry * 0.1} L ${mx - 150} ${my + ry * 0.3} L ${mx + 250} ${my - ry * 0.05} L ${mx + 700} ${my + ry * 0.3} L 3000 ${my + ry * 0.2} L 3000 1700 L -1000 1700 Z" fill="#0E0A12" ${stk(5)}/>`;
     if (o.fora) s += o.fora;
     if (lz > 0.01) s += `<g style="mix-blend-mode:screen"><circle cx="${o.lx ?? mx}" cy="${o.ly ?? my - ry * 0.5}" r="${f1(ry * 2.2)}" fill="url(#qcTrono)" opacity="${r3(lz)}"/></g>`;
     s += `<radialGradient id="${id}" gradientUnits="userSpaceOnUse" cx="${mx}" cy="${my}" r="${f1(rx * 2.6)}"><stop offset="0.3" stop-color="${mix('#3A3040', '#6A5A50', lz * 0.6)}"/><stop offset="1" stop-color="#0E0A10"/></radialGradient>`;
     s += `<path d="M -1000 -900 H 3000 V 1700 H -1000 Z ${bd}" fill-rule="evenodd" fill="url(#${id})" ${stk(9)}/>`;
     s += `<path d="${bd}" fill="none" stroke="#FFE0A0" stroke-width="8" opacity="${r3(0.15 + 0.6 * lz)}"/>`;
+    const fy = my + ry * 0.72;
+    s += `<path d="M ${mx - rx} ${fy} L ${mx + rx} ${fy} L ${mx + rx * 2.6} 1600 L ${mx - rx * 2.6} 1600 Z" fill="#2E2634" ${stk(5)}/>`;
+    s += `<path d="M ${mx - rx * 0.4} ${fy + 60} l -60 30 M ${mx + rx * 0.5} ${fy + 140} l 90 20 M ${mx - rx * 1.1} ${fy + 300} l -80 10" stroke="#463C4E" stroke-width="6" stroke-linecap="round"/>`;
     const r = rng(o.seed || 3);
     for (let i = 0; i < 14; i++) { const a = r() * 2 * PI, d = 1.25 + r() * 0.9, x = mx + Math.cos(a) * rx * d, y = my + Math.sin(a) * ry * d; s += `<path d="M ${f1(x)} ${f1(y)} q ${f1(30 + r() * 40)} ${f1(-10 + r() * 30)} ${f1(70 + r() * 60)} ${f1(10 + r() * 20)}" fill="none" stroke="#4A3E4E" stroke-width="6" stroke-linecap="round" opacity="0.7"/>`; }
     // chão iluminado na frente da boca
-    if (lz > 0.01) s += `<g style="mix-blend-mode:screen"><path d="M ${mx - rx * 0.6} ${my + ry * 0.7} L ${mx + rx * 0.6} ${my + ry * 0.7} L ${mx + rx * 1.6} 1500 L ${mx - rx * 1.6} 1500 Z" fill="url(#qc10Feixe)" opacity="${r3(0.55 * lz)}"/></g>`;
+    if (lz > 0.01) s += `<g style="mix-blend-mode:screen"><path d="M ${mx - rx * 0.8} ${fy} L ${mx + rx * 0.8} ${fy} L ${mx + rx * 2.0} 1500 L ${mx - rx * 2.0} 1500 Z" fill="url(#qc10Feixe)" opacity="${r3(0.5 * lz)}"/></g>`;
     return s;
   }
   const medo = (t, i, o = {}) => ({ look: o.look || [0, -0.6], wide: o.wide ?? 0.5, brow: [[-0.6, 0.5], [-0.6, 0.5]], blink: piscar(t, i + 1), curve: -0.3, open: o.open || 0, mouth: o.mouth, sweat: o.sweat });
@@ -433,21 +438,20 @@ const BLOCO_10 = (() => {
   // na luz; eles se encolhem.
   function scFace(t) {
     const t0 = C[14], kt = E.inOut(prog(t, T.face - 0.2, T.trono8 + 0.4)), ki = pulso(t, T.ira, 0.9), kc = E.out(prog(t, T.cordeiro8 - 0.2, T.cordeiro8 + 0.4));
-    const fora = tronoLuz(960, 150, 0.26, t, { luz: kt, arco: kt, mar: 0 }) + OP(kc, cordeiro(960, 315, 0.16, t, { luz: 0.9 }));
+    const fora = tronoLuz(960, 150, 0.26, t, { luz: kt, arco: kt, mar: 0 }) + OP(kc, cordeiro(960, 450, 0.2, t, { luz: 0.9 }));
     let s = caverna(t, { mx: 960, my: 330, rx: 470, ry: 300, luz: 0.2 + 0.6 * kt + 0.3 * ki, lx: 960, ly: 150, fora, seed: 8 });
     let g = '';
     [[REI, 560, 0], [GENERAL, 1000, 1], [RICO, 1400, 2]].forEach(([c, x, i]) => {
       const enc = 0.1 + 0.12 * kt + 0.06 * ki;
-      g += costas({ x, y: 1180, s: 0.95, c, t, squash: enc, lean: (x - 960) * 0.008, noShadow: true, armL: { to: [-150, -250] }, armR: { to: [150, -250] } }).tudo;
-      if (c.crown) g += coroinha(x, 1180 - 0.95 * (1 - enc) * 398 - 82, 1.9);
-      if (c.helmet) g += G(x, 1180 - 0.95 * (1 - enc) * 398, 0.95, `<path d="M -110 -46 C -112 -132 -62 -166 0 -166 C 62 -166 112 -132 110 -46 Z" fill="url(#jzBronze)" ${stk(6.5)}/>`);
+      g += costas({ x, y: 1110, s: 0.95, c, t, squash: enc, lean: (x - 960) * 0.008, noShadow: true, armL: { to: [-150, -250] }, armR: { to: [150, -250] } }).tudo;
+      if (c.crown) g += coroinha(x, 1110 - 0.95 * (1 - enc) * 398 - 82, 1.9);
+      if (c.helmet) g += G(x, 1110 - 0.95 * (1 - enc) * 398, 0.95, `<path d="M -110 -46 C -112 -132 -62 -166 0 -166 C 62 -166 112 -132 110 -46 Z" fill="url(#jzBronze)" ${stk(6.5)}/>`);
     });
     s += sil(g, { op: 0.75, rim: 'pnRimQ', dx: 0, dy: -6 });
     s += `<g style="mix-blend-mode:screen">${brilho(960, 900, 900, 0.25 * kt + 0.3 * ki, 'jzGlowW')}</g>`;
-    s += clarao(0.35 * ki, '#FFF4D8');
     const [sx, sy] = tremor(t, T.ira, 14, 0.7);
     const z = lerp(1.0, 1.12, E.inOut(prog(t, t0, C[15]))) + empurra(t, T.trono8, 0.03);
-    return Q(olhar(s, 960, lerp(560, 470, E.inOut(prog(t, t0, C[15]))), z, sx, sy), { vig: 1.2 });
+    return Q(olhar(s, 960, lerp(560, 470, E.inOut(prog(t, t0, C[15]))), z, sx, sy) + clarao(0.35 * ki, '#FFF4D8'), { vig: 1.2 });
   }
 
   // ---------------------------------------------------------------- 9. um Cordeiro, e os poderosos escondidos dele

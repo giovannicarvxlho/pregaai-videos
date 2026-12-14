@@ -123,13 +123,13 @@ const BLOCO_12 = (() => {
       const r = rng(30 + g);
       let gs = '';
       for (let j = 0; j < 6; j++) {
-        const f = j < 3 ? 0 : 1, x = gx + (j % 3 - 1) * 110 + (f ? 55 : 0) + (r() - 0.5) * 20, y = f ? 860 : 790, sc = f ? 0.62 : 0.52;
+        const f = j < 3 ? 0 : 1, x = gx + (j % 3 - 1) * 110 + (f ? 55 : 0) + (r() - 0.5) * 20, y = f ? 760 : 700, sc = f ? 0.62 : 0.52;
         const c = { ...POVO(g * 7 + j), skin: PELE[(g * 2 + j) % 6], robe: PAL[j % 2][0], sash: PAL[j % 2][1] };
         gs += figP(x, y, sc, c, t, { olhar: (960 - x) / 800, bracos: 0.3 + 0.25 * Math.sin(t * 3 + j), flip: x > 960 });
       }
       s += OP(k, `<g transform="translate(0 ${f1((1 - k) * 40)})">${gs}</g>`);
     });
-    const [cx, cy, z] = cmv(t, t0, T.nacao + 0.4, [960, 560, 1.45], [960, 560, 1.0]);
+    const [cx, cy, z] = cmv(t, t0, T.nacao + 0.4, [960, 500, 1.45], [960, 470, 1.0]);
     return QC(olhar(s, cx, cy, z), { vig: 1.2 });
   }
   // ---------------------------------------------------------------- 3. "Os cavaleiros recebem tudo o que têm. O Cordeiro é quem abre."
@@ -210,13 +210,13 @@ const BLOCO_12 = (() => {
     let s = salaHoje(t, { noite: 1 });
     const B = sentado({ x: 960, y: 700, s: 1.0, c: HOJE, t, k: 1, bob: resp(t) * 2, tilt: 6,
       face: { look: [0, 0.7], blink: piscar(t, 4), curve: 0.15 },
-      armL: { to: [-70, -236], hand: 'mitt', front: true }, armR: { to: [70, -236], hand: 'mitt', front: true } });
+      armL: { to: [-56, -176], hand: 'mitt', front: true }, armR: { to: [56, -176], hand: 'mitt', front: true } });
     s += B.tudo;
-    const px = 960, py = 840 - 236 - 70, ps = 0.62;
+    const px = 960, py = 840 - 176 - 50, ps = 0.55;
     s += celular(px, py, ps, telaChat(t), -4);
     s += [-1, 1].map((sd) => `<ellipse cx="${f1(px + sd * 50)}" cy="${f1(py + 40)}" rx="24" ry="36" fill="${HOJE.skin}" ${stk(5)}/>`).join('');
     s += `<g style="mix-blend-mode:screen">${brilho(px, py, 240, 0.35, 'pnLuzQ')}</g>`;
-    const [cx, cy, z] = t < T.manda - 0.3 ? cmv(t, t0, T.manda - 0.3, [980, 520, 1.15], [970, 520, 1.25]) : cmv(t, T.manda - 0.3, T.manda + 0.3, [970, 520, 1.25], [px, py + 10, 2.4], EZ.snap);
+    const [cx, cy, z] = t < T.manda - 0.3 ? cmv(t, t0, T.manda - 0.3, [980, 540, 1.1], [970, 540, 1.2]) : cmv(t, T.manda - 0.3, T.manda + 0.3, [970, 540, 1.2], [px, py - 60, 1.75], EZ.snap);
     return QC(olhar(s, cx, cy, z + 0.04 * prog(t, T.manda, Q[10])), { vig: 1.4 });
   }
   // ---------------------------------------------------------------- 6b. "E se você quer ler a Bíblia todo dia, o PregaAI monta um plano de leitura sob medida pra você."
