@@ -17,7 +17,7 @@ const { abrir, url } = require('./navegador.cjs');
 
 const RAIZ = path.join(__dirname, '..');
 const EPS = path.join(RAIZ, 'episodios');
-const TELA = [['Prega aí', 'PregaAI']];
+const TELA = [['Prega aí', 'PregaAI'], ['Prega A.I.', 'PregaAI']];
 const MIN_TEXTO = 0.9;      // fração mínima das palavras do narracao.txt achadas em ordem no data.js
 const MIN_LINHA = 0.6;      // e de cada frase com 4 palavras ou mais
 const VOZ_DB = -35;         // pico acima disto nos primeiros 60 ms do trecho = começou na fala

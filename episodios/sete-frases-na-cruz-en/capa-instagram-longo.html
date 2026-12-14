@@ -2,32 +2,46 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Capa do longo no Instagram (EN): Maria perto da cruz, sem texto</title>
+<title>Capa do longo no Instagram (EN): Maria olhando para a cruz, sem texto</title>
 <style>
-@font-face { font-family: 'Gasoek One'; src: url(../../node_modules/@expo-google-fonts/gasoek-one/400Regular/GasoekOne_400Regular.ttf); }
 html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #111; }
-#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; -webkit-font-smoothing: antialiased; }
 svg { position: absolute; inset: 0; }
-/* Capa do longo em inglês no Instagram (padrão de 2026-12-04: retrato grande, luz atrás, nenhum texto): a arte da miniatura A, Maria chorando perto da cruz, recortada em 9:16. Antes: capa do TikTok (a mesma arte da capa do curto 1 em português): a arte da miniatura N3 (a cruz do meio, grande, na luz das trevas), sem o texto dela,
-   recortada em 9:16 em volta da cruz. O nome fica no terço de cima (y 250), dentro do miolo 3:4 (y 240 a 1680); o canto de baixo à esquerda fica livre. */
-.hook { position: absolute; left: 0; right: 0; top: 250px; display: flex; flex-direction: column; align-items: center; }
-.l { font: 400 190px/0.95 'Gasoek One'; letter-spacing: -3px; color: #FFE45C; white-space: nowrap;
-  text-shadow: -7px -7px 0 #181614, 7px -7px 0 #181614, -7px 7px 0 #181614, 7px 7px 0 #181614, 0 -8px 0 #181614, 0 8px 0 #181614, -8px 0 0 #181614, 8px 0 0 #181614, 0 17px 0 #181614; }
-.w { font: 400 120px/1 'Gasoek One'; color: #FFFFFF; white-space: nowrap; margin: 0 0 6px;
-  text-shadow: -6px -6px 0 #181614, 6px -6px 0 #181614, -6px 6px 0 #181614, 6px 6px 0 #181614, 0 -7px 0 #181614, 0 7px 0 #181614, -7px 0 0 #181614, 7px 0 0 #181614, 0 14px 0 #181614; }
-.chip { padding: 6px 34px 22px; background: #2383E2; border: 8px solid #181614; border-radius: 32px; box-shadow: 0 14px 0 0 #181614; font: 400 104px/1 'Gasoek One'; color: #FFFFFF; white-space: nowrap; transform: rotate(-3deg); margin: 26px 0 0; }
+/* Padrão da capa do longo no Instagram (2026-12-04, referências me-afastei-de-deus, jezabel-historia e
+   pilatos-lavou-as-maos-en): o retrato do boneco do vídeo bem grande, luz quente atrás, vinheta, um elemento do lugar ao
+   fundo e nenhum texto; o rosto no miolo 3:4 (y 240 a 1680). Aqui, no estilo novo (2026-12-14): Maria, a mãe de Jesus,
+   perto da cruz (João 19:25), olhando para cima com uma lágrima; no alto, a cruz do meio em silhueta contra o sol que
+   escurece (Lucas 23:44-45). Jesus só em silhueta, como no vídeo. */
 </style>
 </head>
 <body>
-<div id="root"><svg id="art" viewBox="110 0 607.5 1080" width="1080" height="1920" preserveAspectRatio="xMidYMid slice"></svg>
-</div>
+<svg id="art" viewBox="0 0 1080 1920" width="1080" height="1920"></svg>
 <script src="data.js"></script>
 <script src="../../lib.js"></script>
+<script src="../../boneco-lib.js"></script>
 <script src="../../capa-lib.js"></script>
 <script src="scenes.js"></script>
-<script src="capas.js"></script>
 <script>
-window.ready = document.fonts.load("100px 'Gasoek One'").then(() => { document.getElementById('art').innerHTML = DEFS + artN1({ texto: false }); return document.fonts.ready; });
+function capaInstagramLongo() {
+  const t = 2.4;
+  let s = `<defs><linearGradient id="igF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#151A30"/><stop offset="0.4" stop-color="#3A2C40"/><stop offset="0.62" stop-color="#5A3A3A"/><stop offset="1" stop-color="#1A1014"/></linearGradient></defs><rect x="-100" y="-100" width="1280" height="2120" fill="url(#igF)"/>`;
+  // o sol que escurece, atrás da cruz, e a luz quente
+  s += capaLuz(540, 470, 760, '#FFB25A', 0.75);
+  s += `<circle cx="540" cy="430" r="190" fill="#3C3346"/><circle cx="540" cy="430" r="190" fill="none" stroke="#FFD99A" stroke-width="10" opacity="0.8"/>`;
+  // a cruz do meio em silhueta, com o contorno de luz
+  s += crucificado(t, { x: 540, y: 820, s: 1.0, cabeca: 0.75, col: '#120D0F', aro: '#FFE2B0', respira: 0 });
+  // o alto do monte
+  s += `<path d="M -100 1180 C 200 1110 420 1100 540 1100 C 680 1100 900 1110 1180 1180 L 1180 2100 L -100 2100 Z" fill="#2A1E22"/>`;
+  // Maria, grande, de baixo, olhando para a cruz
+  s += capaLuz(560, 1380, 620, '#FF9A4A', 0.55);
+  const M = fig({ x: 560, y: 2330, s: 2.55, c: MARIA, t, noShadow: true, tilt: -6, hx: -6,
+    face: { look: [-0.1, -1], blink: 0, lid: 0.25, curve: -0.9, mw: 20, brow: [[-0.9, 0.7], [-0.9, 0.7]] },
+    armL: { to: [-22, -296], hand: 'mitt', front: true }, armR: { to: [22, -292], hand: 'mitt', front: true } });
+  s += M.tudo;
+  s += capaGota(428, 1352, 0.85);
+  // vinheta do quadro inteiro (a capaVinheta é do quadro 16:9 e cortava em y 1480)
+  return s + `<defs><radialGradient id="igV" cx="50%" cy="45%" r="75%"><stop offset="0.5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.6"/></radialGradient></defs><rect x="0" y="0" width="1080" height="1920" fill="url(#igV)"/>`;
+}
+window.ready = Promise.resolve().then(() => { document.getElementById('art').innerHTML = DEFS + BONECO_DEFS + PL_DEFS + capaInstagramLongo(); });
 </script>
 </body>
 </html>
