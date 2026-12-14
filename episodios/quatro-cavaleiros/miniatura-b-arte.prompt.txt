@@ -1,0 +1,24 @@
+# Arte da miniatura B do longo no YouTube (curiosidade; padrão de 2026-12-03). Anexe episodios/jezabel-historia/miniatura-arte.jpg como Imagem 1.
+#   Momento: o Cordeiro rompe o primeiro selo do livro (Apocalipse 5:6-7; 6:1)  Herói: o Cordeiro  Emoção: calma firme diante do perigo  Luz: escuro com luz dourada que sai do selo
+#   Diferente da miniatura A em: herói é o Cordeiro (A é João), luz dourada no escuro (A é tempestade), lado invertido
+#   Conferido na NVI: o livro em forma de rolo, escrito dos dois lados e selado com sete selos (5:1); o Cordeiro de pé, que parecia ter sido morto (5:6); ele pega o livro (5:7) e rompe o primeiro selo (6:1). Não desenhar os sete chifres e os sete olhos de 5:6: ficam fora da imagem e da capa, para não assustar nem confundir.
+-----------------------------------------------------------------------------------------------------------------------
+
+WHAT TO CREATE: A YouTube thumbnail, 16:9 landscape, for a Bible-story video, with NO text. Story (Revelation 5:1-7; 6:1): in heaven there is a scroll sealed with seven seals, and no one is found worthy to open it. Then a Lamb stands up, takes the scroll and breaks the first seal, and a horseman comes out.
+
+ROLE OF THE REFERENCE:
+- Image 1 controls ONLY the visual style: this stylized 3D animated feature-film look, the expressive faces, the rich materials, the saturated colors and the high contrast. Do NOT copy its characters, setting or composition.
+
+COMPOSITION: one continuous full-bleed scene, no split panels. Keep everything important inside the central area, with some empty margin on the left and right edges and at the very top and bottom (the image will be cropped).
+- Left-center, very large (head fills about 40% of the image height): a young white LAMB, soft wool lit gold from the front, standing calm and firm, head up, big dark gentle eyes looking straight at the viewer. Expression: calm and unafraid. No horns, no wounds, no blood.
+- Right-center, in the foreground, big and in sharp focus: an ancient parchment scroll held closed by a row of round red wax seals; the first seal is cracking in half, and a bright golden light bursts out of the crack with small fragments of wax flying.
+- Background, smaller and out of focus: behind the scroll, the dark silhouette of a rider on a rearing white horse, half hidden in dark smoke.
+Only these 3 elements: the Lamb, the scroll with the cracking seal, the rider in the smoke.
+
+EXACT TEXT: none. No letters, no captions, no numbers, no logos, no watermark, no arrows, no circles, no borders, no frames, no writing on the scroll.
+
+VISUAL STYLE: still from a high-end stylized 3D animated feature film, same style as Image 1. Dark background but a BRIGHT image: near-black deep blue background, strong golden light coming out of the broken seal and lighting the Lamb's face and wool, a thin cool rim light on the rider's silhouette. High contrast. Palette: about 50-60% deep dark blue, 30-35% warm gold, 10-15% wax red.
+
+RESTRICTIONS: no seven horns and no seven eyes on the Lamb; no blood, no wounds, no gore; no human faces; no Jesus as a man; no angels; no halos; no modern objects; nothing essential in the bottom-right corner (the video length).
+
+QUALITY: sharp focus on the Lamb's eyes and on the cracking seal; few large shapes with strong silhouettes, readable when reduced to 10% of its size.
