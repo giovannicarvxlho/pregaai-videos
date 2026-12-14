@@ -376,7 +376,8 @@ const BLOCO_10 = (() => {
   }
   function caverna(t, o) {
     const { mx, my, rx, ry } = o, lz = o.luz || 0, bd = boca(mx, my, rx, ry, o.seed || 3), id = 'qc10R' + (UID++);
-    let s = `<rect x="-1000" y="-900" width="4000" height="2600" fill="url(#qc10Vazio)"/>`;
+    let s = `<rect x="-1000" y="-900" width="4000" height="2600" fill="#090A18"/>` + estrelas(t, 50, 41, 0.9, my + ry);
+    s += `<ellipse cx="${mx}" cy="${my + ry * 0.4}" rx="${rx * 2}" ry="${ry * 0.5}" fill="#5A2030" opacity="0.45" filter="url(#qcBlur)"/>`;
     s += `<path d="M -1000 ${my + ry * 0.45} L ${mx - 500} ${my + ry * 0.1} L ${mx - 150} ${my + ry * 0.3} L ${mx + 250} ${my - ry * 0.05} L ${mx + 700} ${my + ry * 0.3} L 3000 ${my + ry * 0.2} L 3000 1700 L -1000 1700 Z" fill="#0E0A12" ${stk(5)}/>`;
     if (o.fora) s += o.fora;
     if (lz > 0.01) s += `<g style="mix-blend-mode:screen"><circle cx="${o.lx ?? mx}" cy="${o.ly ?? my - ry * 0.5}" r="${f1(ry * 2.2)}" fill="url(#qcTrono)" opacity="${r3(lz)}"/></g>`;
@@ -397,7 +398,7 @@ const BLOCO_10 = (() => {
   const ENTRAM = [[REI, 560, 0.0], [RICO, 1360, 0.25], [GENERAL, 760, 0.5], [ESCRAVO, 1180, 0.7], [PODEROSO, 420, 0.9]];
   function scEntram(t) {
     const t0 = C[12];
-    let s = caverna(t, { mx: 960, my: 430, rx: 420, ry: 300, luz: 0.25, lx: 960, ly: 260 });
+    let s = caverna(t, { mx: 960, my: 430, rx: 420, ry: 300, luz: 0.08, lx: 960, ly: 260 });
     let g = '';
     ENTRAM.forEach(([c, xf, d], i) => {
       const ts = T.todos - 0.2 + d, p = E.in(prog(t, ts, ts + 1.0));
@@ -416,7 +417,7 @@ const BLOCO_10 = (() => {
   const GRITAM = [[REI, 620, 0.88, 0], [RICO, 980, 0.82, 0.12], [GENERAL, 1330, 0.88, 0.22]];
   function scGritam(t) {
     const t0 = C[13];
-    let s = caverna(t, { mx: 960, my: 400, rx: 300, ry: 190, luz: 0.3, seed: 5 });
+    let s = caverna(t, { mx: 960, my: 400, rx: 300, ry: 190, luz: 0.1, seed: 5 });
     s += `<path d="M -1000 -900 L 3000 -900 L 3000 220 C 2400 300 1800 150 1300 210 C 900 260 500 130 0 220 C -400 290 -800 200 -1000 240 Z" fill="#251E2A" ${stk(9)}/>`;
     s += `<path d="M -200 200 q 80 30 160 10 M 600 190 q 90 40 180 0 M 1500 180 q 70 30 150 10" fill="none" stroke="#4A3E4E" stroke-width="6" stroke-linecap="round"/>`;
     let g = '';
@@ -635,7 +636,7 @@ const BLOCO_10 = (() => {
   // 12c. "e as branquearam no sangue do Cordeiro": por trás, as vestes brilham brancas e a câmera sobe até o Cordeiro
   function scBranquearam(t) {
     const t0 = C[25], kb = E.out(prog(t, T.branquearam - 0.1, T.branquearam + 0.6)), kc = pulso(t, T.cordeiro12, 1.0);
-    const [cx, cy, z] = cmv(t, t0 + 0.3, T.cordeiro12 + 0.2, [960, 900, 1.4], [960, 420, 1.55]);
+    const [cx, cy, z] = cmv(t, t0 + 0.3, T.cordeiro12 + 0.2, [960, 900, 1.4], [960, 370, 1.5]);
     return Q(olhar(mundoTrono(t, cx, z, { cord: kc, brilho: 1 + kb, bracos: 0.4 }), cx, cy, z), { vig: 0.9 });
   }
 
@@ -648,7 +649,7 @@ const BLOCO_10 = (() => {
     [[REI, 720, 0], [PRINCIPE, 1210, 1]].forEach(([c, x, i]) => {
       const ts = T.escondem13 - 0.3 + i * 0.15;
       const mL = kf2(t, [[t0, [-120, -200]], [ts, [-190, -260]], [ts + 0.5, [-34, -392]]]), mR = kf2(t, [[t0, [120, -200]], [ts, [190, -260]], [ts + 0.5, [34, -392]]]);
-      g += fig({ x, y: 1010, s: 0.82, c, t, squash: 0.12 + 0.05 * E.inOut(prog(t, ts, ts + 0.5)), lean: (x < 960 ? 3 : -3), noShadow: true,
+      g += fig({ x, y: 860, s: 0.82, c, t, squash: 0.12 + 0.05 * E.inOut(prog(t, ts, ts + 0.5)), lean: (x < 960 ? 3 : -3), noShadow: true,
         face: medo(t, i, { look: [0, 0.3], wide: 0.3 }), armL: { to: mL, hand: 'mitt', front: true }, armR: { to: mR, hand: 'mitt', front: true } }).tudo;
     });
     s += sil(g, { op: 0.6, rim: 'pnRimQ', dx: 0, dy: -5 });

@@ -55,7 +55,7 @@ const BLOCO_6 = (() => {
       const fx = x + dx * k + Math.sin(t * 0.8 + i * 2) * 14, fy = y + dy * k + Math.cos(t * 0.7 + i) * 12, z = sc * k;
       f += `<path d="M ${f1(fx - 70 * z)} ${f1(fy + 90 * z)} C ${f1(fx - 70 * z)} ${f1(fy + 20 * z)} ${f1(fx - 40 * z)} ${f1(fy)} ${f1(fx - 26 * z)} ${f1(fy - 6 * z)} C ${f1(fx - 44 * z)} ${f1(fy - 40 * z)} ${f1(fx - 30 * z)} ${f1(fy - 76 * z)} ${f1(fx)} ${f1(fy - 78 * z)} C ${f1(fx + 30 * z)} ${f1(fy - 76 * z)} ${f1(fx + 44 * z)} ${f1(fy - 40 * z)} ${f1(fx + 26 * z)} ${f1(fy - 6 * z)} C ${f1(fx + 40 * z)} ${f1(fy)} ${f1(fx + 70 * z)} ${f1(fy + 20 * z)} ${f1(fx + 70 * z)} ${f1(fy + 90 * z)} Z" fill="#2E2A36"/>`;
     });
-    s += OP(0.55 * k, `<g filter="url(#njBlur)">${f}</g>`);
+    s += OP(0.4 * k, `<g filter="url(#njBlur)">${f}</g>`);
     return s;
   }
   // a terra vista de cima: disco com mar e terras, centro (x, y), raio R; q (0 a 1): o quarto de cima à direita escurecendo
@@ -64,19 +64,21 @@ const BLOCO_6 = (() => {
     let g = `<clipPath id="${cl}"><circle cx="${x}" cy="${y}" r="${R}"/></clipPath>`;
     g += brilho(x, y, R * 1.35, 0.35, 'jzGlowW');
     let in_ = `<circle cx="${x}" cy="${y}" r="${R}" fill="#2E5A86"/>`;
-    const terras = [[-0.55, -0.35, 0.42, 0.3, '#7A9A5A'], [0.15, -0.55, 0.36, 0.22, '#B8A06A'], [0.5, 0.1, 0.4, 0.34, '#6E8E50'], [-0.25, 0.45, 0.46, 0.26, '#A8946A'], [-0.95, 0.2, 0.3, 0.4, '#7A9A5A'], [0.95, -0.45, 0.3, 0.3, '#A8946A']];
-    for (const [a, b, rx, ry, c] of terras) {
-      const cx = x + a * R + ox * R / 1000, cy = y + b * R;
-      in_ += `<path d="M ${f1(cx - rx * R)} ${f1(cy)} C ${f1(cx - rx * R)} ${f1(cy - ry * R)} ${f1(cx - rx * R * 0.2)} ${f1(cy - ry * R * 1.2)} ${f1(cx + rx * R * 0.3)} ${f1(cy - ry * R * 0.8)} C ${f1(cx + rx * R)} ${f1(cy - ry * R * 0.6)} ${f1(cx + rx * R * 1.1)} ${f1(cy + ry * R * 0.4)} ${f1(cx + rx * R * 0.4)} ${f1(cy + ry * R * 0.9)} C ${f1(cx - rx * R * 0.3)} ${f1(cy + ry * R * 1.2)} ${f1(cx - rx * R * 1.1)} ${f1(cy + ry * R * 0.6)} ${f1(cx - rx * R)} ${f1(cy)} Z" fill="${c}" ${stk(4)}/>`;
+    const terras = [[-0.55, -0.35, 0.4, 0.28, '#7A9A5A', 1], [0.2, -0.6, 0.34, 0.2, '#B8A06A', 2], [0.5, 0.05, 0.38, 0.34, '#6E8E50', 3], [-0.2, 0.5, 0.44, 0.24, '#A8946A', 4], [-0.95, 0.25, 0.28, 0.38, '#7A9A5A', 5], [0.95, -0.5, 0.3, 0.28, '#A8946A', 6], [0.15, -0.15, 0.12, 0.08, '#7A9A5A', 7]];
+    for (const [a, b, rx, ry, c, sd] of terras) {
+      const cx = x + a * R + ox * R / 1000, cy = y + b * R, r = rng(40 + sd), P = [];
+      for (let i = 0; i < 11; i++) { const an = (i / 11) * 2 * PI, f = 0.65 + r() * 0.5; P.push([cx + Math.cos(an) * rx * R * f, cy + Math.sin(an) * ry * R * f]); }
+      in_ += `<path d="${curva(P)}" fill="${c}" ${stk(4)}/>`;
     }
     in_ += `<g filter="url(#njBlur)" opacity="0.45">${[[-0.3, -0.1, 0.5], [0.35, 0.4, 0.4], [0.1, -0.75, 0.3]].map(([a, b, w]) => `<ellipse cx="${f1(x + a * R + ox * R / 700)}" cy="${f1(y + b * R)}" rx="${f1(w * R)}" ry="${f1(0.06 * R)}" fill="#FFFFFF"/>`).join('')}</g>`;
     // o quarto escuro: setor de -90° até -90° + 90° q (a partir do alto, no sentido do relógio)
     if (q > 0.005) {
       const a1 = -PI / 2 + (PI / 2) * q, ex = x + Math.cos(a1) * R * 1.1, ey = y + Math.sin(a1) * R * 1.1;
-      in_ += `<path d="M ${x} ${y} L ${x} ${f1(y - R * 1.1)} A ${f1(R * 1.1)} ${f1(R * 1.1)} 0 0 1 ${f1(ex)} ${f1(ey)} Z" fill="#0A080C" opacity="0.78"/>`;
+      in_ += `<path d="M ${x} ${y} L ${x} ${f1(y - R * 1.1)} A ${f1(R * 1.1)} ${f1(R * 1.1)} 0 0 1 ${f1(ex)} ${f1(ey)} Z" fill="#07060A" opacity="0.86"/>`;
       in_ += `<path d="M ${x} ${f1(y - R)} L ${x} ${y} L ${f1(x + Math.cos(a1) * R)} ${f1(y + Math.sin(a1) * R)}" fill="none" stroke="#0A080C" stroke-width="6" stroke-linejoin="round"/>`;
     }
-    in_ += `<circle cx="${f1(x - R * 0.35)}" cy="${f1(y - R * 0.35)}" r="${f1(R * 0.9)}" fill="#FFFFFF" opacity="0.08"/><circle cx="${f1(x + R * 0.3)}" cy="${f1(y + R * 0.35)}" r="${f1(R)}" fill="#000" opacity="0.18"/>`;
+    const gs = 'qc6G' + (UID++);
+    in_ += `<radialGradient id="${gs}" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.12"/><stop offset="0.55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.4"/></radialGradient><circle cx="${x}" cy="${y}" r="${R}" fill="url(#${gs})"/>`;
     g += `<g clip-path="url(#${cl})">${in_}</g><circle cx="${x}" cy="${y}" r="${R}" fill="none" ${stk(7)}/>`;
     return OP(op, g);
   }
@@ -204,7 +206,7 @@ const BLOCO_6 = (() => {
     const t0 = C[7], m = E.inOut(prog(t, t0 + 0.05, t0 + 1.0));
     let s = ceuApoc(t, { cor: '#3A4A3A', estrelas: 0.8, seed: 67 }) + terra(t, 720, 720, 560, 1, 1 - 0.75 * m);
     ['espada', 'fome', 'peste', 'fera'].forEach((tipo, i) => {
-      const x = lerp(IC[tipo][0], 960 + (i - 1.5) * 230, m), y = lerp(IC[tipo][1], 480, m) - Math.sin(PI * m) * 30;
+      const x = lerp(IC[tipo][0], 960 + (i - 1.5) * 230, m), y = lerp(IC[tipo][1], 480, m) + Math.sin(PI * m) * [-40, -90, 90, 40][i];
       s += icone(tipo, x, y, 1, t, 1 + 0.08 * pulso(t, T.nova, 0.4));
     });
     const z = lerp(1.15, 0.95, E.inOut(prog(t, t0, C[8]))), cx = lerp(1010, 960, m), cy = lerp(470, 500, m);
@@ -238,8 +240,8 @@ const BLOCO_6 = (() => {
     s += vagas(t, 1);
     const [sx, sy] = tremor(t, T.terriveis, 8, 0.5);
     const back = E.inOut(prog(t, T.juizos + 0.3, C[10]));
-    const cx = lerp(lerp(720, 1200, w), 960, back), z = lerp(1.75, 1.35, back) + empurra(t, T.terriveis, 0.05);
-    return QC(olhar(s, cx, lerp(440, 520, back), z, sx, sy), { vig: 1.2 });
+    const cx = lerp(lerp(900, 1020, w), 960, back), z = lerp(1.45, 1.3, back) + empurra(t, T.terriveis, 0.05);
+    return QC(olhar(s, cx, lerp(470, 500, back), z, sx, sy), { vig: 1.2 });
   }
 
   // ---------------------------------------------------------------- 10 e 11. a espada, a fome, os animais selvagens e a peste
@@ -254,14 +256,14 @@ const BLOCO_6 = (() => {
   }
   function scEz1(t) {
     const t0 = C[10];
-    const cx = kf(t, [[t0, EZ_X(0) + 40], [T.fome4, EZ_X(1) - 20, EZ.snap]]), z = lerp(1.6, 1.5, prog(t, t0, C[11])) + empurra(t, T.fome4, 0.04);
-    return QC(olhar(quadroEz(t), cx, 540, z), { vig: 1.2 });
+    const cx = kf(t, [[t0, 900], [T.fome4, 940, EZ.snap]]), z = lerp(1.45, 1.4, prog(t, t0, C[11])) + empurra(t, T.fome4, 0.04);
+    return QC(olhar(quadroEz(t), cx, 520, z), { vig: 1.2 });
   }
   function scEz2(t) {
     const t0 = C[11], back = E.inOut(prog(t, T.peste + 0.35, C[12]));
-    const cx0 = kf(t, [[t0, EZ_X(2)], [T.peste, EZ_X(3), EZ.snap]]);
-    const z = lerp(1.5, 1.0, back) + empurra(t, t0, 0.04) + empurra(t, T.peste, 0.04);
-    return QC(olhar(quadroEz(t), lerp(cx0, 960, back), lerp(560, 490, back), z), { vig: 1.2 });
+    const cx0 = kf(t, [[t0, 990], [T.peste, 1020, EZ.snap]]);
+    const z = lerp(1.4, 1.0, back) + empurra(t, t0, 0.04) + empurra(t, T.peste, 0.04);
+    return QC(olhar(quadroEz(t), lerp(cx0, 960, back), lerp(520, 490, back), z), { vig: 1.2 });
   }
 
   const cenas = [

@@ -70,7 +70,7 @@ const BLOCO_12 = (() => {
     s += `<path d="M -700 860 C 200 840 1100 870 2620 850 L 2620 1600 L -700 1600 Z" fill="#241C2E" ${stk(6)}/>`;
     s += cordeiro(640, 860, 0.95, t, { luz: lz, marca: 1, olha: -0.4 });
     s += clarao(0.35 * pulso(t, T.rompe, 0.5), '#FFF6D8');
-    const [cx, cy, z] = t < T.rompe - 0.2 ? cmv(t, t0, T.rompe - 0.2, [820, 620, 1.05], [880, 600, 1.15]) : cmv(t, T.rompe - 0.2, Q[2], [880, 600, 1.15], [930, 460, 1.55], EZ.snap);
+    const [cx, cy, z] = t < T.rompe - 0.2 ? cmv(t, t0, T.rompe - 0.2, [820, 620, 1.05], [880, 600, 1.15]) : cmv(t, T.rompe - 0.2, Q[2], [880, 600, 1.15], [960, 400, 1.7], EZ.snap);
     const [tx, ty] = tremor(t, T.rompe + 0.05, 8, 0.3);
     return QC(olhar(s, cx, cy, z, tx, ty), { vig: 1.2 });
   }
@@ -124,7 +124,7 @@ const BLOCO_12 = (() => {
       let gs = '';
       for (let j = 0; j < 6; j++) {
         const f = j < 3 ? 0 : 1, x = gx + (j % 3 - 1) * 110 + (f ? 55 : 0) + (r() - 0.5) * 20, y = f ? 760 : 700, sc = f ? 0.62 : 0.52;
-        const c = { ...POVO(g * 7 + j), skin: PELE[(g * 2 + j) % 6], robe: PAL[j % 2][0], sash: PAL[j % 2][1] };
+        const c = { ...POVO(g * 7 + j), skin: PELE[(g * 2 + j) % 6], robe: j % 2 ? mix(PAL[0], '#E8E2D6', 0.35) : PAL[0], sash: PAL[1] };
         gs += figP(x, y, sc, c, t, { olhar: (960 - x) / 800, bracos: 0.3 + 0.25 * Math.sin(t * 3 + j), flip: x > 960 });
       }
       s += OP(k, `<g transform="translate(0 ${f1((1 - k) * 40)})">${gs}</g>`);
@@ -144,12 +144,12 @@ const BLOCO_12 = (() => {
       s += cavaleiro({ x, y: 640, s: 0.34, t, cor, item, coroa, sil: 0.35, rim: 'pnRimQ' });
       s += `<g style="mix-blend-mode:screen">${brilho(x + 30, 640 - 230 * 0.34 * 2.3, 80, 0.7 * br * E.out(prog(t, T.recebem - 0.1 + i * 0.12, T.recebem + 0.2 + i * 0.12)), 'jzGlowW')}</g>`;
     });
-    s += `<path d="M -700 900 C 200 880 900 900 2620 890 L 2620 1600 L -700 1600 Z" fill="#1A141E" ${stk(6)}/>`;
+    s += `<path d="M -700 820 C 200 800 900 820 2620 810 L 2620 1600 L -700 1600 Z" fill="#1A141E" ${stk(6)}/>`;
     s += `<g style="mix-blend-mode:screen">${brilho(560, 520, 360, 0.3, 'jzGlowW')}</g>` + livroSelado(560, 520, 0.6, t, { rompidos: 1, quebra: [1, k], brilho: 0.4 });
-    s += cordeiro(420, 900, 0.85, t, { luz: E.out(prog(t, T.cordeiro3 - 0.2, T.cordeiro3 + 0.4)), marca: 1, olha: -0.3 });
+    s += cordeiro(400, 822, 0.85, t, { luz: E.out(prog(t, T.cordeiro3 - 0.2, T.cordeiro3 + 0.4)), marca: 1, olha: -0.3 });
     s += clarao(0.3 * pulso(t, T.abre + 0.1, 0.5), '#FFF6D8');
-    const [cx, cy, z] = t < T.cordeiro3 - 0.25 ? cmv(t, t0, T.tudo + 0.3, [1300, 520, 1.7], [1330, 500, 1.85]) : cmv(t, T.cordeiro3 - 0.25, T.cordeiro3 + 0.5, [1330, 500, 1.85], [620, 600, 1.35], EZ.snap);
-    return QC(olhar(s, cx, cy, z + empurra(t, T.abre, 0.05)), { vig: 1.2 });
+    const [cx, cy, z] = t < T.cordeiro3 - 0.25 ? cmv(t, t0, T.tudo + 0.3, [1300, 520, 1.7], [1330, 500, 1.85]) : t < T.abre - 0.1 ? cmv(t, T.cordeiro3 - 0.25, T.cordeiro3 + 0.5, [1330, 500, 1.85], [800, 600, 1.2], EZ.snap) : cmv(t, T.abre - 0.1, T.abre + 0.4, [800, 600, 1.2], [640, 540, 1.6], EZ.snap);
+    return QC(olhar(s, cx, cy, z), { vig: 1.2 });
   }
   // ---------------------------------------------------------------- 4. "Se você ora há muito tempo e acha que ninguém está ouvindo, repara nesse capítulo."
   // De noite, alguém sentado orando, de mãos juntas e olhos fechados; no "ninguém", a testa franze; no "repara", abre os
@@ -166,7 +166,7 @@ const BLOCO_12 = (() => {
   function scOra(t) {
     const t0 = Q[7], tr = E.inOut(prog(t, T.ninguem - 0.1, T.ouvindo + 0.3)) * (1 - E.inOut(prog(t, T.repara - 0.1, T.repara + 0.5))), rp = E.inOut(prog(t, T.repara - 0.1, T.repara + 0.6));
     const s = quarto(t, { triste: tr, rp });
-    const [cx, cy, z] = cmv(t, t0, T.repara, [1000, 560, 1.1], [980, 500, 1.4]);
+    const [cx, cy, z] = cmv(t, t0, T.repara, [1000, 560, 1.1], [980, 480, 1.6]);
     return QC(olhar(s, cx + 120 * rp, cy - 30 * rp, z), { vig: 1.45 });
   }
   // ---------------------------------------------------------------- 5. "O céu inteiro fica em silêncio. E o que sobe diante de Deus são as orações de todos os santos."
