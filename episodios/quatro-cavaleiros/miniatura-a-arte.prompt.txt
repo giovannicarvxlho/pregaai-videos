@@ -1,24 +1,24 @@
-# Arte da miniatura A do longo no YouTube (espetáculo; padrão de 2026-12-03). Anexe episodios/jezabel-historia/miniatura-arte.jpg como Imagem 1.
-#   Momento: os quatro cavalos saem, um a cada selo rompido, e João vê (Apocalipse 6:1-8)  Herói: João  Emoção: espanto com medo  Luz: céu de tempestade, relâmpago frio atrás dos cavalos, luz quente no rosto
-#   Diferente da miniatura B em: herói humano (B é o Cordeiro e o selo), céu de tempestade (B é luz dourada no escuro), lado do rosto
-#   Conferido na NVI: João está em Patmos (1:9) e vê (6:1); cavalo branco, cavaleiro com arco e coroa (6:2); vermelho, com uma grande espada (6:4); preto, com uma balança na mão (6:5); amarelo, o cavaleiro chamado Morte, e o Hades o seguia (6:8)
+# Arte da miniatura A do longo no YouTube (curiosidade, o gancho do vídeo; padrão de 2026-12-03). Anexe episodios/jezabel-historia/miniatura-arte.jpg como Imagem 1.
+#   Momento: João chora muito no céu, diante do trono, porque ninguém é digno de abrir o livro selado (Apocalipse 4:2; 5:1-4)  Herói: João  Emoção: choro de quem perdeu a esperança  Luz: luz quente do trono vinda de cima, fundo escuro
+#   Diferente da miniatura B em: herói humano chorando (B é o Cordeiro e o selo), luz vinda de cima (B é luz que sai do selo), lado do rosto
+#   Conferido na NVI: João é levado em espírito e vê um trono no céu (4:2); o livro em forma de rolo, selado com sete selos (5:1), na mão direita de quem está no trono, que fica escondida na luz; "Eu chorava muito, porque não se encontrou ninguém que fosse digno de abrir o livro e de olhar para ele" (5:4). Os cavalos não aparecem: ainda não saíram nesse momento.
 -----------------------------------------------------------------------------------------------------------------------
 
-WHAT TO CREATE: A YouTube thumbnail, 16:9 landscape, for a Bible-story video, with NO text. Story (Revelation 6:1-8): on the island of Patmos, the apostle John sees four horses come out one after another: a white horse whose rider holds a bow, a red horse whose rider holds a large sword, a black horse whose rider holds a pair of scales, and a pale yellowish-green horse whose rider is named Death.
+WHAT TO CREATE: A YouTube thumbnail, 16:9 landscape, for a Bible-story video, with NO text. Story (Revelation 4:2; 5:1-4): the apostle John, now an old man, is taken in a vision to heaven, before a throne of light. There is a scroll sealed with seven seals, and no one is found worthy to open it, so John weeps and weeps.
 
 ROLE OF THE REFERENCE:
 - Image 1 controls ONLY the visual style: this stylized 3D animated feature-film look, the expressive adult faces, the rich materials, the saturated colors and the high contrast. Do NOT copy its characters, setting or composition.
 
 COMPOSITION: one continuous full-bleed scene, no split panels. Keep everything important inside the central area, with some empty margin on the left and right edges and at the very top and bottom (the image will be cropped).
-- Right side, very large (head and shoulders fill about 45% of the image height): JOHN, an old man with long white hair and a long white beard, simple rough beige wool robe, wind blowing his hair. Expression: awe and fear at the same time: eyes wide open, eyebrows raised high, mouth open, the face of someone seeing something no one has seen. He is looking up and to the left, at the horses.
-- Left half, big and in sharp focus: the four horses galloping out of a stormy sky toward the viewer, in a diagonal line, the white one in front: white horse, red horse, black horse, pale yellowish-green horse. Their riders are dark hooded silhouettes with no visible faces; only the bow of the first rider is readable. Manes flying, hooves in the air, dust and clouds.
-- Background: a stormy sky split by one bright lightning bolt behind the horses.
-Only these 3 elements: John, the four horses, the stormy sky.
+- Left side, very large (head and shoulders fill about 45% of the image height): JOHN, an old man with long white hair and a long white beard, simple rough beige wool robe. Expression: deep, open weeping: eyebrows pulled up in the middle, eyes wet and shining, big tears running down both cheeks into the beard, mouth slightly open in a sob. He is looking up and to the right, at the scroll.
+- Right-center, in sharp focus: an ancient parchment scroll, rolled closed, held shut by a row of seven round red wax seals, all intact. It is held up at the edge of the blinding light; the hand holding it is completely hidden inside the light.
+- Background: a soft, enormous warm white-gold light coming from above and behind the scroll, like the glow of a throne that is not shown, fading into a dark deep-blue space.
+Only these 3 elements: John weeping, the sealed scroll, the light from above.
 
-EXACT TEXT: none. No letters, no captions, no numbers, no logos, no watermark, no arrows, no circles, no borders, no frames.
+EXACT TEXT: none. No letters, no captions, no numbers, no logos, no watermark, no arrows, no circles, no borders, no frames, no writing on the scroll.
 
-VISUAL STYLE: still from a high-end stylized 3D animated feature film, same style as Image 1. Dramatic but BRIGHT image, not a dark one: deep blue-violet storm sky, a cold white lightning glow behind the horses, and a strong warm golden light on John's face from the left, as if lit by the vision. High contrast. Palette: about 50-60% deep blue-violet sky, 30-35% warm gold on John, 10-15% the red and white of the first two horses.
+VISUAL STYLE: still from a high-end stylized 3D animated feature film, same style as Image 1. Emotional but BRIGHT image, not a dark one: deep blue background, a strong warm golden light falling on John's face and tears from the upper right, a soft rim light on his white hair. High contrast. Palette: about 50-60% deep blue, 30-35% warm gold, 10-15% the red of the seals.
 
-RESTRICTIONS: no skeletons, no gore, no blood, no monsters, no fire; riders without faces; no Jesus; no angels; no halos; no extra people; no modern objects; correct anatomy (faces, eyes, horse legs; hands can stay out of frame); nothing essential in the bottom-right corner (the video length).
+RESTRICTIONS: no horses (they have not come out yet); no throne figure, no God, no Jesus, no Lamb, no angels, no halos; no extra people; no blood, no gore; no modern objects; correct anatomy (face, eyes; hands can stay out of frame); nothing essential in the bottom-right corner (the video length).
 
-QUALITY: sharp focus on John's face and on the first two horses; few large shapes with strong silhouettes, readable when reduced to 10% of its size.
+QUALITY: sharp focus on John's eyes and tears and on the seals; few large shapes with strong silhouettes, readable when reduced to 10% of its size.
