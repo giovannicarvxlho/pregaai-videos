@@ -187,7 +187,6 @@ const BLOCO_2 = (() => {
   function scCeuVazio(t) {
     const t0 = C[9];
     let s = ceuT(t, { cor: '#3A3A6A', nevoa: 0.6, estrelas: 1, seed: 33 });
-    s += cloud(300 + t * 6, 520, 1.3, '#2E2A48', '#24203A') + cloud(1400 - t * 5, 660, 1.0, '#2E2A48', '#24203A');
     return QC(olhar(s, 960, lerp(300, 560, E.inOut(prog(t, t0, C[10]))), 1.05), { vig: 1.2 });
   }
   // 5c. nem na terra: a planície ao fim da tarde, sem ninguém; o vento; a câmera desce
