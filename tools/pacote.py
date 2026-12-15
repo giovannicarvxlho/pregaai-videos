@@ -128,8 +128,12 @@ def pega(origem, *rels):
 
 curtos = []  # (vídeo, capa)
 sem_cheia = []  # curtos recortados de um longo que não têm a versão em tela cheia
+longo_youtube = True
 if longo:
-    pega(o(f'{ep}.mp4'), 'youtube/longo.mp4')
+    # o longo vai ao YouTube a menos que o publicacao.md o deixe de fora (longo só para TikTok e Instagram)
+    longo_youtube = not os.path.exists(pub) or 'youtube/' in open(pub, encoding='utf-8').read()
+    if longo_youtube:
+        pega(o(f'{ep}.mp4'), 'youtube/longo.mp4')
     # o longo vai ao TikTok só quando o publicacao.md o programa lá (a versão do longo no TikTok nem sempre sai)
     longo_tiktok = not os.path.exists(pub) or 'tiktok/longo.mp4' in open(pub, encoding='utf-8').read()
     if longo_tiktok:
@@ -140,9 +144,10 @@ if longo:
     if os.path.exists(pub) and 'instagram/longo.mp4' in open(pub, encoding='utf-8').read():
         pega(o(f'{ep}-tiktok.mp4') if os.path.exists(o(f'{ep}-tiktok.mp4')) else o(f'{ep}.mp4'), 'instagram/longo.mp4')
         pega(o(f'{ep}-capa-instagram-longo.jpg'), 'instagram/longo-capa.jpg')
-    pega(os.path.join(epd, 'legenda.srt'), 'youtube/legenda.srt')
-    for m in sorted(glob.glob(o(f'{ep}-miniatura*.jpg'))):
-        pega(m, 'youtube/' + os.path.basename(m)[len(ep) + 1:])
+    if longo_youtube:
+        pega(os.path.join(epd, 'legenda.srt'), 'youtube/legenda.srt')
+        for m in sorted(glob.glob(o(f'{ep}-miniatura*.jpg'))):
+            pega(m, 'youtube/' + os.path.basename(m)[len(ep) + 1:])
     # cada curto pelo número, venha do recorte com faixas (<ep>-curto-<n>.mp4) ou só da tela cheia (-ig)
     nums = sorted({int(m.group(1)) for c in glob.glob(o(f'{ep}-curto-*.mp4'))
                    if (m := re.search(r'-curto-(\d+)(?:-ig)?\.mp4$', c))})
@@ -171,6 +176,8 @@ secoes = {m.group(1).strip(): m.group(2) for m in re.finditer(r'^## ([^\n]+)\n(.
 avisos = []
 partes = [cabecalho.rstrip()]
 for pasta, titulo in REDES.items():
+    if pasta == 'youtube' and not longo_youtube and not curtos:
+        continue
     corpo = next((v for k, v in secoes.items() if k.lower().startswith(titulo.lower())), None)
     if corpo is None:
         avisos.append(f'o publicacao.md não tem a seção "## {titulo}"')
@@ -201,7 +208,7 @@ for f in sorted(r for r in no_pacote if r.endswith(('.mp4', '.jpg')) and r not i
 for n, (video, capa) in enumerate(curtos, 1):
     if (os.path.exists(video) or os.path.exists(video[:-4] + '-ig.mp4')) and not os.path.exists(capa):
         avisos.append(f'curto {n:02d} sem capa (TikTok e Instagram): gere {os.path.relpath(capa, raiz)}')
-if longo and not glob.glob(o(f'{ep}-miniatura*.jpg')):
+if longo and longo_youtube and not glob.glob(o(f'{ep}-miniatura*.jpg')):
     avisos.append('longo sem miniaturas do YouTube: gere as 2 do Testar e comparar')
 if longo and longo_tiktok and not os.path.exists(o(f'{ep}-capa-tiktok.jpg')):
     avisos.append(f'longo sem capa do TikTok: gere out/{ep}-capa-tiktok.jpg (episodios/{ep}/capa-tiktok.html)')
