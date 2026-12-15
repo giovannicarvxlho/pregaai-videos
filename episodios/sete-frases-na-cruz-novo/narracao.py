@@ -18,6 +18,32 @@ ORIG = os.path.join(AQUI, '..', 'sete-frases-na-cruz')
 SR, GAP = 44100, 0.8
 CORTA_PARTE = 6                 # a pausa do canal
 ULTIMA = 123                    # "O caminho está aberto."
+# Respiros (2026-12-15, no molde do piloto aprovado em nomes-de-deus): silêncio depois da frase (índice do SEGS), para a
+# música e a imagem respirarem depois de cada uma das 7 frases e das viradas. Não muda o texto: só a pausa.
+RESPIROS = {
+    3: 0.6,      # "De cima pra baixo."
+    24: 1.0,     # "...mas sim como tu queres."
+    35: 0.8,     # "Um inocente foi condenado."
+    53: 0.6,     # "O que escrevi, escrevi."
+    55: 1.8,     # 1ª frase: "Pai, perdoa-lhes..."
+    59: 0.6,     # "Guarda esse salmo. Ele vai voltar."
+    67: 1.6,     # 2ª frase: "Hoje você estará comigo no paraíso."
+    70: 1.2,     # "Ele só pediu. E ouviu: hoje."
+    78: 1.4,     # 3ª frase: "Aí está a sua mãe."
+    80: 0.8,     # "Jesus ainda está cuidando de quem vai ficar."
+    85: 1.8,     # 4ª frase: "Por que me abandonaste?"
+    91: 1.4,     # 5ª frase: "Tenho sede."
+    93: 0.8,     # silêncio antes de "Está consumado!"
+    94: 1.8,     # 6ª frase
+    97: 0.8,     # "...a obra que veio fazer."
+    99: 1.0,     # 7ª frase: "Pai, nas tuas mãos entrego o meu espírito."
+    100: 2.2,    # "E, tendo dito isso, expirou." (o silêncio antes do véu)
+    102: 1.0,    # "A terra tremeu. As rochas se partiram."
+    107: 1.0,    # "E ela se rasgou de alto a baixo."
+    112: 1.8,    # "Realmente este homem era o Filho de Deus!"
+    120: 1.2,    # fim da recapitulação
+    122: 0.8,    # silêncio antes de "O caminho está aberto."
+}
 
 
 def pcm(p):
@@ -106,12 +132,11 @@ def main():
         pedacos += [x, np.zeros(int(round(GAP * SR)))]
         t += len(x) / SR + GAP
     y = np.concatenate(pedacos)
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 's16le', '-ar', str(SR), '-ac', '1', '-i', '-', '-c:a', 'libmp3lame', '-b:a', '192k',
-                    os.path.join(AQUI, 'narration.mp3')], input=(np.clip(y, -1, 1) * 32767).astype(np.int16).tobytes(), check=True)
 
     mv = lambda i, v: round(v - ini_v[parte_de(i)] + novo_ini[parte_de(i)], 2)
     audio_end = mv(ULTIMA, segs[ULTIMA][1])
     linhas = []
+    rows = []
     for i, (a, b, txt, spans) in enumerate(segs):
         txt = txt.lstrip('!')          # como no longo em inglês: a legenda aparece também no cartão do Salmo 22
         blocos = [p.strip().split() for p in txt.split('|')]
@@ -125,6 +150,30 @@ def main():
             ws = []
             for (p, q), b_ in zip(nspans, blocos):
                 ws += palavras(y, p, q, b_)
+        rows.append([na, nb, txt, nspans, ws])
+
+    # respiros: corta no meio da pausa natural depois da frase e empurra tudo o que vem depois
+    cortes = []
+    for i in sorted(RESPIROS):
+        j = next(k for k in range(i + 1, len(rows)) if rows[k][1] > rows[k][0] or k > ULTIMA)
+        prox = rows[j][0] if j <= ULTIMA else audio_end
+        cortes.append(((rows[i][1] + prox) / 2, RESPIROS[i]))
+    pedacos, a, f = [], 0, int(0.008 * SR)
+    for t, seg in cortes:
+        k = int(t * SR); p = y[a:k].copy(); p[-f:] *= np.linspace(1, 0, f)
+        pedacos += [p, np.zeros(int(round(seg * SR)))]; y[k:k + f] *= np.linspace(0, 1, f); a = k
+    pedacos.append(y[a:]); y = np.concatenate(pedacos)
+    desl = lambda v: round(v + sum(seg for t, seg in cortes if t <= v), 2)
+    for r in rows:
+        r[0], r[1] = desl(r[0]), desl(r[1])
+        r[3] = [[desl(p), desl(q)] for p, q in r[3]]
+        r[4] = [desl(w) for w in r[4]]
+    audio_end = desl(audio_end)
+    for r in rows[ULTIMA + 1:]:
+        z = round(audio_end + 0.45, 2); r[0] = r[1] = z; r[3] = [[z, z] for _ in r[3]]; r[4] = [z] * len(r[4])
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 's16le', '-ar', str(SR), '-ac', '1', '-i', '-', '-c:a', 'libmp3lame', '-b:a', '192k',
+                    os.path.join(AQUI, 'narration.mp3')], input=(np.clip(y, -1, 1) * 32767).astype(np.int16).tobytes(), check=True)
+    for na, nb, txt, nspans, ws in rows:
         esc = txt.replace("'", "\\'")
         linhas.append(f"  [{na:.2f}, {nb:.2f}, '{esc}', {nspans}, {ws}],")
     corpo = '\n'.join(linhas)
@@ -143,7 +192,7 @@ const DURATION = {audio_end + 5.7:.2f}; // fala + 5,7 s da tela final
 const SPEED = 1;
 """
     open(os.path.join(AQUI, 'data.js'), 'w', encoding='utf-8').write(src)
-    print(f'narration.mp3: {len(y) / SR:.2f} s; fala até {audio_end:.2f} s; corte da pausa: {ini_v[CORTA_PARTE - 1]:.2f} s antigos')
+    print(f'narration.mp3: {len(y) / SR:.2f} s; fala até {audio_end:.2f} s; {len(cortes)} respiros, {sum(s for _, s in cortes):.1f} s')
 
 
 main()
