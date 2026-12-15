@@ -1,6 +1,6 @@
 # Quem deu um nome a Deus? Os 7 nomes (longo)
 
-**Status: aguardando validação do Giovanni.** Versão 1 (2026-12-14). Pedido dele: "um vídeo exatamente como o das 7 frases, mas outro tema, para soltar no TikTok e Instagram"; tema escolhido por ele: os nomes de Deus, cada um na cena em que nasceu, com a Hagar guardada para o fim. Longo 16:9 no molde de `sete-frases-na-cruz` e `pilatos-lavou-as-maos` (Fórmula v6, M1 a M10), só para TikTok e Instagram. 7871 caracteres: ~9:30 de fala a 1,0 (826 por minuto, a taxa do viral) e ~9:36 com o cartão final; o viral tem 8:38 e o Pilatos, 8:52. ~4.000 créditos da ElevenLabs no v4 Turbo (há ~63 mil livres até 2027-01-04).
+**Status: aguardando validação do Giovanni.** Versão 2 (2026-12-15): sai a frase "São sete cenas..." (Giovanni: "NUNCA use no roteiro 'Cenas'"). Versão 1 (2026-12-14). Pedido dele: "um vídeo exatamente como o das 7 frases, mas outro tema, para soltar no TikTok e Instagram"; tema escolhido por ele: os nomes de Deus, cada um no momento em que nasceu, com a Hagar guardada para o fim. Longo 16:9 no molde de `sete-frases-na-cruz` e `pilatos-lavou-as-maos` (Fórmula v6, M1 a M10), só para TikTok e Instagram. 7871 caracteres: ~9:30 de fala a 1,0 (826 por minuto, a taxa do viral) e ~9:36 com o cartão final; o viral tem 8:38 e o Pilatos, 8:52. ~4.000 créditos da ElevenLabs no v4 Turbo (há ~63 mil livres até 2027-01-04).
 
 ## Aposta
 - **Gancho:** "Quem foi a única pessoa que deu um nome a Deus? Não foi um rei. Nem um profeta." (tipo: pergunta de "quem" sobre um contraste, leitura 32), seguida da escada de imagens do viral: a sarça, a faca no monte, o fogo na rocha. Fala do gancho: ~5,7 s; a coisa estranha ("deu um nome a Deus") chega aos ~3 s.
@@ -31,20 +31,20 @@
 **Por que a 1 e não a 2, que tem a maior nota:** a regra manda levar a de maior nota, e a 2 tem 3 pontos. Eu desaconselharia: ela começa contrariando uma frase que muita gente ama ("o Senhor proverá"), o que puxa briga nos comentários e passa pela revisão de teologia, e a pergunta do gancho fica sobre um monte, não sobre a Hagar, que é o fim do vídeo. A 1 segue a leitura 32 (pergunta de "quem" sobre um contraste segura 40% em 7 s) e é o mesmo tipo que o Giovanni escolheu nos 4 cavaleiros ("Por que João chorou no céu..."). A 2 fica para o curto 1, que o sorteio já pôs em contradição de crença.
 
 ## Checklist do molde (Fórmula v6)
-1. Gancho em escada sem contexto: a pergunta e três cenas (a sarça, a faca no monte, o fogo na rocha), cada uma com a imagem junto.
+1. Gancho em escada sem contexto: a pergunta e três imagens (a sarça, a faca no monte, o fogo na rocha), cada uma com a imagem junto.
 2. Lacuna aos ~0:23: "alguns dos nomes de Deus que a gente mais ouve são o nome de um lugar. Ou de um altar", paga item a item ("Repara: esse nome é de um altar", "Um lugar", "De novo, um altar") e somada em "Seis nomes".
 3. Promessa amarrada ao gancho, paga só no fim: quem foi e por que ninguém esperava que fosse essa pessoa.
 4. Laços: a pergunta de Jacó (aberta ~0:55, paga ~1:47 com Moisés); "Visto. Escutado." (~1:35, paga ~8:17); "Guarda esse menino" (~2:39, paga ~5:22); "o deserto de Sur" (~2:52, paga ~7:23); a pausa promete "o último é o único que uma pessoa deu ao próprio Deus" (~4:08).
 5. Itens numerados: os 7 nomes, cada um aberto por "O primeiro nome nasce...", "O segundo nome nasce...".
 6. Detalhe de estudo a cada 20 a 40 s: nome de lugar e de altar, Jacó sem resposta, as duas perguntas de Moisés, os 24 anos e os dois risos, Sur, as mãos que cansam, o trigo no tanque de uvas, Moriá e o templo, a primeira vez que a Bíblia fala de um anjo, Hagar sem nome na boca dos patrões.
-7. Cena com diálogo: a sarça, Gideão e o anjo, "Meu pai!" / "Sim, meu filho.", "Hagar, de onde você vem?".
+7. Diálogo em vez de explicação: a sarça, Gideão e o anjo, "Meu pai!" / "Sim, meu filho.", "Hagar, de onde você vem?".
 8. Frases de virada: "Moisés perguntou quem ele era. Deus respondeu quem Deus é." · "Poderoso guerreiro. Pra quem estava malhando trigo às escondidas." · "Um lugar." · "Nem Moisés, nem Abraão, nem Gideão deram um nome a Deus." · "Foi a mulher que ninguém via."
 9. Pausa rápida do app no meio, depois do 4º nome (molde do Pilatos e dos 4 cavaleiros); no fim, o envio e o app numa frase. Sem recapitular e sem "se inscreve".
 10. Termina pagando o gancho ("Não foi um rei. Nem um profeta." volta no 7º nome) e numa frase para quem se sente invisível.
 
 ## Para ler
 
-**Gancho.** Quem foi a única pessoa que deu um nome a Deus? Não foi um rei. Nem um profeta. Moisés ouviu uma voz do meio de uma sarça que não se queimava. Abraão subiu um monte com uma faca na mão. Gideão viu fogo sair de uma rocha e achou que ia morrer. E nenhum deles deu um nome a Deus. Só que tem um detalhe que quase ninguém percebe. Alguns dos nomes de Deus que a gente mais ouve são, na Bíblia, o nome de um lugar. Ou de um altar. São sete cenas. Em cada uma, um nome de Deus nasce no meio de uma crise. E só em uma delas uma pessoa dá um nome ao próprio Deus. No fim, você vai entender quem foi. E por que ninguém esperava que fosse essa pessoa.
+**Gancho.** Quem foi a única pessoa que deu um nome a Deus? Não foi um rei. Nem um profeta. Moisés ouviu uma voz do meio de uma sarça que não se queimava. Abraão subiu um monte com uma faca na mão. Gideão viu fogo sair de uma rocha e achou que ia morrer. E nenhum deles deu um nome a Deus. Só que tem um detalhe que quase ninguém percebe. Alguns dos nomes de Deus que a gente mais ouve são, na Bíblia, o nome de um lugar. Ou de um altar. E só um foi dado ao próprio Deus, por uma pessoa. No fim, você vai entender quem foi. E por que ninguém esperava que fosse essa pessoa.
 
 **Nome era história.** Primeiro, entenda uma coisa: na Bíblia, nome não era etiqueta. Era história. Uma noite, Jacó lutou com um homem até o amanhecer. E pediu: "Peço-te que digas o teu nome." A resposta foi outra pergunta: "Por que pergunta o meu nome?" Guarda essa pergunta. Mais tarde, alguém vai fazer a mesma. E vai ouvir o nome.
 
@@ -116,7 +116,7 @@
 
 Cuidados de teologia:
 1. **"A única pessoa que deu um nome a Deus" é a nossa leitura, conferida por busca na NVI** (nome + deu ou chamou + Senhor ou Deus, sem filho, lugar e altar): só Gênesis 16:13 diz, com essas palavras, que alguém deu nome ao Senhor. As objeções que vão aparecer nos comentários: Juízes 6:24 diz "construiu ali um altar em honra do Senhor e lhe deu este nome", e o "lhe" é o altar (como em Êxodo 17:15, "construiu um altar e chamou-lhe"); Melquisedeque chama Deus de "Deus Altíssimo" (Gênesis 14:19) e Abraão "invocou o nome do Senhor, o Deus Eterno" (Gênesis 21:33), que são títulos usados, não um nome dado. Se a revisão de teologia preferir, a troca segura é "a primeira pessoa que deu um nome a Deus", que também é verdade e muda pouco o gancho.
-2. **"Sete" é a nossa seleção.** A Bíblia não tem uma lista dos nomes de Deus; o roteiro diz "São sete cenas", sem dizer que são todos.
+2. **"Sete" é a nossa seleção.** A Bíblia não tem uma lista dos nomes de Deus; o roteiro numera os nomes na tela, sem dizer que são todos.
 3. **Nome de lugar e de altar:** o roteiro não diz que esses nomes "não são de Deus" (eles falam dele); diz só a quem foram dados. "Três, o próprio Deus disse de si mesmo": Êxodo 3:14, Gênesis 17:1, Êxodo 15:26.
 4. "Moisés perguntou quem ele era. Deus respondeu quem Deus é." é leitura de Êxodo 3:11-14; entre as duas perguntas Deus diz "Eu estarei com você" (3:12), que o roteiro não cita.
 5. "A primeira coisa que esse nome curou foi uma água amarga" é leitura: o nome é dito em 15:26, logo depois da água (15:25).
