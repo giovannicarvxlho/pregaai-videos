@@ -345,7 +345,7 @@ const BLOCO_9 = (() => {
     const z = lerp(1.38, 1.06, E.out(prog(t, t0, T.card)));
     return quadro(olhar(s, lerp(1020, 1060, prog(t, t0, T.card)), lerp(620, 600, prog(t, t0, T.card)), z), { vig: 1.3 });
   }
-  const scCard = (t) => nomeCard(t, T.card, 6, { sub: 'NOME DE UM LUGAR' });
+  const scCard = (t) => nomeCard(t, T.card, 6, { sub: 'NOME DE UM LUGAR', heb: pw(80, 'Jeová'), trad: pw(80, 'Senhor', -0.25), dur: 1.0 });
 
   // ================================================================ 12. Salomão e o templo (frase 81, 2 Crônicas 3:1)
   // "Muito tempo depois": as nuvens correm (o tempo passando); Salomão, de rei, estende o braço em "construiu"

@@ -217,7 +217,7 @@ const BLOCO_5 = (() => {
     { a: at(40), b: pw(40, 'Deus'), f: scClama, ref: [[at(40), 'Êxodo 15:25']], cut: true },
     { a: pw(40, 'Deus'), b: wtn(40, 'Moisés', 2, -0.04), f: scArbusto, ref: null, cut: true },
     { a: wtn(40, 'Moisés', 2, -0.04), b: pw(41, 'Deus'), f: scJoga, ref: null, cut: true },
-    { a: pw(41, 'Deus'), b: at(42), f: (t) => nomeCard(t, pw(41, 'Deus'), 3), ref: [[pw(41, 'Deus'), 'Êxodo 15:26']], dark: true, cut: true },
+    { a: pw(41, 'Deus'), b: at(42), f: (t) => nomeCard(t, pw(41, 'Deus'), 3, { heb: pw(41, 'Jeová'), tempos: [pw(41, 'o'), pw(41, 'Senhor'), pw(41, 'que'), pw(41, 'os'), pw(41, 'cura')] }), ref: null, dark: true, cut: true },
     { a: at(42), b: LIMITES[5], f: scAgua, ref: null, cut: true },
   ] };
 })();

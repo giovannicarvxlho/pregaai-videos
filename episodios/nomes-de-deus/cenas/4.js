@@ -265,7 +265,7 @@ const BLOCO_4 = (() => {
     { a: at(26), b: at(27), f: scPromessa, ref: [[at(26), 'Gênesis 12:4']], cut: true, dark: true },
     { a: at(27), b: at(28), f: scAnos, ref: null, cut: true },
     { a: at(28), b: pw(28, 'Eu'), f: scNoventa, ref: [[at(28), 'Gênesis 17:1']], cut: true },
-    { a: pw(28, 'Eu'), b: pw(29, 'mudou'), f: (t) => nomeCard(t, pw(28, 'Eu'), 2), ref: null, cut: true, dark: true },
+    { a: pw(28, 'Eu'), b: pw(29, 'mudou'), f: (t) => nomeCard(t, pw(28, 'Eu'), 2, { heb: pw(28, 'El'), tempos: [pw(28, 'Deus'), pw(28, 'Todo-poderoso')] }), ref: null, cut: true, dark: true },
     { a: pw(29, 'mudou'), b: at(30), f: scNomes, ref: [[pw(29, 'mudou'), 'Gênesis 17:5']], cut: true, dark: true },
     { a: at(30), b: pw(30, 'Caiu'), f: scOuve, ref: [[at(30), 'Gênesis 17:17']], cut: true },
     { a: pw(30, 'Caiu'), b: at(31), f: scCai, ref: null, cut: true },

@@ -261,7 +261,7 @@ const BLOCO_6 = (() => {
     { a: pw(49, 'até', -0.35), b: at(50), f: scSol, ref: null, cut: true },
     { a: at(50), b: pw(50, 'E'), f: scVence, ref: [[at(50), 'Êxodo 17:13']], cut: true },
     { a: pw(50, 'E'), b: pw(50, 'chamou'), f: scConstroi, ref: [[pw(50, 'E'), 'Êxodo 17:15']], cut: true },
-    { a: pw(50, 'chamou'), b: at(51), f: (t) => nomeCard(t, pw(50, 'chamou'), 4, { sub: 'NOME DE UM ALTAR' }), ref: null, dark: true, cut: true },
+    { a: pw(50, 'chamou'), b: at(51), f: (t) => nomeCard(t, pw(50, 'chamou'), 4, { sub: 'NOME DE UM ALTAR', heb: pw(50, 'Jeová'), trad: pw(50, 'Senhor', -0.2), dur: 1.5 }), ref: null, dark: true, cut: true },
     { a: at(51), b: LIMITES[6], f: scAltar, ref: null, cut: true },
   ] };
 })();

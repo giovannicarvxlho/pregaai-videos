@@ -14,7 +14,7 @@ const BLOCO_13 = (() => {
   // ------------------------------------------------------------------ tempos
   const T = {
     volta: pw(109, 'volta'), nao: pw(110, 'não'), sarca: pw(110, 'sarça'), nem: pw(110, 'nem'), monte: pw(110, 'monte'),
-    via: pw(111, 'via'), e111: pw(111, 'e'), o2: wtn(111, 'o', 2, -0.04), ve: pw(111, 'vê'),
+    via: pw(111, 'via'), e111: pw(111, 'e'), el: pw(111, 'El', -0.3), o2: wtn(111, 'o', 2, -0.04), ve: pw(111, 'vê'),
     se3: wtn(112, 'se', 3, -0.04), ela: pw(112, 'ela'), e112: pw(112, 'e'), deus112: pw(112, 'deus'), via112: pw(112, 'via'),
     manda: pw(113, 'manda'), alguem: pw(113, 'alguém'), invis: pw(113, 'invisível'), e113: pw(113, 'e'), quer: pw(113, 'quer'),
     dia: pw(113, 'dia'), plano: pw(113, 'plano'), medida: pw(113, 'medida'),
@@ -88,27 +88,17 @@ const BLOCO_13 = (() => {
 
   // ------------------------------------------------------------------ 111. "Foi a mulher que ninguém via." / "o Deus que me vê"
   // Hagar sentada no deserto à noite, junto da fonte; a câmera chega nela devagar e a luz quente cresce no rosto; ela
-  // levanta os olhos para a luz. Depois, as marcas de novo: a sétima acende em "vê".
+  // levanta os olhos para a luz. Depois, o cartão do sétimo nome: "EL ROÍ" em hebraico e a tradução embaixo.
   const HG = { x: 900, y: 880, s: 0.9 };
   function scHagar(t) {
-    const t0 = at(111), ergue = E.inOut(prog(t, T.via - 0.2, T.via + 0.5)), luz = E.inOut(prog(t, t0, T.o2));
+    const t0 = at(111), ergue = E.inOut(prog(t, T.via - 0.2, T.via + 0.5)), luz = E.inOut(prog(t, t0, T.el));
     let s = noiteLuz(t, { pulso: 0.4 * luz, acesa: 0.5 + 0.5 * luz });
     s += hagarSentada(t, HG.x, HG.y, HG.s, { blink: piscar(t, 1.3), look: L2([0.2, 0.7], [0.75, -0.35], ergue), brow: [[-0.5, 0.4], [-0.5, 0.4]], lid: 0.25 * (1 - ergue), curve: lerp(-0.3, 0.05, ergue), mw: 22 }, { tilt: lerp(8, -2, ergue) });
     s += brilho(HG.x + 60, HG.y - 160, 320, 0.15 + 0.3 * luz, 'jzGlow');
     // cabeça em y ~ 880 + 126 - 358 = 648
-    const z = kf(t, [[t0, 1.15], [T.e111, 1.45], [T.o2, 1.85]]);
-    return quadro(olhar(s, lerp(1000, HG.x + 40, E.inOut(prog(t, t0, T.o2))), lerp(620, 690, prog(t, t0, T.o2)), z), { vig: 1.4 });
+    const z = kf(t, [[t0, 1.15], [T.e111, 1.45], [T.el, 1.85]]);
+    return quadro(olhar(s, lerp(1000, HG.x + 40, E.inOut(prog(t, t0, T.el))), lerp(620, 690, prog(t, t0, T.el)), z), { vig: 1.4 });
   }
-  function scSetimo(t) {
-    const t0 = T.o2, acende = prog(t, T.ve - 0.1, T.ve + 0.5);
-    let s = fundoMarcas(t) + filaNomes(960, MY, MK, 6);
-    if (acende > 0) s += G(mx(7), MY, EZ.over(clamp(acende * 1.6)), marca(0, 0, 7, MK, clamp(acende)));
-    else s += aneisTracejados(t, 7, 0.5 + 0.5 * Math.sin(t * 6)) + `<circle cx="${f1(mx(7))}" cy="${MY}" r="${f1(54 * MK)}" fill="none" stroke="#E4B750" stroke-width="5" stroke-dasharray="12 10" opacity="0.6"/>`;
-    s += brilho(mx(7), MY, 420, 0.15 + 0.5 * E.out(acende), 'jzGlowW');
-    const z = kf(t, [[t0, 1.55], [T.ve - 0.1, 1.7], [T.ve + 0.15, 1.82, E.out], [at(112), 1.86]]);
-    return quadro(olhar(s, mx(7) - 120, MY + 40, z), { vig: 1.3 });
-  }
-
   // ------------------------------------------------------------------ 112. a pessoa de hoje, sozinha, à noite
   // A sala à noite (chão a partir de y 820): parede azul-escura, a janela com a noite e a lua, o sofá. luz (0 a 1): a luz
   // quente entra pela janela, num facho que desce até o chão onde a pessoa está.
@@ -279,8 +269,8 @@ const BLOCO_13 = (() => {
   const som = [
     [A0, 'whoosh2', 0.35], [A0 + 0.1, 'vento_a', 0.3, at(110) - A0],
     [at(110), 'sino_grave', 0.3], [T.nao, 'projetor', 0.3, at(111) - T.nao], [T.nao + 0.1, 'fogo', 0.25, T.nem - T.nao], [T.nem, 'passos_terra', 0.2, at(111) - T.nem],
-    [at(111), 'vento_a', 0.25, T.o2 - at(111)], [T.via, 'agua', 0.2, T.o2 - T.via],
-    [T.ve - 0.6, 'riser', 0.3], [T.ve + 0.05, 'carimbo', 0.45], [T.ve + 0.05, 'ceu_abre', 0.4],
+    [at(111), 'vento_a', 0.25, T.el - at(111)], [T.via, 'agua', 0.2, T.el - T.via],
+    [T.el + 0.3, 'carimbo', 0.45],
     [at(112), 'grilos', 0.25, T.ela - at(112)], [T.ela, 'vento_a', 0.3, T.e112 - T.ela],
     [T.e112, 'grilos', 0.2, at(113) - T.e112], [T.e112 + 0.1, 'ceu_abre', 0.45], [T.deus112, 'sino_grave', 0.25],
     [at(113), 'brisa', 0.2, T.manda - at(113)], [at(113) + 0.6, 'pano', 0.2],
@@ -294,8 +284,8 @@ const BLOCO_13 = (() => {
     { a: at(110), b: T.nao, f: scPergunta, ref: null, cut: true, dark: true },
     { a: T.nao, b: T.nem, f: scSarcaMem, ref: [[T.nao, 'Êxodo 3:2']], cut: true, dark: true },
     { a: T.nem, b: at(111), f: scMonteMem, ref: [[T.nem, 'Gênesis 22:6']], cut: true, dark: true },
-    { a: at(111), b: T.o2, f: scHagar, ref: [[at(111), 'Gênesis 16:13']], cut: true, dark: true },
-    { a: T.o2, b: at(112), f: scSetimo, ref: null, cut: true, dark: true },
+    { a: at(111), b: T.el, f: scHagar, ref: [[at(111), 'Gênesis 16:13']], cut: true, dark: true },
+    { a: T.el, b: at(112), f: (t) => nomeCard(t, T.el, 7, { heb: pw(111, 'El'), trad: T.o2 - 0.15, dur: 0.9 }), ref: null, cut: true, dark: true },
     { a: at(112), b: T.se3, f: scSozinha, ref: null, cut: true, dark: true },
     { a: T.se3, b: T.ela, f: scNinguem, ref: null, cut: true, dark: true },
     { a: T.ela, b: T.e112, f: scDeserto, ref: null, cut: true, dark: true },

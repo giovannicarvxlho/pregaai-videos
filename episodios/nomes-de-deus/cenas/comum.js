@@ -355,26 +355,54 @@ function arbusto(x, y, s, t, seed = 1) {
   for (let i = 0; i < 16; i++) g += `<path d="M ${f1((r() - 0.5) * 420)} ${f1(-40 - r() * 220)} q 12 -14 24 0" fill="none" stroke="#3A5E2C" stroke-width="4" stroke-linecap="round"/>`;
   return G(x, y, s, g);
 }
+// As costas da roupa (túnica comum e roupa de hoje; os outros trajes devolvem '' e ficam com a frente do fig).
+function costasTorso(c) {
+  if (c.costume && c.costume !== 'moderno') return '';
+  const robe = c.robe, id = 'jc' + (UID++);
+  let g = `<path d="${ROBE}" fill="${robe}" ${stk(6.5)}/><clipPath id="${id}"><path d="${ROBE}"/></clipPath><g clip-path="url(#${id})">`;
+  if (c.costume === 'moderno' || c.moderno) {
+    const jeans = c.jeans || '#2E3A52';
+    g += `<path d="M -130 -150 L 130 -150 L 130 -20 L -130 -20 Z" fill="${jeans}"/><path d="M 0 -146 L 0 -24" stroke="${shade(jeans, 0.7)}" stroke-width="7"/>` +
+      `<path d="M -132 -158 L 132 -158" stroke="${shade(robe, 0.72)}" stroke-width="9"/><path d="M 0 -322 L 0 -164" stroke="${shade(robe, 0.84)}" stroke-width="5"/>` +
+      `<path d="M -70 -120 l 44 0 l 0 34 q -22 12 -44 0 Z M 26 -120 l 44 0 l 0 34 q -22 12 -44 0 Z" fill="none" stroke="${shade(jeans, 0.7)}" stroke-width="4"/>`;
+  } else {
+    g += `<path d="M -52 -150 Q -46 -100 -54 -42 M 50 -156 Q 44 -100 54 -42 M 0 -160 L 0 -42" fill="none" stroke="${shade(robe, 0.84)}" stroke-width="5" stroke-linecap="round"/>` +
+      `<path d="M -62 -322 Q 0 -296 62 -322" fill="none" stroke="${shade(robe, 0.84)}" stroke-width="5" stroke-linecap="round"/>` +
+      `<path d="M -124 -190 L 124 -190 L 124 -166 L -124 -166 Z" fill="${c.sash || '#9C8268'}" ${stk(4.5)}/>`;
+  }
+  g += `<rect x="-130" y="-340" width="260" height="320" fill="url(#jzShBody)"/></g>`;
+  return g + `<path d="${ROBE}" fill="none" ${stk(6.5)}/>`;
+}
 // O boneco visto de costas (mesmas opções do fig; o.luz [lado, força]: contorno de luz na nuca). Devolve as camadas + tudo.
 function costas(o) {
-  const c = o.c, F = fig({ ...o, face: {}, c: { ...c, beard: false } });
+  const c = o.c, longo = c.hairType === 'jez', F = fig({ ...o, face: {}, c: { ...c, beard: false, hairType: longo ? null : c.hairType } });
   const s = o.s || 1, fx = o.flip ? -1 : 1, wk = o.walk, sw = wk == null ? 0 : Math.sin(wk);
   const bob = (o.bob || 0) - (wk == null ? 0 : Math.abs(sw) * 13), sq = o.squash || 0, lean = (o.lean || 0) + (wk == null ? 0 : sw * 4.5);
   const hc = c.hair || '#2A1D16', luz = o.luz || [0, 0];
   let h = `<ellipse cx="-100" cy="8" rx="17" ry="25" fill="${c.skin}" ${stk(5.5)}/><ellipse cx="100" cy="8" rx="17" ry="25" fill="${c.skin}" ${stk(5.5)}/>`;
-  if (c.hairType === 'cloth') h += `<path d="M -104 -20 C -118 40 -128 96 -116 138 L 116 138 C 128 96 118 40 104 -20 Z" fill="${c.cloth}" ${stk(6)}/>`;
+  if (c.hairType === 'cloth') h += `<path d="M -104 -20 C -118 40 -128 96 -116 138 Q 0 156 116 138 C 128 96 118 40 104 -20 A 106 106 0 0 0 -104 -20 Z" fill="${c.cloth}" ${stk(6.5)}/>`;
   if (c.mechas) h += `<circle r="100" fill="${shade(c.skin, 0.85)}" ${stk(6.5)}/>` + cabeloCostas(hc);
-  else h += `<circle r="100" fill="${c.hairType === 'cloth' ? c.cloth : hc}" ${stk(6.5)}/>`;
+  else if (c.hairType !== 'cloth') h += `<circle r="100" fill="${hc}" ${stk(6.5)}/>`;
   if (c.mechas) {} else if (c.hairType !== 'cloth') h += `<path d="M -54 70 Q 0 104 54 70 Q 40 96 0 99 Q -40 96 -54 70 Z" fill="${shade(c.skin, 0.8)}"/>` +
     `<path d="M -60 -60 Q -20 -40 -30 20 M 10 -80 Q 40 -40 26 30 M 56 -50 Q 70 -10 60 40" fill="none" stroke="${shade(hc, 1.6)}" stroke-width="5" stroke-linecap="round" opacity="0.5"/>`;
-  else h += `<path d="M -70 -60 Q -46 20 -62 92 M -28 -80 Q -14 10 -24 98 M 28 -80 Q 14 10 24 98 M 70 -60 Q 46 20 62 92" fill="none" stroke="${shade(c.cloth, 0.78)}" stroke-width="6" stroke-linecap="round"/>` +
+  else h += `<path d="M -74 -10 Q -66 60 -80 132 M -26 -24 Q -20 60 -28 142 M 26 -24 Q 20 60 28 142 M 74 -10 Q 66 60 80 132" fill="none" stroke="${shade(c.cloth, 0.8)}" stroke-width="5" stroke-linecap="round"/>` +
     `<path d="M -102 -34 C -70 -60 70 -60 102 -34" fill="none" stroke="${c.band || '#7B7471'}" stroke-width="13" stroke-linecap="round"/>` +
-    `<path d="M -6 -50 Q -30 -10 -24 30 M 6 -50 Q 26 -14 30 22" fill="none" stroke="${c.band || '#7B7471'}" stroke-width="10" stroke-linecap="round"/><circle cx="0" cy="-50" r="11" fill="${c.band || '#7B7471'}" ${stk(4)}/>`;
-  h += `<circle r="96.5" fill="url(#jzShHead)"/>`;
+    `<path d="M -5 -50 Q -16 -30 -14 -12 M 5 -50 Q 16 -32 17 -16" fill="none" stroke="${c.band || '#7B7471'}" stroke-width="8" stroke-linecap="round"/><circle cx="0" cy="-50" r="9" fill="${c.band || '#7B7471'}" ${stk(4)}/>`;
+  // cabelo comprido: de costas ele cai por cima das costas, numa peça só com a cabeça (sem orelha nem nuca à mostra)
+  if (longo) h = `<g transform="scale(0.84 1)"><path d="M -106 -30 C -126 -150 126 -150 106 -30 C 116 30 128 90 132 142 Q 92 164 48 150 Q 0 170 -48 150 Q -92 164 -132 142 C -128 90 -116 30 -106 -30 Z" fill="${hc}" ${stk(6.5)}/>` +
+    `<path d="M -84 10 Q -90 80 -98 136 M -44 30 Q -47 95 -50 146 M 0 40 Q 1 100 0 156 M 44 30 Q 47 95 50 146 M 84 10 Q 90 80 98 136" fill="none" stroke="#4A4A5A" stroke-width="5" stroke-linecap="round" opacity="0.55"/>` +
+    `<path d="M -70 -62 Q -30 -96 30 -92" fill="none" stroke="#6A6A7A" stroke-width="7" stroke-linecap="round" opacity="0.35"/></g>`;
+  else h += `<circle r="96.5" fill="url(#jzShHead)"/>`;
   if (luz[1] > 0.01) h += `<path d="M ${f1(luz[0] * 30)} -96 A 98 98 0 0 ${luz[0] > 0 ? 1 : 0} ${f1(luz[0] * 98)} 20" fill="none" stroke="#FFB866" stroke-width="9" stroke-linecap="round" opacity="${r3(luz[1])}"/>`;
   const nuca = `<g transform="translate(${f1(o.x)} ${f1(o.y)}) rotate(${f1(lean)}) scale(${r3(s * fx * (1 + sq * 0.6))} ${r3(s * (1 - sq))})"><g transform="translate(0 ${f1(bob)})"><g transform="translate(${f1(o.hx || 0)} ${f1(-398 + (o.hy || 0))}) rotate(${f1(o.tilt || 0)} 0 92)">${h}</g></g></g>`;
+  // as costas da roupa: sem o nó da faixa nem as dobras da frente (o fig só desenha a frente)
+  const env = (inner) => `<g transform="translate(${f1(o.x)} ${f1(o.y)}) rotate(${f1(lean)}) scale(${r3(s * fx * (1 + sq * 0.6))} ${r3(s * (1 - sq))})"><g transform="translate(0 ${f1(bob)})">${inner}</g></g>`;
+  const dorso = costasTorso(c);
+  if (dorso) F.corpo = env(dorso + `<ellipse cx="${f1(o.hx || 0)}" cy="-304" rx="74" ry="15" fill="#000" opacity="0.16"/>`);
+  // a mão que está na frente do peito fica escondida pelo corpo
+  const naFrente = (a) => a && a.to && !a.front && Math.abs(a.to[0]) < 96 && a.to[1] > -330 && a.to[1] < -40;
   const R = { ...F, cabeca: nuca };
-  const bk = (a) => a && a.back, fr = (a) => a && a.front;
+  const bk = (a) => (a && a.back) || naFrente(a), fr = (a) => a && a.front;
   R.tudo = F.sombra + F.tras + F.pes + (bk(o.armL) ? F.bracoL : '') + (bk(o.armR) ? F.bracoR : '') + F.corpo +
     (!bk(o.armL) && !fr(o.armL) ? F.bracoL : '') + (!bk(o.armR) && !fr(o.armR) ? F.bracoR : '') + F.ombros + nuca + (fr(o.armL) ? F.bracoL : '') + (fr(o.armR) ? F.bracoR : '');
   return R;
@@ -581,17 +609,20 @@ function templo(x, y, s, o = {}) {
 // n, nome ('|' quebra a linha), referência, quem deu o nome (deus: Deus disse; altar; lugar; hagar: uma pessoa a Deus)
 const NOMES = [null,
   { nome: 'EU SOU', ref: 'Êxodo 3:14', quem: 'deus' },
-  { nome: 'DEUS|TODO-PODEROSO', ref: 'Gênesis 17:1', quem: 'deus' },
-  { nome: 'O SENHOR|QUE OS CURA', ref: 'Êxodo 15:26', quem: 'deus' },
-  { nome: 'O SENHOR É|MINHA BANDEIRA', ref: 'Êxodo 17:15', quem: 'altar' },
-  { nome: 'O SENHOR|É PAZ', ref: 'Juízes 6:24', quem: 'altar' },
-  { nome: 'O SENHOR|PROVERÁ', ref: 'Gênesis 22:14', quem: 'lugar' },
-  { nome: 'O DEUS|QUE ME VÊ', ref: 'Gênesis 16:13', quem: 'hagar' },
+  { nome: 'DEUS|TODO-PODEROSO', heb: 'EL SHADDAI', ref: 'Gênesis 17:1', quem: 'deus' },
+  { nome: 'O SENHOR|QUE OS CURA', heb: 'JEOVÁ RAFÁ', ref: 'Êxodo 15:26', quem: 'deus' },
+  { nome: 'O SENHOR É|MINHA BANDEIRA', heb: 'JEOVÁ NISSI', ref: 'Êxodo 17:15', quem: 'altar' },
+  { nome: 'O SENHOR|É PAZ', heb: 'JEOVÁ SHALOM', ref: 'Juízes 6:24', quem: 'altar' },
+  { nome: 'O SENHOR|PROVERÁ', heb: 'JEOVÁ JIRÉ', ref: 'Gênesis 22:14', quem: 'lugar' },
+  { nome: 'O DEUS|QUE ME VÊ', heb: 'EL ROÍ', ref: 'Gênesis 16:13', quem: 'hagar' },
 ];
 // Cartão de cada nome (cena inteira, devolve out()): fundo escuro e quente; em cima, as sete marcas numa fila (as de
 // antes acesas, a de agora batendo com um anel, as que faltam tracejadas); no meio, "1º NOME" em dourado; embaixo, o
 // nome em Gasoek One, palavra por palavra, e a referência pequena. t0: início; a marca bate em t0 + 0,3 s (som 'marca'
 // em t0 + 0,3); o nome entra até t0 + 1,3 s. o.sub: linha pequena no lugar da referência (ex.: 'NOME DE UM ALTAR').
+// o.heb: o instante em que o nome em hebraico é falado (ele entra grande, e a tradução fica embaixo); o.trad: o
+// instante da tradução, quando ela vem depois do hebraico (o.dur: quanto dura a fala dela). o.tempos: o instante de
+// cada palavra da tradução grande, para ela entrar junto com a fala (sem isso, entra de t0 + 0,45 a t0 + 1,4).
 // o.ouro (true: o nome em dourado, para o 7º).
 function nomeCard(t, t0, n, o = {}) {
   const N = NOMES[n], T = t - t0, [tx, ty] = tremor(t, t0 + 0.3, 9, 0.3);
@@ -608,15 +639,43 @@ function nomeCard(t, t0, n, o = {}) {
   s += `<text x="960" y="400" text-anchor="middle" font-family="Gasoek One" font-size="54" letter-spacing="7" fill="#E4B750" opacity="${r3(op)}">${n}º NOME</text>`;
   const linhas = N.nome.split('|'), palavras = linhas.map((l) => l.split(' ')), total = palavras.flat().length; let k = 0;
   const fs = Math.min(124, Math.floor(1500 / Math.max(...linhas.map((l) => l.length)) * 1.15));
-  linhas.forEach((l, li) => {
+  const cor = o.ouro ? '#FFD45C' : '#FFF6E8';
+  // a tradução em duas linhas grandes (o cartão de antes): palavra por palavra a partir de T = 0,45
+  const grande = () => { let g = ''; linhas.forEach((l, li) => {
     let txt = '';
-    palavras[li].forEach((w) => { const a = clamp(prog(T, 0.45 + (k / total) * 0.8, 0.6 + (k / total) * 0.8)); k++; txt += `<tspan opacity="${r3(a)}">${w} </tspan>`; });
-    s += `<text x="960" y="${560 + li * (fs + 16)}" text-anchor="middle" font-family="Gasoek One" font-size="${fs}" fill="${o.ouro ? '#FFD45C' : '#FFF6E8'}" stroke="#1C1620" stroke-width="12" paint-order="stroke">${txt}</text>`;
-  });
-  const yr = 560 + linhas.length * (fs + 16) + 10;
-  s += `<text x="960" y="${yr}" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="40" letter-spacing="4" fill="#E4B750" opacity="${r3(clamp(prog(T, 1.2, 1.5)) * 0.9)}">${(o.sub || N.ref).toUpperCase()}</text>`;
+    palavras[li].forEach((w) => { const a = o.tempos ? clamp(prog(t, o.tempos[k] - 0.05, o.tempos[k] + 0.12)) : clamp(prog(T, 0.45 + (k / total) * 0.8, 0.6 + (k / total) * 0.8)); k++; txt += `<tspan opacity="${r3(a)}">${w} </tspan>`; });
+    g += `<text x="960" y="${560 + li * (fs + 16)}" text-anchor="middle" font-family="Gasoek One" font-size="${fs}" fill="${cor}" stroke="#1C1620" stroke-width="12" paint-order="stroke">${txt}</text>`;
+  }); return g; };
+  const sub = (y, a) => `<text x="960" y="${y}" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="40" letter-spacing="4" fill="#E4B750" opacity="${r3(a * 0.9)}">${(o.sub || N.ref).toUpperCase()}</text>`;
+  let tx2 = 0, ty2 = 0;
+  if (N.heb && o.heb != null) {
+    // com o nome em hebraico: ele grande e dourado, carimbado quando é falado (o.heb), e a tradução numa linha embaixo.
+    // o.trad (a tradução vem depois): ela entra palavra por palavra a partir de o.trad. Sem o.trad (a tradução veio
+    // antes, na fala de Deus): o cartão abre com a tradução grande, que encolhe para baixo quando o hebraico chega.
+    const fsH = Math.min(168, Math.floor(1500 / N.heb.length * 1.15)), kH = prog(t, o.heb - 0.06, o.heb + 0.16);
+    const uma = N.nome.replace('|', ' '), pal = uma.split(' '), fsT = Math.min(70, Math.floor(1500 / uma.length * 1.5));
+    [tx2, ty2] = tremor(t, o.heb + 0.08, 7, 0.28);
+    let yH = 590, aT = 1;
+    if (o.trad != null) {
+      const sobe = E.inOut(prog(t, o.trad - 0.3, o.trad + 0.15)); yH = lerp(650, 590, sobe);
+      let txt = ''; pal.forEach((w, wi) => { const d = (o.dur || 0.9) * wi / pal.length; txt += `<tspan opacity="${r3(clamp(prog(t, o.trad + d - 0.05, o.trad + d + 0.12)))}">${w} </tspan>`; });
+      s += `<text x="960" y="712" text-anchor="middle" font-family="Gasoek One" font-size="${fsT}" fill="#FFF6E8" stroke="#1C1620" stroke-width="9" paint-order="stroke">${txt}</text>`;
+      aT = clamp(prog(t, o.trad + (o.dur || 0.9) + 0.1, o.trad + (o.dur || 0.9) + 0.4));
+    } else {
+      const troca = E.inOut(prog(t, o.heb - 0.34, o.heb - 0.04));
+      if (troca < 1) s += `<g opacity="${r3(1 - troca)}" transform="translate(960 ${f1(lerp(600, 700, troca))}) scale(${r3(lerp(1, 0.56, troca))}) translate(-960 -600)">${grande()}</g>`;
+      if (troca > 0) s += `<text x="960" y="712" text-anchor="middle" font-family="Gasoek One" font-size="${fsT}" fill="#FFF6E8" stroke="#1C1620" stroke-width="9" paint-order="stroke" opacity="${r3(troca)}">${uma}</text>`;
+      aT = clamp(prog(t, o.heb + 0.5, o.heb + 0.8));
+    }
+    if (kH > 0) s += `<g transform="translate(960 ${f1(yH)}) scale(${r3(lerp(1.55, 1, EZ.snap(kH)))})" opacity="${r3(clamp(kH * 3))}"><text x="0" y="0" text-anchor="middle" font-family="Gasoek One" font-size="${fsH}" fill="#FFD45C" stroke="#1C1620" stroke-width="14" paint-order="stroke">${N.heb}</text></g>`;
+    s += sub(796, aT);
+  } else {
+    s += grande();
+    const fimT = o.tempos ? o.tempos[o.tempos.length - 1] + 0.3 - t0 : 1.2;
+    s += sub(560 + linhas.length * (fs + 16) + 10, clamp(prog(T, fimT, fimT + 0.3)));
+  }
   const z = 1 + 0.045 * prog(T, 0, 3) + 0.03 * (1 - EZ.snap(prog(T, 0.2, 0.4)));
-  return out(cam(s, 960, 540, z, tx, ty), { vig: 1.3 });
+  return out(cam(s, 960, 540, z, tx + tx2, ty + ty2), { vig: 1.3 });
 }
 // As sete marcas pequenas numa fila, para a recapitulação (bloco 10): acesas até n, com o rótulo de quem deu o nome
 // embaixo de cada uma quando o.rotulo. (x, y): o centro da fila; k: escala; o.k (0 a 1: entram uma a uma).

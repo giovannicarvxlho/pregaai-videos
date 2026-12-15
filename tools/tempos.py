@@ -17,7 +17,7 @@ _spec = importlib.util.spec_from_file_location('juntar', os.path.join(AQUI, 'jun
 juntar = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(juntar)
 
-TELA = [('Prega aí', 'PregaAI'), ('Prega A.I.', 'PregaAI')]  # grafia da voz -> grafia da tela (português e inglês)
+TELA = [('Prega aí', 'PregaAI'), ('Prega A.I.', 'PregaAI'), ('sêde', 'sede')]  # grafia da voz -> grafia da tela (português e inglês)
 BLOCO = 28  # letras por bloco da legenda (README)
 SYL = 1 / 5.35  # segundos por sílaba, para palavra sem par
 LIGA = set('e o a os as de do da dos das no na nos nas em um uma uns umas que pra para com por ao aos se sem'.split())
