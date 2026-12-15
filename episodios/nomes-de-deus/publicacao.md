@@ -2,7 +2,62 @@
 
 **Episódio:** nomes-de-deus · **Palavra-chave principal:** nomes de Deus · **Base bíblica:** Gênesis 16; 17; 21; 22; Êxodo 3; 15; 17; Juízes 6 (NVI)
 
-Longo 16:9 de ~10:13 (versão 2, de 2026-12-15: nomes em hebraico na fala e nos cartões, música composta para o vídeo e efeitos refeitos) no molde das 7 frases na cruz (lista numerada, pausa do app no meio, o sétimo guardado para o fim), só para TikTok e Instagram. Roteiro aprovado pelo Giovanni em 2026-12-15, com as correções da revisão bíblica. A pausa do app já diz "O link tá na bio", então um vídeo só serve às duas redes. Só os textos das seções TikTok e Instagram vão para o pacote; o calendário e as configurações ficam na última seção.
+Longo 16:9 de ~10:13 (versão 2, de 2026-12-15: nomes em hebraico na fala e nos cartões, música composta para o vídeo e efeitos refeitos) no molde das 7 frases na cruz (lista numerada, pausa do app no meio, o sétimo guardado para o fim), para TikTok e Instagram; o YouTube entrou em 2026-12-15 (seção própria). Roteiro aprovado pelo Giovanni em 2026-12-15, com as correções da revisão bíblica. A pausa do app já diz "O link tá na bio", então um vídeo só serve às duas redes. Só os textos das seções TikTok e Instagram vão para o pacote; o calendário e as configurações ficam na última seção.
+
+## YouTube
+
+Entrou em 2026-12-15, a pedido do Giovanni (o vídeo nasceu só para TikTok e Instagram): a mesma versão do vídeo. A pausa do app diz "o link tá na bio"; no YouTube o link está na descrição. Embalagem pensada para o CTR dos sugeridos (MARK1, "CTR e retenção dos longos do YouTube"): o título abre a pergunta e traz o termo de busca; a miniatura A tira o candidato óbvio ("NÃO FOI MOISÉS") e a B mostra o rosto de quem deu o nome, sem dizer quem é.
+
+### Longo: `youtube/longo.mp4`
+
+**Título**
+```
+QUEM DEU UM NOME A DEUS? OS 7 NOMES DE DEUS NA BÍBLIA
+```
+
+**Miniaturas (Testar e comparar):** `youtube/miniatura-a.jpg` (sobe primeiro) e `youtube/miniatura-b.jpg`
+
+**Descrição**
+```
+Quem foi a única pessoa da Bíblia que deu um nome a Deus? Não foi Moisés na sarça. Nem Abraão no monte. Nem Gideão diante do fogo.
+
+Alguns dos nomes de Deus que a gente mais ouve são, na Bíblia, o nome de um lugar ou de um altar. Neste vídeo, os sete nomes, cada um no momento em que nasceu: Eu Sou, El Shaddai (o Deus Todo-poderoso), Jeová Rafá (o Senhor que os cura), Jeová Nissi (o Senhor é minha bandeira), Jeová Shalom (o Senhor é Paz) e Jeová Jiré (o Senhor proverá).
+
+E o sétimo: o único que uma pessoa deu ao próprio Deus. Ninguém esperava que fosse essa pessoa.
+
+📖 Base bíblica: Gênesis 16; 17; 21; 22; Êxodo 3; 15; 17; Juízes 6 (NVI)
+
+⏱️ Capítulos
+00:00 Quem deu um nome a Deus?
+00:39 Na Bíblia, nome era história
+01:02 1º nome: Eu Sou
+01:59 2º nome: El Shaddai
+02:48 3º nome: Jeová Rafá
+03:25 4º nome: Jeová Nissi
+04:30 5º nome: Jeová Shalom
+05:40 6º nome: Jeová Jiré
+07:00 Seis nomes, e nenhum dado por uma pessoa
+07:21 7º nome: o que uma pessoa deu a Deus
+09:05 E Deus continuou vendo
+
+📱 Plano de leitura da Bíblia sob medida, na App Store e na Google Play: pregaai.com/?utm_source=youtube&utm_medium=descricao&utm_campaign=nomes-de-deus
+
+#históriasbíblicas #nomesdedeus #bíblia
+
+Apple e App Store são marcas da Apple Inc., registradas nos EUA e em outros países. Google Play e o logotipo do Google Play são marcas da Google LLC.
+```
+
+**Tags**
+```
+nomes de deus, os 7 nomes de deus, nomes de deus na bíblia, jeová jiré, jeová rafá, jeová nissi, jeová shalom, el shaddai, el roí, o deus que me vê, eu sou o que sou, hagar, histórias bíblicas, PregaAI
+```
+
+**Comentário fixado**
+```
+"Este foi o nome que ela deu ao Senhor que lhe havia falado: Tu és o Deus que me vê." (Gênesis 16:13)
+
+Se você conhece alguém que anda se sentindo invisível, manda esse vídeo pra essa pessoa. 👇
+```
 
 ## TikTok
 

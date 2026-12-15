@@ -1,0 +1,33 @@
+# Arte da miniatura A do longo no YouTube (contradição: o herói famoso que NÃO deu o nome; padrão de 2026-12-03).
+# Para gerar no ChatGPT: anexe episodios/jezabel-historia/miniatura-arte.jpg como Imagem 1 e cole o texto abaixo da linha.
+# Texto da capa, posto por código depois (não vai na arte): "NÃO FOI MOISÉS", no alto à esquerda. Com o título
+# "QUEM DEU UM NOME A DEUS?", a capa tira o candidato óbvio e deixa a pergunta aberta (o molde do longo dos guardas).
+#   Momento: Moisés vê a sarça em chamas que não se consome, no monte Horebe (Êxodo 3:1-3)  Herói: Moisés
+#   Emoção: espanto ("Que impressionante!", 3:3)  Luz: entardecer azul, com o fogo da sarça iluminando o rosto
+#   Diferente da miniatura B em: herói (homem famoso × mulher desconhecida), emoção (espanto × comoção com lágrimas),
+#   luz (fogo laranja no azul × dia claro e dourado), lado do rosto (direita × esquerda), com texto × sem texto
+#   Conferido na NVI: Moisés pastoreava o rebanho de Jetro e chegou a Horebe (3:1); a sarça em chamas não era consumida
+#   (3:2); "Que impressionante! Por que a sarça não se queima?" (3:3); Moisés pergunta o nome (3:13) e Deus mesmo o diz:
+#   "Eu Sou o que Sou" (3:14). Ele só cobre o rosto no 3:6: a arte fica no 3:2-3, antes disso. Idade: 80 anos (7:7).
+#   O Anjo do Senhor aparece "numa chama de fogo" (3:2), sem descrição: na arte, só o fogo, sem figura nem rosto.
+-----------------------------------------------------------------------------------------------------------------------
+
+WHAT TO CREATE: A YouTube thumbnail, 16:9 landscape, for a Bible-story video, with NO text. Story (Exodus 3:1-3): Moses, an old shepherd, is in the desert at Mount Horeb. He sees a bush that is on fire, but the fire does not burn it up. He stares at it, amazed, and comes closer to look.
+
+ROLE OF THE REFERENCE:
+- Image 1 controls ONLY the visual style: this stylized 3D animated feature-film look, the expressive adult faces, the rich materials, the saturated colors and the high contrast. Do NOT copy its characters, setting or composition.
+
+COMPOSITION: one continuous full-bleed scene, no split panels. Keep everything important inside the central area, with some empty margin on the left and right edges and at the very top and bottom (the image will be cropped).
+- RIGHT THIRD, very large (head and shoulders fill about 60% of the image height, eyes on the upper-right third line): MOSES, a man about eighty years old, weathered brown skin, deep wrinkles, long gray-white beard and hair, a simple cream head cloth with a dark cord, a rough brown shepherd's cloak, the top of a wooden shepherd's staff in his hand. He is turned to the left, looking at the fire. Expression: pure astonishment, eyebrows raised high, eyes wide open with the orange flames reflected in them, mouth slightly open.
+- LOWER LEFT TO CENTER, in sharp focus: a desert thorn bush wrapped in bright orange-gold flames, with its branches and small green leaves clearly intact and unburned inside the fire, sparks rising.
+- BACKGROUND, slightly out of focus: the dark rocky slope of a desert mountain.
+- UPPER LEFT: leave a wide, calm, empty area of plain deep-blue sky with no stars, no clouds and no details (a title will be added there later).
+Only these 3 elements: Moses, the burning bush, the mountain.
+
+EXACT TEXT: none. No letters, no captions, no numbers, no logos, no watermark, no arrows, no circles, no borders, no frames.
+
+VISUAL STYLE: still from a high-end stylized 3D animated feature film, same style as Image 1. A BRIGHT, luminous blue dusk, not a dark image: saturated deep-blue and teal sky, the fire as a strong warm key light on the left side of Moses' face, a cool blue rim light on the back of his head and shoulder. High contrast between the orange fire and the blue sky. Palette: about 55% deep blue and teal (sky, mountain, shadows), 30% orange and gold (fire, light on the face), 15% cream and warm brown (cloth, skin).
+
+RESTRICTIONS: no angel figure, no face or human shape inside the fire, no wings, no halo; no stone tablets; no horns or light rays on Moses' head; no sheep or other people; no modern objects; the bush must not look burned or blackened; correct anatomy (face, eyes, exactly five fingers on the visible hand); nothing essential in the bottom-right corner (the video length is shown there).
+
+QUALITY: sharp focus on Moses' face and on the burning bush; few large shapes with strong silhouettes, readable when reduced to 10% of its size.
