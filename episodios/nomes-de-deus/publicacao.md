@@ -2,7 +2,7 @@
 
 **Episódio:** nomes-de-deus · **Palavra-chave principal:** nomes de Deus · **Base bíblica:** Gênesis 16; 17; 21; 22; Êxodo 3; 15; 17; Juízes 6 (NVI)
 
-Longo 16:9 de ~10:13 (versão 2, de 2026-12-15: nomes em hebraico na fala e nos cartões, música composta para o vídeo e efeitos refeitos) no molde das 7 frases na cruz (lista numerada, pausa do app no meio, o sétimo guardado para o fim), para TikTok e Instagram; o YouTube entrou em 2026-12-15 (seção própria). Roteiro aprovado pelo Giovanni em 2026-12-15, com as correções da revisão bíblica. A pausa do app já diz "O link tá na bio", então um vídeo só serve às duas redes. Só os textos das seções TikTok e Instagram vão para o pacote; o calendário e as configurações ficam na última seção.
+Longo 16:9 de ~9:41 (versão 3, de 2026-12-15: a versão 2, com nomes em hebraico na fala e nos cartões, música composta para o vídeo e efeitos refeitos, enxugada em 7 frases a pedido do Giovanni, `corte.json`; a versão inteira tem 10:13) no molde das 7 frases na cruz (lista numerada, pausa do app no meio, o sétimo guardado para o fim), para TikTok e Instagram; o YouTube entrou em 2026-12-15 (seção própria). Roteiro aprovado pelo Giovanni em 2026-12-15, com as correções da revisão bíblica. A pausa do app já diz "O link tá na bio", então um vídeo só serve às duas redes. Só os textos das seções TikTok e Instagram vão para o pacote; o calendário e as configurações ficam na última seção.
 
 ## YouTube
 
@@ -29,16 +29,16 @@ E o sétimo: o único que uma pessoa deu ao próprio Deus. Ninguém esperava que
 
 ⏱️ Capítulos
 00:00 Quem deu um nome a Deus?
-00:39 Na Bíblia, nome era história
-01:02 1º nome: Eu Sou
-01:59 2º nome: El Shaddai
-02:48 3º nome: Jeová Rafá
-03:25 4º nome: Jeová Nissi
-04:30 5º nome: Jeová Shalom
-05:40 6º nome: Jeová Jiré
-07:00 Seis nomes, e nenhum dado por uma pessoa
-07:21 7º nome: o que uma pessoa deu a Deus
-09:05 E Deus continuou vendo
+00:39 Jacó pede o nome de Deus
+00:55 1º nome: Eu Sou
+01:47 2º nome: El Shaddai
+02:36 3º nome: Jeová Rafá
+03:13 4º nome: Jeová Nissi
+04:18 5º nome: Jeová Shalom
+05:25 6º nome: Jeová Jiré
+06:39 Seis nomes, e nenhum dado por uma pessoa
+06:55 7º nome: o que uma pessoa deu a Deus
+08:36 E Deus continuou vendo
 
 📱 Plano de leitura da Bíblia sob medida, na App Store e na Google Play: pregaai.com/?utm_source=youtube&utm_medium=descricao&utm_campaign=nomes-de-deus
 
