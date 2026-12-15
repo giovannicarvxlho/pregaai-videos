@@ -13,7 +13,7 @@ Longo 16:9 de ~9:41 (versão 3, de 2026-12-15: a versão 2, com nomes em hebraic
 QUEM DEU UM NOME A DEUS? OS 7 NOMES DE DEUS NA BÍBLIA
 ```
 
-**Miniaturas (Testar e comparar):** `youtube/miniatura-a.jpg` (sobe primeiro) e `youtube/miniatura-b.jpg`
+**Miniatura:** `youtube/miniatura-b.jpg`
 
 **Descrição**
 ```
@@ -111,8 +111,9 @@ Apple e App Store são marcas da Apple Inc. Google Play e o logotipo do Google P
 
 **YouTube:** entrou em 2026-12-15, a pedido do Giovanni (o vídeo nasceu só para TikTok e Instagram): a mesma versão do vídeo. A pausa do app diz "o link tá na bio"; no YouTube o link está na descrição. Embalagem pensada para o CTR dos sugeridos (MARK1, "CTR e retenção dos longos do YouTube"): o título abre a pergunta e traz o termo de busca; a miniatura A tira o candidato óbvio ("NÃO FOI MOISÉS") e a B mostra o rosto de quem deu o nome, sem dizer quem é.
 
+- **YouTube, 2026-12-15 (decisão do Giovanni: "Postar nomes hoje"):** sobe hoje só com a miniatura B (Hagar); a A (Moisés, "NÃO FOI MOISÉS") entra depois, no "Testar e comparar" do Studio, quando a arte dela existir (`miniatura-a-arte.prompt.txt`). Categoria Educação; "Conteúdo para crianças": Não; "Conteúdo alterado ou sintético": Sim; "Promoção paga": desmarcada; idioma Português (Brasil).
 - **Calendário sugerido:** TikTok 2026-12-17 18:00 (sozinho no dia, um dia depois do longo dos 4 cavaleiros no TikTok); Instagram 2026-12-17 19:00. A decidir com o Giovanni.
-- **Versão:** um vídeo só, `out/nomes-de-deus-som.mp4`, nas duas redes (a pausa já diz "O link tá na bio"). Sem YouTube nesta entrega, a pedido do Giovanni.
+- **Versão:** um vídeo só, `out/nomes-de-deus-som.mp4`, nas duas redes (a pausa já diz "O link tá na bio"). O YouTube leva o mesmo arquivo.
 - **TikTok:** divulgação de conteúdo comercial ligada (a fala e a legenda citam o app); rótulo de conteúdo gerado por IA ligado; comentários, dueto e costura ligados; sem música do app. Antes de postar, confira o link do app na bio.
 - **Instagram:** vídeo acima de 90 s sobe pelo Meta Business Suite ("Criar publicação"), que não aceita capa personalizada; a capa em pé troca depois em Editar, miniatura, "Adicionar da galeria" (a conferir). "Informação de IA" ligado; "Compartilhar no feed" ligado. Link da bio: `pregaai.com/?utm_source=instagram&utm_medium=bio`.
 - **Comentários que vão aparecer:** "Gideão deu nome a Deus" (Juízes 6:24: o nome é do altar, "construiu ali um altar em honra do Senhor e lhe deu este nome") e "Melquisedeque chamou Deus de Altíssimo" (Gênesis 14:19: título usado, não nome dado). Resposta pronta no `roteiro.md`, cuidado 1.
