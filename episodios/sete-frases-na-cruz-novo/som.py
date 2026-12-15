@@ -1,419 +1,395 @@
 #!/usr/bin/env python3
-# Som do longo "As 7 frases de Jesus na cruz" (português, no estilo novo; molde: sete-frases-na-cruz-en/som.py): música,
-# efeitos e mixagem em cima do vídeo já renderizado (o vídeo não é recodificado).
+# Som do repost "As 7 frases de Jesus na cruz", versão 2 (2026-12-15), no molde do nomes-de-deus v2, que o Giovanni
+# aprovou ("estilo muito bom e trilha sonora excelente"). O que mudou em relação à primeira versão (trechos de música de
+# outros episódios e 270 efeitos, com 30 whooshes, sino e tinido repetidos):
+#   - Música composta para o vídeo (musica.py): uma peça por bloco, uma seção por trecho da narração, e o tema das
+#     quatro notas voltando em cada uma das 7 frases, cada vez com uma cor.
+#   - Respiros na narração (narracao.py, RESPIROS): depois de cada frase, a música abre (NIVEL e o bump do respiro);
+#     depois de "expirou", ela quase some, e o véu rasga em cima desse silêncio.
+#   - O lugar de cada cena (AMBIENTES): o Gólgota com vento, o jardim de noite, as tochas da prisão, a praça de manhã,
+#     a estrada com o povo, as trevas do meio-dia.
+#   - Efeitos da cena, cada um com altura e lado diferentes; os genéricos da lista das cenas saem (FORA), e o véu, o
+#     terremoto, a bacia de Pilatos e os dados das roupas vêm da biblioteca, gravados para esta história.
 #
-#   node episodios/sete-frases-na-cruz-novo/tempos_som.cjs     (efeitos das cenas -> som.json)
+#   node episodios/sete-frases-na-cruz-novo/tempos_som.cjs     (efeitos e tempos das cenas -> som.json)
+#   python3 episodios/sete-frases-na-cruz-novo/musica.py       (as peças, uma vez)
 #   python3 episodios/sete-frases-na-cruz-novo/som.py          (out/sete-frases-na-cruz-novo.mp4 -> out/sete-frases-na-cruz-novo-som.mp4)
-#   --so-fundo   grava também o fundo (música + efeitos, sem a voz), para medir
-#
-# - Voz: a trilha de áudio do próprio vídeo. Sempre na frente: a música abaixa enquanto a voz fala e sobe nas pausas.
-# - Música: trechos de peças da ElevenLabs Music já geradas para outros episódios (MUSICA_), um por clima, com um golpe
-#   de orquestra na medalha de cada uma das 7 frases (cartão capitulo). A chave não tem a permissão de música.
-# - Efeitos: a lista SOM do scenes.js (o instante vem da própria animação), da biblioteca assets/sons/; os que a
-#   biblioteca não tem (o véu rasgando, o terremoto, gota, rajada, golpe, marca) são feitos aqui.
-# - Mixagem: volume final em -14 LUFS, pico em -1,2 dBFS. Só numpy e ffmpeg.
-import json, os, subprocess, sys
+#   --so-audio   só o áudio (não precisa do vídeo) · --de A --ate B   só um trecho, para conferir depressa
+import importlib.util, json, os, re, subprocess, sys
 import numpy as np
 
-SR, CR = 48000, 1000
-AQUI = os.path.dirname(os.path.abspath(__file__)); RAIZ = os.path.normpath(os.path.join(AQUI, '..', '..'))
-SONS, BIB, EP = os.path.join(AQUI, 'sons'), os.path.join(RAIZ, 'assets', 'sons'), os.path.basename(AQUI)
-DET = os.path.join(RAIZ, 'episodios', 'jezabel-detalhe', 'sons')
-T = json.load(open(os.path.join(AQUI, 'som.json')))
-SP = T['SPEED']; vt = lambda x: x / SP                  # tempo da narração -> tempo do vídeo
-SEGS = [[vt(a), vt(b)] for a, b in T['SEGS']]; AUDIO_END, DUR = vt(T['AUDIO_END']), vt(T['DURATION'])
-T['SOM'] = [[vt(c[0]), c[1], c[2] if len(c) > 2 else 0.6] + ([vt(c[3])] if len(c) > 3 else []) for c in T['SOM']]
-N = int(round(DUR * SR))
-seg = lambda i: SEGS[i][0]; fim = lambda i: SEGS[i][1]; at = lambda i: SEGS[i][0] - 0.25 / SP
-PW = T['PW']; pw = lambda i, w: vt(PW[f'{i}:{w}'])   # palavras que a música usa (tempos_som.cjs)
-VIDEO = os.environ.get('VIDEO_VOZ') or os.path.join(RAIZ, 'out', EP + '.mp4')   # VIDEO_VOZ: outro arquivo de onde tirar a voz (teste)
+AQUI = os.path.dirname(os.path.abspath(__file__))
+RAIZ = os.path.dirname(os.path.dirname(AQUI))
+EP = os.path.basename(AQUI)
+SR = 48000
+VIDEO = os.path.join(RAIZ, 'out', EP + '.mp4')
 SAIDA = os.path.join(RAIZ, 'out', EP + '-som.mp4')
-db2 = lambda x: 10 ** (x / 20)
+T = json.load(open(os.path.join(AQUI, 'som.json'), encoding='utf-8'))
+SEGS, LIM, DUR = T['SEGS'], T['LIMITES'], T['DURATION']
+N = int(DUR * SR)
+db2 = lambda d: 10 ** (np.asarray(d, float) / 20)
 dB = lambda x: 20 * np.log10(np.maximum(x, 1e-9))
-rng = np.random.default_rng(7)
+at = lambda i: SEGS[i][0] - 0.25
+fim = lambda i: SEGS[i][1]
+spec = importlib.util.spec_from_file_location('musica', os.path.join(AQUI, 'musica.py')); musica = importlib.util.module_from_spec(spec); spec.loader.exec_module(musica)
+pw = musica.pw
+FRASES = {55: 1, 67: 2, 78: 3, 85: 4, 91: 5, 94: 6, 99: 7}       # a última fala de cada uma das 7 frases
+INICIO = {1: pw(55, 'Pai'), 2: pw(67, 'Eu'), 3: pw(77, 'Aí'), 4: pw(84, 'Eloí'), 5: pw(91, 'Tenho'), 6: pw(94, 'Está'), 7: pw(99, 'Pai')}
 
-# ------------------------------------------------------------------ leitura e medição
-def ler(nome, taxa=1.0):
-    """mp3 -> float estéreo a 48 kHz. taxa muda velocidade e altura juntas, como fita (0.85 = 15% mais lento e grave)."""
-    if os.path.isabs(nome): p = nome
-    else: p = next(c for c in (os.path.join(SONS, nome + '.mp3'), os.path.join(BIB, nome + '.mp3'), os.path.join(DET, nome + '.mp3'), os.path.join(RAIZ, 'episodios', nome + '.mp3')) if os.path.exists(c))
-    af = []
+
+# ------------------------------------------------------------------ ferramentas
+_cache = {}
+
+
+def ler(p, taxa=1.0, af=None):
+    ch = (p, round(taxa, 4), af)
+    if ch in _cache: return _cache[ch]
+    if not os.path.isabs(p):
+        p = next(c for c in (os.path.join(AQUI, 'sons', p + '.mp3'), os.path.join(RAIZ, 'assets', 'sons', p + '.mp3')) if os.path.exists(c))
+    f = []
     if taxa != 1.0:
         sr0 = int(subprocess.check_output(['ffprobe', '-v', 'error', '-select_streams', 'a:0', '-show_entries', 'stream=sample_rate', '-of', 'csv=p=0', p]).decode().split()[0])
-        af.append(f'asetrate={sr0 * taxa:.4f}')
-    af.append(f'aresample={SR}')
-    raw = subprocess.check_output(['ffmpeg', '-v', 'error', '-i', p, '-vn', '-af', ','.join(af), '-ac', '2', '-f', 'f32le', '-'])
-    return np.frombuffer(raw, np.float32).reshape(-1, 2).astype(np.float64)
-CACHE = {}
-def lerc(nome, taxa=1.0):
-    k = (nome, taxa)
-    if k not in CACHE: CACHE[k] = ler(nome, taxa)
-    return CACHE[k]
-def gravar(x, caminho):
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', '-c:a', 'pcm_s24le', caminho], input=x.astype(np.float32).tobytes(), check=True)
-def lufs(x):
-    r = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', '-af', 'ebur128=peak=true', '-f', 'null', '-'], input=x.astype(np.float32).tobytes(), capture_output=True)
-    txt = r.stderr.decode(); fm = txt[txt.rfind('Summary:'):]
-    return float(fm.split('I:')[1].split('LUFS')[0]), float(fm.split('Peak:')[1].split('dBFS')[0])
+        f.append(f'asetrate={sr0 * taxa:.3f}')
+    f.append(f'aresample={SR}')
+    if af: f.append(af)
+    raw = subprocess.check_output(['ffmpeg', '-v', 'error', '-i', p, '-vn', '-af', ','.join(f), '-ac', '2', '-f', 'f32le', '-'])
+    _cache[ch] = np.frombuffer(raw, np.float32).reshape(-1, 2).astype(np.float64)
+    return _cache[ch]
 
-# ------------------------------------------------------------------ filtros (fase zero, por FFT), em blocos para áudio longo
-def _fft(x):
-    n = len(x); m = 1 << (n - 1).bit_length()
-    return np.fft.rfft(x, m, axis=0), np.fft.rfftfreq(m, 1 / SR), n, m
-def _ganho(f, lo, hi, ordem):
-    g = np.ones_like(f)
-    if lo: g *= 1 / np.sqrt(1 + (lo / np.maximum(f, 1e-6)) ** (2 * ordem))
-    if hi: g *= 1 / np.sqrt(1 + (f / hi) ** (2 * ordem))
-    return g
-def _blocos(x, fn, bloco=30.0, borda=1.0):
-    """Aplica fn em pedaços de 30 s com 1 s de sobra de cada lado (filtro longo em 8 minutos estoura a memória)."""
-    if len(x) <= int((bloco + 2 * borda) * SR): return fn(x)
-    o = np.zeros_like(x); b, e = int(bloco * SR), int(borda * SR)
-    for i in range(0, len(x), b):
-        a0, a1 = max(0, i - e), min(len(x), i + b + e)
-        y = fn(x[a0:a1]); o[i:min(len(x), i + b)] = y[i - a0:i - a0 + min(b, len(x) - i)]
-    return o
-def passa(x, lo=None, hi=None, ordem=3):
-    def fn(y):
-        X, f, n, m = _fft(y); g = _ganho(f, lo, hi, ordem)
-        return np.fft.irfft(X * (g[:, None] if y.ndim == 2 else g), m, axis=0)[:n]
-    return _blocos(x, fn)
-def eq(x, pontos):
-    def fn(y):
-        X, f, n, m = _fft(y)
-        g = db2(np.interp(np.log10(np.maximum(f, 1)), np.log10([p[0] for p in pontos]), [p[1] for p in pontos]))
-        return np.fft.irfft(X * (g[:, None] if y.ndim == 2 else g), m, axis=0)[:n]
-    return _blocos(x, fn)
-def conv(x, h):
-    n = len(x) + len(h) - 1; m = 1 << (n - 1).bit_length()
-    return np.fft.irfft(np.fft.rfft(x, m, axis=0) * np.fft.rfft(h, m, axis=0), m, axis=0)[:n]
-def sala(rt=1.8, brilho=4500, pre=0.014, seed=1):
-    r = np.random.default_rng(seed); n = int(SR * rt * 1.4); t = np.arange(n) / SR
-    h = r.standard_normal((n, 2))
-    h = passa(h, lo=180, hi=brilho, ordem=1) * np.exp(-6.91 * t / rt)[:, None] + passa(h, lo=brilho, ordem=2) * np.exp(-6.91 * t / (rt * 0.35))[:, None] * 0.5
-    h = np.concatenate([np.zeros((int(SR * pre), 2)), h])
-    return h / np.sqrt((h ** 2).sum(0)).mean()
-SALA, ABERTO = sala(1.9, 4200, 0.018, 1), sala(0.9, 3000, 0.03, 2)
 
-# ------------------------------------------------------------------ envelopes
-def nivel(x, jan=0.03):
-    m = x.mean(1) if x.ndim == 2 else x
-    h = SR // CR; n = len(m) // h
-    p = (m[:n * h] ** 2).reshape(n, h).mean(1); k = max(1, int(jan * CR))
-    c = np.cumsum(np.concatenate([np.zeros(1), p])); i = np.arange(n)
-    a, b = np.maximum(0, i - k // 2), np.minimum(n, i + k // 2 + 1)
-    return np.sqrt((c[b] - c[a]) / (b - a))
-def seguidor(e, ataque=0.01, solta=0.25):
-    ka, ks = np.exp(-1 / (ataque * CR)), np.exp(-1 / (solta * CR)); o = np.empty_like(e); y = 0.0
-    for i, x in enumerate(e):
-        y = ka * y + (1 - ka) * x if x > y else ks * y + (1 - ks) * x
-        o[i] = y
-    return o
-def subir(g, n=None):
-    n = n or N
-    return np.interp(np.arange(n) / SR, (np.arange(len(g)) + 0.5) / CR, g)
-def rampa(n, sobe=True):
-    r = 0.5 - 0.5 * np.cos(np.pi * np.arange(n) / max(1, n))
-    return r if sobe else r[::-1]
-def fades(x, ent=0.004, sai=0.05):
+def suave(x, seg):
+    n = max(1, int(seg * SR)); c = np.cumsum(np.concatenate([[0.0], x]))
+    a = np.clip(np.arange(len(x)) - n // 2, 0, len(x)); b = np.clip(a + n, 0, len(x))
+    return (c[b] - c[a]) / np.maximum(b - a, 1)
+
+
+def rms(x): return float(np.sqrt((x ** 2).mean()) + 1e-12)
+
+
+def aparar(x, lim=-45):
+    e = suave(np.abs(x).max(1), 0.01); i = np.nonzero(e > e.max() * db2(lim))[0]
+    return x[i[0]:i[-1] + 1] if len(i) else x
+
+
+def fades(x, ent=0.01, sai=0.08):
     x = x.copy(); a, b = min(len(x), int(ent * SR)), min(len(x), int(sai * SR))
-    if a: x[:a] *= rampa(a)[:, None]
-    if b: x[-b:] *= rampa(b, False)[:, None]
+    if a: x[:a] *= np.linspace(0, 1, a)[:, None] ** 2
+    if b: x[-b:] *= np.linspace(1, 0, b)[:, None] ** 2
     return x
-def aparar(x, lim=-32):
-    e = nivel(x, 0.003); i = int(np.argmax(e > e.max() * db2(lim)))
-    return x[max(0, i * (SR // CR) - int(0.005 * SR)):]
+
+
 def pan(x, p):
-    a = (p + 1) * np.pi / 4
-    return x * np.array([np.cos(a), np.sin(a)]) * np.sqrt(2)
+    g = np.array([np.cos((p + 1) * np.pi / 4), np.sin((p + 1) * np.pi / 4)]) * np.sqrt(2)
+    return x * g[None, :]
 
-# ------------------------------------------------------------------ a mesa
-BUS = {k: np.zeros((N, 2)) for k in ('musica', 'amb', 'sfx')}
-def por(bus, x, t):
-    i = int(round(t * SR))
-    if i < 0: x, i = x[-i:], 0
-    x = x[:max(0, N - i)]
-    BUS[bus][i:i + len(x)] += x
-GRAVES = {'slam', 'tambor', 'baque', 'abertura', 'trovao', 'sino_grave', 'coracao', 'fogo_cai', 'carimbo'}
-def som(nome, t, pk=-12, taxa=1.0, p=0.0, ini=0.0, dur=None, ent=0.004, sai=0.06, no='ataque', rev=0.0, sala_=None, lo=None, hi=None, graves=False, x=None):
-    """Um efeito no instante t. no='pico': o ponto mais forte cai em t. graves=True dá harmônicos a um som só de grave (celular)."""
-    x = aparar(lerc(nome, taxa)) if x is None else x
-    if ini or dur: x = x[int(ini * SR):int((ini + dur) * SR) if dur else None]
-    if lo or hi: x = passa(x, lo, hi)
-    if graves: x = x + 0.6 * passa(np.tanh(x / (np.abs(x).max() + 1e-9) * 5) * np.abs(x).max(), lo=160, hi=2500)
-    x = fades(x, ent, sai); x = x / (np.abs(x).max() + 1e-9) * db2(pk)
-    d = int(np.argmax(nivel(x, 0.01))) / CR if no == 'pico' else 0.005
-    x = pan(x, p)
-    por('sfx', x, t - d)
-    if rev: por('sfx', conv(x, SALA if sala_ is None else sala_) * rev, t - d)
-    return x
-def laco(x, dur, xf=0.3):
-    n, k = int(dur * SR), int(xf * SR); o = np.zeros((n + len(x), 2)); i = 0
+
+def laco(x, dur, xf=0.5):
+    n = int(dur * SR); xf = min(xf, len(x) / SR / 3); k = int(xf * SR); o = np.zeros((n, 2)); i = 0; xx = fades(x, xf, xf)
     while i < n:
-        y = x.copy(); y[:k] *= rampa(k)[:, None]; y[-k:] *= rampa(k, False)[:, None]
-        o[i:i + len(y)] += y; i += len(x) - k
-    return o[k:k + n]
-def amb(nome, t0, t1, rms=-32, taxa=1.0, p=0.0, ent=0.3, sai=0.3, lo=None, hi=None, bus='amb', x=None):
-    x = aparar(lerc(nome, taxa)) if x is None else x
-    if lo or hi: x = passa(x, lo, hi)
-    y = laco(x, t1 - t0); y = y / (np.sqrt((y ** 2).mean()) + 1e-9) * db2(rms)
-    por(bus, pan(fades(y, ent, sai), p), t0)
-def ruido(n): return rng.standard_normal((n, 2))
-def golpe(t, pk=-8, cauda=1.2, estalo=-7):
-    """Golpe de cinema: o grave (com harmônicos), um corpo médio e o estalo, que é o que se ouve no celular."""
-    som('slam', t, pk=pk, graves=True, dur=cauda, sai=cauda * 0.8)
-    som('baque', t, pk=pk - 3, taxa=1.25, sai=0.25, rev=0.5)
-    n_ = int(0.5 * SR); e_ = np.interp(np.arange(n_) / SR, [0, 0.004, 0.05, 0.5], [0, 1, 0.25, 0]) ** 2
-    som(None, t, pk=pk + estalo, x=passa(ruido(n_), lo=1200, hi=5500) * e_[:, None], rev=0.5)
+        c = xx[:n - i]; o[i:i + len(c)] += c; i += len(x) - k
+    return o
 
-# ------------------------------------------------------------------ voz
-# a voz é o áudio do próprio vídeo (já acelerado e nivelado pelo build.sh)
-_raw = subprocess.check_output(['ffmpeg', '-v', 'error', '-i', VIDEO, '-vn', '-af', f'aresample={SR}', '-ac', '2', '-f', 'f32le', '-'])
-voz = np.frombuffer(_raw, np.float32).reshape(-1, 2).astype(np.float64)[:N]; voz = np.concatenate([voz, np.zeros((N - len(voz), 2))])
-ev = nivel(passa(voz, lo=150, hi=5000), 0.02); ref = np.percentile(dB(ev[ev > ev.max() * 0.03]), 80)
-fala = seguidor(np.clip((dB(ev) - (ref - 28)) / 16, 0, 1), 0.012, 0.22)
-lenta = seguidor(fala, 0.04, 0.4)
-FALA, LENTA = subir(fala), subir(lenta)
-falando = fala > 0.5
-JF = np.repeat(falando, SR // CR)[:N]; JF = np.concatenate([JF, np.zeros(N - len(JF), bool)])
-Lv = lufs(voz[JF])[0]
 
-def abaixar(x, medio=4.0, grave=0.8, agudo=1.5, peito=3.0):
-    lo_, hi_ = passa(x, hi=150), passa(x, lo=5000); pe = passa(x, hi=400) - lo_; me = x - lo_ - pe - hi_
-    return lo_ * db2(-grave * LENTA)[:, None] + pe * db2(-peito * LENTA)[:, None] + me * db2(-medio * LENTA)[:, None] + hi_ * db2(-agudo * LENTA)[:, None]
-def celular(x, quanto=1.0):
-    lo_ = passa(x, hi=170); pk = np.abs(lo_).max() * 0.3 + 1e-9
-    h = passa(np.tanh(lo_ / pk) * pk, lo=230, hi=1500, ordem=2)
-    return eq(x + quanto * h, [(20, 0), (250, 0), (450, -1.5), (700, 0), (1200, 0), (2500, 3), (9000, 3), (16000, 0)])
+def sala(tam, seed, corte=5000):
+    r = np.random.default_rng(seed); n = int(tam * SR); t = np.arange(n) / SR
+    h = r.standard_normal((n, 2)) * np.exp(-t / (tam / 6.9))[:, None]; h[:int(0.012 * SR)] = 0
+    H = np.fft.rfft(h, axis=0); f = np.fft.rfftfreq(n, 1 / SR); H *= (1 / (1 + (f / corte) ** 2))[:, None] * (f > 200)[:, None]
+    h = np.fft.irfft(H, n, axis=0); return h / np.sqrt((h ** 2).sum(0)).max()
+
+
+def eco(x, tam=1.6, mix=0.25, seed=3):
+    """Sala simples: ruído que decai, filtrado. Dá ar ao efeito sem empastelar."""
+    h = sala(tam, seed); n = len(h); m = len(x) + n
+    w = np.fft.irfft(np.fft.rfft(x, m, axis=0) * np.fft.rfft(h, m, axis=0), m, axis=0); y = np.zeros((m, 2)); y[:len(x)] = x
+    return y + w * mix * (np.abs(x).max() / (np.abs(w).max() + 1e-9))
+
+
+BUS = {'amb': np.zeros((N, 2)), 'sfx': np.zeros((N, 2)), 'mus': np.zeros((N, 2))}
+
+
+def por(bus, x, t):
+    i = int(t * SR)
+    if i < 0: x = x[-i:]; i = 0
+    x = x[:max(0, N - i)]; BUS[bus][i:i + len(x)] += x
+
+
+def som(nome, t, pk=-20, taxa=1.0, p=0.0, ini=0.0, dur=None, ent=0.005, sai=0.15, rev=0.0, af=None, rep=False):
+    """Um efeito: pico em dBFS (para a voz em -20 dB RMS), taxa (altura), lado e sala. rep: repete até durar dur."""
+    x = aparar(ler(nome, taxa, af)); x = x[int(ini * SR):]
+    if rep and dur and len(x) < dur * SR: x = laco(x, dur, 0.15)
+    if dur: x = x[:int(dur * SR)]
+    x = fades(x, ent, sai)
+    if rev: x = eco(x, mix=rev)
+    por('sfx', pan(x / (np.abs(x).max() + 1e-9) * db2(pk), p), t)
+
+
+def amb(nome, t0, t1, nivel=-38, taxa=1.0, p=0.0, ent=0.8, sai=1.0, af=None):
+    """Ambiente em laço: nível em dB RMS."""
+    if t1 - t0 < 0.3: return
+    x = laco(aparar(ler(nome, taxa, af)), t1 - t0); x = fades(x, min(ent, (t1 - t0) / 2), min(sai, (t1 - t0) / 2))
+    por('amb', pan(x / rms(x) * db2(nivel), p), t0)
+
+
+# ------------------------------------------------------------------ voz e fala
+voz = ler(os.path.join(AQUI, 'narration.mp3'))
+voz = np.pad(voz, ((0, max(0, N - len(voz))), (0, 0)))[:N]
+env = suave(np.abs(voz).max(1), 0.03)
+fala = (env > env.max() * db2(-34)).astype(float)
+# FALA: 1 enquanto a voz fala; fecha depressa (60 ms antes da palavra) e abre devagar depois dela
+fala = np.maximum.reduce([np.roll(fala, -int(k * SR)) for k in (0, 0.03, 0.06)])
+FALA = np.empty(N); y = 0.0; ka, ks = np.exp(-1 / (0.08 * SR / 48)), np.exp(-1 / (0.6 * SR / 48))
+for i in range(0, N, 48):
+    a = fala[i]; y = (ka if a > y else ks) * y + (1 - (ka if a > y else ks)) * a; FALA[i:i + 48] = y
+Lv = dB(rms(voz[fala > 0.5]))
+print(f'voz na fala: {Lv:.1f} dB RMS; fala em {100 * (fala > 0.5).mean():.0f}% do vídeo')
 
 # ------------------------------------------------------------------ música
-cues = T['SOM']
-L = [vt(x) for x in T['LIMITES']]               # início de cada bloco de cenas (montar.cjs; 12 blocos)
-JD, JZ, MA, DT = 'jesus-dormiu-na-tempestade/sons/', 'jezabel-historia/sons/', 'me-afastei-de-deus/sons/', 'jezabel-detalhe/sons/'
-# o instante da medalha de cada uma das 7 frases (o cartão capitulo): o efeito de batida da cena mais perto da palavra
-# "first", "second"...; sem ele, a própria palavra
-def _cartao(tw):
-    bate = [c[0] for c in cues if c[1] in ('tambor', 'carimbo', 'marca', 'golpe') and tw - 1.6 <= c[0] <= tw + 0.9]
-    return min(bate, key=lambda x: abs(x - tw)) if bate else tw
-C = [_cartao(vt(x)) for x in T['CARTOES']]
-# (início, fim, peça, ponto da peça que cai no início, entrada, saída, nível): o nível é em LU em relação à voz
-# enquanto ela fala; ('pico', dB) acerta o pico do trecho em relação ao pico da voz (golpe ou trecho sem fala).
-# Peças da ElevenLabs Music já geradas para outros episódios (python3 tools/som_longo.py --pecas mostra as seções).
-MUSICA_ = [
-    # 1. o gancho: o bordão escuro enquanto o sol apaga; o golpe no rasgo do véu; o pizzicato do mistério nas contas dos
-    #    evangelhos; a virada de harpa da promessa ("você vai ouvir cada uma")
-    (0.0, seg(2) - 0.2, JZ + 'ato1', 4.8, 0.2, 0.9, -13),
-    (pw(2, 'rasgou') - 0.06, at(4) + 0.3, JD + 'grito', 0.0, 0.01, 0.6, ('pico', -9)),
-    (at(4) - 0.1, fim(10) + 0.3, JD + 'gancho', 7.9, 0.6, 0.6, -14),
-    (fim(10), L[1] + 0.3, JD + 'gancho', 38.3, 0.6, 0.8, -14),
-    # 2. o que era uma cruz: cordas frias; Cícero e "a mais vergonhosa", cordas graves escuras
-    (L[1] - 0.2, at(18) - 0.1, MA + 'irmao', 3.9, 1.0, 0.8, -15),
-    (at(18) - 0.4, L[2] + 0.2, MA + 'irmao', 29.6, 0.8, 0.8, -15),
-    # 3. Getsêmani (o lamento do duduk, a luz quente no "seja feita a tua vontade"); a prisão (o coração do medo, a fuga
-    #    frenética na espada de Pedro); a cura (harpa); Pilatos (a trama); as mãos na água (o bordão do gancho do Pilatos)
-    (L[2] - 0.2, at(25) + 0.2, JZ + 'carmelo', 62.9, 1.0, 0.6, -14.5),
-    (at(25), seg(30) - 0.3, JZ + 'carmelo', 38.6, 0.6, 0.5, -14),
-    (seg(30) - 0.4, at(32) + 0.2, JZ + 'carmelo', 76.6, 0.4, 0.8, -15),
-    (at(32) - 0.2, at(36) + 0.2, JZ + 'vinha', 30.7, 0.8, 0.6, -15),
-    (at(36) - 0.3, L[3] + 0.3, JZ + 'ato1', 4.8, 0.6, 0.6, -14),
-    # 4. o açoite e a coroa (violoncelo pesado); "era zombaria" (ironia fria); o caminho e Simão (pulso de remo e
-    #    curiosidade); as mulheres chorando (violoncelo e duduk)
-    (L[3] - 0.2, at(40), MA + 'irmao', 45.4, 0.8, 0.6, -15),
-    (at(40) - 0.3, at(42) + 0.2, JZ + 'vinha', 80.3, 0.6, 0.6, -15),
-    (at(42), at(47) + 0.3, JD + 'praia', 14.7, 0.8, 0.6, -15),
-    (at(47) - 0.3, L[4] + 0.3, JD + 'grito', 16.1, 0.8, 0.8, -14.5),
-    # 5. o Gólgota (cordas reverentes, violoncelo frágil); o golpe da 1ª frase e a revelação; as sortes (pizzicato); o
-    #    Salmo 22 (o crescendo místico, o mesmo tema volta no bloco 9)
-    (L[4] - 0.2, C[0] + 0.1, MA + 'salvacao', 5.9, 1.0, 0.4, -15),
-    (C[0], C[0] + 4.6, JD + 'tempestade', 0.0, 0.01, 0.6, ('pico', -9)),
-    (C[0] + 4.3, at(56) + 0.2, MA + 'salvacao', 29.3, 0.6, 0.6, -14),
-    (at(56) - 0.2, at(57) + 0.2, JZ + 'vinha', 30.7, 0.6, 0.6, -15),
-    (at(57) - 0.2, L[5] + 0.3, JZ + 'jeu', 21.5, 0.8, 0.8, -15),
-    # 6. a zombaria (tambores rituais); o criminoso que repreende (violoncelo frágil); "lembra-te de mim" (duduk
-    #    terno); o golpe da 2ª frase; "hoje" (a revelação radiante, o pico de emoção do vídeo)
-    (L[5] - 0.2, at(63) + 0.3, JZ + 'carmelo', 0.0, 0.6, 0.8, -15),
-    (at(63) - 0.2, seg(65) - 0.3, MA + 'salvacao', 17.4, 0.8, 0.6, -15.5),
-    (seg(65) - 0.4, C[1] + 0.1, MA + 'irmao', 68.5, 0.6, 0.4, -15),
-    (C[1], C[1] + 3.8, MA + 'longe', 0.0, 0.01, 0.5, ('pico', -9)),
-    (C[1] + 3.5, L[6] + 0.3, MA + 'salvacao', 29.3, 0.6, 1.2, -13.5),
-    # 7. a pausa do app: cortada na versão em português (o bloco 6 emenda no 8)
-    # 8. Maria e João: cordas ternas e a flauta; o golpe suave da 3ª frase
-    (L[7] - 0.1, L[8] + 0.3, JD + 'pergunta', 0.0, 0.01, 1.0, -15),
-    (C[2], C[2] + 3.0, JD + 'praia', 0.0, 0.01, 0.4, ('pico', -10)),
-    # 9. as trevas (o bordão escuro); a tensão que sobe até o golpe da 4ª frase; o grito (violoncelo e duduk pesados);
-    #    o Salmo 22 de novo (o mesmo crescendo místico do bloco 5); Elias (cordas sombrias)
-    (L[8] - 0.2, at(83) + 0.3, JZ + 'ato1', 0.0, 0.8, 0.6, -14),
-    (at(83) - 0.3, C[3] + 0.1, JZ + 'ato1', 24.9, 0.6, 0.1, -14),
-    (C[3], C[3] + 3.2, JD + 'grito', 0.0, 0.01, 0.4, ('pico', -8)),
-    (C[3] + 3.0, at(86) + 0.2, JD + 'grito', 16.1, 0.6, 0.6, -14),
-    (at(86) - 0.2, at(89) + 0.2, JZ + 'jeu', 21.5, 0.6, 0.6, -15),
-    (at(89) - 0.2, L[9] + 0.3, JZ + 'jeu', 62.0, 0.6, 0.6, -15),
-    # 10. a sede (cordas lentas e duduk); os golpes da 5ª e da 6ª frase; "está consumado" (o brilho e a orquestra quente
-    #     que cresce: a obra terminada)
-    (L[9] - 0.2, at(93) + 0.2, JZ + 'fecho', 0.0, 0.8, 0.6, -15),
-    (C[4], C[4] + 3.9, MA + 'irmao', 0.0, 0.01, 0.5, ('pico', -9)),
-    (C[5], C[5] + 5.6, MA + 'salvacao', 0.0, 0.01, 0.6, ('pico', -9)),
-    (C[5] + 1.6, L[10] + 0.3, MA + 'salvacao', 94.5, 0.8, 0.8, -14.5),
-    # 11. o golpe da 7ª frase; "nas tuas mãos" (cordas graves); o véu e o terremoto (o clímax com coro); o templo
-    #     (reverente, depois frágil em "daqui você não passa"); o golpe do rasgo de novo; Hebreus (a revelação); o
-    #     centurião (a orquestra quente que se junta e amanhece)
-    (C[6], C[6] + 3.6, MA + 'vergonha', 0.0, 0.01, 0.5, ('pico', -8)),
-    (C[6] + 3.3, at(101) + 0.1, JZ + 'carmelo', 29.1, 0.6, 0.3, -14.5),
-    (at(101) - 0.05, at(103) + 0.2, JZ + 'carmelo', 19.4, 0.05, 0.6, -11),
-    (at(103) - 0.2, at(107) + 0.2, MA + 'salvacao', 5.9, 0.8, 0.6, -15.5),
-    (at(107), at(107) + 3.2, JD + 'grito', 0.0, 0.01, 0.4, ('pico', -9)),
-    (at(108) - 0.3, at(110) + 0.2, MA + 'salvacao', 29.3, 0.6, 0.6, -14),
-    (at(110) - 0.2, L[11] + 0.3, JD + 'fim', 15.1, 0.8, 0.8, -14),
-    # 12. o fim: as sete de novo (o mesmo tema que cresce); "não foi por merecer" (violoncelo terno); "o caminho está
-    #     aberto" (o clímax com coro), que segue sem corte pela tela final (versão em português: o vídeo acaba ali)
-    (L[11] - 0.2, at(121) + 0.3, MA + 'salvacao', 56.8, 0.6, 0.8, -14),
-    (at(121) - 0.2, at(123) + 0.1, MA + 'vergonha', 36.5, 0.8, 0.3, -15),
-    (at(123) - 0.05, AUDIO_END + 0.5, MA + 'festa', 30.3, 0.05, 0.3, -12),
-    (AUDIO_END + 0.2, DUR, MA + 'festa', 30.3 + (AUDIO_END + 0.25 - at(123)), 0.3, 1.2, ('pico', -8)),
-]
-if os.path.exists(os.path.join(SONS, 'trilha.mp3')): MUSICA_ = [(0.0, DUR, 'trilha', 0.0, 0.03, 1.5, -13)]
-else: print('  ! sem sons/trilha.mp3 (musica.py): trilha montada com peças de outros episódios')
+# NIVEL: o volume da música em dB em relação à voz, (sob a fala, na pausa), por seção de cada peça
+PADRAO = (-17, -12)
+BLOOM = (-12, -4)                   # as 7 frases: o tema abre
+NIVEL = {
+    'gancho': {'escuro': (-15, -9), 'veu': (-13, -7), 'sete': (-18, -12), 'evangelhos': (-18, -13), 'promessa': (-16, -10)},
+    'cruz': {'romanos': (-16, -11), 'lenta': (-17, -12), 'cicero': (-18, -13), 'vergonha': (-18, -12)},
+    'getsemani': {'noite': (-19, -13), 'oracao': (-15, -9), 'prisao': (-15, -10), 'espada': (-14, -9), 'cura': (-15, -9), 'pilatos': (-17, -12), 'barrabas': (-15, -10), 'maos': (-18, -12)},
+    'caminho': {'acoite': (-16, -11), 'deboche': (-17, -12), 'titulo': (-16, -10), 'estrada': (-16, -11), 'simao': (-17, -12), 'mulheres': (-16, -10)},
+    'golgota': {'caveira': (-16, -11), 'placa': (-18, -13), 'escrevi': (-18, -12), 'primeira': (-17, -11), 'perdao': BLOOM, 'dados': (-18, -13), 'salmo': (-17, -12), 'guarda': (-18, -12)},
+    'paraiso': {'zombaria': (-16, -11), 'ladrao': (-18, -12), 'lembra': (-17, -11), 'hoje': BLOOM, 'condenado': (-16, -10)},
+    'mae': {'perto': (-18, -12), 'terceira': (-17, -11), 'cuidado': BLOOM, 'casa': (-16, -10)},
+    'trevas': {'trevas': (-15, -10), 'brado': (-14, -9), 'abandono': (-13, -5), 'salmo': (-17, -12), 'elias': (-17, -12)},
+    'consumado': {'quinta': (-18, -12), 'sede': (-15, -8), 'vinagre': (-18, -13), 'sexta': (-15, -9), 'consumado': (-11, -3), 'obra': (-15, -10)},
+    'veu': {'setima': (-17, -11), 'entrega': BLOOM, 'expirou': (-24, -21), 'rasgo': (-12, -6), 'terremoto': (-13, -8), 'santo': (-17, -12), 'fechada': (-16, -10), 'caminho': (-15, -9), 'centuriao': (-15, -9)},
+    'caminho_aberto': {'sete': (-15, -9), 'mereceu': (-16, -11), 'aberto': (-11, -2), 'tela_final': (-14, -7)},
+}
+CHEIAS = {'perdao', 'hoje', 'cuidado', 'abandono', 'sede', 'consumado', 'entrega', 'rasgo', 'aberto'}   # entram depressa
 
-def trecho(t0, t1, nome, off, ent, sai):
-    x = lerc(nome); i0 = int(off * SR); n = int((t1 - t0) * SR)
-    y = np.zeros((n, 2)); c = x[max(0, i0):max(0, i0) + n]; y[:len(c)] = c
-    return fades(y, ent, sai)
-PV = np.abs(voz).max()
-MUS = np.zeros((N, 2)); MUSICA = []
-for (t0, t1, nome, off, ent, sai, alvo) in MUSICA_:
-    t1 = min(t1, DUR); y = trecho(t0, t1, nome, off, ent, sai); i = int(t0 * SR); y = y[:N - i]
-    z = np.zeros((N, 2)); z[i:i + len(y)] = y
-    j = np.zeros(N, bool); j[i:int(t1 * SR)] = True; jf = j & JF
-    if isinstance(alvo, tuple): gl = dB(PV) + alvo[1] - dB(np.abs(y).max())
-    elif jf.sum() > SR * 1.5: gl = (Lv + alvo) - lufs(abaixar(z)[jf])[0]
-    else: gl = (Lv + alvo) - lufs(y)[0]
-    gl = float(np.clip(gl, -30, 12)); MUS[i:i + len(y)] += y * db2(gl); MUSICA.append((t0, t1, nome.split('/')[-1], gl))
-MUS = celular(eq(MUS, [(20, -4), (60, -1), (120, 0), (16000, 0)]), 1.0)
-BUS['musica'] = abaixar(MUS)
 
-# ------------------------------------------------------------------ efeitos feitos aqui (a biblioteca não tem)
-def gota(t, pk=-16, p=0.0):
-    """Gota caindo na água: um seno curto que sobe de altura (a bolha) e outro menor logo depois, com sala."""
-    n = int(0.16 * SR); tt = np.arange(n) / SR; x = np.zeros(n)
-    for (t0, f0, f1, tau, a) in ((0.0, 620, 1750, 0.022, 1.0), (0.045, 980, 2300, 0.014, 0.45)):
-        u = np.clip(tt - t0, 0, None); f = f0 + (f1 - f0) * np.clip(u / 0.07, 0, 1) ** 0.6
-        x += a * np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-u / tau) * (tt >= t0)
-    x += 0.25 * passa(rng.standard_normal(n), lo=2500, hi=7000) * np.exp(-tt / 0.004)
-    som(None, t, pk=pk, p=p, x=np.stack([x, x], 1), rev=0.55, sai=0.03)
-_AGUA = None
-def agua_base():
-    global _AGUA
-    if _AGUA is None: _AGUA = passa(aparar(lerc('agua')), lo=260, hi=7500)
-    return _AGUA
-def lavar(t0, t1, vol):
-    """Mãos esfregando na água: o som de água da biblioteca, picado no ritmo do gesto (8,2 rad/s, como na cena)."""
-    y = laco(agua_base(), t1 - t0, 0.25); tt = np.arange(len(y)) / SR + t0
-    env = 0.3 + 0.7 * np.abs(np.sin(tt * 4.1)) ** 1.6
-    y = y * env[:, None]; y = y / (np.sqrt((y ** 2).mean()) + 1e-9) * db2(-46 + 22 * vol)
-    por('sfx', fades(y, 0.15, 0.25), t0)
-def espirro(t, vol, ini=0.25, dur=0.42):
-    x = agua_base()[int(ini * SR):int((ini + dur) * SR)].copy(); e = np.interp(np.arange(len(x)) / SR, [0, 0.03, dur], [0, 1, 0]) ** 1.5
-    som(None, t, pk=-30 + 24 * vol, x=x * e[:, None], rev=0.2)
-def rajada(t0, t1, vol):
-    """O vento que chega com a escuridão: cresce, bate e continua baixo até a lança."""
-    y = laco(passa(aparar(lerc('vento_a')), lo=140, hi=5200), t1 - t0, 0.5); n = len(y); u = np.arange(n) / n
-    env = np.interp(u, [0, 0.45, 0.62, 1], [0.05, 1.0, 0.8, 0.35]) * (1 + 0.18 * np.sin(np.arange(n) / SR * 5.3))
-    y = y * env[:, None]; y = y / (np.sqrt((y ** 2).mean()) + 1e-9) * db2(-44 + 22 * vol)
-    por('amb', fades(y, 0.4, 0.5), t0)
-    for k_, dt in enumerate((0.42, 0.55, 0.7)): som('pano', t0 + (t1 - t0) * dt, pk=-25 + 2 * k_, taxa=0.85, p=(-0.5, 0.5, -0.3)[k_], rev=0.2)
+def ouvivel(x, lim=-38):
+    """(início, fim) do trecho que soa: as peças vêm com silêncio no começo e a cauda sumindo antes da hora"""
+    e = np.sqrt(suave((x ** 2).sum(1), 0.1)); i = np.nonzero(e > np.median(e[e > e.max() * 0.01]) * db2(lim))[0]
+    return i[0], i[-1]
 
-def rasgo(t0, dur, vol):
-    """Pano grosso rasgando de cima a baixo: grãos de ruído (as fibras estourando) cada vez mais densos, o corpo grave do
-    tecido e o pano da biblioteca no começo."""
-    n = int(dur * SR); x = np.zeros((n, 2)); r_ = np.random.default_rng(int(t0 * 100))
-    g_n = int(0.012 * SR); env_g = np.exp(-np.arange(g_n) / SR / 0.004)
-    for k_ in range(int(dur * 140)):
-        u = r_.random() ** 0.8; i = int(u * (n - g_n)); a = 0.35 + 0.65 * r_.random()
-        x[i:i + g_n] += a * r_.standard_normal((g_n, 2)) * env_g[:, None]
-    x = passa(x, lo=900, hi=7000)
-    corpo = passa(np.cumsum(r_.standard_normal((n, 2)), 0), lo=60, hi=700); corpo /= np.abs(corpo).max() + 1e-9
-    u = np.arange(n) / n; env = np.interp(u, [0, 0.06, 0.8, 1], [0, 1, 0.8, 0])
-    y = (x / (np.abs(x).max() + 1e-9) + 0.6 * corpo) * env[:, None]
-    som(None, t0, pk=-30 + 24 * vol, x=y, rev=0.35, sai=0.08)
-    som('pano', t0, pk=-30 + 24 * vol - 4, taxa=0.8, rev=0.2)
-def terremoto(t0, dur, vol):
-    """O chão tremendo: o trovão da biblioteca bem mais lento e só no grave (com harmônicos, para o celular) e pedras
-    rolando no meio."""
-    amb('trovao', t0, min(DUR, t0 + dur), rms=-44 + 22 * vol, taxa=0.6, hi=420, ent=min(0.5, dur / 4), sai=min(0.9, dur / 3), bus='sfx')
-    som('pedras', t0 + dur * 0.35, pk=-30 + 24 * vol - 3, rev=0.3)
-    som('baque', t0 + 0.05, pk=-30 + 24 * vol, taxa=0.7, graves=True, rev=0.4, sai=0.5)
 
-# ------------------------------------------------------------------ efeitos: a lista das cenas
-for c in cues:
-    t, nome, vol = c[0], c[1], c[2] if len(c) > 2 else 0.6
-    dur = c[3] if len(c) > 3 else None
-    pk = -30 + 24 * vol
+def preparar(x):
+    """A peça num nível só (quem manda no volume é a curva), com espaço para a voz."""
+    e_ = np.sqrt(suave((x ** 2).sum(1), 2.5)) + 1e-6; alvo = np.median(e_[e_ > e_.max() * 0.05])
+    x = x * np.clip(alvo / e_, db2(-10), db2(10))[:, None]
+    n = len(x); F = np.fft.rfft(x, axis=0); f = np.fft.rfftfreq(n, 1 / SR)
+    F *= (db2(np.interp(np.log10(np.maximum(f, 1)), np.log10([20, 55, 90, 800, 1600, 3500, 6000, 20000]), [-30, -6, 0, 0, -3, -3, 0, 0])))[:, None]
+    x = np.fft.irfft(F, n, axis=0)
+    return x / rms(x[np.abs(x).max(1) > 1e-4])
+
+
+def forte(x, lim=-10):
+    """o último instante em que a peça ainda soa cheia (antes de a cauda dela sumir)"""
+    e = np.sqrt(suave((x ** 2).sum(1), 0.3)); i = np.nonzero(e > np.median(e[e > e.max() * 0.01]) * db2(lim))[0]
+    return i[-1]
+
+
+def cauda(c, dur):
+    """O último acorde da peça (c: 1,2 s dele), parado no ar: cobre o buraco até a peça seguinte começar a soar."""
+    c = c * np.hanning(len(c))[:, None]; hh = sala(max(2.5, dur), 7, corte=3000)
+    m = len(c) + len(hh); w = np.fft.irfft(np.fft.rfft(c, m, axis=0) * np.fft.rfft(hh, m, axis=0), m, axis=0)
+    w = w[int(0.5 * SR):int(0.5 * SR) + int(dur * SR)]
+    # a sala decai; a cauda tem de ficar parada no ar: o envelope é achatado (no máximo 30 dB de ganho)
+    e = np.sqrt(suave((w ** 2).sum(1) / 2, 0.4)); w = w / np.maximum(e, e.max() * db2(-30))[:, None]
+    w *= rms(c) * 0.8 / (rms(w) + 1e-9)
+    return fades(w, 0.6, min(1.8, dur * 0.3))
+
+
+knots = []                          # (t, sob a fala, na pausa)
+pecas = musica.PECAS
+ult = None                          # (fim do que soa, sinal) da peça anterior, para a cauda
+for nome, secoes in pecas:
+    t0 = secoes[0][1]; x = preparar(ler(nome))
+    i0, i1 = ouvivel(x); por('mus', fades(x[i0:i1], 0.03, 0.4), t0 + i0 / SR)
+    jf = forte(x); ini_soa, fim_soa, corpo = t0 + i0 / SR, t0 + jf / SR, x[max(0, jf - int(1.2 * SR)):jf]
+    for sn, a, b, _, _ in secoes:
+        f_, p_ = NIVEL[nome].get(sn, PADRAO); r = 0.2 if sn in CHEIAS else 0.6
+        if knots: knots.append((max(a, knots[-1][0] + 0.01), knots[-1][1], knots[-1][2]))
+        knots.append((a + r, f_, p_))
+    if ult and ini_soa - ult[0] > 1.0:                    # o buraco entre as peças: a cauda da anterior
+        c = cauda(ult[1], ini_soa - ult[0] + 1.5); por('mus', c, ult[0] - 0.7)
+        print(f'  cauda de {ini_soa - ult[0]:.1f} s antes de {nome} ({ult[0]:.1f} a {ini_soa:.1f} s)')
+    ult = (fim_soa, corpo)
+MUS = BUS['mus']
+tt = np.arange(N) / SR
+knots.sort(); kt = [k[0] for k in knots]
+gf = np.interp(tt, kt, [k[1] for k in knots]); gp = np.interp(tt, kt, [k[2] for k in knots])
+MUS *= db2(Lv + gp + (gf - gp) * FALA)[:, None]
+# o respiro depois de cada uma das 7 frases (e da oração, do "hoje" e do centurião) tem de soar cheio: se a peça afina
+# ali, sobe até 2 dB abaixo da voz (no máximo +14 dB). Depois de "expirou" (100), não: ali é quase silêncio de propósito.
+for i in (24, 55, 67, 70, 78, 85, 91, 94, 99, 112):
+    j = next(k for k in range(i + 1, len(SEGS)) if SEGS[k][1] > SEGS[k][0])
+    r0, r1 = int((fim(i) + 0.12) * SR), int((SEGS[j][0] - 0.12) * SR)
+    if r1 - r0 < 0.4 * SR: continue
+    alvo = Lv - (2 if i in FRASES else 4)
+    sobe = float(np.clip(alvo - dB(rms(MUS[r0:r1])), 0, 14))
+    bump = np.interp(np.arange(N), [r0 - int(0.25 * SR), r0 + int(0.1 * SR), r1 - int(0.15 * SR), r1 + int(0.2 * SR)], [0, sobe, sobe, 0])
+    MUS *= db2(bump)[:, None]
+    print(f'  respiro depois da frase {i} ({(r1 - r0) / SR:.1f} s): música subiu {sobe:.1f} dB; ficou {dB(rms(MUS[r0:r1])) - Lv:+.1f} dB em relação à voz')
+
+# ------------------------------------------------------------------ ambientes (o lugar de cada cena)
+A = at
+# bloco 1: o sol escurece ao meio-dia · o véu (o efeito, abaixo)
+amb('trevas_vento', 0.0, A(2) + 0.6, -40, ent=0.05, sai=0.8)
+amb('trevas_vento', A(3), A(4) + 0.5, -46, taxa=0.92, ent=0.4, sai=1.0)
+# bloco 2: a cruz romana: a rua (o público) e o morro
+amb('cidade_manha', A(15), A(18), -41, ent=0.8, sai=1.0)
+amb('golgota_vento', A(19), LIM[2] - 0.2, -45, ent=1.0, sai=0.8)
+# bloco 3: o Getsêmani, de noite · as tochas da prisão · a praça de Pilatos, de manhã
+amb('jardim_noite', A(21), A(25) + 0.8, -39, ent=1.0, sai=1.2)
+amb('tochas_multidao', A(25) + 0.3, A(29), -36, p=0.1, ent=1.2, sai=0.6)
+amb('jardim_noite', A(25), A(32) - 0.3, -46, taxa=0.95, ent=0.6, sai=1.0)
+amb('tochas_multidao', A(29), A(32) - 0.2, -43, taxa=0.95, p=-0.1, ent=0.4, sai=1.0)
+amb('cidade_manha', A(32), A(34), -42, ent=1.0, sai=0.4)
+amb('cidade_manha', A(34), A(36), -36, taxa=1.04, ent=0.4, sai=0.8)               # a multidão pede Barrabás
+amb('cidade_manha', A(36), LIM[3] - 0.2, -44, taxa=0.96, ent=0.5, sai=0.8)
+# bloco 4: o pátio dos soldados · a estrada com a cruz, o povo andando atrás
+amb('cidade_manha', A(37), A(42), -46, taxa=0.9, ent=0.6, sai=0.8)
+amb('caminhada_povo', A(42), A(49) - 0.3, -37, ent=1.2, sai=1.2)
+amb('cidade_manha', A(42), A(47), -45, taxa=0.94, ent=1.0, sai=1.0)
+amb('golgota_vento', A(47), LIM[4] - 0.2, -46, ent=1.0, sai=0.8)
+# bloco 5: o Gólgota, o vento do morro · quem lê a placa
+amb('golgota_vento', A(49), LIM[5] - 0.2, -41, ent=1.2, sai=1.0)
+amb('cidade_manha', A(51), A(54), -45, taxa=0.92, ent=0.8, sai=0.8)
+# bloco 6: os que passavam e provocavam · os dois criminosos, só o vento
+amb('golgota_vento', LIM[5], LIM[6] - 0.2, -42, taxa=0.97, ent=0.8, sai=1.0)
+amb('cidade_manha', A(60), A(63), -38, taxa=1.05, ent=0.6, sai=1.0)
+# bloco 8: as mulheres perto da cruz: o vento, mais baixo
+amb('golgota_vento', LIM[7], LIM[8] - 0.2, -45, taxa=0.94, ent=1.0, sai=1.0)
+# bloco 9: as trevas · os que acharam que ele chamava Elias
+amb('trevas_vento', LIM[8], LIM[9] - 0.2, -38, ent=1.5, sai=1.0)
+amb('cidade_manha', A(89), A(90), -45, taxa=0.88, ent=0.5, sai=0.5)
+# bloco 10: ainda escuro, o vento baixo
+amb('trevas_vento', LIM[9], A(94), -44, taxa=0.95, ent=0.6, sai=0.4)
+amb('golgota_vento', A(95), LIM[10] - 0.2, -45, ent=1.0, sai=0.8)
+# bloco 11: o vento cai em "expirou" · o templo (nada: a música é o lugar) · o centurião, de volta ao morro
+amb('golgota_vento', LIM[10], A(100) + 1.2, -43, ent=0.6, sai=1.8)
+amb('golgota_vento', A(110), LIM[11] - 0.2, -44, taxa=0.95, ent=1.2, sai=1.0)
+
+# ------------------------------------------------------------------ efeitos
+# 1) Os da lista das cenas (som.json: o instante vem da animação). A variação de altura e de lado roda numa lista por
+#    amostra, para dois passos ou dois panos nunca soarem iguais.
+VAR = [(1.0, -0.2), (0.92, 0.25), (1.08, -0.1), (0.86, 0.3), (1.13, 0.0), (0.96, -0.3), (1.04, 0.15)]
+FORA = {'whoosh2', 'riser', 'tinido_a', 'sino_grave', 'vento_a', 'brisa', 'grilos', 'folhas', 'multidao', 'projetor',
+        'passaros', 'rajada', 'sugada', 'junta', 'golpe', 'tocha', 'entra_agua', 'sai_agua'}   # genéricos e ambientes (refeitos acima)
+SO = {      # amostras que só ficam nas frases listadas (o resto era enfeite): frase -> ajuste
+    'ceu_abre': {12: dict(pk=-27), 24: dict(pk=-25), 30: dict(pk=-22), 67: dict(pk=-24), 107: dict(pk=-22), 122: dict(pk=-25)},
+    'tambor': {18: dict(pk=-25), 33: dict(pk=-24), 34: dict(pk=-24), 51: dict(pk=-25)},
+    'baque': {3: dict(pk=-22), 13: dict(pk=-24), 29: dict(pk=-22), 35: dict(pk=-23), 38: dict(pk=-25), 39: dict(pk=-25), 43: dict(pk=-25), 51: dict(pk=-25), 102: dict(pk=-20)},
+}
+PEDRA = {49, 50, 51, 60, 79, 105, 106, 121, 123}                        # passos no morro de pedra; o resto é terra
+conta, ordem = {}, {}
+
+
+def frase_de(t):
+    k = 0
+    for i, s in enumerate(SEGS):
+        if s[0] - 0.3 <= t: k = i
+    return k
+
+
+usados = {}
+for c in T['SOM']:
+    t, nome, vol = c[0], c[1], c[2] if len(c) > 2 else 0.4; d = c[3] if len(c) > 3 else None
+    i = frase_de(t)
+    if nome in FORA: continue
+    q = ordem.get((nome, i), 0); ordem[(nome, i)] = q + 1                # a ordem dentro da frase
+    k = conta.get(nome, 0); conta[nome] = k + 1; taxa, lado = VAR[k % len(VAR)]
+    pk = -30 + 20 * vol; o = {}
+    if nome in SO:
+        if i not in SO[nome]: continue
+        o = dict(SO[nome][i])
+    if nome == 'ceu_abre':        # a luz de cada aparição: a mesma família, nunca a mesma nota
+        nome, o = 'luz_surge', {**dict(rev=0.35, sai=0.7, taxa=[1.0, 1.26, 0.84, 1.12, 0.94, 1.19, 0.89][k % 7], ini=[0, 0.4, 0, 0.2, 0.5, 0, 0.3][k % 7]), **o}
+    elif nome == 'tambor':
+        o = {**dict(taxa=[1.0, 0.84, 0.75][q % 3], rev=0.2, p=0.0), **o}
+    elif nome == 'marca':
+        # as 7 medalhas: um toque de madeira, um degrau acima a cada uma (no gancho, no fim da 5ª frase e na lista final)
+        nome, o, lado = 'toque', dict(pk=-25 if i in range(113, 121) else -29, taxa=2 ** ((q % 7 - 3) / 12) if i in (4, 10) else 2 ** ((i - 117) / 12) if 113 < i < 121 else 1.0, rev=0.25, sai=0.3), 0.0
+    elif nome == 'passos_terra':
+        nome = 'passos_pedra' if i in PEDRA else 'areia_passos'; o = dict(pk=-27, dur=d, rep=True, sai=0.3, ini=[0, 0.4, 0.9, 0.2][k % 4])
+    elif nome == 'passos_b':
+        o = dict(pk=pk - 3)
+    elif nome == 'pano':
+        nome = ('pano', 'pano_veu')[k % 2]; o = dict(pk=pk - 3)
+    elif nome == 'toque':
+        o = dict(pk=pk - 5, taxa=[1.0, 1.06, 0.95, 1.03, 0.98][k % 5]); lado = 0.0
+    elif nome == 'pergaminho':
+        o = dict(pk=pk - 3)
+    elif nome == 'escrita':
+        o = dict(pk=pk - 4)
+    elif nome == 'rasgo':         # o véu: o rasgo gravado, cada vez mais curto (o gancho, o momento, a lembrança, o fim)
+        nome, o, lado = 'veu_rasga', dict(pk=-13 if i in (2, 101) else -20, dur=max(d or 1.0, 1.2) + 0.8, sai=0.8, rev=0.3, taxa=[1.0, 0.94, 1.06, 1.1][k % 4]), 0.0
+    elif nome == 'terremoto':
+        nome, o, lado = 'terremoto_pedras', dict(pk=-15 if i == 101 else -22, dur=(d or 4.0) + 0.6, sai=1.2, taxa=0.92 if i == 101 else 1.0), 0.0
+    elif nome == 'lavar':
+        nome, o = 'bacia_maos', dict(pk=-22, dur=(d or 1.9) + 0.6, sai=0.4, p=0.15)
+    elif nome == 'gota':
+        nome, o = 'gota_agua', dict(pk=-27, taxa=[1.0, 1.12, 0.9, 1.05, 0.95][k % 5], rev=0.15)
+    elif nome == 'pedras' and i == 56:
+        nome, o = 'sortes', dict(pk=-22, p=0.2)
+    elif nome == 'chicote_a':
+        o = dict(pk=-27, af='lowpass=f=2500', rev=0.2)                  # o açoite: ouvido, não mostrado
+    elif nome in ('espada', 'pedras', 'agarra', 'trompa_a', 'slam', 'porta', 'clamor'):
+        o = dict(rev=0.15, pk=pk - 2)
+    elif nome == 'coracao':
+        o = dict(pk=-24)
+    arg = {**dict(pk=pk, taxa=taxa, p=lado, dur=d), **o}
     try:
-        if nome == 'gota': gota(t, pk=pk)
-        elif nome == 'lavar': lavar(t, t + dur, vol)
-        elif nome == 'sai_agua': espirro(t, vol, 0.2, 0.45)
-        elif nome == 'entra_agua': espirro(t, vol, 0.9, 0.36)
-        elif nome == 'rajada': rajada(t, t + dur, vol)
-        elif nome == 'rasgo': rasgo(t, dur or 2.0, vol)
-        elif nome == 'terremoto': terremoto(t, dur or 2.5, vol)
-        elif nome == 'voo':                                   # o voo da câmera: o fim do riser, que para de uma vez antes do golpe
-            x = aparar(lerc('riser')); e_ = nivel(x, 0.01); x = x[:(int(np.nonzero(e_ > e_.max() * db2(-18))[0][-1]) + 1) * (SR // CR)]   # sem o silêncio do fim
-            x = x[max(0, len(x) - int((dur + 0.25) * SR)):]; som(None, t + dur - 0.08 - len(x) / SR, pk=pk, x=x, ent=0.3, sai=0.015, rev=0.12)
-        elif nome == 'lanca': som('flecha', t, pk=pk - 2, taxa=0.8, dur=0.3, sai=0.1)
-        elif nome == 'golpe': golpe(t, pk=-7.5, cauda=1.8, estalo=-7); som('sino_grave', t, pk=-13, graves=True, rev=0.3, sai=0.8)
-        elif nome == 'fecha':                                 # a íris fechando: prato ao contrário, baixo, que termina com o preto
-            x = aparar(lerc('sugada')); som(None, t + 0.62 - len(x) / SR, pk=pk, x=x, ent=0.3, sai=0.02, hi=6000)
-        elif nome == 'junta': som('pergaminho', t, pk=pk, taxa=1.3, rev=0.15); som('whoosh2', t + 0.1, pk=pk - 3)
-        elif nome == 'marca':                                 # a marca batendo: o carimbo e um estalo curto, para ler no celular
-            som('carimbo', t, pk=pk, taxa=1.15, graves=True, rev=0.25, sai=0.12)
-            n_ = int(0.09 * SR); e_ = np.exp(-np.arange(n_) / SR / 0.012); som(None, t, pk=pk - 6, x=passa(ruido(n_), lo=1800, hi=6500) * e_[:, None], rev=0.3)
-        elif nome == 'fim': golpe(t, pk=-13, cauda=3.0, estalo=-12); som('sino_grave', t, pk=-13, graves=True, rev=0.4, sai=1.2)
-        elif dur: amb(nome, t, min(DUR, t + dur), rms=-46 + 22 * vol, ent=min(0.6, dur / 4), sai=min(0.8, dur / 3))
-        else: som(nome, t, pk=pk, graves=nome in GRAVES and nome != 'coracao', rev=0.25 if nome in GRAVES else 0.12, sai=0.12)
+        som(nome, t, **arg); usados[nome] = usados.get(nome, 0) + 1
     except StopIteration:
         print(f'  ! efeito {nome!r} não existe (t={t:.2f})')
 
+# 2) As 7 frases: a luz quando a frase começa, cada vez um degrau acima; a 4ª (o abandono) não tem luz, tem o vento
+for n, tn in INICIO.items():
+    if n == 4: som('ar_sobe', tn - 0.9, pk=-26, taxa=0.8, dur=1.0, sai=0.2); continue
+    som('luz_surge', tn - 0.05, pk=-25 if n != 6 else -21, taxa=2 ** ((n - 5) / 12), ini=0.25, rev=0.4, sai=1.0, p=[-0.15, 0.15][n % 2])
+# 3) Os momentos: o fôlego antes do véu · o sino só em "O caminho está aberto"
+som('ar_sobe', at(101) - 0.6, pk=-27, taxa=0.85, dur=1.0, sai=0.1)
+som('sino_nome', pw(123, 'aberto') - 0.25, pk=-16, rev=0.3, sai=2.5); som('luz_surge', pw(123, 'aberto') - 0.1, pk=-23, taxa=0.8, rev=0.4, sai=1.0)
+
 # ------------------------------------------------------------------ mixagem
-ambiente = BUS['amb'] * db2(-3.0 * FALA)[:, None]
-# os efeitos também abrem espaço para a voz, só na faixa em que ela mora (o golpe e o grave continuam inteiros)
-BUS['sfx'] = abaixar(BUS['sfx'], medio=3.0, grave=0.0, agudo=1.0, peito=2.0)
-fundo = BUS['musica'] + ambiente + BUS['sfx']
-TETO = -1.2
-def caber(voz_, fundo_, solta=0.12):
-    h = SR // CR; n = N // h
-    pk_ = lambda y: np.abs(y[:n * h]).reshape(n, h, 2).max((1, 2))
-    pv, pf, pm = pk_(voz_), pk_(fundo_), pk_(voz_ + fundo_)
-    g_ = np.where(pm > db2(TETO), np.clip((db2(TETO) - pv) / np.maximum(pf, 1e-9), 0.2, 1), 1.0)
-    g_ = np.minimum.reduce([np.roll(g_, s_) for s_ in range(-5, 2)])
-    o = np.empty_like(g_); y = 1.0; ks = np.exp(-1 / (solta * CR))
-    for i, a in enumerate(g_):
-        y = a if a < y else ks * y + (1 - ks) * a; o[i] = y
-    return fundo_ * subir(o, len(fundo_))[:, None], o
-def limitar(x, teto=-1.2, solta=0.08):
-    h = SR // CR; n = len(x) // h; pk = np.abs(x[:n * h]).reshape(n, h, 2).max((1, 2)); g = np.minimum(1, db2(teto) / np.maximum(pk, 1e-9))
-    g = np.minimum.reduce([np.roll(g, s) for s in range(-4, 2)])
-    o = np.empty_like(g); y = 1.0; ks = np.exp(-1 / (solta * CR))
-    for i, a in enumerate(g):
-        y = a if a < y else ks * y + (1 - ks) * a; o[i] = y
-    return np.clip(x * subir(o, len(x))[:, None], -db2(teto), db2(teto))
-g = min(-14.0 - lufs(voz + fundo)[0], TETO - 0.1 - dB(np.abs(voz).max()))
-fundo_f, red = caber(voz * db2(g), fundo * db2(g))
-mix = limitar(voz * db2(g) + fundo_f, TETO)
+sfx = BUS['sfx'] * db2(-3.0 * FALA)[:, None]              # efeitos e ambiente também cedem à voz, menos que a música
+ambi = BUS['amb'] * db2(-4.0 * FALA)[:, None]
+k = db2(Lv + 20)                                          # os níveis dos efeitos foram pensados para a voz em -20 dB RMS
+mix = voz + MUS + (sfx + ambi) * k
+mix[-int(0.5 * SR):] *= np.linspace(1, 0, int(0.5 * SR))[:, None]
 
 # ------------------------------------------------------------------ o que saiu (para conferir sem ouvir)
-print(f"voz {Lv:.1f} LUFS | mix {lufs(mix)[0]:.1f} LUFS, pico {lufs(mix)[1]:.1f} dBFS | o fundo cedeu à voz em {100 * (red < 0.9).mean():.1f}% do tempo")
-for (t0, t1, nome, gl) in MUSICA:
-    j = np.zeros(N, bool); j[int(t0 * SR):int(t1 * SR)] = True
-    jm, jp = j & JF, j & ~JF
-    lin = f"  {nome:11s} {t0:5.1f}-{t1:5.1f} s (ganho {gl:+5.1f} dB):"
-    if jm.sum() > SR: lin += f" na fala {lufs(BUS['musica'][jm])[0] - lufs(voz[jm])[0]:+5.1f} LU;"
-    if jp.sum() > SR * 0.5: lin += f" nas pausas {lufs(BUS['musica'][jp])[0] - Lv:+5.1f} LU"
-    print(lin)
-jm = JF; print(f"  fundo inteiro (música + efeitos) na fala: {lufs(fundo[jm])[0] - lufs(voz[jm])[0]:+5.1f} LU em relação à voz")
-wav = SAIDA[:-4] + '.wav'; gravar(mix, wav)
-if '--so-fundo' in sys.argv: gravar(fundo_f, SAIDA[:-8] + '-fundo.wav')
-# só a música, no mesmo ganho e com a mesma redução do fundo (os curtos podem abaixar a música sem abaixar os efeitos)
-if '--so-audio' not in sys.argv:
-    video, saida = VIDEO, SAIDA
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', video, '-i', wav, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '256k', '-ar', str(SR), '-movflags', '+faststart', saida], check=True)
-    print('->', os.path.relpath(saida, RAIZ))
+print('efeitos: ' + ', '.join(f'{n} {v}' for n, v in sorted(usados.items(), key=lambda x: -x[1])) + f' ({sum(usados.values())})')
+F5 = fala > 0.5
+for nome, secoes in pecas:
+    lin = []
+    for sn, a, b, _, _ in secoes:
+        s = slice(int(a * SR), int(min(b, DUR) * SR)); f_ = F5[s]
+        mf = dB(rms(MUS[s][f_])) - Lv if f_.sum() > SR * 0.3 else float('nan'); mp = dB(rms(MUS[s][~f_])) - Lv if (~f_).sum() > SR * 0.15 else float('nan')
+        lin.append(f'{sn} {mf:+.0f}/{mp:+.0f}')
+    print(f'  {nome}: ' + ' · '.join(lin))
+for b in range(len(LIM) - 1):
+    s = slice(int(LIM[b] * SR), int(min(LIM[b + 1], DUR) * SR))
+    if s.stop - s.start < SR: continue
+    print(f'  bloco {b + 1}: música {dB(rms(MUS[s])) - Lv:+.1f} dB · efeitos {dB(rms(sfx[s] * k)) - Lv:+.1f} dB · ambiente {dB(rms(ambi[s] * k)) - Lv:+.1f} dB (em relação à voz)')
+
+de = float(sys.argv[sys.argv.index('--de') + 1]) if '--de' in sys.argv else 0.0
+ate = float(sys.argv[sys.argv.index('--ate') + 1]) if '--ate' in sys.argv else DUR
+wav = SAIDA[:-4] + '.wav'
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', wav], input=mix.astype(np.float32).tobytes(), check=True)
+# -14 LUFS com teto de -1,2 dBTP: ganho linear e um limitador só para os picos
+m = subprocess.run(['ffmpeg', '-hide_banner', '-i', wav, '-af', 'loudnorm=I=-14:TP=-1.2:LRA=11:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr
+j = json.loads(re.search(r'\{[^{}]*"input_i"[^{}]*\}', m).group(0))
+print(f"mix antes do ganho final: {j['input_i']} LUFS, pico {j['input_tp']} dBTP, LRA {j['input_lra']}")
+# a voz tem picos 20 dB acima da média: para chegar a -14 LUFS o limitador segura até 7,5 dB neles (palavras fortes)
+ganho = min(-14.0 - float(j['input_i']), -1.2 - float(j['input_tp']) + 7.5)
+AF = lambda g: f"volume={g:.2f}dB,alimiter=limit={10 ** (-1.2 / 20):.4f}:attack=3:release=80:level=false"
+# o limitador come um pouco do volume: mede o resultado e repõe a diferença
+m = subprocess.run(['ffmpeg', '-hide_banner', '-i', wav, '-af', AF(ganho) + ',ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr
+saiu = float(re.findall(r'I:\s+(-?[\d.]+) LUFS', m)[-1]); ganho += min(1.5, max(0.0, -14.0 - saiu)); af = AF(ganho)
+print(f'ganho final {ganho:+.2f} dB (o limitador tinha deixado em {saiu:.1f} LUFS)')
+if '--so-audio' in sys.argv or de or ate < DUR:
+    sai = SAIDA[:-4] + ('-trecho.m4a' if de or ate < DUR else '.m4a')
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{de}', '-t', f'{ate - de}', '-i', wav, '-af', af, '-c:a', 'aac', '-b:a', '256k', sai], check=True)
+else:
+    sai = SAIDA
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', VIDEO, '-i', wav, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-af', af, '-c:a', 'aac', '-b:a', '256k', '-ar', str(SR), '-movflags', '+faststart', sai], check=True)
+print('->', os.path.relpath(sai, RAIZ))

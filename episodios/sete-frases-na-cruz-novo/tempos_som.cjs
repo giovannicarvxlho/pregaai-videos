@@ -11,7 +11,7 @@ const RAIZ = path.join(__dirname, '..', '..');
   page.on('pageerror', (e) => console.error('ERRO:', e.message));
   await page.goto(url(path.join(RAIZ, 'index.html'), '?ep=' + 'sete-frases-na-cruz-novo'));
   await page.evaluate(() => window.ready);
-  const d = await page.evaluate(() => ({ SOM: SOM(), SEGS: SEGS.map((s) => [s[0], s[1]]), AUDIO_END, DURATION, SPEED: typeof SPEED === 'undefined' ? 1 : SPEED, LIMITES, CARTOES: [[54, 'primeira'], [66, 'segunda'], [76, 'terceira'], [83, 'quarta'], [90, 'quinta'], [93, 'sexta'], [98, 'sétima']].map(([i, w]) => wt(i, w)), PW: Object.fromEntries([[2, 'rasgou']].map(([i, w]) => [`${i}:${w}`, wt(i, w)])) }));
+  const d = await page.evaluate(() => ({ SOM: SOM(), SEGS: SEGS.map((s) => s.slice(0, 5)), AUDIO_END, DURATION, SPEED: typeof SPEED === 'undefined' ? 1 : SPEED, LIMITES, CARTOES: [[54, 'primeira'], [66, 'segunda'], [76, 'terceira'], [83, 'quarta'], [90, 'quinta'], [93, 'sexta'], [98, 'sétima']].map(([i, w]) => wt(i, w)), PW: Object.fromEntries([[2, 'rasgou']].map(([i, w]) => [`${i}:${w}`, wt(i, w)])) }));
   await browser.close();
   d.SOM.sort((a, b) => a[0] - b[0]);
   fs.writeFileSync(path.join(__dirname, 'som.json'), JSON.stringify(d));
