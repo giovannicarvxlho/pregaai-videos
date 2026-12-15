@@ -16,7 +16,11 @@ SR = 48000
 W0, W1 = 425.35, 527.30
 VIDEO = os.path.join(RAIZ, 'out', 'nomes-de-deus-425.35.mp4')
 SAIDA = os.path.join(RAIZ, 'out', 'nomes-de-deus-piloto.mp4')
-N = int((W1 - W0) * SR)
+# O respiro: 1,6 s só de música depois de "Tu és o Deus que me vê" (o cartão do 7º nome fica parado na tela). No piloto
+# o quadro é congelado no ffmpeg; no vídeo inteiro, a pausa entra na narração e a cena continua animada.
+T_P, PAUSA = 504.0, 1.6
+tl = lambda t: t + (PAUSA if t >= T_P else 0.0)      # tempo da narração original -> tempo do piloto
+N = int((W1 - W0 + PAUSA) * SR)
 rng = np.random.default_rng(11)
 db2 = lambda d: 10 ** (np.asarray(d, float) / 20)
 dB = lambda x: 20 * np.log10(np.maximum(x, 1e-9))
@@ -82,7 +86,7 @@ BUS = {'amb': np.zeros((N, 2)), 'sfx': np.zeros((N, 2))}
 
 
 def por(bus, x, t):
-    i = int((t - W0) * SR)
+    i = int((tl(t) - W0) * SR)
     if i < 0: x = x[-i:]; i = 0
     x = x[:max(0, N - i)]; BUS[bus][i:i + len(x)] += x
 
@@ -104,12 +108,14 @@ def amb(nome, t0, t1, nivel=-38, taxa=1.0, p=0.0, ent=0.8, sai=1.0, af=None):
 
 # ------------------------------------------------------------------ voz e fala
 voz = np.frombuffer(subprocess.check_output(['ffmpeg', '-v', 'error', '-i', VIDEO, '-vn', '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-']), np.float32).reshape(-1, 2).astype(np.float64)
+ip = int((T_P - W0) * SR); voz[ip - 480:ip] *= np.linspace(1, 0, 480)[:, None]
+voz = np.concatenate([voz[:ip], np.zeros((int(PAUSA * SR), 2)), voz[ip:]])
 voz = np.pad(voz, ((0, max(0, N - len(voz))), (0, 0)))[:N]
 env = suave(np.abs(voz).max(1), 0.03)
 fala = (env > env.max() * db2(-34)).astype(float)
 # FALA: 1 enquanto a voz fala; fecha depressa (60 ms antes da palavra) e abre devagar depois dela
 fala = np.maximum.reduce([np.roll(fala, -int(k * SR)) for k in (0, 0.03, 0.06)])
-FALA = np.empty(N); y = 0.0; ka, ks = np.exp(-1 / (0.05 * SR)), np.exp(-1 / (0.45 * SR))
+FALA = np.empty(N); y = 0.0; ka, ks = np.exp(-1 / (0.05 * SR)), np.exp(-1 / (0.22 * SR))
 for i in range(0, N, 48):
     a = fala[i]; y = (ka if a > y else ks) * y + (1 - (ka if a > y else ks)) * a; FALA[i:i + 48] = y
 Lv = dB(rms(voz[fala > 0.5]))
@@ -126,6 +132,10 @@ a = m1[:int((T_FALADO - W0) * SR)]; a = fades(a, 0.02, 0.10); MUS[:len(a)] += a
 # 2) o clímax: a peça do nome, a partir do ponto em que ela abre (1,55 s), cai em "Tu"
 OFF2 = 1.50
 b = m2[int(OFF2 * SR):]; i2 = int((T_TU - 0.06 - W0) * SR); b = fades(b[:N - i2], 0.04, 0.3); MUS[i2:i2 + len(b)] += b
+# a peça tem a dinâmica dela (começa baixa, cresce); aqui ela fica num nível só, e quem manda no volume é a CURVA
+e_ = np.sqrt(suave((MUS ** 2).sum(1), 2.5)) + 1e-6; alvo = np.median(e_[e_ > e_.max() * 0.05])
+MUS *= np.clip(alvo / e_, db2(-10), db2(10))[:, None]
+i_s = int((T_FALADO + 0.03 - W0) * SR); MUS[i_s:i2] = 0          # o silêncio antes do nome é silêncio mesmo
 MUS /= rms(MUS[np.abs(MUS).max(1) > 1e-4])
 # espaço para a voz: menos 3 dB onde ela mora (1 a 4 kHz), sem grave abaixo de 60 Hz
 F = np.fft.rfft(MUS, axis=0); f = np.fft.rfftfreq(N, 1 / SR)
@@ -134,30 +144,39 @@ MUS = np.fft.irfft(F, N, axis=0)
 
 # o volume da música, em dB em relação à voz: (tempo, sob a fala, na pausa)
 CURVA = [
-    (W0, -17, -11),            # "Lembra do filho..." a pergunta
-    (431.0, -19, -12),         # a casa de Abrão
-    (446.6, -17, -10),         # engravidou, maltratou, fugiu
-    (452.0, -16, -8),          # "Grávida. Sozinha. Pelo deserto." (frases curtas: a música respira entre elas)
-    (455.0, -18, -11),         # o caminho de Sur
-    (T_SEM - 0.3, -18, -11),
-    (T_SEM + 0.8, -27, -22),   # "um detalhe que quase ninguém percebe": quase silêncio
-    (T_FONTE - 0.6, -27, -22),
-    (T_FONTE + 1.2, -18, -10),  # a fonte: a música volta
-    (484.4, -17, -9),          # "Hagar": o tema nasce
-    (489.4, -17, -9),          # "o Senhor a ouviu"
-    (495.9, -16, -9),          # "com todas as letras"
-    (498.4, -14, -8),          # a frase suspensa cresce
-    (T_TU - 0.05, -10.5, -5),   # "Tu és o Deus que me vê": o pico
-    (T_VE99 + 0.5, -10.5, -5),
-    (505.0, -16, -9),          # "Não foi um rei. Nem um profeta."
-    (513.1, -17, -10),         # "Visto. Escutado."
-    (521.9, -16, -8),          # "O filho, porque o Senhor ouviu. E Deus, o Deus que me vê."
-    (W1, -16, -8),
+    (W0, -17, -13),            # "Lembra do filho..." a pergunta
+    (431.0, -19, -14),         # a casa de Abrão
+    (446.6, -17, -12),         # engravidou, maltratou, fugiu
+    (452.0, -16, -10),         # "Grávida. Sozinha. Pelo deserto." (frases curtas: a música respira entre elas)
+    (455.0, -18, -13),         # o caminho de Sur
+    (T_SEM - 0.3, -18, -13),
+    (T_SEM + 0.8, -27, -24),   # "um detalhe que quase ninguém percebe": quase silêncio
+    (T_FONTE - 0.6, -27, -24),
+    (T_FONTE + 1.2, -18, -12),  # a fonte: a música volta
+    (484.4, -17, -11),         # "Hagar": o tema nasce
+    (489.4, -17, -11),         # "o Senhor a ouviu"
+    (495.9, -17, -11),         # "com todas as letras"
+    (498.4, -15, -10),         # a frase suspensa cresce, sem cobrir a frase
+    (T_FALADO, -13, -9),
+    (T_TU - 0.05, -11, -5),    # "Tu és o Deus que me vê": o pico
+    (T_VE99, -11, -1),         # ... e o respiro: só a música, no volume da voz
+    (T_P + 0.01, -11, -1),
+    (504.25, -16, -11),         # "Não foi um rei. Nem um profeta."
+    (513.1, -17, -12),         # "Visto. Escutado."
+    (521.9, -16, -10),         # "O filho, porque o Senhor ouviu. E Deus, o Deus que me vê."
+    (W1, -16, -10),
 ]
 tt = W0 + np.arange(N) / SR
-gf = np.interp(tt, [c[0] for c in CURVA], [c[1] for c in CURVA]); gp = np.interp(tt, [c[0] for c in CURVA], [c[2] for c in CURVA])
+CT = [tl(c[0]) for c in CURVA]
+gf = np.interp(tt, CT, [c[1] for c in CURVA]); gp = np.interp(tt, CT, [c[2] for c in CURVA])
 G = Lv + gp + (gf - gp) * FALA
 MUS = MUS * db2(G)[:, None]
+# o respiro tem de soar cheio: se a peça afina ali, sobe até 2 dB abaixo da voz (no máximo +9 dB), com rampas suaves
+r0, r1 = int((T_VE99 + 0.15 - W0) * SR), int((T_P + PAUSA - 0.1 - W0) * SR)
+sobe = float(np.clip(Lv - 2 - dB(rms(MUS[r0:r1])), 0, 9))
+bump = np.interp(np.arange(N), [r0 - int(0.25 * SR), r0 + int(0.1 * SR), r1 - int(0.15 * SR), r1 + int(0.2 * SR)], [0, sobe, sobe, 0])
+MUS = MUS * db2(bump)[:, None]
+print(f'respiro: música subiu {sobe:.1f} dB; ficou {dB(rms(MUS[r0:r1])) - Lv:+.1f} dB em relação à voz')
 
 # ------------------------------------------------------------------ ambientes (o lugar de cada cena)
 MEM = 'highpass=f=300,lowpass=f=2600'                     # som de lembrança (as cenas em sépia)
@@ -187,8 +206,8 @@ som('luz_surge', 476.3, pk=-17, rev=0.35, sai=0.6)                             #
 som('luz_surge', 484.6, pk=-23, taxa=1.26, ini=0.5, rev=0.4, p=-0.2, sai=0.8)  # "Hagar": a luz responde, mais aguda
 som('pano_veu', 485.4, pk=-27, taxa=0.9, p=0.2)                                # ela levanta o rosto
 som('ar_sobe', 498.55, pk=-24, taxa=0.8, sai=0.05)                               # o fôlego antes do nome
-som('sino_nome', T_TU, pk=-11, rev=0.3, sai=2.5)                               # "Tu és o Deus que me vê": o sino do nome
-som('luz_surge', T_TU + 0.05, pk=-20, taxa=0.8, rev=0.4, sai=1.0)
+som('sino_nome', T_TU - 0.04, pk=-15, rev=0.3, sai=2.5)                               # "Tu és o Deus que me vê": o sino do nome
+som('luz_surge', T_TU + 0.05, pk=-23, taxa=0.8, rev=0.4, sai=1.0)
 som('pano_veu', 515.7, pk=-28, taxa=1.3, p=-0.3)                               # "Visto."
 som('pano_veu', 516.4, pk=-28, taxa=1.05, p=0.3)                               # "Escutado."
 som('sino_nome', 526.3, pk=-17, taxa=1.0, ini=0.0, rev=0.35, sai=1.0)          # o nome de novo, baixo, para fechar
@@ -202,9 +221,9 @@ mix = voz + MUS + (sfx + ambi) * k
 mix[-int(0.35 * SR):] *= np.linspace(1, 0, int(0.35 * SR))[:, None]
 
 # ------------------------------------------------------------------ o que saiu (para conferir sem ouvir)
-def trecho(a, b): return slice(int((a - W0) * SR), int((b - W0) * SR))
+def trecho(a, b): return slice(int((tl(a) - W0) * SR), int((tl(b) - W0) * SR))
 for nome, a, b in (('pergunta', W0, 431.0), ('casa', 431.0, 446.6), ('fuga', 446.6, T_SEM), ('sem nome', T_SEM + 1, T_FONTE - 0.6), ('fonte', T_FONTE + 1.2, 489.4),
-                   ('ouviu', 489.4, 498.4), ('suspenso', 498.4, T_FALADO), ('silêncio', T_FALADO + 0.05, T_TU - 0.08), ('o nome', T_TU, T_VE99), ('depois', 505.0, 513.1), ('visto', 513.1, W1 - 0.4)):
+                   ('ouviu', 489.4, 498.4), ('suspenso', 498.4, T_FALADO), ('silêncio', T_FALADO + 0.05, T_TU - 0.08), ('o nome', T_TU, T_VE99), ('respiro', T_VE99 + 0.1, T_P - 0.01 + 1e-9), ('depois', 505.0, 513.1), ('visto', 513.1, W1 - 0.4)):
     s = trecho(a, b); f_ = fala[s] > 0.5
     mf = dB(rms(MUS[s][f_])) - Lv if f_.sum() > SR * 0.3 else float('nan'); mp = dB(rms(MUS[s][~f_])) - Lv if (~f_).sum() > SR * 0.15 else float('nan')
     print(f'  {nome:9s} {a - W0:5.1f}-{b - W0:5.1f} s: música na fala {mf:+6.1f} dB · nas pausas {mp:+6.1f} dB · efeitos e ambiente {dB(rms((sfx + ambi)[s] * k)) - Lv:+6.1f} dB')
@@ -218,5 +237,9 @@ j = json.loads(re.search(r'\{[^{}]*"input_i"[^{}]*\}', m).group(0))
 print(f"mix antes do ganho final: {j['input_i']} LUFS, pico {j['input_tp']} dBTP")
 ganho = min(-14.0 - float(j['input_i']), -1.2 - float(j['input_tp']) + 4.0)
 af = f"volume={ganho:.2f}dB,alimiter=limit={10 ** (-1.2 / 20):.4f}:attack=3:release=80:level=false"
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', VIDEO, '-i', wav, '-map', '0:v', '-map', '1:a', '-af', af, '-c:v', 'copy', '-c:a', 'aac', '-b:a', '256k', '-ar', str(SR), '-movflags', '+faststart', SAIDA], check=True)
+ta = T_P - W0; nq = int(round(PAUSA * 30))
+fc = (f"[0:v]trim=end={ta:.3f},setpts=PTS-STARTPTS[a];[0:v]trim=start={ta:.3f}:end={ta + 0.034:.3f},setpts=PTS-STARTPTS,loop=loop={nq - 1}:size=1:start=0,setpts=N/30/TB[b];"
+      f"[0:v]trim=start={ta:.3f},setpts=PTS-STARTPTS[c];[a][b][c]concat=n=3:v=1:a=0,scale=1280:720[v];[1:a]{af}[s]")
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', VIDEO, '-i', wav, '-filter_complex', fc, '-map', '[v]', '-map', '[s]', '-c:v', 'libx264', '-crf', '21', '-preset', 'medium', '-pix_fmt', 'yuv420p',
+                '-c:a', 'aac', '-b:a', '256k', '-ar', str(SR), '-movflags', '+faststart', SAIDA], check=True)
 print('->', os.path.relpath(SAIDA, RAIZ))
