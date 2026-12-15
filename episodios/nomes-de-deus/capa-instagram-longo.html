@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Capa do longo no Instagram e no TikTok: Os 7 nomes de Deus</title>
+<style>
+html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #111; }
+svg { position: absolute; inset: 0; }
+/* Padrão da capa do longo no Instagram (2026-12-04, referências me-afastei-de-deus e jezabel-historia): o retrato do
+   boneco do vídeo bem grande, luz quente atrás, vinheta, um elemento do lugar ao fundo e nenhum texto; o rosto no miolo
+   3:4 (y 240 a 1680). Aqui, Hagar no deserto, com o rosto erguido para a luz (o Anjo do Senhor é só luz, sem rosto e sem
+   asas) e a fonte ao fundo (Gênesis 16:7-13). */
+</style>
+</head>
+<body>
+<svg id="art" viewBox="0 0 1080 1920" width="1080" height="1920"></svg>
+<script src="data.js"></script>
+<script src="../../lib.js"></script>
+<script src="../../boneco-lib.js"></script>
+<script src="../../capa-lib.js"></script>
+<script src="cenas/comum.js"></script>
+<script>
+function capaLongo() {
+  const t = 2.4;
+  let s = `<defs><linearGradient id="ilF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B2348"/><stop offset="0.45" stop-color="#5A3A5E"/><stop offset="0.7" stop-color="#B8693E"/><stop offset="1" stop-color="#3A2418"/></linearGradient></defs><rect x="-200" y="-200" width="1480" height="2320" fill="url(#ilF)"/>`;
+  // as dunas do deserto de Sur, baixas e escuras
+  s += `<path d="M -100 1330 Q 200 1250 520 1300 Q 820 1350 1180 1260 L 1180 2000 L -100 2000 Z" fill="#6E4A34"/><path d="M -100 1420 Q 300 1360 640 1420 Q 900 1460 1180 1400 L 1180 2000 L -100 2000 Z" fill="#4E3424"/>`;
+  // a fonte, pequena, à esquerda
+  s += G(170, 1440, 0.62, fonte(0, 0, 1, t, { brilho: 0.9 }));
+  // a luz do Anjo do Senhor, no alto à direita, e a luz quente atrás de Hagar
+  s += capaLuz(840, 520, 620, '#FFF1C2', 0.95) + capaRaios(840, 520, 1500, 11, '#FFE6A0', 0.16, 8);
+  s += capaLuz(560, 980, 820, '#FF9A4A', 0.55);
+  const face = { look: [0.75, -1], wide: 0.7, blink: 0, curve: 0.1, open: 0.35, mouth: 'o', brow: [[-0.55, 0.9], [-0.55, 0.9]] };
+  s += fig({ x: 500, y: 2230, s: 2.9, c: HAGAR, t, face, tilt: -7 }).tudo;
+  // uma lágrima em cada olho, com a luz batendo
+  s += capaGota(392, 1130, 0.9, '#BFE6FF') + capaGota(612, 1110, 0.8, '#BFE6FF');
+  return s + `<defs><radialGradient id="ilV" cx="50%" cy="50%" r="75%"><stop offset="0.5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.55"/></radialGradient></defs><rect x="0" y="0" width="1080" height="1920" fill="url(#ilV)"/>`;
+}
+window.ready = Promise.resolve().then(() => { document.getElementById('art').innerHTML = DEFS + BONECO_DEFS + ND_DEFS + capaLongo(); });
+</script>
+</body>
+</html>
