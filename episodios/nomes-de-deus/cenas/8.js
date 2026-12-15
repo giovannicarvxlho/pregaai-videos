@@ -356,7 +356,7 @@ const BLOCO_8 = (() => {
     const z = lerp(1.1, 1.22, E.inOut(prog(t, t0, T.nome)));
     return quadro(olhar(s, lerp(880, 980, prog(t, t0, T.nome)), 700, z), { vig: 1.2 });
   }
-  function scCartao(t) { return nomeCard(t, T.nome, 5, { sub: 'NOME DE UM ALTAR' }); }
+  function scCartao(t) { return nomeCard(t, T.nome, 5, { sub: 'NOME DE UM ALTAR', heb: pw(67, 'Jeová'), trad: pw(67, 'Senhor', -0.25), dur: 1.2 }); }
   function scDeNovo(t) {
     const t0 = T.um68, bt = Math.max(0, 1 - Math.abs(t - T.altar68 - 0.1) / 0.3);
     let s = cenaAltar(t, 1) + brilho(AL.x, AL.y - 160, 420, 0.3 + 0.2 * bt, 'pnLuzQ');

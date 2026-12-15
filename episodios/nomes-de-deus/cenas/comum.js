@@ -609,17 +609,19 @@ function templo(x, y, s, o = {}) {
 // n, nome ('|' quebra a linha), referência, quem deu o nome (deus: Deus disse; altar; lugar; hagar: uma pessoa a Deus)
 const NOMES = [null,
   { nome: 'EU SOU', ref: 'Êxodo 3:14', quem: 'deus' },
-  { nome: 'DEUS|TODO-PODEROSO', ref: 'Gênesis 17:1', quem: 'deus' },
-  { nome: 'O SENHOR|QUE OS CURA', ref: 'Êxodo 15:26', quem: 'deus' },
-  { nome: 'O SENHOR É|MINHA BANDEIRA', ref: 'Êxodo 17:15', quem: 'altar' },
-  { nome: 'O SENHOR|É PAZ', ref: 'Juízes 6:24', quem: 'altar' },
-  { nome: 'O SENHOR|PROVERÁ', ref: 'Gênesis 22:14', quem: 'lugar' },
-  { nome: 'O DEUS|QUE ME VÊ', ref: 'Gênesis 16:13', quem: 'hagar' },
+  { nome: 'DEUS|TODO-PODEROSO', heb: 'EL SHADDAI', ref: 'Gênesis 17:1', quem: 'deus' },
+  { nome: 'O SENHOR|QUE OS CURA', heb: 'JEOVÁ RAFÁ', ref: 'Êxodo 15:26', quem: 'deus' },
+  { nome: 'O SENHOR É|MINHA BANDEIRA', heb: 'JEOVÁ NISSI', ref: 'Êxodo 17:15', quem: 'altar' },
+  { nome: 'O SENHOR|É PAZ', heb: 'JEOVÁ SHALOM', ref: 'Juízes 6:24', quem: 'altar' },
+  { nome: 'O SENHOR|PROVERÁ', heb: 'JEOVÁ JIRÉ', ref: 'Gênesis 22:14', quem: 'lugar' },
+  { nome: 'O DEUS|QUE ME VÊ', heb: 'EL ROÍ', ref: 'Gênesis 16:13', quem: 'hagar' },
 ];
 // Cartão de cada nome (cena inteira, devolve out()): fundo escuro e quente; em cima, as sete marcas numa fila (as de
 // antes acesas, a de agora batendo com um anel, as que faltam tracejadas); no meio, "1º NOME" em dourado; embaixo, o
 // nome em Gasoek One, palavra por palavra, e a referência pequena. t0: início; a marca bate em t0 + 0,3 s (som 'marca'
 // em t0 + 0,3); o nome entra até t0 + 1,3 s. o.sub: linha pequena no lugar da referência (ex.: 'NOME DE UM ALTAR').
+// o.heb: o instante em que o nome em hebraico é falado (ele entra grande, e a tradução fica embaixo); o.trad: o
+// instante da tradução, quando ela vem depois do hebraico (o.dur: quanto dura a fala dela).
 // o.ouro (true: o nome em dourado, para o 7º).
 function nomeCard(t, t0, n, o = {}) {
   const N = NOMES[n], T = t - t0, [tx, ty] = tremor(t, t0 + 0.3, 9, 0.3);
@@ -636,15 +638,42 @@ function nomeCard(t, t0, n, o = {}) {
   s += `<text x="960" y="400" text-anchor="middle" font-family="Gasoek One" font-size="54" letter-spacing="7" fill="#E4B750" opacity="${r3(op)}">${n}º NOME</text>`;
   const linhas = N.nome.split('|'), palavras = linhas.map((l) => l.split(' ')), total = palavras.flat().length; let k = 0;
   const fs = Math.min(124, Math.floor(1500 / Math.max(...linhas.map((l) => l.length)) * 1.15));
-  linhas.forEach((l, li) => {
+  const cor = o.ouro ? '#FFD45C' : '#FFF6E8';
+  // a tradução em duas linhas grandes (o cartão de antes): palavra por palavra a partir de T = 0,45
+  const grande = () => { let g = ''; linhas.forEach((l, li) => {
     let txt = '';
     palavras[li].forEach((w) => { const a = clamp(prog(T, 0.45 + (k / total) * 0.8, 0.6 + (k / total) * 0.8)); k++; txt += `<tspan opacity="${r3(a)}">${w} </tspan>`; });
-    s += `<text x="960" y="${560 + li * (fs + 16)}" text-anchor="middle" font-family="Gasoek One" font-size="${fs}" fill="${o.ouro ? '#FFD45C' : '#FFF6E8'}" stroke="#1C1620" stroke-width="12" paint-order="stroke">${txt}</text>`;
-  });
-  const yr = 560 + linhas.length * (fs + 16) + 10;
-  s += `<text x="960" y="${yr}" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="40" letter-spacing="4" fill="#E4B750" opacity="${r3(clamp(prog(T, 1.2, 1.5)) * 0.9)}">${(o.sub || N.ref).toUpperCase()}</text>`;
+    g += `<text x="960" y="${560 + li * (fs + 16)}" text-anchor="middle" font-family="Gasoek One" font-size="${fs}" fill="${cor}" stroke="#1C1620" stroke-width="12" paint-order="stroke">${txt}</text>`;
+  }); return g; };
+  const sub = (y, a) => `<text x="960" y="${y}" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="40" letter-spacing="4" fill="#E4B750" opacity="${r3(a * 0.9)}">${(o.sub || N.ref).toUpperCase()}</text>`;
+  let tx2 = 0, ty2 = 0;
+  if (N.heb && o.heb != null) {
+    // com o nome em hebraico: ele grande e dourado, carimbado quando é falado (o.heb), e a tradução numa linha embaixo.
+    // o.trad (a tradução vem depois): ela entra palavra por palavra a partir de o.trad. Sem o.trad (a tradução veio
+    // antes, na fala de Deus): o cartão abre com a tradução grande, que encolhe para baixo quando o hebraico chega.
+    const fsH = Math.min(168, Math.floor(1500 / N.heb.length * 1.15)), kH = prog(t, o.heb - 0.06, o.heb + 0.16);
+    const uma = N.nome.replace('|', ' '), pal = uma.split(' '), fsT = Math.min(70, Math.floor(1500 / uma.length * 1.5));
+    [tx2, ty2] = tremor(t, o.heb + 0.08, 7, 0.28);
+    let yH = 590, aT = 1;
+    if (o.trad != null) {
+      const sobe = E.inOut(prog(t, o.trad - 0.3, o.trad + 0.15)); yH = lerp(650, 590, sobe);
+      let txt = ''; pal.forEach((w, wi) => { const d = (o.dur || 0.9) * wi / pal.length; txt += `<tspan opacity="${r3(clamp(prog(t, o.trad + d - 0.05, o.trad + d + 0.12)))}">${w} </tspan>`; });
+      s += `<text x="960" y="712" text-anchor="middle" font-family="Gasoek One" font-size="${fsT}" fill="#FFF6E8" stroke="#1C1620" stroke-width="9" paint-order="stroke">${txt}</text>`;
+      aT = clamp(prog(t, o.trad + (o.dur || 0.9) + 0.1, o.trad + (o.dur || 0.9) + 0.4));
+    } else {
+      const troca = E.inOut(prog(t, o.heb - 0.34, o.heb - 0.04));
+      if (troca < 1) s += `<g opacity="${r3(1 - troca)}" transform="translate(960 ${f1(lerp(600, 700, troca))}) scale(${r3(lerp(1, 0.56, troca))}) translate(-960 -600)">${grande()}</g>`;
+      if (troca > 0) s += `<text x="960" y="712" text-anchor="middle" font-family="Gasoek One" font-size="${fsT}" fill="#FFF6E8" stroke="#1C1620" stroke-width="9" paint-order="stroke" opacity="${r3(troca)}">${uma}</text>`;
+      aT = clamp(prog(t, o.heb + 0.5, o.heb + 0.8));
+    }
+    if (kH > 0) s += `<g transform="translate(960 ${f1(yH)}) scale(${r3(lerp(1.55, 1, EZ.snap(kH)))})" opacity="${r3(clamp(kH * 3))}"><text x="0" y="0" text-anchor="middle" font-family="Gasoek One" font-size="${fsH}" fill="#FFD45C" stroke="#1C1620" stroke-width="14" paint-order="stroke">${N.heb}</text></g>`;
+    s += sub(796, aT);
+  } else {
+    s += grande();
+    s += sub(560 + linhas.length * (fs + 16) + 10, clamp(prog(T, 1.2, 1.5)));
+  }
   const z = 1 + 0.045 * prog(T, 0, 3) + 0.03 * (1 - EZ.snap(prog(T, 0.2, 0.4)));
-  return out(cam(s, 960, 540, z, tx, ty), { vig: 1.3 });
+  return out(cam(s, 960, 540, z, tx + tx2, ty + ty2), { vig: 1.3 });
 }
 // As sete marcas pequenas numa fila, para a recapitulação (bloco 10): acesas até n, com o rótulo de quem deu o nome
 // embaixo de cada uma quando o.rotulo. (x, y): o centro da fila; k: escala; o.k (0 a 1: entram uma a uma).
