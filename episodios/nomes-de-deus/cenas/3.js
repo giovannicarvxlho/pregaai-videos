@@ -74,13 +74,17 @@ const BLOCO_3 = (() => {
     `<path d="M -110 30 Q -126 -10 -96 -40 L -60 -150 L 20 -150 L 30 -60 Q 110 -50 140 4 Q 150 40 110 46 L -96 46 Q -116 44 -110 30 Z" fill="${c}" ${stk(6)}/>` +
     (sola ? `<path d="M -40 -40 Q -20 30 -50 46 M 50 -50 Q 66 10 44 46" fill="none" ${stk(26)}/><path d="M -40 -40 Q -20 30 -50 46 M 50 -50 Q 66 10 44 46" fill="none" stroke="#6B4A33" stroke-width="15" stroke-linecap="round"/>` : '');
 
+  // a sandália vazia, de lado: a sola e as tiras em arco
+  const solaVazia = `<ellipse cx="0" cy="52" rx="140" ry="30" fill="#5A3A22" ${stk(6)}/><ellipse cx="0" cy="46" rx="128" ry="18" fill="#8A5A33"/>` +
+    `<path d="M -60 48 Q -56 -30 -20 -30 Q 6 -30 4 48 M 20 48 Q 30 -50 70 -40 Q 96 -30 84 48" fill="none" ${stk(24)}/><path d="M -60 48 Q -56 -30 -20 -30 Q 6 -30 4 48 M 20 48 Q 30 -50 70 -40 Q 96 -30 84 48" fill="none" stroke="#6B4A33" stroke-width="13" stroke-linecap="round"/>`;
+
   // os trabalhadores no Egito (Êx 1:14; 3:7): tijolos nos braços, o corpo curvado
   const tijolos = `<rect x="-62" y="-30" width="124" height="30" fill="#B5653E" ${stk(5)}/><rect x="-54" y="-60" width="108" height="30" fill="#C2744A" ${stk(5)}/><path d="M -10 -30 L -10 0 M 20 -60 L 20 -30" stroke="${OL}" stroke-width="4"/>`;
   function trabalhador(x, y, s, i, t, o = {}) {
     const P = { x, y, s, lean: o.lean ?? 7, flip: o.flip };
     const c = POVO(i + 2), sobe = clamp(o.sobe || 0);
     const F = fig({ ...P, c, t, walk: o.anda, bob: o.anda == null ? Math.sin(t * 1.6 + i) * 2 : 0,
-      face: { look: lerp2([0.7, 0.45], [0.15, -0.95], sobe), blink: piscar(t, i * 0.9), brow: [[-0.4, lerp(0.15, 0.7, sobe)], [-0.4, lerp(0.15, 0.7, sobe)]], curve: -0.45, open: o.open || 0, mouth: (o.open || 0) > 0.05 ? 'o' : undefined, tilt: lerp(8, -10, sobe) },
+      face: { look: lerp2([0.7, 0.45], [0.15, -0.95], sobe), blink: Math.max(piscar(t, i * 0.9), 0.45 * sobe), brow: [[lerp(-0.4, -0.8, sobe), lerp(0.15, 0.8, sobe)], [lerp(-0.4, -0.8, sobe), lerp(0.15, 0.8, sobe)]], curve: -0.45, open: o.open || 0, mouth: (o.open || 0) > 0.05 ? 'o' : undefined, tilt: lerp(8, -10, sobe) },
       armR: { to: [44, -196], hand: 'mitt', front: true }, armL: { to: [-44, -196], hand: 'mitt', front: true } });
     const [bx, by] = mundo(P, [0, -206]);
     return F.sombra + F.tras + F.pes + F.corpo + F.ombros + F.cabeca + G(bx, by, s, tijolos, P.lean) + F.bracoL + F.bracoR;
@@ -128,12 +132,12 @@ const BLOCO_3 = (() => {
   // a câmera recua e sobe: o monte enorme, Moisés e as ovelhas pequenos lá embaixo
   function scHorebe(t) {
     const t0 = pw(14, 'perto'), tH = pw(14, 'horebe'), ph = t * 5.2, x = lerp(860, 1000, prog(t, t0, at(15)));
-    let s = paisagem(t, { y: 600, hx: 1250, hs: 1.05, solX: 300, solY: 260 });
-    s += ovelha(x + 210, 925, 0.3, t, { anda: ph + 1 }) + ovelha(x + 300, 935, 0.31, t, { anda: ph + 2.2 }) + ovelha(x + 120, 940, 0.29, t, { anda: ph + 0.4 });
-    s += fig({ x, y: 950, s: 0.38, c: MOISES, t, walk: ph, face: { look: [0.9, -0.2] }, armR: comVara }).tudo;
+    let s = paisagem(t, { y: 600, hx: 1250, hs: 0.95, solX: 300, solY: 260 });
+    s += ovelha(x + 190, 800, 0.26, t, { anda: ph + 1 }) + ovelha(x + 270, 808, 0.27, t, { anda: ph + 2.2 }) + ovelha(x + 110, 812, 0.25, t, { anda: ph + 0.4 });
+    s += fig({ x, y: 818, s: 0.33, c: MOISES, t, walk: ph, face: { look: [0.9, -0.2] }, armR: comVara }).tudo;
     const k = E.inOut(prog(t, t0, tH + 1.2));
     const z = zl(k, 1.5, 1.0) + 0.03 * EZ.snap(prog(t, tH - 0.08, tH + 0.12));
-    return quadro(olhar(s, lerp(x + 120, 1150, k), lerp(820, 520, k), z), { vig: 1.3 });
+    return quadro(olhar(s, lerp(x + 120, 1150, k), lerp(720, 540, k), z), { vig: 1.3 });
   }
 
   // ================================================================ 15. "Aí ele vê uma sarça pegando fogo."
@@ -179,7 +183,7 @@ const BLOCO_3 = (() => {
     const fala = Math.max(voz(t, m1, m1 + 0.75), voz(t, m2, fim(16)));
     let s = paisagem(t, { y: 560, hx: 1550, hs: 0.8 }) + luzChao(1240, 700, 800, 0.7 + 0.25 * fala);
     s += sarca(1240, 820, 0.85, t, { fala });
-    s += costas({ x: 620, y: 1170, s: 1.2, c: MOISES, t, bob: Math.sin(t * 1.4) * 2, lean: -2 + 2 * fala, luz: [1, 0.7 + 0.3 * fala], armR: comVara, armL: { to: [-90, -140] } }).tudo;
+    s += costas({ x: 600, y: 1130, s: 1.05, c: MOISES, t, bob: Math.sin(t * 1.4) * 2, lean: -2 + 2 * fala, luz: [1, 0.7 + 0.3 * fala], armR: comVara, armL: { to: [-90, -140] } }).tudo;
     const z = 1.12 + 0.07 * E.inOut(prog(t, m1, at(17))) + 0.07 * EZ.snap(prog(t, m1 - 0.06, m1 + 0.14)) + 0.07 * EZ.snap(prog(t, m2 - 0.06, m2 + 0.14));
     return quadro(olhar(s, lerp(960, 1080, prog(t, m1, at(17))), 610, z), { vig: 1.35 });
   }
@@ -187,30 +191,21 @@ const BLOCO_3 = (() => {
   // ================================================================ 17. "'Tire as sandálias dos pés...'"
   // os pés de Moisés, de perto: a mão desce e tira a sandália; o pé fica descalço na areia (Êx 3:5)
   function scSandalia(t) {
-    const t0 = at(17), tS = pw(17, 'sandálias'), A = areia('tarde');
+    const t0 = at(17), tS = pw(17, 'sandálias'), tP = pw(17, 'pés'), A = areia('tarde');
     let s = `<rect x="-600" y="-500" width="3120" height="2100" fill="${A[1]}"/>`;
     s += `<rect x="-600" y="-500" width="3120" height="560" fill="${A[0]}" ${stk(5)}/>`;
     for (let i = 0; i < 9; i++) { const r = rng(70 + i), x = -200 + r() * 2300, y = 120 + r() * 900, w = 80 + r() * 120; s += `<path d="M ${f1(x)} ${f1(y)} q ${f1(w / 2)} -12 ${f1(w)} 0" fill="none" stroke="${shade(A[1], 0.82)}" stroke-width="5" stroke-linecap="round" opacity="0.6"/>`; }
     s += luzChao(2100, 500, 1100, 0.6);
-    // a barra da túnica por cima, os tornozelos e os pés
-    const tira = clamp(prog(t, tS + 0.15, tS + 0.75));
-    s += G(700, 700, 1, pe(MOISES.skin, true));
-    if (tira < 0.02) s += G(1130, 690, 1, pe(MOISES.skin, true));
-    else s += G(1130, 690, 1, pe(MOISES.skin, false));
-    s += `<path d="M 420 -300 L 1460 -300 L 1470 520 Q 1380 560 1290 530 Q 1180 570 1060 535 Q 940 565 830 530 Q 720 560 600 528 Q 500 555 410 520 Z" fill="${MOISES.robe}" ${stk(7)}/>`;
+    // as sandálias ficam no chão; cada pé sai da sua e pisa descalço na areia ao lado
+    s += G(1130, 690, 1, solaVazia) + G(700, 700, 1, solaVazia);
+    const passo = (tA, de, para) => { const P = kf2(t, [[tA, de], [tA + 0.3, [lerp(de[0], para[0], 0.35), de[1] - 110], E.out], [tA + 0.65, para, E.in]]); return [P, 16 * Math.sin(PI * prog(t, tA, tA + 0.65))]; };
+    const [PR, rR] = passo(tS + 0.05, [1130, 690], [1300, 700]), [PL, rL] = passo(tP + 0.05, [700, 700], [520, 712]);
+    s += G(PL[0], PL[1], 1, pe(MOISES.skin, false), -rL) + G(PR[0], PR[1], 1, pe(MOISES.skin, false), -rR);
+    s += `<path d="M 380 -300 L 1480 -300 L 1490 520 Q 1390 560 1290 530 Q 1180 570 1060 535 Q 940 565 830 530 Q 720 560 600 528 Q 480 555 370 520 Z" fill="${MOISES.robe}" ${stk(7)}/>`;
     s += `<path d="M 560 300 L 580 520 M 860 260 L 850 535 M 1180 280 L 1200 540" fill="none" stroke="${shade(MOISES.robe, 0.75)}" stroke-width="6" stroke-linecap="round"/>`;
-    // a mão (com a manga) desce, pega a sandália e leva embora
-    const H = kf2(t, [[tS - 0.35, [1500, -120]], [tS + 0.15, [1170, 700], E.out], [tS + 0.3, [1170, 700]], [tS + 0.95, [1420, 420], E.inOut], [tS + 2, [1460, 380]]]);
-    const ombro = [1720, -300];
-    if (t >= tS - 0.35) {
-      const mid = [lerp(ombro[0], H[0], 0.5) + 120, lerp(ombro[1], H[1], 0.5)];
-      const d = `M ${ombro[0]} ${ombro[1]} Q ${f1(mid[0])} ${f1(mid[1])} ${f1(H[0])} ${f1(H[1] - 40)}`;
-      if (tira >= 0.02) s += G(H[0], H[1] + 40, 1, sandalia(lerp(0, -25, tira)));
-      s += `<path d="${d}" fill="none" stroke="${OL}" stroke-width="104" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${MOISES.robe}" stroke-width="90" stroke-linecap="round"/>`;
-      s += `<circle cx="${f1(H[0])}" cy="${f1(H[1])}" r="52" fill="${MOISES.skin}" ${stk(6)}/>`;
-    }
-    const z = zl(E.inOut(prog(t, t0, pw(17, 'pois'))), 1.0, 1.1);
-    return quadro(olhar(s, lerp(900, 1000, E.inOut(prog(t, t0, pw(17, 'pois')))), 520, z), { vig: 1.35 });
+    const k = E.inOut(prog(t, t0, pw(17, 'pois')));
+    const z = zl(k, 1.0, 1.12) + 0.03 * EZ.snap(prog(t, tS + 0.6, tS + 0.8));
+    return quadro(olhar(s, lerp(1000, 900, k), 520, z), { vig: 1.35 });
   }
 
   // ================================================================ 17. "'...pois o lugar em que você está é terra santa.'"
@@ -219,7 +214,7 @@ const BLOCO_3 = (() => {
     const t0 = pw(17, 'pois'), fala = voz(t, seg(17), fim(17)), k = E.inOut(prog(t, t0, at(18)));
     let s = paisagem(t, { y: 560, hx: 1500, hs: 0.8 }) + luzChao(1330, 720, 800, 0.65 + 0.25 * fala);
     s += sarca(1330, 900, 0.8, t, { fala });
-    s += G(640, 960, 0.3, sandalia(-12)) + G(700, 985, 0.3, sandalia(8));
+    s += G(600, 962, 0.32, solaVazia) + G(680, 985, 0.32, solaVazia);
     s += fig({ x: 780, y: 950, s: 0.85, c: DESCALCO, t, lean: 4, bob: Math.sin(t * 1.4) * 2,
       face: { look: [0.6, 0.85], blink: 0.35 + 0.3 * piscar(t, 0.8), brow: [[-0.3, 0.25], [-0.3, 0.25]], tilt: 10 },
       armR: { to: [40, -190], hand: 'mitt', front: true }, armL: { to: [-40, -186], hand: 'mitt', front: true } }).tudo;
@@ -240,7 +235,7 @@ const BLOCO_3 = (() => {
   // ================================================================ 18. "...a opressão sobre o meu povo no Egito..."
   // memória em sépia: o povo carregando tijolos junto de um muro, curvado e cansado (sem violência)
   function scEgito(t) {
-    const t0 = pw(18, 'visto'), p = prog(t, t0, pw(18, 'e') + 1);
+    const t0 = pw(18, 'visto'), p = prog(t, t0, wtn(18, 'e', 2, -0.04) + 1);
     let g = egito(t);
     [[-60, 0, 0.66, 2.1], [330, 1, 0.7, 0.6], [720, 2, 0.68, 3.3], [1110, 3, 0.72, 1.4], [1500, 4, 0.66, 2.7]].forEach(([x0, i, sc, ph]) => {
       const x = x0 + p * 220;
@@ -253,7 +248,7 @@ const BLOCO_3 = (() => {
   // ================================================================ 18. "...e também tenho escutado o seu clamor."
   // a memória mais de perto: dois deles param e, no "clamor", levantam o rosto e gritam
   function scClamor(t) {
-    const t0 = pw(18, 'e'), tC = pw(18, 'clamor'), sobe = E.out(prog(t, tC - 0.35, tC + 0.25));
+    const t0 = wtn(18, 'e', 2, -0.04), tC = pw(18, 'clamor'), sobe = E.out(prog(t, tC - 0.35, tC + 0.25));
     const grito = t > tC - 0.1 && t < fim(18) + 0.4 ? 0.6 + 0.3 * Math.sin(t * 9) : 0;
     let g = egito(t);
     g += trabalhador(760, 900, 0.95, 1, t, { sobe, open: grito, lean: lerp(9, 2, sobe) });
@@ -292,8 +287,8 @@ const BLOCO_3 = (() => {
   function scQuem(t) {
     const t0 = at(21), tQ = pw(21, 'quem'), fala = falaEntre(t, tQ, fim(21)), mao = E.inOut(prog(t, tQ - 0.5, tQ));
     let s = paisagem(t, { y: 520, hx: 600, hs: 0.8 }) + luzChao(1900, 640, 900, 0.75);
-    const toR = lerp2([108, -128], [6, -222], mao);
-    s += fig({ x: 840, y: 1210, s: 1.3, c: DESCALCO, t, bob: Math.sin(t * 1.4) * 2,
+    const toR = lerp2([108, -128], [14, -250], mao);
+    s += fig({ x: 840, y: 1110, s: 1.3, c: DESCALCO, t, bob: Math.sin(t * 1.4) * 2,
       face: { look: [0.85, -0.15], blink: piscar(t, 0.15), brow: [[-0.45, 0.6], [-0.45, 0.6]], open: fala * 0.8, curve: -0.35, mw: 22 },
       armR: { to: toR, hand: 'mitt', front: mao > 0.3 } }).tudo;
     const z = zl(E.inOut(prog(t, t0, at(22))), 1.22, 1.42);
@@ -377,7 +372,7 @@ const BLOCO_3 = (() => {
     [pw(15, 'pegando'), 'fogo_cai', 0.45], [pw(15, 'pegando') + 0.2, 'fogo', 0.3, pw(18, 'visto') - pw(15, 'pegando')], [pw(15, 'não'), 'tocha', 0.3],
     [at(16), 'passos_terra', 0.28, 1.4], [pw(16, 'voz'), 'riser', 0.3],
     [pw(16, 'moisés'), 'tocha', 0.45], [pw(16, 'moisés'), 'sino_grave', 0.3], [wtn(16, 'moisés', 2), 'tocha', 0.45],
-    [pw(17, 'sandálias') + 0.15, 'pano', 0.35],
+    [pw(17, 'sandálias') + 0.1, 'pano', 0.3], [pw(17, 'sandálias') + 0.65, 'passos_terra', 0.35, 0.4], [pw(17, 'pés') + 0.65, 'passos_terra', 0.35, 0.4],
     [pw(17, 'santa'), 'sino_grave', 0.28],
     [pw(18, 'de'), 'tocha', 0.3],
     [pw(18, 'visto'), 'projetor', 0.3, at(19) - pw(18, 'visto')], [pw(18, 'visto') + 0.1, 'multidao', 0.2, at(19) - pw(18, 'visto')], [pw(18, 'clamor'), 'clamor', 0.4],
@@ -401,8 +396,8 @@ const BLOCO_3 = (() => {
     { a: at(17), b: pw(17, 'pois'), f: scSandalia, ref: [[at(17), 'Êxodo 3:5']], cut: true },
     { a: pw(17, 'pois'), b: at(18), f: scDescalco, ref: null, cut: true },
     { a: at(18), b: pw(18, 'visto'), f: scVoz, ref: [[at(18), 'Êxodo 3:7']], cut: true },
-    { a: pw(18, 'visto'), b: pw(18, 'e'), f: scEgito, ref: null, cut: true },
-    { a: pw(18, 'e'), b: at(19), f: scClamor, ref: null, cut: true },
+    { a: pw(18, 'visto'), b: wtn(18, 'e', 2, -0.04), f: scEgito, ref: null, cut: true },
+    { a: wtn(18, 'e', 2, -0.04), b: at(19), f: scClamor, ref: null, cut: true },
     { a: at(19), b: at(20), f: scDuas, ref: null, cut: true },
     { a: at(20), b: at(21), f: scVolta, ref: [[at(20), 'Êxodo 3:10']], cut: true },
     { a: at(21), b: at(22), f: scQuem, ref: [[at(21), 'Êxodo 3:11']], cut: true },

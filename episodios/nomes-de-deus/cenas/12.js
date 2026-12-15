@@ -144,7 +144,7 @@ const BLOCO_12 = (() => {
     return quadro(olhar(s, cx, cy, z), { vig: 1.2 });
   }
   // "Não posso ver o menino morrer." E começou a chorar.
-  const HC = { x: 960, y: 1050, s: 1.35 };
+  const HC = { x: 960, y: 1000, s: 1.35 };
   function scChora(t) {
     const t0 = tNao106, k = E.inOut(prog(t, tComecou - 0.2, tChorar + 0.3)), vira = E.inOut(prog(t, t0, t0 + 0.6));
     let s = quente(t, { seed: 123, solX: 300 });
@@ -188,7 +188,7 @@ const BLOCO_12 = (() => {
   function scAbriu(t) {
     const t0 = at(108), abre = E.out(prog(t, tAbriu - 0.1, tAbriu + 0.35)), surge = prog(t, tE108, tFonte + 0.4), ve = E.inOut(prog(t, tViu - 0.1, tViu + 0.4)), sorri = E.inOut(prog(t, tFonte + 0.2, tFonte + 0.9));
     let s = quente(t, { seed: 125, solX: 1700, solY: 140 }) + brilho(1400, 300, 900, 0.3 + 0.3 * surge, 'jzGlowW');
-    s += fonte(1400, 990, 0.95, t, { k: E.out(surge), brilho: 0.6 * surge });
+    s += fonte(1400, 960, 0.95, t, { k: E.out(surge), brilho: 0.6 * surge });
     const o = { ...HA, c: HAGAR, t, k: 1, tilt: lerp(-4, 3, ve), lean: 3 * ve,
       face: { blink: abre < 0.5 ? 1 - abre : piscar(t, 4.4) * (1 - ve), look: L2([0.2, -0.6], [0.95, 0.15], ve), wide: 0.5 * abre * (1 - 0.5 * sorri),
         brow: [[lerp(-0.6, -0.3, abre), lerp(0.5, 0.95, abre)], [lerp(-0.6, -0.3, abre), lerp(0.5, 0.95, abre)]],
@@ -196,7 +196,7 @@ const BLOCO_12 = (() => {
       armL: { to: [-44, -250], front: true }, armR: { to: L2([48, -246], [170, -270], ve), hand: 'open' } };
     s += sitH(o, { lagrimas: lerp(0.9, 0.5, sorri) });
     const hy = HA.y + 140 * HA.s - 398 * HA.s;
-    const [cx, cy, z] = cmv(t, [[t0, HA.x + 30, hy, 1.74], [tAbriu - 0.05, HA.x + 30, hy, 1.78], [tAbriu + 0.3, HA.x + 30, hy, 1.92, EZ.snap], [tE108, HA.x + 40, hy, 1.9], [tFonte + 0.4, 1080, 640, 1.0], [LIMITES[12], 1090, 630, 0.96]]);
+    const [cx, cy, z] = cmv(t, [[t0, HA.x + 30, hy, 1.74], [tAbriu - 0.05, HA.x + 30, hy, 1.78], [tAbriu + 0.3, HA.x + 30, hy, 1.92, EZ.snap], [tE108, HA.x + 40, hy, 1.9], [tFonte + 0.4, 1080, 730, 1.0], [LIMITES[12], 1090, 740, 0.96]]);
     return quadro(olhar(s, cx, cy, z), { vig: 1.2 });
   }
 

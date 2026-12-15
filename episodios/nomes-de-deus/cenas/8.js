@@ -57,7 +57,8 @@ const BLOCO_8 = (() => {
   function noTanque(t, x, y, s, sg, o = {}, extra = '') {
     const L = lagar(x, y, s, t), dx = o.dx || 0;
     const g = (o.costas ? costas : fig)({ t, c: GIDEAO, ...o, x: x + dx, y: y + PES * s, s: sg, noShadow: true });
-    return L.fundo + g.tudo + extra + L.frente;
+    const id = 'nd8Tq' + (UID++);
+    return L.fundo + `<clipPath id="${id}"><rect x="-3000" y="-3000" width="8000" height="${f1(3000 + y + 200 * s)}"/></clipPath><g clip-path="url(#${id})">${g.tudo + extra}</g>` + L.frente;
   }
   // o campo onde fica o tanque: deserto (dia ou tarde) com a grande árvore
   function campo(t, hora = 'dia', o = {}) {
