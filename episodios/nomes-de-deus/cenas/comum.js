@@ -621,7 +621,8 @@ const NOMES = [null,
 // nome em Gasoek One, palavra por palavra, e a referência pequena. t0: início; a marca bate em t0 + 0,3 s (som 'marca'
 // em t0 + 0,3); o nome entra até t0 + 1,3 s. o.sub: linha pequena no lugar da referência (ex.: 'NOME DE UM ALTAR').
 // o.heb: o instante em que o nome em hebraico é falado (ele entra grande, e a tradução fica embaixo); o.trad: o
-// instante da tradução, quando ela vem depois do hebraico (o.dur: quanto dura a fala dela).
+// instante da tradução, quando ela vem depois do hebraico (o.dur: quanto dura a fala dela). o.tempos: o instante de
+// cada palavra da tradução grande, para ela entrar junto com a fala (sem isso, entra de t0 + 0,45 a t0 + 1,4).
 // o.ouro (true: o nome em dourado, para o 7º).
 function nomeCard(t, t0, n, o = {}) {
   const N = NOMES[n], T = t - t0, [tx, ty] = tremor(t, t0 + 0.3, 9, 0.3);
@@ -642,7 +643,7 @@ function nomeCard(t, t0, n, o = {}) {
   // a tradução em duas linhas grandes (o cartão de antes): palavra por palavra a partir de T = 0,45
   const grande = () => { let g = ''; linhas.forEach((l, li) => {
     let txt = '';
-    palavras[li].forEach((w) => { const a = clamp(prog(T, 0.45 + (k / total) * 0.8, 0.6 + (k / total) * 0.8)); k++; txt += `<tspan opacity="${r3(a)}">${w} </tspan>`; });
+    palavras[li].forEach((w) => { const a = o.tempos ? clamp(prog(t, o.tempos[k] - 0.05, o.tempos[k] + 0.12)) : clamp(prog(T, 0.45 + (k / total) * 0.8, 0.6 + (k / total) * 0.8)); k++; txt += `<tspan opacity="${r3(a)}">${w} </tspan>`; });
     g += `<text x="960" y="${560 + li * (fs + 16)}" text-anchor="middle" font-family="Gasoek One" font-size="${fs}" fill="${cor}" stroke="#1C1620" stroke-width="12" paint-order="stroke">${txt}</text>`;
   }); return g; };
   const sub = (y, a) => `<text x="960" y="${y}" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="40" letter-spacing="4" fill="#E4B750" opacity="${r3(a * 0.9)}">${(o.sub || N.ref).toUpperCase()}</text>`;
@@ -670,7 +671,8 @@ function nomeCard(t, t0, n, o = {}) {
     s += sub(796, aT);
   } else {
     s += grande();
-    s += sub(560 + linhas.length * (fs + 16) + 10, clamp(prog(T, 1.2, 1.5)));
+    const fimT = o.tempos ? o.tempos[o.tempos.length - 1] + 0.3 - t0 : 1.2;
+    s += sub(560 + linhas.length * (fs + 16) + 10, clamp(prog(T, fimT, fimT + 0.3)));
   }
   const z = 1 + 0.045 * prog(T, 0, 3) + 0.03 * (1 - EZ.snap(prog(T, 0.2, 0.4)));
   return out(cam(s, 960, 540, z, tx + tx2, ty + ty2), { vig: 1.3 });

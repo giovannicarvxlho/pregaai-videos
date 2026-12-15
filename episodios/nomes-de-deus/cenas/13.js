@@ -269,8 +269,8 @@ const BLOCO_13 = (() => {
   const som = [
     [A0, 'whoosh2', 0.35], [A0 + 0.1, 'vento_a', 0.3, at(110) - A0],
     [at(110), 'sino_grave', 0.3], [T.nao, 'projetor', 0.3, at(111) - T.nao], [T.nao + 0.1, 'fogo', 0.25, T.nem - T.nao], [T.nem, 'passos_terra', 0.2, at(111) - T.nem],
-    [at(111), 'vento_a', 0.25, T.o2 - at(111)], [T.via, 'agua', 0.2, T.o2 - T.via],
-    [T.ve - 0.6, 'riser', 0.3], [T.ve + 0.05, 'carimbo', 0.45], [T.ve + 0.05, 'ceu_abre', 0.4],
+    [at(111), 'vento_a', 0.25, T.el - at(111)], [T.via, 'agua', 0.2, T.el - T.via],
+    [T.el + 0.3, 'carimbo', 0.45],
     [at(112), 'grilos', 0.25, T.ela - at(112)], [T.ela, 'vento_a', 0.3, T.e112 - T.ela],
     [T.e112, 'grilos', 0.2, at(113) - T.e112], [T.e112 + 0.1, 'ceu_abre', 0.45], [T.deus112, 'sino_grave', 0.25],
     [at(113), 'brisa', 0.2, T.manda - at(113)], [at(113) + 0.6, 'pano', 0.2],

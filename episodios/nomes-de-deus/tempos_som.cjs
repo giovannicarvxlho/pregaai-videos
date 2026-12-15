@@ -11,7 +11,7 @@ const RAIZ = path.join(__dirname, '..', '..');
   page.on('pageerror', (e) => console.error('ERRO:', e.message));
   await page.goto(url(path.join(RAIZ, 'index.html'), '?ep=' + 'nomes-de-deus'));
   await page.evaluate(() => window.ready);
-  const d = await page.evaluate(() => ({ SOM: SOM(), SEGS: SEGS.map((s) => [s[0], s[1]]), AUDIO_END, DURATION, SPEED: typeof SPEED === 'undefined' ? 1 : SPEED, LIMITES }));
+  const d = await page.evaluate(() => ({ SOM: SOM(), SEGS: SEGS.map((s) => [s[0], s[1], s[2], null, s[4]]), AUDIO_END, DURATION, SPEED: typeof SPEED === 'undefined' ? 1 : SPEED, LIMITES }));
   await browser.close();
   d.SOM.sort((a, b) => a[0] - b[0]);
   fs.writeFileSync(path.join(__dirname, 'som.json'), JSON.stringify(d));

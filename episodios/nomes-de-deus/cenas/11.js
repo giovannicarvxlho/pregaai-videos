@@ -298,7 +298,7 @@ const BLOCO_11 = (() => {
     const [cx, cy, z] = cmv(t, [[t0, 960, 760, 1.2], [tCard, 960, 705, 1.48]]);
     return quadro(olhar(s, cx, cy, z), { vig: 1.2 });
   }
-  const scCard = (t) => nomeCard(t, tCard, 7, { ouro: true });
+  const scCard = (t) => nomeCard(t, tCard, 7, { ouro: true, tempos: [wtn(99, 'o', 2, -0.04), pw(99, 'Deus'), wtn(99, 'que', 3, -0.04), pw(99, 'me'), pw(99, 'vê')] });
 
   // ================================================================ 100 a 103: Hagar junto à fonte, de pé, com a luz quente
   const fonteTarde = (t, o = {}) => tarde(t, { seed: 99, solX: o.solX ?? 1480, solY: o.solY ?? 390, y: o.y ?? 600 });

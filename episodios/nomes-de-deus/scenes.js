@@ -622,7 +622,8 @@ const NOMES = [null,
 // nome em Gasoek One, palavra por palavra, e a referência pequena. t0: início; a marca bate em t0 + 0,3 s (som 'marca'
 // em t0 + 0,3); o nome entra até t0 + 1,3 s. o.sub: linha pequena no lugar da referência (ex.: 'NOME DE UM ALTAR').
 // o.heb: o instante em que o nome em hebraico é falado (ele entra grande, e a tradução fica embaixo); o.trad: o
-// instante da tradução, quando ela vem depois do hebraico (o.dur: quanto dura a fala dela).
+// instante da tradução, quando ela vem depois do hebraico (o.dur: quanto dura a fala dela). o.tempos: o instante de
+// cada palavra da tradução grande, para ela entrar junto com a fala (sem isso, entra de t0 + 0,45 a t0 + 1,4).
 // o.ouro (true: o nome em dourado, para o 7º).
 function nomeCard(t, t0, n, o = {}) {
   const N = NOMES[n], T = t - t0, [tx, ty] = tremor(t, t0 + 0.3, 9, 0.3);
@@ -643,7 +644,7 @@ function nomeCard(t, t0, n, o = {}) {
   // a tradução em duas linhas grandes (o cartão de antes): palavra por palavra a partir de T = 0,45
   const grande = () => { let g = ''; linhas.forEach((l, li) => {
     let txt = '';
-    palavras[li].forEach((w) => { const a = clamp(prog(T, 0.45 + (k / total) * 0.8, 0.6 + (k / total) * 0.8)); k++; txt += `<tspan opacity="${r3(a)}">${w} </tspan>`; });
+    palavras[li].forEach((w) => { const a = o.tempos ? clamp(prog(t, o.tempos[k] - 0.05, o.tempos[k] + 0.12)) : clamp(prog(T, 0.45 + (k / total) * 0.8, 0.6 + (k / total) * 0.8)); k++; txt += `<tspan opacity="${r3(a)}">${w} </tspan>`; });
     g += `<text x="960" y="${560 + li * (fs + 16)}" text-anchor="middle" font-family="Gasoek One" font-size="${fs}" fill="${cor}" stroke="#1C1620" stroke-width="12" paint-order="stroke">${txt}</text>`;
   }); return g; };
   const sub = (y, a) => `<text x="960" y="${y}" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="40" letter-spacing="4" fill="#E4B750" opacity="${r3(a * 0.9)}">${(o.sub || N.ref).toUpperCase()}</text>`;
@@ -671,7 +672,8 @@ function nomeCard(t, t0, n, o = {}) {
     s += sub(796, aT);
   } else {
     s += grande();
-    s += sub(560 + linhas.length * (fs + 16) + 10, clamp(prog(T, 1.2, 1.5)));
+    const fimT = o.tempos ? o.tempos[o.tempos.length - 1] + 0.3 - t0 : 1.2;
+    s += sub(560 + linhas.length * (fs + 16) + 10, clamp(prog(T, fimT, fimT + 0.3)));
   }
   const z = 1 + 0.045 * prog(T, 0, 3) + 0.03 * (1 - EZ.snap(prog(T, 0.2, 0.4)));
   return out(cam(s, 960, 540, z, tx + tx2, ty + ty2), { vig: 1.3 });
@@ -2020,7 +2022,7 @@ const BLOCO_4 = (() => {
     { a: at(26), b: at(27), f: scPromessa, ref: [[at(26), 'Gênesis 12:4']], cut: true, dark: true },
     { a: at(27), b: at(28), f: scAnos, ref: null, cut: true },
     { a: at(28), b: pw(28, 'Eu'), f: scNoventa, ref: [[at(28), 'Gênesis 17:1']], cut: true },
-    { a: pw(28, 'Eu'), b: pw(29, 'mudou'), f: (t) => nomeCard(t, pw(28, 'Eu'), 2, { heb: pw(28, 'El') }), ref: null, cut: true, dark: true },
+    { a: pw(28, 'Eu'), b: pw(29, 'mudou'), f: (t) => nomeCard(t, pw(28, 'Eu'), 2, { heb: pw(28, 'El'), tempos: [pw(28, 'Deus'), pw(28, 'Todo-poderoso')] }), ref: null, cut: true, dark: true },
     { a: pw(29, 'mudou'), b: at(30), f: scNomes, ref: [[pw(29, 'mudou'), 'Gênesis 17:5']], cut: true, dark: true },
     { a: at(30), b: pw(30, 'Caiu'), f: scOuve, ref: [[at(30), 'Gênesis 17:17']], cut: true },
     { a: pw(30, 'Caiu'), b: at(31), f: scCai, ref: null, cut: true },
@@ -2253,7 +2255,7 @@ const BLOCO_5 = (() => {
     { a: at(40), b: pw(40, 'Deus'), f: scClama, ref: [[at(40), 'Êxodo 15:25']], cut: true },
     { a: pw(40, 'Deus'), b: wtn(40, 'Moisés', 2, -0.04), f: scArbusto, ref: null, cut: true },
     { a: wtn(40, 'Moisés', 2, -0.04), b: pw(41, 'Deus'), f: scJoga, ref: null, cut: true },
-    { a: pw(41, 'Deus'), b: at(42), f: (t) => nomeCard(t, pw(41, 'Deus'), 3, { heb: pw(41, 'Jeová') }), ref: [[pw(41, 'Deus'), 'Êxodo 15:26']], dark: true, cut: true },
+    { a: pw(41, 'Deus'), b: at(42), f: (t) => nomeCard(t, pw(41, 'Deus'), 3, { heb: pw(41, 'Jeová'), tempos: [pw(41, 'o'), pw(41, 'Senhor'), pw(41, 'que'), pw(41, 'os'), pw(41, 'cura')] }), ref: null, dark: true, cut: true },
     { a: at(42), b: LIMITES[5], f: scAgua, ref: null, cut: true },
   ] };
 })();
@@ -4061,7 +4063,7 @@ const BLOCO_11 = (() => {
     const [cx, cy, z] = cmv(t, [[t0, 960, 760, 1.2], [tCard, 960, 705, 1.48]]);
     return quadro(olhar(s, cx, cy, z), { vig: 1.2 });
   }
-  const scCard = (t) => nomeCard(t, tCard, 7, { ouro: true });
+  const scCard = (t) => nomeCard(t, tCard, 7, { ouro: true, tempos: [wtn(99, 'o', 2, -0.04), pw(99, 'Deus'), wtn(99, 'que', 3, -0.04), pw(99, 'me'), pw(99, 'vê')] });
 
   // ================================================================ 100 a 103: Hagar junto à fonte, de pé, com a luz quente
   const fonteTarde = (t, o = {}) => tarde(t, { seed: 99, solX: o.solX ?? 1480, solY: o.solY ?? 390, y: o.y ?? 600 });
@@ -4688,8 +4690,8 @@ const BLOCO_13 = (() => {
   const som = [
     [A0, 'whoosh2', 0.35], [A0 + 0.1, 'vento_a', 0.3, at(110) - A0],
     [at(110), 'sino_grave', 0.3], [T.nao, 'projetor', 0.3, at(111) - T.nao], [T.nao + 0.1, 'fogo', 0.25, T.nem - T.nao], [T.nem, 'passos_terra', 0.2, at(111) - T.nem],
-    [at(111), 'vento_a', 0.25, T.o2 - at(111)], [T.via, 'agua', 0.2, T.o2 - T.via],
-    [T.ve - 0.6, 'riser', 0.3], [T.ve + 0.05, 'carimbo', 0.45], [T.ve + 0.05, 'ceu_abre', 0.4],
+    [at(111), 'vento_a', 0.25, T.el - at(111)], [T.via, 'agua', 0.2, T.el - T.via],
+    [T.el + 0.3, 'carimbo', 0.45],
     [at(112), 'grilos', 0.25, T.ela - at(112)], [T.ela, 'vento_a', 0.3, T.e112 - T.ela],
     [T.e112, 'grilos', 0.2, at(113) - T.e112], [T.e112 + 0.1, 'ceu_abre', 0.45], [T.deus112, 'sino_grave', 0.25],
     [at(113), 'brisa', 0.2, T.manda - at(113)], [at(113) + 0.6, 'pano', 0.2],

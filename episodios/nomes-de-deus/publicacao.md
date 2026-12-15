@@ -2,7 +2,7 @@
 
 **Episódio:** nomes-de-deus · **Palavra-chave principal:** nomes de Deus · **Base bíblica:** Gênesis 16; 17; 21; 22; Êxodo 3; 15; 17; Juízes 6 (NVI)
 
-Longo 16:9 de ~9:52 no molde das 7 frases na cruz (lista numerada, pausa do app no meio, o sétimo guardado para o fim), só para TikTok e Instagram. Roteiro aprovado pelo Giovanni em 2026-12-15, com as correções da revisão bíblica. A pausa do app já diz "O link tá na bio", então um vídeo só serve às duas redes. Só os textos das seções TikTok e Instagram vão para o pacote; o calendário e as configurações ficam na última seção.
+Longo 16:9 de ~10:13 (versão 2, de 2026-12-15: nomes em hebraico na fala e nos cartões, música composta para o vídeo e efeitos refeitos) no molde das 7 frases na cruz (lista numerada, pausa do app no meio, o sétimo guardado para o fim), só para TikTok e Instagram. Roteiro aprovado pelo Giovanni em 2026-12-15, com as correções da revisão bíblica. A pausa do app já diz "O link tá na bio", então um vídeo só serve às duas redes. Só os textos das seções TikTok e Instagram vão para o pacote; o calendário e as configurações ficam na última seção.
 
 ## TikTok
 
