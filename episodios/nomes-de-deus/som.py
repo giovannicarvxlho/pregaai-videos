@@ -14,6 +14,9 @@
 #   python3 episodios/nomes-de-deus/musica.py       (as peças, uma vez)
 #   python3 episodios/nomes-de-deus/som.py          (out/nomes-de-deus.mp4 -> out/nomes-de-deus-som.mp4)
 #   --so-audio   só o .wav (não precisa do vídeo) · --de A --ate B   só um trecho, para conferir depressa
+#   --corte out/<nome>.corte.json   a versão cortada pelo tools/corte.cjs (corte.json do episódio): a mixagem nasce na
+#     linha do tempo da narração inteira e é cortada nos mesmos trechos do vídeo; a voz corta seca, na pausa, e a música,
+#     o ambiente e os efeitos atravessam cada emenda com uma fusão de 0,4 s (out/<nome>.mp4 -> out/<nome>-som.mp4)
 import importlib.util, json, os, re, subprocess, sys
 import numpy as np
 
@@ -394,7 +397,36 @@ som('sino_nome', h(526.3), pk=-17, rev=0.35, sai=1.0)                           
 sfx = BUS['sfx'] * db2(-3.0 * FALA)[:, None]              # efeitos e ambiente também cedem à voz, menos que a música
 ambi = BUS['amb'] * db2(-4.0 * FALA)[:, None]
 k = db2(Lv + 20)                                          # os níveis dos efeitos foram pensados para a voz em -20 dB RMS
-mix = voz + MUS + (sfx + ambi) * k
+fundo = MUS + (sfx + ambi) * k
+CORTE = sys.argv[sys.argv.index('--corte') + 1] if '--corte' in sys.argv else None
+if CORTE:
+    trechos = []                                          # trechos seguidos viram um só (o cartão final continua a última fala)
+    for a, b in json.load(open(CORTE, encoding='utf-8'))['trechos']:
+        if trechos and abs(trechos[-1][1] - a) < 1e-6: trechos[-1][1] = b
+        else: trechos.append([a, b])
+
+    def cortar(x, xf, potencia):
+        # cada trecho entra com meia fusão a mais em cada ponta; fusão de potência igual para o que não é a mesma onda dos dois lados
+        h = int(xf * SR / 2); n = sum(int(round(b * SR)) - int(round(a * SR)) for a, b in trechos)
+        y = np.zeros((n + 2 * h, x.shape[1])); pos = 0
+        rampa = np.sin(np.linspace(0, np.pi / 2, 2 * h)) if potencia else np.linspace(0, 1, 2 * h)
+        desce = np.cos(np.linspace(0, np.pi / 2, 2 * h)) if potencia else 1 - rampa
+        for j, (a, b) in enumerate(trechos):
+            i0, i1 = int(round(a * SR)), int(round(b * SR))
+            e0 = max(i0 - h, 0) if j else i0; e1 = min(i1 + h, len(x)) if j < len(trechos) - 1 else min(i1, len(x))
+            p = x[e0:e1].copy()
+            if j: p[:2 * h] *= rampa[:, None]
+            if j < len(trechos) - 1: p[-2 * h:] *= desce[:, None]
+            y[pos + (e0 - i0) + h: pos + (e0 - i0) + h + len(p)] += p
+            pos += i1 - i0
+        return y[h:h + n]
+
+    voz, fundo = cortar(voz, 0.03, False), cortar(fundo, 0.4, True)
+    nome = os.path.basename(CORTE).replace('.corte.json', '')
+    VIDEO, SAIDA = os.path.join(RAIZ, 'out', nome + '.mp4'), os.path.join(RAIZ, 'out', nome + '-som.mp4')
+    print(f'corte: {len(trechos)} trechos, {DUR:.2f} -> {len(voz) / SR:.2f} s')
+mix = voz + fundo
+DUR_MIX = len(mix) / SR
 mix[-int(0.5 * SR):] *= np.linspace(1, 0, int(0.5 * SR))[:, None]
 
 # ------------------------------------------------------------------ o que saiu (para conferir sem ouvir)
@@ -412,7 +444,7 @@ for b in range(13):
     print(f'  bloco {b + 1}: música {dB(rms(MUS[s])) - Lv:+.1f} dB · efeitos {dB(rms(sfx[s] * k)) - Lv:+.1f} dB · ambiente {dB(rms(ambi[s] * k)) - Lv:+.1f} dB (em relação à voz)')
 
 de = float(sys.argv[sys.argv.index('--de') + 1]) if '--de' in sys.argv else 0.0
-ate = float(sys.argv[sys.argv.index('--ate') + 1]) if '--ate' in sys.argv else DUR
+ate = float(sys.argv[sys.argv.index('--ate') + 1]) if '--ate' in sys.argv else DUR_MIX
 wav = SAIDA[:-4] + '.wav'
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', wav], input=mix.astype(np.float32).tobytes(), check=True)
 # -14 LUFS com teto de -1,2 dBTP: ganho linear e um limitador só para os picos
@@ -426,8 +458,8 @@ AF = lambda g: f"volume={g:.2f}dB,alimiter=limit={10 ** (-1.2 / 20):.4f}:attack=
 m = subprocess.run(['ffmpeg', '-hide_banner', '-i', wav, '-af', AF(ganho) + ',ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr
 saiu = float(re.findall(r'I:\s+(-?[\d.]+) LUFS', m)[-1]); ganho += min(1.5, max(0.0, -14.0 - saiu)); af = AF(ganho)
 print(f'ganho final {ganho:+.2f} dB (o limitador tinha deixado em {saiu:.1f} LUFS)')
-if '--so-audio' in sys.argv or de or ate < DUR:
-    sai = SAIDA[:-4] + ('-trecho.m4a' if de or ate < DUR else '.m4a')
+if '--so-audio' in sys.argv or de or ate < DUR_MIX:
+    sai = SAIDA[:-4] + ('-trecho.m4a' if de or ate < DUR_MIX else '.m4a')
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{de}', '-t', f'{ate - de}', '-i', wav, '-af', af, '-c:a', 'aac', '-b:a', '256k', sai], check=True)
 else:
     sai = SAIDA

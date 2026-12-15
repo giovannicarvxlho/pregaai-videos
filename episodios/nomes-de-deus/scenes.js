@@ -4174,7 +4174,7 @@ const BLOCO_11 = (() => {
     { a: at(93), b: tMuito, f: scSur, ref: [[at(93), 'Gênesis 16:7']], cut: true },
     { a: tMuito, b: at(94), f: scMara, ref: [[tMuito, 'Êxodo 15:24']], cut: true },
     { a: at(94), b: at(95), f: scDetalhe, ref: [[at(94), 'Gênesis 16:2']], cut: true },
-    { a: at(95), b: at(96), f: scMinhaServa, ref: [[at(95), 'Gênesis 16:6']] },
+    { a: at(95), b: at(96), f: scMinhaServa, ref: [[at(95), 'Gênesis 16:6']], cut: true },
     { a: at(96), b: tE96, f: scFonte, ref: [[at(96), 'Gênesis 16:7']], cut: true },
     { a: tE96, b: at(97), f: scPrimeira, ref: null, cut: true },
     { a: at(97), b: at(98), f: scNome, ref: [[at(97), 'Gênesis 16:8']], cut: true },
