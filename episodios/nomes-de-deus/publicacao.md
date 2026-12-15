@@ -6,8 +6,6 @@ Longo 16:9 de ~9:41 (versão 3, de 2026-12-15: a versão 2, com nomes em hebraic
 
 ## YouTube
 
-Entrou em 2026-12-15, a pedido do Giovanni (o vídeo nasceu só para TikTok e Instagram): a mesma versão do vídeo. A pausa do app diz "o link tá na bio"; no YouTube o link está na descrição. Embalagem pensada para o CTR dos sugeridos (MARK1, "CTR e retenção dos longos do YouTube"): o título abre a pergunta e traz o termo de busca; a miniatura A tira o candidato óbvio ("NÃO FOI MOISÉS") e a B mostra o rosto de quem deu o nome, sem dizer quem é.
-
 ### Longo: `youtube/longo.mp4`
 
 **Título**
@@ -110,6 +108,8 @@ Apple e App Store são marcas da Apple Inc. Google Play e o logotipo do Google P
 **Capa:** `instagram/longo-capa.jpg`
 
 ## Calendário e configurações (fica no repositório, não vai para o pacote)
+
+**YouTube:** entrou em 2026-12-15, a pedido do Giovanni (o vídeo nasceu só para TikTok e Instagram): a mesma versão do vídeo. A pausa do app diz "o link tá na bio"; no YouTube o link está na descrição. Embalagem pensada para o CTR dos sugeridos (MARK1, "CTR e retenção dos longos do YouTube"): o título abre a pergunta e traz o termo de busca; a miniatura A tira o candidato óbvio ("NÃO FOI MOISÉS") e a B mostra o rosto de quem deu o nome, sem dizer quem é.
 
 - **Calendário sugerido:** TikTok 2026-12-17 18:00 (sozinho no dia, um dia depois do longo dos 4 cavaleiros no TikTok); Instagram 2026-12-17 19:00. A decidir com o Giovanni.
 - **Versão:** um vídeo só, `out/nomes-de-deus-som.mp4`, nas duas redes (a pausa já diz "O link tá na bio"). Sem YouTube nesta entrega, a pedido do Giovanni.
