@@ -12,13 +12,13 @@ Longo 16:9 de ~10:13 (versão 2, de 2026-12-15: nomes em hebraico na fala e nos 
 ```
 QUEM DEU UM NOME A DEUS? Não foi Moisés na sarça. Nem Abraão no monte. Nem Gideão diante do fogo.
 
-Os sete nomes de Deus, cada um no momento em que nasceu: Eu Sou, o Deus Todo-poderoso, o Senhor que os cura, o Senhor é minha bandeira, o Senhor é Paz, o Senhor proverá. E o sétimo, o único que uma pessoa deu ao próprio Deus.
+Os sete nomes de Deus, cada um no momento em que nasceu: Eu Sou, El Shaddai (o Deus Todo-poderoso), Jeová Rafá (o Senhor que os cura), Jeová Nissi (o Senhor é minha bandeira), Jeová Shalom (o Senhor é Paz), Jeová Jiré (o Senhor proverá). E o sétimo, o único que uma pessoa deu ao próprio Deus.
 
 📖 Base bíblica: Gênesis 16; 17; 21; 22; Êxodo 3; 15; 17; Juízes 6
 
 Qual desses nomes você não conhecia? 👇
 
-#históriasbíblicas #nomesdedeus #hagar #fé #bíblia
+#históriasbíblicas #nomesdedeus #jeovájiré #fé #bíblia
 
 Na App Store e na Google Play: procure PregaAI (link na bio)
 Apple e App Store são marcas da Apple Inc. Google Play e o logotipo do Google Play são marcas da Google LLC.
@@ -41,7 +41,7 @@ Apple e App Store são marcas da Apple Inc. Google Play e o logotipo do Google P
 ```
 QUEM DEU UM NOME A DEUS?
 
-Não foi um rei. Nem um profeta. Foi uma serva estrangeira, grávida, fugindo pelo deserto, que os próprios patrões nem chamavam pelo nome. Perto de uma fonte, o Anjo do Senhor a chamou de Hagar. E ela deu ao Senhor um nome: "Tu és o Deus que me vê."
+Não foi um rei. Nem um profeta. Foi uma serva estrangeira, grávida, fugindo pelo deserto, que os próprios patrões nem chamavam pelo nome. Perto de uma fonte, o Anjo do Senhor a chamou de Hagar. E ela deu ao Senhor um nome: "Tu és o Deus que me vê." Em hebraico, El Roí.
 
 📖 Gênesis 16:7-13; 21:17-19
 
