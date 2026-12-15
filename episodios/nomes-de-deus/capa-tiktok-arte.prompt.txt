@@ -1,0 +1,28 @@
+# Prompt da arte da capa do longo no TikTok e no Instagram (capa-tiktok-arte.jpg, vertical 2:3); padrão de 2026-12-03.
+# Para gerar no ChatGPT: anexe episodios/jezabel-historia/miniatura-arte.jpg como Imagem 1 e cole o texto abaixo da linha.
+# Enquanto a arte não chega, vale a capa em código (capa-tiktok.html e capa-instagram-longo.html).
+#   Momento: Hagar, grávida e sozinha no deserto, perto de uma fonte, ouve o Anjo do Senhor chamá-la pelo nome (Gênesis 16:7-8)
+#   Herói: Hagar  Emoção: espanto de quem é vista, com lágrimas  Luz: a luz forte e branca do alto (o Anjo, sem corpo)
+#   Conferido na NVI: serva egípcia (16:1); fugiu porque Sarai a maltratou (16:6); fonte no deserto, no caminho de Sur
+#   (16:7); o Anjo a chama pelo nome (16:8); "Tu és o Deus que me vê" (16:13). O Anjo do Senhor não é descrito: na arte,
+#   só luz, sem figura, sem rosto e sem asas.
+-----------------------------------------------------------------------------------------------------------------------
+
+WHAT TO CREATE: A vertical cover image (portrait, 2:3) for a Bible-story video, with NO text. Story (Genesis 16:6-13): Hagar, an Egyptian servant woman, pregnant and alone, ran away into the desert after being mistreated. By a spring of water in the desert, the Angel of the Lord found her and called her by her name. She gave the Lord a name: "You are the God who sees me."
+
+ROLE OF THE REFERENCE:
+- Image 1 controls ONLY the visual style: this stylized 3D animated feature-film look, the expressive adult faces, the rich materials, the saturated colors and the high contrast. Do NOT copy its characters, setting or composition.
+
+COMPOSITION: one continuous full-bleed scene, no split panels. Keep everything important inside the central area, with some empty margin on the left and right edges and at the very top and bottom (the image will be cropped).
+- CENTER, very large (head and shoulders fill about 40% of the image height): HAGAR, a young Egyptian woman in her twenties, dark brown skin, long black hair partly covered by a simple worn ochre head cloth, small gold hoop earrings, a dusty ochre dress with a teal sash; visibly pregnant, one hand resting on her belly. She looks up and to the right, toward the light. Expression: astonished and moved, eyebrows raised, eyes wide and wet, tears on her cheeks, lips slightly parted, as if someone just called her by her name.
+- UPPER RIGHT, behind her: a strong white-gold light shining down from the sky, soft rays, no figure, no face, no wings inside the light.
+- LOWER LEFT, in the background: a small spring of clear water among rocks and a few green tufts, in a dry desert of dunes at dusk.
+Only these 3 elements: Hagar, the light, the spring.
+
+EXACT TEXT: none. No letters, no captions, no numbers, no logos, no watermark, no arrows, no circles, no borders, no frames.
+
+VISUAL STYLE: still from a high-end stylized 3D animated feature film, same style as Image 1. Bright and readable, not dark: a deep violet-blue dusk sky at the top, the white-gold light falling on Hagar's face as a strong key light and rim light, warm orange sand. High contrast. Palette: about 45% violet and deep blue (sky, shadow), 35% warm ochre and orange (sand, dress, skin), 20% white-gold and clear blue (light and water).
+
+RESTRICTIONS: no angel figure, no wings, no halo on anyone, no other people, no modern objects, no blood; correct anatomy (faces, eyes, exactly five fingers on each hand); nothing essential in the bottom-left corner (the views counter on the profile grid).
+
+QUALITY: sharp focus on Hagar's face and tears; few large shapes with strong silhouettes, readable when reduced to 10% of its size.
