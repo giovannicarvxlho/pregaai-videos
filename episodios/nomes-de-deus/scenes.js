@@ -356,6 +356,24 @@ function arbusto(x, y, s, t, seed = 1) {
   for (let i = 0; i < 16; i++) g += `<path d="M ${f1((r() - 0.5) * 420)} ${f1(-40 - r() * 220)} q 12 -14 24 0" fill="none" stroke="#3A5E2C" stroke-width="4" stroke-linecap="round"/>`;
   return G(x, y, s, g);
 }
+// As costas da roupa (túnica comum e roupa de hoje; os outros trajes devolvem '' e ficam com a frente do fig).
+function costasTorso(c) {
+  if (c.costume && c.costume !== 'moderno') return '';
+  const robe = c.robe, id = 'jc' + (UID++);
+  let g = `<path d="${ROBE}" fill="${robe}" ${stk(6.5)}/><clipPath id="${id}"><path d="${ROBE}"/></clipPath><g clip-path="url(#${id})">`;
+  if (c.costume === 'moderno' || c.moderno) {
+    const jeans = c.jeans || '#2E3A52';
+    g += `<path d="M -130 -150 L 130 -150 L 130 -20 L -130 -20 Z" fill="${jeans}"/><path d="M 0 -146 L 0 -24" stroke="${shade(jeans, 0.7)}" stroke-width="7"/>` +
+      `<path d="M -132 -158 L 132 -158" stroke="${shade(robe, 0.72)}" stroke-width="9"/><path d="M 0 -322 L 0 -164" stroke="${shade(robe, 0.84)}" stroke-width="5"/>` +
+      `<path d="M -70 -120 l 44 0 l 0 34 q -22 12 -44 0 Z M 26 -120 l 44 0 l 0 34 q -22 12 -44 0 Z" fill="none" stroke="${shade(jeans, 0.7)}" stroke-width="4"/>`;
+  } else {
+    g += `<path d="M -52 -150 Q -46 -100 -54 -42 M 50 -156 Q 44 -100 54 -42 M 0 -160 L 0 -42" fill="none" stroke="${shade(robe, 0.84)}" stroke-width="5" stroke-linecap="round"/>` +
+      `<path d="M -62 -322 Q 0 -296 62 -322" fill="none" stroke="${shade(robe, 0.84)}" stroke-width="5" stroke-linecap="round"/>` +
+      `<path d="M -124 -190 L 124 -190 L 124 -166 L -124 -166 Z" fill="${c.sash || '#9C8268'}" ${stk(4.5)}/>`;
+  }
+  g += `<rect x="-130" y="-340" width="260" height="320" fill="url(#jzShBody)"/></g>`;
+  return g + `<path d="${ROBE}" fill="none" ${stk(6.5)}/>`;
+}
 // O boneco visto de costas (mesmas opções do fig; o.luz [lado, força]: contorno de luz na nuca). Devolve as camadas + tudo.
 function costas(o) {
   const c = o.c, F = fig({ ...o, face: {}, c: { ...c, beard: false } });
@@ -363,19 +381,25 @@ function costas(o) {
   const bob = (o.bob || 0) - (wk == null ? 0 : Math.abs(sw) * 13), sq = o.squash || 0, lean = (o.lean || 0) + (wk == null ? 0 : sw * 4.5);
   const hc = c.hair || '#2A1D16', luz = o.luz || [0, 0];
   let h = `<ellipse cx="-100" cy="8" rx="17" ry="25" fill="${c.skin}" ${stk(5.5)}/><ellipse cx="100" cy="8" rx="17" ry="25" fill="${c.skin}" ${stk(5.5)}/>`;
-  if (c.hairType === 'cloth') h += `<path d="M -104 -20 C -118 40 -128 96 -116 138 L 116 138 C 128 96 118 40 104 -20 Z" fill="${c.cloth}" ${stk(6)}/>`;
+  if (c.hairType === 'cloth') h += `<path d="M -104 -20 C -118 40 -128 96 -116 138 Q 0 156 116 138 C 128 96 118 40 104 -20 A 106 106 0 0 0 -104 -20 Z" fill="${c.cloth}" ${stk(6.5)}/>`;
   if (c.mechas) h += `<circle r="100" fill="${shade(c.skin, 0.85)}" ${stk(6.5)}/>` + cabeloCostas(hc);
-  else h += `<circle r="100" fill="${c.hairType === 'cloth' ? c.cloth : hc}" ${stk(6.5)}/>`;
+  else if (c.hairType !== 'cloth') h += `<circle r="100" fill="${hc}" ${stk(6.5)}/>`;
   if (c.mechas) {} else if (c.hairType !== 'cloth') h += `<path d="M -54 70 Q 0 104 54 70 Q 40 96 0 99 Q -40 96 -54 70 Z" fill="${shade(c.skin, 0.8)}"/>` +
     `<path d="M -60 -60 Q -20 -40 -30 20 M 10 -80 Q 40 -40 26 30 M 56 -50 Q 70 -10 60 40" fill="none" stroke="${shade(hc, 1.6)}" stroke-width="5" stroke-linecap="round" opacity="0.5"/>`;
-  else h += `<path d="M -70 -60 Q -46 20 -62 92 M -28 -80 Q -14 10 -24 98 M 28 -80 Q 14 10 24 98 M 70 -60 Q 46 20 62 92" fill="none" stroke="${shade(c.cloth, 0.78)}" stroke-width="6" stroke-linecap="round"/>` +
+  else h += `<path d="M -74 -10 Q -66 60 -80 132 M -26 -24 Q -20 60 -28 142 M 26 -24 Q 20 60 28 142 M 74 -10 Q 66 60 80 132" fill="none" stroke="${shade(c.cloth, 0.8)}" stroke-width="5" stroke-linecap="round"/>` +
     `<path d="M -102 -34 C -70 -60 70 -60 102 -34" fill="none" stroke="${c.band || '#7B7471'}" stroke-width="13" stroke-linecap="round"/>` +
-    `<path d="M -6 -50 Q -30 -10 -24 30 M 6 -50 Q 26 -14 30 22" fill="none" stroke="${c.band || '#7B7471'}" stroke-width="10" stroke-linecap="round"/><circle cx="0" cy="-50" r="11" fill="${c.band || '#7B7471'}" ${stk(4)}/>`;
+    `<path d="M -5 -50 Q -16 -30 -14 -12 M 5 -50 Q 16 -32 17 -16" fill="none" stroke="${c.band || '#7B7471'}" stroke-width="8" stroke-linecap="round"/><circle cx="0" cy="-50" r="9" fill="${c.band || '#7B7471'}" ${stk(4)}/>`;
   h += `<circle r="96.5" fill="url(#jzShHead)"/>`;
   if (luz[1] > 0.01) h += `<path d="M ${f1(luz[0] * 30)} -96 A 98 98 0 0 ${luz[0] > 0 ? 1 : 0} ${f1(luz[0] * 98)} 20" fill="none" stroke="#FFB866" stroke-width="9" stroke-linecap="round" opacity="${r3(luz[1])}"/>`;
   const nuca = `<g transform="translate(${f1(o.x)} ${f1(o.y)}) rotate(${f1(lean)}) scale(${r3(s * fx * (1 + sq * 0.6))} ${r3(s * (1 - sq))})"><g transform="translate(0 ${f1(bob)})"><g transform="translate(${f1(o.hx || 0)} ${f1(-398 + (o.hy || 0))}) rotate(${f1(o.tilt || 0)} 0 92)">${h}</g></g></g>`;
+  // as costas da roupa: sem o nó da faixa nem as dobras da frente (o fig só desenha a frente)
+  const env = (inner) => `<g transform="translate(${f1(o.x)} ${f1(o.y)}) rotate(${f1(lean)}) scale(${r3(s * fx * (1 + sq * 0.6))} ${r3(s * (1 - sq))})"><g transform="translate(0 ${f1(bob)})">${inner}</g></g>`;
+  const dorso = costasTorso(c);
+  if (dorso) F.corpo = env(dorso + `<ellipse cx="${f1(o.hx || 0)}" cy="-304" rx="74" ry="15" fill="#000" opacity="0.16"/>`);
+  // a mão que está na frente do peito fica escondida pelo corpo
+  const naFrente = (a) => a && a.to && !a.front && Math.abs(a.to[0]) < 96 && a.to[1] > -330 && a.to[1] < -40;
   const R = { ...F, cabeca: nuca };
-  const bk = (a) => a && a.back, fr = (a) => a && a.front;
+  const bk = (a) => (a && a.back) || naFrente(a), fr = (a) => a && a.front;
   R.tudo = F.sombra + F.tras + F.pes + (bk(o.armL) ? F.bracoL : '') + (bk(o.armR) ? F.bracoR : '') + F.corpo +
     (!bk(o.armL) && !fr(o.armL) ? F.bracoL : '') + (!bk(o.armR) && !fr(o.armR) ? F.bracoR : '') + F.ombros + nuca + (fr(o.armL) ? F.bracoL : '') + (fr(o.armR) ? F.bracoR : '');
   return R;
