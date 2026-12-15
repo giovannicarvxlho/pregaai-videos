@@ -1,0 +1,30 @@
+# Arte da miniatura B do longo no YouTube (rosto e emoção: a mulher que ninguém via; padrão de 2026-12-03).
+# Para gerar no ChatGPT: anexe episodios/jezabel-historia/miniatura-arte.jpg como Imagem 1 e cole o texto abaixo da linha.
+# Sem texto na capa: com o título "QUEM DEU UM NOME A DEUS?", o rosto responde em parte (foi ela) e abre "quem é ela?".
+# O nome dela, a palavra "serva" e "o Deus que me vê" ficam fora da capa: são o que o vídeo paga no fim.
+#   Momento: Hagar, grávida e sozinha no deserto, perto de uma fonte, ouve o Anjo do Senhor chamá-la pelo nome
+#   (Gênesis 16:7-8)  Herói: Hagar  Emoção: comoção de quem foi vista, com lágrimas  Luz: dia claro e dourado, luz do alto
+#   Diferente da miniatura A em: herói, emoção, luz, lado do rosto e texto (ver o cabeçalho da A)
+#   Conferido na NVI: serva egípcia (16:1); fugiu porque Sarai a maltratou (16:6); fonte no deserto, no caminho de Sur
+#   (16:7); o Anjo a chama pelo nome (16:8); "Tu és o Deus que me vê" (16:13). A hora do dia não está no texto. O Anjo do
+#   Senhor não é descrito: na arte, só luz, sem figura, sem rosto e sem asas.
+-----------------------------------------------------------------------------------------------------------------------
+
+WHAT TO CREATE: A YouTube thumbnail, 16:9 landscape, for a Bible-story video, with NO text. Story (Genesis 16:6-13): Hagar, an Egyptian servant woman, pregnant and alone, ran away into the desert after being mistreated. By a spring of water in the desert, the Angel of the Lord found her and called her by her name. She gave the Lord a name: "You are the God who sees me."
+
+ROLE OF THE REFERENCE:
+- Image 1 controls ONLY the visual style: this stylized 3D animated feature-film look, the expressive adult faces, the rich materials, the saturated colors and the high contrast. Do NOT copy its characters, setting or composition.
+
+COMPOSITION: one continuous full-bleed scene, no split panels. Keep everything important inside the central area, with some empty margin on the left and right edges and at the very top and bottom (the image will be cropped).
+- LEFT THIRD, very large (head and shoulders fill about 65% of the image height, eyes on the upper-left third line): HAGAR, a young Egyptian woman in her twenties, dark brown skin, long black hair partly covered by a simple worn ochre head cloth, small gold hoop earrings, a dusty ochre dress with a teal sash, dust on her cheek. She is turned to the right, looking up toward the light. Expression: deeply moved and astonished, as if someone just called her by her name: eyebrows raised and drawn together, eyes wide and wet, two clear tears on her cheeks, lips slightly parted.
+- UPPER RIGHT: a strong white-gold light shining down from the sky toward her face, with soft rays; no figure, no face and no wings inside the light.
+- CENTER RIGHT, at mid height, smaller and slightly out of focus: a small spring of clear turquoise water among rocks, with a few green tufts, in a dry desert of dunes.
+Only these 3 elements: Hagar, the light, the spring.
+
+EXACT TEXT: none. No letters, no captions, no numbers, no logos, no watermark, no arrows, no circles, no borders, no frames.
+
+VISUAL STYLE: still from a high-end stylized 3D animated feature film, same style as Image 1. BRIGHT DAYTIME: a clear turquoise sky, warm golden sand, the white-gold light as a strong key light on her face and as a rim light on her head cloth, soft fill light so the dark skin stays rich and readable. High contrast between her face and the bright sky. Palette: about 50% warm gold and ochre (sand, dress, light), 35% turquoise and teal (sky, water, sash), 15% white-gold (the light, the highlights of the tears).
+
+RESTRICTIONS: no angel figure, no wings, no halo on anyone, no giant eye in the sky, no other people, no baby, no modern objects, no blood; correct anatomy (face, eyes, exactly five fingers on any visible hand); nothing essential in the bottom-right corner (the video length is shown there).
+
+QUALITY: sharp focus on Hagar's eyes and tears; few large shapes with strong silhouettes, readable when reduced to 10% of its size.
