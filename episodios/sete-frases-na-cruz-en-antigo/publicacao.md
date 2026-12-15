@@ -68,7 +68,7 @@ If you want to read the Bible every day and don't know where to start, PregaAI b
 
 **Legenda**
 ```
-THE 7 LAST WORDS OF JESUS
+WHAT JESUS SAID ON THE CROSS
 
 Around noon, the sun went dark. Nailed to the cross, Jesus spoke seven sentences, and no Gospel records all seven. Only by putting the four accounts together do we hear the whole cross. And at the moment He died, the veil of the temple was torn in two.
 
@@ -89,5 +89,5 @@ Send this to someone who needs to hear that the way is open. 🙏
 ## Calendário e configurações (só aqui, fora do texto de copiar)
 
 - As mesmas do `sete-frases-na-cruz-en`: rótulo de IA ligado nas três redes, sem divulgação de conteúdo comercial no TikTok, YouTube "Conteúdo alterado ou sintético" sim e "não é para crianças".
-- Se a versão no estilo novo já estiver no ar na mesma conta, publicar esta com outro título evita duas publicações iguais lado a lado; o texto aqui é o mesmo de propósito, para o teste medir só a animação.
+- A versão no estilo novo já está no Instagram @pregaai_english (Giovanni, 2026-12-15): esta sai lá com o título "WHAT JESUS SAID ON THE CROSS", para os dois posts não ficarem iguais; o resto da legenda é o mesmo, para o teste medir só a animação. Postada à mão pelo Meta Business Suite (o plano grátis da Windsor tem só a conta do TikTok).
 - Duração: ~8:31.
