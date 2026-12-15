@@ -367,7 +367,9 @@ function costas(o) {
   else h += `<circle r="100" fill="${c.hairType === 'cloth' ? c.cloth : hc}" ${stk(6.5)}/>`;
   if (c.mechas) {} else if (c.hairType !== 'cloth') h += `<path d="M -54 70 Q 0 104 54 70 Q 40 96 0 99 Q -40 96 -54 70 Z" fill="${shade(c.skin, 0.8)}"/>` +
     `<path d="M -60 -60 Q -20 -40 -30 20 M 10 -80 Q 40 -40 26 30 M 56 -50 Q 70 -10 60 40" fill="none" stroke="${shade(hc, 1.6)}" stroke-width="5" stroke-linecap="round" opacity="0.5"/>`;
-  else h += `<path d="M -102 -34 C -70 -60 70 -60 102 -34" fill="none" stroke="${c.band || '#7B7471'}" stroke-width="13" stroke-linecap="round"/>`;
+  else h += `<path d="M -70 -60 Q -46 20 -62 92 M -28 -80 Q -14 10 -24 98 M 28 -80 Q 14 10 24 98 M 70 -60 Q 46 20 62 92" fill="none" stroke="${shade(c.cloth, 0.78)}" stroke-width="6" stroke-linecap="round"/>` +
+    `<path d="M -102 -34 C -70 -60 70 -60 102 -34" fill="none" stroke="${c.band || '#7B7471'}" stroke-width="13" stroke-linecap="round"/>` +
+    `<path d="M -6 -50 Q -30 -10 -24 30 M 6 -50 Q 26 -14 30 22" fill="none" stroke="${c.band || '#7B7471'}" stroke-width="10" stroke-linecap="round"/><circle cx="0" cy="-50" r="11" fill="${c.band || '#7B7471'}" ${stk(4)}/>`;
   h += `<circle r="96.5" fill="url(#jzShHead)"/>`;
   if (luz[1] > 0.01) h += `<path d="M ${f1(luz[0] * 30)} -96 A 98 98 0 0 ${luz[0] > 0 ? 1 : 0} ${f1(luz[0] * 98)} 20" fill="none" stroke="#FFB866" stroke-width="9" stroke-linecap="round" opacity="${r3(luz[1])}"/>`;
   const nuca = `<g transform="translate(${f1(o.x)} ${f1(o.y)}) rotate(${f1(lean)}) scale(${r3(s * fx * (1 + sq * 0.6))} ${r3(s * (1 - sq))})"><g transform="translate(0 ${f1(bob)})"><g transform="translate(${f1(o.hx || 0)} ${f1(-398 + (o.hy || 0))}) rotate(${f1(o.tilt || 0)} 0 92)">${h}</g></g></g>`;
