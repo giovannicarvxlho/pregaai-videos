@@ -1,0 +1,29 @@
+# Prompt da arte da capa do curto 1 (curto-1-capa-arte.jpg, vertical 2:3), a mesma nas versões A e B do teste de cinema.
+# Para gerar no ChatGPT: anexe episodios/jezabel-historia/miniatura-arte.jpg como Imagem 1 e cole o texto abaixo da linha.
+#   Momento: Hagar, grávida e sozinha, chega à fonte no deserto, antes de o Anjo aparecer (Gênesis 16:6-7)
+#   Herói: Hagar  Emoção: solidão e cansaço de quem ninguém vê  Luz: entardecer azul, com a última luz laranja de lado
+#   Diferente das capas do longo (miniatura B e capa do TikTok: Hagar com lágrimas, sendo vista, luz branca do alto) em:
+#   momento (antes do encontro), emoção (solidão, sem lágrimas de comoção) e luz (azul do entardecer, sem a luz do Anjo).
+#   Conferido na NVI: serva egípcia (16:1); grávida (16:4); fugiu porque Sarai a maltratou (16:6); o Anjo a encontra perto
+#   de uma fonte no deserto, no caminho de Sur (16:7). A hora do dia não está no texto (escolha da arte, sem afirmação).
+#   Sem o Anjo na capa: a luz dele é o que o vídeo paga.
+-----------------------------------------------------------------------------------------------------------------------
+
+WHAT TO CREATE: A vertical cover image (portrait, 2:3) for a short Bible-story video, with NO text. Story (Genesis 16:6-7): Hagar, an Egyptian servant woman, pregnant, was mistreated by her mistress and ran away into the desert. Exhausted and alone, she stopped beside a small spring of water in the middle of the desert.
+
+ROLE OF THE REFERENCE:
+- Image 1 controls ONLY the visual style: this stylized 3D animated feature-film look, the expressive adult faces, the rich materials, the saturated colors and the high contrast. Do NOT copy its characters, setting or composition.
+
+COMPOSITION: one continuous full-bleed scene, no split panels. Keep everything important inside the central area, with some empty margin on the left and right edges and at the very top and bottom (the image will be cropped).
+- CENTER, upper half, very large (her head and shoulders fill about 40% of the image height): HAGAR, a young Egyptian woman in her twenties, dark brown skin, long black hair partly covered by a dusty ochre head cloth, small gold hoop earrings, dust on her cheeks, simple ochre and turquoise dress. She is kneeling, her body turned slightly to the left, one hand resting on her slightly rounded pregnant belly. Expression: deep loneliness and exhaustion, eyes tired and glassy but NOT crying, eyebrows slightly raised in the middle, lips pressed together. She is looking DOWN at the water.
+- CENTER, lower half, in the foreground, big and in sharp focus: the small round spring ringed with stones, its still water reflecting her face and the evening sky; her other hand touching the water and making a few soft ripples.
+- BACKGROUND, smaller and slightly out of focus: an empty desert with long dunes, no people, no tents.
+Only these 3 elements: Hagar, the spring with her reflection, the empty desert.
+
+EXACT TEXT: none. No letters, no captions, no numbers, no logos, no watermark, no arrows, no circles, no borders, no frames.
+
+VISUAL STYLE: still from a high-end stylized 3D animated feature film, same style as Image 1. A BRIGHT, luminous blue dusk, not a dark image: deep cobalt and violet sky with the first star, strong warm orange light from the setting sun on the right as a rim light on her face, hair and shoulder, soft cool fill light on the front of her face. High contrast. Palette: about 55% cobalt and violet (sky, shadows, water), 30% warm ochre and sand (her clothes, the dunes), 15% bright orange and gold (rim light, earrings).
+
+RESTRICTIONS: no angel, no figure of light, no beam from the sky, no halos, no tears running down, no extra people, no animals, no tents, no modern objects; correct anatomy (face, eyes, exactly five fingers on each hand); nothing essential in the bottom-left corner (the views counter on the profile grid).
+
+QUALITY: sharp focus on her face and on the reflection in the water; few large shapes with strong silhouettes, readable when reduced to 10% of its size.
