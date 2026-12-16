@@ -1,6 +1,6 @@
 # Desempenho: jezabel-historia
 
-Gerado por `tools/desempenho.py` em 2026-12-16 15:11 (Brasília), com os dados do banco (`social`, leitura mais recente 2026-12-16 13:37). Não edite à mão: rode o script de novo.
+Gerado por `tools/desempenho.py` em 2026-12-16 15:23 (Brasília), com os dados do banco (`social`, leitura mais recente 2026-12-16 15:21). Não edite à mão: rode o script de novo.
 
 ## Peças publicadas
 
@@ -13,9 +13,10 @@ Gerado por `tools/desempenho.py` em 2026-12-16 15:11 (Brasília), com os dados d
 | TikTok | [longo-vertical](https://www.tiktok.com/@pregaaioficial/video/7713691831057304840) | 2026-11-29 17:24 | 16 d | 366 mil | — | — | 69% | 50% | 38% | 91 s (20%) | 17% | Para Você 97%, outros 2% |
 | TikTok | [curto-1](https://www.tiktok.com/@pregaaioficial/video/7714098804559023368) | 2026-11-30 19:43 | 15 d | 2.576 | — | — | 48% | 20% | 9% | 12 s (17%) | 3% | perfil 80%, Para Você 14% |
 | TikTok | [curto-2](https://www.tiktok.com/@pregaaioficial/video/7714342620029324565) | 2026-12-01 11:29 | 15 d | 2.151 | — | — | 53% | 28% | 18% | 28 s (23%) | 5% | perfil 72%, Para Você 24% |
-| Instagram | [curto-1](https://www.instagram.com/reel/DgWZC3mgRao/) | 2026-11-30 00:02 | 16 d | 0 (até 30/11) | — | — | — | — | — | — | — | — |
+| Instagram | [curto-1](https://www.instagram.com/reel/DgWZC3mgRao/) | 2026-11-30 00:02 | 16 d | 0 (até 30/11) | — | — | 100% | — | — | 0 s | — | — |
+| Instagram | [longo-instagram](https://www.instagram.com/reel/DgiCNCoOH4Z/) | 2026-12-04 12:36 | 12 d | 23 mil | — | — | 61% | — | — | 160 s | — | — |
 
-Retenção em 3, 10 e 30 s: a % de quem começou o vídeo e ainda estava assistindo naquele segundo (TikTok pela Windsor; YouTube pelo relatório de retenção, que só vem em vídeo com views suficientes). "48 h" e "7 dias" saem da leitura mais perto dessa idade ou, no YouTube, da soma do relatório diário. Nos Shorts do YouTube a curva passa de 100% quando o público volta e reassiste o começo. Views com "(até dd/mm)" vêm da última leitura que o banco tem daquela rede.
+Retenção em 3, 10 e 30 s: a % de quem começou o vídeo e ainda estava assistindo naquele segundo (TikTok pela Windsor; YouTube pelo relatório de retenção, que só vem em vídeo com views suficientes). "48 h" e "7 dias" saem da leitura mais perto dessa idade ou, no YouTube, da soma do relatório diário. No Instagram, o 3 s é 100% menos a taxa de pulo do Reel, e a API não dá a curva nem a duração. Nos Shorts do YouTube a curva passa de 100% quando o público volta e reassiste o começo. Views com "(até dd/mm)" vêm da última leitura que o banco tem daquela rede.
 
 ## Aposta e resultado
 
@@ -95,5 +96,5 @@ Frases com a maior queda (pontos perdidos por 10 s, depois dos 3 s iniciais):
 ## O que ainda falta nos dados
 
 - TikTok: o banco só tem leituras a partir de 2026-12-16; vídeos anteriores ficam sem o número de 48 h.
-- Instagram: a coleta da conta antiga parou em 2026-11-30, e a @pregaai_portugues ainda não está conectada.
+- Instagram: a conta antiga tem leituras só até 2026-11-30, e a @pregaai_portugues entrou no coletor em 2026-12-16; Reels anteriores ficam sem o número de 48 h e de 7 dias.
 - Comentários: nenhum guardado para este episódio ainda.

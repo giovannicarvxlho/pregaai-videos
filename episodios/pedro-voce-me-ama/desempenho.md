@@ -1,6 +1,6 @@
 # Desempenho: pedro-voce-me-ama
 
-Gerado por `tools/desempenho.py` em 2026-12-16 15:11 (Brasília), com os dados do banco (`social`, leitura mais recente 2026-12-16 13:17). Não edite à mão: rode o script de novo.
+Gerado por `tools/desempenho.py` em 2026-12-16 15:23 (Brasília), com os dados do banco (`social`, leitura mais recente 2026-12-16 13:17). Não edite à mão: rode o script de novo.
 
 ## Peças publicadas
 
@@ -10,10 +10,10 @@ Gerado por `tools/desempenho.py` em 2026-12-16 15:11 (Brasília), com os dados d
 | YouTube | [curto-1](https://www.youtube.com/watch?v=OqDebbHyOKM) | 2026-11-09 12:07 | 37 d | 1.728 | 1.384 | 1.695 | 131% | 77% | 57% | 43 s (60%) | — | feed de Shorts 84%, canal 9% |
 | YouTube | [curto-2](https://www.youtube.com/watch?v=j0NbYyc3Tz8) | 2026-11-10 22:14 | 35 d | 2.931 | 1.956 | 2.797 | 127% | 94% | 71% | 54 s (71%) | — | feed de Shorts 87%, busca 10% |
 | YouTube | [curto-3](https://www.youtube.com/watch?v=8SAFEhBN8mU) | 2026-11-24 12:42 | 22 d | 1.059 | 0 | 1.021 | 146% | 96% | 75% | 55 s (76%) | — | feed de Shorts 91%, busca 5% |
-| Instagram | [curto-1](https://www.instagram.com/reel/DfhqBh3A4um/) | 2026-11-09 12:30 | 37 d | 1.755 (até 29/11) | 1.746 | 1.753 | — | — | — | — | — | — |
-| Instagram | [curto-2](https://www.instagram.com/reel/DfqFD8QhCCU/) | 2026-11-12 19:00 | 33 d | 146 (até 29/11) | 140 | 146 | — | — | — | — | — | — |
+| Instagram | [curto-1](https://www.instagram.com/reel/DfhqBh3A4um/) | 2026-11-09 12:30 | 37 d | 1.755 (até 29/11) | 1.746 | 1.753 | 67% | — | — | 18 s | — | — |
+| Instagram | [curto-2](https://www.instagram.com/reel/DfqFD8QhCCU/) | 2026-11-12 19:00 | 33 d | 146 (até 29/11) | 140 | 146 | 58% | — | — | 16 s | — | — |
 
-Retenção em 3, 10 e 30 s: a % de quem começou o vídeo e ainda estava assistindo naquele segundo (TikTok pela Windsor; YouTube pelo relatório de retenção, que só vem em vídeo com views suficientes). "48 h" e "7 dias" saem da leitura mais perto dessa idade ou, no YouTube, da soma do relatório diário. Nos Shorts do YouTube a curva passa de 100% quando o público volta e reassiste o começo. Views com "(até dd/mm)" vêm da última leitura que o banco tem daquela rede.
+Retenção em 3, 10 e 30 s: a % de quem começou o vídeo e ainda estava assistindo naquele segundo (TikTok pela Windsor; YouTube pelo relatório de retenção, que só vem em vídeo com views suficientes). "48 h" e "7 dias" saem da leitura mais perto dessa idade ou, no YouTube, da soma do relatório diário. No Instagram, o 3 s é 100% menos a taxa de pulo do Reel, e a API não dá a curva nem a duração. Nos Shorts do YouTube a curva passa de 100% quando o público volta e reassiste o começo. Views com "(até dd/mm)" vêm da última leitura que o banco tem daquela rede.
 
 ## Aposta e resultado
 
@@ -44,5 +44,5 @@ Frases com a maior queda (pontos perdidos por 10 s, depois dos 3 s iniciais):
 
 ## O que ainda falta nos dados
 
-- Instagram: a coleta da conta antiga parou em 2026-11-30, e a @pregaai_portugues ainda não está conectada.
+- Instagram: a conta antiga tem leituras só até 2026-11-30, e a @pregaai_portugues entrou no coletor em 2026-12-16; Reels anteriores ficam sem o número de 48 h e de 7 dias.
 - Comentários: nenhum guardado para este episódio ainda.

@@ -1,17 +1,17 @@
 # Desempenho: me-afastei-de-deus
 
-Gerado por `tools/desempenho.py` em 2026-12-16 15:11 (Brasília), com os dados do banco (`social`, leitura mais recente 2026-12-16 13:37). Não edite à mão: rode o script de novo.
+Gerado por `tools/desempenho.py` em 2026-12-16 15:23 (Brasília), com os dados do banco (`social`, leitura mais recente 2026-12-16 15:17). Não edite à mão: rode o script de novo.
 
 ## Peças publicadas
 
 | Rede | Peça | Publicado | Idade | Views | 48 h | 7 dias | 3 s | 10 s | 30 s | Tempo médio | Terminou | Origem |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| YouTube | [longo](https://www.youtube.com/watch?v=goJTuTCtmdc) | 2026-12-03 10:15 | 13 d | 41 | 14 | 38 | 139% | 106% | 43% | 196 s (36%) | — | inscritos 56%, canal 24% |
+| YouTube | [longo](https://www.youtube.com/watch?v=goJTuTCtmdc) | 2026-12-03 10:15 | 13 d | 42 | 14 | 38 | 139% | 106% | 43% | 196 s (36%) | — | inscritos 56%, canal 24% |
 | YouTube | [curto-1](https://www.youtube.com/watch?v=BXzohtX48OU) | 2026-12-03 16:37 | 12 d | 1.222 | 1.147 | 1.218 | 106% | 74% | 43% | 26 s (50%) | — | feed de Shorts 93%, busca 5% |
 | TikTok | [longo](https://www.tiktok.com/@pregaaioficial/video/7714777842806033670) | 2026-12-02 18:00 | 13 d | 2.783 | — | — | 54% | 37% | 29% | 90 s (17%) | 9% | perfil 43%, Para Você 38% |
 | TikTok | [curto-1](https://www.tiktok.com/@pregaaioficial/video/7715073806422838548) | 2026-12-03 18:00 | 12 d | 1.718 | — | — | 58% | 36% | 27% | 28 s (53%) | 12% | perfil 70%, Para Você 23% |
 
-Retenção em 3, 10 e 30 s: a % de quem começou o vídeo e ainda estava assistindo naquele segundo (TikTok pela Windsor; YouTube pelo relatório de retenção, que só vem em vídeo com views suficientes). "48 h" e "7 dias" saem da leitura mais perto dessa idade ou, no YouTube, da soma do relatório diário. Nos Shorts do YouTube a curva passa de 100% quando o público volta e reassiste o começo. Views com "(até dd/mm)" vêm da última leitura que o banco tem daquela rede.
+Retenção em 3, 10 e 30 s: a % de quem começou o vídeo e ainda estava assistindo naquele segundo (TikTok pela Windsor; YouTube pelo relatório de retenção, que só vem em vídeo com views suficientes). "48 h" e "7 dias" saem da leitura mais perto dessa idade ou, no YouTube, da soma do relatório diário. No Instagram, o 3 s é 100% menos a taxa de pulo do Reel, e a API não dá a curva nem a duração. Nos Shorts do YouTube a curva passa de 100% quando o público volta e reassiste o começo. Views com "(até dd/mm)" vêm da última leitura que o banco tem daquela rede.
 
 ## Aposta e resultado
 

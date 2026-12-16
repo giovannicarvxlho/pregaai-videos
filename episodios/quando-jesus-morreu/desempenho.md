@@ -1,6 +1,6 @@
 # Desempenho: quando-jesus-morreu
 
-Gerado por `tools/desempenho.py` em 2026-12-16 15:11 (Brasília), com os dados do banco (`social`, leitura mais recente 2026-12-16 13:37). Não edite à mão: rode o script de novo.
+Gerado por `tools/desempenho.py` em 2026-12-16 15:23 (Brasília), com os dados do banco (`social`, leitura mais recente 2026-12-16 13:37). Não edite à mão: rode o script de novo.
 
 ## Peças publicadas
 
@@ -11,9 +11,9 @@ Gerado por `tools/desempenho.py` em 2026-12-16 15:11 (Brasília), com os dados d
 | YouTube | [curto-2](https://www.youtube.com/watch?v=UVsgbz5CC2A) | 2026-11-10 22:23 | 35 d | 2.759 | 0 | 2.671 | 130% | 84% | 50% | 24 s (76%) | — | feed de Shorts 91%, busca 7% |
 | YouTube | [curto-3](https://www.youtube.com/watch?v=572pPnGaqFA) | 2026-11-10 22:25 | 35 d | 4.822 | 0 | 4.657 | 151% | 101% | 73% | 29 s (95%) | — | feed de Shorts 93%, busca 5% |
 | TikTok | [curto-3](https://www.tiktok.com/@pregaaioficial/video/7712216818525670708) | 2026-11-25 18:00 | 20 d | 3.322 | — | — | 65% | 44% | 32% | 18 s (61%) | 38% | Para Você 62%, perfil 34% |
-| Instagram | [curto-1](https://www.instagram.com/reel/Dfsp3zNlVWa/) | 2026-11-13 19:00 | 32 d | 143 (até 29/11) | 141 | 143 | — | — | — | — | — | — |
+| Instagram | [curto-1](https://www.instagram.com/reel/Dfsp3zNlVWa/) | 2026-11-13 19:00 | 32 d | 143 (até 29/11) | 141 | 143 | 52% | — | — | 15 s | — | — |
 
-Retenção em 3, 10 e 30 s: a % de quem começou o vídeo e ainda estava assistindo naquele segundo (TikTok pela Windsor; YouTube pelo relatório de retenção, que só vem em vídeo com views suficientes). "48 h" e "7 dias" saem da leitura mais perto dessa idade ou, no YouTube, da soma do relatório diário. Nos Shorts do YouTube a curva passa de 100% quando o público volta e reassiste o começo. Views com "(até dd/mm)" vêm da última leitura que o banco tem daquela rede.
+Retenção em 3, 10 e 30 s: a % de quem começou o vídeo e ainda estava assistindo naquele segundo (TikTok pela Windsor; YouTube pelo relatório de retenção, que só vem em vídeo com views suficientes). "48 h" e "7 dias" saem da leitura mais perto dessa idade ou, no YouTube, da soma do relatório diário. No Instagram, o 3 s é 100% menos a taxa de pulo do Reel, e a API não dá a curva nem a duração. Nos Shorts do YouTube a curva passa de 100% quando o público volta e reassiste o começo. Views com "(até dd/mm)" vêm da última leitura que o banco tem daquela rede.
 
 ## Aposta e resultado
 
@@ -63,5 +63,5 @@ Frases com a maior queda (pontos perdidos por 10 s, depois dos 3 s iniciais):
 ## O que ainda falta nos dados
 
 - TikTok: o banco só tem leituras a partir de 2026-12-16; vídeos anteriores ficam sem o número de 48 h.
-- Instagram: a coleta da conta antiga parou em 2026-11-30, e a @pregaai_portugues ainda não está conectada.
+- Instagram: a conta antiga tem leituras só até 2026-11-30, e a @pregaai_portugues entrou no coletor em 2026-12-16; Reels anteriores ficam sem o número de 48 h e de 7 dias.
 - Comentários: nenhum guardado para este episódio ainda.

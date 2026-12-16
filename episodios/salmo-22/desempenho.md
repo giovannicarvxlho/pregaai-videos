@@ -1,20 +1,20 @@
 # Desempenho: salmo-22
 
-Gerado por `tools/desempenho.py` em 2026-12-16 15:11 (Brasília), com os dados do banco (`social`, leitura mais recente 2026-12-15 20:17). Não edite à mão: rode o script de novo.
+Gerado por `tools/desempenho.py` em 2026-12-16 15:23 (Brasília), com os dados do banco (`social`, leitura mais recente 2026-12-16 15:17). Não edite à mão: rode o script de novo.
 
 ## Peças publicadas
 
 | Rede | Peça | Publicado | Idade | Views | 48 h | 7 dias | 3 s | 10 s | 30 s | Tempo médio | Terminou | Origem |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | YouTube | [curto-1](https://www.youtube.com/watch?v=0YVLUiD-0gQ) | 2026-11-14 16:00 | 31 d | 1.778 | 1.457 | 1.757 | 125% | 75% | 48% | 42 s (52%) | — | feed de Shorts 89%, busca 6% |
-| YouTube | [longo](https://www.youtube.com/watch?v=iAkSUoWjU8I) | 2026-11-14 16:00 | 31 d | 128 | 46 | 113 | 107% | 72% | 53% | 126 s (42%) | — | inscritos 56%, canal 13% |
+| YouTube | [longo](https://www.youtube.com/watch?v=iAkSUoWjU8I) | 2026-11-14 16:00 | 31 d | 128 | 46 | 113 | 107% | 72% | 53% | 126 s (42%) | — | inscritos 55%, canal 13% |
 | YouTube | [curto-2](https://www.youtube.com/watch?v=3dDZflB6VBw) | 2026-11-14 16:05 | 31 d | 9.507 | 6.453 | 9.346 | 136% | 100% | — | 66 s (74%) | — | feed de Shorts 92%, busca 5% |
 | YouTube | [curto-3](https://www.youtube.com/watch?v=8RIbogV6u5E) | 2026-11-14 16:09 | 31 d | 1.773 | 1.470 | 1.742 | 145% | 98% | 75% | 40 s (67%) | — | feed de Shorts 84%, busca 8% |
-| Instagram | [curto-1](https://www.instagram.com/reel/Dfu4-wqAErQ/) | 2026-11-14 15:52 | 31 d | 151 (até 29/11) | 150 | 151 | — | — | — | — | — | — |
-| Instagram | [curto-1](https://www.instagram.com/reel/Dfu73-JhY3w/) | 2026-11-14 16:16 | 31 d | 1.843 (até 29/11) | 1.831 | 1.841 | — | — | — | — | — | — |
-| Instagram | [curto-3](https://www.instagram.com/reel/DfvVnmbS8h7/) | 2026-11-14 20:01 | 31 d | 1.275 (até 29/11) | 1.272 | 1.275 | — | — | — | — | — | — |
+| Instagram | [curto-1](https://www.instagram.com/reel/Dfu4-wqAErQ/) | 2026-11-14 15:52 | 31 d | 151 (até 29/11) | 150 | 151 | 37% | — | — | 13 s | — | — |
+| Instagram | [curto-1](https://www.instagram.com/reel/Dfu73-JhY3w/) | 2026-11-14 16:16 | 31 d | 1.843 (até 29/11) | 1.831 | 1.841 | 52% | — | — | 28 s | — | — |
+| Instagram | [curto-3](https://www.instagram.com/reel/DfvVnmbS8h7/) | 2026-11-14 20:01 | 31 d | 1.275 (até 29/11) | 1.272 | 1.275 | 37% | — | — | 12 s | — | — |
 
-Retenção em 3, 10 e 30 s: a % de quem começou o vídeo e ainda estava assistindo naquele segundo (TikTok pela Windsor; YouTube pelo relatório de retenção, que só vem em vídeo com views suficientes). "48 h" e "7 dias" saem da leitura mais perto dessa idade ou, no YouTube, da soma do relatório diário. Nos Shorts do YouTube a curva passa de 100% quando o público volta e reassiste o começo. Views com "(até dd/mm)" vêm da última leitura que o banco tem daquela rede.
+Retenção em 3, 10 e 30 s: a % de quem começou o vídeo e ainda estava assistindo naquele segundo (TikTok pela Windsor; YouTube pelo relatório de retenção, que só vem em vídeo com views suficientes). "48 h" e "7 dias" saem da leitura mais perto dessa idade ou, no YouTube, da soma do relatório diário. No Instagram, o 3 s é 100% menos a taxa de pulo do Reel, e a API não dá a curva nem a duração. Nos Shorts do YouTube a curva passa de 100% quando o público volta e reassiste o começo. Views com "(até dd/mm)" vêm da última leitura que o banco tem daquela rede.
 
 ## Aposta e resultado
 
@@ -64,5 +64,5 @@ Frases com a maior queda (pontos perdidos por 10 s, depois dos 3 s iniciais):
 
 ## O que ainda falta nos dados
 
-- Instagram: a coleta da conta antiga parou em 2026-11-30, e a @pregaai_portugues ainda não está conectada.
+- Instagram: a conta antiga tem leituras só até 2026-11-30, e a @pregaai_portugues entrou no coletor em 2026-12-16; Reels anteriores ficam sem o número de 48 h e de 7 dias.
 - Comentários: nenhum guardado para este episódio ainda.

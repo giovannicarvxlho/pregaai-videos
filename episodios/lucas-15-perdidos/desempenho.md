@@ -1,6 +1,6 @@
 # Desempenho: lucas-15-perdidos
 
-Gerado por `tools/desempenho.py` em 2026-12-16 15:11 (Brasília), com os dados do banco (`social`, leitura mais recente 2026-12-16 13:37). Não edite à mão: rode o script de novo.
+Gerado por `tools/desempenho.py` em 2026-12-16 15:23 (Brasília), com os dados do banco (`social`, leitura mais recente 2026-12-16 15:21). Não edite à mão: rode o script de novo.
 
 ## Peças publicadas
 
@@ -8,9 +8,10 @@ Gerado por `tools/desempenho.py` em 2026-12-16 15:11 (Brasília), com os dados d
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | YouTube | [curto](https://www.youtube.com/watch?v=_G5P5dMGvr4) | 2026-11-19 12:28 | 27 d | 1.621 | 1.268 | 1.591 | 120% | 94% | 70% | 86 s (58%) | — | feed de Shorts 88%, inscritos 5% |
 | TikTok | [curto](https://www.tiktok.com/@pregaaioficial/video/7709903629599214856) | 2026-11-19 12:23 | 27 d | 1.396 | — | — | 41% | 22% | 15% | 27 s (18%) | 8% | Para Você 53%, perfil 44% |
-| Instagram | [curto](https://www.instagram.com/reel/Df7ZG1zAFyZ/) | 2026-11-19 12:23 | 27 d | 184 (até 29/11) | 184 | 184 | — | — | — | — | — | — |
+| Instagram | [curto](https://www.instagram.com/reel/Df7ZG1zAFyZ/) | 2026-11-19 12:23 | 27 d | 184 (até 29/11) | 184 | 184 | 44% | — | — | 14 s | — | — |
+| Instagram | [longo-instagram](https://www.instagram.com/reel/DgfekncPTuc/) | 2026-12-03 12:46 | 13 d | 21 mil | — | — | 52% | — | — | 104 s | — | — |
 
-Retenção em 3, 10 e 30 s: a % de quem começou o vídeo e ainda estava assistindo naquele segundo (TikTok pela Windsor; YouTube pelo relatório de retenção, que só vem em vídeo com views suficientes). "48 h" e "7 dias" saem da leitura mais perto dessa idade ou, no YouTube, da soma do relatório diário. Nos Shorts do YouTube a curva passa de 100% quando o público volta e reassiste o começo. Views com "(até dd/mm)" vêm da última leitura que o banco tem daquela rede.
+Retenção em 3, 10 e 30 s: a % de quem começou o vídeo e ainda estava assistindo naquele segundo (TikTok pela Windsor; YouTube pelo relatório de retenção, que só vem em vídeo com views suficientes). "48 h" e "7 dias" saem da leitura mais perto dessa idade ou, no YouTube, da soma do relatório diário. No Instagram, o 3 s é 100% menos a taxa de pulo do Reel, e a API não dá a curva nem a duração. Nos Shorts do YouTube a curva passa de 100% quando o público volta e reassiste o começo. Views com "(até dd/mm)" vêm da última leitura que o banco tem daquela rede.
 
 ## Aposta e resultado
 
@@ -66,5 +67,5 @@ Frases com a maior queda (pontos perdidos por 10 s, depois dos 3 s iniciais):
 ## O que ainda falta nos dados
 
 - TikTok: o banco só tem leituras a partir de 2026-12-16; vídeos anteriores ficam sem o número de 48 h.
-- Instagram: a coleta da conta antiga parou em 2026-11-30, e a @pregaai_portugues ainda não está conectada.
+- Instagram: a conta antiga tem leituras só até 2026-11-30, e a @pregaai_portugues entrou no coletor em 2026-12-16; Reels anteriores ficam sem o número de 48 h e de 7 dias.
 - Comentários: nenhum guardado para este episódio ainda.
