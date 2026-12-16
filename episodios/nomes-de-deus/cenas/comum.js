@@ -389,9 +389,10 @@ function costas(o) {
     `<path d="M -102 -34 C -70 -60 70 -60 102 -34" fill="none" stroke="${c.band || '#7B7471'}" stroke-width="13" stroke-linecap="round"/>` +
     `<path d="M -5 -50 Q -16 -30 -14 -12 M 5 -50 Q 16 -32 17 -16" fill="none" stroke="${c.band || '#7B7471'}" stroke-width="8" stroke-linecap="round"/><circle cx="0" cy="-50" r="9" fill="${c.band || '#7B7471'}" ${stk(4)}/>`;
   // cabelo comprido: de costas ele cai por cima das costas, numa peça só com a cabeça (sem orelha nem nuca à mostra)
-  if (longo) h = `<g transform="scale(0.84 1)"><path d="M -106 -30 C -126 -150 126 -150 106 -30 C 116 30 128 90 132 142 Q 92 164 48 150 Q 0 170 -48 150 Q -92 164 -132 142 C -128 90 -116 30 -106 -30 Z" fill="${hc}" ${stk(6.5)}/>` +
-    `<path d="M -84 10 Q -90 80 -98 136 M -44 30 Q -47 95 -50 146 M 0 40 Q 1 100 0 156 M 44 30 Q 47 95 50 146 M 84 10 Q 90 80 98 136" fill="none" stroke="#4A4A5A" stroke-width="5" stroke-linecap="round" opacity="0.55"/>` +
-    `<path d="M -70 -62 Q -30 -96 30 -92" fill="none" stroke="#6A6A7A" stroke-width="7" stroke-linecap="round" opacity="0.35"/></g>`;
+  // (mais estreito que os ombros, para o braço sair do ombro e não do meio das costas)
+  if (longo) h = `<path d="M -92 -30 C -108 -150 108 -150 92 -30 C 88 30 72 90 64 150 Q 42 170 20 162 Q 0 176 -20 162 Q -42 170 -64 150 C -72 90 -88 30 -92 -30 Z" fill="${hc}" ${stk(6.5)}/>` +
+    `<path d="M -58 10 Q -62 80 -50 140 M -22 30 Q -24 95 -18 156 M 22 30 Q 24 95 18 156 M 58 10 Q 62 80 50 140" fill="none" stroke="#4A4A5A" stroke-width="5" stroke-linecap="round" opacity="0.55"/>` +
+    `<path d="M -58 -62 Q -25 -90 25 -86" fill="none" stroke="#6A6A7A" stroke-width="7" stroke-linecap="round" opacity="0.35"/>`;
   else h += `<circle r="96.5" fill="url(#jzShHead)"/>`;
   if (luz[1] > 0.01) h += `<path d="M ${f1(luz[0] * 30)} -96 A 98 98 0 0 ${luz[0] > 0 ? 1 : 0} ${f1(luz[0] * 98)} 20" fill="none" stroke="#FFB866" stroke-width="9" stroke-linecap="round" opacity="${r3(luz[1])}"/>`;
   const nuca = `<g transform="translate(${f1(o.x)} ${f1(o.y)}) rotate(${f1(lean)}) scale(${r3(s * fx * (1 + sq * 0.6))} ${r3(s * (1 - sq))})"><g transform="translate(0 ${f1(bob)})"><g transform="translate(${f1(o.hx || 0)} ${f1(-398 + (o.hy || 0))}) rotate(${f1(o.tilt || 0)} 0 92)">${h}</g></g></g>`;

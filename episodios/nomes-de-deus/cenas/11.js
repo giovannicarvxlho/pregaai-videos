@@ -115,6 +115,7 @@ const BLOCO_11 = (() => {
   // sentada no chão (sentado do comum), com lágrimas
   function sitH(o, ex = {}) {
     o = viva(o, ex.lagrimas || 0);
+    o = { ...o, face: { ...o.face, hairLen: 0.55 } }; // sentada, o cabelo para nas costas (não desce até o chão)
     const S = sentado(o), s = o.s || 1, oF = { ...o, y: o.y + 140 * s * (o.k ?? 1) };
     return S.sombra + volume(o.x, oF.y - 398 * s, s, S.corpo + S.joelhos + S.bracoL + S.bracoR, S.cabeca) + (ex.lagrimas ? lagrimas(oF, ex.lagrimas, o.t || 0) : '');
   }
@@ -299,7 +300,7 @@ const BLOCO_11 = (() => {
     s += fonte(1060, 900, 0.85, t, { brilho: 0.25 * ap });
     s += sitH({ x: 700, y: 935, s: 0.8, c: HAGAR, t, k: 1, bob: Math.sin(t * 1.5) * 2, tilt: lerp(-7, 2, olha), lean: -3 * olha,
       face: triste(t, 2, { look: L2([0.4, 0.65], [0.9, -0.35], olha), lid: lerp(0.4, 0, olha), wide: 0.45 * olha, brow: [[-0.5, lerp(0.3, 0.8, olha)], [-0.5, lerp(0.3, 0.8, olha)]], curve: lerp(-0.35, -0.1, olha), mouth: olha > 0.5 ? 'o' : null, open: 0.2 * olha }),
-      armL: { to: [-70, -150], front: true }, armR: { to: [74, -150], front: true } });
+      armL: { to: [-48, -250], front: true }, armR: { to: [52, -248], front: true } });
     s += anjo(1530, 930, 0.85, t, { op: ap });
     const flash = ap > 0 ? 0.45 * (1 - prog(t, tApar, tApar + 0.45)) : 0;
     const [cx, cy, z] = cmv(t, [[t0, 1060, 850, 1.6], [tDes96 + 0.3, 1000, 640, 1.0], [tApar - 0.1, 1000, 640, 0.98], [tApar + 0.5, 1140, 620, 1.08, EZ.snap], [tE96, 1150, 615, 1.1]]);
@@ -313,7 +314,7 @@ const BLOCO_11 = (() => {
     s += fonte(760, 990, 0.7, t, { brilho: 0.4 });
     s += anjo(1180, 1000, 1.25, t, { fala: 0.25 + 0.15 * Math.sin(t * 3) });
     s += sitH({ x: 520, y: 990, s: 0.72, c: HAGAR, t, k: 1, bob: Math.sin(t * 1.5) * 2,
-      face: { blink: piscar(t, 2), look: [0.85, -0.7], wide: 0.35, brow: [[-0.4, 0.8], [-0.4, 0.8]], mouth: 'o', open: 0.15 }, armL: { to: [-70, -150], front: true }, armR: { to: [74, -150], front: true } });
+      face: { blink: piscar(t, 2), look: [0.85, -0.7], wide: 0.35, brow: [[-0.4, 0.8], [-0.4, 0.8]], mouth: 'o', open: 0.15 }, armL: { to: [-48, -250], front: true }, armR: { to: [52, -248], front: true } });
     const [cx, cy, z] = cmv(t, [[t0, 940, 600, 0.96], [at(97), 1060, 520, 1.12]]);
     return fechar(s, cx, cy, z, 1.2);
   }
@@ -331,7 +332,7 @@ const BLOCO_11 = (() => {
     s += sitH({ ...HG, c: HAGAR, t, k: 1, bob: Math.sin(t * 1.5) * 2, tilt: lerp(-6, 4, ergue), lean: 2 * ergue,
       face: { blink: ergue > 0.3 ? piscar(t, 2.5) * (1 - susto) : piscar(t, 2), look: L2([0.35, 0.75], [0.85, -0.55], ergue), lid: lerp(0.4, 0, ergue), wide: 0.4 * susto,
         brow: [[-0.5, lerp(0.3, 0.85, ergue)], [-0.5, lerp(0.3, 0.85, ergue)]], curve: lerp(-0.35, 0, ergue), open: 0.18 * susto, mw: 20 },
-      armL: { to: [-70, -170], front: true }, armR: { to: [72, -172], front: true } });
+      armL: { to: [-48, -250], front: true }, armR: { to: [52, -248], front: true } });
     s += brilho(HG.x + 120, 640, 420, 0.25 * ergue, 'jzGlowW');
     const [cx, cy, z] = cmv(t, [[t0, 1200, 570, 1.0], [tHag97 - 0.15, 1160, 580, 1.04], [tHag97 + 0.55, HG.x + 40, 705, 1.6, EZ.snap], [at(98), HG.x + 50, 700, 1.72]]);
     return fechar(s, cx, cy, z, 1.2);
@@ -346,7 +347,7 @@ const BLOCO_11 = (() => {
     s += anjo(1640, 1060, 1.1, t, { fala: anjoFala(t, 98, seg(98)) * 0.8 });
     const o = { ...HG, x: HG.x + 30, c: HAGAR, t, k: 1, bob: Math.sin(t * 1.5) * 2 + chora * Math.sin(t * 9) * 1.5, tilt: 4 - 3 * chora,
       face: { blink: piscar(t, 2.5), look: [0.85, -0.5], brow: [[-0.5 - 0.3 * chora, 0.6], [-0.5 - 0.3 * chora, 0.6]], curve: lerp(0.05, 0.3, chora), lid: 0.15 * chora, mw: 20, open: 0.08 * chora },
-      armL: { to: L2([-70, -170], [-30, -262], maos), front: true }, armR: { to: L2([72, -172], [36, -258], maos), front: true } };
+      armL: { to: L2([-48, -250], [-30, -262], maos), front: true }, armR: { to: L2([52, -248], [36, -258], maos), front: true } };
     s += sitH(o, { lagrimas: chora });
     s += brilho(o.x + 120, 640, 460, 0.3 + 0.15 * chora, 'jzGlowW');
     const [cx, cy, z] = cmv(t, [[t0, 1080, 620, 1.12], [tFilho98, 1020, 640, 1.2], [tOuv98, 900, 690, 1.45], [at(99), 860, 700, 1.58]]);
