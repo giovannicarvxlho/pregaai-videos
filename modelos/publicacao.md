@@ -30,8 +30,12 @@ Regras que valem para todas as redes:
     Decisão do Giovanni em 12/11/2026, no lugar da tela cheia de 11/11. Limites de duração por rede: "Especificações por
     rede" no AGENTS.md.
   - App: o texto diz "Na Google Play: procure PregaAI", nunca "Android" nem "Play Store" (regra de marca do Google).
-    Vídeo com o banner do selo e sem cartão final (o longo do TikTok e todos os curtos) leva, na última linha da
-    legenda ou da descrição: "Google Play e o logotipo do Google Play são marcas da Google LLC."
+  - Sem a linha de marcas (Apple, App Store, Google Play) na descrição, na legenda e no comentário (Giovanni,
+    16/12/2026: "Não quero mais isso na descrição"). Ela continua só no rodapé do cartão final, dentro do vídeo.
+  - YouTube (16/12/2026): a descrição e o comentário fixado, do longo e dos Shorts, levam o link do site, que manda o
+    Android direto para a Play e grava a origem: pregaai.com/?utm_source=youtube&utm_medium=descricao&utm_campaign=<ep>
+    na descrição e utm_medium=comentario no comentário. No Short o link não fica clicável (regra do YouTube desde
+    31/08/2023), mas fica legível; o caminho clicável do Short é o "Vídeo relacionado" (o longo).
 - TikTok: não dá mais para fixar comentário (o Giovanni tentou de várias formas em 09/11/2026; a opção sumiu para a
   maioria das contas). O texto que ia fixado vai como resposta do perfil ao primeiro comentário. YouTube e Instagram
   continuam fixando.
@@ -79,7 +83,7 @@ Regras que valem para todas as redes:
 00:00 <nome>
 00:00 <nome>
 
-📱 Quer ler essa história direto na Bíblia, um pouco por dia? Baixe o PregaAI: pregaai.com/?utm_source=youtube&utm_medium=descricao
+📱 Quer ler essa história direto na Bíblia, um pouco por dia? Baixe o PregaAI: pregaai.com/?utm_source=youtube&utm_medium=descricao&utm_campaign=<ep>
 
 #históriasbíblicas #<tema> #bíblia
 ```
@@ -93,7 +97,7 @@ Regras que valem para todas as redes:
 
 **Comentário fixado**
 ```
-<pergunta que puxa comentário ou a chamada do app>
+<pergunta que puxa comentário ou a chamada do app> pregaai.com/?utm_source=youtube&utm_medium=comentario&utm_campaign=<ep>
 ```
 
 ### Shorts
@@ -120,12 +124,12 @@ tiver menos de 1 min. -->
 
 <pergunta para quem assiste> 👇
 
-#históriasbíblicas #shorts #fé #bíblia #<personagem>
+📱 <chamada do app>: pregaai.com/?utm_source=youtube&utm_medium=descricao&utm_campaign=<ep>
 
-Google Play e o logotipo do Google Play são marcas da Google LLC.
+#históriasbíblicas #shorts #fé #bíblia #<personagem>
 ```
 
-**Capa:** escolha no app o quadro de ~<s> s. **Vídeo relacionado:** o longo, depois de publicado. **Comentário fixado:** <...>
+**Capa:** escolha no app o quadro de ~<s> s. **Vídeo relacionado:** o longo, depois de publicado. **Comentário fixado:** <...>, terminando em `pregaai.com/?utm_source=youtube&utm_medium=comentario&utm_campaign=<ep>`
 
 ## TikTok
 
@@ -156,8 +160,6 @@ realista; comentários, dueto e costura ligados. -->
 <pergunta> 👇
 
 #históriasbíblicas #<tema> #<personagem> #fé #bíblia
-
-Google Play e o logotipo do Google Play são marcas da Google LLC.
 ```
 
 **Capa:** `tiktok/longo-capa.jpg`, com o texto "<TEXTO>" (se o app não aceitar imagem: o quadro de ~<s> s, com esse texto no editor de capa).
@@ -204,8 +206,6 @@ depois; o perfil corta em 3:4, então o texto fica no miolo. -->
 <pergunta> 👇
 
 #históriasbíblicas #fé #bíblia #<personagem>
-
-Google Play e o logotipo do Google Play são marcas da Google LLC.
 ```
 
 **Capa:** `instagram/curto-01-capa.jpg`. **Configurações:** "Informação de IA" ligado (obrigatório: a narração tem voz realista); "Compartilhar no feed" ligado. Link da bio: `pregaai.com/?utm_source=instagram&utm_medium=bio`.

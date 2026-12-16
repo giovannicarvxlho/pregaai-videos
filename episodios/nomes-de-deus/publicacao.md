@@ -41,8 +41,6 @@ E o sétimo: o único que uma pessoa deu ao próprio Deus. Ninguém esperava que
 📱 Plano de leitura da Bíblia sob medida, na App Store e na Google Play: pregaai.com/?utm_source=youtube&utm_medium=descricao&utm_campaign=nomes-de-deus
 
 #históriasbíblicas #nomesdedeus #bíblia
-
-Apple e App Store são marcas da Apple Inc., registradas nos EUA e em outros países. Google Play e o logotipo do Google Play são marcas da Google LLC.
 ```
 
 **Tags**
@@ -76,9 +74,9 @@ E ela deu ao Senhor um nome: "Tu és o Deus que me vê."
 
 Conhece alguém que anda se sentindo invisível? Manda esse vídeo pra essa pessoa. 👇
 
-#históriasbíblicas #shorts #fé #bíblia #hagar
+📱 Plano de leitura da Bíblia sob medida, na App Store e na Google Play: pregaai.com/?utm_source=youtube&utm_medium=descricao&utm_campaign=nomes-de-deus
 
-Apple e App Store são marcas da Apple Inc., registradas nos EUA e em outros países. Google Play e o logotipo do Google Play são marcas da Google LLC.
+#históriasbíblicas #shorts #fé #bíblia #hagar
 ```
 
 **Comentário fixado**
@@ -86,7 +84,7 @@ Apple e App Store são marcas da Apple Inc., registradas nos EUA e em outros pa�
 "Este foi o nome que ela deu ao Senhor que lhe havia falado: Tu és o Deus que me vê." (Gênesis 16:13)
 
 📺 Os sete nomes de Deus, cada um no momento em que nasceu, estão no vídeo completo aqui no canal.
-📱 Plano de leitura da Bíblia sob medida: procure PregaAI na App Store ou na Google Play.
+📱 Plano de leitura da Bíblia sob medida, na App Store e na Google Play: pregaai.com/?utm_source=youtube&utm_medium=comentario&utm_campaign=nomes-de-deus
 ```
 
 ## TikTok
@@ -106,7 +104,6 @@ Qual desses nomes você não conhecia? 👇
 #históriasbíblicas #nomesdedeus #jeovájiré #fé #bíblia
 
 Na App Store e na Google Play: procure PregaAI (link na bio)
-Apple e App Store são marcas da Apple Inc. Google Play e o logotipo do Google Play são marcas da Google LLC.
 ```
 
 **Capa:** `tiktok/longo-capa.jpg`
@@ -133,7 +130,6 @@ Conhece alguém que anda se sentindo invisível? Manda pra essa pessoa. 👇
 #históriasbíblicas #nomesdedeus #hagar #fé #bíblia
 
 Na App Store e na Google Play: procure PregaAI (link na bio)
-Apple e App Store são marcas da Apple Inc. Google Play e o logotipo do Google Play são marcas da Google LLC.
 ```
 
 **Capa:** `tiktok/curto-01-capa.jpg`
@@ -160,8 +156,6 @@ Não foi um rei. Nem um profeta. Foi uma serva estrangeira, grávida, fugindo pe
 Manda pra alguém que anda se sentindo invisível. 👇
 
 #históriasbíblicas #nomesdedeus #fé #bíblia
-
-Apple e App Store são marcas da Apple Inc. Google Play e o logotipo do Google Play são marcas da Google LLC.
 ```
 
 **Capa:** `instagram/longo-capa.jpg`
@@ -179,8 +173,6 @@ Hagar estava grávida, fugindo pelo deserto. Perto de uma fonte, o Anjo do Senho
 Manda pra alguém que anda se sentindo invisível. 👇
 
 #históriasbíblicas #nomesdedeus #hagar #fé #bíblia
-
-Apple e App Store são marcas da Apple Inc. Google Play e o logotipo do Google Play são marcas da Google LLC.
 ```
 
 **Capa:** `instagram/curto-01-capa.jpg`
