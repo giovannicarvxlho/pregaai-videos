@@ -193,11 +193,22 @@ def tempo_medio(post):
     extra = (post.get('leitura') or {}).get('extra') or {}
     if extra.get('tempo_medio_s') is not None:
         return float(extra['tempo_medio_s'])
+    if extra.get('ig_reels_avg_watch_time') is not None:  # Instagram: em milissegundos
+        return float(extra['ig_reels_avg_watch_time']) / 1000
     dias = diario(post)
     tot = sum(v for _, v, _ in dias if v)
     if tot:
         return sum(v * (m or 0) for _, v, m in dias) / tot
     return None
+
+
+def ficou_3s(post, cv):
+    """Retenção em 3 s; no Instagram, 100 menos a taxa de pulo (quem saiu antes dos 3 s)."""
+    v = em(cv, 3)
+    if v is None and post['plataforma'] == 'instagram':
+        pulo = ((post.get('leitura') or {}).get('extra') or {}).get('reels_skip_rate')
+        v = None if pulo is None else 100 - float(pulo)
+    return v
 
 
 def terminou(post):
@@ -320,12 +331,13 @@ def gerar(ep, posts):
             f'{pub:%Y-%m-%d %H:%M}', f'{idade} d',
             views_txt(p, agora),
             num(views_ate(p, 48)), num(views_ate(p, 168)),
-            pct(em(cv, 3)), pct(em(cv, 10)), pct(em(cv, 30)),
+            pct(ficou_3s(p, cv)), pct(em(cv, 10)), pct(em(cv, 30)),
             tm_txt, pct(terminou(p)), origem(p),
         ]) + ' |')
     out += ['', 'Retenção em 3, 10 e 30 s: a % de quem começou o vídeo e ainda estava assistindo naquele segundo '
             '(TikTok pela Windsor; YouTube pelo relatório de retenção, que só vem em vídeo com views suficientes). '
             '"48 h" e "7 dias" saem da leitura mais perto dessa idade ou, no YouTube, da soma do relatório diário. '
+            'No Instagram, o 3 s é 100% menos a taxa de pulo do Reel, e a API não dá a curva nem a duração. '
             'Nos Shorts do YouTube a curva passa de 100% quando o público volta e reassiste o começo. '
             'Views com "(até dd/mm)" vêm da última leitura que o banco tem daquela rede.', '']
 
@@ -424,8 +436,9 @@ def main():
     if not args or args[0] in ('-h', '--help'):
         print(__doc__)
         return 1
-    if args[0] == '--sql':
-        print(SQL.replace('{ep}', args[1].replace("'", "''")))
+    if '--sql' in args:  # aceita `--sql <ep>` e `<ep> --sql`
+        resto = [a for a in args if a != '--sql']
+        print(SQL.replace('{ep}', resto[0].replace("'", "''")))
         return 0
     ep = args[0]
     if '--dados' not in args:

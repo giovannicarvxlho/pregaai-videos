@@ -1,6 +1,6 @@
 # Desempenho: eu-sou
 
-Gerado por `tools/desempenho.py` em 2026-12-16 15:11 (Brasília), com os dados do banco (`social`, leitura mais recente 2026-12-16 12:17). Não edite à mão: rode o script de novo.
+Gerado por `tools/desempenho.py` em 2026-12-16 15:22 (Brasília), com os dados do banco (`social`, leitura mais recente 2026-12-16 15:20). Não edite à mão: rode o script de novo.
 
 ## Peças publicadas
 
@@ -10,11 +10,12 @@ Gerado por `tools/desempenho.py` em 2026-12-16 15:11 (Brasília), com os dados d
 | YouTube | [curto-1](https://www.youtube.com/watch?v=hIG7BZGRm_s) | 2026-11-10 22:05 | 35 d | 246 | 205 | 226 | 133% | 83% | 59% | 35 s (69%) | — | feed de Shorts 65%, canal 20% |
 | YouTube | [curto-2](https://www.youtube.com/watch?v=Kx4CMgZp_bI) | 2026-11-10 22:09 | 35 d | 1.878 | 1.592 | 1.857 | 113% | 60% | 32% | 22 s (45%) | — | feed de Shorts 89%, busca 7% |
 | YouTube | [curto-3](https://www.youtube.com/watch?v=GwmMTlgaN1A) | 2026-11-10 22:11 | 35 d | 2.135 | 1.774 | 2.066 | 137% | 84% | 56% | 23 s (79%) | — | feed de Shorts 81%, busca 12% |
-| Instagram | [curto-1](https://www.instagram.com/reel/DfkhXs1gReZ/) | 2026-11-10 15:12 | 35 d | 265 (até 29/11) | 262 | 265 | — | — | — | — | — | — |
-| Instagram | [curto-2](https://www.instagram.com/reel/DfngTaGjwFY/) | 2026-11-11 19:01 | 34 d | 146 (até 29/11) | 144 | 146 | — | — | — | — | — | — |
-| Instagram | [curto-3](https://www.instagram.com/reel/DfpVGQujPuX/) | 2026-11-12 12:01 | 34 d | 418 (até 29/11) | 414 | 418 | — | — | — | — | — | — |
+| Instagram | [curto-1](https://www.instagram.com/reel/DfkhXs1gReZ/) | 2026-11-10 15:12 | 36 d | 265 (até 29/11) | 262 | 265 | 55% | — | — | 13 s | — | — |
+| Instagram | [curto-2](https://www.instagram.com/reel/DfngTaGjwFY/) | 2026-11-11 19:01 | 34 d | 146 (até 29/11) | 144 | 146 | 40% | — | — | 14 s | — | — |
+| Instagram | [curto-3](https://www.instagram.com/reel/DfpVGQujPuX/) | 2026-11-12 12:01 | 34 d | 418 (até 29/11) | 414 | 418 | 60% | — | — | 12 s | — | — |
+| Instagram | [longo-instagram](https://www.instagram.com/reel/Dgz1GT2ur9w/) | 2026-12-11 10:25 | 5 d | 17 mil | — | — | 54% | — | — | 76 s | — | — |
 
-Retenção em 3, 10 e 30 s: a % de quem começou o vídeo e ainda estava assistindo naquele segundo (TikTok pela Windsor; YouTube pelo relatório de retenção, que só vem em vídeo com views suficientes). "48 h" e "7 dias" saem da leitura mais perto dessa idade ou, no YouTube, da soma do relatório diário. Nos Shorts do YouTube a curva passa de 100% quando o público volta e reassiste o começo. Views com "(até dd/mm)" vêm da última leitura que o banco tem daquela rede.
+Retenção em 3, 10 e 30 s: a % de quem começou o vídeo e ainda estava assistindo naquele segundo (TikTok pela Windsor; YouTube pelo relatório de retenção, que só vem em vídeo com views suficientes). "48 h" e "7 dias" saem da leitura mais perto dessa idade ou, no YouTube, da soma do relatório diário. No Instagram, o 3 s é 100% menos a taxa de pulo do Reel, e a API não dá a curva nem a duração. Nos Shorts do YouTube a curva passa de 100% quando o público volta e reassiste o começo. Views com "(até dd/mm)" vêm da última leitura que o banco tem daquela rede.
 
 ## Aposta e resultado
 

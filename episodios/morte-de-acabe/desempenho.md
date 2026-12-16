@@ -1,6 +1,6 @@
 # Desempenho: morte-de-acabe
 
-Gerado por `tools/desempenho.py` em 2026-12-16 15:11 (Brasília), com os dados do banco (`social`, leitura mais recente 2026-12-07 13:17). Não edite à mão: rode o script de novo.
+Gerado por `tools/desempenho.py` em 2026-12-16 15:22 (Brasília), com os dados do banco (`social`, leitura mais recente 2026-12-07 13:17). Não edite à mão: rode o script de novo.
 
 ## Peças publicadas
 
@@ -8,7 +8,7 @@ Gerado por `tools/desempenho.py` em 2026-12-16 15:11 (Brasília), com os dados d
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | YouTube | [curto](https://www.youtube.com/watch?v=uD3as_ZM0Qk) | 2026-10-28 10:15 | 49 d | 171 (até 07/12) | 22 | 26 | 122% | 104% | 81% | 38 s (90%) | — | canal 70%, feed de Shorts 18% |
 
-Retenção em 3, 10 e 30 s: a % de quem começou o vídeo e ainda estava assistindo naquele segundo (TikTok pela Windsor; YouTube pelo relatório de retenção, que só vem em vídeo com views suficientes). "48 h" e "7 dias" saem da leitura mais perto dessa idade ou, no YouTube, da soma do relatório diário. Nos Shorts do YouTube a curva passa de 100% quando o público volta e reassiste o começo. Views com "(até dd/mm)" vêm da última leitura que o banco tem daquela rede.
+Retenção em 3, 10 e 30 s: a % de quem começou o vídeo e ainda estava assistindo naquele segundo (TikTok pela Windsor; YouTube pelo relatório de retenção, que só vem em vídeo com views suficientes). "48 h" e "7 dias" saem da leitura mais perto dessa idade ou, no YouTube, da soma do relatório diário. No Instagram, o 3 s é 100% menos a taxa de pulo do Reel, e a API não dá a curva nem a duração. Nos Shorts do YouTube a curva passa de 100% quando o público volta e reassiste o começo. Views com "(até dd/mm)" vêm da última leitura que o banco tem daquela rede.
 
 ## Aposta e resultado
 

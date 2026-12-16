@@ -1,6 +1,6 @@
 # Desempenho: jesus-dormiu-na-tempestade
 
-Gerado por `tools/desempenho.py` em 2026-12-16 15:11 (Brasília), com os dados do banco (`social`, leitura mais recente 2026-12-16 13:37). Não edite à mão: rode o script de novo.
+Gerado por `tools/desempenho.py` em 2026-12-16 15:22 (Brasília), com os dados do banco (`social`, leitura mais recente 2026-12-16 15:21). Não edite à mão: rode o script de novo.
 
 ## Peças publicadas
 
@@ -11,10 +11,11 @@ Gerado por `tools/desempenho.py` em 2026-12-16 15:11 (Brasília), com os dados d
 | YouTube | [curto-2](https://www.youtube.com/watch?v=cfWRapkNyEI) | 2026-11-17 10:02 | 29 d | 1.370 | 1.234 | 1.360 | 129% | 86% | — | 61 s (61%) | — | feed de Shorts 93%, busca 3% |
 | YouTube | [longo](https://www.youtube.com/watch?v=4q8HeLCj_XI) | 2026-12-05 14:19 | 11 d | 155 | 117 | 154 | 97% | 74% | 49% | 90 s (29%) | — | sugeridos 61%, inscritos 21% |
 | TikTok | [longo](https://www.tiktok.com/@pregaaioficial/video/7715528281646238984) | 2026-12-04 16:10 | 11 d | 44 mil | — | — | 57% | 42% | 32% | 59 s (20%) | 8% | Para Você 94%, perfil 3% |
-| Instagram | [curto-1](https://www.instagram.com/reel/Df0d962AkN1/) | 2026-11-16 19:51 | 29 d | 1.298 (até 29/11) | 1.293 | 1.298 | — | — | — | — | — | — |
-| Instagram | [curto-2](https://www.instagram.com/reel/Df1_Yy0gPjh/) | 2026-11-17 10:02 | 29 d | 164 (até 29/11) | 163 | 164 | — | — | — | — | — | — |
+| Instagram | [curto-1](https://www.instagram.com/reel/Df0d962AkN1/) | 2026-11-16 19:51 | 29 d | 1.298 (até 29/11) | 1.293 | 1.298 | 46% | — | — | 18 s | — | — |
+| Instagram | [curto-2](https://www.instagram.com/reel/Df1_Yy0gPjh/) | 2026-11-17 10:02 | 29 d | 164 (até 29/11) | 163 | 164 | 34% | — | — | 12 s | — | — |
+| Instagram | [longo-instagram](https://www.instagram.com/reel/DgsUnWusG9b/) | 2026-12-08 12:28 | 8 d | 300 mil | — | — | 55% | — | — | 80 s | — | — |
 
-Retenção em 3, 10 e 30 s: a % de quem começou o vídeo e ainda estava assistindo naquele segundo (TikTok pela Windsor; YouTube pelo relatório de retenção, que só vem em vídeo com views suficientes). "48 h" e "7 dias" saem da leitura mais perto dessa idade ou, no YouTube, da soma do relatório diário. Nos Shorts do YouTube a curva passa de 100% quando o público volta e reassiste o começo. Views com "(até dd/mm)" vêm da última leitura que o banco tem daquela rede.
+Retenção em 3, 10 e 30 s: a % de quem começou o vídeo e ainda estava assistindo naquele segundo (TikTok pela Windsor; YouTube pelo relatório de retenção, que só vem em vídeo com views suficientes). "48 h" e "7 dias" saem da leitura mais perto dessa idade ou, no YouTube, da soma do relatório diário. No Instagram, o 3 s é 100% menos a taxa de pulo do Reel, e a API não dá a curva nem a duração. Nos Shorts do YouTube a curva passa de 100% quando o público volta e reassiste o começo. Views com "(até dd/mm)" vêm da última leitura que o banco tem daquela rede.
 
 ## Aposta e resultado
 

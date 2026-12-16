@@ -1,6 +1,6 @@
 # Desempenho: pedro-negou-jesus
 
-Gerado por `tools/desempenho.py` em 2026-12-16 15:11 (Brasília), com os dados do banco (`social`, leitura mais recente 2026-12-16 13:37). Não edite à mão: rode o script de novo.
+Gerado por `tools/desempenho.py` em 2026-12-16 15:22 (Brasília), com os dados do banco (`social`, leitura mais recente 2026-12-16 15:21). Não edite à mão: rode o script de novo.
 
 ## Peças publicadas
 
@@ -10,8 +10,9 @@ Gerado por `tools/desempenho.py` em 2026-12-16 15:11 (Brasília), com os dados d
 | TikTok | [longo](https://www.tiktok.com/@pregaaioficial/video/7717113649697164551) | 2026-12-08 22:42 | 7 d | 3.608 | — | 3.608 | 65% | 40% | 31% | 108 s (19%) | 4% | Para Você 74%, perfil 24% |
 | TikTok | [curto-1](https://www.tiktok.com/@pregaaioficial/video/7717492801776274695) | 2026-12-10 18:00 | 5 d | 1.021 | — | — | 60% | 43% | 31% | 27 s (51%) | 9% | Para Você 54%, perfil 42% |
 | TikTok | [curto-2](https://www.tiktok.com/@pregaaioficial/video/7717494291467095303) | 2026-12-12 18:00 | 3 d | 612 | — | — | 61% | 36% | 27% | 23 s (39%) | 6% | perfil 50%, Para Você 45% |
+| Instagram | [longo-instagram](https://www.instagram.com/reel/DgvBJ_ShI9o/) | 2026-12-09 13:37 | 7 d | 22 mil | — | 22 mil | 59% | — | — | 134 s | — | — |
 
-Retenção em 3, 10 e 30 s: a % de quem começou o vídeo e ainda estava assistindo naquele segundo (TikTok pela Windsor; YouTube pelo relatório de retenção, que só vem em vídeo com views suficientes). "48 h" e "7 dias" saem da leitura mais perto dessa idade ou, no YouTube, da soma do relatório diário. Nos Shorts do YouTube a curva passa de 100% quando o público volta e reassiste o começo. Views com "(até dd/mm)" vêm da última leitura que o banco tem daquela rede.
+Retenção em 3, 10 e 30 s: a % de quem começou o vídeo e ainda estava assistindo naquele segundo (TikTok pela Windsor; YouTube pelo relatório de retenção, que só vem em vídeo com views suficientes). "48 h" e "7 dias" saem da leitura mais perto dessa idade ou, no YouTube, da soma do relatório diário. No Instagram, o 3 s é 100% menos a taxa de pulo do Reel, e a API não dá a curva nem a duração. Nos Shorts do YouTube a curva passa de 100% quando o público volta e reassiste o começo. Views com "(até dd/mm)" vêm da última leitura que o banco tem daquela rede.
 
 ## Aposta e resultado
 
@@ -70,4 +71,5 @@ Frases com a maior queda (pontos perdidos por 10 s, depois dos 3 s iniciais):
 ## O que ainda falta nos dados
 
 - TikTok: o banco só tem leituras a partir de 2026-12-16; vídeos anteriores ficam sem o número de 48 h.
+- Instagram: a coleta da conta antiga parou em 2026-11-30, e a @pregaai_portugues ainda não está conectada.
 - Comentários: nenhum guardado para este episódio ainda.

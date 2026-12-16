@@ -1,6 +1,6 @@
 # Desempenho: nascimento-7-cenas
 
-Gerado por `tools/desempenho.py` em 2026-12-16 15:11 (Brasília), com os dados do banco (`social`, leitura mais recente 2026-12-16 13:37). Não edite à mão: rode o script de novo.
+Gerado por `tools/desempenho.py` em 2026-12-16 15:22 (Brasília), com os dados do banco (`social`, leitura mais recente 2026-12-16 13:37). Não edite à mão: rode o script de novo.
 
 ## Peças publicadas
 
@@ -16,10 +16,10 @@ Gerado por `tools/desempenho.py` em 2026-12-16 15:11 (Brasília), com os dados d
 | TikTok | [curto-4](https://www.tiktok.com/@pregaaioficial/video/7712958967516908821) | 2026-11-27 18:00 | 18 d | 2.190 | — | — | 47% | 28% | 22% | 14 s (30%) | 7% | perfil 71%, Para Você 28% |
 | TikTok | [curto-5](https://www.tiktok.com/@pregaaioficial/video/7713330052162653492) | 2026-11-28 18:00 | 17 d | 2.712 | — | — | 65% | 36% | 24% | 22 s (36%) | 9% | perfil 73%, Para Você 23% |
 | TikTok | [curto-3](https://www.tiktok.com/@pregaaioficial/video/7717493581786664210) | 2026-12-11 18:00 | 4 d | 604 | — | — | 59% | 39% | 32% | 30 s (42%) | 10% | perfil 51%, Para Você 45% |
-| Instagram | [curto-1](https://www.instagram.com/reel/DgF4JuiAAs6/) | 2026-11-23 14:07 | 23 d | 213 (até 29/11) | 210 | — | — | — | — | — | — | — |
-| Instagram | [curto-2](https://www.instagram.com/reel/DgIOB8nAjj6/) | 2026-11-24 11:56 | 22 d | 166 (até 29/11) | 166 | — | — | — | — | — | — | — |
+| Instagram | [curto-1](https://www.instagram.com/reel/DgF4JuiAAs6/) | 2026-11-23 14:07 | 23 d | 213 (até 29/11) | 210 | — | 28% | — | — | 36 s | — | — |
+| Instagram | [curto-2](https://www.instagram.com/reel/DgIOB8nAjj6/) | 2026-11-24 11:56 | 22 d | 166 (até 29/11) | 166 | — | 47% | — | — | 11 s | — | — |
 
-Retenção em 3, 10 e 30 s: a % de quem começou o vídeo e ainda estava assistindo naquele segundo (TikTok pela Windsor; YouTube pelo relatório de retenção, que só vem em vídeo com views suficientes). "48 h" e "7 dias" saem da leitura mais perto dessa idade ou, no YouTube, da soma do relatório diário. Nos Shorts do YouTube a curva passa de 100% quando o público volta e reassiste o começo. Views com "(até dd/mm)" vêm da última leitura que o banco tem daquela rede.
+Retenção em 3, 10 e 30 s: a % de quem começou o vídeo e ainda estava assistindo naquele segundo (TikTok pela Windsor; YouTube pelo relatório de retenção, que só vem em vídeo com views suficientes). "48 h" e "7 dias" saem da leitura mais perto dessa idade ou, no YouTube, da soma do relatório diário. No Instagram, o 3 s é 100% menos a taxa de pulo do Reel, e a API não dá a curva nem a duração. Nos Shorts do YouTube a curva passa de 100% quando o público volta e reassiste o começo. Views com "(até dd/mm)" vêm da última leitura que o banco tem daquela rede.
 
 ## Aposta e resultado
 

@@ -1,17 +1,18 @@
 # Desempenho: pilatos-lavou-as-maos
 
-Gerado por `tools/desempenho.py` em 2026-12-16 15:11 (Brasília), com os dados do banco (`social`, leitura mais recente 2026-12-16 13:37). Não edite à mão: rode o script de novo.
+Gerado por `tools/desempenho.py` em 2026-12-16 15:22 (Brasília), com os dados do banco (`social`, leitura mais recente 2026-12-16 15:21). Não edite à mão: rode o script de novo.
 
 ## Peças publicadas
 
 | Rede | Peça | Publicado | Idade | Views | 48 h | 7 dias | 3 s | 10 s | 30 s | Tempo médio | Terminou | Origem |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| YouTube | [longo](https://www.youtube.com/watch?v=VmSO770ZZoY) | 2026-12-07 16:45 | 8 d | 95 | 43 | 89 | 98% | 84% | 53% | 118 s (22%) | — | sugeridos 42%, inscritos 35% |
+| YouTube | [longo](https://www.youtube.com/watch?v=VmSO770ZZoY) | 2026-12-07 16:45 | 8 d | 96 | 43 | 89 | 98% | 84% | 53% | 118 s (22%) | — | sugeridos 42%, inscritos 35% |
 | YouTube | [curto-1](https://www.youtube.com/watch?v=nUNL5UXeayU) | 2026-12-07 17:01 | 8 d | 1.819 | 0 | 1.819 | 116% | 81% | 62% | 35 s (66%) | — | feed de Shorts 94%, busca 5% |
 | TikTok | [longo](https://www.tiktok.com/@pregaaioficial/video/7716639724793761032) | 2026-12-07 16:03 | 8 d | 258 mil | — | — | 67% | 51% | 38% | 110 s (21%) | 3% | Para Você 96%, outros 2% |
 | TikTok | [curto-1](https://www.tiktok.com/@pregaaioficial/video/7717505113195105543) | 2026-12-14 18:00 | 1 d | 625 | 625 | — | 65% | 40% | 31% | 24 s (46%) | 11% | Para Você 58%, perfil 39% |
+| Instagram | [longo-instagram](https://www.instagram.com/reel/DgqExk5BV5m/) | 2026-12-07 15:31 | 8 d | 1,9 mi | — | — | 63% | — | — | 103 s | — | — |
 
-Retenção em 3, 10 e 30 s: a % de quem começou o vídeo e ainda estava assistindo naquele segundo (TikTok pela Windsor; YouTube pelo relatório de retenção, que só vem em vídeo com views suficientes). "48 h" e "7 dias" saem da leitura mais perto dessa idade ou, no YouTube, da soma do relatório diário. Nos Shorts do YouTube a curva passa de 100% quando o público volta e reassiste o começo. Views com "(até dd/mm)" vêm da última leitura que o banco tem daquela rede.
+Retenção em 3, 10 e 30 s: a % de quem começou o vídeo e ainda estava assistindo naquele segundo (TikTok pela Windsor; YouTube pelo relatório de retenção, que só vem em vídeo com views suficientes). "48 h" e "7 dias" saem da leitura mais perto dessa idade ou, no YouTube, da soma do relatório diário. No Instagram, o 3 s é 100% menos a taxa de pulo do Reel, e a API não dá a curva nem a duração. Nos Shorts do YouTube a curva passa de 100% quando o público volta e reassiste o começo. Views com "(até dd/mm)" vêm da última leitura que o banco tem daquela rede.
 
 ## Aposta e resultado
 
@@ -103,4 +104,5 @@ Frases com a maior queda (pontos perdidos por 10 s, depois dos 3 s iniciais):
 ## O que ainda falta nos dados
 
 - TikTok: o banco só tem leituras a partir de 2026-12-16; vídeos anteriores ficam sem o número de 48 h.
+- Instagram: a coleta da conta antiga parou em 2026-11-30, e a @pregaai_portugues ainda não está conectada.
 - Comentários: nenhum guardado para este episódio ainda.
