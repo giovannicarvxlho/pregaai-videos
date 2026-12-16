@@ -390,9 +390,10 @@ function costas(o) {
     `<path d="M -102 -34 C -70 -60 70 -60 102 -34" fill="none" stroke="${c.band || '#7B7471'}" stroke-width="13" stroke-linecap="round"/>` +
     `<path d="M -5 -50 Q -16 -30 -14 -12 M 5 -50 Q 16 -32 17 -16" fill="none" stroke="${c.band || '#7B7471'}" stroke-width="8" stroke-linecap="round"/><circle cx="0" cy="-50" r="9" fill="${c.band || '#7B7471'}" ${stk(4)}/>`;
   // cabelo comprido: de costas ele cai por cima das costas, numa peça só com a cabeça (sem orelha nem nuca à mostra)
-  if (longo) h = `<g transform="scale(0.84 1)"><path d="M -106 -30 C -126 -150 126 -150 106 -30 C 116 30 128 90 132 142 Q 92 164 48 150 Q 0 170 -48 150 Q -92 164 -132 142 C -128 90 -116 30 -106 -30 Z" fill="${hc}" ${stk(6.5)}/>` +
-    `<path d="M -84 10 Q -90 80 -98 136 M -44 30 Q -47 95 -50 146 M 0 40 Q 1 100 0 156 M 44 30 Q 47 95 50 146 M 84 10 Q 90 80 98 136" fill="none" stroke="#4A4A5A" stroke-width="5" stroke-linecap="round" opacity="0.55"/>` +
-    `<path d="M -70 -62 Q -30 -96 30 -92" fill="none" stroke="#6A6A7A" stroke-width="7" stroke-linecap="round" opacity="0.35"/></g>`;
+  // (mais estreito que os ombros, para o braço sair do ombro e não do meio das costas)
+  if (longo) h = `<path d="M -92 -30 C -108 -150 108 -150 92 -30 C 88 30 72 90 64 150 Q 42 170 20 162 Q 0 176 -20 162 Q -42 170 -64 150 C -72 90 -88 30 -92 -30 Z" fill="${hc}" ${stk(6.5)}/>` +
+    `<path d="M -58 10 Q -62 80 -50 140 M -22 30 Q -24 95 -18 156 M 22 30 Q 24 95 18 156 M 58 10 Q 62 80 50 140" fill="none" stroke="#4A4A5A" stroke-width="5" stroke-linecap="round" opacity="0.55"/>` +
+    `<path d="M -58 -62 Q -25 -90 25 -86" fill="none" stroke="#6A6A7A" stroke-width="7" stroke-linecap="round" opacity="0.35"/>`;
   else h += `<circle r="96.5" fill="url(#jzShHead)"/>`;
   if (luz[1] > 0.01) h += `<path d="M ${f1(luz[0] * 30)} -96 A 98 98 0 0 ${luz[0] > 0 ? 1 : 0} ${f1(luz[0] * 98)} 20" fill="none" stroke="#FFB866" stroke-width="9" stroke-linecap="round" opacity="${r3(luz[1])}"/>`;
   const nuca = `<g transform="translate(${f1(o.x)} ${f1(o.y)}) rotate(${f1(lean)}) scale(${r3(s * fx * (1 + sq * 0.6))} ${r3(s * (1 - sq))})"><g transform="translate(0 ${f1(bob)})"><g transform="translate(${f1(o.hx || 0)} ${f1(-398 + (o.hy || 0))}) rotate(${f1(o.tilt || 0)} 0 92)">${h}</g></g></g>`;
@@ -3880,6 +3881,7 @@ const BLOCO_11 = (() => {
   // sentada no chão (sentado do comum), com lágrimas
   function sitH(o, ex = {}) {
     o = viva(o, ex.lagrimas || 0);
+    o = { ...o, face: { ...o.face, hairLen: 0.55 } }; // sentada, o cabelo para nas costas (não desce até o chão)
     const S = sentado(o), s = o.s || 1, oF = { ...o, y: o.y + 140 * s * (o.k ?? 1) };
     return S.sombra + volume(o.x, oF.y - 398 * s, s, S.corpo + S.joelhos + S.bracoL + S.bracoR, S.cabeca) + (ex.lagrimas ? lagrimas(oF, ex.lagrimas, o.t || 0) : '');
   }
@@ -4064,7 +4066,7 @@ const BLOCO_11 = (() => {
     s += fonte(1060, 900, 0.85, t, { brilho: 0.25 * ap });
     s += sitH({ x: 700, y: 935, s: 0.8, c: HAGAR, t, k: 1, bob: Math.sin(t * 1.5) * 2, tilt: lerp(-7, 2, olha), lean: -3 * olha,
       face: triste(t, 2, { look: L2([0.4, 0.65], [0.9, -0.35], olha), lid: lerp(0.4, 0, olha), wide: 0.45 * olha, brow: [[-0.5, lerp(0.3, 0.8, olha)], [-0.5, lerp(0.3, 0.8, olha)]], curve: lerp(-0.35, -0.1, olha), mouth: olha > 0.5 ? 'o' : null, open: 0.2 * olha }),
-      armL: { to: [-70, -150], front: true }, armR: { to: [74, -150], front: true } });
+      armL: { to: [-48, -250], front: true }, armR: { to: [52, -248], front: true } });
     s += anjo(1530, 930, 0.85, t, { op: ap });
     const flash = ap > 0 ? 0.45 * (1 - prog(t, tApar, tApar + 0.45)) : 0;
     const [cx, cy, z] = cmv(t, [[t0, 1060, 850, 1.6], [tDes96 + 0.3, 1000, 640, 1.0], [tApar - 0.1, 1000, 640, 0.98], [tApar + 0.5, 1140, 620, 1.08, EZ.snap], [tE96, 1150, 615, 1.1]]);
@@ -4078,7 +4080,7 @@ const BLOCO_11 = (() => {
     s += fonte(760, 990, 0.7, t, { brilho: 0.4 });
     s += anjo(1180, 1000, 1.25, t, { fala: 0.25 + 0.15 * Math.sin(t * 3) });
     s += sitH({ x: 520, y: 990, s: 0.72, c: HAGAR, t, k: 1, bob: Math.sin(t * 1.5) * 2,
-      face: { blink: piscar(t, 2), look: [0.85, -0.7], wide: 0.35, brow: [[-0.4, 0.8], [-0.4, 0.8]], mouth: 'o', open: 0.15 }, armL: { to: [-70, -150], front: true }, armR: { to: [74, -150], front: true } });
+      face: { blink: piscar(t, 2), look: [0.85, -0.7], wide: 0.35, brow: [[-0.4, 0.8], [-0.4, 0.8]], mouth: 'o', open: 0.15 }, armL: { to: [-48, -250], front: true }, armR: { to: [52, -248], front: true } });
     const [cx, cy, z] = cmv(t, [[t0, 940, 600, 0.96], [at(97), 1060, 520, 1.12]]);
     return fechar(s, cx, cy, z, 1.2);
   }
@@ -4096,7 +4098,7 @@ const BLOCO_11 = (() => {
     s += sitH({ ...HG, c: HAGAR, t, k: 1, bob: Math.sin(t * 1.5) * 2, tilt: lerp(-6, 4, ergue), lean: 2 * ergue,
       face: { blink: ergue > 0.3 ? piscar(t, 2.5) * (1 - susto) : piscar(t, 2), look: L2([0.35, 0.75], [0.85, -0.55], ergue), lid: lerp(0.4, 0, ergue), wide: 0.4 * susto,
         brow: [[-0.5, lerp(0.3, 0.85, ergue)], [-0.5, lerp(0.3, 0.85, ergue)]], curve: lerp(-0.35, 0, ergue), open: 0.18 * susto, mw: 20 },
-      armL: { to: [-70, -170], front: true }, armR: { to: [72, -172], front: true } });
+      armL: { to: [-48, -250], front: true }, armR: { to: [52, -248], front: true } });
     s += brilho(HG.x + 120, 640, 420, 0.25 * ergue, 'jzGlowW');
     const [cx, cy, z] = cmv(t, [[t0, 1200, 570, 1.0], [tHag97 - 0.15, 1160, 580, 1.04], [tHag97 + 0.55, HG.x + 40, 705, 1.6, EZ.snap], [at(98), HG.x + 50, 700, 1.72]]);
     return fechar(s, cx, cy, z, 1.2);
@@ -4111,7 +4113,7 @@ const BLOCO_11 = (() => {
     s += anjo(1640, 1060, 1.1, t, { fala: anjoFala(t, 98, seg(98)) * 0.8 });
     const o = { ...HG, x: HG.x + 30, c: HAGAR, t, k: 1, bob: Math.sin(t * 1.5) * 2 + chora * Math.sin(t * 9) * 1.5, tilt: 4 - 3 * chora,
       face: { blink: piscar(t, 2.5), look: [0.85, -0.5], brow: [[-0.5 - 0.3 * chora, 0.6], [-0.5 - 0.3 * chora, 0.6]], curve: lerp(0.05, 0.3, chora), lid: 0.15 * chora, mw: 20, open: 0.08 * chora },
-      armL: { to: L2([-70, -170], [-30, -262], maos), front: true }, armR: { to: L2([72, -172], [36, -258], maos), front: true } };
+      armL: { to: L2([-48, -250], [-30, -262], maos), front: true }, armR: { to: L2([52, -248], [36, -258], maos), front: true } };
     s += sitH(o, { lagrimas: chora });
     s += brilho(o.x + 120, 640, 460, 0.3 + 0.15 * chora, 'jzGlowW');
     const [cx, cy, z] = cmv(t, [[t0, 1080, 620, 1.12], [tFilho98, 1020, 640, 1.2], [tOuv98, 900, 690, 1.45], [at(99), 860, 700, 1.58]]);

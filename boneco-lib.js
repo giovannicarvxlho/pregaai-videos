@@ -111,7 +111,9 @@ function head(o) {
   const ht = o.hairType;
   let back = '', g = '';
   // ---- o que fica atrás da cabeça
-  if (ht === 'jez') back += `<g transform="skewX(${f1(o.sway || 0)})"><path d="M -106 -30 C -126 -150 126 -150 106 -30 C 120 60 138 150 148 232 Q 100 258 52 240 Q 0 264 -52 240 Q -100 258 -148 232 C -138 150 -120 60 -106 -30 Z" fill="${hc}" ${stk(6)}/><path d="M -120 110 Q -114 175 -124 220 M 120 110 Q 114 175 124 220 M -86 150 Q -82 200 -88 236 M 86 150 Q 82 200 88 236" fill="none" stroke="#4A4A5A" stroke-width="5" stroke-linecap="round" opacity="0.55"/></g>`;
+  // o.hairLen (1): o comprimento do cabelo abaixo da orelha (sentado, 0,55, para não descer até o chão)
+  const hLen = o.hairLen ?? 1, Y = (y) => f1(-30 + (y + 30) * hLen);
+  if (ht === 'jez') back += `<g transform="skewX(${f1(o.sway || 0)})"><path d="M -106 -30 C -126 -150 126 -150 106 -30 C 120 ${Y(60)} 138 ${Y(150)} 148 ${Y(232)} Q 100 ${Y(258)} 52 ${Y(240)} Q 0 ${Y(264)} -52 ${Y(240)} Q -100 ${Y(258)} -148 ${Y(232)} C -138 ${Y(150)} -120 ${Y(60)} -106 -30 Z" fill="${hc}" ${stk(6)}/><path d="M -120 ${Y(110)} Q -114 ${Y(175)} -124 ${Y(220)} M 120 ${Y(110)} Q 114 ${Y(175)} 124 ${Y(220)} M -86 ${Y(150)} Q -82 ${Y(200)} -88 ${Y(236)} M 86 ${Y(150)} Q 82 ${Y(200)} 88 ${Y(236)}" fill="none" stroke="#4A4A5A" stroke-width="5" stroke-linecap="round" opacity="0.55"/></g>`;
   if (ht === 'cloth') back += `<path d="M -104 -20 C -118 40 -128 96 -116 138 L 116 138 C 128 96 118 40 104 -20 Z" fill="${o.cloth}" ${stk(6)}/>`;
   if (ht === 'wild') for (let i = 0; i < 12; i++) { const a = Math.PI * (0.98 + i * 0.095); back += `<circle cx="${f1(Math.cos(a) * 92)}" cy="${f1(Math.sin(a) * 92 - 6)}" r="${34 + (i % 3) * 4}" fill="${hc}" ${stk(5.5)}/>`; }
   // ---- brincos (antes do rosto, para a cabeça cobrir o fecho)
@@ -125,7 +127,8 @@ function head(o) {
     const cx = sx * 37 + lx, bl = clamp(blA[ei]);
     if (o.olhos === 'vivos' && o.eyes !== 'feliz') {
       // olhos vivos (piloto de 2026-12-16): branco do olho, íris com pupila e dois brilhos, e a pálpebra de cima que
-      // desce com lid e blink e desenha a linha dos cílios (amendoado aberto, reto no meio, arco para baixo fechado)
+      // desce com lid e blink, com o contorno de cima na espessura do contorno normal e sem cílios (Giovanni, 2026-12-16)
+      // (amendoado aberto, reto no meio, arco para baixo fechado)
       const ex = sx * 38 + lx * 0.35, eyy = ey - ly * 0.35, rx = 17 + 5 * wide, ry = 20 + 7 * wide, id = 'jv' + (UID++);
       const ix = ex + lk[0] * (rx - 11) * 0.8 + (o.sac ? o.sac[0] : 0), iy = eyy + lk[1] * (ry - 12) * 0.75 + (o.sac ? o.sac[1] : 0);
       const fe = clamp(Math.max(bl, lid * 0.62)), cy = eyy - 2 * ry * (1 - 2 * fe), pele = shade(sk, 0.93);
@@ -140,7 +143,7 @@ function head(o) {
       g += `<ellipse cx="${f1(ex)}" cy="${f1(eyy - ry * 0.95)}" rx="${f1(rx * 1.2)}" ry="${f1(ry * 0.42)}" fill="#6A4A5A" opacity="0.22"/>`;
       g += `<path d="M ${f1(ex - rx - 6)} ${f1(eyy - ry - 12)} L ${f1(ex + rx + 6)} ${f1(eyy - ry - 12)} L ${f1(ex + rx + 6)} ${f1(eyy)} L ${f1(ex + rx)} ${f1(eyy)} Q ${f1(ex)} ${f1(cy)} ${f1(ex - rx)} ${f1(eyy)} L ${f1(ex - rx - 6)} ${f1(eyy)} Z" fill="${pele}"/></g>`;
       g += `<path d="M ${f1(ex - rx + 2)} ${f1(eyy + 4)} Q ${f1(ex)} ${f1(eyy + ry * 1.12)} ${f1(ex + rx - 2)} ${f1(eyy + 4)}" fill="none" stroke="${C.d1}" stroke-width="2.4" opacity="0.45"/>`;
-      g += `<path d="${borda} l ${sx * 7} ${f1(-4 - 3 * (1 - fe))}" fill="none" stroke="${C.d1}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`;
+      g += `<path d="${borda}" fill="none" stroke="${C.d1}" stroke-width="4.5" stroke-linecap="round"/>`;
       return;
     }
     if (wide > 0.05) {
