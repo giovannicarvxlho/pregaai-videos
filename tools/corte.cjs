@@ -21,7 +21,7 @@
 // obrigatório em curto; no longo 16:9 só com a versão do Instagram, em duas linhas separadas por "|"), gancho_ate (até quando o gancho
 // fica, em segundos do vídeo; padrão 3), titulo (texto fixo em cima, no curto; *palavra* sai em azul), cta (banner do app a cada 30 s) e refs (as
 // referências do cartão final, quando o corte tira capítulos que o cartão da origem citava), cinema (true: camada de cinema na cena, com cor,
-// vinheta, grão e câmera que varia de plano a plano; teste de 2026-12-16) e imagem (lista de trechos em que a imagem vem de outro instante da
+// vinheta e câmera que varia de plano a plano; teste de 2026-12-16) e imagem (lista de trechos em que a imagem vem de outro instante da
 // origem e a legenda e o áudio seguem a fala: { de, ate, t, vel } em segundos do vídeo final, para a abertura em montagem, ou { frase, t, ate_t }
 // para esticar uma cena em câmera lenta por toda a frase, de t até ate_t da narração).
 const { execFileSync, spawn } = require('child_process');

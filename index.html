@@ -183,19 +183,18 @@ html:not(.wide) .gancho { text-shadow: 0 4px 18px rgba(0, 0, 0, 0.55); }
   text-align: center; font: 400 86px/1.02 'Gasoek One'; color: #FFFFFF; }
 .titulo span { color: #6FB1FC; }
 /* camada de cinema (campo "cinema" do corte.json, teste de 2026-12-16 inspirado na edição dos vídeos da Bible Chronicles):
-   cor com mais contraste, vinheta e grão de filme, só na cena (a legenda e o gancho ficam por cima, limpos) e fora do cartão final */
+   cor com mais contraste e vinheta, só na cena (a legenda e o gancho ficam por cima, limpos) e fora do cartão final */
 #cine { display: none; pointer-events: none; }
 .cine #cine { display: block; }
 .cine.fim #cine { display: none; }
 .cine:not(.fim) #stage, .cine:not(.fim) #scene { filter: contrast(1.1) saturate(1.12); }
 #cine .vinheta { position: absolute; inset: 0; background: radial-gradient(ellipse 80% 62% at 50% 46%, rgba(0, 0, 0, 0) 52%, rgba(0, 0, 0, 0.5) 100%); }
-#cine .grao { position: absolute; inset: 0; background-size: 540px 960px; mix-blend-mode: overlay; opacity: 0.18; }
 .end-refs span { padding: 12px 22px; background: var(--surface); border: 3px solid var(--border); border-radius: 18px; box-shadow: 0 6px 0 0 var(--border);
   font: 600 36px/1.2 'Geist Mono'; color: var(--ink); }
 </style>
 </head>
 <body>
-<div id="root"><svg id="fundo" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice"></svg><svg id="stage" viewBox="0 0 1080 1920" width="1080" height="1920"></svg><div id="scene" class="layer"></div><div id="cine" class="layer"><div class="vinheta"></div><div class="grao"></div></div><div id="chrome" class="layer"></div></div>
+<div id="root"><svg id="fundo" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice"></svg><svg id="stage" viewBox="0 0 1080 1920" width="1080" height="1920"></svg><div id="scene" class="layer"></div><div id="cine" class="layer"><div class="vinheta"></div></div><div id="chrome" class="layer"></div></div>
 <script>
 // O episódio vem da URL: index.html?ep=valentes-de-davi-2. O data.js vem antes do
 // lib.js porque é ele que diz o formato (FORMAT = 'wide' no vídeo longo).
@@ -204,7 +203,7 @@ const Q = new URLSearchParams(location.search), EP = Q.get('ep');
 const CHEIA = Q.get('layout') === 'cheia', FOCO = Q.get('layout') === 'foco', RECORTE = Q.get('layout') === 'vertical' || CHEIA || FOCO, TITULO = Q.get('titulo') || '', CTA = Q.get('cta') === '1';
 // Enquadramento do layout foco (campo "foco" do corte.json): { padrao: {cx, cy, z, empurra}, cena: { "<i>": {...} }, frase: { "<i>": {...} } }.
 const FOCO_CFG = Q.get('foco') ? JSON.parse(Q.get('foco')) : {};
-// Camada de cinema (campo "cinema" do corte.json): cor, vinheta, grão e câmera que muda de plano a plano, com um empurrão no corte.
+// Camada de cinema (campo "cinema" do corte.json): cor, vinheta e câmera que muda de plano a plano, com um empurrão no corte.
 const CINEMA = Q.get('cinema') === '1';
 // Imagem de outro tempo (campo "imagem" do corte.json, que o corte.cjs converte): [[de, ate, t, vel], ...], de e ate em segundos do
 // vídeo final. Nesse trecho as cenas vêm da origem a partir do instante t da narração, na velocidade vel, e a legenda e o áudio
@@ -348,7 +347,6 @@ function ganchoLargo(tv, op) {
 }
 
 // t: tempo da narração (as cenas e a legenda); tv: tempo do vídeo final, diferente de t num vídeo cortado.
-const $grao = document.querySelector('#cine .grao'), GRAO = [];
 window.renderFrame = (t, tv = t) => {
   const M = IMAGEM.find(([de, ate]) => tv >= de && tv < ate);
   const ts = M ? M[2] + (tv - M[0]) * (M[3] ?? 1) : t; // tempo das cenas; a legenda segue t
@@ -372,12 +370,6 @@ window.renderFrame = (t, tv = t) => {
     $scene.style.transform = fim ? 'none' : `scale(${j.k.toFixed(5)}) translate(${f1(-j.x0)}px, ${f1(-j.y0)}px)`;
   }
   const ch = chromeHTML(t, list, !!M);
-  // grão de filme: um ladrilho e uma posição por quadro, sempre os mesmos para o mesmo quadro (os workers do render batem)
-  if (CINEMA && GRAO.length) {
-    const f = Math.round(tv * 30), h = Math.imul(f + 1, 2654435761) >>> 0;
-    $grao.style.backgroundImage = `url(${GRAO[f % GRAO.length]})`;
-    $grao.style.backgroundPosition = `${h % 540}px ${(h >>> 12) % 960}px`;
-  }
   $chrome.className = 'layer' + (ch.dark ? ' dark' : '');
   // No recorte, o banner de CTA entra no lugar do título: o título sai antes de o banner entrar e volta depois que ele sai.
   const ctaFixo = typeof CTA_FIXO !== 'undefined' && CTA_FIXO;
@@ -404,18 +396,8 @@ window.ready = (async () => {
   // os selos e o ícone do cartão final (endCard) entram sempre, para o cartão não sair sem imagem no 1º quadro
   const pre = ['assets/app-store-badge.svg', 'assets/google-play-badge.png', 'assets/icon.png'].concat(typeof PRELOAD !== 'undefined' ? PRELOAD : []);
   await Promise.all(pre.map((src) => { const im = new Image(); im.src = src; return im.decode().catch(() => {}); }));
-  if (CINEMA) {
-    document.documentElement.classList.add('cine');
-    // 6 ladrilhos de ruído (270×480, mostrados a 540×960: grão de 2 px), com semente fixa
-    let sd = 7; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
-    for (let k = 0; k < 6; k++) {
-      const c = document.createElement('canvas'); c.width = 270; c.height = 480;
-      const x = c.getContext('2d'), im = x.createImageData(270, 480);
-      for (let i = 0; i < im.data.length; i += 4) { const v = 128 + (rnd() + rnd() + rnd() - 1.5) * 110; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; }
-      x.putImageData(im, 0, 0); GRAO.push(c.toDataURL());
-    }
-    await Promise.all(GRAO.map((src) => { const im = new Image(); im.src = src; return im.decode().catch(() => {}); }));
-  }
+  // sem grão de filme: testado em 2026-12-16, o grão levou o curto de 24 para 183 MB, e a recompressão dos apps o desmancha
+  if (CINEMA) document.documentElement.classList.add('cine');
   await document.fonts.ready;
   return true;
 })();
