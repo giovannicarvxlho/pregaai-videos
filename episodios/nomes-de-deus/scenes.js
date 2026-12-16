@@ -3772,7 +3772,63 @@ const BLOCO_10 = (() => {
 const BLOCO_11 = (() => {
   // ================================================================ utilidades
   const L2 = (a, b, k) => [lerp(a[0], b[0], k), lerp(a[1], b[1], k)];
-  const F = (o) => fig(o).tudo;
+
+  // ---------------------------------------------------------------- luz e rosto (do piloto de 2026-12-16, cenas/_piloto.js)
+  // Cada cena diz de onde vem a luz com luz(chave, contra): dois pontos no espaço da cena (o sol, o Anjo, a luz de
+  // cima). O tarde() já põe as duas no sol dele; quem chama o deserto() direto, ou tem o Anjo, chama luz() depois.
+  let LZ = { k: [1700, 330], r: [1700, 330] };
+  const luz = (k, r = k) => { LZ = { k, r }; };
+  // O volume de cada boneco, no espaço da cena: a silhueta desfocada e deslocada escurece com um tom frio o lado longe
+  // da chave e clareia com um tom quente o lado dela (multiplicando a cor, para o preto da tinta e do cabelo não ficar cinza); um fio de luz por dentro do traço do lado da contraluz. L e R:
+  // direções (unitárias) da cabeça para a chave e para a contraluz; sc: a escala do boneco (1 = o s 1,3 do piloto).
+  const filtroLuz = (id, L, R, sc) => `<filter id="${id}" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">` +
+    `<feGaussianBlur in="SourceAlpha" stdDeviation="${f1(20 * sc)}" result="b"/>` +
+    `<feOffset in="b" dx="${f1(30 * sc * L[0])}" dy="${f1(30 * sc * L[1])}" result="bs"/>` +
+    `<feColorMatrix in="bs" type="matrix" values="0 0 0 0.5 0.5  0 0 0 0.56 0.44  0 0 0 0.32 0.68  0 0 0 0 1" result="M"/>` +
+    `<feComposite in="M" in2="SourceAlpha" operator="in" result="M2"/>` +
+    `<feBlend in="SourceGraphic" in2="M2" mode="multiply" result="sombra"/>` +
+    `<feOffset in="b" dx="${f1(-27 * sc * L[0])}" dy="${f1(-27 * sc * L[1])}" result="bl"/>` +
+    `<feColorMatrix in="bl" type="matrix" values="0 0 0 0 1  0 0 0 0 0.74  0 0 0 0 0.44  0 0 0 -0.26 0.26" result="H"/>` +
+    `<feComposite in="H" in2="SourceAlpha" operator="in" result="H2"/>` +
+    `<feMorphology in="SourceAlpha" operator="erode" radius="${f1(Math.max(1.5, 5 * sc))}" result="er"/>` +
+    `<feOffset in="er" dx="${f1(-6 * sc * R[0])}" dy="${f1(-6 * sc * R[1])}" result="off"/>` +
+    `<feComposite in="er" in2="off" operator="out" result="rimA"/>` +
+    `<feGaussianBlur in="rimA" stdDeviation="${f1(1.3 * sc)}" result="rimB"/>` +
+    `<feFlood flood-color="#FFB45C" flood-opacity="0.65"/><feComposite in2="rimB" operator="in" result="rim"/>` +
+    `<feComposite in="sombra" in2="H2" operator="arithmetic" k1="1.1" k2="1" k3="0" k4="0" result="luz"/><feMerge><feMergeNode in="luz"/><feMergeNode in="rim"/></feMerge></filter>`;
+  // o corpo e a cabeça (centro da cabeça em (hx, hy)), cada um no seu grupo com o filtro, para a cabeça ter volume próprio
+  function volume(hx, hy, s, corpo, cabeca) {
+    const dir = (p) => { const dx = p[0] - hx, dy = p[1] - hy, n = Math.hypot(dx, dy); return n < 1 ? [0, -1] : [dx / n, dy / n]; };
+    const id = 'hgL' + (UID++);
+    return `<defs>${filtroLuz(id, dir(LZ.k), dir(LZ.r), s / 1.3)}</defs><g filter="url(#${id})">${corpo}</g>` + (cabeca ? `<g filter="url(#${id})">${cabeca}</g>` : '');
+  }
+  // olhos vivos em todo rosto do bloco; molhado (0 a 1) junto com as lágrimas; na Hagar, o cabelo e os brincos balançam
+  const viva = (o, mo = 0) => {
+    const f = o.face || {}, t = o.t || 0, mexe = o.c === HAGAR ? { sway: Math.sin(t * 0.9) * 2.5 + 2, ear: Math.sin(t * 2.1) * 7 } : {};
+    return { ...o, face: { olhos: 'vivos', ...mexe, ...f, molhado: Math.max(f.molhado || 0, mo) } };
+  };
+  // a cor da cena: sombras frias e altas luzes quentes, e a luz do sol (a contraluz) vazando na tela
+  const GRADE = `<defs><linearGradient id="hgGrade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFAA60"/><stop offset="0.6" stop-color="#B08070"/><stop offset="1" stop-color="#4A4A70"/></linearGradient>` +
+    `<radialGradient id="hgSol" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFF4D2" stop-opacity="1"/><stop offset="0.25" stop-color="#FFD58A" stop-opacity="0.75"/><stop offset="1" stop-color="#FF9A50" stop-opacity="0"/></radialGradient></defs>`;
+  function fechar(s, cx, cy, z, vig = 1.2, por = '') {
+    const px = 960 + (LZ.r[0] - cx) * z, py = 540 + (LZ.r[1] - cy) * z;
+    return quadro(GRADE + olhar(s, cx, cy, z) + por + `<rect width="${W}" height="${H}" fill="url(#hgGrade)" opacity="0.22" style="mix-blend-mode:soft-light"/>` +
+      `<circle cx="${f1(px)}" cy="${f1(py)}" r="900" fill="url(#hgSol)" opacity="0.2" style="mix-blend-mode:screen"/>`, { vig });
+  }
+  const bk = (a) => a && a.back, fr = (a) => a && a.front;
+  // Abrão e Sarai de pé, com a luz (os braços da frente ficam embaixo da cabeça em todas as poses do bloco)
+  function F(o) {
+    o = viva(o);
+    const L = fig(o), s = o.s || 1;
+    const corpo = L.tras + L.pes + (bk(o.armL) ? L.bracoL : '') + (bk(o.armR) ? L.bracoR : '') + L.corpo +
+      (!bk(o.armL) && !fr(o.armL) ? L.bracoL : '') + (!bk(o.armR) && !fr(o.armR) ? L.bracoR : '') + L.ombros + (fr(o.armL) ? L.bracoL : '') + (fr(o.armR) ? L.bracoR : '');
+    return L.sombra + volume(o.x, o.y - 398 * s, s, corpo, L.cabeca);
+  }
+  // de costas, com a luz (corpo e nuca num grupo só)
+  function costasL(o) {
+    const C = costas(o), s = o.s || 1;
+    return C.sombra + volume(o.x, o.y - 398 * s, s, C.tudo.slice(C.sombra.length), '');
+  }
   // câmera por chaves: [[t, cx, cy, z, curva], ...] -> [cx, cy, z]
   const cmv = (t, K) => [1, 2, 3].map((j) => kf(t, K.map((k) => [k[0], k[j], k[4]])));
   // o mesmo transform que o fig usa para o corpo (pés em (0, 0)) e para a cabeça (centro em (0, 0))
@@ -3786,13 +3842,15 @@ const BLOCO_11 = (() => {
   function lagrimas(o, k, t) {
     if (k <= 0.01) return '';
     const f = o.face || {}, lk = f.look || [0, 0], lx = lk[0] * 13, ly = lk[1] * 9, ey = -4 + (f.faceDy || 0) + ly;
+    // nos olhos vivos o olho é maior e já tem a linha d'água (molhado): o fio sai de baixo da pálpebra de baixo
+    const viv = f.olhos === 'vivos' && f.eyes !== 'feliz';
     let g = '';
     [-1, 1].forEach((sx, i) => {
-      const ex = sx * 37 + lx, Lc = 34 + 46 * k;
-      g += `<path d="M ${f1(ex - 13)} ${f1(ey + 13)} Q ${f1(ex)} ${f1(ey + 20)} ${f1(ex + 13)} ${f1(ey + 13)}" fill="none" stroke="#DDF2FF" stroke-width="5" stroke-linecap="round" opacity="${r3(0.85 * k)}"/>`;
-      g += `<path d="M ${f1(ex + sx * 6)} ${f1(ey + 16)} q ${sx * 7} ${f1(Lc * 0.5)} ${sx * 3} ${f1(Lc)}" fill="none" stroke="${OL}" stroke-width="10" stroke-linecap="round" opacity="${r3(0.35 * k)}"/>` +
-        `<path d="M ${f1(ex + sx * 6)} ${f1(ey + 16)} q ${sx * 7} ${f1(Lc * 0.5)} ${sx * 3} ${f1(Lc)}" fill="none" stroke="#BFE6FF" stroke-width="6" stroke-linecap="round" opacity="${r3(0.9 * k)}"/>`;
-      const p = (t * 0.75 + i * 0.47) % 1, gx = ex + sx * (6 + 6 * p), gy = ey + 18 + p * (Lc + 16);
+      const ex = viv ? sx * 38 + lx * 0.35 : sx * 37 + lx, y0 = viv ? ey - ly * 0.35 + 19 + 7 * (f.wide || 0) : ey + 16, Lc = 34 + 46 * k;
+      if (!viv) g += `<path d="M ${f1(ex - 13)} ${f1(ey + 13)} Q ${f1(ex)} ${f1(ey + 20)} ${f1(ex + 13)} ${f1(ey + 13)}" fill="none" stroke="#DDF2FF" stroke-width="5" stroke-linecap="round" opacity="${r3(0.85 * k)}"/>`;
+      g += `<path d="M ${f1(ex + sx * 6)} ${f1(y0)} q ${sx * 7} ${f1(Lc * 0.5)} ${sx * 3} ${f1(Lc)}" fill="none" stroke="${OL}" stroke-width="10" stroke-linecap="round" opacity="${r3(0.35 * k)}"/>` +
+        `<path d="M ${f1(ex + sx * 6)} ${f1(y0)} q ${sx * 7} ${f1(Lc * 0.5)} ${sx * 3} ${f1(Lc)}" fill="none" stroke="#BFE6FF" stroke-width="6" stroke-linecap="round" opacity="${r3(0.9 * k)}"/>`;
+      const p = (t * 0.75 + i * 0.47) % 1, gx = ex + sx * (6 + 6 * p), gy = y0 + 2 + p * (Lc + 16);
       g += `<path d="M ${f1(gx)} ${f1(gy - 13)} C ${f1(gx - 9)} ${f1(gy - 1)} ${f1(gx - 9)} ${f1(gy + 8)} ${f1(gx)} ${f1(gy + 8)} C ${f1(gx + 9)} ${f1(gy + 8)} ${f1(gx + 9)} ${f1(gy - 1)} ${f1(gx)} ${f1(gy - 13)} Z" fill="#BFE6FF" ${stk(3)} opacity="${r3(k * (1 - 0.7 * p))}"/>`;
     });
     return naCabeca(o, g);
@@ -3811,23 +3869,27 @@ const BLOCO_11 = (() => {
     `<circle cx="-56" cy="-16" r="31" fill="${ISMAEL.skin}" ${stk(5)}/><path d="M -70 -18 q 5 -4 10 0 M -52 -18 q 5 -4 10 0" stroke="${C.d1}" stroke-width="3.5" fill="none" stroke-linecap="round"/></g>`;
   // Hagar de pé, com as peças a mais: ex.barriga (0 a 1), ex.lagrimas (0 a 1), ex.colo (svg no espaço do corpo, entre o
   // corpo e os braços da frente)
+  // (com a luz: o colo e os braços da frente entram no grupo do corpo, embaixo da cabeça)
   function figH(o, ex = {}) {
-    const L = fig(o), bk = (a) => a && a.back, fr = (a) => a && a.front;
-    return L.sombra + L.tras + L.pes + (bk(o.armL) ? L.bracoL : '') + (bk(o.armR) ? L.bracoR : '') + L.corpo + (ex.barriga ? noCorpo(o, barriga(o.c, ex.barriga)) : '') +
-      (!bk(o.armL) && !fr(o.armL) ? L.bracoL : '') + (!bk(o.armR) && !fr(o.armR) ? L.bracoR : '') + L.ombros + L.cabeca +
-      (ex.lagrimas ? lagrimas(o, ex.lagrimas, o.t || 0) : '') + (ex.colo ? noCorpo(o, ex.colo) : '') + (fr(o.armL) ? L.bracoL : '') + (fr(o.armR) ? L.bracoR : '');
+    o = viva(o, ex.lagrimas || 0);
+    const L = fig(o), s = o.s || 1;
+    const corpo = L.tras + L.pes + (bk(o.armL) ? L.bracoL : '') + (bk(o.armR) ? L.bracoR : '') + L.corpo + (ex.barriga ? noCorpo(o, barriga(o.c, ex.barriga)) : '') +
+      (!bk(o.armL) && !fr(o.armL) ? L.bracoL : '') + (!bk(o.armR) && !fr(o.armR) ? L.bracoR : '') + L.ombros + (ex.colo ? noCorpo(o, ex.colo) : '') + (fr(o.armL) ? L.bracoL : '') + (fr(o.armR) ? L.bracoR : '');
+    return L.sombra + volume(o.x, o.y - 398 * s, s, corpo, L.cabeca) + (ex.lagrimas ? lagrimas(o, ex.lagrimas, o.t || 0) : '');
   }
   // sentada no chão (sentado do comum), com lágrimas
   function sitH(o, ex = {}) {
-    const S = sentado(o), oF = { ...o, y: o.y + 140 * (o.s || 1) * (o.k ?? 1) };
-    return S.sombra + S.corpo + S.cabeca + (ex.lagrimas ? lagrimas(oF, ex.lagrimas, o.t || 0) : '') + S.joelhos + S.bracoL + S.bracoR;
+    o = viva(o, ex.lagrimas || 0);
+    const S = sentado(o), s = o.s || 1, oF = { ...o, y: o.y + 140 * s * (o.k ?? 1) };
+    return S.sombra + volume(o.x, oF.y - 398 * s, s, S.corpo + S.joelhos + S.bracoL + S.bracoR, S.cabeca) + (ex.lagrimas ? lagrimas(oF, ex.lagrimas, o.t || 0) : '');
   }
   // rostos de Hagar
   const triste = (t, seed, o = {}) => ({ blink: piscar(t, seed), brow: [[-0.55, 0.35], [-0.55, 0.35]], curve: -0.35, lid: 0.3, look: [0.2, 0.65], mw: 22, ...o });
   const calma = (t, seed, o = {}) => ({ blink: piscar(t, seed), brow: [[-0.15, 0.2], [-0.15, 0.2]], curve: 0.25, mw: 22, ...o });
   const bravo = (t, seed, k = 1, o = {}) => ({ blink: piscar(t, seed), brow: [[0.8 * k, 0.1], [0.8 * k, 0.1]], curve: -0.5 * k, lid: 0.12, ...o });
   // cenário do tempo de Abrão: o deserto à tarde, com a tenda
-  const tarde = (t, o = {}) => deserto(t, { hora: 'tarde', y: o.y ?? 600, seed: o.seed ?? 71, solX: o.solX ?? 1700, solY: o.solY ?? 330, tufos: o.tufos ?? true, pedras: o.pedras ?? true });
+  // (e a luz da cena vem do sol dele)
+  const tarde = (t, o = {}) => { const sx = o.solX ?? 1700, sy = o.solY ?? 330; luz([sx, sy]); return deserto(t, { hora: 'tarde', y: o.y ?? 600, seed: o.seed ?? 71, solX: sx, solY: sy, tufos: o.tufos ?? true, pedras: o.pedras ?? true }); };
 
   // ================================================================ tempos
   const tAntes = pw(87, 'Antes'), tOutro = pw(87, 'outro');
@@ -3859,7 +3921,7 @@ const BLOCO_11 = (() => {
       face: calma(t, 2, { look: [0.25, 0.75], curve: 0.45 + 0.15 * prog(t, tOutro, tOutro + 0.6), lid: 0.25 }),
       armL: { to: [-64, -196], front: true }, armR: { to: [86, -214], front: true } }, { colo: G(14, -222 + ninar * 0.5, 1, bebe()) });
     const [cx, cy, z] = cmv(t, [[a, 1460, 610, 1.08], [tAntes - 0.3, 1440, 600, 1.16], [tAntes + 0.55, 510, 640, 1.3, EZ.snap], [tOutro, 470, 650, 1.36], [at(88), 460, 660, 1.42]]);
-    return quadro(olhar(s, cx, cy, z), { vig: 1.2 });
+    return fechar(s, cx, cy, z, 1.2);
   }
 
   // ================================================================ 88: Abrão e Sarai; "E Sarai não conseguia ter filhos."
@@ -3873,7 +3935,7 @@ const BLOCO_11 = (() => {
       face: { blink: piscar(t, 0.6), look: L2([0.6, -0.15], [-0.05, 0.85], baixa), brow: [[-0.65 * baixa, 0.35 * baixa], [-0.65 * baixa, 0.35 * baixa]], curve: lerp(0, -0.5, baixa), lid: 0.3 * baixa, mw: 22 },
       armL: { to: L2([-90, -150], [-34, -150], baixa), front: baixa > 0.5 }, armR: { to: L2([90, -150], [40, -140], baixa), front: baixa > 0.5 } });
     const [cx, cy, z] = cmv(t, [[t0, 975, 620, 1.04], [tNao88 - 0.2, 940, 625, 1.12], [at(89), 800, 650, 1.34]]);
-    return quadro(olhar(s, cx, cy, z), { vig: 1.2 });
+    return fechar(s, cx, cy, z, 1.2);
   }
 
   // ================================================================ 89: "Ela tinha uma serva egípcia... chamada Hagar."
@@ -3884,9 +3946,9 @@ const BLOCO_11 = (() => {
     s += figH({ x: 1180, y: 960, s: 0.92, c: HAGAR, t, bob: Math.sin(t * 1.6) * 2,
       face: { blink: piscar(t, 2), look: L2([0.1, 0.75], [-0.12, -0.05], ergue), lid: lerp(0.35, 0, ergue), brow: [[-0.3, lerp(0.1, 0.4, ergue)], [-0.3, lerp(0.1, 0.4, ergue)]], curve: lerp(-0.15, 0.05, ergue), mw: 20 },
       armL: { to: [-30, -168], front: true }, armR: { to: [34, -160], front: true } });
-    s += costas({ x: 420, y: 1270, s: 1.4, c: SARA, t, bob: Math.sin(t * 1.4) * 3, luz: [1, 0.6] }).tudo;
+    s += costasL({ x: 420, y: 1270, s: 1.4, c: SARA, t, bob: Math.sin(t * 1.4) * 3, luz: [1, 0.6] });
     const [cx, cy, z] = cmv(t, [[t0, 760, 640, 1.0], [tUma89, 960, 630, 1.08], [tHag89 - 0.15, 1120, 620, 1.18], [tHag89 + 0.35, 1180, 610, 1.6, EZ.snap], [at(90), 1180, 605, 1.68]]);
-    return quadro(olhar(s, cx, cy, z), { vig: 1.2 });
+    return fechar(s, cx, cy, z, 1.2);
   }
 
   // ================================================================ 90: Sarai entrega Hagar a Abrão (Gn 16:3)
@@ -3901,7 +3963,7 @@ const BLOCO_11 = (() => {
     s += figH({ x: 600, y: 985, s: 0.9, c: HAGAR, t, bob: Math.sin(t * 1.6) * 2, tilt: 5,
       face: triste(t, 2, { look: [0.45, 0.8], curve: -0.2 }), armL: { to: [-88, -150] }, armR: { to: [188, -181], hand: 'mitt' } });
     const [cx, cy, z] = cmv(t, [[t0, 900, 650, 1.0], [tAbr90 - 0.3, 960, 645, 1.04], [at(91), 1100, 640, 1.14]]);
-    return quadro(olhar(s, cx, cy, z), { vig: 1.2 });
+    return fechar(s, cx, cy, z, 1.2);
   }
 
   // ================================================================ 91: "Hagar engravidou." e "Sarai maltratou tanto Hagar que ela fugiu."
@@ -3913,7 +3975,7 @@ const BLOCO_11 = (() => {
       armL: { to: L2([-90, -150], [-50, -132], k), front: true }, armR: { to: L2([90, -150], [56, -150], k), front: true } }, { barriga: k });
     s += brilho(900, 860, 300, 0.25 * k);
     const [cx, cy, z] = cmv(t, [[t0, 900, 730, 1.22], [tE91, 900, 715, 1.42]]);
-    return quadro(olhar(s, cx, cy, z), { vig: 1.2 });
+    return fechar(s, cx, cy, z, 1.2);
   }
   function scFoge(t) {
     const t0 = tE91, bronca = E.out(prog(t, tMal - 0.2, tMal + 0.2)), corre = prog(t, tFug - 0.05, tFug + 0.75), vira = corre > 0;
@@ -3927,18 +3989,19 @@ const BLOCO_11 = (() => {
       face: triste(t, 2, { look: vira ? [0.6, 0.1] : [0.55, 0.75], lid: vira ? 0.1 : 0.25, brow: [[-0.8 * bronca, 0.5], [-0.8 * bronca, 0.5]], curve: -0.5 }),
       armL: { to: vira ? [-110, -170] : [-60, -160], front: !vira }, armR: { to: vira ? [100, -180] : [60, -206], front: !vira } }, { barriga: 1 });
     const [cx, cy, z] = cmv(t, [[t0, 960, 650, 1.08], [tMal - 0.1, 1040, 640, 1.2, EZ.snap], [tFug - 0.1, 1000, 645, 1.18], [tFug + 0.7, 520, 650, 1.04, EZ.snap], [at(92), 440, 650, 1.02]]);
-    return quadro(olhar(s, cx, cy, z), { vig: 1.2 });
+    return fechar(s, cx, cy, z, 1.2);
   }
 
   // ================================================================ 92: "Grávida. Sozinha. Pelo deserto." (a câmera se afasta)
   function scSozinha(t) {
     const t0 = at(92), p = prog(t, t0, at(93)), x = lerp(880, 1010, p), y = 860, sc = 0.55;
     let s = deserto(t, { hora: 'dia', y: 560, seed: 83, solX: 1500, solY: 170 });
+    luz([1500, 170]);
     s += figH({ x, y, s: sc, c: HAGAR, t, walk: t * 6.2, face: triste(t, 2, { look: [0.6, 0.25], lid: 0.2, sweat: 0.6 }),
       armL: { to: [-100, -150] }, armR: { to: [50, -150], front: true } }, { barriga: 1 });
     const cyH = y - sc * 240;
     const [cx0, cy, z] = cmv(t, [[t0, 0, cyH, 1.95], [tSoz - 0.1, 0, cyH - 10, 2.0], [tSoz + 0.25, 0, cyH - 30, 1.25, EZ.snap], [tPelo - 0.1, 0, cyH - 40, 1.2], [fim(92) + 0.35, 0, 570, 0.82], [at(93), 0, 565, 0.8]]);
-    return quadro(olhar(s, x + 40 * (1 - z / 2), cy, z), { vig: 1.1 });
+    return fechar(s, x + 40 * (1 - z / 2), cy, z, 1.1);
   }
 
   // ================================================================ 93: o caminho de Sur, e o mesmo deserto em "Que beberemos?" (Êx 15:22-24)
@@ -3947,11 +4010,12 @@ const BLOCO_11 = (() => {
   function scSur(t) {
     const t0 = at(93), p = prog(t, t0, tMuito + 0.2);
     let s = deserto(t, { hora: 'dia', y: 600, seed: 84, solX: 1500, solY: 200 }) + caminho(areia('dia')[2]);
+    luz([1500, 200]);
     // ela anda pelo caminho, de costas, para o horizonte
     const x = lerp(820, 1010, p), y = lerp(930, 830, p), sc = lerp(0.58, 0.46, p);
-    s += costas({ x, y, s: sc, c: HAGAR, t, walk: t * 6, lean: 2, luz: [1, 0.5] }).tudo;
+    s += costasL({ x, y, s: sc, c: HAGAR, t, walk: t * 6, lean: 2, luz: [1, 0.5] });
     const [cx, cy, z] = cmv(t, [[t0, 900, 720, 1.3], [tMesmo, 980, 640, 1.08], [tMuito + 0.2, 1040, 600, 0.98]]);
-    return quadro(olhar(s, cx, cy, z), { vig: 1.1 });
+    return fechar(s, cx, cy, z, 1.1);
   }
   function scMara(t) {
     const t0 = tMuito, povo = E.inOut(prog(t, tPovo - 0.3, tPovo + 0.6)), pede = E.out(prog(t, tQue - 0.1, tQue + 0.3));
@@ -3981,7 +4045,7 @@ const BLOCO_11 = (() => {
     const t0 = at(94);
     const s = tendaTres(t);
     const [cx, cy, z] = cmv(t, [[t0, 1080, 650, 0.96], [tDet - 0.05, 1100, 650, 1.0], [tDet + 0.25, 1180, 640, 1.1, EZ.snap], [at(95), 1260, 630, 1.16]]);
-    return quadro(olhar(s, cx, cy, z), { vig: 1.2 });
+    return fechar(s, cx, cy, z, 1.2);
   }
   function scMinhaServa(t) {
     const t0 = at(95), aponta = E.inOut(prog(t, tMinha - 0.25, tMinha + 0.15)) * (1 - E.inOut(prog(t, tSua, tSua + 0.4)));
@@ -3989,13 +4053,14 @@ const BLOCO_11 = (() => {
     const s = tendaTres(t, { falaS: falaEntre(t, wt(95, 'minha') - 0.05, wt(95, 'Sua') - 0.15), falaA: falaEntre(t, wt(95, 'Sua') - 0.05, fim(95)), aponta, mostraA,
       encolhe: Math.max(aponta, mostraA) });
     const [cx, cy, z] = cmv(t, [[t0, 820, 640, 1.18], [tEla95 - 0.2, 820, 640, 1.2], [tEla95 + 0.35, 1500, 640, 1.55, EZ.snap], [tMinha - 0.35, 1500, 645, 1.6], [tMinha + 0.15, 980, 630, 1.22, EZ.snap], [tSua - 0.2, 1040, 630, 1.24], [tSua + 0.25, 1180, 630, 1.3, EZ.snap], [at(96), 1200, 630, 1.33]]);
-    return quadro(olhar(s, cx, cy, z), { vig: 1.2 });
+    return fechar(s, cx, cy, z, 1.2);
   }
 
   // ================================================================ 96: a fonte no deserto; aparece o Anjo do Senhor (Gn 16:7)
   function scFonte(t) {
     const t0 = at(96), ap = E.out(prog(t, tApar - 0.1, tApar + 0.7)), olha = E.inOut(prog(t, tApar + 0.15, tApar + 0.6));
     let s = tarde(t, { seed: 97, solX: 380, solY: 340 });
+    luz(L2([380, 340], [1530, 615], ap), [380, 340]); // a luz vira para o Anjo quando ele aparece
     s += fonte(1060, 900, 0.85, t, { brilho: 0.25 * ap });
     s += sitH({ x: 700, y: 935, s: 0.8, c: HAGAR, t, k: 1, bob: Math.sin(t * 1.5) * 2, tilt: lerp(-7, 2, olha), lean: -3 * olha,
       face: triste(t, 2, { look: L2([0.4, 0.65], [0.9, -0.35], olha), lid: lerp(0.4, 0, olha), wide: 0.45 * olha, brow: [[-0.5, lerp(0.3, 0.8, olha)], [-0.5, lerp(0.3, 0.8, olha)]], curve: lerp(-0.35, -0.1, olha), mouth: olha > 0.5 ? 'o' : null, open: 0.2 * olha }),
@@ -4003,18 +4068,19 @@ const BLOCO_11 = (() => {
     s += anjo(1530, 930, 0.85, t, { op: ap });
     const flash = ap > 0 ? 0.45 * (1 - prog(t, tApar, tApar + 0.45)) : 0;
     const [cx, cy, z] = cmv(t, [[t0, 1060, 850, 1.6], [tDes96 + 0.3, 1000, 640, 1.0], [tApar - 0.1, 1000, 640, 0.98], [tApar + 0.5, 1140, 620, 1.08, EZ.snap], [tE96, 1150, 615, 1.1]]);
-    return quadro(olhar(s, cx, cy, z) + (flash > 0.01 ? `<rect width="${W}" height="${H}" fill="#FFF6DC" opacity="${r3(flash)}"/>` : ''), { vig: 1.2 });
+    return fechar(s, cx, cy, z, 1.2, flash > 0.01 ? `<rect width="${W}" height="${H}" fill="#FFF6DC" opacity="${r3(flash)}"/>` : '');
   }
   // "É a primeira vez que a Bíblia fala do Anjo do Senhor": o anjo grande, Hagar pequena olhando para cima
   function scPrimeira(t) {
     const t0 = tE96;
     let s = tarde(t, { seed: 97, solX: 380, solY: 340 });
+    luz([1180, 540], [380, 340]); // a chave é o Anjo; o sol, atrás, à esquerda
     s += fonte(760, 990, 0.7, t, { brilho: 0.4 });
     s += anjo(1180, 1000, 1.25, t, { fala: 0.25 + 0.15 * Math.sin(t * 3) });
     s += sitH({ x: 520, y: 990, s: 0.72, c: HAGAR, t, k: 1, bob: Math.sin(t * 1.5) * 2,
       face: { blink: piscar(t, 2), look: [0.85, -0.7], wide: 0.35, brow: [[-0.4, 0.8], [-0.4, 0.8]], mouth: 'o', open: 0.15 }, armL: { to: [-70, -150], front: true }, armR: { to: [74, -150], front: true } });
     const [cx, cy, z] = cmv(t, [[t0, 940, 600, 0.96], [at(97), 1060, 520, 1.12]]);
-    return quadro(olhar(s, cx, cy, z), { vig: 1.2 });
+    return fechar(s, cx, cy, z, 1.2);
   }
 
   // ================================================================ 97: "Hagar, serva de Sarai, de onde você vem?" (Gn 16:8)
@@ -4024,6 +4090,7 @@ const BLOCO_11 = (() => {
   function scNome(t) {
     const t0 = at(97), ergue = E.inOut(prog(t, tHag97 - 0.05, tHag97 + 0.5)), susto = Math.sin(PI * prog(t, tHag97, tHag97 + 1.2));
     let s = tarde(t, { seed: 97, solX: 380, solY: 340 });
+    luz([1640, 650], [380, 340]);
     s += fonte(1220, 1080, 0.85, t, { brilho: 0.3 });
     s += anjo(1640, 1060, 1.1, t, { fala: anjoFala(t, 97, wt(97, 'Hagar') - 0.05) });
     s += sitH({ ...HG, c: HAGAR, t, k: 1, bob: Math.sin(t * 1.5) * 2, tilt: lerp(-6, 4, ergue), lean: 2 * ergue,
@@ -4032,13 +4099,14 @@ const BLOCO_11 = (() => {
       armL: { to: [-70, -170], front: true }, armR: { to: [72, -172], front: true } });
     s += brilho(HG.x + 120, 640, 420, 0.25 * ergue, 'jzGlowW');
     const [cx, cy, z] = cmv(t, [[t0, 1200, 570, 1.0], [tHag97 - 0.15, 1160, 580, 1.04], [tHag97 + 0.55, HG.x + 40, 705, 1.6, EZ.snap], [at(98), HG.x + 50, 700, 1.72]]);
-    return quadro(olhar(s, cx, cy, z), { vig: 1.2 });
+    return fechar(s, cx, cy, z, 1.2);
   }
 
   // ================================================================ 98: Ismael, "porque o Senhor a ouviu em seu sofrimento" (Gn 16:11)
   function scIsmael(t) {
     const t0 = at(98), maos = E.inOut(prog(t, tFilho98 - 0.2, tFilho98 + 0.5)), chora = E.inOut(prog(t, tOuv98 - 0.2, tOuv98 + 0.9));
     let s = tarde(t, { seed: 97, solX: 380, solY: 340 });
+    luz([1640, 650], [380, 340]);
     s += fonte(1220, 1080, 0.85, t, { brilho: 0.35 });
     s += anjo(1640, 1060, 1.1, t, { fala: anjoFala(t, 98, seg(98)) * 0.8 });
     const o = { ...HG, x: HG.x + 30, c: HAGAR, t, k: 1, bob: Math.sin(t * 1.5) * 2 + chora * Math.sin(t * 9) * 1.5, tilt: 4 - 3 * chora,
@@ -4047,7 +4115,7 @@ const BLOCO_11 = (() => {
     s += sitH(o, { lagrimas: chora });
     s += brilho(o.x + 120, 640, 460, 0.3 + 0.15 * chora, 'jzGlowW');
     const [cx, cy, z] = cmv(t, [[t0, 1080, 620, 1.12], [tFilho98, 1020, 640, 1.2], [tOuv98, 900, 690, 1.45], [at(99), 860, 700, 1.58]]);
-    return quadro(olhar(s, cx, cy, z), { vig: 1.2 });
+    return fechar(s, cx, cy, z, 1.2);
   }
 
   // ================================================================ 99: "Este foi o nome que ela deu ao Senhor..." e o cartão do 7º nome
@@ -4061,7 +4129,7 @@ const BLOCO_11 = (() => {
     s += sitH(o, { lagrimas: lerp(1, 0.6, luz) });
     s += brilho(960, 700, 380, 0.25 + 0.2 * luz, 'jzGlowW');
     const [cx, cy, z] = cmv(t, [[t0, 960, 760, 1.2], [tCard, 960, 705, 1.48]]);
-    return quadro(olhar(s, cx, cy, z), { vig: 1.2 });
+    return fechar(s, cx, cy, z, 1.2);
   }
   const scCard = (t) => nomeCard(t, tCard, 7, { ouro: true, tempos: [wtn(99, 'o', 2, -0.04), pw(99, 'Deus'), wtn(99, 'que', 3, -0.04), pw(99, 'me'), pw(99, 'vê')] });
 
@@ -4075,7 +4143,7 @@ const BLOCO_11 = (() => {
       armL: { to: [-60, -140], front: true }, armR: { to: [56, -150], front: true } }, { barriga: 1 });
     s += brilho(820, 700, 360, 0.35, 'jzGlow');
     const [cx, cy, z] = cmv(t, [[t0, 1010, 630, 0.92], [at(101), 950, 640, 1.06]]);
-    return quadro(olhar(s, cx, cy, z), { vig: 1.2 });
+    return fechar(s, cx, cy, z, 1.2);
   }
   function scServa101(t) {
     const t0 = at(101), mao = E.inOut(prog(t, tGrav101 - 0.25, tGrav101 + 0.3)), olhaTras = Math.sin(PI * prog(t, tFug101 - 0.1, tQue101 + 0.15));
@@ -4086,7 +4154,7 @@ const BLOCO_11 = (() => {
       armL: { to: [-84, -150] }, armR: { to: L2([88, -150], [54, -146], mao), front: mao > 0.4 } };
     s += figH(o, { barriga: 1 }) + brilho(980, 640, 420, 0.3, 'jzGlow');
     const [cx, cy, z] = cmv(t, [[t0, 1020, 650, 1.1], [tQue101, 930, 620, 1.3]]);
-    return quadro(olhar(s, cx, cy, z), { vig: 1.2 });
+    return fechar(s, cx, cy, z, 1.2);
   }
   function scPatroes(t) {
     const t0 = tQue101, baixa = E.inOut(prog(t, tNome101 - 0.3, tNome101 + 0.4));
@@ -4096,15 +4164,16 @@ const BLOCO_11 = (() => {
       face: triste(t, 2.2, { look: L2([-0.5, 0.2], [-0.2, 0.85], baixa), lid: lerp(0.1, 0.4, baixa), curve: lerp(-0.1, -0.35, baixa), brow: [[-0.5 * baixa, 0.35], [-0.5 * baixa, 0.35]] }),
       armL: { to: [-40, -150], front: true }, armR: { to: [44, -146], front: true } }, { barriga: 1 });
     const [cx, cy, z] = cmv(t, [[t0, 1000, 590, 1.36], [at(102), 1030, 560, 1.5]]);
-    return quadro(olhar(s, cx, cy, z), { vig: 1.2 });
+    return fechar(s, cx, cy, z, 1.2);
   }
   // 102: "Lembra das duas palavras da sarça?" (Êx 3:7) e "Visto. Escutado." no rosto dela
   function scSarca(t) {
     const t0 = at(102), tS = pw(102, 'sarça');
     let s = deserto(t, { hora: 'tarde', y: 560, seed: 9, solX: 500, solY: 300 });
+    luz([500, 300]);
     s += sarca(1120, 860, 0.95, t, { fogo: 1, fala: 0.35 * Math.sin(PI * prog(t, tS - 0.1, tS + 0.7)) });
     const [cx, cy, z] = cmv(t, [[t0, 1060, 600, 1.02], [tVisto, 1110, 620, 1.22]]);
-    return quadro(olhar(s, cx, cy, z), { vig: 1.3 });
+    return fechar(s, cx, cy, z, 1.3);
   }
   function scVisto(t) {
     const t0 = tVisto, p1 = Math.sin(PI * prog(t, tVisto - 0.05, tVisto + 0.7)), p2 = Math.sin(PI * prog(t, tEsc - 0.05, tEsc + 0.8)), fecha = E.inOut(prog(t, tEsc + 0.1, tEsc + 0.5));
@@ -4114,7 +4183,7 @@ const BLOCO_11 = (() => {
       armL: { to: [-84, -150] }, armR: { to: [84, -150] } };
     s += figH(o, { barriga: 1, lagrimas: 0.4 });
     const [cx, cy, z] = cmv(t, [[t0, 960, 545, 1.44], [tVisto + 0.2, 960, 540, 1.52, EZ.snap], [tEsc - 0.05, 960, 540, 1.55], [tEsc + 0.2, 960, 535, 1.64, EZ.snap], [at(103), 960, 535, 1.68]]);
-    return quadro(olhar(s, cx, cy, z), { vig: 1.2 });
+    return fechar(s, cx, cy, z, 1.2);
   }
   // 103: "Muito antes de Moisés..." (afasta), "O filho, porque o Senhor ouviu." (as mãos na barriga), "o Deus que me vê"
   function scMuitoAntes(t) {
@@ -4125,7 +4194,7 @@ const BLOCO_11 = (() => {
       armL: { to: [-60, -140], front: true }, armR: { to: [56, -150], front: true } }, { barriga: 1 });
     s += brilho(780, 700, 340, 0.35, 'jzGlow');
     const [cx, cy, z] = cmv(t, [[t0, 860, 680, 1.28], [tO103, 980, 620, 0.98]]);
-    return quadro(olhar(s, cx, cy, z), { vig: 1.2 });
+    return fechar(s, cx, cy, z, 1.2);
   }
   function scFilho(t) {
     const t0 = tO103, sobe = E.inOut(prog(t, t0 + 0.4, tOuv103 + 0.2));
@@ -4135,7 +4204,7 @@ const BLOCO_11 = (() => {
       armL: { to: [-48, -134], front: true }, armR: { to: [54, -150], front: true } };
     s += figH(o, { barriga: 1, lagrimas: 0.35 }) + brilho(1020, 900, 240, 0.35, 'jzGlow');
     const [cx, cy, z] = cmv(t, [[t0, 960, 930, 1.6], [t0 + 0.4, 960, 925, 1.62], [tOuv103 + 0.2, 960, 650, 1.55], [tE103, 960, 640, 1.58]]);
-    return quadro(olhar(s, cx, cy, z), { vig: 1.2 });
+    return fechar(s, cx, cy, z, 1.2);
   }
   function scMeVe(t) {
     const t0 = tE103, luz = E.inOut(prog(t, t0, tVe + 0.4)), pico = Math.sin(PI * prog(t, tVe - 0.1, tVe + 0.9));
@@ -4145,7 +4214,7 @@ const BLOCO_11 = (() => {
       armL: { to: [-48, -134], front: true }, armR: { to: [54, -150], front: true } };
     s += figH(o, { barriga: 1, lagrimas: 0.5 }) + brilho(960, 560, 420, 0.2 + 0.25 * luz + 0.2 * pico, 'jzGlowW');
     const [cx, cy, z] = cmv(t, [[t0, 960, 560, 1.46], [tVe + 0.3, 960, 545, 1.66], [LIMITES[11], 960, 540, 1.7]]);
-    return quadro(olhar(s, cx, cy, z), { vig: 1.2 });
+    return fechar(s, cx, cy, z, 1.2);
   }
 
   // ================================================================ som
