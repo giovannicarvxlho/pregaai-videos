@@ -123,6 +123,26 @@ function head(o) {
   const ey = -4 + dy + ly, lids = [], hl = [];
   [-1, 1].forEach((sx, ei) => {
     const cx = sx * 37 + lx, bl = clamp(blA[ei]);
+    if (o.olhos === 'vivos' && o.eyes !== 'feliz') {
+      // olhos vivos (piloto de 2026-12-16): branco do olho, íris com pupila e dois brilhos, e a pálpebra de cima que
+      // desce com lid e blink e desenha a linha dos cílios (amendoado aberto, reto no meio, arco para baixo fechado)
+      const ex = sx * 38 + lx * 0.35, eyy = ey - ly * 0.35, rx = 17 + 5 * wide, ry = 20 + 7 * wide, id = 'jv' + (UID++);
+      const ix = ex + lk[0] * (rx - 11) * 0.8 + (o.sac ? o.sac[0] : 0), iy = eyy + lk[1] * (ry - 12) * 0.75 + (o.sac ? o.sac[1] : 0);
+      const fe = clamp(Math.max(bl, lid * 0.62)), cy = eyy - 2 * ry * (1 - 2 * fe), pele = shade(sk, 0.93);
+      const borda = `M ${f1(ex - sx * rx)} ${f1(eyy)} Q ${f1(ex)} ${f1(cy)} ${f1(ex + sx * rx)} ${f1(eyy)}`;
+      g += `<clipPath id="${id}"><ellipse cx="${f1(ex)}" cy="${f1(eyy)}" rx="${f1(rx)}" ry="${f1(ry)}"/></clipPath>`;
+      g += `<ellipse cx="${f1(ex)}" cy="${f1(eyy)}" rx="${f1(rx)}" ry="${f1(ry)}" fill="#FBF4EA"/><g clip-path="url(#${id})">`;
+      g += `<circle cx="${f1(ix)}" cy="${f1(iy)}" r="12.5" fill="${o.iris || '#5A3720'}"/><circle cx="${f1(ix)}" cy="${f1(iy)}" r="11.2" fill="none" stroke="#24140A" stroke-width="2.6"/>`;
+      g += `<circle cx="${f1(ix)}" cy="${f1(iy)}" r="6.4" fill="#0B0705"/><circle cx="${f1(ix - 4.2)}" cy="${f1(iy - 4.6)}" r="3.9" fill="#FFFFFF" opacity="0.95"/><circle cx="${f1(ix + 4.4)}" cy="${f1(iy + 4.2)}" r="1.7" fill="#FFFFFF" opacity="0.7"/>`;
+      // olho molhado (o.molhado 0 a 1): o brilho maior e a linha d'água em cima da pálpebra de baixo
+      const mo_ = clamp(o.molhado || 0);
+      if (mo_ > 0.01) g += `<circle cx="${f1(ix - 4.2)}" cy="${f1(iy - 4.6)}" r="${f1(3.9 + 2.2 * mo_)}" fill="#FFFFFF" opacity="${r3(0.5 * mo_)}"/><path d="M ${f1(ex - rx * 0.78)} ${f1(eyy + ry * 0.52)} Q ${f1(ex)} ${f1(eyy + ry * 1.02)} ${f1(ex + rx * 0.78)} ${f1(eyy + ry * 0.52)}" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" opacity="${r3(0.75 * mo_)}"/>`;
+      g += `<ellipse cx="${f1(ex)}" cy="${f1(eyy - ry * 0.95)}" rx="${f1(rx * 1.2)}" ry="${f1(ry * 0.42)}" fill="#6A4A5A" opacity="0.22"/>`;
+      g += `<path d="M ${f1(ex - rx - 6)} ${f1(eyy - ry - 12)} L ${f1(ex + rx + 6)} ${f1(eyy - ry - 12)} L ${f1(ex + rx + 6)} ${f1(eyy)} L ${f1(ex + rx)} ${f1(eyy)} Q ${f1(ex)} ${f1(cy)} ${f1(ex - rx)} ${f1(eyy)} L ${f1(ex - rx - 6)} ${f1(eyy)} Z" fill="${pele}"/></g>`;
+      g += `<path d="M ${f1(ex - rx + 2)} ${f1(eyy + 4)} Q ${f1(ex)} ${f1(eyy + ry * 1.12)} ${f1(ex + rx - 2)} ${f1(eyy + 4)}" fill="none" stroke="${C.d1}" stroke-width="2.4" opacity="0.45"/>`;
+      g += `<path d="${borda} l ${sx * 7} ${f1(-4 - 3 * (1 - fe))}" fill="none" stroke="${C.d1}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`;
+      return;
+    }
     if (wide > 0.05) {
       const rw = 13 + 9 * wide;
       g += `<ellipse cx="${f1(sx * 37 + lx * 0.45)}" cy="${f1(ey - ly * 0.45)}" rx="${f1(rw)}" ry="${f1(Math.max(2, rw * (1 - bl * 0.92)))}" fill="#FFFFFF" ${stk(4.5)}/>`;
@@ -135,6 +155,8 @@ function head(o) {
       if (bl < 0.5) hl.push([cx - 3.6, ey - (lid > 0.3 ? -1 : 4), 3.3]);
     }
   });
+  // nariz pequeno, só nos olhos vivos (a sombra embaixo da ponta)
+  if (o.olhos === 'vivos') g += `<path d="M ${f1(lx * 0.45 - 8)} ${f1(24 + dy + ly * 0.3)} Q ${f1(lx * 0.45)} ${f1(31 + dy + ly * 0.3)} ${f1(lx * 0.45 + 8)} ${f1(24 + dy + ly * 0.3)}" fill="none" stroke="${shade(sk, 0.62)}" stroke-width="4.5" stroke-linecap="round"/>`;
   g += `<circle r="96.5" fill="url(#jzShHead)"/>`;
   lids.forEach(([cx, y0]) => { g += `<line x1="${f1(cx - 13)}" y1="${f1(y0)}" x2="${f1(cx + 13)}" y2="${f1(y0)}" ${stk(4.5, C.d1)}/>`; });
   hl.forEach(([x, y, r]) => { g += `<circle cx="${f1(x)}" cy="${f1(y)}" r="${r}" fill="#FFFFFF" opacity="0.92"/>`; });
