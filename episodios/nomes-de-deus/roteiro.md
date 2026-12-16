@@ -14,6 +14,16 @@
 - **Momento para mandar a alguém:** "Foi a mulher que ninguém via. E o nome que ela deu foi justamente esse: o Deus que me vê." e "Então Deus lhe abriu os olhos. E ela viu uma fonte."
 - **Se errar, o que isso ensina:** se o 3 s ficar bem abaixo do Pilatos, a pergunta sem imagem forte de Paixão não segura sozinha; se o 30 s cair, a lista sem um fio narrativo único (cada nome é outra história) não segura como as 7 frases e as 7 tentativas, que eram um dia só.
 
+## Curto 1: teste A/B de edição (aprovado pelo Giovanni em 2026-12-16: "Aprovar texto do curto")
+
+Recorte vertical (`foco`) do longo, só com frases já narradas: 0, 1, 101, 95, 96, 97, 99, 112 (`corte.json`). O que muda em relação ao longo: a frase 101 sobe para antes da 95, e saem a 98 e a 100. Tem 56,9 s com o cartão final, e o gancho falado vai até 5,4 s. O texto no 1º quadro é "QUEM DEU *UM NOME* A DEUS?". Fica de fora a frase 113 ("...El Roí. O Deus que me vê."), que levaria o curto a mais de 60 s, como exceção à regra dos nomes em hebraico. O tema é o do curto 2 do sorteio (Hagar), com o gancho do longo (pergunta de "quem" sobre um contraste); o sorteio fica para os curtos de Moriá e de Moisés.
+
+> Quem foi a única pessoa que deu um nome a Deus? Não foi um rei. Nem um profeta. Foi uma serva estrangeira, grávida, fugindo, que os próprios patrões nem chamavam pelo nome. Nas falas de Sarai e de Abrão, ela não tem nome. É "minha serva". "Sua serva". Perto de uma fonte, no meio do deserto, aparece o Anjo do Senhor. É a primeira vez que a Bíblia fala do Anjo do Senhor. E a primeira palavra dele é o nome dela: "Hagar, serva de Sarai, de onde você vem? Para onde vai?" A Bíblia diz, com todas as letras: "Este foi o nome que ela deu ao Senhor que lhe havia falado: Tu és o Deus que me vê." Se hoje você se sente invisível, se ninguém repara no que você está passando, ela já esteve nesse deserto. E descobriu que Deus via.
+
+- **O que o teste mede:** o mesmo curto em duas edições. A é o padrão `foco` (saída `nomes-de-deus-curto-1-ig`). B leva a camada de cinema (saída `nomes-de-deus-curto-1-cinema`, `cinema: true`): abertura de 2,1 s com os planos mais fortes sob o gancho falado, câmera que muda a cada plano com um empurrão curto no corte, contraste, saturação e vinheta, sem grão. O texto, o som, a capa e a duração são os mesmos nas duas.
+- **Previsão (Reels de teste do Instagram, 48 h):** pulo do B 4 pontos abaixo do A (−2 a 10); chance de B vencer o par (3 pontos ou mais) ~50%. Confiança: baixa.
+- **Se errar, o que isso ensina:** se o A segurar igual ou melhor, o que prende o 1º segundo é a cena e o gancho, não a edição, e a camada de cinema não vale o custo no longo.
+
 ## Aberturas candidatas (nota: a = coisa estranha ou ação nas 2 primeiras palavras; b = 2ª frase continua a cena; c = promete explicar algo)
 | # | Abertura (1ª e 2ª frase) | Tipo | a | b | c | Nota |
 |---|---|---|---|---|---|---|
