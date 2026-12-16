@@ -71,7 +71,7 @@ O roteiro, o gancho e o vídeo têm que melhorar a cada episódio: cada roteiro 
 
 ## Metas de produção
 
-- **Volume** (12/11/2026): **1 vídeo longo por dia e 1 a 2 curtos por dia por rede, diferentes entre si.** Motivo e contra em `projetos/pregaai-pesquisa/relatorio.md` do MARK1.
+- **Volume e grade** (16/12/2026): em todas as redes (TikTok, YouTube, Instagram), **1 curto por dia às 18h e 1 longo na terça, quinta e sábado às 16h**, no horário de Brasília. Substitui o "1 longo por dia" de 12/11. Prazos de cada post e o status ficam no MARK1 (`projetos/pregaai-calendario.md`).
 - **Longo do YouTube com ~15 minutos** (01/12/2026), contando o cartão final, no molde do roteiro da Jezabel e no formato "explicar e revelar" (MARK1, `projetos/pregaai-pesquisa/longos-alcance.md` e "CTR e retenção dos longos do YouTube" em `projetos/pregaai-roteiros.md`). Detalhe em "Vídeo longo".
 - **Curtos:** escrito como curto (do zero, ~850 a 1.150 caracteres da ElevenLabs) ou recorte do longo com enquadramento por cena (sem crédito; "Curtos e cortes").
 - **Títulos sempre em maiúsculas** (30/11/2026): no vídeo, na capa e no título da publicação.
