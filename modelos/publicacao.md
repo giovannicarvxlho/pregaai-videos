@@ -100,7 +100,7 @@ Regras que valem para todas as redes:
 
 <!-- Um bloco por curto. Shorts vão até 3 min. Short com mais de 1 min e qualquer reivindicação de Content ID fica
 bloqueado no mundo todo: a música só vem do pipeline. Não sobe capa por arquivo: quem decide é o primeiro quadro.
-Descrição no modelo aprovado em 28/10 (ver AGENTS.md); "Histórias bíblicas em menos de 1 minuto:" só quando o curto
+Descrição no modelo aprovado em 28/10 ("Publicação" no AGENTS.md); "Histórias bíblicas em menos de 1 minuto:" só quando o curto
 tiver menos de 1 min. -->
 
 #### Curto 1: `youtube/curto-01.mp4`
