@@ -16,10 +16,14 @@
 // para as três redes desde 12/11/2026: a cena enche a tela vertical, com a janela de cada cena ou frase no campo foco; "cheia", antiga, saiu de
 // uso: cena 16:9 no meio e a mesma cena desfocada em volta; "vertical": recorte com faixas), foco (enquadramento do layout foco:
 // { padrao: {cx, cy, z, empurra}, cena: {"<índice da cena>": {cx, cy, z, ate: {cx, cy, z}}}, frase: {"<índice da frase>": {...}} },
-// em unidades da cena 1920×1080; sem foco, a janela fica no meio e empurra devagar), gancho (texto do gancho no 1º quadro, até ~3 s;
+// em unidades da cena 1920×1080; "chaves": [[segundos da narração, {cx, cy, z}], ...] no lugar de "ate", para a câmera ir e voltar
+// dentro de uma cena; sem foco, a janela fica no meio e empurra devagar), gancho (texto do gancho no 1º quadro, até ~3 s;
 // obrigatório em curto; no longo 16:9 só com a versão do Instagram, em duas linhas separadas por "|"), gancho_ate (até quando o gancho
 // fica, em segundos do vídeo; padrão 3), titulo (texto fixo em cima, no curto; *palavra* sai em azul), cta (banner do app a cada 30 s) e refs (as
-// referências do cartão final, quando o corte tira capítulos que o cartão da origem citava).
+// referências do cartão final, quando o corte tira capítulos que o cartão da origem citava), cinema (true: camada de cinema na cena, com cor,
+// vinheta e câmera que varia de plano a plano; teste de 2026-12-16) e imagem (lista de trechos em que a imagem vem de outro instante da
+// origem e a legenda e o áudio seguem a fala: { de, ate, t, vel } em segundos do vídeo final, para a abertura em montagem, ou { frase, t, ate_t }
+// para esticar uma cena em câmera lenta por toda a frase, de t até ate_t da narração).
 const { execFileSync, spawn } = require('child_process');
 const fs = require('fs');
 const path = require('path');
@@ -67,6 +71,24 @@ function trechos(frases, folga = 0.6, inicio = null, antesCfg = null) {
   return out;
 }
 
+// Instante do vídeo final (tv) de um instante t da narração que está dentro de um dos trechos.
+const tvDe = (trs, t) => { let acc = 0; for (const [a, b] of trs) { if (t >= a - 1e-6 && t <= b + 1e-6) return acc + (t - a); acc += b - a; } return null; };
+// Campo imagem do corte.json → [[de, ate, t, vel], ...] em segundos do vídeo final (o index.html lê assim).
+function imagens(lista, fala) {
+  return (lista || []).map((m) => {
+    let de = m.de, ate = m.ate;
+    if (m.frase != null) {
+      const [s0, s1] = SEGS[m.frase], tr = fala.find(([a, b]) => s0 >= a - 1e-6 && s0 <= b);
+      if (!tr) throw new Error(`imagem: a frase ${m.frase} não está no corte`);
+      // a frase inteira: do começo do trecho (ou 0,15 s antes da fala) até a frase seguinte do mesmo trecho (ou o fim do trecho)
+      const prox = m.frase + 1 < SEGS.length && SEGS[m.frase + 1][0] < tr[1] ? SEGS[m.frase + 1][0] - 0.15 : tr[1];
+      de = tvDe(fala, Math.max(tr[0], s0 - 0.15)); ate = tvDe(fala, Math.max(s1, prox));
+    }
+    const vel = m.vel ?? (m.ate_t != null ? (m.ate_t - m.t) / (ate - de) : 1);
+    return [+de.toFixed(3), +ate.toFixed(3), m.t, +vel.toFixed(4)];
+  });
+}
+
 const roda = (cmd, args, env = {}) => new Promise((ok, erro) => {
   const p = spawn(cmd, args, { stdio: 'inherit', env: { ...process.env, ...env }, cwd: RAIZ });
   p.on('close', (c) => (c === 0 ? ok() : erro(new Error(`${cmd} saiu com ${c}`))));
@@ -85,7 +107,7 @@ const roda = (cmd, args, env = {}) => new Promise((ok, erro) => {
     }
     const total = video.reduce((acc, [a, b]) => acc + b - a, 0);
     const mapaPath = path.join(OUT, `${s.nome}.corte.json`);
-    fs.writeFileSync(mapaPath, JSON.stringify({ trechos: video, frases: s.frases, layout: s.layout || null, titulo: s.titulo || null, cta: !!s.cta, refs: s.refs || null, foco: s.foco || null, gancho: s.gancho || null, gancho_ate: s.gancho_ate || null }));
+    fs.writeFileSync(mapaPath, JSON.stringify({ trechos: video, frases: s.frases, layout: s.layout || null, titulo: s.titulo || null, cta: !!s.cta, refs: s.refs || null, foco: s.foco || null, gancho: s.gancho || null, gancho_ate: s.gancho_ate || null, cinema: !!s.cinema, imagem: imagens(s.imagem, fala) }));
     console.log(`\n== ${s.nome}: ${fala.length} trechos, fala ${tFala.toFixed(1)} s, vídeo ${total.toFixed(1)} s`);
     if (process.env.SO_MAPA) continue; // só escreve o mapa (para o preview.cjs com CORTE)
 

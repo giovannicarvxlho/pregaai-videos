@@ -102,12 +102,23 @@ function cortes(ep) {
       for (const [k, r] of Object.entries(s.foco.frase || {})) if (!s.frases.includes(Number(k))) falha(ep, `corte ${nome}: foco da frase ${k}, que não está no corte`);
       for (const r of [s.foco.padrao, ...Object.values(s.foco.cena || {}), ...Object.values(s.foco.frase || {})]) {
         if (!r) continue;
-        for (const x of [r, r.ate || {}]) {
+        const chaves = r.chaves || [];
+        if (!Array.isArray(chaves) || chaves.some((c, i) => !Array.isArray(c) || typeof c[0] !== 'number' || typeof c[1] !== 'object' || (i > 0 && c[0] <= chaves[i - 1][0])))
+          falha(ep, `corte ${nome}: foco com "chaves" fora do formato [[segundos da narração, {cx, cy, z}], ...] em ordem`);
+        for (const x of [r, r.ate || {}, ...(Array.isArray(chaves) ? chaves.map((c) => (c && c[1]) || {}) : [])]) {
           if (x.cx !== undefined && !(x.cx >= 0 && x.cx <= 1920)) falha(ep, `corte ${nome}: foco com cx ${x.cx} fora da cena (0 a 1920)`);
           if (x.cy !== undefined && !(x.cy >= 0 && x.cy <= 1080)) falha(ep, `corte ${nome}: foco com cy ${x.cy} fora da cena (0 a 1080)`);
           if (x.z !== undefined && !(x.z >= 1 && x.z <= 3)) falha(ep, `corte ${nome}: foco com z ${x.z} (vale de 1 a 3; menos que 1 deixaria faixa)`);
         }
       }
+    }
+    // camada de cinema e trechos de imagem (tools/corte.cjs): a imagem de outro ponto da narração por baixo da voz
+    if (s.cinema !== undefined && typeof s.cinema !== 'boolean') falha(ep, `corte ${nome}: "cinema" é true ou false`);
+    for (const m of s.imagem || []) {
+      if (typeof m.t !== 'number' || m.t < 0) falha(ep, `corte ${nome}: imagem sem "t" (segundos da narração de onde vem a imagem)`);
+      if (m.frase !== undefined ? !s.frases.includes(m.frase) : !(typeof m.de === 'number' && typeof m.ate === 'number' && m.ate > m.de))
+        falha(ep, `corte ${nome}: imagem precisa de "frase" que está no corte, ou de "de" e "ate" (segundos do vídeo)`);
+      if (m.vel !== undefined && !(m.vel > 0)) falha(ep, `corte ${nome}: imagem com "vel" ${m.vel} (precisa ser maior que 0)`);
     }
     if (typeof s.tiktok === 'number' && (s.tiktok < 0 || s.tiktok >= SEGS.length)) falha(ep, `corte ${nome}: "tiktok" aponta para a frase ${s.tiktok}, que não existe`);
     if (!temAudio) continue;

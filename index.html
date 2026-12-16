@@ -182,12 +182,19 @@ html:not(.wide) .gancho { text-shadow: 0 4px 18px rgba(0, 0, 0, 0.55); }
 .titulo { position: absolute; left: 70px; right: 70px; top: 300px; height: 250px; display: flex; align-items: center; justify-content: center;
   text-align: center; font: 400 86px/1.02 'Gasoek One'; color: #FFFFFF; }
 .titulo span { color: #6FB1FC; }
+/* camada de cinema (campo "cinema" do corte.json, teste de 2026-12-16 inspirado na edição dos vídeos da Bible Chronicles):
+   cor com mais contraste e vinheta, só na cena (a legenda e o gancho ficam por cima, limpos) e fora do cartão final */
+#cine { display: none; pointer-events: none; }
+.cine #cine { display: block; }
+.cine.fim #cine { display: none; }
+.cine:not(.fim) #stage, .cine:not(.fim) #scene { filter: contrast(1.1) saturate(1.12); }
+#cine .vinheta { position: absolute; inset: 0; background: radial-gradient(ellipse 80% 62% at 50% 46%, rgba(0, 0, 0, 0) 52%, rgba(0, 0, 0, 0.5) 100%); }
 .end-refs span { padding: 12px 22px; background: var(--surface); border: 3px solid var(--border); border-radius: 18px; box-shadow: 0 6px 0 0 var(--border);
   font: 600 36px/1.2 'Geist Mono'; color: var(--ink); }
 </style>
 </head>
 <body>
-<div id="root"><svg id="fundo" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice"></svg><svg id="stage" viewBox="0 0 1080 1920" width="1080" height="1920"></svg><div id="scene" class="layer"></div><div id="chrome" class="layer"></div></div>
+<div id="root"><svg id="fundo" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice"></svg><svg id="stage" viewBox="0 0 1080 1920" width="1080" height="1920"></svg><div id="scene" class="layer"></div><div id="cine" class="layer"><div class="vinheta"></div></div><div id="chrome" class="layer"></div></div>
 <script>
 // O episódio vem da URL: index.html?ep=valentes-de-davi-2. O data.js vem antes do
 // lib.js porque é ele que diz o formato (FORMAT = 'wide' no vídeo longo).
@@ -196,6 +203,12 @@ const Q = new URLSearchParams(location.search), EP = Q.get('ep');
 const CHEIA = Q.get('layout') === 'cheia', FOCO = Q.get('layout') === 'foco', RECORTE = Q.get('layout') === 'vertical' || CHEIA || FOCO, TITULO = Q.get('titulo') || '', CTA = Q.get('cta') === '1';
 // Enquadramento do layout foco (campo "foco" do corte.json): { padrao: {cx, cy, z, empurra}, cena: { "<i>": {...} }, frase: { "<i>": {...} } }.
 const FOCO_CFG = Q.get('foco') ? JSON.parse(Q.get('foco')) : {};
+// Camada de cinema (campo "cinema" do corte.json): cor, vinheta e câmera que muda de plano a plano, com um empurrão no corte.
+const CINEMA = Q.get('cinema') === '1';
+// Imagem de outro tempo (campo "imagem" do corte.json, que o corte.cjs converte): [[de, ate, t, vel], ...], de e ate em segundos do
+// vídeo final. Nesse trecho as cenas vêm da origem a partir do instante t da narração, na velocidade vel, e a legenda e o áudio
+// seguem a fala: abertura em montagem com os planos mais fortes do curto, ou câmera lenta para esticar uma cena.
+const IMAGEM = Q.get('imagem') ? JSON.parse(Q.get('imagem')) : [];
 const GANCHO_URL = Q.get('gancho') || ''; // texto do gancho no 1º quadro (corte.json); no curto nativo, a constante GANCHO do data.js
 const REFS = Q.get('refs') ? JSON.parse(Q.get('refs')) : null; // referências do cartão final num corte
 // Frases que ficam num corte: a legenda de uma frase cortada não aparece (nem a sobra dela no começo do trecho seguinte).
@@ -257,12 +270,12 @@ function captionHTML(t) {
 }
 
 // A referência aparece discreta no alto, por alguns segundos, quando a passagem muda.
-function chromeHTML(t, list) {
+function chromeHTML(t, list, semRef = false) {
   const top = list[list.length - 1];
   const cur = top.op >= 0.5 || list.length === 1 ? top.sc : list[0].sc;
   if (cur.end) return { html: '', dark: false, end: true };
   let h = '';
-  const r = refAt(cur, t);
+  const r = semRef ? null : refAt(cur, t);
   if (r) {
     const t0 = Math.max(r[0], cur.a);
     const p = E.out(prog(t, t0 + 0.2, t0 + 0.7)) * (1 - prog(t, t0 + 3.4, t0 + 4.0));
@@ -275,16 +288,36 @@ function chromeHTML(t, list) {
 // Layout foco: a janela da cena (em unidades da cena 1920×1080) que enche a tela 1080×1920 no tempo t.
 // Vale a regra mais específica: a da frase falada, depois a da cena, depois o padrão. cx e cy são o centro da janela;
 // z é o zoom (1 = altura inteira da cena; menos que 1 não existe, porque deixaria faixa); "ate" leva a janela até outro
-// ponto ao longo da frase ou da cena (campo e contracampo, ou uma panorâmica). Sem "ate", a câmera empurra devagar
+// ponto ao longo da frase ou da cena (campo e contracampo, ou uma panorâmica); "chaves" marca pontos em segundos da narração,
+// para a câmera ir e voltar dentro de uma cena só (a luz, depois quem ouve). Sem "ate", a câmera empurra devagar
 // (empurra: zoom a mais no fim da cena; padrão 0,04), para a cena nunca ficar parada.
-function janelaFoco(t, cur, iCena) {
+// Na camada de cinema, cena sem "ate" nem "empurra" ganha um movimento que muda de um plano para o seguinte (aproxima, afasta para
+// revelar, desliza para um lado ou para o outro) e, no corte, a câmera entra um pouco mais perto e assenta em 0,45 s.
+const MOVS = [
+  (b) => [b, { ...b, z: b.z + 0.12 }],
+  (b) => [{ ...b, z: b.z + 0.14 }, b],
+  (b) => [{ ...b, cx: b.cx - 50, z: b.z + 0.08 }, { ...b, cx: b.cx + 50, z: b.z + 0.1 }],
+  (b) => [{ ...b, cx: b.cx + 50, z: b.z + 0.1 }, { ...b, cx: b.cx - 50, z: b.z + 0.08 }],
+];
+function janelaFoco(t, cur, iCena, tCorte = null) {
   const P = FOCO_CFG.padrao || {}, cena = (FOCO_CFG.cena || {})[iCena], ch = CHUNKS.find((c) => t >= c.t0 && t < c.t1);
   const fr = ch && (FOCO_CFG.frase || {})[ch.seg];
   const regra = fr || cena || {}, base = { cx: 960, cy: 540, z: 1, ...P, ...regra };
   const [a, b] = fr ? [SEGS[ch.seg][0], SEGS[ch.seg][1]] : [cur.a, Math.min(cur.b, typeof DURATION === 'number' ? DURATION : cur.b)];
   const p = E.sine(prog(t, a, b));
-  const fim = regra.ate ? { ...base, ...regra.ate } : { ...base, z: base.z + (base.empurra ?? 0.04) };
-  const cx = base.cx + (fim.cx - base.cx) * p, cy = base.cy + (fim.cy - base.cy) * p, z = Math.max(1, base.z + (fim.z - base.z) * p);
+  let ini = base, fim;
+  if (regra.ate) fim = { ...base, ...regra.ate };
+  else if (CINEMA && base.empurra == null) [ini, fim] = MOVS[((iCena % 4) + 4) % 4](base);
+  else fim = { ...base, z: base.z + (base.empurra ?? 0.04) };
+  const tc = Math.max(cur.a, tCorte ?? -1e9), soco = CINEMA ? 0.07 * (1 - E.out(prog(t, tc, tc + 0.45))) : 0;
+  let cx = ini.cx + (fim.cx - ini.cx) * p, cy = ini.cy + (fim.cy - ini.cy) * p, zz = ini.z + (fim.z - ini.z) * p;
+  if (regra.chaves && regra.chaves.length) {
+    // chaves: [[t, {cx, cy, z}], ...] em segundos da narração; a câmera vai de uma à outra (seguir quem fala dentro de uma cena só)
+    const K = regra.chaves.map(([tk, v]) => [tk, { ...base, ...v }]), j = K.findIndex(([tk]) => tk > t), u = K.length - 1;
+    const [ta, va] = K[j < 0 ? u : Math.max(0, j - 1)], [tb, vb] = K[j < 0 ? u : j], q = j <= 0 ? 0 : E.sine(prog(t, ta, tb));
+    cx = va.cx + (vb.cx - va.cx) * q; cy = va.cy + (vb.cy - va.cy) * q; zz = va.z + (vb.z - va.z) * q;
+  }
+  const z = Math.max(1, zz + soco);
   const k = (1920 / 1080) * z, w = 1080 / k, h = 1920 / k;
   const x0 = Math.min(Math.max(cx - w / 2, 0), W - w), y0 = Math.min(Math.max(cy - h / 2, 0), H - h);
   return { x0, y0, w, h, k };
@@ -315,10 +348,12 @@ function ganchoLargo(tv, op) {
 
 // t: tempo da narração (as cenas e a legenda); tv: tempo do vídeo final, diferente de t num vídeo cortado.
 window.renderFrame = (t, tv = t) => {
-  const list = activeScenes(t);
+  const M = IMAGEM.find(([de, ate]) => tv >= de && tv < ate);
+  const ts = M ? M[2] + (tv - M[0]) * (M[3] ?? 1) : t; // tempo das cenas; a legenda segue t
+  const list = activeScenes(ts);
   let svg = DEFS, html = '';
   list.forEach(({ sc, op }) => {
-    const r = sc.f(t);
+    const r = sc.f(ts);
     svg += op < 1 ? `<g opacity="${op.toFixed(3)}">${r.svg}</g>` : r.svg;
     if (r.html) html += `<div class="layer" style="opacity:${op.toFixed(3)}">${r.html}</div>`;
   });
@@ -330,11 +365,11 @@ window.renderFrame = (t, tv = t) => {
     // Cartão final num curto (campo cartao do corte.json): sai em pé, como o do curto nativo, e não pela janela da cena 16:9.
     const fim = !!cur.end;
     document.documentElement.classList.toggle('fim', fim);
-    const j = fim ? { x0: 0, y0: 0, w: 607.5, h: 1080, k: 1 } : janelaFoco(t, cur, SCENES.indexOf(cur));
+    const j = fim ? { x0: 0, y0: 0, w: 607.5, h: 1080, k: 1 } : janelaFoco(ts, cur, SCENES.indexOf(cur), M ? M[2] : null);
     $stage.setAttribute('viewBox', `${f1(j.x0)} ${f1(j.y0)} ${f1(j.w)} ${f1(j.h)}`);
     $scene.style.transform = fim ? 'none' : `scale(${j.k.toFixed(5)}) translate(${f1(-j.x0)}px, ${f1(-j.y0)}px)`;
   }
-  const ch = chromeHTML(t, list);
+  const ch = chromeHTML(t, list, !!M);
   $chrome.className = 'layer' + (ch.dark ? ' dark' : '');
   // No recorte, o banner de CTA entra no lugar do título: o título sai antes de o banner entrar e volta depois que ele sai.
   const ctaFixo = typeof CTA_FIXO !== 'undefined' && CTA_FIXO;
@@ -361,6 +396,8 @@ window.ready = (async () => {
   // os selos e o ícone do cartão final (endCard) entram sempre, para o cartão não sair sem imagem no 1º quadro
   const pre = ['assets/app-store-badge.svg', 'assets/google-play-badge.png', 'assets/icon.png'].concat(typeof PRELOAD !== 'undefined' ? PRELOAD : []);
   await Promise.all(pre.map((src) => { const im = new Image(); im.src = src; return im.decode().catch(() => {}); }));
+  // sem grão de filme: testado em 2026-12-16, o grão levou o curto de 24 para 183 MB, e a recompressão dos apps o desmancha
+  if (CINEMA) document.documentElement.classList.add('cine');
   await document.fonts.ready;
   return true;
 })();

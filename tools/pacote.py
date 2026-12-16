@@ -1,5 +1,7 @@
 # Monta a pasta de entrega de um episódio, uma subpasta por rede social, pronta para subir no Drive:
 #   python3 tools/pacote.py <ep>
+#   python3 tools/pacote.py <ep> --curtos   só os curtos, quando o longo já foi entregue: o pacote se chama
+#                                           <AAAA-MM-DD>-<ep>-curtos e os textos levam só as subseções "Curto ..."
 # Cada pasta (youtube/, tiktok/, instagram/) leva os vídeos e as capas daquela rede e o texto dela,
 # publicacao-<rede>.txt, só com o que se copia (regra de 2026-12-09, com o Drive por rede); os textos das três
 # redes também vão num arquivo só, publicacao.txt, na raiz do pacote (pedido do Giovanni em 13/11/2026), que fica
@@ -23,6 +25,9 @@
 #   out/<ep>-capa-tiktok.jpg        capa do longo no TikTok, 1080×1920         <- episodios/<ep>/capa-tiktok.html
 #   out/<ep>-curto-<n>.mp4          curtos recortados do longo
 #   out/<ep>-curto-<n>-ig.mp4       o curto composto na vertical (layout "foco" do corte.cjs, desde 12/11/2026; antes, "cheia"), o que vai para as três redes
+#   out/<saída>.mp4                 teste A/B: quando o corte.json tem mais de uma saída <ep>-curto-<n>-<nome> com
+#                                   vídeo em out/ (ex.: -ig e -cinema), cada uma vai como curto-<nn>-a.mp4, -b.mp4...,
+#                                   na ordem do corte.json, para as três redes
 #   out/<ep>-curto-<n>-capa.jpg     capa de cada curto, 1080×1920              <- episodios/<ep>/curto-<n>-capa.html
 #   out/<ep>-capa.jpg               capa, quando o episódio é um curto          <- episodios/<ep>/capa.html
 #   episodios/<ep>/legenda.srt      legenda do longo no YouTube, se houver
@@ -92,9 +97,11 @@ def para_txt(md):
     return texto
 
 
-if len(sys.argv) < 2:
-    sys.exit('uso: python3 tools/pacote.py <ep>')
-ep = re.split(r'[\\/]', sys.argv[1].strip('/\\'))[-1]
+args = [a for a in sys.argv[1:] if not a.startswith('--')]
+so_curtos = '--curtos' in sys.argv[1:]
+if not args:
+    sys.exit('uso: python3 tools/pacote.py <ep> [--curtos]')
+ep = re.split(r'[\\/]', args[0].strip('/\\'))[-1]
 raiz = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 out, epd = os.path.join(raiz, 'out'), os.path.join(raiz, 'episodios', ep)
 if not os.path.isdir(epd):
@@ -108,7 +115,7 @@ try:
     hoje = datetime.datetime.now(ZoneInfo('America/Sao_Paulo')).date()
 except Exception:  # Windows sem tzdata: usa a data do computador
     hoje = datetime.date.today()
-nome = f'{hoje:%Y-%m-%d}-{ep}'
+nome = f'{hoje:%Y-%m-%d}-{ep}' + ('-curtos' if so_curtos else '')
 dest = os.path.join(out, 'pacote', nome)
 shutil.rmtree(dest, ignore_errors=True)
 os.makedirs(dest)
@@ -126,10 +133,11 @@ def pega(origem, *rels):
     if os.path.exists(origem):
         copias.extend((origem, r) for r in rels)
 
-curtos = []  # (vídeo, capa)
+curtos = []  # (número do curto, vídeo, capa)
 sem_cheia = []  # curtos recortados de um longo que não têm a versão em tela cheia
-longo_youtube = True
-if longo:
+longo_youtube, longo_tiktok = not so_curtos, False
+saidas = [x['nome'] for x in json.load(open(corte, encoding='utf-8'))['saidas']] if os.path.exists(corte) else []
+if longo and not so_curtos:
     # o longo vai ao YouTube a menos que o publicacao.md o deixe de fora (longo só para TikTok e Instagram)
     longo_youtube = not os.path.exists(pub) or 'youtube/' in open(pub, encoding='utf-8').read()
     if longo_youtube:
@@ -148,19 +156,26 @@ if longo:
         pega(os.path.join(epd, 'legenda.srt'), 'youtube/legenda.srt')
         for m in sorted(glob.glob(o(f'{ep}-miniatura*.jpg'))):
             pega(m, 'youtube/' + os.path.basename(m)[len(ep) + 1:])
+if longo:
     # cada curto pelo número, venha do recorte com faixas (<ep>-curto-<n>.mp4) ou só da tela cheia (-ig)
     nums = sorted({int(m.group(1)) for c in glob.glob(o(f'{ep}-curto-*.mp4'))
                    if (m := re.search(r'-curto-(\d+)(?:-ig)?\.mp4$', c))})
     for k in nums:
-        curtos.append((o(f'{ep}-curto-{k}.mp4'), o(f'{ep}-curto-{k}-capa.jpg')))
+        curtos.append((k, o(f'{ep}-curto-{k}.mp4'), o(f'{ep}-curto-{k}-capa.jpg')))
 else:
-    curtos.append((o(f'{ep}.mp4'), o(f'{ep}-capa.jpg')))
-for n, (video, capa) in enumerate(curtos, 1):
-    cheia = video[:-4] + '-ig.mp4'  # tela cheia, sem as faixas escuras (o nome -ig ficou de quando era só do Instagram)
-    if longo and not os.path.exists(cheia):
-        sem_cheia.append(n)
-    pega(cheia if os.path.exists(cheia) else video,
-         f'youtube/curto-{n:02d}.mp4', f'tiktok/curto-{n:02d}.mp4', f'instagram/curto-{n:02d}.mp4')
+    curtos.append((None, o(f'{ep}.mp4'), o(f'{ep}-capa.jpg')))
+for n, (k, video, capa) in enumerate(curtos, 1):
+    # teste A/B: duas ou mais versões do mesmo curto no corte.json (ex.: -ig e -cinema), cada uma com a sua letra
+    versoes = [s for s in saidas if re.fullmatch(rf'{re.escape(ep)}-curto-{k}-[^/\\]+', s) and os.path.exists(o(s + '.mp4'))]
+    if len(versoes) > 1:
+        for letra, s in zip('abcdefgh', versoes):
+            pega(o(s + '.mp4'), *(f'{r}/curto-{n:02d}-{letra}.mp4' for r in REDES))
+    else:
+        cheia = video[:-4] + '-ig.mp4'  # tela cheia, sem as faixas escuras (o nome -ig ficou de quando era só do Instagram)
+        if longo and not os.path.exists(cheia):
+            sem_cheia.append(n)
+        pega(cheia if os.path.exists(cheia) else video,
+             f'youtube/curto-{n:02d}.mp4', f'tiktok/curto-{n:02d}.mp4', f'instagram/curto-{n:02d}.mp4')
     pega(capa, f'tiktok/curto-{n:02d}-capa.jpg', f'instagram/curto-{n:02d}-capa.jpg')
 
 for origem, rel in copias:
@@ -173,6 +188,9 @@ texto = open(pub, encoding='utf-8').read()
 texto_limpo = re.sub(r'<!--.*?-->', '', texto, flags=re.S)
 cabecalho = re.split(r'^## ', texto_limpo, maxsplit=1, flags=re.M)[0]
 secoes = {m.group(1).strip(): m.group(2) for m in re.finditer(r'^## ([^\n]+)\n(.*?)(?=^## |\Z)', texto_limpo, flags=re.M | re.S)}
+if so_curtos:  # o longo já foi entregue: cada rede leva só as subseções "### Curto ..." (ou "#### Curto ...")
+    secoes = {k: '\n'.join(b for b in re.split(r'(?=^#{3,4} )', v, flags=re.M) if re.match(r'#{3,4} Curto', b))
+              for k, v in secoes.items()}
 avisos = []
 partes = [cabecalho.rstrip()]
 for pasta, titulo in REDES.items():
@@ -199,13 +217,13 @@ for pasta, titulo in REDES.items():
 # ---------------------------------------------------------------- conferência
 if '<!--' in texto or re.search(r'<[^<>\n]{1,60}>', texto_limpo):
     avisos.append('o publicacao.md ainda tem comentários do modelo ou campos <...> por preencher')
-citados = set(re.findall(r'`((?:youtube|tiktok|instagram)/[^`]+)`', texto))
+citados = set(re.findall(r'`((?:youtube|tiktok|instagram)/[^`]+)`', '\n'.join(secoes.values()) if so_curtos else texto))
 no_pacote = {rel for _, rel in copias}
 for f in sorted(citados - no_pacote):
     avisos.append(f'o documento cita {f}, que não está no pacote')
 for f in sorted(r for r in no_pacote if r.endswith(('.mp4', '.jpg')) and r not in citados):
     avisos.append(f'{f} está no pacote, mas o documento não diz como usar')
-for n, (video, capa) in enumerate(curtos, 1):
+for n, (_, video, capa) in enumerate(curtos, 1):
     if (os.path.exists(video) or os.path.exists(video[:-4] + '-ig.mp4')) and not os.path.exists(capa):
         avisos.append(f'curto {n:02d} sem capa (TikTok e Instagram): gere {os.path.relpath(capa, raiz)}')
 if longo and longo_youtube and not glob.glob(o(f'{ep}-miniatura*.jpg')):

@@ -1,6 +1,6 @@
 // Renderiza alguns instantes em PNG para revisar: node preview.cjs <episódio> 1.2 5.5 ...
 // Sem tempos, limpa prev/ e tira um quadro do meio de cada cena (bom para o sheet.sh).
-const { abrir, url } = require('./tools/navegador.cjs');
+const { abrir, url, consultaCorte } = require('./tools/navegador.cjs');
 const fs = require('fs');
 const path = require('path');
 // CORTE=<arquivo.json>: os tempos pedidos são do vídeo cortado (ver render.cjs).
@@ -10,7 +10,7 @@ const path = require('path');
   const prev = path.join(__dirname, 'prev');
   fs.mkdirSync(prev, { recursive: true });
   const corte = process.env.CORTE ? JSON.parse(fs.readFileSync(process.env.CORTE, 'utf8')) : null;
-  const q = corte ? (corte.layout ? '&layout=' + corte.layout : '') + (corte.titulo ? '&titulo=' + encodeURIComponent(corte.titulo) : '') + (corte.cta ? '&cta=1' : '') + (corte.refs ? '&refs=' + encodeURIComponent(JSON.stringify(corte.refs)) : '') + (corte.frases ? '&frases=' + corte.frases.join(',') : '') + (corte.foco ? '&foco=' + encodeURIComponent(JSON.stringify(corte.foco)) : '') + (corte.gancho ? '&gancho=' + encodeURIComponent(corte.gancho) : '') + (corte.gancho_ate ? '&gancho_ate=' + corte.gancho_ate : '') : '';
+  const q = consultaCorte(corte);
   const mapa = (tv) => {
     if (!corte) return tv;
     let acc = 0;
