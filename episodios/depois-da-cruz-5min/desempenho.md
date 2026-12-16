@@ -1,6 +1,6 @@
 # Desempenho: depois-da-cruz-5min
 
-Gerado por `tools/desempenho.py` em 2026-12-16 15:22 (Brasília), com os dados do banco (`social`, leitura mais recente 2026-12-16 15:20). Não edite à mão: rode o script de novo.
+Gerado por `tools/desempenho.py` em 2026-12-16 15:23 (Brasília), com os dados do banco (`social`, leitura mais recente 2026-12-16 15:20). Não edite à mão: rode o script de novo.
 
 ## Peças publicadas
 
@@ -25,5 +25,5 @@ Sem curva de retenção que siga a linha do tempo do `data.js` (longo ou curto n
 
 ## O que ainda falta nos dados
 
-- Instagram: a coleta da conta antiga parou em 2026-11-30, e a @pregaai_portugues ainda não está conectada.
+- Instagram: a conta antiga tem leituras só até 2026-11-30, e a @pregaai_portugues entrou no coletor em 2026-12-16; Reels anteriores ficam sem o número de 48 h e de 7 dias.
 - Comentários: nenhum guardado para este episódio ainda.

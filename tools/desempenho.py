@@ -423,7 +423,7 @@ def gerar(ep, posts):
     if any(p['plataforma'] == 'tiktok' and not p.get('leitura_48h') for p in posts):
         faltas.append('TikTok: o banco só tem leituras a partir de 2026-12-16; vídeos anteriores ficam sem o número de 48 h.')
     if any(p['plataforma'] == 'instagram' for p in posts):
-        faltas.append('Instagram: a coleta da conta antiga parou em 2026-11-30, e a @pregaai_portugues ainda não está conectada.')
+        faltas.append('Instagram: a conta antiga tem leituras só até 2026-11-30, e a @pregaai_portugues entrou no coletor em 2026-12-16; Reels anteriores ficam sem o número de 48 h e de 7 dias.')
     if not any(p.get('comentarios') for p in posts):
         faltas.append('Comentários: nenhum guardado para este episódio ainda.')
     if faltas:

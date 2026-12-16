@@ -1,6 +1,6 @@
 # Desempenho: me-afastei-de-deus
 
-Gerado por `tools/desempenho.py` em 2026-12-16 15:22 (Brasília), com os dados do banco (`social`, leitura mais recente 2026-12-16 15:17). Não edite à mão: rode o script de novo.
+Gerado por `tools/desempenho.py` em 2026-12-16 15:23 (Brasília), com os dados do banco (`social`, leitura mais recente 2026-12-16 15:17). Não edite à mão: rode o script de novo.
 
 ## Peças publicadas
 

@@ -1,6 +1,6 @@
 # Desempenho: cego-de-nascenca
 
-Gerado por `tools/desempenho.py` em 2026-12-16 15:22 (Brasília), com os dados do banco (`social`, leitura mais recente 2026-12-16 13:37). Não edite à mão: rode o script de novo.
+Gerado por `tools/desempenho.py` em 2026-12-16 15:23 (Brasília), com os dados do banco (`social`, leitura mais recente 2026-12-16 13:37). Não edite à mão: rode o script de novo.
 
 ## Peças publicadas
 
@@ -43,5 +43,5 @@ Frases com a maior queda (pontos perdidos por 10 s, depois dos 3 s iniciais):
 ## O que ainda falta nos dados
 
 - TikTok: o banco só tem leituras a partir de 2026-12-16; vídeos anteriores ficam sem o número de 48 h.
-- Instagram: a coleta da conta antiga parou em 2026-11-30, e a @pregaai_portugues ainda não está conectada.
+- Instagram: a conta antiga tem leituras só até 2026-11-30, e a @pregaai_portugues entrou no coletor em 2026-12-16; Reels anteriores ficam sem o número de 48 h e de 7 dias.
 - Comentários: nenhum guardado para este episódio ainda.
