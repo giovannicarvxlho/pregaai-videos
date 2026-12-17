@@ -1,0 +1,27 @@
+# Prompt da arte da miniatura nova do longo, opção C "água vermelha" (miniatura-agua-vermelha-arte.jpg, 16:9), padrão de 2026-12-03 (AGENTS.md, "Capa e miniatura").
+# Meio-termo entre A e B (2026-12-17): a água é limpa, mas a luz vermelha da manhã a faz brilhar vermelha; de longe parece sangue, sem afirmar.
+# Para gerar no ChatGPT: na mesma conversa das opções A e B (para o Pilatos ficar igual), com episodios/jezabel-historia/miniatura-arte.jpg como Imagem 1.
+#   Momento: Pilatos lava as mãos (Mateus 27:24); ao fundo, Jesus sai levando a cruz (João 19:16-17)
+#   Herói: Pilatos  Emoção: horror, olhando as mãos  Luz: sol baixo e vermelho da manhã atrás de nuvens pesadas
+#   Diferente da opção B em: só a luz (vermelha no lugar da fria) e o reflexo da água
+#   Conferido na NVI: água (27:24), era de manhã (27:1; Jo 18:28). Jesus levando a própria cruz (Jo 19:17).
+-----------------------------------------------------------------------------------------------------------------------
+
+WHAT TO CREATE: A YouTube thumbnail, 16:9 landscape, for a Bible-story video, with NO text. Story (Matthew 27:24, John 19:16-17): the Roman governor Pontius Pilate had water brought, washed his hands in front of the crowd and said "I am innocent of this man's blood", then handed Jesus over to be crucified. Jesus went out carrying his own cross.
+
+ROLE OF THE REFERENCE:
+- Image 1 controls ONLY the visual style: this stylized 3D animated feature-film look, the expressive adult faces, the rich materials, the saturated colors and the high contrast. Do NOT copy its characters, setting or composition.
+
+COMPOSITION: one continuous full-bleed scene on the stone balcony of the governor's palace, no split panels. Keep everything important inside the central area, with some empty margin on the left and right edges and at the very top and bottom (the image will be cropped).
+- LEFT HALF, very large (head and shoulders fill about 45% of the image height): PONTIUS PILATE, a clean-shaven Roman man in his forties, short grey-brown hair, white toga with a dark wine-red border. Expression: horror and guilt, eyes wide and staring down at his own hands as if the water did not make them clean, eyebrows raised and pulled together, mouth slightly open.
+- CENTER, in the foreground, big and in sharp focus: his two open hands held over a bronze basin, wet with clear water, drops falling and splashing into the basin; the water and the drops catch the low red sunlight and glow deep red, so from a distance they look like blood. A clear, anatomically correct pair of hands.
+- RIGHT HALF, far in the background, small, out of focus and in silhouette, seen from behind: Jesus walking away through a stone gate, carrying a large wooden cross on his shoulder, against the low red sun. No face visible.
+Only these 3 elements: Pilate, his wet hands over the basin, Jesus with the cross far away.
+
+EXACT TEXT: none. No letters, no captions, no numbers, no logos, no watermark, no arrows, no circles, no borders, no frames.
+
+VISUAL STYLE: still from a high-end stylized 3D animated feature film, same style as Image 1. Early morning: a heavy, dark cloudy sky with a low, deep red sun breaking through behind Jesus, but a readable image, not a dark image. The red sunlight is a strong rim light on Pilate's face and hands and turns the water red; soft cool fill light on his face. High contrast. Palette: about 50% deep slate blue and grey (sky, stone), 30% white and skin tones (toga, face), 20% deep red (the sun, the light on the water).
+
+RESTRICTIONS: no actual blood anywhere: the hands and the water are clean, only the red light colors them; no halos, no glowing aura; Jesus small and from behind, no close-up of his face; no crowd, no soldiers, no modern objects; correct anatomy (faces, eyes, exactly five fingers on each hand); nothing essential in the bottom-right corner (the video length).
+
+QUALITY: sharp focus on Pilate's face and on his wet hands; few large shapes with strong silhouettes, readable when reduced to 10% of its size.
