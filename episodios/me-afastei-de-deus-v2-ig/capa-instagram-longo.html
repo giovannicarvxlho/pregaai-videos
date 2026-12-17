@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Capa do longo no Instagram: Me afastei de Deus</title>
+<style>
+html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #111; }
+svg { position: absolute; inset: 0; -webkit-font-smoothing: antialiased; }
+/* O longo subiu no Instagram com a miniatura 16:9 do YouTube (PERDI A SALVAÇÃO?), e a grade 3:4 cortou o texto
+   (2026-12-04). Esta é a mesma cena em pé: a janela 9:16 da miniatura C no rosto do filho, sem o texto (regra de
+   2026-12-03); o rosto fica no miolo 3:4 (y 240 a 1680). */
+</style>
+</head>
+<body>
+<svg id="art" viewBox="340 0 607.5 1080" width="1080" height="1920" preserveAspectRatio="xMidYMid slice"></svg>
+<script src="data.js"></script>
+<script src="../../lib.js"></script>
+<script src="../../boneco-lib.js"></script>
+<script src="../../capa-lib.js"></script>
+<script src="capas.js"></script>
+<script>
+window.capaTexto = () => '';
+window.ready = Promise.resolve().then(() => { document.getElementById('art').innerHTML = DEFS + BONECO_DEFS + miniC(); });
+</script>
+</body>
+</html>
