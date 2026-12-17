@@ -191,7 +191,7 @@ C = lambda i: at(i)
 TV = lambda k: vt(T[k])
 # (início, fim, peça, ponto da peça que cai no início, nível em LU em relação à voz enquanto ela fala)
 # a peça composta para o vídeo (musica.py), inteira desde o 0; sem ela, o som sai sem música e avisa
-ALVOS = [-14.0]
+ALVOS = [-15.5]
 if os.path.exists(os.path.join(SONS, 'trilha.mp3')): MUSICA = [(0.0, DUR, 'trilha', 0.0, 1, 0, 0.03, 1.5)]
 else:
     print('  ! sem sons/trilha.mp3 (rode musica.py no PC): o som sai só com voz e efeitos')
