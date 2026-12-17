@@ -46,4 +46,4 @@ Quarto, o maior: ele não pode te separar do amor de Deus. "Nem anjos nem demôn
 
 Tá, mas então por que a gente ainda cai? Na última ceia, Jesus diz: "Simão, Simão, Satanás pediu vocês para peneirá-los como trigo." Pediu. De novo, permissão. "Mas eu orei por você, para que a sua fé não desfaleça." Jesus não pediu que Pedro não caísse. Pediu que a fé dele não acabasse. E disse: "quando você se converter". Quando. Não se.
 
-Nunca foi meio a meio. De um lado, alguém que tem que pedir permissão. Do outro, Jesus, que intercede por você. Plano de leitura sob medida no aplicativo Prega aí. O link tá na bio.
+Nunca foi meio a meio. De um lado, alguém que tem que pedir permissão. Do outro, Jesus, que intercede por você. Quer começar um plano bíblico em 2027, feito sob medida pra você? Acessa o Prega aí. O link tá na bio.
