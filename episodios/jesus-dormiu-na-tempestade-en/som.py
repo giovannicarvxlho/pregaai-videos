@@ -2,8 +2,8 @@
 # Som do longo "Por que Jesus dormiu na tempestade?" (copiado de me-afastei-de-deus/som.py, a escola aprovada): música,
 # efeitos e mixagem em cima do vídeo já renderizado (o vídeo não é recodificado).
 #
-#   node episodios/jesus-dormiu-na-tempestade/tempos_som.cjs    (lê das cenas a lista de efeitos de cada bloco -> som.json)
-#   python3 episodios/jesus-dormiu-na-tempestade/som.py          (out/jesus-dormiu-na-tempestade.mp4 -> ...-som.mp4)
+#   node episodios/jesus-dormiu-na-tempestade-en/tempos_som.cjs    (lê das cenas a lista de efeitos de cada bloco -> som.json)
+#   python3 episodios/jesus-dormiu-na-tempestade-en/som.py          (out/jesus-dormiu-na-tempestade.mp4 -> ...-som.mp4)
 #   --so-fundo   grava também out/jesus-dormiu-na-tempestade-fundo.wav (música + efeitos, sem a voz), para medir
 #   --so-audio   não junta com o vídeo (só o .wav)
 #   --so-musica  grava também out/jesus-dormiu-na-tempestade-musica.wav (só a música, como entra no fundo)

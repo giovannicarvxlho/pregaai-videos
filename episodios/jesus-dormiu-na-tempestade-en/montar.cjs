@@ -5,10 +5,10 @@
 //     O bloco k cobre de LIMITES[k - 1] a LIMITES[k] (comum.js). Bloco que ainda não existe vira um cartão de espera.
 //   cenas/_catalogo.js   o catálogo das peças comuns (só para revisar: node .../ver.cjs _catalogo)
 //
-//   node episodios/jesus-dormiu-na-tempestade/montar.cjs        grava episodios/jesus-dormiu-na-tempestade/scenes.js (o vídeo inteiro)
-//   node episodios/jesus-dormiu-na-tempestade/montar.cjs 3      grava out/jd/b3/ (data.js + scenes.js só com o bloco 3), para
+//   node episodios/jesus-dormiu-na-tempestade-en/montar.cjs        grava episodios/jesus-dormiu-na-tempestade-en/scenes.js (o vídeo inteiro)
+//   node episodios/jesus-dormiu-na-tempestade-en/montar.cjs 3      grava out/jd-en/b3/ (data.js + scenes.js só com o bloco 3), para
 //                                                               revisar um bloco sem depender dos outros (ver.cjs)
-//   node episodios/jesus-dormiu-na-tempestade/montar.cjs _catalogo   grava out/jd/b_catalogo/ com o catálogo
+//   node episodios/jesus-dormiu-na-tempestade-en/montar.cjs _catalogo   grava out/jd-en/b_catalogo/ com o catálogo
 const fs = require('fs');
 const path = require('path');
 
@@ -18,7 +18,7 @@ const N = 9;
 const ler = (f) => fs.readFileSync(path.join(AQUI, 'cenas', f), 'utf8');
 const existe = (k) => fs.existsSync(path.join(AQUI, 'cenas', `${k}.js`));
 const espera = (k) => `const BLOCO_${k} = { cenas: [{ a: LIMITES[${k - 1}], b: LIMITES[${k}], f: (t) => aguarda(t, ${k}), ref: null, dark: true }], som: [] };\n`;
-const cab = '// GERADO pelo montar.cjs a partir de cenas/: edite as peças em cenas/ e rode `node episodios/jesus-dormiu-na-tempestade/montar.cjs`.\n';
+const cab = '// GERADO pelo montar.cjs a partir de cenas/: edite as peças em cenas/ e rode `node episodios/jesus-dormiu-na-tempestade-en/montar.cjs`.\n';
 
 const arg = process.argv[2];
 const k = arg == null ? null : /^\d+$/.test(arg) ? Number(arg) : arg; // um nome (ex.: _catalogo) monta cenas/<nome>.js, que define o próprio BLOCO_<nome>
@@ -35,11 +35,11 @@ const SOM = [${Array.from({ length: N }, (_, i) => `...BLOCO_${i + 1}.som`).join
   fs.writeFileSync(path.join(AQUI, 'scenes.js'), s);
   console.log(`scenes.js: ${N} blocos (${Array.from({ length: N }, (_, i) => (existe(i + 1) ? i + 1 : `${i + 1}*`)).join(' ')}; * = cartão de espera)`);
 } else {
-  const d = path.join(RAIZ, 'out', 'jd', `b${k}`);
+  const d = path.join(RAIZ, 'out', 'jd-en', `b${k}`);
   fs.mkdirSync(d, { recursive: true });
   fs.copyFileSync(path.join(AQUI, 'data.js'), path.join(d, 'data.js'));
   const corpo = typeof k === 'number' ? (existe(k) ? ler(`${k}.js`) : espera(k)) : ler(`${k}.js`);
   const s = cab + ler('comum.js') + '\n' + corpo + `\nconst SCENES = comLegenda(BLOCO_${k}.cenas);\nconst SOM = BLOCO_${k}.som;\n`;
   fs.writeFileSync(path.join(d, 'scenes.js'), s);
-  console.log(`out/jd/b${k}/: bloco ${k}`);
+  console.log(`out/jd-en/b${k}/: bloco ${k}`);
 }

@@ -1,9 +1,9 @@
-// Revisão de um bloco de cenas, sem depender dos outros blocos (cada bloco tem sua pasta em out/jd/bK/):
-//   node episodios/jesus-dormiu-na-tempestade/ver.cjs 3                         um quadro do meio de cada cena do bloco 3
-//   node episodios/jesus-dormiu-na-tempestade/ver.cjs 3 101.2 101.5 ...         esses instantes
-//   node episodios/jesus-dormiu-na-tempestade/ver.cjs 3 --de 94 --ate 104 --qps 4   o movimento: 4 quadros por segundo
-//   node episodios/jesus-dormiu-na-tempestade/ver.cjs _catalogo                 o catálogo das peças comuns
-// Grava os PNG em out/jd/bK/prev/ (o nome é o instante) e junta tudo em out/jd/bK/folha.png (4 colunas).
+// Revisão de um bloco de cenas, sem depender dos outros blocos (cada bloco tem sua pasta em out/jd-en/bK/):
+//   node episodios/jesus-dormiu-na-tempestade-en/ver.cjs 3                         um quadro do meio de cada cena do bloco 3
+//   node episodios/jesus-dormiu-na-tempestade-en/ver.cjs 3 101.2 101.5 ...         esses instantes
+//   node episodios/jesus-dormiu-na-tempestade-en/ver.cjs 3 --de 94 --ate 104 --qps 4   o movimento: 4 quadros por segundo
+//   node episodios/jesus-dormiu-na-tempestade-en/ver.cjs _catalogo                 o catálogo das peças comuns
+// Grava os PNG em out/jd-en/bK/prev/ (o nome é o instante) e junta tudo em out/jd-en/bK/folha.png (4 colunas).
 // Erros de JavaScript das cenas saem no terminal como "ERRO:". Com --todo, usa o scenes.js do vídeo inteiro.
 const { execFileSync } = require('child_process');
 const fs = require('fs');
@@ -19,8 +19,8 @@ const de = opt('--de'), ate = opt('--ate'), qps = opt('--qps') || 4, cols = opt(
 let times = args.slice(todo ? 0 : 1).filter((a, i, arr) => !a.startsWith('--') && !(i > 0 && arr[i - 1].startsWith('--'))).map(Number).filter((x) => !Number.isNaN(x));
 (async () => {
   let ep, dir;
-  if (todo) { execFileSync('node', [path.join(AQUI, 'montar.cjs')], { stdio: 'inherit' }); ep = 'jesus-dormiu-na-tempestade'; dir = path.join(RAIZ, 'out', 'jd', 'todo'); }
-  else { execFileSync('node', [path.join(AQUI, 'montar.cjs'), String(k)], { stdio: 'inherit' }); ep = `../out/jd/b${k}`; dir = path.join(RAIZ, 'out', 'jd', `b${k}`); }
+  if (todo) { execFileSync('node', [path.join(AQUI, 'montar.cjs')], { stdio: 'inherit' }); ep = 'jesus-dormiu-na-tempestade-en'; dir = path.join(RAIZ, 'out', 'jd-en', 'todo'); }
+  else { execFileSync('node', [path.join(AQUI, 'montar.cjs'), String(k)], { stdio: 'inherit' }); ep = `../out/jd-en/b${k}`; dir = path.join(RAIZ, 'out', 'jd-en', `b${k}`); }
   const prev = path.join(dir, 'prev');
   fs.rmSync(prev, { recursive: true, force: true });
   fs.mkdirSync(prev, { recursive: true });

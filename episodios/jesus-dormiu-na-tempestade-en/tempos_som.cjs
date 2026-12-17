@@ -1,6 +1,6 @@
 // Lê, das cenas montadas (scenes.js), a lista de efeitos sonoros de cada bloco (SOM: [t, 'nome', volume, duração])
 // e os tempos que a música precisa, e grava som.json para o som.py.
-//   node episodios/jesus-dormiu-na-tempestade/tempos_som.cjs
+//   node episodios/jesus-dormiu-na-tempestade-en/tempos_som.cjs
 const fs = require('fs');
 const path = require('path');
 const { abrir, url } = require('../../tools/navegador.cjs');
@@ -9,7 +9,7 @@ const RAIZ = path.join(__dirname, '..', '..');
   const browser = await abrir();
   const page = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
   page.on('pageerror', (e) => console.error('ERRO:', e.message));
-  await page.goto(url(path.join(RAIZ, 'index.html'), '?ep=jesus-dormiu-na-tempestade'));
+  await page.goto(url(path.join(RAIZ, 'index.html'), '?ep=jesus-dormiu-na-tempestade-en'));
   await page.evaluate(() => window.ready);
   const d = await page.evaluate(() => ({ SOM, SEGS: SEGS.map((s) => [s[0], s[1]]), AUDIO_END, DURATION, SPEED: typeof SPEED === 'undefined' ? 1 : SPEED, LIMITES }));
   await browser.close();
