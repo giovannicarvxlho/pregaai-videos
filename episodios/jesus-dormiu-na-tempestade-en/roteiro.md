@@ -1,6 +1,6 @@
 # Por que Jesus dormiu na tempestade? (inglês, EUA)
 
-**Status: aguardando validação do Giovanni.**
+**Status: aprovado pelo Giovanni em 2026-12-17** ("sim, pode manter, perfeito"; mantém "sinking" no gancho, como no português).
 
 Texto escrito na tela no 1º quadro (até 3 s), igual ao do Instagram em português: **WHY DID JESUS SLEEP / IN THE STORM?**
 
