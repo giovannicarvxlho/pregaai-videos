@@ -100,6 +100,37 @@ Google Play e o logotipo do Google Play são marcas da Google LLC.
 📱 Quer ler os quatro evangelhos, um pouco por dia? O PregaAI monta um plano de leitura sob medida pra você. Na Google Play: procure PregaAI. No iPhone: app.pregaai.com
 ```
 
+#### Curto 2: `youtube/curto-02.mp4`
+
+Recorte do longo (layout foco, ~2:48 com a tela final), no molde do recorte de 2:45 das 7 frases (155 mil views no Shorts): o gancho do longo e as sete tentativas, uma ou duas frases cada, até "é esse sangue que limpa". Só frases do roteiro aprovado. Aprovado pelo Giovanni em 2026-12-17, com o texto do 1º quadro "POR QUE QUEM MANDOU CRUCIFICAR LAVOU AS MÃOS?". Passa dos 50 a 60 s de propósito (pedido dele: versão curta dos melhores posts, como a das 7 frases).
+
+**Título**
+> PILATOS TENTOU SE LIVRAR DE JESUS 7 VEZES
+
+**Descrição**
+```
+O homem que mandou crucificar Jesus tentou se livrar dele sete vezes.
+
+Juntando os quatro evangelhos: Pilatos devolveu o caso, mandou Jesus pra Herodes, ofereceu Barrabás, mandou açoitar pra depois soltar, disse "levem vocês", tentou de novo até ouvir "não és amigo de César" e, no fim, lavou as mãos diante da multidão: "Estou inocente do sangue deste homem."
+
+Sete tentativas. E em nenhuma delas ele disse não. A água não lavou nada. E o sangue que ele não quis nas mãos é justamente o que a Bíblia diz que limpa: "O sangue de Jesus, seu Filho, nos purifica de todo pecado."
+
+📱 Quer ler a Bíblia todo dia? O PregaAI monta um plano de leitura sob medida pra você: pregaai.com/?utm_source=youtube&utm_medium=descricao&utm_campaign=pilatos-lavou-as-maos
+
+📖 Base bíblica: Mateus 27; Marcos 15; Lucas 23; João 18 e 19; 1 João 1:7 (NVI)
+
+Qual das sete tentativas mais te surpreendeu? 👇
+
+#históriasbíblicas #shorts #fé #bíblia #pilatos
+```
+
+**Capa:** escolha no app o quadro de ~1 s (o monte e "POR QUE QUEM MANDOU CRUCIFICAR LAVOU AS MÃOS?"). **Vídeo relacionado:** o longo "POR QUE PILATOS LAVOU AS MÃOS? AS 7 TENTATIVAS". **Configurações:** "Conteúdo para crianças": Não; "Conteúdo alterado ou sintético": Sim.
+
+**Comentário fixado**
+```
+Qual das 7 tentativas de Pilatos mais te surpreendeu? O vídeo completo, tentativa por tentativa, está no canal. E se quiser ler os quatro evangelhos com um plano diário, baixe o PregaAI: pregaai.com/?utm_source=youtube&utm_medium=comentario&utm_campaign=pilatos-lavou-as-maos
+```
+
 ## TikTok
 
 **Quando postar**
