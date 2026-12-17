@@ -1,6 +1,6 @@
 # Até onde Satanás pode ir? (Jó 1:10-12; 2:6; 1 Coríntios 10:13; Lucas 22:31-32; Romanos 8:34)
 
-**Status: aguardando validação do Giovanni.** Escrito em 2026-12-17 para o curto das 18h de 18/12 (todas as redes). Tema escolhido pelo Giovanni em 2026-12-17 ("excelente tema de vídeo esse do josiel... podemos usar esse mesmo gancho e pontos e adaptar apenas para nosso padrão de qualidade"). Curto escrito do zero, vertical, ~820 caracteres com a chamada do app: ~56 s de fala com `SPEED = 1.25` e ~61 s com o cartão final (estimado pelo ritmo de `reis-magos-dois-anos`; medir no `data.js` e enxugar se passar de 60 s).
+**Status: aguardando validação do Giovanni.** Versão 4 (2026-12-17): refeita na estrutura do post de origem, transcrito no PC (gancho, crença do meio a meio, anúncio dos 4 limites com a promessa do fim, cada limite com rótulo, versículo e fecho, objeção, virada de Pedro, volta ao meio a meio). Fica com ~1:40 de fala, fora da faixa de 50 a 60 s: a duração é decisão do Giovanni. Escrito em 2026-12-17 para o curto das 18h de 18/12 (todas as redes). Tema escolhido pelo Giovanni em 2026-12-17 ("excelente tema de vídeo esse do josiel... podemos usar esse mesmo gancho e pontos e adaptar apenas para nosso padrão de qualidade"). Curto escrito do zero, vertical, ~820 caracteres com a chamada do app: ~56 s de fala com `SPEED = 1.25` e ~61 s com o cartão final (estimado pelo ritmo de `reis-magos-dois-anos`; medir no `data.js` e enxugar se passar de 60 s).
 
 ## Aposta
 - **Gancho:** "O diabo tem que pedir permissão. E isso tá na Bíblia. Pra tocar num homem, e Deus ainda disse até onde ele podia ir." (versão 3, 2026-12-17: frase do Giovanni, "O diabo tem que pedir permissão. E isso tá na Bíblia.", paráfrase do post de origem; tipo: afirmação que parece falsa com a prova prometida, o padrão do eu.josielsoares na leitura da rodada de 14/12; escolhido pelo Giovanni, fora do sorteio)
@@ -34,12 +34,16 @@ Nota de 0 a 3: (a) a coisa estranha nos 3 s iniciais; (b) a 2ª frase continua a
 
 ## Para ler
 
-O diabo tem que pedir permissão. E isso tá na Bíblia. Pra tocar num homem, e Deus ainda disse até onde ele podia ir.
+O diabo tem que pedir permissão. E isso tá na Bíblia. Muita gente imagina Deus de um lado, o diabo do outro, meio a meio, e você no meio. Não é assim. São quatro limites, e o quarto é o maior. E no fim, a oração que Jesus fez por um amigo, na noite em que ele ia cair.
 
-Era Jó, e Deus tinha posto uma cerca em volta dele. Deus deixa Satanás tocar no que Jó tem, com um limite: "apenas não encoste um dedo nele". Depois, outra linha: "apenas poupe a vida dele". Quem desenha a linha não é o diabo.
+Primeiro: ele não age sem permissão. Em Jó, Deus diz a Satanás: "apenas não encoste um dedo nele". Satanás volta, quer mais, e ouve outro limite: "apenas poupe a vida dele". Duas vezes, Deus põe a linha.
 
-O terceiro limite vale pra você. Deus "não permitirá que vocês sejam tentados além do que podem suportar".
+Segundo: ele não pode te tentar além do que você suporta. Deus "não permitirá que vocês sejam tentados além do que podem suportar". E, junto com a tentação, vem o escape.
 
-O quarto é o maior. Jesus diz a Pedro: "Satanás pediu vocês para peneirá-los como trigo. Mas eu orei por você". Pedro ainda nem tinha caído. E Jesus já disse "quando você se converter". Quando. Não se. Satanás pediu. Jesus já tinha orado.
+Terceiro: ele não fica quando você resiste. "Submetam-se a Deus. Resistam ao diabo, e ele fugirá de vocês." Primeiro perto de Deus. Depois o não.
 
-Se você tá sendo peneirado agora, Jesus intercede por você. Plano de leitura sob medida no aplicativo Prega aí. O link tá na bio.
+Quarto, o maior: ele não pode te separar do amor de Deus. "Nem anjos nem demônios" podem fazer isso.
+
+Tá, mas então por que a gente ainda cai? Na última ceia, Jesus diz: "Simão, Simão, Satanás pediu vocês para peneirá-los como trigo." Pediu. De novo, permissão. "Mas eu orei por você, para que a sua fé não desfaleça." Jesus não pediu que Pedro não caísse. Pediu que a fé dele não acabasse. E disse: "quando você se converter". Quando. Não se.
+
+Nunca foi meio a meio. De um lado, alguém que tem que pedir permissão. Do outro, Jesus, que intercede por você. Plano de leitura sob medida no aplicativo Prega aí. O link tá na bio.
