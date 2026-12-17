@@ -147,6 +147,7 @@ O `pacote.py` confere duração e tamanho de cada vídeo do pacote (ffprobe) e a
 
 A capa vende o vídeo em menos de um segundo, quase sempre no celular. Vale a regra da família (03/11/2026): um padrão que se repete, nunca o mesmo molde em todas.
 
+- **Nenhum vídeo sobe no YouTube sem miniatura própria** (17/12/2026): longo ou Short, nunca com quadro automático. Sem a arte pronta, o post espera; o prompt vai a ele antes do dia de postar.
 - **Quase nada escrito** (03/12/2026): sem texto, ou o mínimo. Texto só se o Giovanni pedir, pelo `capaTexto()`.
 - **A arte pode sair do GPT**, no estilo das que ele aprovou (filme de animação em 3D, um rosto grande com emoção forte, luz forte): `episodios/jezabel-historia/miniatura-arte.jpg`, `curto-2-capa-arte.jpg` e `curto-3-capa-arte.jpg`, e `episodios/nascimento-7-cenas/miniatura-arte.jpg`. Quem gera é o Giovanni, no ChatGPT; não usar a OpenRouter para gerar arte (29/11/2026). Na arte feita por código, o rosto sai do `retrato()` do `capa-lib.js` (12/11/2026: o mesmo personagem do episódio, com as cores do `scenes.js`, de perto, com olhos, sobrancelhas e boca, luz de um lado e contorno de luz em volta).
 - **A capa do curto é bem diferente da miniatura do longo:** outro momento da história, outro herói ou outra emoção, outra luz.
