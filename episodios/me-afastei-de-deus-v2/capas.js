@@ -192,7 +192,7 @@ function miniC() {
   s += `<path d="M 330 1000 l 50 -60 l 34 46 l 40 -70 l 30 80 M 860 990 l 30 -50 l 28 40" fill="none" ${stc(9)}/>`;
   s += `<ellipse cx="460" cy="770" rx="26" ry="16" fill="#4A3426"/><ellipse cx="800" cy="740" rx="20" ry="12" fill="#4A3426"/>`;
   s += capaVinheta(0.65);
-  s += capaTexto([{ t: 'PERDI A', w: 580 }, { t: 'SALVAÇÃO?', w: 690, fill: 'ouro' }], { x: 1770, y: 120, anchor: 'end', rot: -3 });
+  s += capaTexto([{ t: 'COMO O PAI', w: 640 }, { t: 'REAGIU?', w: 640, fill: 'ouro' }], { x: 1770, y: 120, anchor: 'end', rot: -3 });
   return s;
 }
 
