@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Capa do longo no Instagram: tempestade</title>
+<style>
+html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #111; }
+svg { position: absolute; inset: 0; }
+/* Capa do longo no Instagram (o vídeo 16:9 sobe em 2026-12-08 com o texto do gancho; regra de 2026-12-04: nunca a
+   miniatura 16:9, que a grade 3:4 corta). Padrão do me-afastei-de-deus e da Jezabel: o boneco do vídeo bem grande,
+   luz quente atrás (a lamparina), um elemento do lugar (o barco e a chuva), sem texto. É a própria cena do "Segundo,
+   por que Jesus continuava dormindo na popa" (Marcos 4:38), recortada em pé em volta do rosto; o rosto fica no miolo
+   3:4 (y 240 a 1680). */
+</style>
+</head>
+<body>
+<svg id="art" width="1080" height="1920" preserveAspectRatio="xMidYMid slice"></svg>
+<script src="data.js"></script>
+<script src="../../lib.js"></script>
+<script src="../../boneco-lib.js"></script>
+<script src="scenes.js"></script>
+<script>
+const Q = new URLSearchParams(location.search);
+const T = Number(Q.get('t') || 18.5), CX = Number(Q.get('cx') || 585), CY = Number(Q.get('cy') || 470), LARG = Number(Q.get('w') || 620);
+const ALT = LARG * 16 / 9;
+window.ready = Promise.resolve().then(() => {
+  const sc = SCENES.find((s) => T >= s.a && T < s.b);
+  const r = sc.f(T);
+  const el = document.getElementById('art');
+  el.setAttribute('viewBox', `${CX - LARG / 2} ${CY - ALT / 2} ${LARG} ${ALT}`);
+  el.innerHTML = r.svg + `<defs><radialGradient id="igV" cx="50%" cy="45%" r="75%"><stop offset="0.55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.5"/></radialGradient></defs><rect x="${CX - LARG / 2}" y="${CY - ALT / 2}" width="${LARG}" height="${ALT}" fill="url(#igV)"/>`;
+});
+</script>
+</body>
+</html>
