@@ -12,7 +12,7 @@ A pausa do app no meio ("Just search PregaAI on the App Store or Google Play") e
 
 **Título**
 ```
-WHY DID PILATE WASH HIS HANDS? THE 7 ATTEMPTS
+WHY DID PILATE WASH HIS HANDS?
 ```
 
 **Descrição**
