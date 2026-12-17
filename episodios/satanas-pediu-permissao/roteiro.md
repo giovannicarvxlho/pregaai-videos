@@ -3,10 +3,10 @@
 **Status: aguardando validação do Giovanni.** Escrito em 2026-12-17 para o curto das 18h de 18/12 (todas as redes). Tema escolhido pelo Giovanni em 2026-12-17 ("excelente tema de vídeo esse do josiel... podemos usar esse mesmo gancho e pontos e adaptar apenas para nosso padrão de qualidade"). Curto escrito do zero, vertical, ~820 caracteres com a chamada do app: ~56 s de fala com `SPEED = 1.25` e ~61 s com o cartão final (estimado pelo ritmo de `reis-magos-dois-anos`; medir no `data.js` e enxugar se passar de 60 s).
 
 ## Aposta
-- **Gancho:** "Satanás precisou de permissão pra tocar num homem. E Deus disse até onde ele podia ir." (tipo: cena estranha, afirmação que parece falsa com a prova prometida, o padrão do eu.josielsoares na leitura da rodada de 14/12; escolhido pelo Giovanni, fora do sorteio)
+- **Gancho:** "O diabo teve que pedir permissão. E isso tá na Bíblia. Foi pra tocar num homem, e Deus disse até onde ele podia ir." (versão 2, 2026-12-17: o Giovanni pediu o gancho "mais parecido com o dele"; tipo: afirmação que parece falsa com a prova prometida, o padrão do eu.josielsoares na leitura da rodada de 14/12; escolhido pelo Giovanni, fora do sorteio)
 - **Origem do tema:** garimpo (https://www.tiktok.com/@eu.josielsoares/video/7709884702441639189; 59,1 mil views, 27,5× a mediana, 3,04% de envios)
 - **O que muda em relação ao último vídeo do mesmo formato:** primeiro curto escrito do zero com lista contada de 4 itens desde as tentações, e o primeiro que copia o motor de um post do garimpo (desmontar o "Deus contra o diabo, meio a meio" e contar os limites, o 4º o maior).
-- **Texto no 1º quadro (de 0 a 3 s):** "POR QUE SATANÁS PRECISOU DE PERMISSÃO?"
+- **Texto no 1º quadro (de 0 a 3 s):** "O DIABO TEVE QUE PEDIR PERMISSÃO"
 - **Previsão (TikTok, 48 h):** 3 s 55% (47 a 62) · 10 s 34% (26 a 40) · 30 s 22% (15 a 28) · tempo médio 22 s (15 a 30) · views 1.800 (600 a 8.000) · views de quem não segue 1.100 (300 a 6.000) · terminou 12% (6 a 18). Confiança: baixa. Base: curtos do TikTok de 23/11 a 05/12 (1.600 a 3.300 views) e o motor do post de fora (envios acima de 2%).
 - **Previsão (curtos, 48 h):** Instagram, pulo 40% (33 a 48) · Shorts, continuaram 62% (54 a 70)
 - **Curtos:** peça única, sem recortes.
@@ -21,7 +21,7 @@
 
 ## Aberturas candidatas
 Nota de 0 a 3: (a) a coisa estranha nos 3 s iniciais; (b) a 2ª frase continua a cena; (c) promete explicar algo que o público não entende.
-1. "Satanás precisou de permissão pra tocar num homem. E Deus disse até onde ele podia ir." Nota 3. **Escolhida** (o gancho do post de fora, reescrito fiel a Jó).
+1. "O diabo teve que pedir permissão. E isso tá na Bíblia. Foi pra tocar num homem, e Deus disse até onde ele podia ir." Nota 3. **Escolhida** (o gancho do post de fora, reescrito fiel a Jó).
 2. "Por que Satanás não pôde tocar em Jó sem Deus deixar? E por que Deus marcou até onde ele ia?" Nota 3 (pergunta de "por que", leitura 32; mais longa, ~7 s).
 3. "Satanás pediu pra peneirar Pedro como trigo. Jesus respondeu antes da queda." Nota 3 (a, b; c um pouco menor).
 4. "Deus pôs uma cerca em volta de um homem. E Satanás reclamou dela." Nota 2 (c fraco).
@@ -34,7 +34,7 @@ Nota de 0 a 3: (a) a coisa estranha nos 3 s iniciais; (b) a 2ª frase continua a
 
 ## Para ler
 
-Satanás precisou de permissão pra tocar num homem. E Deus disse até onde ele podia ir.
+O diabo teve que pedir permissão. E isso tá na Bíblia. Foi pra tocar num homem, e Deus disse até onde ele podia ir.
 
 Era Jó, e Deus tinha posto uma cerca em volta dele. Deus deixa Satanás tocar no que Jó tem, com um limite: "apenas não encoste um dedo nele". Depois, outra linha: "apenas poupe a vida dele". Quem desenha a linha não é o diabo.
 
