@@ -6,13 +6,15 @@
 
 Por que mudou: no TikTok, o original perdeu 70% do público até 0:23 e só 38% das views vieram do Para Você (contra 94% a 99% na Tempestade, no Pilatos e na Jezabel). As maiores quedas foram em "Se você já pensou isso..." e "Ela responde as cinco frases..." (`me-afastei-de-deus/desempenho.md`, 2026-12-16).
 
-> Esse cara pegou a herança, gastou tudo e, por conta disso, teve fome até quase comer a comida dos porcos. Voltou pra casa pra pedir pra ser empregado. Como você acha que o pai reagiu ao saber disso? A história destaca cinco ensinamentos. E a reação do pai quando soube o que o filho fez com a herança é surpreendente.
+> Esse cara pegou a herança, gastou tudo e, por conta disso, teve fome até quase comer a comida dos porcos. Voltou pra casa pra pedir pra ser empregado. Como você acha que o pai reagiu ao saber disso? A reação do pai quando soube o que o filho fez com a herança é surpreendente.
+
+Versão final do Giovanni (2026-12-17, 12:01): sem mencionar as cinco frases ("esse é o gancho e pronto"). A 1ª frase do corpo continua "A primeira frase é: tenho vergonha de voltar."
 
 Texto na tela, do 1º quadro até 3 s (`ganchoLargo`): COMO O PAI | REAGIU?
 
 Imagens da abertura: o rapaz no chiqueiro em close; o discurso ensaiado na estrada; o pai olhando a estrada. A corrida e o abraço ficam para a resposta, na 1ª frase.
 
-Pontos de NVI que o Mark apontou e o Giovanni manteve (2026-12-17): "quase comer" (Lucas 15:16 diz "desejava encher o estômago"); "ao saber disso" e "quando soube" (15:20-21: o pai o vê de longe e corre; o pedido vem depois do abraço); "ensinamentos" (o corpo do vídeo chama de "frases"); "é surpreendente" (frase de anúncio, o tipo que derrubou a abertura antiga).
+Pontos de NVI que o Mark apontou e o Giovanni manteve (2026-12-17): "quase comer" (Lucas 15:16 diz "desejava encher o estômago"); "ao saber disso" e "quando soube" (15:20-21: o pai o vê de longe e corre; o pedido vem depois do abraço); "é surpreendente" (frase de anúncio, o tipo que derrubou a abertura antiga).
 
 ## Aposta (v2)
 - **Gancho:** "Esse cara pegou a herança, gastou tudo e, por conta disso, teve fome até quase comer a comida dos porcos." (tipo: cena estranha, com pergunta ao espectador na 3ª frase)
