@@ -1,0 +1,30 @@
+# Prompt da arte da miniatura C do longo em inglês (miniatura-c-arte.jpg, 16:9), padrão de 2026-12-03 (AGENTS.md, "Capa e miniatura").
+# Pedido do Giovanni em 2026-12-17: a A teve CTR baixo; menos elementos, Jesus com a cruz ao fundo, Pilatos lavando as mãos, sem texto.
+# Para gerar no ChatGPT: anexe episodios/jezabel-historia/miniatura-arte.jpg como Imagem 1 e cole o texto abaixo da linha.
+#   Momento: Pilatos lava as mãos diante da multidão (Mateus 27:24); ao fundo, Jesus sai levando a cruz (João 19:16-17)
+#   Herói: Pilatos  Emoção: culpa (diz que é inocente, o rosto não acredita)  Luz: manhã, contraluz quente e vermelha
+#   Diferente da miniatura A em: Jesus com a cruz ao fundo (o que o título promete: "o homem que mandou Jesus para a cruz"),
+#   luz vermelha, só 3 elementos.
+#   Conferido na NVI: ele lavou as mãos em água e disse "Estou inocente do sangue deste homem" (27:24). O texto não diz que
+#   as mãos tinham sangue: o vermelho vem da luz refletida na água, não de sangue nas mãos. As duas cenas são de momentos
+#   seguidos (27:24-26 e Jo 19:16-17), juntas de propósito como contraste. Jesus fica pequeno, de costas, fora de foco.
+-----------------------------------------------------------------------------------------------------------------------
+
+WHAT TO CREATE: A YouTube thumbnail, 16:9 landscape, for a Bible-story video, with NO text. Story (Matthew 27:24; John 19:16-17): when the crowd started a riot, the Roman governor Pilate had water brought, washed his hands in front of the crowd and said he was innocent of this man's blood. Then he handed Jesus over to be crucified, and Jesus went out carrying his own cross.
+
+ROLE OF THE REFERENCE:
+- Image 1 controls ONLY the visual style: this stylized 3D animated feature-film look, the expressive adult faces, the rich materials, the saturated colors and the high contrast. Do NOT copy its characters, setting or composition.
+
+COMPOSITION: one continuous full-bleed scene, no split panels. Keep everything important inside the central area, with some empty margin on the left and right edges and at the very top and bottom (the image will be cropped).
+- Left third, very large (head and shoulders fill about 45% of the image height): Pilate, a Roman governor in his fifties, short grey hair, clean-shaven, white toga with a purple border. Expression: guilt he is trying to hide; eyes looking down at his own hands, eyebrows raised in the middle, lips pressed tight.
+- Bottom center, in the foreground, big and in sharp focus: his two hands over a bronze basin, water pouring over them and dripping. The water catches the red morning light so the drops glow deep red, like the color of blood, but it is clear water: no blood on his skin.
+- Right side, far in the background, small and out of focus: Jesus seen from behind, walking away down a stone street, bent under a heavy wooden cross, a silhouette against bright light. No face visible.
+Only these 3 elements: Pilate's face, his hands over the basin, Jesus with the cross far away.
+
+EXACT TEXT: none. No letters, no captions, no numbers, no logos, no watermark, no arrows, no circles, no borders, no frames.
+
+VISUAL STYLE: still from a high-end stylized 3D animated feature film, same style as Image 1. Early morning, a hazy golden-red sky behind the background, strong warm red-orange backlight from the right as a rim light on Pilate, soft fill light on his face. Dark vignette at the edges. High contrast. Palette: about 50-60% deep shadow and warm stone, 30-35% golden light, 10-15% saturated red in the water and the sky.
+
+RESTRICTIONS: no blood on Pilate's hands or anywhere on him; no crowd; no soldiers; no halos; Jesus never in close-up and his face never visible; no extra people; no modern objects; correct anatomy (faces, eyes, exactly five fingers on each hand); nothing essential in the bottom-right corner (the video length covers it).
+
+QUALITY: sharp focus on Pilate's face and on his hands with the glowing water; few large shapes with strong silhouettes, readable when reduced to 10% of its size.
