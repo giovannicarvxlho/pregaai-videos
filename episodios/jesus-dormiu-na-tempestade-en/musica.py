@@ -64,7 +64,10 @@ for f in sorted(os.listdir(os.path.join(PT, 'sons'))):
         dur_pt = len(pedaco) / SR
         dur_en = (mapa(b) - mapa(a)) if k < len(secs) - 1 else dur_pt * (mapa(b) - mapa(a)) / (b - a)
         fator = dur_pt / max(dur_en, 0.05)
-        y = tempo(pedaco, fator)
+        if fator > 1.3:  # encolher muito acelera o andamento: corta o fim do trecho, com fusão de 0,6 s
+            y = pedaco[:int(dur_en * SR)].copy(); m = min(len(y), int(0.6 * SR)); y[-m:] *= np.linspace(1, 0, m)[:, None]
+        else:
+            y = tempo(pedaco, fator)
         partes.append(y); log.append(f"{s['section_name']} {fator:.2f}")
         s['duration_ms'] = int(round(len(y) / SR * 1000))
         a = b
