@@ -584,4 +584,32 @@ const SCENES = [
 ];
 
 // ------------------------------------------------------------------ efeitos sonoros: [t (narração), 'nome' de assets/sons, volume 0 a 1, duração se for ambiente]
-const SOM = [];
+const SOM = [
+  [0.0, 'abertura', 0.7], [0.0, 'vento_deserto', 0.35, at(1)], [0.0, 'trevas_vento', 0.45, wtp(0, 'permissão')], [wtp(0, 'permissão') - 0.05, 'tambor', 0.7], [wtp(0, 'permissão'), 'luz_surge', 0.55], [wtp(0, 'bíblia') - 0.2, 'whoosh2', 0.35],
+  [wtp(1, 'deus') - 0.15, 'luz_surge', 0.4], [wtp(1, 'diabo') - 0.15, 'trevas_vento', 0.45, 1.6], [wtp(1, 'meio'), 'agarra', 0.4],
+  [wtp(2, 'não') + 0.02, 'chicote_a', 0.55], [wtp(2, 'não') + 0.05, 'baque', 0.5], [wtp(2, 'quatro'), 'tique', 0.0], [wtp(2, 'quatro') - 0.05, 'tinido_a', 0.3], [wtp(2, 'quatro') + 0.25, 'tinido_a', 0.3], [wtp(2, 'quatro') + 0.55, 'tinido_a', 0.3], [wtp(2, 'maior') - 0.2, 'sino_grave', 0.5],
+  [at(3), 'tenda_noite', 0.3, at(4) - at(3)], [wtp(3, 'cair') - 0.1, 'coracao', 0.5],
+  [at(4), 'vento_deserto', 0.35, at(7) - at(4)], [at(4) + 0.3, 'ovelha', 0.3], [at(4), 'trevas_vento', 0.4, at(5) - at(4)],
+  [wtp(5, 'diz') - 0.3, 'ceu_abre', 0.45], [wtp(5, 'nele'), 'luz_surge', 0.5],
+  [wtp(6, 'volta') - 0.1, 'trevas_vento', 0.6, 2.2], [wtp(6, 'volta'), 'tambor', 0.5], [wtp(6, 'poupe') - 0.3, 'ceu_abre', 0.5], [wtp(6, 'vida'), 'luz_surge', 0.5],
+  [wtp(7, 'duas') - 0.15, 'riser', 0.3], [wtp(7, 'duas'), 'pincel', 0.5], [wtp(7, 'duas') + 0.15, 'baque', 0.45], [wtp(7, 'linha') - 0.2, 'pincel', 0.55], [wtp(7, 'linha') + 0.1, 'sino_grave', 0.45],
+  [at(8), 'trevas_vento', 0.3, at(10) - at(8)], [wtp(8, 'tentar'), 'pano', 0.4], [wtp(8, 'suporta') - 0.05, 'tique', 0.0], [wtp(8, 'suporta'), 'luz_surge', 0.35],
+  [wtp(9, 'permitirá') - 0.3, 'ceu_abre', 0.45], [wtp(9, 'suportar'), 'ar_sobe', 0.35],
+  [wtp(10, 'escape') - 0.2, 'porta', 0.5], [wtp(10, 'escape'), 'luz_surge', 0.55],
+  [at(11), 'cidade_manha', 0.0], [at(11), 'grilos', 0.3, at(14) - at(11)], [at(11), 'trevas_vento', 0.45, at(12) - at(11)], [wtp(11, 'resiste'), 'baque', 0.45],
+  [wtp(12, 'submetamse') - 0.2, 'ceu_abre', 0.4], [wtp(12, 'resistam') - 0.05, 'whoosh2', 0.4], [wtp(12, 'fugirá') - 0.1, 'sugada', 0.55], [wtp(12, 'fugirá') + 0.05, 'trevas_vento', 0.5, 0.8],
+  [wtp(13, 'perto') - 0.2, 'luz_surge', 0.35], [wtp(13, 'não') - 0.03, 'tambor', 0.55], [wtp(13, 'não'), 'whoosh2', 0.35],
+  [at(14), 'luz_surge', 0.4], [wtp(14, 'separar') - 0.4, 'trevas_vento', 0.45, 1.0], [wtp(14, 'separar'), 'baque', 0.4], [wtp(14, 'amor') - 0.1, 'ceu_abre', 0.5],
+  [at(15), 'trevas_vento', 0.35, at(16) - at(15)],
+  [wtp(16, 'cai') - 0.1, 'baque', 0.65], [wtp(16, 'cai') - 0.05, 'pano', 0.35],
+  [at(17), 'tenda_noite', 0.3, at(19) - at(17)], [wtp(17, 'satanás') - 0.2, 'trevas_vento', 0.4, 1.5],
+  [wtp(17, 'peneirálos') - 0.15, 'areia_corrida', 0.5], [wtp(17, 'trigo'), 'malhar_trigo', 0.35],
+  [wtp(18, 'pediu'), 'tambor', 0.45], [wtp(18, 'permissão'), 'luz_surge', 0.5],
+  [wtp(19, 'orei') - 0.2, 'pano', 0.35], [wtp(19, 'fé') - 0.1, 'luz_surge', 0.4],
+  [at(20), 'fogo', 0.4, at(21) - at(20)], [at(20), 'grilos', 0.25, at(21) - at(20)], [wtp(20, 'caísse'), 'coracao', 0.5], [wtp(20, 'acabasse') - 0.2, 'lenha', 0.45],
+  [at(21), 'passaros', 0.35, at(22) - at(21)], [wtp(21, 'quando', 2) - 0.05, 'tambor', 0.45], [wtp(21, 'não') - 0.2, 'luz_surge', 0.45],
+  [wtp(22, 'nunca') - 0.05, 'sugada', 0.5], [wtp(22, 'nunca'), 'baque', 0.5],
+  [wtp(23, 'permissão'), 'sino_grave', 0.5], [wtp(23, 'permissão') + 0.05, 'luz_surge', 0.4],
+  [at(24), 'ceu_abre', 0.4],
+  [at(25) + 0.6, 'toque', 0.5], [T_APP, 'notificacao', 0.5], [T_APP + 1.2, 'toque', 0.45],
+].filter((c) => c[2] > 0);
