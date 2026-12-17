@@ -1,0 +1,26 @@
+# Prompt da arte da miniatura D do longo (miniatura-d-arte.jpg, 16:9), padrão de 2026-12-03 (AGENTS.md, "Capa e miniatura").
+# Variante para o "Testar e comparar" da miniatura C (2026-12-17). Na mesma conversa do ChatGPT da C, para o filho ficar igual.
+#   Momento: o abraço (Lucas 15:20)  Herói: o pai  Emoção: alívio e alegria em lágrimas  Luz: fim de tarde dourado
+#   Motivo para clicar: espetáculo emocional (o pai abraça o filho sujo que voltou pedindo para ser empregado)
+#   Diferente da C em: herói (o pai), momento (o abraço), lado (rosto à direita, texto à esquerda)
+#   Conferido na NVI: "correu para seu filho, e o abraçou e beijou" (15:20).
+-----------------------------------------------------------------------------------------------------------------------
+
+WHAT TO CREATE: A YouTube thumbnail, 16:9 landscape, for a Bible-story video, with NO text. Story (Luke 15:20): a young man who had wasted his whole inheritance came back home, dirty and in rags. While he was still far away, his father saw him, was filled with compassion, ran to him, hugged him and kissed him.
+
+ROLE OF THE REFERENCE:
+- Image 1 controls ONLY the visual style: this stylized 3D animated feature-film look, the expressive adult faces, the rich materials, the saturated colors and the high contrast. Do NOT copy its characters, setting or composition.
+
+COMPOSITION: one continuous full-bleed scene, no split panels, a very clean and simple background. Keep everything important inside the central area, with some empty margin on the left and right edges and at the very top and bottom (the image will be cropped).
+- RIGHT HALF, a tight close-up, very large (the father's face fills about 50% of the image height): THE FATHER, an old man with a grey beard and grey hair, a clean dark-red robe. Expression: overwhelming relief and joy, eyes closed tight with tears running down his cheeks, eyebrows raised, a trembling smile. He is hugging his son tightly, one big hand on the back of the son's head.
+- CENTER-RIGHT, in the foreground: THE SON seen from behind, his messy dark hair and his dirty, torn brown tunic, his face buried in his father's shoulder (we do not see his face).
+- Background: a clean warm sunset sky with soft bokeh, nothing else. Keep the left third of the image calm and empty.
+Only these 3 elements: the father's face, the son in rags, the sunset sky.
+
+EXACT TEXT: none. No letters, no captions, no numbers, no logos, no watermark, no arrows, no circles, no borders, no frames.
+
+VISUAL STYLE: still from a high-end stylized 3D animated feature film, same style as Image 1. Golden late-afternoon light from behind, a strong warm rim light around both heads, soft fill light on the father's face, the tears catching the light. High contrast. Palette: about 50% warm gold and orange (sky, light), 30% earthy browns (tunic, hair), 20% deep red (the father's robe).
+
+RESTRICTIONS: no pigs, no servants, no house, no other people, no halos, no modern objects; correct anatomy (faces, eyes, exactly five fingers on each hand, natural hug); nothing essential in the bottom-right corner (the video length).
+
+QUALITY: sharp focus on the father's face and tears; few large shapes with strong silhouettes, readable when reduced to 10% of its size.
