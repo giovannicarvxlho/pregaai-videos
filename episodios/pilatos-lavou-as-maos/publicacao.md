@@ -16,9 +16,9 @@ Longo de ~8:52 no molde do viral das 7 frases na cruz (mesma estrutura, abertura
 ### Vídeo longo: `youtube/longo.mp4`
 
 **Título**
-> POR QUE PILATOS LAVOU AS MÃOS? AS 7 TENTATIVAS
+> POR QUE PILATOS LAVOU AS MÃOS?
 
-43 letras. A frase de busca vem inteira no começo; "AS 7 TENTATIVAS" é a promessa que o vídeo paga, no molde das 7 frases.
+30 letras. Título trocado em 2026-12-17 (Giovanni), junto com a miniatura nova (opção A, `miniatura-sangue-arte.prompt.txt`), por causa do CTR baixo; antes era "POR QUE PILATOS LAVOU AS MÃOS? AS 7 TENTATIVAS".
 
 **Miniaturas para o "Testar e comparar"**
 
@@ -93,7 +93,7 @@ Se a decisão era dele, por que você acha que Pilatos nunca disse não? 👇
 Google Play e o logotipo do Google Play são marcas da Google LLC.
 ```
 
-**Capa:** escolha no app o quadro de ~1 s (o monte com as cruzes e "POR QUE ELE LAVOU AS MÃOS?"). **Vídeo relacionado:** o longo "POR QUE PILATOS LAVOU AS MÃOS? AS 7 TENTATIVAS" (no ar desde 08/12). **Configurações:** "Conteúdo para crianças": Não; "Conteúdo alterado ou sintético": Sim.
+**Capa:** escolha no app o quadro de ~1 s (o monte com as cruzes e "POR QUE ELE LAVOU AS MÃOS?"). **Vídeo relacionado:** o longo "POR QUE PILATOS LAVOU AS MÃOS?" (no ar desde 08/12). **Configurações:** "Conteúdo para crianças": Não; "Conteúdo alterado ou sintético": Sim.
 
 **Comentário fixado**
 ```
