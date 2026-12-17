@@ -276,3 +276,11 @@ Histórias bíblicas contadas do jeito que foram escritas, com os detalhes que a
 ```
 histórias bíblicas, crucificação de jesus, 7 frases de jesus na cruz, as sete palavras de jesus na cruz, jesus na cruz, paixão de cristo, o véu do templo, getsêmani, simão de cirene, salmo 22, mateus 27, lucas 23, joão 19, estudo bíblico, histórias da bíblia, semana santa, bíblia
 ```
+
+## Repost com a chamada nova (Facebook, 2026-12-17)
+
+Aprovado pelo Giovanni em 2026-12-17 ("ok, bora"). `instagram.json` + `instagram-cenas.js` (tools/instagram_longo.py e som_longo.py), sem narração nova: a chamada é a da `nova-jerusalem` (frases 38 a 40 e 77) e o "O link tá na bio." da tempestade.
+- Sai a parte 6 (inscrição e comentários) e, no fim, a pergunta, o comentário e a inscrição (frases 124 a 126).
+- Entra no meio: "Mas antes, uma pausa rápida. Se você quer ler a Bíblia todo dia e não sabe por onde começar, o aplicativo PregaAI monta um plano de leitura sob medida pra você. Agora tem pra iPhone e pra Android. O link tá na bio."
+- Entra no fim: "E o PregaAI tá no iPhone e no Android. O link tá na bio." e a tela final com os selos.
+- Texto no 1º quadro: "O QUE JESUS DISSE NA CRUZ?". Música: as peças do `sete-frases-na-cruz-novo`, seção por seção, presas às frases desta narração.
