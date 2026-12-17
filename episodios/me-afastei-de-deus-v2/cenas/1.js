@@ -217,14 +217,15 @@ const BLOCO_1 = (() => {
     const P = { x: 330, y: 860, s: 1.0 };
     const L = fig({ ...P, c: PAI, t, noShadow: true, bob: Math.sin(t * 1.4) * 2, face: { look: [1, -0.1] }, armL: { to: [-80, -170] }, armR: { to: [96, -240], hand: 'mitt' } });
     s += `<g filter="url(#jzSil)">${L.tudo}</g>`;
-    const p = E.inOut(prog(t, at(5), LIMITES[1]));
+    const p = E.inOut(prog(t, at(4), LIMITES[1]));
     return out(olhar(s, lerp(760, 600, p), lerp(520, 560, p), lerp(1.0, 1.12, p)), { vig: 1.25 });
   }
 
   // ---------------------------------------------------------------- linha do tempo (v2, 2026-12-17)
   // A abertura nova reaproveita os planos do bloco 2, tocados no tempo deles a partir do começo de cada um:
+  // A narração da parte 1 tem 4 frases, quebradas em 6 linhas no SEGS para as frases do resto do vídeo manterem o índice.
   // 0-1 o chiqueiro e a vontade de comer a comida dos porcos; 2 o discurso ensaiado na estrada; 3 o pai olhando a estrada
-  // (sem a corrida, que fica para a resposta); 4 os cinco balões em volta da pessoa de hoje; 5 o pai na porta, ao entardecer.
+  // (sem a corrida, que fica para a resposta); 4-5 o pai na porta, ao entardecer.
   const de = (k) => (t, a) => BLOCO_2.cenas[k].f(BLOCO_2.cenas[k].a + (t - a));
   const plano = (a, b, k, ref = null) => ({ a, b, f: (t) => de(k)(t, a), ref, cut: true });
   const cenas = [
@@ -232,13 +233,11 @@ const BLOCO_1 = (() => {
     plano(at(1), at(2), 13),
     plano(at(2), at(3), 16, 'Lucas 15:18-19'),
     plano(at(3), at(4), 20, 'Lucas 15:20'),
-    { a: at(4), b: at(5), f: scFrases, ref: null, cut: true, dark: true },
-    { a: at(5), b: LIMITES[1], f: scPai, ref: null, cut: true, dark: true },
+    { a: at(4), b: LIMITES[1], f: scPai, ref: null, cut: true, dark: true },
   ];
   const som = [
-    [0, 'abertura', 0.6], [0.15, 'sino_grave', 0.25],
-    ...[0, 1, 2, 3, 4].map((i) => [pw(4, 'cinco', i * 0.22), 'toque', 0.32]),
-    [at(5), 'vento_a', 0.3, LIMITES[1] - at(5)],
+    [0, 'abertura', 0.6], [0.15, 'sino_grave', 0.25], [0.3, 'porcos', 0.3], [at(2), 'passos_terra', 0.3],
+    [at(4), 'vento_a', 0.3, LIMITES[1] - at(4)],
   ];
   return { cenas, som };
 })();

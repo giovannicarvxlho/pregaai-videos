@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Som do curto 1 de me-afastei-de-deus, a partir da mixagem do longo (molde: episodios/jezabel-historia/som_curto3.py):
-#   python3 episodios/me-afastei-de-deus/som_curto.py [nome-da-saida]     (padrão: me-afastei-de-deus-curto-1-ig)
+#   python3 episodios/me-afastei-de-deus-v2/som_curto.py [nome-da-saida]     (padrão: me-afastei-de-deus-curto-1-ig)
 # O curto abre com uma frase nova (89, depois do fim do longo), com a voz da narração no nível da voz do longo e o fundo
 # do longo que vem logo antes do 1º trecho do longo no curto. Depois, os trechos do longo e o cartão final.
 # Precisa de out/me-afastei-de-deus-som.wav, -fundo.wav e -musica.wav (som.py --so-fundo --so-musica) e do mapa do corte

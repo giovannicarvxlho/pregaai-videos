@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 # Som do longo "Me afastei de Deus" (copiado de me-afastei-de-deus/som.py, a escola aprovada): música, efeitos e mixagem em cima do vídeo já renderizado (o vídeo não é recodificado).
 #
-#   node episodios/me-afastei-de-deus/tempos_som.cjs    (lê das cenas a lista de efeitos de cada bloco -> som.json)
-#   python3 episodios/me-afastei-de-deus/som.py          (out/me-afastei-de-deus.mp4 -> out/me-afastei-de-deus-som.mp4)
+#   node episodios/me-afastei-de-deus-v2/tempos_som.cjs    (lê das cenas a lista de efeitos de cada bloco -> som.json)
+#   python3 episodios/me-afastei-de-deus-v2/som.py          (out/me-afastei-de-deus.mp4 -> out/me-afastei-de-deus-som.mp4)
 #   --so-fundo   grava também out/me-afastei-de-deus-fundo.wav (música + efeitos, sem a voz), para medir
 #   --so-audio   não junta com o vídeo (só o .wav)
 #   --so-musica  grava também out/me-afastei-de-deus-musica.wav (só a música, como entra no fundo)

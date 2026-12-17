@@ -1,4 +1,4 @@
-// GERADO pelo montar.cjs a partir de cenas/: edite as peças em cenas/ e rode `node episodios/me-afastei-de-deus/montar.cjs`.
+// GERADO pelo montar.cjs a partir de cenas/: edite as peças em cenas/ e rode `node episodios/me-afastei-de-deus-v2/montar.cjs`.
 // ====================================================================== comum.js
 // Peças comuns do longo "Me afastei de Deus" (16:9, 1920×1080), carregadas antes dos blocos de cenas pelo montar.cjs.
 // Copiado do comum.js da jezabel-historia (o padrão aprovado em 28/11/2026) e adaptado:
@@ -746,7 +746,7 @@ const BLOCO_1 = (() => {
   }
   const POS = [[560, 230], [760, 120], [1160, 120], [1360, 230], [960, 70]];
   function scFrases(t) {
-    const t0 = wordTime(3, 'cinco'), tC = wordTime(3, 'coragem'), ult = E.inOut(prog(t, at(4) + 0.2, wordTime(4, 'principal')));
+    const t0 = wordTime(4, 'cinco'), tC = wordTime(4, 'ensinamentos'), ult = 0;
     const pesa = E.inOut(prog(t, tC - 0.1, tC + 0.6));
     let s = `<rect x="-600" y="-500" width="3120" height="2100" fill="#1B1626"/>` + brilho(960, 560, 900, 0.18 + 0.15 * ult);
     const r = rng(31);
@@ -766,8 +766,7 @@ const BLOCO_1 = (() => {
       s += OP(1 - 0.35 * pesa * (i < 4 ? 1 : 1 - ult), balao(x, y, rr, k, icone, [lerp(960 - x, 0, 0.4) * 0.5, 120]));
     }
     s += brilho(960, 230, 260, 0.45 * ult);
-    const [tx, ty] = tremor(t, wordTime(4, 'principal'), 7, 0.3);
-    return out(cam(s, 960, 540, 1 + 0.04 * prog(t, at(3), at(5)) + 0.06 * ult, tx, ty), { vig: 1.3 });
+    return out(cam(s, 960, 540, 1 + 0.06 * prog(t, at(4), at(5))), { vig: 1.3 });
   }
 
   // ---------------------------------------------------------------- 5. "E a resposta dela tá numa frase que o personagem..."
@@ -775,7 +774,6 @@ const BLOCO_1 = (() => {
   // horizonte. Em "repete duas vezes", saem dele duas ondas iguais; em "palavra por palavra", as duas se
   // sobrepõem certinho. Ninguém revela a frase.
   function scPai(t) {
-    const t2 = wordTime(5, 'duas'), tP = wordTime(5, 'palavra');
     let s = ceu('sangue', t, { solX: 1250, solY: 640 });
     s += hills(640, 60, 0.003, 11, '#5A3A3A') + hills(700, 40, 0.006, 13, '#4A2E30');
     // a estrada que sai da porta e some
@@ -788,38 +786,27 @@ const BLOCO_1 = (() => {
     const P = { x: 330, y: 860, s: 1.0 };
     const L = fig({ ...P, c: PAI, t, noShadow: true, bob: Math.sin(t * 1.4) * 2, face: { look: [1, -0.1] }, armL: { to: [-80, -170] }, armR: { to: [96, -240], hand: 'mitt' } });
     s += `<g filter="url(#jzSil)">${L.tudo}</g>`;
-    // as duas ondas
-    const onda = (k, d) => (k > 0 ? `<circle cx="${f1(P.x + 40)}" cy="${f1(P.y - 400)}" r="${f1(80 + 420 * k)}" fill="none" stroke="#FFE9B8" stroke-width="${f1(10 * (1 - k) + 2)}" opacity="${r3(0.8 * (1 - k))}" transform="translate(${d} 0)"/>` : '');
-    const k1 = prog(t, t2 - 0.1, t2 + 1.4), k2 = prog(t, t2 + 0.35, t2 + 1.85), junta = E.inOut(prog(t, tP - 0.2, tP + 0.5));
-    s += onda(k1, 0) + onda(k2, lerp(40, 0, junta));
-    // e, em "palavra por palavra", duas falas iguais de reticências no ar, uma sobre a outra
-    const fala = (x, y, op) => (op > 0.01 ? `<g transform="translate(${f1(x)} ${f1(y)})" opacity="${r3(op)}"><path d="M -120 -60 Q -120 -96 -84 -96 L 84 -96 Q 120 -96 120 -60 L 120 0 Q 120 36 84 36 L -40 36 L -70 70 L -64 36 L -84 36 Q -120 36 -120 0 Z" fill="#FFF6E8" ${stk(6)}/>` +
-      [-50, 0, 50].map((dx) => `<circle cx="${dx}" cy="-30" r="12" fill="${OL}"/>`).join('') + `</g>` : '');
-    const f1o = clamp(prog(t, t2, t2 + 0.3)), f2o = clamp(prog(t, t2 + 0.35, t2 + 0.65));
-    s += fala(lerp(640, 600, junta), lerp(360, 380, junta), f1o * (1 - 0.3 * junta)) + fala(lerp(560, 600, junta), lerp(400, 380, junta), f2o);
-    const p = E.inOut(prog(t, at(5), LIMITES[1]));
+    const p = E.inOut(prog(t, at(4), LIMITES[1]));
     return out(olhar(s, lerp(760, 600, p), lerp(520, 560, p), lerp(1.0, 1.12, p)), { vig: 1.25 });
   }
 
-  // ---------------------------------------------------------------- linha do tempo
-  const T34 = at(4);
+  // ---------------------------------------------------------------- linha do tempo (v2, 2026-12-17)
+  // A abertura nova reaproveita os planos do bloco 2, tocados no tempo deles a partir do começo de cada um:
+  // A narração da parte 1 tem 4 frases, quebradas em 6 linhas no SEGS para as frases do resto do vídeo manterem o índice.
+  // 0-1 o chiqueiro e a vontade de comer a comida dos porcos; 2 o discurso ensaiado na estrada; 3 o pai olhando a estrada
+  // (sem a corrida, que fica para a resposta); 4-5 o pai na porta, ao entardecer.
+  const de = (k) => (t, a) => BLOCO_2.cenas[k].f(BLOCO_2.cenas[k].a + (t - a));
+  const plano = (a, b, k, ref = null) => ({ a, b, f: (t) => de(k)(t, a), ref, cut: true });
   const cenas = [
-    { a: LIMITES[0], b: at(1), f: scChuva, ref: null, cut: true, dark: true },
-    { a: at(1), b: at(2), f: scRosto, ref: null, cut: true, dark: true },
-    { a: at(2), b: T2, f: scPorta, ref: null, cut: true, dark: true },
-    { a: T2, b: at(3), f: scJesus, ref: 'Lucas 15:1-3', cut: true },
-    { a: at(3), b: at(5), f: scFrases, ref: null, cut: true, dark: true },
-    { a: at(5), b: LIMITES[1], f: scPai, ref: 'Lucas 15:11-32', cut: true, dark: true },
+    plano(LIMITES[0], at(1), 12, 'Lucas 15:15-16'),
+    plano(at(1), at(2), 13),
+    plano(at(2), at(3), 16, 'Lucas 15:18-19'),
+    plano(at(3), at(4), 20, 'Lucas 15:20'),
+    { a: at(4), b: LIMITES[1], f: scPai, ref: null, cut: true, dark: true },
   ];
   const som = [
-    [0, 'abertura', 0.6], [0, 'chuva', 0.5, at(2) + 1.6], [0.15, 'sino_grave', 0.25],
-    [pw(1, 'salvação', -0.02), 'coracao', 0.55],
-    [at(2) + 0.1, 'porta', 0.3],
-    [T2 - 0.1, 'whoosh2', 0.45], [T2, 'brisa', 0.35, at(3) - T2], [T2 + 0.4, 'passaros', 0.25, at(3) - T2 - 0.4],
-    ...[0, 1, 2, 3, 4].map((i) => [pw(3, 'cinco', i * 0.22), 'toque', 0.32]),
-    [pw(3, 'coragem', -0.1), 'riser', 0.3],
-    [pw(4, 'principal', -0.02), 'tambor', 0.55],
-    [at(5), 'vento_a', 0.3, 6.6], [pw(5, 'duas', -0.1), 'ceu_abre', 0.3], [pw(5, 'palavra', 0.0), 'coracao', 0.3],
+    [0, 'abertura', 0.6], [0.15, 'sino_grave', 0.25], [0.3, 'porcos', 0.3], [at(2), 'passos_terra', 0.3],
+    [at(4), 'vento_a', 0.3, LIMITES[1] - at(4)],
   ];
   return { cenas, som };
 })();

@@ -1,7 +1,7 @@
 // Revisão de um bloco de cenas, sem depender dos outros blocos (cada bloco tem sua pasta em out/ma/bK/):
-//   node episodios/me-afastei-de-deus/ver.cjs 3                         um quadro do meio de cada cena do bloco 3
-//   node episodios/me-afastei-de-deus/ver.cjs 3 101.2 101.5 ...         esses instantes
-//   node episodios/me-afastei-de-deus/ver.cjs 3 --de 94 --ate 104 --qps 4   o movimento: 4 quadros por segundo
+//   node episodios/me-afastei-de-deus-v2/ver.cjs 3                         um quadro do meio de cada cena do bloco 3
+//   node episodios/me-afastei-de-deus-v2/ver.cjs 3 101.2 101.5 ...         esses instantes
+//   node episodios/me-afastei-de-deus-v2/ver.cjs 3 --de 94 --ate 104 --qps 4   o movimento: 4 quadros por segundo
 // Grava os PNG em out/ma/bK/prev/ (o nome é o instante) e junta tudo em out/ma/bK/folha.png (4 colunas).
 // Erros de JavaScript das cenas saem no terminal como "ERRO:". Com --todo, usa o scenes.js do vídeo inteiro.
 const { execFileSync } = require('child_process');
@@ -18,7 +18,7 @@ const de = opt('--de'), ate = opt('--ate'), qps = opt('--qps') || 4, cols = opt(
 let times = args.slice(todo ? 0 : 1).filter((a, i, arr) => !a.startsWith('--') && !(i > 0 && arr[i - 1].startsWith('--'))).map(Number).filter((x) => !Number.isNaN(x));
 (async () => {
   let ep, dir;
-  if (todo) { execFileSync('node', [path.join(AQUI, 'montar.cjs')], { stdio: 'inherit' }); ep = 'me-afastei-de-deus'; dir = path.join(RAIZ, 'out', 'ma', 'todo'); }
+  if (todo) { execFileSync('node', [path.join(AQUI, 'montar.cjs')], { stdio: 'inherit' }); ep = 'me-afastei-de-deus-v2'; dir = path.join(RAIZ, 'out', 'ma', 'todo'); }
   else { execFileSync('node', [path.join(AQUI, 'montar.cjs'), String(k)], { stdio: 'inherit' }); ep = `../out/ma/b${k}`; dir = path.join(RAIZ, 'out', 'ma', `b${k}`); }
   const prev = path.join(dir, 'prev');
   fs.rmSync(prev, { recursive: true, force: true });

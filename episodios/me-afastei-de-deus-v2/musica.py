@@ -2,7 +2,7 @@
 # Música do longo "Me afastei de Deus" (copiado de jezabel-historia/musica.py): peças da ElevenLabs Music (music_v1, plano de composição com seções), cada seção com a
 # duração do trecho da narração que ela acompanha, para a música mudar onde a cena muda. Gera só o que ainda não
 # existe em sons/ (cada geração gasta crédito); --refazer <nome> gera aquela de novo.
-#   python3 episodios/me-afastei-de-deus/musica.py [--so-plano] [--so ato1,vinha] [--refazer ato1]
+#   python3 episodios/me-afastei-de-deus-v2/musica.py [--so-plano] [--so ato1,vinha] [--refazer ato1]
 import json, os, re, subprocess, sys, urllib.error, urllib.request
 
 AQUI = os.path.dirname(os.path.abspath(__file__))

@@ -4,7 +4,7 @@
 #   2. insere pausas depois de algumas frases, para a animação ter tempo (o fogo, as pedras, a flecha, a queda),
 #      e desloca os tempos do data.js;
 #   3. mede a abertura da boca na própria voz (BOCA), que as cenas usam para quem fala mexer a boca no ritmo certo.
-#   python3 episodios/me-afastei-de-deus/preparar.py        (numpy e ffmpeg)
+#   python3 episodios/me-afastei-de-deus-v2/preparar.py        (numpy e ffmpeg)
 # Refaça sempre por aqui: rodar o tempos.py sozinho apaga as pausas e a BOCA do data.js.
 import os, re, subprocess, sys
 import numpy as np

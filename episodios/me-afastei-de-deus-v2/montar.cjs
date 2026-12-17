@@ -7,8 +7,8 @@
 //       const BLOCO_3 = (() => { ...funções...; return { cenas: [{ a, b, f, ref, dark, cut }, ...], som: [[t, 'nome', vol], ...] }; })();
 //     O bloco k cobre de LIMITES[k - 1] a LIMITES[k] (comum.js). Bloco que ainda não existe vira um cartão de espera.
 //
-//   node episodios/me-afastei-de-deus/montar.cjs        grava episodios/me-afastei-de-deus/scenes.js (o vídeo inteiro)
-//   node episodios/me-afastei-de-deus/montar.cjs 3      grava out/ma/b3/ (data.js + scenes.js só com o bloco 3), para
+//   node episodios/me-afastei-de-deus-v2/montar.cjs        grava episodios/me-afastei-de-deus-v2/scenes.js (o vídeo inteiro)
+//   node episodios/me-afastei-de-deus-v2/montar.cjs 3      grava out/ma/b3/ (data.js + scenes.js só com o bloco 3), para
 //                                                     revisar um bloco sem depender dos outros (ver.cjs)
 const fs = require('fs');
 const path = require('path');
@@ -19,7 +19,7 @@ const N = 9;
 const ler = (f) => fs.readFileSync(path.join(AQUI, 'cenas', f), 'utf8');
 const existe = (k) => fs.existsSync(path.join(AQUI, 'cenas', `${k}.js`));
 const espera = (k) => `const BLOCO_${k} = { cenas: [{ a: LIMITES[${k - 1}], b: LIMITES[${k}], f: (t) => aguarda(t, ${k}), ref: null, dark: true }], som: [] };\n`;
-const cab = '// GERADO pelo montar.cjs a partir de cenas/: edite as peças em cenas/ e rode `node episodios/me-afastei-de-deus/montar.cjs`.\n';
+const cab = '// GERADO pelo montar.cjs a partir de cenas/: edite as peças em cenas/ e rode `node episodios/me-afastei-de-deus-v2/montar.cjs`.\n';
 
 const arg = process.argv[2];
 const k = arg == null ? null : /^\d+$/.test(arg) ? Number(arg) : arg; // um nome (ex.: _catalogo) monta cenas/<nome>.js, que define o próprio BLOCO_<nome>
