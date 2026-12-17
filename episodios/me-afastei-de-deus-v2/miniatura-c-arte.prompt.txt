@@ -1,0 +1,28 @@
+# Prompt da arte da miniatura C do longo (miniatura-c-arte.jpg, 16:9), padrão de 2026-12-03 (AGENTS.md, "Capa e miniatura").
+# Pedido do Giovanni (2026-12-17): miniatura melhor que a A (nota 25 no Optimize: cortar mais perto do rosto, fundo limpo, menos poluição).
+# Para gerar no ChatGPT: anexe a referência de estilo (episodios/jezabel-historia/miniatura-arte.jpg) como Imagem 1 e cole o texto abaixo da linha.
+#   Momento: o filho, sujo e de joelhos, volta para casa (Lucas 15:17-20)  Herói: o filho  Emoção: vergonha e medo  Luz: fim de tarde, sol quente atrás do pai
+#   Motivo para clicar: curiosidade (o pai vem correndo, mas o rosto do pai não aparece: "como o pai reagiu?")
+#   Diferente da capa do Short (filho no chiqueiro, luz escura e laranja) em: momento (a volta), close no rosto, o pai ao fundo
+#   Conferido na NVI: "estando ainda longe, seu pai o viu e, cheio de compaixão, correu para seu filho" (15:20). O texto não diz que o filho se ajoelhou:
+#   por isso ele está só de cabeça baixa, de pé. Lado direito livre para o texto do capaTexto().
+-----------------------------------------------------------------------------------------------------------------------
+
+WHAT TO CREATE: A YouTube thumbnail, 16:9 landscape, for a Bible-story video, with NO text. Story (Luke 15:17-20): a young man who had wasted his whole inheritance and ended up feeding pigs decided to go back home and ask his father to take him as a hired worker. While he was still far away, his father saw him and ran to him.
+
+ROLE OF THE REFERENCE:
+- Image 1 controls ONLY the visual style: this stylized 3D animated feature-film look, the expressive adult faces, the rich materials, the saturated colors and the high contrast. Do NOT copy its characters, setting or composition.
+
+COMPOSITION: one continuous full-bleed scene, no split panels, a very clean and simple background. Keep everything important inside the central area, with some empty margin on the left and right edges and at the very top and bottom (the image will be cropped).
+- LEFT HALF, a tight close-up, very large (the face fills about 55% of the image height, cropped at the shoulders): THE YOUNG MAN, early twenties, thin, messy dark hair, short scruffy beard, dirt smudges on his cheeks, a torn and dirty brown tunic. Expression: shame and fear, eyes wet with tears and looking up from under his eyebrows toward the right, eyebrows raised and pulled together, lips pressed together.
+- RIGHT HALF, far in the background, small and slightly out of focus: his FATHER, an old man with a grey beard in a long robe, running toward him on a dirt road with his arms open. His face is too small and blurred to read.
+- Background: a clean warm sunset sky and a simple hill with the road, nothing else. Keep the upper right area of the sky calm and empty.
+Only these 3 elements: the son's face, the father running, the road at sunset.
+
+EXACT TEXT: none. No letters, no captions, no numbers, no logos, no watermark, no arrows, no circles, no borders, no frames.
+
+VISUAL STYLE: still from a high-end stylized 3D animated feature film, same style as Image 1. Golden late-afternoon light: a warm orange and gold sky behind the father, strong warm rim light on the side of the son's face and hair, soft fill light on his face, tears catching the light. High contrast. Palette: about 50% warm orange and gold (sky, light), 35% earthy browns (tunic, hair, road), 15% soft blue-grey in the shadows of his face.
+
+RESTRICTIONS: no pigs, no fence, no other people, no houses in the foreground, no halos, no modern objects; the son is standing with his head slightly lowered, not kneeling; correct anatomy (faces, eyes, exactly five fingers on each hand); nothing essential in the bottom-right corner (the video length).
+
+QUALITY: sharp focus on the son's eyes and tears; few large shapes with strong silhouettes, readable when reduced to 10% of its size.
