@@ -23,7 +23,14 @@ Mark recorded four details most people skip: the other boats on that crossing, J
 
 📖 Bible: Mark 4:35-41 (BSB)
 
-CAPITULOS
+⏱️ Chapters
+00:00 Why did Jesus sleep in the storm?
+00:41 Answer 1: the other boats
+01:24 Answer 2: the storm and the sleep
+02:32 Answer 3: the cry
+03:09 The sea goes quiet
+03:40 Answer 4: the question
+04:12 Who is this?
 
 #biblestories #jesus #mark4
 ```
