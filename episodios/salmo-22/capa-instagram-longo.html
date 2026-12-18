@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Capa do longo no Instagram: Deus abandonou Jesus na cruz?</title>
+<style>
+html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #111; }
+svg { position: absolute; inset: 0; -webkit-font-smoothing: antialiased; }
+/* Longo no Instagram (@pregaai_portugues, 2026-12-22): o motivo da miniatura B em pé, sem texto (regra de 2026-12-04):
+   um mestre da lei zombando, de perto (Mateus 27:41-43), e a cruz em silhueta na luz quente atrás.
+   Rosto e cruz no miolo 3:4 (y 240 a 1680); canto de baixo à esquerda livre. */
+</style>
+</head>
+<body>
+<svg id="art" viewBox="656 0 607.5 1080" width="1080" height="1920" preserveAspectRatio="xMidYMid slice"></svg>
+<script src="data.js"></script>
+<script src="../../lib.js"></script>
+<script src="../../capa-lib.js"></script>
+<script src="scenes.js"></script>
+<script src="capas.js"></script>
+<script>
+function vZomba() {
+  const M = MESTRE(1304);
+  let s = capaFundo([[0, '#07060B'], [0.55, '#1A0F14'], [1, '#4A1A0E']]);
+  s += capaLuz(1040, 330, 480, '#FF6A13', 0.9) + capaRaios(1040, 320, 1000, 12, '#FFB347', 0.16, 3);
+  s += hill(1040, 520, 600, '#070505', '#000') + crossFig(1040, 540, 0.6, { plaque: true, fill: '#030202', rim: '#FF8A3C', bow: 0.3 });
+  s += capaMotas(680, 60, 560, 500, 18, 31, '#FFC98A', 0.6);
+  s += retrato({ ...M, x: 930, y: 700, s: 0.78, mood: 'culpa', look: [0.6, -0.4], lado: 1, luz: '#FF9A4A', id: 'ig1' });
+  return s + capaVinheta(0.5, '50%', '50%', '85%');
+}
+window.ready = Promise.resolve().then(() => { document.getElementById('art').innerHTML = DEFS + vZomba(); });
+</script>
+</body>
+</html>
