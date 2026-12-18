@@ -35,6 +35,8 @@ pregaai.com/?utm_source=youtube&utm_medium=descricao&utm_campaign=satanas-pediu-
 
 ## TikTok
 
+**Vídeo:** `tiktok/curto-01.mp4` · **Capa:** `tiktok/curto-01-capa.jpg`
+
 **Legenda**
 ```
 O diabo tem que pedir permissão. E isso tá na Bíblia. Os 4 limites de Satanás, e a oração de Jesus por Pedro na noite em que ele ia cair. 📖 Jó 1:12; 2:6; 1 Coríntios 10:13; Tiago 4:7; Romanos 8:38-39; Lucas 22:31-32
@@ -50,6 +52,8 @@ Quer começar 2027 com um plano bíblico feito sob medida pra você? Procure Pre
 ```
 
 ## Instagram
+
+**Vídeo:** `instagram/curto-01.mp4` (vale também para o Facebook) · **Capa:** `instagram/curto-01-capa.jpg`
 
 **Legenda**
 ```
