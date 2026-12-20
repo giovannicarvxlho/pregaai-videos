@@ -149,7 +149,7 @@ print(f'voz na fala: {Lv:.1f} dB RMS; fala em {100 * (fala > 0.5).mean():.0f}% d
 H0 = at(87) - 425.35
 H1 = SEGS[100][0] - 504.25
 h = lambda t: t + (H0 if t < 504.0 else H1)
-T_TU = pw(99, 'Tu'); T_FALADO = T_TU - 0.54; T_VE99 = fim(99)
+T_TU = pw(99, 'You'); T_FALADO = T_TU - 0.54; T_VE99 = fim(99)
 T_SEM, T_FONTE = h(463.99), h(473.75)
 
 # NIVEL: o volume da música em dB em relação à voz, (sob a fala, na pausa), por seção de cada peça
@@ -245,39 +245,39 @@ for i in (23, 28, 41, 50, 67, 80, 99, 111):
 MEM = 'highpass=f=300,lowpass=f=2600'                     # som de lembrança (as cenas em sépia)
 A = at
 # bloco 1: os três relances do gancho
-amb('fogo', A(2), A(3), -39, ent=0.3, sai=0.4); amb('vento_deserto', A(3), A(4), -40, taxa=1.18, ent=0.3, sai=0.4); amb('fogo', pw(4, 'fogo'), A(5), -38, taxa=1.1, ent=0.2, sai=0.5)
+amb('fogo', A(2), A(3), -39, ent=0.3, sai=0.4); amb('vento_deserto', A(3), A(4), -40, taxa=1.18, ent=0.3, sai=0.4); amb('fogo', pw(4, 'fire'), A(5), -38, taxa=1.1, ent=0.2, sai=0.5)
 # bloco 2: Jacó, de noite
 amb('grilos', A(11), A(13) + 1.0, -43, ent=1.0, sai=1.5)
 # bloco 3: o deserto de Horebe e a sarça, que queima até o fim do bloco
 amb('vento_deserto', A(14), A(15) + 2.0, -40, ent=0.5, sai=2.0)
-amb('fogo', pw(15, 'sarça') - 0.3, A(18), -39, ent=0.8, sai=1.0, p=0.2); amb('fogo', A(18) - 0.5, LIM[3] - 0.3, -43, taxa=0.95, p=0.2, ent=1.0, sai=0.8)
-amb('multidao', pw(18, 'opressão') - 0.3, A(19), -40, af=MEM, ent=0.6, sai=0.6); amb('projetor', pw(18, 'opressão') - 0.3, A(19), -45, ent=0.3, sai=0.4)
+amb('fogo', pw(15, 'bush') - 0.3, A(18), -39, ent=0.8, sai=1.0, p=0.2); amb('fogo', A(18) - 0.5, LIM[3] - 0.3, -43, taxa=0.95, p=0.2, ent=1.0, sai=0.8)
+amb('multidao', pw(18, 'affliction') - 0.3, A(19), -40, af=MEM, ent=0.6, sai=0.6); amb('projetor', pw(18, 'affliction') - 0.3, A(19), -45, ent=0.3, sai=0.4)
 # bloco 4: a espera, de noite, no acampamento · a tenda de dia · o menino
 amb('tenda_noite', A(25), A(28), -40, ent=0.6, sai=1.0); amb('grilos', A(26), A(28), -45, ent=1.5, sai=1.0)
-amb('vento_deserto', A(28), pw(28, 'Eu') - 0.2, -45, taxa=0.9, ent=0.8, sai=0.4)
+amb('vento_deserto', A(28), pw(28, 'I') - 0.2, -45, taxa=0.9, ent=0.8, sai=0.4)
 amb('tenda_noite', A(30), A(33), -42, taxa=1.12, ent=0.8, sai=1.0); amb('passaros', A(33), A(34) + 0.3, -41, ent=0.5, sai=0.8)
 amb('vento_deserto', A(34), LIM[4] - 0.2, -44, taxa=1.18, ent=0.6, sai=0.5)
 # bloco 5: o povo andando no deserto de Sur · a queixa · a água boa
 amb('vento_deserto', A(35), A(40), -42, ent=0.6, sai=1.5); amb('caminhada_povo', A(36), A(38), -35, ent=1.0, sai=1.2)
 amb('multidao', A(39), A(40) + 0.3, -36, ent=0.4, sai=0.8)
-amb('fonte', pw(40, 'ficou') - 0.2, pw(41, 'Eu') - 0.2, -40, taxa=0.9, ent=0.6, sai=0.6); amb('fonte', A(42), LIM[5] - 0.2, -39, taxa=0.9, ent=0.5, sai=0.6); amb('passaros', A(42), LIM[5] - 0.2, -45, ent=0.8, sai=0.6)
+amb('fonte', pw(40, 'turned') - 0.2, pw(41, 'I') - 0.2, -40, taxa=0.9, ent=0.6, sai=0.6); amb('fonte', A(42), LIM[5] - 0.2, -39, taxa=0.9, ent=0.5, sai=0.6); amb('passaros', A(42), LIM[5] - 0.2, -45, ent=0.8, sai=0.6)
 # bloco 6: a batalha ao longe, que sobe e desce com as mãos de Moisés · o vento da colina
 amb('batalha_longe', A(44), A(45) + 0.5, -33, ent=0.4, sai=1.0)
 amb('batalha_longe', A(45), A(47), -41, taxa=0.95, ent=1.0, sai=0.6); amb('vento_deserto', A(45), A(50), -43, taxa=1.15, ent=1.0, sai=1.0)
-amb('batalha_longe', A(47), pw(47, 'Quando'), -38, ent=0.5, sai=0.5); amb('batalha_longe', pw(47, 'Quando') - 0.3, A(48) + 0.3, -33, taxa=0.9, ent=0.5, sai=0.6)
+amb('batalha_longe', A(47), pw(47, 'When'), -38, ent=0.5, sai=0.5); amb('batalha_longe', pw(47, 'When') - 0.3, A(48) + 0.3, -33, taxa=0.9, ent=0.5, sai=0.6)
 amb('batalha_longe', A(48), A(50) + 0.4, -40, taxa=0.97, ent=0.6, sai=1.2)
 amb('vento_deserto', A(51), LIM[6] - 0.2, -44, taxa=1.1, ent=0.5, sai=0.5)
 # bloco 8: a caverna · o tanque de prensar uvas, debaixo da árvore · o fogo da rocha
-amb('caverna', pw(57, 'O'), A(58), -35, ent=0.6, sai=0.8)
+amb('caverna', pw(57, 'people'), A(58), -35, ent=0.6, sai=0.8)
 amb('malhar_trigo', A(58) + 0.4, A(59) + 0.2, -31, ent=0.3, sai=0.5, p=-0.15)
-amb('brisa', A(59), pw(64, 'fogo') - 0.2, -43, ent=1.5, sai=0.6); amb('fogo', pw(64, 'fogo'), A(67), -37, taxa=1.05, ent=0.2, sai=2.0)
+amb('brisa', A(59), pw(64, 'fire') - 0.2, -43, ent=1.5, sai=0.6); amb('fogo', pw(64, 'fire'), A(67), -37, taxa=1.05, ent=0.2, sai=2.0)
 amb('brisa', A(68), LIM[8] - 0.2, -43, ent=0.4, sai=0.5)
 # bloco 9: a subida · a noite da ordem · o caminho · o alto do monte · o rio (João e o Cordeiro)
 amb('vento_deserto', A(69), A(71), -42, taxa=1.1, ent=0.6, sai=1.0)
 amb('grilos', A(71), A(72), -43, ent=1.0, sai=1.0); amb('tenda_noite', A(71), A(72), -45, taxa=0.92, ent=1.0, sai=1.0)
 amb('vento_deserto', A(72), A(77), -41, taxa=1.18, p=-0.1, ent=1.0, sai=1.0); amb('passos_pedra', A(72) + 0.3, A(77) - 0.3, -35, taxa=0.94, p=0.1, ent=0.6, sai=1.0)
-amb('vento_deserto', A(77), pw(80, 'Jeová') - 0.3, -38, taxa=1.28, ent=1.0, sai=0.8)
-amb('agua', pw(82, 'Quando') - 0.3, LIM[9] - 0.3, -41, ent=1.0, sai=1.0)
+amb('vento_deserto', A(77), pw(80, 'Jehovah') - 0.3, -38, taxa=1.28, ent=1.0, sai=0.8)
+amb('agua', pw(82, 'When') - 0.3, LIM[9] - 0.3, -41, ent=1.0, sai=1.0)
 # bloco 11 (o piloto)
 W0 = h(425.35)
 amb('vento_deserto', W0, h(446.9), -45, taxa=0.92, ent=0.3)                       # o acampamento de Abrão: ar parado
@@ -289,12 +289,12 @@ amb('vento_deserto', T_FONTE, h(501.4), -44, taxa=1.08, p=-0.2, ent=1.5, sai=1.0
 amb('fonte', SEGS[100][0] - 0.25, LIM[11] - 0.2, -41, taxa=0.94, p=0.25, ent=1.5, sai=0.5)   # de volta à fonte, mais baixo
 amb('fogo', h(513.1), h(515.7), -40, ent=0.4, sai=0.6, af=MEM)                     # a lembrança da sarça
 # bloco 12: o mesmo deserto, anos depois · a fonte
-amb('vento_deserto', A(104), A(108), -38, taxa=0.95, p=0.1, ent=0.8, sai=1.5); amb('fonte', pw(108, 'E') - 0.2, LIM[12] - 0.2, -37, p=0.2, ent=0.6, sai=0.6)
+amb('vento_deserto', A(104), A(108), -38, taxa=0.95, p=0.1, ent=0.8, sai=1.5); amb('fonte', pw(108, 'And') - 0.2, LIM[12] - 0.2, -37, p=0.2, ent=0.6, sai=0.6)
 # bloco 13: as lembranças · Hagar na fonte · quem se sente invisível hoje, de noite
-amb('projetor', pw(110, 'Não') - 0.1, A(111), -45, ent=0.3, sai=0.4); amb('fogo', pw(110, 'Não'), pw(110, 'Nem'), -40, af=MEM, ent=0.3, sai=0.4)
-amb('vento_deserto', pw(110, 'Nem'), A(111), -42, taxa=1.2, af=MEM, ent=0.3, sai=0.4)
+amb('projetor', pw(110, 'Not') - 0.1, A(111), -45, ent=0.3, sai=0.4); amb('fogo', pw(110, 'Not'), pw(110, 'Not', 2), -40, af=MEM, ent=0.3, sai=0.4)
+amb('vento_deserto', pw(110, 'Not', 2), A(111), -42, taxa=1.2, af=MEM, ent=0.3, sai=0.4)
 amb('fonte', A(111), pw(111, 'El') - 0.3, -39, taxa=0.94, p=0.25, ent=0.8, sai=0.5); amb('vento_deserto', A(111), pw(111, 'El') - 0.3, -45, ent=0.8, sai=0.5)
-amb('grilos', A(112), pw(112, 'ela') - 0.2, -47, ent=1.0, sai=0.8); amb('vento_deserto', pw(112, 'ela') - 0.3, pw(112, 'E') + 0.2, -42, ent=0.6, sai=0.8)
+amb('grilos', A(112), pw(112, 'she') - 0.2, -47, ent=1.0, sai=0.8); amb('vento_deserto', pw(112, 'she') - 0.3, pw(112, 'And') + 0.2, -42, ent=0.6, sai=0.8)
 
 # ------------------------------------------------------------------ efeitos
 # 1) Os da lista das cenas (som.json: o instante vem da animação). REGRAS diz o que cada amostra vira; a variação de
@@ -360,14 +360,14 @@ for c in T['SOM']:
 
 # 2) Os de cada nome: a luz quando o nome em hebraico entra, cada vez numa altura; o sino só no sétimo
 for i, n in N_DO_NOME.items():
-    if n == 1: tn = pw(23, 'Eu')
+    if n == 1: tn = pw(23, 'I')
     elif n == 7: tn = pw(111, 'El')
-    else: tn = pw(i, 'El' if n == 2 else 'Jeová')
+    else: tn = pw(i, 'El' if n == 2 else 'Jehovah')
     if n < 7: som('luz_surge', tn - 0.05, pk=-24, taxa=2 ** ((n - 5) / 12), ini=0.25, rev=0.4, sai=1.0, p=[-0.15, 0.15][n % 2])
 som('sino_nome', pw(111, 'El') - 0.04, pk=-16, rev=0.3, sai=2.5); som('luz_surge', pw(111, 'El') + 0.05, pk=-24, taxa=0.8, rev=0.4, sai=1.0)
 
 # 3) Os que a lista das cenas não tinha
-som('lenha', A(72) + 0.5, pk=-24, p=-0.2); som('lenha', pw(72, 'Abraão') - 0.2, pk=-27, taxa=1.15, p=0.2)       # Isaque com a lenha nos ombros
+som('lenha', A(72) + 0.5, pk=-24, p=-0.2); som('lenha', pw(72, 'Abraham') - 0.2, pk=-27, taxa=1.15, p=0.2)       # Isaque com a lenha nos ombros
 som('ar_sobe', A(2) - 0.15, pk=-27, taxa=1.0, dur=0.9, sai=0.3); som('ar_sobe', A(3) - 0.15, pk=-28, taxa=1.15, dur=0.8, sai=0.3); som('ar_sobe', A(4) - 0.15, pk=-28, taxa=0.9, dur=0.9, sai=0.3)   # os três relances
 som('ar_sobe', A(70) - 0.1, pk=-28, taxa=0.9, dur=1.2, sai=0.4)                                                # "Lembra do menino": a cena volta
 som('areia_passos', A(105) + 0.2, pk=-25, taxa=0.9, p=0.15, sai=0.5)                                           # mandada embora
@@ -390,7 +390,7 @@ som('pano_veu', h(485.4), pk=-27, taxa=0.9, p=0.2)                              
 som('ar_sobe', h(498.55), pk=-24, taxa=0.8, sai=0.05)                                    # o fôlego antes do nome
 som('sino_nome', T_TU - 0.04, pk=-15, rev=0.3, sai=2.5)                                  # "Tu és o Deus que me vê": o sino do nome
 som('luz_surge', T_TU + 0.05, pk=-23, taxa=0.8, rev=0.4, sai=1.0)
-som('tambor', pw(102, 'Visto') - 0.03, pk=-25, rev=0.2); som('tambor', pw(102, 'Escutado') - 0.03, pk=-26, taxa=0.84, rev=0.2)   # as duas palavras da sarça, como lá
+som('tambor', pw(102, 'Seen') - 0.03, pk=-25, rev=0.2); som('tambor', pw(102, 'Heard') - 0.03, pk=-26, taxa=0.84, rev=0.2)   # as duas palavras da sarça, como lá
 som('sino_nome', h(526.3), pk=-17, rev=0.35, sai=1.0)                                    # o nome de novo, baixo, para fechar
 
 # ------------------------------------------------------------------ mixagem

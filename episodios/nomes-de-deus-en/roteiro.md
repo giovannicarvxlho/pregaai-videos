@@ -2,6 +2,16 @@
 
 **Status: aprovado pelo Giovanni em 2026-12-20 ("pode fazer").** Tradução linha por linha do roteiro aprovado em 2026-12-15 (mesmas 126 frases e partes, para as cenas servirem sem redesenho). Versículos conferidos na BSB (`bible_verses`, translation bsb); nomes Jehovah Jireh, Nissi e Shalom como estão na KJV (Gn 22:14, Êx 17:15, Jz 6:24); El Shaddai, Jehovah Rapha e El Roi com "In Hebrew". Corte: os mesmos 7 cortes do `corte.json` da origem.
 
+## Aposta
+- **Gancho:** "Who was the only person who ever gave God a name?" (tipo: pergunta com mistério, o mesmo do português)
+- **Origem do tema:** canal (o longo em português fez 181 mil no Instagram e 111 mil no TikTok, pulo de 31,4% no IG)
+- **O que muda em relação ao último vídeo do mesmo formato:** primeiro longo em inglês que não é Pilatos nem a cruz; mesmo roteiro e corte do português, voz Brian e BSB.
+- **Previsão (Instagram @pregaai.app, 48 h):** views 2 mil a 150 mil; ~30% de chance de passar de 50 mil; pulo abaixo de 40% se o gancho segurar como no português. Confiança: baixa (a conta tem 901 seguidores e só o Pilatos passou de 4 mil).
+- **Curtos:** não há curtos em inglês por enquanto.
+- **Para quem a pessoa manda:** alguém que se sente invisível ou esquecido.
+- **Momento para mandar a alguém:** "You are the God who sees me."
+- **Se errar, o que isso ensina:** se o pulo ficar perto do português e as views não, o problema é a distribuição da conta em inglês, não o vídeo.
+
 Texto no 1º quadro: "WHO GAVE GOD A *NAME*?"
 
 ## O que muda em relação ao português
