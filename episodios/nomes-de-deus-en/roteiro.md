@@ -1,6 +1,6 @@
 # Who gave God a name? (English long, from nomes-de-deus)
 
-**Status: aguardando validação do Giovanni.** Tradução linha por linha do roteiro aprovado em 2026-12-15 (mesmas 126 frases e partes, para as cenas servirem sem redesenho). Versículos conferidos na BSB (`bible_verses`, translation bsb); nomes Jehovah Jireh, Nissi e Shalom como estão na KJV (Gn 22:14, Êx 17:15, Jz 6:24); El Shaddai, Jehovah Rapha e El Roi com "In Hebrew". Corte: os mesmos 7 cortes do `corte.json` da origem.
+**Status: aprovado pelo Giovanni em 2026-12-20 ("pode fazer").** Tradução linha por linha do roteiro aprovado em 2026-12-15 (mesmas 126 frases e partes, para as cenas servirem sem redesenho). Versículos conferidos na BSB (`bible_verses`, translation bsb); nomes Jehovah Jireh, Nissi e Shalom como estão na KJV (Gn 22:14, Êx 17:15, Jz 6:24); El Shaddai, Jehovah Rapha e El Roi com "In Hebrew". Corte: os mesmos 7 cortes do `corte.json` da origem.
 
 Texto no 1º quadro: "WHO GAVE GOD A *NAME*?"
 
