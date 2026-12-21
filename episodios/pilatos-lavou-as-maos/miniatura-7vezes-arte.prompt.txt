@@ -1,0 +1,25 @@
+# Prompt da arte da miniatura "7 VEZES" do longo (miniatura-7vezes-arte.jpg, 16:9), embalagem nova de 2026-12-21.
+# Título novo: "PILATOS TENTOU SE LIVRAR DE JESUS 7 VEZES" (o do Short de 4,6% de CTR). Texto da miniatura, por código: "7 VEZES".
+# Molde do outlier: rosto grande, luz clara, texto grande embaixo em duas linhas (branco e amarelo). A faixa de baixo fica livre.
+#   Momento: o julgamento, Pilatos sem saber o que fazer (Jo 19:8-12, Mt 27:24)  Herói: Pilatos  Emoção: medo e aflição  Luz: manhã clara
+#   Conferido na NVI: "Pilatos procurava libertá-lo" (Jo 19:12); "teve ainda mais medo" (Jo 19:8). Jesus calmo, sem sangue, de pé ao fundo.
+-----------------------------------------------------------------------------------------------------------------------
+
+WHAT TO CREATE: A YouTube thumbnail, 16:9 landscape, for a Bible-story video, with NO text. Story (John 19:8-12): during the trial of Jesus, the Roman governor Pontius Pilate was afraid and tried again and again to set Jesus free, but the crowd kept shouting.
+
+ROLE OF THE REFERENCE:
+- Image 1 controls ONLY the visual style: this stylized 3D animated feature-film look, the expressive adult faces, the rich materials, the saturated colors and the high contrast. Do NOT copy its characters, setting or composition.
+
+COMPOSITION: one continuous full-bleed scene, no split panels, a clean simple background. Keep everything important in the UPPER two thirds of the image: the bottom third must stay calm and simple (a text will be placed there later). Some empty margin on the left and right edges.
+- LEFT HALF, a tight close-up, very large (head and shoulders fill about 60% of the image height): PONTIUS PILATE, a clean-shaven Roman man in his forties, short grey-brown hair, white toga with a dark wine-red border. Expression: fear and distress, eyes wide open looking at the viewer, eyebrows raised and pulled together, mouth slightly open, a drop of sweat on his temple. One hand pressed against the side of his head.
+- RIGHT HALF, in the middle ground, smaller and slightly out of focus: JESUS standing calm, simple clean cream tunic, brown hair and beard, his wrists tied in front of him with a plain rope, looking at Pilate with a steady, serene face.
+- Background: the bright stone courtyard of the palace with columns, soft and out of focus.
+Only these 3 elements: Pilate, Jesus, the courtyard.
+
+EXACT TEXT: none. No letters, no captions, no numbers, no logos, no watermark, no arrows, no circles, no borders, no frames.
+
+VISUAL STYLE: still from a high-end stylized 3D animated feature film, same style as Image 1. BRIGHT, clear morning light, not a dark image: a warm golden sun from the right as a rim light on Pilate's face, soft fill light, a clear turquoise-blue sky between the columns. High contrast, vivid colors. Palette: about 45% warm gold and orange (light, stone), 30% turquoise and cyan (sky), 25% white and wine-red (the toga).
+
+RESTRICTIONS: no blood anywhere, no wounds, no crown of thorns, no halos or glowing aura on Jesus; no crowd, no soldiers, no basin, no modern objects; correct anatomy (faces, eyes, exactly five fingers on each hand); nothing essential in the bottom-right corner (the video length).
+
+QUALITY: sharp focus on Pilate's eyes; few large shapes with strong silhouettes, readable when reduced to 10% of its size.
