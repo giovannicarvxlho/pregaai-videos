@@ -23,6 +23,8 @@ O vídeo é **código**, não IA de vídeo ou de imagem. Cada quadro é um SVG d
 9. **Teste:** `npm test` (episódios desenham sem erro, todo `wordTime` acha a palavra, `data.js` bate com o `narracao.txt` frase por frase, `corte.json` válido, nenhum corte começando no meio da fala, nenhum episódio ou curto `foco` sem cartão final). Roda também no GitHub a cada push e PR; PR com teste vermelho não entra na `main`.
 10. **Entrega:** `python3 tools/pacote.py <ep>` ("Ciclo do episódio e entrega"). Entregue tudo de uma vez, vídeo e capa juntos, com o `sheet.png`. Quando ele disser que ficou bom, commit e push do episódio com a capa.
 
+**Vídeo para ele ver** (21/12/2026; Giovanni: "está muito bagunçado a forma que você está depositando, gere apenas um vídeo"): todo vídeo que vai para ele assistir sai como **um arquivo só**, em `C:\Users\Giovanni Carvalho\Videos\PregaAI\`, com o tema resumido no nome, sem acento (`john-wesley-ticao-tirado-do-fogo.mp4`). Nada de versão 720p e cheia separadas, folha de quadros ou pastas extras ali; os arquivos de trabalho ficam na pasta do episódio. O pacote por rede do `pacote.py` continua como está.
+
 `out/`, `prev/`, `sheet.png` e `tools/modelos/` ficam fora do git.
 
 **Git** (06/11/2026): mudança no repo vai por PR e o próprio agente faz o merge na `main`, sem perguntar. Sem o merge, a próxima sessão e o PC dele não recebem a mudança.
@@ -238,7 +240,8 @@ Decisões da pesquisa de plataformas (MARK1, `projetos/pregaai-pesquisa/relatori
 Exceção em teste, só no YouTube do PregaAI em português: 3 a 5 vídeos sobre personagens da história da igreja, escolhidos pelo garimpo (outliers), começando pelo `john-wesley-teste`. Valem só aqui, e não mudam o resto deste arquivo:
 - **Visual:** pinturas, gravuras e fotos de época em domínio público ou CC0 (Wikimedia Commons, museus), com movimento de câmera e o mesmo tratamento de filme antigo em todos os planos. Nada com cara de moderno; clipe de banco só se passar pelo tratamento e não mostrar nada da época errada. Imagem CC BY (ex.: Wellcome Collection) só com o crédito na descrição ("Imagens: Wellcome Collection (CC BY 4.0)"). Cada arquivo vai no `creditos.csv` do episódio (fonte, autor, licença).
 - **Tema fora da Bíblia:** cada fato histórico com fonte reconhecida na tabela "Fontes do contexto" (diário ou obra do personagem, instituição de estudo, museu, universidade); citação bíblica e a lição final continuam saindo da NVI.
-- **Trilha:** composta para o vídeo, orquestral épica, sem cor de Oriente Médio (pedido do Giovanni em 21/12/2026).
+- **Trilha:** a da versão 1 do `john-wesley-teste` (Giovanni, 21/12/2026: a sonoplastia dela ficou "incrivelmente melhor" que a orquestral épica da v2).
+- **Ritmo** (21/12/2026; a v2, com um corte a cada 1,8 s, ficou "MUITO acelerada"): cada pintura de 4 a 7 s na tela, corte por frase e não por palavra, movimento lento e contínuo (zoom de 10 a 20% no plano inteiro ou panorâmica que leva o olho ao detalhe narrado), e a mesma pintura em plano geral e depois em close antes de trocar de imagem. Sem empurrão, clarão ou batida por palavra.
 - O roteiro continua passando pelo Giovanni, e o resto (legenda Anton, cartão final, narração) segue as regras de sempre.
 
 ## A decidir (pergunte ao Giovanni antes de assumir)
