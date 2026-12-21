@@ -10,7 +10,7 @@ Este arquivo vale para qualquer agente que trabalhe neste repo (Claude Code, Ant
 
 **Modo automático** (06/11/2026): o agente faz tudo sozinho e entrega o vídeo pronto. A única parada é a aprovação do roteiro. No Antigravity, isso é a skill `/episodio` (`.agents/skills/episodio`).
 
-O vídeo é **código**, não IA de vídeo ou de imagem. Cada quadro é um SVG desenhado por `episodios/<ep>/scenes.js` com as peças de `lib.js`; o Playwright fotografa cada quadro e o ffmpeg junta tudo com a narração. Não use Veo, Imagen, Nano Banana, Canva nem banco de imagens, e não monte outro pipeline (Remotion, MoviePy, editor de vídeo). A exceção é a arte das capas e miniaturas, que pode sair do GPT ("Capa e miniatura").
+O vídeo é **código**, não IA de vídeo ou de imagem. Cada quadro é um SVG desenhado por `episodios/<ep>/scenes.js` com as peças de `lib.js`; o Playwright fotografa cada quadro e o ffmpeg junta tudo com a narração. Não use Veo, Imagen, Nano Banana, Canva nem banco de imagens, e não monte outro pipeline (Remotion, MoviePy, editor de vídeo). A exceção é a arte das capas e miniaturas, que pode sair do GPT ("Capa e miniatura"). A outra exceção é o teste "História da igreja com imagens de época" (seção própria).
 
 1. **Ambiente:** `npm i` e depois `npm run checar`. Só siga com tudo ✔; cada ✘ vem com o comando que resolve.
 2. **Leia** o `README.md` inteiro (principalmente "Como escrever o `scenes.js`") e o episódio de referência inteiro, `data.js` e `scenes.js`: `episodios/morte-de-acabe` para Short, `episodios/sete-frases-na-cruz` para vídeo longo.
@@ -232,6 +232,14 @@ Decisões da pesquisa de plataformas (MARK1, `projetos/pregaai-pesquisa/relatori
 - **Fila de testes:**
   1. **Carrossel no Instagram:** 3 por semana durante 2 semanas, 6 a 8 quadros 4:5 (1080×1350), com trilha instrumental, em lista fechada ("As 7 frases de Jesus na cruz", uma por quadro) ou pergunta com resposta no fim. Gerado como as capas (HTML com as peças do `lib.js` e `capa.cjs`). Mede alcance, salvamentos e envios contra a mediana dos Reels.
   2. **"História completa" da Paixão, 10 a 20 min, só no YouTube** (depois que o teste do título de busca no longo do YouTube amadurecer, em 2 a 4 semanas, para os dois não se misturarem): as narrações que já existem (as 7 frases, quando Jesus morreu, depois da cruz, a ressurreição, "tu me amas?"), mais abertura nova, pontes narradas entre as partes e capítulos. A abertura e as pontes são roteiro novo e passam pelo Giovanni. Mede em 4 semanas contra os longos anteriores.
+
+## Teste: história da igreja com imagens de época (21/12/2026)
+
+Exceção em teste, só no YouTube do PregaAI em português: 3 a 5 vídeos sobre personagens da história da igreja, escolhidos pelo garimpo (outliers), começando pelo `john-wesley-teste`. Valem só aqui, e não mudam o resto deste arquivo:
+- **Visual:** pinturas, gravuras e fotos de época em domínio público ou CC0 (Wikimedia Commons, museus), com movimento de câmera e o mesmo tratamento de filme antigo em todos os planos. Nada com cara de moderno; clipe de banco só se passar pelo tratamento e não mostrar nada da época errada. Imagem CC BY (ex.: Wellcome Collection) só com o crédito na descrição ("Imagens: Wellcome Collection (CC BY 4.0)"). Cada arquivo vai no `creditos.csv` do episódio (fonte, autor, licença).
+- **Tema fora da Bíblia:** cada fato histórico com fonte reconhecida na tabela "Fontes do contexto" (diário ou obra do personagem, instituição de estudo, museu, universidade); citação bíblica e a lição final continuam saindo da NVI.
+- **Trilha:** composta para o vídeo, orquestral épica, sem cor de Oriente Médio (pedido do Giovanni em 21/12/2026).
+- O roteiro continua passando pelo Giovanni, e o resto (legenda Anton, cartão final, narração) segue as regras de sempre.
 
 ## A decidir (pergunte ao Giovanni antes de assumir)
 
