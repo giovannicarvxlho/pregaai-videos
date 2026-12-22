@@ -7,14 +7,14 @@ No TikTok, no Instagram e no Facebook saiu em 2026-12-19. No YouTube, a versão 
 ### Vídeo longo: `youtube/longo.mp4`
 
 **Título** (teste A/B no Studio, escolha do Giovanni em 2026-12-22)
-> A: DEUS VIROU AS COSTAS PARA JESUS NA CRUZ?
-> B: DEUS IGNOROU O GRITO DE JESUS NA CRUZ?
+> Principal: ESTE SALMO DESCREVEU A MORTE DE JESUS SÉCULOS ANTES
+> Teste: DEUS IGNOROU O GRITO DE JESUS NA CRUZ?
 
 **Descrição**
 ```
-Deus ignorou o grito de Jesus na cruz? A frase que ele gritou já estava escrita havia séculos: é a primeira linha do Salmo 22 (21 em algumas Bíblias católicas).
+Este salmo descreveu a morte de Jesus séculos antes. A frase que ele gritou na cruz, "Por que me abandonaste?", já era a primeira linha do Salmo 22 (21 em algumas Bíblias católicas).
 
-O mesmo salmo descreve outras quatro cenas daquele dia: os insultos, a frase dos líderes religiosos, as mãos e os pés, e as roupas sorteadas. O vídeo mostra cada uma ao lado do que os evangelhos contam. Depois, a pergunta do começo volta, e a resposta passa pelo fim do salmo, por Isaías 53:6, por Romanos 8:32 e pela frase inteira de Paulo em 2 Coríntios 5:21.
+O mesmo salmo descreve outras quatro cenas daquele dia: os insultos, a frase dos líderes religiosos, as mãos e os pés, e as roupas sorteadas. O vídeo mostra cada uma ao lado do que os evangelhos contam. Depois vem a pergunta: Deus ignorou o grito de Jesus? A resposta passa pelo fim do salmo, por Isaías 53:6, por Romanos 8:32 e pela frase inteira de Paulo em 2 Coríntios 5:21.
 
 📖 Base bíblica: Salmo 22:1, 7-8, 10, 16, 18, 21-22, 24, 31; Mateus 16:21; 27:39-46, 51; Marcos 15:25, 27, 34; Lucas 24:1-3, 39; João 19:23-24; 20:25; 2 Coríntios 5:21; Isaías 53:6; Romanos 8:32; Hebreus 2:12; 5:7
 
