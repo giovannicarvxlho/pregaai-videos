@@ -46,7 +46,7 @@ Pl(at(5), at(6), {
 const T6T = pw(6, 'tarde') - 0.25;
 Pl(at(6), T6T, {
   set: (t) => valeC(t, { sol: [420, 300] }),
-  at: (t, p, u) => { const ph = u * F_GOL, x = 1700 - ph * porCiclo(74, 0.8, 0.58); return golC({ x, s: 0.8, pose: GOL_ANDA(ph), rosto: { giro: 0.6 } }); },
+  at: (t, p, u) => { const ph = u * F_GOL, x = 1700 - ph * porCiclo(108, 0.8, 0.58); return golC({ x, s: 0.8, pose: GOL_ANDA(ph), rosto: { giro: 0.6 } }); },
   cam: (t, p) => [ULT.gl.cab[0] - 200, 590, 1.2], fim: { sol: [420, 300, 900, 0.4] },
 });
 Pl(T6T, at(7), {
@@ -70,7 +70,7 @@ Pl(at(10), at(11), { set: (t) => valeC(t, {}), cam: [[960, 760, 1.5], [960, 560,
 const F_GOL = 0.62;
 Pl(at(11), at(12), {
   set: (t) => valeC(t, {}),
-  at: (t, p, u) => { const ph = u * F_GOL, x = 2050 - ph * porCiclo(74, 0.95, 0.58); return golC({ x, s: 0.95, pose: GOL_ANDA(ph), rosto: { giro: 0.6, sobr: [0.9, 0] } }); },
+  at: (t, p, u) => { const ph = u * F_GOL, x = 2050 - ph * porCiclo(108, 0.95, 0.58); return golC({ x, s: 0.95, pose: GOL_ANDA(ph), rosto: { giro: 0.6, sobr: [0.9, 0] } }); },
   cam: (t, p) => [ULT.gl.cab[0] - lerp(60, 200, p), lerp(640, 600, p), lerp(1.34, 1.12, E.inOut(p))], pp: 6,
 }, '1 Samuel 17:4');
 // 12. "Dois metros e noventa centímetros de altura." ao lado do escudeiro, que bate no peito dele
@@ -112,13 +112,13 @@ Pl(at(16), at(17), {
 // 17. "E, na frente dele, ia o escudeiro." os dois andando
 Pl(at(17), at(18), {
   set: (t) => valeC(t, {}),
-  at: (t, p, u) => { const ph = 0.2 + u * F_GOL, x = 1700 - (ph - 0.2) * porCiclo(74, 0.9, 0.58), ph2 = u * 1.05; return golC({ x, s: 0.9, pose: GOL_ANDA(ph), rosto: { giro: 0.6 } }) + escudeiroC({ x: x - 430, y: 950, s: 0.9, dir: -1, pose: { ...passo(ph2, { S: 56 }), brN: { to: [70, -250] }, brT: { to: [84, -210] } }, rosto: { giro: 0.6 } }); },
+  at: (t, p, u) => { const ph = 0.2 + u * F_GOL, x = 1700 - (ph - 0.2) * porCiclo(108, 0.9, 0.58), ph2 = u * 1.05; return golC({ x, s: 0.9, pose: GOL_ANDA(ph), rosto: { giro: 0.6 } }) + escudeiroC({ x: x - 430, y: 950, s: 0.9, dir: -1, pose: { ...passo(ph2, { S: 56 }), brN: { to: [70, -250] }, brT: { to: [84, -210] } }, rosto: { giro: 0.6 } }); },
   cam: (t, p) => [ULT.gl.cab[0] - 330, 640, 1.3], pp: 5,
 }, '1 Samuel 17:7');
 // 18. "Golias para diante das tropas de Israel e grita:" o vale aberto, ele para; Israel na colina
 Pl(at(18), at(19), {
   set: (t) => valeC(t, {}),
-  at: (t, p, u) => { const k = E.out(prog(t, at(18), pw(18, 'para') + 0.5)), ph = k * 1.0, x = 1560 - ph * porCiclo(74, 0.62, 0.58); return golC({ x, s: 0.62, pose: mixPose(GOL_ANDA(ph), GOL_PE, E.inOut(prog(t, pw(18, 'para') + 0.2, pw(18, 'para') + 0.7))), rosto: { giro: 0.6 } }); },
+  at: (t, p, u) => { const k = E.out(prog(t, at(18), pw(18, 'para') + 0.5)), ph = k * 1.0, x = 1560 - ph * porCiclo(108, 0.62, 0.58); return golC({ x, s: 0.62, pose: mixPose(GOL_ANDA(ph), GOL_PE, E.inOut(prog(t, pw(18, 'para') + 0.2, pw(18, 'para') + 0.7))), rosto: { giro: 0.6 } }); },
   cam: [[900, 590, 1.0], [760, 570, 0.9]],
 }, '1 Samuel 17:8');
 // 19. "Por que vocês estão se posicionando para a batalha? Escolham um homem para lutar comigo."

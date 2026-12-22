@@ -64,7 +64,7 @@ Pl(at(48), T48G, {
 }, '1 Samuel 17:23');
 Pl(T48G, at(49), {
   set: (t) => valeC(t, {}),
-  at: (t, p, u) => { const ph = u * F_GOL, x = 1900 - ph * porCiclo(74, 0.6, 0.58); return golC({ x, s: 0.6, pose: GOL_ANDA(ph), rosto: { giro: 0.6 } }) + escudeiroC({ x: x - 290, y: 944, s: 0.6, dir: -1, pose: { ...passo(u * 1.05, { S: 56 }), brN: { to: [70, -250] }, brT: { to: [84, -210] } }, rosto: { giro: 0.6 } }); },
+  at: (t, p, u) => { const ph = u * F_GOL, x = 1900 - ph * porCiclo(108, 0.6, 0.58); return golC({ x, s: 0.6, pose: GOL_ANDA(ph), rosto: { giro: 0.6 } }) + escudeiroC({ x: x - 290, y: 944, s: 0.6, dir: -1, pose: { ...passo(u * 1.05, { S: 56 }), brN: { to: [70, -250] }, brT: { to: [84, -210] } }, rosto: { giro: 0.6 } }); },
   cam: [[1250, 600, 0.95], [1350, 610, 1.15]],
 }, '1 Samuel 17:23');
 // 49. "Golias avança e grita o desafio de sempre."

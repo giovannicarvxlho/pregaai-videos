@@ -77,21 +77,34 @@ const POSE = {
   pe: { quadril: [0, 0], tronco: 2, cab: 0, olharCab: 0, brN: { ang: [8, 18] }, brT: { ang: [-6, 8] }, peN: [-22, 0, 0], peT: [26, 0, 0] },
   firme: { quadril: [0, 4], tronco: 0, cab: 0, brN: { ang: [-12, 10] }, brT: { ang: [14, 30] }, peN: [-44, 0, 0], peT: [46, 0, 0] },
 };
-// ciclo de andar e de correr: ph em voltas (1 = um ciclo, dois passos); devolve a pose
+// ciclo de andar e de correr: ph em voltas (1 = um ciclo, dois passos); devolve a pose.
+// Segue as quatro poses de sempre do ciclo (contato, baixo, passagem, alto): no contato a perna da frente chega esticada,
+// de calcanhar, com a ponta do pé para cima; no baixo o peso cai nela e o quadril desce; na passagem a perna de apoio
+// está reta debaixo do corpo e a outra passa dobrada; no alto o pé de trás empurra na ponta. Braço oposto à perna.
+// Na corrida: contato, baixo, impulso e o alto no ar (os dois pés fora do chão), com o calcanhar de trás subindo.
 function passo(ph, o = {}) {
-  const corre = o.corre ? 1 : 0, S = o.S ?? (corre ? 118 : 62), alto = o.alto ?? (corre ? 78 : 30), apoio = corre ? 0.36 : 0.58;
+  const corre = o.corre ? 1 : 0, S = (o.S ?? (corre ? 118 : 62)) * (corre ? 0.8 : 1), alto = o.alto ?? (corre ? 96 : 30), apoio = corre ? 0.36 : 0.58, PE = 38;
   const pe = (u) => {
     u = ((u % 1) + 1) % 1;
-    if (u < apoio) { const k = u / apoio; return [lerp(S * 0.9, -S, k), 0, corre ? lerp(-12, 18, k) : lerp(-10, 14, k)]; }
-    const k = (u - apoio) / (1 - apoio), e = E.sine(k);
-    const y = -alto * Math.sin(Math.PI * Math.pow(k, 0.8)) - (corre ? 34 * Math.sin(Math.PI * Math.min(1, k * 1.7)) : 0);
-    return [lerp(-S, S * 0.9, e), y, lerp(corre ? 55 : 30, -12, k)];
+    if (u < apoio) {
+      const k = u / apoio, x = lerp(S, -S, k);
+      // calcanhar primeiro (ponta para cima), pé chato, e no fim o calcanhar sobe girando na ponta
+      const ang = k < 0.14 ? lerp(corre ? -6 : -20, 0, k / 0.14) : k > 0.62 ? lerp(0, corre ? 62 : 50, E.sine((k - 0.62) / 0.38)) : 0;
+      const r = radC(Math.max(0, ang));
+      return [x + (1 - Math.cos(r)) * PE, -Math.sin(r) * PE, ang];
+    }
+    const k = (u - apoio) / (1 - apoio), r0 = radC(corre ? 62 : 50);
+    const x = lerp(-S + (1 - Math.cos(r0)) * PE, S, E.inOut(k));
+    // o pé sai de trás já levantado pelo calcanhar, sobe (na corrida, o calcanhar vai alto atrás) e desce esticando para o contato
+    const y = -Math.sin(r0) * PE * (1 - k) - alto * Math.sin(Math.PI * Math.pow(k, corre ? 0.62 : 0.8));
+    const ang = k < 0.35 ? lerp(corre ? 62 : 50, corre ? 78 : 34, k / 0.35) : lerp(corre ? 78 : 34, corre ? -6 : -20, E.inOut((k - 0.35) / 0.65));
+    return [x, y, ang];
   };
-  const s = Math.sin(ph * 2 * Math.PI), c2 = Math.cos(ph * 4 * Math.PI);
-  const bal = corre ? 46 : 22;
+  const c = Math.cos(ph * 2 * Math.PI), bal = corre ? 44 : 20;
+  const desce = corre ? 11 + 9 * Math.cos(4 * Math.PI * (ph - 0.11)) : 2.5 + 4.5 * Math.cos(4 * Math.PI * (ph - 0.09));
   return {
-    quadril: [corre ? 0 : 8, corre ? 16 + c2 * 12 : 2 + c2 * 3], tronco: corre ? 17 + c2 * 2 : 4, cab: corre ? -8 : -1,
-    brN: { ang: corre ? [-s * bal - 6, -s * bal + 78] : [-s * bal, -s * bal + 16] }, brT: { ang: corre ? [s * bal - 6, s * bal + 78] : [s * bal, s * bal + 16] },
+    quadril: [0, desce], tronco: corre ? 15 + Math.cos(4 * Math.PI * (ph - 0.12)) * 2 : 3.5, cab: corre ? -7 : -1,
+    brN: { ang: corre ? [-c * bal - 4, -c * bal + 82] : [-c * bal, -c * bal + 16 + (1 - c) * 5] }, brT: { ang: corre ? [c * bal - 4, c * bal + 82] : [c * bal, c * bal + 16 + (1 + c) * 5] },
     peN: pe(ph), peT: pe(ph + 0.5),
   };
 }
@@ -193,10 +206,10 @@ function ator(o) {
   const om = 34 * larg, OMB_N = [CH[0] - om * 0.75, CH[1] + 20], OMB_T = [CH[0] + om * 0.95, CH[1] + 18];
   const robe = c.robe, sombraRobe = shade(robe, 0.78);
   // pernas
-  const perna = (pe, hx) => { const alvo = [pe[0], -14 + pe[1]]; const r = ik2(hx, HIP[1], alvo[0], alvo[1], COXA, CANELA, 1); return { j: r.j, t: r.t, ang: pe[2] || 0, h: [hx, HIP[1]] }; };
+  const perna = (pe, hx) => { const alvo = [pe[0], -14 + pe[1]]; const r = ik2(hx, HIP[1], alvo[0], alvo[1], COXA, CANELA, -1); return { j: r.j, t: r.t, ang: pe[2] || 0, h: [hx, HIP[1]] }; };
   const LN = perna(P.peN || [-22, 0, 0], HIP[0] - 12 * larg), LT = perna(P.peT || [26, 0, 0], HIP[0] + 14 * larg);
   const pele = c.skin, calca = o.pernaCor || pele;
-  const sapato = (L) => `<g transform="translate(${f1(L.t[0])} ${f1(L.t[1])}) rotate(${f1(L.ang)})"><path d="M -22 -12 Q -26 12 -8 14 L 36 14 Q 50 12 44 0 Q 30 -14 6 -14 Z" fill="${c.shoe || '#5A3A22'}" ${stk(5.5)}/></g>`;
+  const sapato = (L) => `<g transform="translate(${f1(L.t[0])} ${f1(L.t[1])}) rotate(${f1(L.ang)})"><path d="M -17 -15 Q -22 10 -10 14 L 34 14 Q 48 13 44 3 Q 34 -9 14 -12 L 12 -15 Z" fill="${c.shoe || '#5A3A22'}" ${stk(5.5)}/></g>`;
   const desPerna = (L, tras) => membro([L.h, L.j, L.t], wPerna, tras ? shade(calca, 0.82) : calca) + (o.caneleira ? `<g transform="translate(${f1(L.t[0])} ${f1(L.t[1])}) rotate(${f1((Math.atan2(L.j[1] - L.t[1], L.j[0] - L.t[0]) * 180) / Math.PI + 90)})"><path d="M ${f1(-wPerna * 0.62)} -8 L ${f1(-wPerna * 0.55)} ${f1(-CANELA * 0.78)} Q 0 ${f1(-CANELA * 0.9)} ${f1(wPerna * 0.62)} ${f1(-CANELA * 0.78)} L ${f1(wPerna * 0.66)} -8 Z" fill="url(#dcBronze)" ${stk(5)}/><path d="M 4 -16 L 4 ${f1(-CANELA * 0.7)}" stroke="#FFF0C8" stroke-width="4" stroke-linecap="round" opacity="0.6"/></g>` : '') + sapato(L);
   // braços
   const braco = (B, S, ladoDobra) => {
@@ -205,7 +218,7 @@ function ator(o) {
     else { const a = (B && B.ang) || [0, 10]; const u = rot2(0, BR1, -a[0]), v = rot2(0, BR2, -a[1]); J = [S[0] + u[0], S[1] + u[1]]; T = [J[0] + v[0], J[1] + v[1]]; }
     return { S, J, T, ang: (Math.atan2(T[1] - J[1], T[0] - J[0]) * 180) / Math.PI };
   };
-  const AN = braco(P.brN, OMB_N, -1), AT = braco(P.brT, OMB_T, -1);
+  const AN = braco(P.brN, OMB_N, 1), AT = braco(P.brT, OMB_T, 1);
   const manga = c.sleeve || robe;
   const desBraco = (A, tras, prop, propAtras) => {
     const cm = tras ? shade(manga, 0.8) : manga, cp = tras ? shade(pele, 0.85) : pele;
@@ -545,6 +558,6 @@ function fileiraFil(t, lista, o = {}) {
 // Golias de pé com a lança na mão de trás
 const lancaG = lancaC({ grossa: true, ang: -3, emb: 330, cima: 440 });
 const GOL_PE = { ...POSE.firme, brT: { to: [120, -330] }, brN: { ang: [-4, 16] } };
-const GOL_ANDA = (ph) => { const p = passo(ph, { S: 74, alto: 26 }); return { ...p, tronco: 5, brT: { to: [120, -330] }, brN: { ang: [p.brN.ang[0] * 0.7 - 6, p.brN.ang[1] * 0.7 + 12] } }; };
-const porCiclo = (S, s, apoio) => (1.9 * S * s) / apoio;
+const GOL_ANDA = (ph) => { const p = passo(ph, { S: 108, alto: 40 }); return { ...p, tronco: 5, brT: { to: [120, -330] }, brN: { ang: [p.brN.ang[0] * 0.7 - 6, p.brN.ang[1] * 0.7 + 12] } }; };
+const porCiclo = (S, s, apoio) => (2 * S * s) / apoio;
 const golC = (o) => goliasC({ y: 930, dir: -1, pose: GOL_PE, propT: lancaG, propAtras: true, ...o });

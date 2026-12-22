@@ -9,18 +9,18 @@ const SOL6 = [1480, 250, 900, 0.42];
 const T93B = pw(93, 'andar') - 0.1;
 const F93 = F_GOL;
 P(at(93), T93B, (t) => {
-  const ph = 0.02 + (t - at(93)) * F93, s = 1.25, x = 1500 - (ph - 0.02) * porCiclo(74, s, 0.58);
+  const ph = 0.02 + (t - at(93)) * F93, s = 1.25, x = 1500 - (ph - 0.02) * porCiclo(108, s, 0.58);
   const L = valeC(t, { foco: 'perto', tropas: false });
   // batida de cada pé no chão: quando o ciclo passa por 0 e por 0,5
   let po = '', tr = [0, 0];
-  for (let k = 0; k < 4; k++) { const tb = at(93) + (k * 0.5 - 0.02) / F93; if (tb > at(93) - 0.3) { const xb = 1500 - (k * 0.5) * porCiclo(74, s, 0.58) - 80; po += poC(t, tb, xb, CH6 + 4, { n: 5, r: 46, seed: k + 2, abre: 2.2, op: 0.7 }); const q = tremer(t, tb, 9, 0.4); tr = [tr[0] + q[0], tr[1] + q[1]]; } }
+  for (let k = 0; k < 4; k++) { const tb = at(93) + (k * 0.5 - 0.02) / F93; if (tb > at(93) - 0.3) { const xb = 1500 - (k * 0.5) * porCiclo(108, s, 0.58) - 80; po += poC(t, tb, xb, CH6 + 4, { n: 5, r: 46, seed: k + 2, abre: 2.2, op: 0.7 }); const q = tremer(t, tb, 9, 0.4); tr = [tr[0] + q[0], tr[1] + q[1]]; } }
   L.push(atores(goliasC({ x, y: CH6, s, dir: -1, pose: GOL_ANDA(ph), propT: lancaG, propAtras: true, rosto: { giro: 0.6 } }) + po));
   L.push(primeiroPlano(4));
   const p = prog(t, at(93), T93B);
   return acabar(filmar(L, x - 60 + p * 30, 800, 2.35, tr), { sol: SOL6 });
 }, '1 Samuel 17:48');
 P(T93B, at(94), (t) => {
-  const ph = 0.02 + (t - at(93)) * F93, s = 1.05, x = 1560 - (ph - 0.02) * porCiclo(74, s, 0.58) * 0.9;
+  const ph = 0.02 + (t - at(93)) * F93, s = 1.05, x = 1560 - (ph - 0.02) * porCiclo(108, s, 0.58) * 0.9;
   const L = valeC(t, {});
   L.push(atores(goliasC({ x, y: CH6, s, dir: -1, pose: GOL_ANDA(ph), propT: lancaG, propAtras: true, rosto: { giro: 0.6, sobr: [0.9, -0.1] } })));
   L.push(primeiroPlano(5));
@@ -67,7 +67,7 @@ const daviX96 = (t) => 300 + (t - at(96)) * 380;
 P(at(96), at(97), (t) => {
   const L = valeC(t, {});
   const ph = (t - at(96)) * D96.f, x = daviX96(t);
-  const gph = 0.1 + (t - at(96)) * F93, gx = 2250 - (gph - 0.1) * porCiclo(74, G96.s, 0.58);
+  const gph = 0.1 + (t - at(96)) * F93, gx = 2250 - (gph - 0.1) * porCiclo(108, G96.s, 0.58);
   let po = '';
   for (let k = 0; k < 16; k++) { const tb = at(96) + (k * 0.5) / D96.f; po += poC(t, tb, daviX96(tb) - 30, CH6 - 30, { n: 3, r: 22, seed: k, vx: -40, dur: 0.9, op: 0.6 }); }
   L.push(atores(po + daviC({ x, y: CH6 - 34, s: D96.s, pose: passo(ph, { corre: true }), vento: 1, propN: fundaMao(28), rosto: { giro: 0.9, sobr: [0.7, -0.2] } }) +
