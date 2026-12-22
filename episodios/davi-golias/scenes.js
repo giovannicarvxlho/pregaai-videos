@@ -328,6 +328,7 @@ const CINE_DEFS = `<defs>
   <radialGradient id="dcSol" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFFDF2" stop-opacity="1"/><stop offset="0.12" stop-color="#FFF3CC" stop-opacity="0.85"/><stop offset="0.45" stop-color="#FFE2A0" stop-opacity="0.28"/><stop offset="1" stop-color="#FFE2A0" stop-opacity="0"/></radialGradient>
   <linearGradient id="dcChao" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DCC79A"/><stop offset="0.35" stop-color="#CDB27F"/><stop offset="1" stop-color="#A98A5B"/></linearGradient>
   <linearGradient id="dcPasto" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A9C47E"/><stop offset="0.35" stop-color="#93B268"/><stop offset="1" stop-color="#6E8E4A"/></linearGradient>
+  <linearGradient id="dcChaoTopo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DCC79A" stop-opacity="0"/><stop offset="0.5" stop-color="#DCC79A" stop-opacity="1"/><stop offset="1" stop-color="#DCC79A" stop-opacity="1"/></linearGradient>
   <linearGradient id="dcNevoa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6E6C4" stop-opacity="0"/><stop offset="1" stop-color="#F6E6C4" stop-opacity="0.85"/></linearGradient>
   <linearGradient id="dcLuzCorpo" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#201018" stop-opacity="0.34"/><stop offset="0.5" stop-color="#201018" stop-opacity="0.06"/><stop offset="0.8" stop-color="#FFF2CC" stop-opacity="0"/><stop offset="1" stop-color="#FFF2CC" stop-opacity="0.3"/></linearGradient>
   <radialGradient id="dcLuzCab" cx="70%" cy="30%" r="80%"><stop offset="0" stop-color="#FFF6DC" stop-opacity="0.3"/><stop offset="0.4" stop-color="#FFF6DC" stop-opacity="0"/><stop offset="0.7" stop-color="#201018" stop-opacity="0.05"/><stop offset="1" stop-color="#201018" stop-opacity="0.36"/></radialGradient>
@@ -452,7 +453,7 @@ function cabecaC(c, f = {}) {
   else if (giro > 0.25 && !semBola) g += `<ellipse cx="${f1(narizX - 3)}" cy="14" rx="${f1(4.5 + giro * 4.5)}" ry="6.5" fill="${skin}"/>`;
   // orelha
   const ox = -(52 - giro * 26);
-  if (!c.semOrelha) g += `<ellipse cx="${f1(ox)}" cy="6" rx="${f1(11 + giro * 3)}" ry="15" fill="${skin}" ${stk(5)}/><path d="M ${f1(ox - 3)} 2 q 5 4 1 10" fill="none" stroke="${esc}" stroke-width="3.5" stroke-linecap="round"/>`;
+  // (a orelha é desenhada no fim, por cima da barba e do cabelo)
   // barba (por baixo dos olhos e da boca)
   if (c.beard) {
     const L = c.beardLen || 10, bc = c.beardCol || c.hair;
@@ -519,6 +520,7 @@ function cabecaC(c, f = {}) {
   if (c.hairType === 'cloth') g += `<path d="M -62 -4 C -72 -78 68 -86 60 -24 C 30 -44 -20 -46 ${f1(ox + 8)} -22 C ${f1(ox)} -8 -56 -2 -62 -4 Z" fill="${c.cloth}" ${stk(6)}/><path d="M -62 -22 C -30 -50 30 -52 60 -30" fill="none" stroke="${c.band}" stroke-width="9" stroke-linecap="round"/>`;
   // luz
   g += `<ellipse cx="0" cy="0" rx="${R - 4}" ry="${R}" fill="url(#dcLuzCab)"/>`;
+  if (!c.semOrelha && c.hairType !== 'cloth') g += `<ellipse cx="${f1(ox)}" cy="6" rx="${f1(11 + giro * 3)}" ry="15" fill="${skin}" ${stk(5)}/><path d="M ${f1(ox - 3)} 2 q 5 4 1 10" fill="none" stroke="${esc}" stroke-width="3.5" stroke-linecap="round"/>`;
   return { tras, frente: g };
 }
 // capacete de bronze de Golias (17:5), de três quartos: domo, aba, guarda do nariz e do rosto
@@ -724,7 +726,7 @@ const morroD = (x) => 380 + 300 * E.sine(clamp((2620 - x) / 1500));
 const cristaC = (f, x0, x1, base = 1500, passo = 50) => { let d = `M ${x0} ${base}`; for (let x = x0; x <= x1; x += passo) d += ` L ${x} ${f1(f(x))}`; return d + ` L ${x1} ${base} Z`; };
 // chão com textura: faixas de terra, pedrinhas, tufos de capim seco; horizonte em hz
 function terreno(seed, hz, o = {}) {
-  const r = rng(seed); let s = `<rect x="-3000" y="${hz}" width="8000" height="1600" fill="url(#dcChao)"/>`;
+  const r = rng(seed); let s = `<rect x="-3000" y="${hz - 110}" width="8000" height="112" fill="url(#dcChaoTopo)"/><rect x="-3000" y="${hz}" width="8000" height="1600" fill="url(#dcChao)"/>`;
   for (let i = 0; i < 26; i++) { const y = hz + 20 + Math.pow(r(), 1.6) * 520, k = (y - hz) / 520, x = -1400 + r() * 4800, w = 160 + r() * 420 * (0.4 + k); s += `<path d="M ${f1(x)} ${f1(y)} q ${f1(w * 0.5)} ${f1(-6 - r() * 8)} ${f1(w)} 0" fill="none" stroke="${r() > 0.5 ? '#B99C6A' : '#E4D2A8'}" stroke-width="${f1(3 + k * 5)}" stroke-linecap="round" opacity="${f1(0.35 + r() * 0.3)}"/>`; }
   for (let i = 0; i < (o.pedras ?? 34); i++) { const y = hz + 30 + Math.pow(r(), 1.4) * 520, k = (y - hz) / 520, x = -1400 + r() * 4800, w = 8 + k * 26 * (0.5 + r()); s += `<ellipse cx="${f1(x)}" cy="${f1(y)}" rx="${f1(w)}" ry="${f1(w * 0.55)}" fill="${['#A49A88', '#B6AB96', '#8E8676'][i % 3]}" stroke="${OL}" stroke-width="${f1(1.6 + k * 2.4)}"/><ellipse cx="${f1(x + w * 0.2)}" cy="${f1(y + w * 0.6)}" rx="${f1(w * 1.1)}" ry="${f1(w * 0.22)}" fill="#3A2A1E" opacity="0.16"/>`; }
   for (let i = 0; i < (o.tufos ?? 30); i++) { const y = hz + 24 + Math.pow(r(), 1.3) * 520, k = (y - hz) / 520, x = -1400 + r() * 4800, h = 10 + k * 34; let t = ''; for (let j = -2; j <= 2; j++) t += `M 0 0 Q ${f1(j * h * 0.22)} ${f1(-h * 0.6)} ${f1(j * h * 0.42 + (o.vento || 0) * h * 0.2)} ${f1(-h * (1 - Math.abs(j) * 0.15))} `; s += `<path transform="translate(${f1(x)} ${f1(y)})" d="${t}" fill="none" stroke="${['#8C8A52', '#A39A5A', '#77774A'][i % 3]}" stroke-width="${f1(2.2 + k * 3)}" stroke-linecap="round"/>`; }
@@ -1306,8 +1308,8 @@ Pl(at(51), at(52), {
 }, '1 Samuel 17:24');
 // 52. "'Vocês viram aquele homem?', eles dizem. 'O rei dará grandes riquezas a quem o matar. Também lhe dará sua filha em casamento.'"
 const T52R = pw(52, 'rei') - 0.3;
-const DOIS52 = (t, a, b) => soldadoIsrC({ x: 780, y: 936, s: 1.1, lanca: false, pose: { ...POSE.pe, quadril: [0, 30], tronco: 8, brN: { ang: [24, 124 + Math.sin(t * 6) * 5] }, brT: { ang: [10, 110] }, peN: [-50, 0, 0], peT: [40, 0, 0] }, rosto: { giro: 0.6, arreg: 0.6, abre: a, boca: 'o', sobr: [-0.4, 0.6], olhar: [0.7, 0] } }, 1) +
-  soldadoIsrC({ x: 1150, y: 940, s: 1.1, dir: -1, lanca: false, pose: { ...POSE.pe, quadril: [0, 30], tronco: 6, peN: [-50, 0, 0], peT: [40, 0, 0], brN: { ang: [20, 70] } }, rosto: { giro: 0.55, arreg: 0.5, abre: b, sobr: [-0.3, 0.5], olhar: [0.5, 0], piscar: piscar(t, 2) } }, 3);
+const DOIS52 = (t, a, b) => soldadoIsrC({ x: 780, y: 936, s: 1.1, lanca: false, pose: { ...POSE.pe, quadril: [0, 6], tronco: 5, brN: { ang: [62 + Math.sin(t * 5) * 5, 96 + Math.sin(t * 5 + 0.6) * 8] }, brT: { ang: [-6, 18] } }, rosto: { giro: 0.6, arreg: 0.6, abre: a, boca: 'o', sobr: [-0.4, 0.6], olhar: [0.7, 0] } }, 1) +
+  soldadoIsrC({ x: 1150, y: 940, s: 1.1, dir: -1, lanca: false, pose: { ...POSE.pe, quadril: [0, 6], tronco: 4, brN: { ang: [14, 58] }, brT: { ang: [-4, 16] } }, rosto: { giro: 0.55, arreg: 0.5, abre: b, sobr: [-0.3, 0.5], olhar: [0.5, 0], piscar: piscar(t, 2) } }, 3);
 Pl(at(52), T52R, {
   set: (t) => campoC(t, { foco: 'perto' }), at: (t) => DOIS52(t, voz(t, 52), 0),
   cam: [[960, 600, 1.4], [940, 590, 1.5]],
@@ -1912,20 +1914,30 @@ Pl(at(102), at(103), {
 const T103S = pw(103, 'sobe') - 0.3, T103T = pw(103, 'tira') - 0.3, T103A = pw(103, 'acaba') - 0.45;
 Pl(at(103), T103S, {
   set: (t) => valeC(t, {}),
-  at: (t, p, u) => { const ph = u * 2.5, x = 480 + ph * porCiclo(118, 0.8, 0.36) * 0.8; return lancaChao + golCaido() + daviC({ x, y: CH6 - 10, s: 0.8, pose: passo(ph, { corre: true }), vento: 1, rosto: { giro: 0.8, sobr: [0.8, -0.1] } }); },
-  cam: (t, p) => [ULT.dv.cab[0] + 220, 640, 1.25], pp: 9,
+  at: (t, p, u) => { const ph = u * 2.5, x = Math.min(SOBE_X0, 20 + ph * porCiclo(118, 0.8, 0.36) * 0.8); return lancaChao + golCaido() + daviC({ x, y: CH6 - 10, s: 0.8, pose: passo(ph, { corre: true }), vento: 1, rosto: { giro: 0.8, sobr: [0.8, -0.1] } }); },
+  cam: (t, p) => [ULT.dv.cab[0] + 260, 700, 1.2], pp: 9,
 }, '1 Samuel 17:51');
-const EM_CIMA = [1060, CH6 - 150];
+// a subida: agacha (antecipação), salta em arco com as pernas recolhidas, pousa amortecendo em cima das costas do gigante e se ergue
+const SOBE_X0 = 370, EM_CIMA = [900, CH6 - 118];
+const S_AGACHA = { quadril: [0, 44], tronco: 24, cab: -6, brN: { ang: [-46, 10] }, brT: { ang: [-36, 20] }, peN: [-26, 0, 0], peT: [30, 0, 0] };
+const S_AR = { quadril: [0, 30], tronco: 14, cab: -4, brN: { ang: [70, 120] }, brT: { ang: [50, 100] }, peN: [34, -8, 10], peT: [-30, -4, 40] };
+const S_POUSO = { quadril: [0, 46], tronco: 20, cab: 4, brN: { ang: [40, 80] }, brT: { ang: [-30, 30] }, peN: [-22, 0, 0], peT: [30, 0, 0] };
+const S_EMPE = { ...POSE.firme, brN: { ang: [8, 26] }, brT: { ang: [-8, 14] } };
 Pl(T103S, T103T, {
   set: (t) => valeC(t, { foco: 'perto', tropas: false }),
-  at: (t, p) => { const k = E.inOut(prog(t, T103S, T103S + 0.75)), pulo = Math.sin(k * Math.PI) * 90; return lancaChao + golCaido() + daviC({ x: lerp(700, EM_CIMA[0], k), y: lerp(CH6 - 10, EM_CIMA[1], k) - pulo, s: 0.8, sombra: false, pose: k < 1 ? mixPose(passo(0.25, { corre: true }), POSE.firme, E.inOut(prog(k, 0.6, 1))) : POSE.firme, rosto: { giro: 0.75, olhar: [0.5, 0.8], sobr: [0.8, -0.1] } }); },
-  cam: [[980, 620, 1.35], [1040, 580, 1.5]],
+  at: (t, p) => {
+    const a = T103S, sai = a + 0.2, cai = a + 0.62, k = prog(t, sai, cai), arco = Math.sin(k * Math.PI) * 170;
+    const pose = poseKf(t, [[a, passo(0.2, { corre: true })], [sai, S_AGACHA, E.out], [lerp(sai, cai, 0.45), S_AR, E.inOut], [cai, S_AR], [cai + 0.12, S_POUSO, E.out], [cai + 0.5, S_EMPE, E.inOut]]);
+    return lancaChao + golCaido() + daviC({ x: lerp(SOBE_X0, EM_CIMA[0], E.sine(k)), y: lerp(CH6 - 10, EM_CIMA[1], k) - arco, s: 0.8, sombra: false, vento: 0.6 * Math.sin(k * Math.PI), pose, rosto: { giro: 0.75, olhar: [0.5, 0.7], sobr: [0.8, -0.1] } });
+  },
+  cam: [[700, 740, 1.3], [880, 740, 1.42]],
 }, '1 Samuel 17:51');
 const espadaG = (ang) => espadaC(ang, 250);
 Pl(T103T, T103A, {
   set: (t) => valeC(t, { foco: 'perto', tropas: false }),
-  at: (t, p) => { const k = E.inOut(prog(t, T103T + 0.15, pw(103, 'bainha') + 0.2)); return lancaChao + golCaido({ semEspada: true }) + daviC({ x: EM_CIMA[0], y: EM_CIMA[1], s: 0.8, sombra: false, pose: { ...POSE.firme, quadril: [0, lerp(46, 0, k)], tronco: lerp(26, -2, k), brN: { to: [lerp(110, 124, k), lerp(-40, -300, k)], dobra: 1 }, brT: { to: [lerp(124, 140, k), lerp(-30, -276, k)], dobra: 1 } }, propN: espadaG(lerp(150, 8, k)), rosto: { giro: 0.75, olhar: [0.5, 0.6], sobr: [0.8, -0.1], boca: 'dentes', abre: 0.2 } }); },
-  cam: (t, p) => { const c = ULT.dv.peito; return [c[0] + 40, c[1] - lerp(-30, 60, E.inOut(p)), lerp(2.2, 1.9, p)]; },
+  at: (t, p) => { const desce = E.inOut(prog(t, T103T, T103T + 0.4)), k = E.inOut(prog(t, T103T + 0.5, pw(103, 'bainha') + 0.25)), d = desce * (1 - k);
+    return lancaChao + golCaido({ semEspada: true }) + daviC({ x: EM_CIMA[0], y: EM_CIMA[1], s: 0.8, sombra: false, pose: { ...POSE.firme, quadril: [0, d * 26], tronco: lerp(2, 34, d) - k * 4, cab: d * 8, brN: { to: [lerp(60, 118, Math.max(d, k)), lerp(-150, -60, d) - k * 250], dobra: 1 }, brT: { ang: [lerp(-8, 40, d) - k * 30, lerp(14, 70, d) - k * 30] } }, propN: desce > 0.9 ? espadaG(lerp(150, 6, k)) : null, rosto: { giro: 0.75, olhar: [0.5, lerp(0.8, -0.3, k)], sobr: [0.8, -0.1], boca: 'dentes', abre: 0.2 * k } }); },
+  cam: [[880, 740, 1.42], [910, 700, 1.5]],
 }, '1 Samuel 17:51');
 // em silhueta contra o sol; a câmera sobe para o céu antes do golpe (sem sangue, sem mostrar)
 P(T103A, at(104), (t) => {
@@ -1934,7 +1946,7 @@ P(T103A, at(104), (t) => {
   const a = golCaido({ semEspada: true }) + daviC({ x: EM_CIMA[0], y: EM_CIMA[1], s: 0.8, sombra: false, pose: { ...POSE.firme, tronco: lerp(-2, -8, k) + desce * 20, brN: { to: [lerp(124, 60, k) + desce * 60, lerp(-300, -420, k) + desce * 120], dobra: 1 }, brT: { to: [lerp(140, 80, k) + desce * 60, lerp(-276, -400, k) + desce * 120], dobra: 1 } }, propN: espadaG(lerp(8, -14, k) + desce * 50), rosto: { giro: 0.75 } });
   L.push(camada(1, a, 'dcSilhueta'));
   const sobe = E.inOut(prog(t, pw(103, 'usando') - 0.3, pw(103, 'arma') - 0.25));
-  return acabar(filmar(L, 1060, lerp(640, 40, sobe), lerp(1.25, 1.4, p)), { sol: [960, lerp(380, 700, sobe), 900, 0.6], tom: '#F08A3C', tomOp: 0.4 });
+  return acabar(filmar(L, EM_CIMA[0], lerp(640, 40, sobe), lerp(1.25, 1.4, p)), { sol: [960, lerp(380, 700, sobe), 900, 0.6], tom: '#F08A3C', tomOp: 0.4 });
 }, '1 Samuel 17:51');
 // 104. "Do outro lado do vale, os filisteus veem que o campeão deles está morto."
 const FIL_F = [[560, 1.2, 0, 0.62, 30], [900, 1.3, 1, 0.7, 44], [1240, 1.2, 2, 0.66, 34], [1560, 1.26, 3, 0.62, 40]];
