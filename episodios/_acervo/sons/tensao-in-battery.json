@@ -1,0 +1,22 @@
+{
+ "fonte": "Biblioteca de Áudio do YouTube",
+ "titulo": "In Battery",
+ "artista": "Density & Time",
+ "licenca": "Licença da Biblioteca de Áudio do YouTube (atribuição não é necessária)",
+ "genero_youtube": "Trilha sonora de cinema",
+ "clima_youtube": "Dramático",
+ "clima": "tensao",
+ "baixada_em": "2026-12-22",
+ "duracao_s": 184.0,
+ "lufs": -11.4,
+ "md5": "6ffa50591d0a10cfa59ef51681abacc7",
+ "sections": [
+  {
+   "section_name": "corpo1",
+   "duration_ms": 184000,
+   "positive_local_styles": [
+    "corpo: -0.2 dB em relação à mediana da faixa"
+   ]
+  }
+ ]
+}
