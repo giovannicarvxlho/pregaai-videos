@@ -1,216 +1,162 @@
-// Planos 3: Davi chega ao acampamento (frases 41 a 60; 1 Samuel 17:17-31)
-const JES_C = { x: 760, y: 1005, s: 0.86 };
-const jesse = (o) => boneco({ ...JES_C, ...o, lean: -3, c: JESSE, face: { open: o.fala || 0, ...(o.face || {}) }, armL: { to: [-118, -150], bend: -1, prop: bordao(), propBack: true }, armR: o.armR || { to: [112, -140] } });
+// Planos 3: a carga, o acampamento e os irmãos (frases 41 a 60; 1 Samuel 17:17-31).
+const sacoC = ({ CH, HIP }) => `<path d="M ${f1(CH[0] - 30)} ${f1(CH[1] + 6)} C ${f1(CH[0] - 120)} ${f1(CH[1] - 10)} ${f1(CH[0] - 140)} ${f1(CH[1] + 130)} ${f1(CH[0] - 70)} ${f1(CH[1] + 150)} C ${f1(CH[0] - 20)} ${f1(CH[1] + 150)} ${f1(CH[0] - 10)} ${f1(CH[1] + 60)} ${f1(CH[0] - 30)} ${f1(CH[1] + 6)} Z" fill="#B89A6A" ${stk(6)}/><path d="M ${f1(CH[0] - 96)} ${f1(CH[1] + 40)} q 30 30 60 6" fill="none" stroke="#8A6E44" stroke-width="5" stroke-linecap="round"/>`;
+const COM_SACO = { brN: { to: [10, -310] } };          // a mão segura a boca do saco no ombro
+const daviSaco = (o) => daviC({ y: 930, extra: { costas: sacoC }, ...o, pose: { ...(o.pose || POSE.pe), ...COM_SACO } });
+const MADRUG = { sol: [1650, 520, 900, 0.5], tom: '#5878B8', tomOp: 0.4, vig: 1 };
+const jesseP = (t, o = {}) => jesseC({ x: 640, y: 936, s: 1.1, pose: { ...POSE.pe, brN: { to: [64, -190] } }, propN: bordaoS, rosto: { giro: 0.6, piscar: piscar(t, 6), olhar: [0.6, 0.2] }, ...o });
+const daviOuve = (t, o = {}) => daviC({ x: 1080, y: 930, s: 1.08, dir: -1, rosto: { giro: 0.55, piscar: piscar(t, 3), olhar: [0.6, -0.3] }, ...o });
 
-// ================================================================ 41. "Um dia, Jessé chama o filho mais novo." (17:17)
-P(at(41), at(42), (t) => {
-  // o braço de Jessé acena para o lado de fora (a mão não passa na frente do corpo)
-  const ac = Math.sin(PI * prog(t, pw(41, 'chama') - 0.1, fim(41) + 0.2));
-  const s = casaJesse(t) + jesse({ t, bob: resp(t), armR: { to: [lerp(112, 200, ac), lerp(-140, -260, ac)] }, face: { look: [0.6, 0] } }) + davi({ x: 1260, y: 1005, s: 0.76, t, bob: resp(t, 1), face: { look: [-0.7, 0] } });
-  const [cx, cy, z] = camPlano(t, at(41), at(42), [1000, 640, 1.2], [1000, 620, 1.02]);
-  return out(olhar(s, cx, cy, z));
+// 41. "Um dia, Jessé chama o filho mais novo."
+Pl(at(41), at(42), {
+  set: (t) => casaC(t, {}),
+  at: (t, p, u) => { const k = E.out(prog(t, at(41) + 0.2, at(41) + 0.7)), ph = u * 1.0, x = Math.max(1080, 1750 - ph * porCiclo(62, 1.08, 0.58)), chegou = x <= 1081; return jesseP(t, { pose: { ...POSE.pe, brN: { to: [64, -190] }, brT: { ang: [60 * k + Math.sin(t * 6) * 8 * k, 120 * k] } }, rosto: { giro: 0.6, abre: 0.3 * k * (1 - prog(t, at(41) + 1.2, at(41) + 1.5)), piscar: piscar(t, 6) } }) + daviOuve(t, { x, pose: chegou ? POSE.pe : passo(ph) }); },
+  cam: [[900, 590, 1.15], [860, 580, 1.25]], fim: { sol: SOLB },
 }, '1 Samuel 17:17');
-
-// ================================================================ 42-43. as ordens de Jessé: o cesto com grãos, pães e queijos
-// Jessé segura o cesto pela alça, do lado de fora do corpo; depois, o cesto já na mão de Davi (corte, sem passar de mão em mão)
-const T42L = pw(42, 'leveos') - 0.2;
-P(at(42), T42L, (t) => {
-  const s = casaJesse(t) + jesse({ t, bob: resp(t), fala: falar(t, seg(42), T42L), armR: { to: [170, -170], prop: cesto() }, face: { look: [0.6, 0] } }) + davi({ x: 1260, y: 1005, s: 0.76, t, bob: resp(t, 1), face: { look: [-0.7, 0.3] } });
-  const [cx, cy, z] = camPlano(t, at(42), T42L, [900, 620, 1.25], [900, 600, 1.45]);
-  return out(olhar(s, cx, cy, z));
-});
-P(T42L, at(43), (t) => {
-  const s = casaJesse(t) + jesse({ t, bob: resp(t), fala: falar(t, T42L, fim(42)), face: { look: [0.6, 0] } }) + davi({ x: 1260, y: 1005, s: 0.76, t, bob: resp(t, 1), armR: { to: [150, -160], prop: cesto() }, face: { look: [-0.7, 0] } });
-  const [cx, cy, z] = camPlano(t, T42L, at(43), [1000, 640, 1.05], [1060, 620, 1.2]);
-  return out(olhar(s, cx, cy, z));
-});
-const T43V = pw(43, 'veja') - 0.2;
-P(at(43), T43V, (t) => {
-  const s = casaJesse(t) + jesse({ t, bob: resp(t), fala: falar(t, seg(43), T43V), face: { look: [0.6, 0] } }) + davi({ x: 1260, y: 1005, s: 0.76, t, bob: resp(t, 1), armR: { to: [150, -160], prop: cesto() }, face: { look: [-0.7, 0] } });
-  const [cx, cy, z] = camPlano(t, at(43), T43V, [1100, 640, 1.35], [1000, 620, 1.15]);
-  return out(olhar(s, cx, cy, z));
-});
-P(T43V, at(44), (t) => {   // "Veja como estão seus irmãos.": Jessé de perto, preocupado
-  const s = casaJesse(t) + jesse({ t, bob: resp(t), fala: falar(t, T43V, fim(43)), face: { look: [0.6, 0], brow: [[-0.5, 0.4], [-0.5, 0.4]] } });
-  const [cx, cy, z] = camPlano(t, T43V, at(44), [760, 600, 1.9], [760, 590, 2.2]);
-  return out(olhar(s, cx, cy, z));
-});
-
-// ================================================================ 44. "Davi levanta de madrugada, deixa o rebanho com outro pastor e parte." (17:20)
-const T44D = pw(44, 'deixa') - 0.2, T44P = pw(44, 'parte') - 0.15;
-P(at(44), T44D, (t) => {
-  const s = campoBelem(t, { ceu: 'jzSkyGold', sol: [300, 640] }) + escuro(0.18, '#2A1830') + ovelhas(t, OV_CAMPO.slice(0, 5)) + davi({ ...DAV_C, t, bob: resp(t), armR: { to: [150, -160], prop: cesto() }, face: { look: [0.3, 0], lid: 0.3 } });
-  const [cx, cy, z] = camPlano(t, at(44), T44D, [960, 560, 0.95], [960, 600, 1.1]);
-  return out(olhar(s, cx, cy, z));
-});
-P(T44D, T44P, (t) => {
-  const s = campoBelem(t, { ceu: 'jzSkyGold', sol: [300, 600] }) + escuro(0.12, '#2A1830') + ovelhas(t, OV_CAMPO.slice(0, 5)) +
-    boneco({ x: 640, y: 1000, s: 0.78, t, bob: resp(t, 2), c: PASTOR2, armL: { to: [-118, -150], bend: -1, prop: cajado(), propBack: true }, face: { look: [0.7, 0], curve: 0.3 } }) +
-    davi({ x: 1100, y: 1000, s: 0.76, t, bob: resp(t), armR: { to: [150, -160], prop: cesto() }, face: { look: [-0.7, 0], curve: 0.3 } });
-  const [cx, cy, z] = camPlano(t, T44D, T44P, [870, 620, 1.2], [870, 620, 1.05]);
-  return out(olhar(s, cx, cy, z));
-});
-P(T44P, at(45), (t) => {
-  const p = prog(t, T44P, at(45));
-  const s = campoBelem(t, { ceu: 'jzSkyGold', sol: [300, 560] }) + escuro(0.06, '#2A1830') + davi({ x: lerp(900, 1500, p), y: 980, s: 0.55, t, walk: t * 7, armR: { to: [150, -160], prop: cesto() }, face: { look: [0.6, 0] } });
-  const [cx, cy, z] = camPlano(t, T44P, at(45), [1000, 600, 1.0], [1250, 600, 1.15]);
-  return out(olhar(s, cx, cy, z));
-});
-som(at(44), 'passaros', 0.18, 2); som(T44P, 'passos_terra', 0.3, 2);
-
-// ================================================================ 45. "Chega no acampamento bem na hora em que o exército sai pra linha de batalha, com grito de guerra." (17:20)
-const T45G = pw(45, 'grito') - 0.25;
-P(at(45), T45G, (t) => {
-  const p = prog(t, at(45), T45G);
-  let s = acampamento(t);
-  for (let i = 0; i < 6; i++) s += soldadoIsr({ x: 1200 + i * 150 + 300 * p, y: 900 + (i % 2) * 30, s: 0.5, t, walk: t * 8 + i }, i);
-  s += davi({ x: lerp(400, 640, p), y: 1010, s: 0.7, t, walk: t * 6, armR: { to: [150, -160], prop: cesto() }, face: { look: [0.6, 0] } });
-  const [cx, cy, z] = camPlano(t, at(45), T45G, [800, 620, 1.1], [1000, 620, 0.98]);
-  return out(olhar(s, cx, cy, z));
-});
-P(T45G, at(46), (t) => {
-  const [cx, cy, z] = camPlano(t, T45G, at(46), [960, 620, 1.2], [960, 600, 1.0], EZ.snap);
-  return out(olhar(linhaIsr(t, { grito: true, look: () => [0.6, 0] }), cx, cy, z, ...tremor(t, T45G + 0.1, 6, 0.5)));
-});
-som(T45G, 'clamor', 0.45); som(at(45), 'passos_terra', 0.3, 2.5);
-
-// ================================================================ 46. "Israel de um lado. Os filisteus do outro." (17:21)
-const T46F = pw(46, 'os') - 0.2;
-P(at(46), T46F, (t) => { const [cx, cy, z] = camPlano(t, at(46), T46F, [-80, 520, 1.5], [0, 540, 1.35]); return out(olhar(vale(t), cx, cy, z)); }, '1 Samuel 17:21');
-P(T46F, at(47), (t) => { const [cx, cy, z] = camPlano(t, T46F, at(47), [2000, 540, 1.35], [2080, 520, 1.5]); return out(olhar(vale(t), cx, cy, z)); });
-
-// ================================================================ 47. "Davi deixa a carga com quem cuidava dos suprimentos e corre até a linha, procurando os irmãos." (17:22)
+// 42. "Pegue uma arroba de grãos tostados e dez pães e leve-os rapidamente para seus irmãos no acampamento."
+Pl(at(42), at(43), {
+  set: (t) => casaC(t, { foco: 'perto' }),
+  at: (t) => jesseP(t, { pose: { ...POSE.pe, tronco: 3, brN: { to: [64, -190] }, brT: { ang: [50 + Math.sin(t * 3.2) * 10, 95 + Math.sin(t * 3.2 + 1) * 14] } }, rosto: { giro: 0.6, abre: voz(t, 42), olhar: [0.6, 0.2], piscar: piscar(t, 6) } }) + daviOuve(t),
+  cam: (t, p) => { const c = noRosto('je', 150, 70); return [c[0], c[1], lerp(1.5, 1.62, p)]; }, fim: { sol: SOLB },
+}, '1 Samuel 17:17');
+// 43. "Leve também estes dez queijos ao comandante da unidade deles. Veja como estão seus irmãos." o rosto do pai
+Pl(at(43), at(44), {
+  set: (t) => casaC(t, { foco: 'perto' }),
+  at: (t) => { const k = E.inOut(prog(t, pw(43, 'veja') - 0.3, pw(43, 'veja') + 0.3)); return jesseP(t, { rosto: { giro: 0.5, abre: voz(t, 43), olhar: [0.5, 0.2], sobr: [-0.5 * k, 0.5 * k], piscar: piscar(t, 6) } }); },
+  cam: (t, p) => { const c = noRosto('je', 30, 50); return [c[0], c[1], lerp(2.2, 2.5, p)]; }, fim: { sol: SOLB },
+}, '1 Samuel 17:18');
+// 44. "Davi levanta de madrugada, deixa o rebanho com outro pastor e parte."
+Pl(at(44), at(45), {
+  set: (t) => belemC(t, { ceu: 'dcCeuTarde', sol: [1650, 520] }),
+  at: (t, p, u) => { const ph = u * 0.95, x = 760 + ph * porCiclo(62, 0.92, 0.58); return rebanho(t, [[200, 990, 0.62, 1], [420, 950, 0.56, 1], [20, 950, 0.58, -1]]) + pastorC({ x: 560, y: 936, s: 0.95, pose: { ...POSE.pe, brN: { to: [66, -200] }, brT: { ang: [140 + Math.sin(t * 5) * 14, 170] } }, propN: bordaoS, rosto: { giro: 0.7, boca: 'sorri' } }) + daviSaco({ x, s: 0.92, pose: passo(ph), rosto: { giro: 0.8 } }); },
+  cam: (t, p) => [lerp(900, 1100, p), 610, lerp(1.2, 1.05, p)], fim: MADRUG, pp: 6,
+}, '1 Samuel 17:20');
+// 45. "Chega no acampamento bem na hora em que o exército sai pra linha de batalha, com grito de guerra."
+Pl(at(45), at(46), {
+  set: (t) => campoC(t, {}),
+  at: (t, p, u) => { let s = ''; for (let i = 0; i < 5; i++) { const ph = u * 2.2 + i * 0.37, x = 300 + i * 260 + u * 400; s += soldadoIsrC({ x, y: 925 + (i % 2) * 14, s: 1.0, pose: { ...passo(ph, { corre: true }), brT: { to: [100, -290] } }, propT: lancaC({ ang: 14, emb: 250, cima: 330 }), propAtras: true, rosto: { giro: 0.8, abre: 0.5 + Math.sin(t * 9 + i) * 0.2, boca: 'dentes', sobr: [0.7, 0] } }, i); }
+    const ph = u * 0.9; return daviSaco({ x: 80 + ph * porCiclo(62, 1.0, 0.58), y: 960, s: 1.0, pose: passo(ph), rosto: { giro: 0.75, arreg: 0.4, sobr: [-0.2, 0.5] } }) + s; },
+  cam: (t, p, u) => [760 + u * 120, 600, lerp(1.08, 1.0, p)], pp: 5,
+}, '1 Samuel 17:20');
+// 46. "Israel de um lado. Os filisteus do outro."
+const T46F = pw(46, 'os') - 0.25;
+Pl(at(46), T46F, { set: (t) => valeC(t, {}), cam: [[250, 500, 1.3], [120, 490, 1.4]] }, '1 Samuel 17:21');
+Pl(T46F, at(47), { set: (t) => valeC(t, {}), cam: [[1680, 500, 1.3], [1820, 490, 1.4]] }, '1 Samuel 17:21');
+// 47. "Davi deixa a carga com quem cuidava dos suprimentos e corre até a linha, procurando os irmãos."
 const T47C = pw(47, 'corre') - 0.2;
-P(at(47), T47C, (t) => {
-  // o cesto já está no chão, junto da carroça; o guarda dos suprimentos de pé ao lado
-  const s = acampamento(t) + carroca(700, 1000, 0.9) + cesto()(930, 900) + boneco({ x: 520, y: 1010, s: 0.74, t, bob: resp(t, 3), c: IRMAO(5), face: { look: [0.6, 0] } }) +
-    davi({ x: 1180, y: 1010, s: 0.72, t, bob: resp(t), face: { look: [0.6, 0] } });
-  const [cx, cy, z] = camPlano(t, at(47), T47C, [900, 640, 1.1], [960, 620, 1.0]);
-  return out(olhar(s, cx, cy, z));
-});
-P(T47C, at(48), (t) => {
-  const p = prog(t, T47C, at(48));
-  const s = acampamento(t) + davi({ x: lerp(500, 1500, p), y: 1010, s: 0.7, t, walk: t * 11, lean: 6, face: { look: [0.7, 0] } });
-  const [cx, cy, z] = camPlano(t, T47C, at(48), [800, 620, 1.05], [1300, 620, 1.05]);
-  return out(olhar(s, cx, cy, z));
-});
-som(T47C, 'corrida', 0.35, 2.6);
-
-// ================================================================ 48-60. na linha de batalha: Davi, os irmãos e os soldados
-// a fileira de Israel na crista de perto, com Davi no meio dela. o.dav: opções de Davi; o.eli: de Eliabe; o.sol: de um soldado
-const DAV_L = { x: 960, y: 1015, s: 0.7 }, ELI_L = { x: 600, y: 1015, s: 0.9 }, SOL_L = { x: 1400, y: 1015, s: 0.86 };
-function naLinha(t, o = {}) {
-  let s = ceu(t, { y: 90 }) + `<path d="M -1400 760 C -400 720 800 750 1600 730 C 2400 710 2900 740 3300 750 L 3300 1600 L -1400 1600 Z" fill="#B9A67E" ${stk(6)}/>`;
-  // soldados ao fundo (menores), parados ou fugindo
-  for (let i = 0; i < 8; i++) {
-    const foge = o.fogem ? E.inOut(prog(t, o.fogem + i * 0.05, o.fogem + 1.6)) : 0;
-    const x = -200 + i * 290 - foge * 1100, emPe = foge > 0 && foge < 1;
-    s += soldadoIsr({ x, y: 800, s: 0.4, t, walk: emPe ? t * 12 + i : null, flip: foge > 0, medo: o.fogem && t > o.fogem, face: { look: [o.fogem ? -0.6 : 0.5, 0] } }, i + 3);
-  }
-  if (o.eli !== false) s += soldadoIsr({ ...ELI_L, c: ELIABE, t, bob: resp(t, 1), ...(o.eli || {}) }, 0);
-  if (o.sol !== false) s += soldadoIsr({ ...SOL_L, t, bob: resp(t, 2), ...(o.sol || {}) }, 2);
-  s += davi({ ...DAV_L, t, bob: resp(t), semCajado: true, ...(o.dav || {}) });
-  return s;
-}
-const T48G = pw(48, 'gigante') - 0.25;
-P(at(48), T48G, (t) => {
-  const s = naLinha(t, { dav: { face: { open: falar(t, seg(48), T48G) * 0.6, look: [-0.6, 0], curve: 0.4 } }, eli: { face: { look: [0.6, 0] } }, sol: { face: { look: [-0.6, 0] } } });
-  const [cx, cy, z] = camPlano(t, at(48), T48G, [900, 640, 1.2], [900, 630, 1.35]);
-  return out(olhar(s, cx, cy, z));
+Pl(at(47), T47C, {
+  set: (t) => campoC(t, { carroca: 1450 }),
+  at: (t) => { const k = E.inOut(prog(t, at(47) + 0.3, pw(47, 'carga') + 0.5)); return soldadoIsrC({ x: 1150, y: 936, s: 1.05, dir: -1, lanca: false, pose: { ...POSE.pe, brN: { ang: [50 * k, 80 * k] }, brT: { ang: [40 * k, 70 * k] } }, rosto: { giro: 0.6, boca: 'sorri', piscar: piscar(t, 2) } }, 3) + (k < 0.9 ? daviSaco({ x: 820, s: 1.05, rosto: { giro: 0.6, piscar: piscar(t, 3) } }) : daviC({ x: 820, y: 930, s: 1.05, pose: { ...POSE.pe, brN: { ang: [40, 70] } }, rosto: { giro: 0.6, piscar: piscar(t, 3) } }) + `<g transform="translate(1010 940)"><path d="M -60 0 C -80 -90 -30 -140 0 -140 C 40 -140 80 -80 60 0 Z" fill="#B89A6A" ${stk(6)}/><path d="M -20 -134 q 20 -22 40 0" fill="none" ${stk(6)}/></g>`); },
+  cam: [[1000, 600, 1.25], [1020, 590, 1.35]],
+}, '1 Samuel 17:22');
+Pl(T47C, at(48), {
+  set: (t) => campoC(t, {}),
+  at: (t, p, u) => { const ph = u * 2.4, x = 500 + ph * porCiclo(118, 1.0, 0.36) * 0.8; return daviC({ x, y: 930, s: 1.0, pose: passo(ph, { corre: true }), vento: 1, rosto: { giro: 0.8, olhar: [0.7, 0], sobr: [-0.2, 0.4] } }); },
+  cam: (t, p) => [ULT.dv.cab[0] + 120, 600, 1.3], pp: 4,
+}, '1 Samuel 17:22');
+// 48. "E, enquanto conversa com eles, o gigante aparece."
+const T48G = pw(48, 'gigante') - 0.3;
+const IRM3 = (t, o = {}) => eliabeC({ x: 1130, y: 930, s: 1.08, dir: -1, pose: { ...POSE.firme, brT: { to: [86, -250] } }, propT: lancaS, propAtras: true, rosto: { giro: 0.55, piscar: piscar(t, 2), olhar: [0.5, 0.2], ...(o.r || {}) } }) +
+  soldadoIsrC({ x: 1420, y: 940, s: 1.04, dir: -1, pose: { ...POSE.firme, brT: { to: [86, -250] } }, propT: lancaS, propAtras: true, rosto: { giro: 0.5, piscar: piscar(t, 4), boca: 'sorri', ...(o.r || {}) } }, 2);
+Pl(at(48), T48G, {
+  set: (t) => valeC(t, { foco: 'perto', tropas: false }),
+  at: (t) => daviC({ x: 760, y: 930, s: 1.06, pose: { ...POSE.pe, brN: { ang: [40 + Math.sin(t * 4) * 8, 90 + Math.sin(t * 4) * 10] } }, rosto: { giro: 0.6, abre: 0.25 + Math.sin(t * 11) * 0.2, boca: 'sorri', piscar: piscar(t, 3) } }) + IRM3(t),
+  cam: [[1000, 580, 1.35], [1040, 570, 1.45]],
 }, '1 Samuel 17:23');
-P(T48G, at(49), (t) => {
-  const p = prog(t, T48G, at(49)), gx = lerp(1700, 1560, p);
-  const s = vale(t) + golias({ x: gx, y: colinaD(gx) + 60, s: 0.34, t, walk: t * 5 });
-  const [cx, cy, z] = camPlano(t, T48G, at(49), [1400, 560, 1.2], [1560, 560, 1.7]);
-  return out(olhar(s, cx, cy, z));
-});
-P(at(49), at(50), (t) => { const [cx, cy, z] = camPlano(t, at(49), at(50), [960, 640, 1.0], [960, 600, 1.12]); return out(olhar(golFala(t, 49, pw(49, 'grita'), fim(49), { aponta: true }), cx, cy, z)); });
-P(at(50), at(51), (t) => {   // "E Davi ouve.": Davi de perto, sério
-  const s = naLinha(t, { dav: { face: { look: [0.8, -0.1], brow: [[0.3, 0], [0.3, 0]] } }, eli: { face: { look: [0.6, 0], wide: 0.5 } }, sol: { face: { look: [0.6, 0], wide: 0.5 } } });
-  const [cx, cy, z] = camPlano(t, at(50), at(51), [960, 640, 1.9], [960, 650, 2.15]);
-  return out(olhar(s, cx, cy, z));
-});
-som(T48G, 'passos_terra', 0.35, 2); som(pw(49, 'grita'), 'clamor', 0.2);
-// ================================================================ 51. "os soldados em volta dele fogem com muito medo." (17:24)
-P(at(51), at(52), (t) => {
-  const tf = pw(51, 'fogem') - 0.3, foge = E.inOut(prog(t, tf, tf + 1.2));
-  const s = naLinha(t, { fogem: tf, eli: { x: ELI_L.x - 700 * foge, walk: foge > 0 && foge < 1 ? t * 12 : null, flip: foge > 0, medo: t > tf }, sol: { x: SOL_L.x - 1300 * foge, walk: foge > 0 && foge < 1 ? t * 12 + 1 : null, flip: foge > 0, medo: t > tf }, dav: { face: { look: [-0.5, 0] } } });
-  const [cx, cy, z] = camPlano(t, at(51), at(52), [960, 620, 1.15], [960, 620, 0.98]);
-  return out(olhar(s, cx, cy, z));
+Pl(T48G, at(49), {
+  set: (t) => valeC(t, {}),
+  at: (t, p, u) => { const ph = u * F_GOL, x = 1900 - ph * porCiclo(74, 0.6, 0.58); return golC({ x, s: 0.6, pose: GOL_ANDA(ph), rosto: { giro: 0.6 } }) + escudeiroC({ x: x - 290, y: 944, s: 0.6, dir: -1, pose: { ...passo(u * 1.05, { S: 56 }), brN: { to: [70, -250] }, brT: { to: [84, -210] } }, rosto: { giro: 0.6 } }); },
+  cam: [[1250, 600, 0.95], [1350, 610, 1.15]],
+}, '1 Samuel 17:23');
+// 49. "Golias avança e grita o desafio de sempre."
+Pl(at(49), at(50), {
+  set: (t) => valeC(t, { foco: 'perto', tropas: false }),
+  at: (t) => { const k = E.out(prog(t, pw(49, 'grita') - 0.2, pw(49, 'grita') + 0.2)); return golC({ x: GX1, s: 1.0, pose: GRITA(t, k), rosto: rostoG(t, 49, { a: pw(49, 'grita') - 0.1 }) }); },
+  cam: (t, p) => { const c = noRosto('gl', -60, 60); return [c[0], c[1], lerp(1.7, 2.0, E.out(p))]; },
+}, '1 Samuel 17:23');
+// 50. "E Davi ouve."
+Pl(at(50), at(51), {
+  set: (t) => valeC(t, { foco: 'perto', tropas: false }),
+  at: (t, p) => daviC({ x: 900, y: 930, s: 1.1, rosto: { giro: lerp(0.3, 0.7, E.inOut(prog(t, at(50), at(50) + 0.5))), olhar: [0.7, 0], sobr: [0.6 * p, -0.1], piscar: 0 } }),
+  cam: (t, p) => { const c = noRosto('dv', 20, 30); return [c[0], c[1], lerp(2.3, 2.6, p)]; },
+}, '1 Samuel 17:23');
+// 51. "Na mesma hora, os soldados em volta dele fogem com muito medo." eles correm para trás; Davi fica
+Pl(at(51), at(52), {
+  set: (t) => valeC(t, { tropas: false }),
+  at: (t, p, u) => { const k = Math.max(0, t - (pw(51, 'soldados') - 0.2)); let tras = '', fr = ''; [[1300, 0], [1080, 1], [620, 2], [1500, 3]].forEach(([x0, i], n) => { const ph = k * 2.3 + n * 0.3, x = x0 - (k > 0 ? ph * porCiclo(118, 1.0, 0.36) * 0.8 - n * 0.3 * 0 : 0); const a = soldadoIsrC({ x, y: 920 + n * 12, s: 1.0, dir: -1, pose: k > 0 ? passo(ph, { corre: true }) : POSE.firme, rosto: { giro: 0.8, arreg: 0.9, boca: 'o', abre: 0.5, sobr: [-0.5, 0.8] } }, i); if (n % 2) fr += a; else tras += a; });
+    return tras + daviC({ x: 900, y: 932, s: 1.0, rosto: { giro: 0.7, olhar: [0.7, 0], sobr: [0.5, 0] } }) + fr; },
+  cam: [[900, 600, 1.15], [860, 600, 1.05]], pp: 6,
 }, '1 Samuel 17:24');
-som(pw(51, 'fogem'), 'corrida', 0.4, 2);
-// ================================================================ 52. o que os soldados dizem (17:25)
+// 52. "'Vocês viram aquele homem?', eles dizem. 'O rei dará grandes riquezas a quem o matar. Também lhe dará sua filha em casamento.'"
 const T52R = pw(52, 'rei') - 0.3;
-P(at(52), T52R, (t) => {
-  // um soldado aponta para o vale com o braço de fora (a mão vai por cima, longe do rosto)
-  const ap = E.inOut(prog(t, seg(52), seg(52) + 0.5));
-  const s = naLinha(t, { eli: false, sol: { face: { open: falar(t, seg(52), T52R), look: [-0.6, 0], wide: 0.4 }, armR: { to: [lerp(118, 240, ap), lerp(-150, -300, ap)], bend: 1 } }, dav: { face: { look: [0.6, 0] } } });
-  const [cx, cy, z] = camPlano(t, at(52), T52R, [1100, 640, 1.3], [1120, 620, 1.45]);
-  return out(olhar(s, cx, cy, z));
-});
-P(T52R, at(53), (t) => {
-  const s = naLinha(t, { eli: false, sol: { face: { open: falar(t, T52R, fim(52)), look: [-0.6, 0] } }, dav: { face: { look: [0.6, 0], brow: [[0, 0.5], [0, 0.5]] } } });
-  const [cx, cy, z] = camPlano(t, T52R, at(53), [1100, 620, 1.45], [1060, 640, 1.2]);
-  return out(olhar(s, cx, cy, z));
-});
-// ================================================================ 53-54. Davi pergunta (17:26)
-P(at(53), at(54), (t) => {
-  const s = naLinha(t, { eli: false, dav: { face: { look: [0.6, 0] } }, sol: { face: { look: [-0.6, 0] } } });
-  const [cx, cy, z] = camPlano(t, at(53), at(54), [1060, 640, 1.2], [1060, 620, 1.05]);
-  return out(olhar(s, cx, cy, z));
+const DOIS52 = (t, a, b) => soldadoIsrC({ x: 780, y: 936, s: 1.1, lanca: false, pose: { ...POSE.pe, quadril: [0, 30], tronco: 8, brN: { ang: [24, 124 + Math.sin(t * 6) * 5] }, brT: { ang: [10, 110] }, peN: [-50, 0, 0], peT: [40, 0, 0] }, rosto: { giro: 0.6, arreg: 0.6, abre: a, boca: 'o', sobr: [-0.4, 0.6], olhar: [0.7, 0] } }, 1) +
+  soldadoIsrC({ x: 1150, y: 940, s: 1.1, dir: -1, lanca: false, pose: { ...POSE.pe, quadril: [0, 30], tronco: 6, peN: [-50, 0, 0], peT: [40, 0, 0], brN: { ang: [20, 70] } }, rosto: { giro: 0.55, arreg: 0.5, abre: b, sobr: [-0.3, 0.5], olhar: [0.5, 0], piscar: piscar(t, 2) } }, 3);
+Pl(at(52), T52R, {
+  set: (t) => campoC(t, { foco: 'perto' }), at: (t) => DOIS52(t, voz(t, 52), 0),
+  cam: [[960, 600, 1.4], [940, 590, 1.5]],
+}, '1 Samuel 17:25');
+Pl(T52R, at(53), {
+  set: (t) => campoC(t, { foco: 'perto' }), at: (t) => DOIS52(t, 0, voz(t, 52)),
+  cam: (t, p) => { const c = noRosto('si3', -60, 50); return [c[0], c[1], lerp(1.9, 2.15, p)]; },
+}, '1 Samuel 17:25');
+// 53. "Davi pergunta aos soldados que estão do lado dele:"
+Pl(at(53), at(54), {
+  set: (t) => campoC(t, {}),
+  at: (t, p) => { const k = E.inOut(prog(t, at(53), at(53) + 0.6)); return DOIS52(t, 0, 0) + daviC({ x: lerp(1700, 1480, k), y: 934, s: 1.08, dir: -1, pose: k < 1 ? passo(k * 1.2) : POSE.pe, rosto: { giro: 0.6, sobr: [0.4, 0], olhar: [0.6, 0] } }); },
+  cam: [[1100, 600, 1.2], [1140, 590, 1.3]],
 }, '1 Samuel 17:26');
-const T54Q = pw(54, 'quem') - 0.2;
-P(at(54), T54Q, (t) => {
-  const s = naLinha(t, { eli: false, dav: { face: { open: falar(t, seg(54), T54Q), look: [0.6, 0] } }, sol: { face: { look: [-0.6, 0] } } });
-  const [cx, cy, z] = camPlano(t, at(54), T54Q, [960, 620, 1.7], [960, 620, 1.9]);
-  return out(olhar(s, cx, cy, z));
-});
-P(T54Q, at(55), (t) => {
-  // Davi aponta para o vale (lado de fora do corpo); a mão sobe pela lateral, longe do rosto
-  const ap = E.inOut(prog(t, T54Q, T54Q + 0.5));
-  const s = naLinha(t, { eli: false, dav: { armR: { to: [lerp(108, 250, ap), lerp(-132, -300, ap)], bend: 1 }, face: { open: falar(t, T54Q, fim(54)), look: [0.8, 0], brow: [[0.5, 0], [0.5, 0]] } }, sol: { face: { look: [-0.6, 0] } } });
-  const [cx, cy, z] = camPlano(t, T54Q, at(55), [1000, 640, 1.35], [1000, 620, 1.15]);
-  return out(olhar(s, cx, cy, z));
-});
-// ================================================================ 55-58. Eliabe (17:28-29)
-P(at(55), at(56), (t) => {
-  const vira = E.inOut(prog(t, pw(55, 'escuta') - 0.4, pw(55, 'escuta')));
-  const s = naLinha(t, { sol: false, eli: { face: { look: [lerp(-0.3, 0.8, vira), 0] } }, dav: { face: { look: [0.6, 0], open: 0.2 } } });
-  const [cx, cy, z] = camPlano(t, at(55), at(56), [800, 620, 1.2], [700, 600, 1.45]);
-  return out(olhar(s, cx, cy, z));
+// 54. "'O que receberá o homem que matar esse filisteu? Quem é esse filisteu incircunciso para desafiar os exércitos do Deus vivo?'"
+const T54Q = pw(54, 'quem') - 0.3, T54D = pw(54, 'desafiar') - 0.2;
+const DAVI_FALA = (t, k = 1) => ({ ...POSE.pe, tronco: 4, brN: { ang: [36 + Math.sin(t * 4.2) * 8 * k, 96 + Math.sin(t * 4.2 + 1) * 12 * k] }, brT: { ang: [10, 50] } });
+Pl(at(54), T54Q, {
+  set: (t) => campoC(t, { foco: 'perto' }),
+  at: (t) => daviC({ x: 960, y: 930, s: 1.1, dir: -1, pose: DAVI_FALA(t), rosto: { giro: 0.55, abre: voz(t, 54), sobr: [0.4, 0], olhar: [0.6, 0], piscar: piscar(t, 3) } }),
+  cam: (t, p) => { const c = noRosto('dv', -50, 90); return [c[0], c[1], lerp(1.6, 1.72, p)]; },
+}, '1 Samuel 17:26');
+Pl(T54Q, T54D, {
+  set: (t) => valeC(t, { foco: 'perto', tropas: false }),
+  at: (t) => daviC({ x: 900, y: 930, s: 1.1, pose: { ...POSE.pe, tronco: 3, brN: { ang: [84, 88] }, brT: { ang: [-6, 20] } }, rosto: { giro: 0.7, abre: voz(t, 54), sobr: [0.8, -0.2], olhar: [0.7, 0] } }),
+  cam: (t, p) => { const c = noRosto('dv', 40, 40); return [c[0], c[1], lerp(2.1, 2.4, p)]; },
+}, '1 Samuel 17:26');
+Pl(T54D, at(55), {
+  set: (t) => valeC(t, {}),
+  at: (t) => daviC({ x: 760, y: 930, s: 0.95, pose: { ...POSE.pe, tronco: 3, brN: { ang: [84, 88] }, brT: { ang: [-6, 20] } }, rosto: { giro: 0.75, abre: voz(t, 54), sobr: [0.8, -0.2] } }) + golC({ x: 1760, s: 0.52, rosto: { giro: 0.6 } }),
+  cam: [[1100, 590, 1.15], [1160, 580, 1.0]], ez: E.out,
+}, '1 Samuel 17:26');
+// 55. "Eliabe, o irmão mais velho, escuta."
+const eliabeS = (t, o = {}) => eliabeC({ x: 1160, y: 930, s: 1.12, dir: -1, pose: { ...POSE.firme, brT: { to: [86, -250] } }, propT: lancaS, propAtras: true, rosto: { giro: 0.55, piscar: piscar(t, 2), olhar: [0.6, 0.1] }, ...o });
+Pl(at(55), at(56), {
+  set: (t) => campoC(t, { foco: 'perto' }),
+  at: (t, p) => eliabeS(t, { rosto: { giro: lerp(0.95, 0.5, E.inOut(prog(t, pw(55, 'escuta') - 0.5, pw(55, 'escuta') + 0.1))), olhar: [0.6, 0.1], sobr: [0.3, 0] } }),
+  cam: (t, p) => { const c = noRosto('el', -40, 70); return [c[0], c[1], lerp(1.7, 1.9, p)]; },
 }, '1 Samuel 17:28');
-P(at(56), at(57), (t) => {
-  const s = naLinha(t, { sol: false, eli: { face: { look: [0.8, 0], brow: [[1, 0], [1, 0]], curve: -0.5 } } });
-  const [cx, cy, z] = camPlano(t, at(56), at(57), [640, 600, 1.9], [640, 590, 2.2]);
-  return out(olhar(s, cx, cy, z));
-});
-// Eliabe aponta para Davi: o braço esquerdo dele sai para o lado de Davi (direita da tela) pela frente do peito? Não:
-// Eliabe usa o braço direito (o do lado de Davi), que sai pela lateral, sem cruzar o corpo; a lança passa para a outra mão.
-const eliBravo = (t, a, b, aponta) => {
-  const ap = aponta ? E.inOut(prog(t, a, a + 0.45)) : 0;
-  return { face: { open: falar(t, a, b), look: [0.8, 0], brow: [[1, 0], [1, 0]] }, armL: { to: [-112, -170], prop: lanca({ ang: -4 }), propBack: true }, armR: { to: [lerp(112, 190, ap), lerp(-140, -230, ap)], bend: 1 } };
-};
-const T57C = pw(57, 'com') - 0.2, T57V = pw(57, 'você#2') - 0.2;
-P(at(57), T57C, (t) => { const [cx, cy, z] = camPlano(t, at(57), T57C, [800, 620, 1.3], [780, 610, 1.45]); return out(olhar(naLinha(t, { sol: false, eli: eliBravo(t, seg(57), T57C, true), dav: { face: { look: [-0.7, 0] } } }), cx, cy, z)); });
-P(T57C, T57V, (t) => { const [cx, cy, z] = camPlano(t, T57C, T57V, [960, 640, 1.6], [960, 640, 1.8]); return out(olhar(naLinha(t, { sol: false, eli: eliBravo(t, T57C - 1, T57V, true), dav: { face: { look: [-0.7, 0], brow: [[-0.4, 0.3], [-0.4, 0.3]] } } }), cx, cy, z)); });
-P(T57V, at(58), (t) => { const [cx, cy, z] = camPlano(t, T57V, at(58), [700, 600, 1.7], [720, 610, 1.4]); return out(olhar(naLinha(t, { sol: false, eli: eliBravo(t, T57V - 1, fim(57), true), dav: { face: { look: [-0.7, 0] } } }), cx, cy, z)); });
-P(at(58), at(59), (t) => {
-  // "O que fiz agora?": Davi abre os braços para os lados, baixo (as mãos longe do corpo)
-  const ab = Math.sin(PI * prog(t, seg(58), fim(58)));
-  const s = naLinha(t, { sol: false, eli: { face: { look: [0.8, 0], brow: [[0.8, 0], [0.8, 0]] } }, dav: { armL: { to: [lerp(-110, -190, ab), lerp(-132, -170, ab)] }, armR: { to: [lerp(108, 190, ab), lerp(-132, -170, ab)] }, face: { open: falar(t, seg(58), fim(58)), look: [-0.7, 0], brow: [[-0.4, 0.4], [-0.4, 0.4]] } } });
-  const [cx, cy, z] = camPlano(t, at(58), at(59), [900, 640, 1.5], [900, 630, 1.3]);
-  return out(olhar(s, cx, cy, z));
-});
-P(at(59), at(60), (t) => {   // e vira para outro soldado
-  const s = naLinha(t, { eli: { x: 520, face: { look: [0.6, 0], brow: [[0.7, 0], [0.7, 0]] } }, dav: { face: { open: falar(t, pw(59, 'pergunta'), fim(59)), look: [0.8, 0] } }, sol: { face: { look: [-0.6, 0] } } });
-  const [cx, cy, z] = camPlano(t, at(59), at(60), [900, 640, 1.2], [1120, 640, 1.3]);
-  return out(olhar(s, cx, cy, z));
-});
-// ================================================================ 60. "Até que as palavras dele chegam aos ouvidos do rei." (17:31) um soldado corre até a tenda do rei
-P(at(60), at(61), (t) => {
-  const p = prog(t, at(60), at(61));
-  const s = tendaSaul(t, { extra: (t) => saul({ ...SAUL_P, t, bob: resp(t), face: { look: [lerp(0, -0.8, E.inOut(prog(t, at(60) + 1.4, at(60) + 1.9))), 0] } }) + soldadoIsr({ x: lerp(200, 640, p), y: 1010, s: 0.74, t, walk: t * 11, face: { look: [0.7, 0] } }, 4) });
-  const [cx, cy, z] = camPlano(t, at(60), at(61), [760, 640, 1.05], [880, 620, 1.2]);
-  return out(olhar(s, cx, cy, z));
+// 56. "E fica muito irritado."
+Pl(at(56), at(57), {
+  set: (t) => campoC(t, { foco: 'perto' }),
+  at: (t, p) => { const k = E.out(prog(t, at(56), pw(56, 'irritado'))); return eliabeS(t, { rosto: { giro: 0.5, olhar: [0.6, 0.2], sobr: [k, -0.3 * k], boca: 'triste', piscar: 0 } }); },
+  cam: (t, p) => { const c = noRosto('el', -10, 30); return [c[0], c[1], lerp(2.4, 2.8, E.out(p))]; },
+}, '1 Samuel 17:28');
+// 57. "'Por que você veio até aqui? Com quem deixou aquelas poucas ovelhas no deserto? Você veio só para ver a batalha.'"
+const T57C = pw(57, 'com') - 0.3, T57V = pw(57, 'você#2') - 0.25;
+const BRONCA = (t) => eliabeS(t, { x: 1120, pose: { ...POSE.firme, tronco: 8, cab: 6, brT: { to: [86, -250] }, brN: { ang: [62 + Math.sin(t * 7) * 6, 58 + Math.sin(t * 7) * 8] } }, rosto: { giro: 0.6, abre: voz(t, 57), boca: 'dentes', sobr: [1, -0.3], olhar: [0.6, 0.5] } });
+const DAVI57 = (t) => daviC({ x: 760, y: 934, s: 1.08, pose: { ...POSE.pe, tronco: -3, cab: -6 }, rosto: { giro: 0.6, olhar: [0.6, -0.6], sobr: [-0.3, 0.3], piscar: piscar(t, 3) } });
+Pl(at(57), T57C, { set: (t) => campoC(t, {}), at: (t) => DAVI57(t) + BRONCA(t), cam: [[940, 570, 1.35], [950, 560, 1.45]] }, '1 Samuel 17:28');
+Pl(T57C, T57V, { set: (t) => campoC(t, { foco: 'perto' }), at: (t) => BRONCA(t), cam: (t, p) => { const c = noRosto('el', -30, 40); return [c[0], c[1], lerp(2.2, 2.45, p)]; } }, '1 Samuel 17:28');
+Pl(T57V, at(58), { set: (t) => campoC(t, {}), at: (t) => DAVI57(t) + BRONCA(t), cam: [[900, 560, 1.6], [880, 560, 1.7]] }, '1 Samuel 17:28');
+// 58. "'O que fiz agora?', Davi responde. 'Será que não posso nem mesmo conversar?'" abre os braços
+Pl(at(58), at(59), {
+  set: (t) => campoC(t, { foco: 'perto' }),
+  at: (t) => { const k = EZ.over(prog(t, at(58) + 0.1, at(58) + 0.45)); return daviC({ x: 900, y: 930, s: 1.1, pose: { ...POSE.pe, tronco: -2, brN: { ang: [lerp(8, 44, k), lerp(18, 110, k)] }, brT: { ang: [lerp(-6, 30, k), lerp(8, 100, k)] } }, rosto: { giro: 0.55, abre: voz(t, 58), sobr: [-0.4, 0.7], olhar: [0.6, -0.4], piscar: piscar(t, 3) } }); },
+  cam: (t, p) => { const c = noRosto('dv', 30, 80); return [c[0], c[1], lerp(1.7, 1.85, p)]; },
+}, '1 Samuel 17:29');
+// 59. "E vira pra outro soldado, e pergunta de novo."
+Pl(at(59), at(60), {
+  set: (t) => campoC(t, {}),
+  at: (t) => { const v = t >= pw(59, 'vira') + 0.15; return soldadoIsrC({ x: 520, y: 936, s: 1.08, pose: { ...POSE.firme, brT: { to: [86, -250] } }, propT: lancaS, propAtras: true, rosto: { giro: 0.55, piscar: piscar(t, 2), sobr: [-0.2, 0.4] } }, 4) + daviC({ x: 900, y: 930, s: 1.08, dir: v ? -1 : 1, pose: v ? DAVI_FALA(t) : POSE.pe, rosto: { giro: v ? 0.6 : 0.4, abre: v ? voz(t, 59, pw(59, 'pergunta') - 0.2, fim(59) + 0.5) * 0.8 : 0, sobr: [0.3, 0] } }) + eliabeS(t, { x: 1300, rosto: { giro: 0.55, sobr: [0.9, -0.2], boca: 'triste' } }); },
+  cam: [[920, 580, 1.3], [760, 580, 1.42]],
+}, '1 Samuel 17:30');
+// 60. "Até que as palavras dele chegam aos ouvidos do rei." um soldado corre até a tenda do rei
+Pl(at(60), at(61), {
+  set: (t) => campoC(t, { rei: [1560, 1.2] }),
+  at: (t, p, u) => { const ph = u * 2.3, x = Math.min(800, 200 + ph * porCiclo(118, 1.0, 0.36) * 0.8), ch = x >= 799; return saulC({ x: 1160, y: 930, s: 1.02, dir: -1, pose: SAUL_OUVE, rosto: { giro: 0.6, piscar: piscar(t, 7), sobr: [ch ? -0.3 : 0, ch ? 0.5 : 0] } }) + soldadoIsrC({ x, y: 936, s: 1.0, lanca: false, pose: ch ? { ...POSE.pe, tronco: 10, brN: { ang: [60, 110] } } : passo(ph, { corre: true }), rosto: { giro: 0.7, abre: ch ? 0.3 + Math.sin(t * 12) * 0.2 : 0 } }, 2); },
+  cam: [[820, 600, 1.1], [1020, 570, 1.4]],
 }, '1 Samuel 17:31');
-som(at(60), 'passos_terra', 0.35, 2);

@@ -327,6 +327,7 @@ const CINE_DEFS = `<defs>
   <linearGradient id="dcCeuTarde" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4C6FA3"/><stop offset="0.4" stop-color="#C79A8E"/><stop offset="0.75" stop-color="#F5C583"/><stop offset="1" stop-color="#FBE2AE"/></linearGradient>
   <radialGradient id="dcSol" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFFDF2" stop-opacity="1"/><stop offset="0.12" stop-color="#FFF3CC" stop-opacity="0.85"/><stop offset="0.45" stop-color="#FFE2A0" stop-opacity="0.28"/><stop offset="1" stop-color="#FFE2A0" stop-opacity="0"/></radialGradient>
   <linearGradient id="dcChao" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DCC79A"/><stop offset="0.35" stop-color="#CDB27F"/><stop offset="1" stop-color="#A98A5B"/></linearGradient>
+  <linearGradient id="dcPasto" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A9C47E"/><stop offset="0.35" stop-color="#93B268"/><stop offset="1" stop-color="#6E8E4A"/></linearGradient>
   <linearGradient id="dcNevoa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6E6C4" stop-opacity="0"/><stop offset="1" stop-color="#F6E6C4" stop-opacity="0.85"/></linearGradient>
   <linearGradient id="dcLuzCorpo" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#201018" stop-opacity="0.34"/><stop offset="0.5" stop-color="#201018" stop-opacity="0.06"/><stop offset="0.8" stop-color="#FFF2CC" stop-opacity="0"/><stop offset="1" stop-color="#FFF2CC" stop-opacity="0.3"/></linearGradient>
   <radialGradient id="dcLuzCab" cx="70%" cy="30%" r="80%"><stop offset="0" stop-color="#FFF6DC" stop-opacity="0.3"/><stop offset="0.4" stop-color="#FFF6DC" stop-opacity="0"/><stop offset="0.7" stop-color="#201018" stop-opacity="0.05"/><stop offset="1" stop-color="#201018" stop-opacity="0.36"/></radialGradient>
@@ -398,7 +399,7 @@ function passo(ph, o = {}) {
   const s = Math.sin(ph * 2 * Math.PI), c2 = Math.cos(ph * 4 * Math.PI);
   const bal = corre ? 46 : 22;
   return {
-    quadril: [0, (corre ? -10 : -3) + c2 * (corre ? 12 : 5) + (corre ? 26 : 6)], tronco: corre ? 17 + c2 * 2 : 4, cab: corre ? -8 : -1,
+    quadril: [corre ? 0 : 8, corre ? 16 + c2 * 12 : 2 + c2 * 3], tronco: corre ? 17 + c2 * 2 : 4, cab: corre ? -8 : -1,
     brN: { ang: corre ? [-s * bal - 6, -s * bal + 78] : [-s * bal, -s * bal + 16] }, brT: { ang: corre ? [s * bal - 6, s * bal + 78] : [s * bal, s * bal + 16] },
     peN: pe(ph), peT: pe(ph + 0.5),
   };
@@ -495,7 +496,7 @@ function ator(o) {
   const alt = o.alt || 1, larg = o.larg || 1, kc = o.cab || 1, tipo = o.tipo || 'tunica';
   const COXA = 104 * alt, CANELA = 104 * alt, TRONCO = 150 * alt, BR1 = 78 * alt * (o.braco || 1), BR2 = 76 * alt * (o.braco || 1);
   const wPerna = 30 * larg, wBraco = 25 * larg;
-  const q = P.quadril || [0, 0], HIP = [q[0], -(COXA + CANELA) + 6 + q[1]];
+  const q = P.quadril || [0, 0], HIP = [q[0], -(COXA + CANELA) * 0.985 - 14 + q[1]];
   const tr = P.tronco || 0, up = rot2(0, -TRONCO, tr), CH = [HIP[0] + up[0], HIP[1] + up[1]];           // base do pescoço
   const om = 34 * larg, OMB_N = [CH[0] - om * 0.75, CH[1] + 20], OMB_T = [CH[0] + om * 0.95, CH[1] + 18];
   const robe = c.robe, sombraRobe = shade(robe, 0.78);
@@ -709,11 +710,934 @@ function poC(t, t0, x, y, o = {}) {
 // tremor de câmera que morre: amplitude a partir de t0
 const tremer = (t, t0, amp = 22, dur = 0.7) => { const p = prog(t, t0, t0 + dur); if (t < t0 || p >= 1) return [0, 0]; const k = amp * Math.pow(1 - p, 2); return [Math.sin(t * 71) * k, Math.cos(t * 57) * k]; };
 
+// ---------------------------------------------------------------------- mais personagens
+const coroaC = () => `<path d="M -50 -52 L -56 -96 L -30 -76 L -12 -104 L 6 -78 L 26 -104 L 40 -76 L 60 -94 L 54 -50 Q 0 -70 -50 -52 Z" fill="url(#jzGold)" ${stk(5)}/><circle cx="-12" cy="-72" r="5" fill="#BB515E"/><circle cx="26" cy="-72" r="5" fill="#2383E2"/>`;
+// capa presa nos ombros, caindo pelas costas até a canela
+const capaC = (cor, vento = 0) => ({ CH, HIP }) => `<path d="M ${f1(CH[0] + 26)} ${f1(CH[1] + 12)} L ${f1(CH[0] - 44)} ${f1(CH[1] + 14)} C ${f1(CH[0] - 84 - vento * 60)} ${f1(CH[1] + 120)} ${f1(HIP[0] - 96 - vento * 110)} ${f1(HIP[1] + 60)} ${f1(HIP[0] - 84 - vento * 150)} -34 L ${f1(HIP[0] + 30)} -40 Z" fill="${cor}" ${stk(6)}/><path d="M ${f1(CH[0] - 30)} ${f1(CH[1] + 60)} Q ${f1(HIP[0] - 56 - vento * 60)} ${f1(HIP[1] + 40)} ${f1(HIP[0] - 50 - vento * 100)} -44" fill="none" stroke="${shade(cor, 0.72)}" stroke-width="6" stroke-linecap="round"/>`;
+// Saul: o mais alto de Israel (9:2), de coroa, couraça e capa
+function saulC(o) {
+  const giro = (o.rosto && o.rosto.giro) ?? 0.55;
+  return ator({ id: 'sa', tipo: 'guerreiro', alt: 1.16, larg: 1.18, cab: 1.12, braceira: true, pernaCor: '#34507A', ...o, c: { ...SAUL, robe: '#34507A', ...(o.c || {}) }, extra: { costas: capaC('#7A2E4A', o.vento || 0), cabeca: coroaC(), ...(o.extra || {}) } });
+}
+function abnerC(o) {
+  return ator({ id: 'ab', tipo: 'guerreiro', alt: 1.04, larg: 1.08, pernaCor: '#5E6B4C', ...o, c: { ...ABNER, ...(o.c || {}) }, extra: { costas: capaC('#3D6690', 0), cabeca: capIsrC('#5A3A22'), ...(o.extra || {}) } });
+}
+const jesseC = (o) => ator({ id: 'je', tipo: 'longa', alt: 0.94, ...o, c: { ...JESSE, rubor: false, ...(o.c || {}) } });
+const samuelC = (o) => ator({ id: 'sm', tipo: 'longa', alt: 1.0, ...o, c: { ...SAMUEL, rubor: false, ...(o.c || {}) } });
+const eliabeC = (o) => ator({ id: 'el', tipo: 'soldado', alt: 1.08, larg: 1.08, colete: '#7A5634', ...o, c: { ...ELIABE, ...(o.c || {}) }, extra: { cabeca: capIsrC('#6B4A33'), ...(o.extra || {}) } });
+const irmaoC = (o, i = 0) => ator({ id: 'ir' + i, tipo: 'tunica', alt: 1.04 - i * 0.025, ...o, c: { ...IRMAO(i), ...(o.c || {}) } });
+const pastorC = (o) => ator({ id: 'pa', tipo: 'longa', alt: 0.98, ...o, c: { ...PASTOR2, ...(o.c || {}) } });
+const bordaoC = (emb = 200, cima = 150) => (x, y) => `<line x1="${f1(x)}" y1="${f1(y + emb)}" x2="${f1(x + 6)}" y2="${f1(y - cima)}" stroke="${OL}" stroke-width="20" stroke-linecap="round"/><line x1="${f1(x)}" y1="${f1(y + emb)}" x2="${f1(x + 6)}" y2="${f1(y - cima)}" stroke="#7A5634" stroke-width="9" stroke-linecap="round"/>`;
+const escudoC = (r = 58, cor = '#8A6440', aro = '#5A3A22') => (x, y) => `<circle cx="${f1(x)}" cy="${f1(y)}" r="${r}" fill="${cor}" ${stk(6)}/><circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r * 0.72)}" fill="none" stroke="${aro}" stroke-width="6"/><circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r * 0.2)}" fill="url(#dcBronze)" ${stk(4)}/>`;
+const espadaC = (ang = 0, comp = 190) => (x, y) => `<g transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(ang)})"><path d="M -11 -22 L -9 ${-comp} L 0 ${-22 - comp} L 9 ${-comp} L 11 -22 Z" fill="url(#dcFerro)" ${stk(5)}/><rect x="-30" y="-26" width="60" height="14" rx="6" fill="url(#dcBronze)" ${stk(4)}/><rect x="-7" y="-14" width="14" height="36" rx="5" fill="#5A3A22" ${stk(4)}/></g>`;
+// o escudeiro (17:7, 41): o escudo grande na frente do corpo
+function escudeiroC(o) {
+  const esc = ({ CH, HIP }) => `<g transform="translate(${f1(CH[0] + 62)} ${f1((CH[1] + HIP[1]) / 2 + 40)})"><path d="M -40 -190 Q 0 -206 40 -190 L 36 170 Q 0 184 -36 170 Z" fill="#8A6440" ${stk(6)}/><path d="M -22 -160 Q 0 -170 22 -160 L 20 140 Q 0 150 -20 140 Z" fill="none" stroke="#5A3A22" stroke-width="7"/><ellipse cx="0" cy="-10" rx="14" ry="26" fill="url(#dcBronze)" ${stk(4)}/></g>`;
+  return ator({ id: 'es', tipo: 'guerreiro', alt: 1.0, ...o, c: { ...ESCUDEIRO, ...(o.c || {}) }, pose: { ...(o.pose || POSE.pe), brN: { to: [70, -250] }, brT: { to: [84, -210] } }, extra: { cabeca: capFilC('#2F5E7A'), frente: esc } });
+}
+// leão, urso e ovelha (de lado)
+function leaoC(x, y, s = 1, o = {}) {
+  const c = '#C9923E', jb = '#8A5A22', an = o.anda ?? 0;
+  let g = [-130, 110].map((lx, i) => `<rect x="${lx - 20}" y="-70" width="40" height="74" rx="16" fill="${shade(c, 0.8)}" ${stk(5)} transform="rotate(${f1(Math.sin(an + i * 3.1 + 1.5) * 16)} ${lx} -64)"/>`).join('');
+  g += `<path d="M -160 -100 C -220 -100 -246 -140 -230 -186" fill="none" ${stk(11)}/><path d="M -160 -100 C -220 -100 -246 -140 -230 -186" fill="none" stroke="${c}" stroke-width="5" stroke-linecap="round"/><circle cx="-230" cy="-192" r="13" fill="${jb}" ${stk(4)}/>`;
+  g += `<path d="M -160 -90 C -170 -150 -60 -170 40 -160 C 110 -156 150 -120 150 -80 C 150 -40 100 -30 40 -34 C -40 -30 -150 -30 -160 -90 Z" fill="${c}" ${stk(6)}/>`;
+  g += [-70, 60].map((lx, i) => `<rect x="${lx - 20}" y="-70" width="40" height="74" rx="16" fill="${c}" ${stk(5)} transform="rotate(${f1(Math.sin(an + i * 3.1) * 16)} ${lx} -64)"/>`).join('');
+  g += `<circle cx="150" cy="-150" r="80" fill="${jb}" ${stk(6)}/><circle cx="120" cy="-196" r="16" fill="${jb}" ${stk(5)}/><ellipse cx="176" cy="-140" rx="50" ry="48" fill="${c}" ${stk(5)}/><ellipse cx="212" cy="-124" rx="24" ry="19" fill="#E8C98A" ${stk(4)}/><circle cx="182" cy="-154" r="6.5" fill="#1F1614"/><path d="M 164 -172 l 28 6" ${stk(6)}/><circle cx="232" cy="-130" r="7" fill="#3A2420"/>` + (o.ruge ? `<ellipse cx="212" cy="-106" rx="16" ry="${f1(6 + o.ruge * 12)}" fill="#3A1418" ${stk(3.5)}/>` : `<path d="M 198 -110 Q 212 -104 226 -112" fill="none" ${stk(4)}/>`);
+  return `<ellipse cx="${f1(x)}" cy="${f1(y + 4)}" rx="${f1(190 * s)}" ry="${f1(22 * s)}" fill="url(#dcSombra)"/>` + G(x, y + Math.abs(Math.sin(an)) * -6 * s, s * (o.flip ? -1 : 1), g, 0, s);
+}
+function ursoC(x, y, s = 1, o = {}) {
+  const c = '#6B4A33', an = o.anda ?? 0, pe = o.empe || 0;
+  let g = [-130, 110].map((lx, i) => `<rect x="${lx - 18}" y="-60" width="36" height="64" rx="14" fill="${shade(c, 0.78)}" ${stk(5)} transform="rotate(${f1(Math.sin(an + i * 3.1 + 1.5) * 14)} ${lx} -60)"/>`).join('');
+  g += `<path d="M -170 -80 C -180 -190 -40 -214 60 -194 C 140 -180 170 -130 160 -80 C 150 -30 100 -24 40 -26 C -60 -22 -164 -20 -170 -80 Z" fill="${c}" ${stk(6)}/>`;
+  g += [-70, 60].map((lx, i) => `<rect x="${lx - 18}" y="-60" width="36" height="64" rx="14" fill="${c}" ${stk(5)} transform="rotate(${f1(Math.sin(an + i * 3.1) * 14)} ${lx} -60)"/>`).join('');
+  g += `<circle cx="140" cy="-210" r="19" fill="${c}" ${stk(5)}/><circle cx="160" cy="-152" r="64" fill="${c}" ${stk(6)}/><ellipse cx="210" cy="-138" rx="32" ry="24" fill="#9C7350" ${stk(4)}/><circle cx="170" cy="-166" r="6.5" fill="#1F1614"/><path d="M 152 -184 l 28 8" ${stk(6)}/><circle cx="236" cy="-144" r="8" fill="#1F1614"/>` + (o.ruge ? `<ellipse cx="214" cy="-122" rx="15" ry="${f1(5 + o.ruge * 11)}" fill="#3A1418" ${stk(3.5)}/>` : '');
+  return `<ellipse cx="${f1(x)}" cy="${f1(y + 4)}" rx="${f1(200 * s)}" ry="${f1(24 * s)}" fill="url(#dcSombra)"/>` + `<g transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(-pe * 38 * (o.flip ? -1 : 1))})">` + G(0, 0, s * (o.flip ? -1 : 1), g, 0, s) + `</g>`;
+}
+const ovelhaC = (x, y, s, t = 0, olha = 1) => `<ellipse cx="${f1(x)}" cy="${f1(y + 2)}" rx="${f1(70 * s)}" ry="${f1(12 * s)}" fill="url(#dcSombra)"/>` + sheep(x, y, s, t, olha);
+const rebanho = (t, lista) => lista.map(([x, y, k, l], i) => ovelhaC(x, y + Math.sin(t * 1.3 + i) * 1.5, k, t + i, l || 1)).join('');
+
+// ---------------------------------------------------------------------- mais cenários (em camadas, como o valeC)
+const ceuC = (o = {}) => { const sol = o.sol || [1480, 250]; return [camada(0, `<rect x="-3000" y="-2000" width="8000" height="3400" fill="url(#${o.ceu || 'dcCeu'})"/>`), camada(0.04, (o.semSol ? '' : `<circle cx="${sol[0]}" cy="${sol[1]}" r="620" fill="url(#dcSol)"/><circle cx="${sol[0]}" cy="${sol[1]}" r="46" fill="#FFFBEA"/>`) + memo('nuv' + (o.ceu || ''), () => [[300, 150, 1.5], [1100, 90, 1.1], [1900, 210, 1.7], [-500, 240, 1.2], [2700, 130, 1.3]].map(([x, y, s]) => `<g transform="translate(${x} ${y}) scale(${s})" opacity="0.85"><ellipse cx="0" cy="0" rx="150" ry="26" fill="${o.nuvem || '#FFF8E8'}"/><ellipse cx="-60" cy="-16" rx="80" ry="24" fill="${o.nuvem || '#FFF8E8'}"/><ellipse cx="50" cy="-22" rx="96" ry="30" fill="${o.nuvem2 || '#FFFDF4'}"/></g>`).join('')))]; };
+// pasto: morros verdes, capim; horizonte em hz
+function pasto(seed, hz) {
+  const r = rng(seed); let s = `<rect x="-3000" y="${hz}" width="8000" height="1600" fill="url(#dcPasto)"/>`;
+  for (let i = 0; i < 24; i++) { const y = hz + 20 + Math.pow(r(), 1.6) * 520, k = (y - hz) / 520, x = -1400 + r() * 4800, w = 160 + r() * 420 * (0.4 + k); s += `<path d="M ${f1(x)} ${f1(y)} q ${f1(w * 0.5)} ${f1(-6 - r() * 8)} ${f1(w)} 0" fill="none" stroke="${r() > 0.5 ? '#7E9A56' : '#B4CC86'}" stroke-width="${f1(3 + k * 5)}" stroke-linecap="round" opacity="${f1(0.35 + r() * 0.3)}"/>`; }
+  for (let i = 0; i < 46; i++) { const y = hz + 24 + Math.pow(r(), 1.3) * 520, k = (y - hz) / 520, x = -1400 + r() * 4800, h = 10 + k * 30; let t = ''; for (let j = -2; j <= 2; j++) t += `M 0 0 Q ${f1(j * h * 0.22)} ${f1(-h * 0.6)} ${f1(j * h * 0.42)} ${f1(-h * (1 - Math.abs(j) * 0.15))} `; s += `<path transform="translate(${f1(x)} ${f1(y)})" d="${t}" fill="none" stroke="${['#5E7E3E', '#6E8E4A', '#547238'][i % 3]}" stroke-width="${f1(2.2 + k * 3)}" stroke-linecap="round"/>`; }
+  for (let i = 0; i < 14; i++) { const y = hz + 40 + Math.pow(r(), 1.4) * 500, k = (y - hz) / 520, x = -1400 + r() * 4800; s += `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(3 + k * 5)}" fill="${['#F4E9A8', '#F1F1F1', '#E8B0B0'][i % 3]}"/>`; }
+  return s;
+}
+// vila de Belém no alto de um morro, ao longe
+const vilaC = (x0, y0) => { let s = ''; for (let i = 0; i < 11; i++) { const x = x0 + i * 44 + (i % 3) * 8, h = 28 + ((i * 13) % 26); s += `<rect x="${x}" y="${f1(y0 - h)}" width="42" height="${h + 10}" fill="${i % 2 ? '#E8DAB8' : '#DCCBA6'}" stroke="${OL}" stroke-width="3"/><rect x="${x + 14}" y="${f1(y0 + 8 - h * 0.5)}" width="9" height="12" fill="#6E5E48"/>`; } return s; };
+// campo de Belém (16:11; 17:15). o.ceu: 'dcCeu' | 'dcCeuTarde'; foco: 'perto'
+function belemC(t, o = {}) {
+  const desf = o.foco === 'perto', L = ceuC({ ceu: o.ceu, sol: o.sol || [420, 230], nuvem: o.ceu === 'dcCeuTarde' ? '#FBE3C2' : null, nuvem2: o.ceu === 'dcCeuTarde' ? '#FFF0D8' : null });
+  L.push(camada(0.1, memo('bserra', () => serras(31, 540, 90, '#A9BCC4') + serras(32, 590, 70, '#A8C09A')), desf ? 'dcBlur5' : null));
+  L.push(camada(0.3, memo('bmorro', () => `<path d="M -3000 640 C -1800 540 -900 600 -200 560 C 500 520 1100 470 1700 500 C 2400 540 3200 500 5000 580 L 5000 1400 L -3000 1400 Z" fill="#98B878" ${stk(4)}/>` + vilaC(1380, 494) + `<rect x="-3000" y="600" width="8000" height="140" fill="url(#dcNevoa)" opacity="0.4"/>`), desf ? 'dcBlur5' : null));
+  L.push(camada(0.6, memo('bmorro2', () => `<path d="M -3000 700 C -1700 640 -700 700 100 660 C 900 620 1600 690 2400 650 C 3200 620 4000 680 5000 650 L 5000 1400 L -3000 1400 Z" fill="#8CAE6A" ${stk(4)}/>` + [[-600, 668, 0.5], [2300, 650, 0.6], [900, 640, 0.42]].map(([x, y, s]) => olive(x, y, s, '#6E8E4A', '#547238', OL)).join('')), desf ? 'dcBlur2' : null));
+  L.push(camada(1, memo('pasto', () => pasto(51, 700))));
+  return L;
+}
+// a casa de Jessé em Belém (16:5-11), por fora: a casa de pedra de um lado, o pátio de terra, uma oliveira
+function casaC(t, o = {}) {
+  const desf = o.foco === 'perto', L = ceuC({ sol: o.sol || [380, 220] });
+  L.push(camada(0.1, memo('bserra', () => serras(31, 540, 90, '#A9BCC4') + serras(32, 590, 70, '#A8C09A')), desf ? 'dcBlur5' : null));
+  L.push(camada(0.3, memo('cmorro', () => `<path d="M -3000 660 C -1800 580 -900 620 -200 600 C 500 580 1100 540 1700 570 C 2400 600 3200 560 5000 620 L 5000 1400 L -3000 1400 Z" fill="#98B878" ${stk(4)}/>`), desf ? 'dcBlur5' : null));
+  L.push(camada(0.85, memo('ccasa', () => olive(420, 720, 1.5, '#6E8E4A', '#547238', OL) + muro(1250, 250, 2500, 730, MURO, 17, 70) + `<rect x="1250" y="250" width="1250" height="480" fill="none" ${stk(6)}/><path d="M 1215 250 L 2535 250 L 2535 218 L 1215 218 Z" fill="#8A6440" ${stk(5)}/>` +
+    `<path d="M 1640 730 L 1640 500 Q 1720 430 1800 500 L 1800 730 Z" fill="#33241E" ${stk(6)}/><rect x="2060" y="400" width="110" height="120" rx="8" fill="#33241E" ${stk(5)}/><path d="M 1250 250 L 2500 250 L 2500 730 L 1250 730 Z" fill="url(#dcLuzCorpo)" opacity="0.5"/>` +
+    `<ellipse cx="1420" cy="720" rx="50" ry="60" fill="#B9774A" ${stk(5)}/><ellipse cx="1420" cy="664" rx="26" ry="9" fill="#6E3E22" ${stk(4)}/>`), desf ? 'dcBlur2' : null));
+  L.push(camada(1, memo('cchao', () => terreno(71, 715, { pedras: 14, tufos: 16 }))));
+  return L;
+}
+// acampamento de Israel (17:20): tendas, a tenda do rei (o.rei), a carroça dos suprimentos (o.carroca)
+function campoC(t, o = {}) {
+  const desf = o.foco === 'perto', L = ceuC({ ceu: o.ceu, sol: o.sol || [1500, 240], nuvem: o.ceu === 'dcCeuTarde' ? '#FBE3C2' : null });
+  L.push(camada(0.1, memo('serra1', () => serras(11, 520, 110, '#B9B7C6') + serras(12, 570, 80, '#C9C1BE')), desf ? 'dcBlur5' : null));
+  L.push(camada(0.3, memo('kmorro', () => `<path d="M -3000 640 C -1800 560 -900 610 -200 580 C 500 550 1100 600 1700 570 C 2400 540 3200 600 5000 580 L 5000 1400 L -3000 1400 Z" fill="#C6B284" ${stk(4)}/>` + [[-900, 596, 0.5], [-520, 590, 0.42], [-160, 584, 0.5], [2100, 566, 0.46], [2500, 574, 0.54], [2950, 590, 0.48], [260, 572, 0.36], [1750, 572, 0.36]].map(([x, y, s]) => tent(x, y, s, '#E2D2B0', '#BBA680', '#7A5634', OL)).join('') + `<rect x="-3000" y="560" width="8000" height="160" fill="url(#dcNevoa)" opacity="0.5"/>`), desf ? 'dcBlur5' : null));
+  L.push(camada(0.75, memo('ktendas' + (o.rei ? 1 : 0) + (o.carroca ? 1 : 0), () => [[-700, 720, 1.25], [-160, 712, 1.05], [2300, 716, 1.2], [2820, 722, 1.3]].map(([x, y, s]) => tent(x, y, s, '#E6D6B4', '#BFAA84', '#7A5634', OL)).join('') + (o.rei ? tendaRei(o.rei[0], 724, o.rei[1] || 1.15) : '') + (o.carroca ? carroca(o.carroca, 730, 0.9) : '')), desf ? 'dcBlur2' : null));
+  L.push(camada(1, memo('kchao', () => terreno(81, 715, { pedras: 18, tufos: 14 }))));
+  return L;
+}
+// tom de lembrança (o leão e o urso): tudo em sépia
+const lembrarC = (svg) => `<g filter="url(#jzSepia)">${svg}</g>`;
+// boca no ritmo da narração entre a e b
+const falaC = (t, a, b) => falar(t, a, b);
+// fecha no ator: câmera no rosto (id do ator), com folga dx, dy
+const noRosto = (id, dx = 0, dy = 0) => [ULT[id].cab[0] + dx, ULT[id].cab[1] + dy];
+
+// ---------------------------------------------------------------------- plano curto
+// Pl(a, b, { set(t, p) → camadas, at(t, p, u) → atores no chão (k = 1), meio(t, p, u) → atrás deles (k = 0.85, desfocado),
+//   cam: [[cx, cy, z], [cx, cy, z]] | (t, p, u) → [cx, cy, z, treme], pp: semente do primeiro plano, fim: opções do acabar, sepia }, ref)
+const SOLP = [1480, 250, 900, 0.42];
+function Pl(a, b, o, ref) {
+  P(a, b, (t) => {
+    const p = prog(t, a, b), u = t - a;
+    const L = o.set(t, p, u);
+    if (o.meio) L.splice(L.length - 1, 0, camada(o.meioK || 0.85, o.meio(t, p, u), o.meioF === undefined ? 'dcBlur2' : o.meioF));
+    L.push(camada(1, o.at ? o.at(t, p, u) : ''));
+    if (o.pp) L.push(primeiroPlano(o.pp));
+    const c = typeof o.cam === 'function' ? o.cam(t, p, u) : mixPose(o.cam[0], o.cam[1], (o.ez || E.inOut)(p));
+    const svg = filmar(L, c[0], c[1], c[2], c[3] || [0, 0]);
+    const fo = typeof o.fim === 'function' ? o.fim(t, p, u) : o.fim || { sol: SOLP };
+    return acabar((o.sepia ? lembrarC(svg) : svg) + (o.por ? o.por(t, p, u) : ''), fo);
+  }, ref || null);
+}
+// boca no ritmo da frase i (ou do trecho a..b)
+const voz = (t, i, a, b) => falar(t, a ?? at(i), b ?? fim(i));
+// fileira de soldados de Israel: lista de [x, s, i, giro, dy]; o: medo (0..1), olhar, recuo, lanca, dir, y
+const lancaS = lancaC({ ang: 3, emb: 250, cima: 330 });
+function fileiraIsr(t, lista, o = {}) {
+  const m = o.medo || 0; let s = '';
+  lista.forEach(([x, k, i, g, dy], n) => {
+    const tre = m > 0.5 ? Math.sin(t * 31 + n * 2) * 1.6 * m : 0;
+    s += soldadoIsrC({ x: x + tre - (o.recuo || 0) * (40 + n * 12), y: (o.y || 930) + (dy || 0), s: k, dir: o.dir || 1,
+      pose: { ...POSE.firme, quadril: [-(o.recuo || 0) * 14, m * 2], tronco: 1 - m * 3 + (o.inclina || 0), cab: o.cab ?? m * 3, brT: { to: [86, -250] }, brN: { ang: [4 - m * 10, 24 + m * 40] }, ...(o.pose || {}) },
+      propT: o.lanca === false ? null : lancaS, propAtras: true,
+      rosto: { giro: g ?? 0.66, arreg: 0.8 * m, olhar: o.olhar || [0.6, 0], abre: o.abre ? o.abre(n) : m * 0.14, boca: m > 0.3 ? 'o' : 'reta', sobr: [-0.5 * m, 0.7 * m], piscar: piscar(t, n + 1), ...(o.rosto || {}) } }, i);
+  });
+  return s;
+}
+function fileiraFil(t, lista, o = {}) {
+  const m = o.medo || 0; let s = '';
+  lista.forEach(([x, k, i, g, dy], n) => {
+    s += soldadoFilC({ x, y: (o.y || 930) + (dy || 0), s: k, dir: o.dir || -1,
+      pose: { ...POSE.firme, tronco: 2 - m * 6, brT: { to: [86, -250] }, brN: { ang: [4 - m * 10, 24 + m * 50] }, ...(o.pose ? o.pose(n) : {}) }, propT: o.lanca === false ? null : lancaS, propAtras: true,
+      rosto: { giro: g ?? 0.66, arreg: 0.85 * m, olhar: o.olhar || [0.6, 0], abre: o.abre ? o.abre(n) : m * 0.3, boca: m > 0.3 ? 'o' : o.boca || 'reta', sobr: m ? [-0.5 * m, 0.7 * m] : [0.6, 0], piscar: piscar(t, n + 4), ...(o.rosto || {}) } }, i);
+  });
+  return s;
+}
+// Golias de pé com a lança na mão de trás
+const lancaG = lancaC({ grossa: true, ang: -3, emb: 330, cima: 440 });
+const GOL_PE = { ...POSE.firme, brT: { to: [120, -330] }, brN: { ang: [-4, 16] } };
+const GOL_ANDA = (ph) => { const p = passo(ph, { S: 74, alto: 26 }); return { ...p, tronco: 5, brT: { to: [120, -330] }, brN: { ang: [p.brN.ang[0] * 0.7 - 6, p.brN.ang[1] * 0.7 + 12] } }; };
+const porCiclo = (S, s, apoio) => (1.9 * S * s) / apoio;
+const golC = (o) => goliasC({ y: 930, dir: -1, pose: GOL_PE, propT: lancaG, propAtras: true, ...o });
+
 // ---------------------------------------------------------------------- planos (cada planos*.js acrescenta os seus)
 const SHOTS = [], SONS = [];
 const P = (a, b, f, ref = null) => SHOTS.push({ a, b, f, ref });
 const som = (t, nome, vol, dur) => SONS.push(dur ? [t, nome, vol, dur] : [t, nome, vol]);
-const FIM = [];
+
+// ====================================================================== planos1.js
+// Planos 1: o gigante no vale (frases 0 a 26; 1 Samuel 17:1-11), com o ator de corpo inteiro e o vale em camadas (cine.js).
+// Mundo: Israel à esquerda, filisteus à direita. Golias olha para a esquerda. Chão dos atores em y = 930.
+const GX1 = 1280;                       // onde o gigante para, no meio do vale
+const GRITA = (t, k = 1) => ({ ...GOL_PE, tronco: -3 * k, cab: -7 * k + Math.sin(t * 9) * 0.8, brN: { ang: [18 * k, 96 * k + Math.sin(t * 7) * 5] } });
+const rostoG = (t, i, o = {}) => ({ giro: 0.55, abre: voz(t, i, o.a, o.b), boca: 'dentes', sobr: [1, -0.1], olhar: [0.5, 0.1], piscar: piscar(t, 5), ...o.r });
+const ISR_F = [[380, 1.18, 2, 0.6, 30], [690, 1.3, 0, 0.7, 44], [1040, 1.2, 1, 0.66, 34], [1370, 1.26, 3, 0.62, 40]];
+
+// 0. "Mandem-me um homem para lutar sozinho comigo." o rosto do gigante, gritando
+Pl(0, at(1), {
+  set: (t) => valeC(t, { foco: 'perto', tropas: false }),
+  at: (t) => golC({ x: GX1, s: 1.1, pose: GRITA(t), rosto: rostoG(t, 0) }),
+  cam: (t, p) => { const c = noRosto('gl', -40, 30); return [c[0], c[1], lerp(1.75, 2.2, E.out(p)), tremer(t, pw(0, 'sozinho'), 7, 0.5)]; },
+}, '1 Samuel 17:8');
+// 1. "O grito atravessa o vale inteiro." o vale aberto, o gigante pequeno no meio
+Pl(at(1), at(2), {
+  set: (t) => valeC(t, {}),
+  at: (t) => golC({ x: GX1, s: 0.5, pose: GRITA(t, 0.6), rosto: { giro: 0.6 } }),
+  cam: [[1150, 600, 1.12], [700, 560, 0.86]], ez: E.out,
+});
+// 2. "Quem grita é um gigante de quase três metros, coberto de bronze." dos pés ao capacete
+Pl(at(2), at(3), {
+  set: (t) => valeC(t, { foco: 'perto', tropas: false }),
+  at: (t) => golC({ x: GX1, s: 1.1, rosto: { giro: 0.55, sobr: [0.9, 0], piscar: piscar(t, 5) } }),
+  cam: (t, p) => { const k = E.inOut(prog(t, at(2), pw(2, 'coberto') + 0.3)); return [GX1 - 70, lerp(840, 330, k), lerp(1.9, 1.55, k)]; }, pp: 4,
+}, '1 Samuel 17:4');
+// 3. "Do outro lado, um exército inteiro fica parado."
+Pl(at(3), at(4), {
+  set: (t) => valeC(t, { foco: 'perto', tropas: false }),
+  at: (t) => fileiraIsr(t, ISR_F, { medo: 0.45 }),
+  cam: [[620, 560, 1.32], [1000, 560, 1.32]], ez: (x) => x,
+});
+// 4. "Ninguém se mexe." um rosto só: os olhos procuram, ele engole em seco
+Pl(at(4), at(5), {
+  set: (t) => valeC(t, { foco: 'perto', tropas: false }),
+  at: (t, p) => fileiraIsr(t, [ISR_F[1]], { medo: 0.7, olhar: [lerp(0.9, -0.5, E.inOut(prog(t, at(4) + 0.3, at(4) + 0.9))), 0.1], rosto: { piscar: 0 } }),
+  cam: (t, p) => { const c = noRosto('si0', 30, 40); return [c[0], c[1], lerp(2.5, 2.7, p)]; },
+});
+// 5. "Já faz quarenta dias." o sol atravessa o céu duas vezes sobre o vale parado
+Pl(at(5), at(6), {
+  set: (t, p) => { const u = (p * 2) % 1; return valeC(t, { sol: [lerp(200, 1750, u), 330 - Math.sin(u * Math.PI) * 190], ceu: 'dcCeu' }); },
+  at: (t) => golC({ x: GX1, s: 0.5, rosto: { giro: 0.6 } }),
+  cam: [[960, 560, 0.9], [960, 560, 0.96]], ez: (x) => x,
+  fim: (t, p) => { const u = (p * 2) % 1, h = Math.pow(Math.abs(u - 0.5) * 2, 2); return { tom: '#F08A3C', tomOp: 0.1 + h * 0.5, sol: [lerp(200, 1750, u), 330 - Math.sin(u * Math.PI) * 190, 900, 0.4] }; },
+}, '1 Samuel 17:16');
+// 6. "Quarenta dias que ele aparece, de manhã e de tarde, e grita a mesma coisa." o mesmo quadro, de manhã e de tarde
+const T6T = pw(6, 'tarde') - 0.25;
+Pl(at(6), T6T, {
+  set: (t) => valeC(t, { sol: [420, 300] }),
+  at: (t, p, u) => { const ph = u * F_GOL, x = 1700 - ph * porCiclo(74, 0.8, 0.58); return golC({ x, s: 0.8, pose: GOL_ANDA(ph), rosto: { giro: 0.6 } }); },
+  cam: (t, p) => [ULT.gl.cab[0] - 200, 590, 1.2], fim: { sol: [420, 300, 900, 0.4] },
+});
+Pl(T6T, at(7), {
+  set: (t) => valeC(t, { ceu: 'dcCeuTarde', sol: [1560, 420] }),
+  at: (t) => golC({ x: 1320, s: 0.8, pose: GRITA(t), rosto: rostoG(t, 6, { a: pw(6, 'grita') - 0.1 }) }),
+  cam: [[1180, 590, 1.2], [1140, 580, 1.3]], fim: { sol: [1560, 420, 900, 0.5], tom: '#F08A3C', tomOp: 0.34 },
+});
+// 7. "E, em quarenta dias, ninguém teve coragem de ir." os soldados baixam os olhos
+Pl(at(7), at(8), {
+  set: (t) => valeC(t, { foco: 'perto', tropas: false, ceu: 'dcCeuTarde', sol: [1560, 420] }),
+  at: (t, p) => { const k = E.inOut(prog(t, pw(7, 'ninguém') - 0.2, pw(7, 'coragem') + 0.3)); return fileiraIsr(t, ISR_F.slice(0, 3), { medo: 0.35, olhar: [lerp(0.6, 0.1, k), lerp(0, 0.9, k)], cab: k * 13, rosto: { boca: 'triste', arreg: 0 } }); },
+  cam: [[640, 540, 1.5], [700, 560, 1.72]], fim: { sol: [1560, 420, 900, 0.5], tom: '#F08A3C', tomOp: 0.34 },
+});
+// 8. "Os filisteus estavam acampados numa colina."
+Pl(at(8), at(9), { set: (t) => valeC(t, {}), cam: [[1800, 500, 1.25], [2150, 470, 1.42]], ez: E.out }, '1 Samuel 17:3');
+// 9. "Israel, em outra."
+Pl(at(9), at(10), { set: (t) => valeC(t, {}), cam: [[150, 500, 1.25], [-200, 470, 1.42]], ez: E.out });
+// 10. "E, no meio, o vale de Elá." desce para o fundo do vale e abre
+Pl(at(10), at(11), { set: (t) => valeC(t, {}), cam: [[960, 760, 1.5], [960, 560, 0.84]], ez: E.out, pp: 5 });
+// 11. "Do acampamento filisteu sai um guerreiro chamado Golias, da cidade de Gate." ele desce a colina e vem
+const F_GOL = 0.62;
+Pl(at(11), at(12), {
+  set: (t) => valeC(t, {}),
+  at: (t, p, u) => { const ph = u * F_GOL, x = 2050 - ph * porCiclo(74, 0.95, 0.58); return golC({ x, s: 0.95, pose: GOL_ANDA(ph), rosto: { giro: 0.6, sobr: [0.9, 0] } }); },
+  cam: (t, p) => [ULT.gl.cab[0] - lerp(60, 200, p), lerp(640, 600, p), lerp(1.34, 1.12, E.inOut(p))], pp: 6,
+}, '1 Samuel 17:4');
+// 12. "Dois metros e noventa centímetros de altura." ao lado do escudeiro, que bate no peito dele
+Pl(at(12), at(13), {
+  set: (t) => valeC(t, { foco: 'perto', tropas: false }),
+  at: (t) => golC({ x: 1180, s: 1.0, rosto: { giro: 0.55, piscar: piscar(t, 5) } }) + escudeiroC({ x: 800, y: 950, s: 1.0, dir: -1, rosto: { giro: 0.6, piscar: piscar(t, 2) } }),
+  cam: (t, p) => { const k = E.inOut(prog(t, at(12) + 0.2, at(13) - 0.3)); return [1010, lerp(700, 480, k), lerp(1.5, 1.28, k)]; },
+});
+// 13. "Capacete de bronze."
+Pl(at(13), at(14), {
+  set: (t) => valeC(t, { foco: 'perto', tropas: false }),
+  at: (t) => golC({ x: 1180, s: 1.0, rosto: { giro: 0.55, piscar: piscar(t, 5), olhar: [0.5, 0] } }),
+  cam: (t, p) => { const c = noRosto('gl', -20, -40); return [c[0], c[1], lerp(2.9, 3.15, p)]; },
+}, '1 Samuel 17:5');
+// 14. "Uma couraça de escamas de bronze que pesava sessenta quilos."
+Pl(at(14), at(15), {
+  set: (t) => valeC(t, { foco: 'perto', tropas: false }),
+  at: (t) => golC({ x: 1180, s: 1.0, pose: { ...GOL_PE, tronco: Math.sin(t * 1.6) * 0.8 }, rosto: { giro: 0.55 } }),
+  cam: (t, p) => { const c = ULT.gl.peito; return [c[0] - 20, c[1] + lerp(-30, 40, p), lerp(2.7, 2.45, p)]; },
+}, '1 Samuel 17:5');
+// 15. "Caneleiras de bronze, e um dardo pendurado nas costas." das pernas ao dardo
+const T15D = pw(15, 'dardo') - 0.35;
+Pl(at(15), T15D, {
+  set: (t) => valeC(t, { foco: 'perto', tropas: false }),
+  at: (t) => golC({ x: 1180, s: 1.0, rosto: { giro: 0.55 } }),
+  cam: [[1150, 820, 2.5], [1190, 800, 2.7]], pp: 4,
+}, '1 Samuel 17:6');
+Pl(T15D, at(16), {
+  set: (t) => valeC(t, { foco: 'perto', tropas: false }),
+  at: (t) => golC({ x: 1180, s: 1.0, rosto: { giro: 0.55 } }),
+  cam: (t, p) => { const c = ULT.gl.peito; return [c[0] + lerp(130, 170, p), c[1] - lerp(60, 110, p), 2.3]; },
+});
+// 16. "A lança dele tinha uma ponta de ferro de sete quilos e duzentos gramas." sobe pelo cabo até a ponta
+Pl(at(16), at(17), {
+  set: (t) => valeC(t, { foco: 'perto', tropas: false }),
+  at: (t) => golC({ x: 1180, s: 1.0, rosto: { giro: 0.55 } }),
+  cam: (t, p) => { const m = ULT.gl.maoT, k = E.inOut(prog(t, at(16) + 0.1, pw(16, 'ferro') + 0.2)); return [m[0] - 10, lerp(m[1] + 60, m[1] - 490, k), lerp(2.3, 2.9, k)]; },
+}, '1 Samuel 17:7');
+// 17. "E, na frente dele, ia o escudeiro." os dois andando
+Pl(at(17), at(18), {
+  set: (t) => valeC(t, {}),
+  at: (t, p, u) => { const ph = 0.2 + u * F_GOL, x = 1700 - (ph - 0.2) * porCiclo(74, 0.9, 0.58), ph2 = u * 1.05; return golC({ x, s: 0.9, pose: GOL_ANDA(ph), rosto: { giro: 0.6 } }) + escudeiroC({ x: x - 430, y: 950, s: 0.9, dir: -1, pose: { ...passo(ph2, { S: 56 }), brN: { to: [70, -250] }, brT: { to: [84, -210] } }, rosto: { giro: 0.6 } }); },
+  cam: (t, p) => [ULT.gl.cab[0] - 330, 640, 1.3], pp: 5,
+}, '1 Samuel 17:7');
+// 18. "Golias para diante das tropas de Israel e grita:" o vale aberto, ele para; Israel na colina
+Pl(at(18), at(19), {
+  set: (t) => valeC(t, {}),
+  at: (t, p, u) => { const k = E.out(prog(t, at(18), pw(18, 'para') + 0.5)), ph = k * 1.0, x = 1560 - ph * porCiclo(74, 0.62, 0.58); return golC({ x, s: 0.62, pose: mixPose(GOL_ANDA(ph), GOL_PE, E.inOut(prog(t, pw(18, 'para') + 0.2, pw(18, 'para') + 0.7))), rosto: { giro: 0.6 } }); },
+  cam: [[900, 590, 1.0], [760, 570, 0.9]],
+}, '1 Samuel 17:8');
+// 19. "Por que vocês estão se posicionando para a batalha? Escolham um homem para lutar comigo."
+const T19E = pw(19, 'escolham') - 0.2;
+Pl(at(19), T19E, {
+  set: (t) => valeC(t, { foco: 'perto', tropas: false }),
+  at: (t) => golC({ x: GX1, s: 1.0, pose: { ...GOL_PE, tronco: -2, brN: { ang: [30 + Math.sin(t * 5) * 6, 70 + Math.sin(t * 5 + 1) * 10] } }, rosto: rostoG(t, 19) }),
+  cam: (t, p) => { const c = noRosto('gl', -90, 110); return [c[0], c[1], lerp(1.5, 1.62, p)]; },
+}, '1 Samuel 17:8');
+Pl(T19E, at(20), {
+  set: (t) => valeC(t, { foco: 'perto', tropas: false }),
+  at: (t) => { const k = E.out(prog(t, T19E, T19E + 0.35)); return golC({ x: GX1, s: 1.0, pose: { ...GOL_PE, tronco: lerp(-2, 4, k), brN: { ang: [lerp(30, 78, k), lerp(70, 84, k)] } }, rosto: rostoG(t, 19, { r: { giro: 0.62 } }) }); },
+  cam: (t, p) => { const c = noRosto('gl', -40, 40); return [c[0], c[1], lerp(2.05, 2.3, E.out(p))]; },
+});
+// 20. "Se ele puder lutar e matar-me, nós seremos seus escravos; todavia, se eu o vencer e o matar, vocês serão nossos escravos e nos servirão."
+const T20T = pw(20, 'todavia') - 0.25, T20V = pw(20, 'vocês') - 0.2;
+Pl(at(20), T20T, {
+  set: (t) => valeC(t, {}),
+  at: (t) => golC({ x: GX1, s: 0.95, pose: { ...GOL_PE, tronco: -1, brN: { ang: [-20 + Math.sin(t * 4) * 5, 100 + Math.sin(t * 4) * 8] } }, rosto: rostoG(t, 20) }),
+  cam: (t, p) => { const c = ULT.gl.peito; return [c[0] - 130, c[1] - 30, lerp(1.2, 1.3, p)]; }, pp: 6,
+}, '1 Samuel 17:9');
+Pl(T20T, T20V, {
+  set: (t) => valeC(t, { foco: 'perto', tropas: false }),
+  at: (t) => golC({ x: GX1, s: 1.0, pose: { ...GOL_PE, tronco: 3, cab: 4 }, rosto: rostoG(t, 20, { r: { sobr: [1, -0.3], giro: 0.5 } }) }),
+  cam: (t, p) => { const c = noRosto('gl', -30, 36); return [c[0], c[1], lerp(2.4, 2.75, p)]; },
+});
+Pl(T20V, at(21), {
+  set: (t) => valeC(t, { foco: 'perto', tropas: false }),
+  at: (t) => fileiraIsr(t, ISR_F, { medo: 0.75, recuo: 0 }),
+  cam: [[900, 560, 1.42], [820, 560, 1.55]],
+});
+// 21. "Eu desafio hoje as tropas de Israel!" levanta a lança
+Pl(at(21), at(22), {
+  set: (t) => valeC(t, {}),
+  at: (t) => { const k = EZ.over(prog(t, pw(21, 'desafio') - 0.15, pw(21, 'desafio') + 0.25)); return golC({ x: GX1, s: 1.0, pose: { ...GOL_PE, tronco: -4 * k, cab: -6 * k, brT: { to: [lerp(120, 60, k), lerp(-330, -560, k)] }, brN: { ang: [lerp(-4, -30, k), lerp(16, 60, k)] } }, rosto: rostoG(t, 21) }); },
+  cam: (t, p) => { const c = ULT.gl.peito; return [c[0] - 60, c[1] - 90, lerp(1.25, 1.12, E.out(p)), tremer(t, pw(21, 'desafio') + 0.2, 10, 0.5)]; }, pp: 4,
+}, '1 Samuel 17:10');
+// 22. "Do lado de Israel, o rei Saul ouve." na frente da tenda
+const SAUL_OUVE = { ...POSE.firme, brN: { ang: [6, 20] }, brT: { ang: [-4, 12] } };
+Pl(at(22), at(23), {
+  set: (t) => campoC(t, { rei: [1500, 1.2] }),
+  at: (t) => saulC({ x: 900, y: 930, s: 1.0, pose: SAUL_OUVE, rosto: { giro: 0.6, olhar: [0.7, 0], piscar: piscar(t, 7), sobr: [-0.2, 0.2] } }),
+  cam: (t, p) => { const c = ULT.sa.peito; return [c[0] + 120, c[1] - 30, lerp(1.25, 1.4, E.out(p))]; },
+}, '1 Samuel 17:11');
+// 23 e 24. "O homem mais alto de todo o povo. Os mais altos de Israel batiam nos ombros dele." (1 Samuel 9:2)
+const SAUL_E2 = (t, o = {}) => saulC({ x: 960, y: 930, s: 1.06, pose: SAUL_OUVE, rosto: { giro: 0.6, olhar: [0.7, 0], piscar: piscar(t, 7) } }) +
+  soldadoIsrC({ x: 650, y: 940, s: 1.06, alt: 0.9, pose: POSE.firme, propT: lancaS, propAtras: true, rosto: { giro: 0.5, olhar: [0.6, -0.4 * (o.olha || 0)], piscar: piscar(t, 2) } }, 0) +
+  soldadoIsrC({ x: 1290, y: 944, s: 1.06, alt: 0.92, dir: -1, pose: POSE.firme, propT: lancaS, propAtras: true, rosto: { giro: 0.5, olhar: [0.6, -0.4 * (o.olha || 0)], piscar: piscar(t, 4) } }, 1);
+Pl(at(23), at(24), {
+  set: (t) => campoC(t, { foco: 'perto' }), at: (t) => SAUL_E2(t),
+  cam: (t, p) => { const k = E.inOut(p); return [960, lerp(760, 520, k), lerp(1.5, 1.3, k)]; },
+}, '1 Samuel 9:2');
+Pl(at(24), at(25), {
+  set: (t) => campoC(t, { foco: 'perto' }), at: (t, p) => SAUL_E2(t, { olha: E.out(prog(t, at(24), at(24) + 0.5)) }),
+  cam: [[960, 470, 1.75], [960, 450, 1.95]],
+}, '1 Samuel 9:2');
+// 25. "Mas, quando ouve as palavras do filisteu, Saul fica atônito e apavorado." o rosto do rei
+Pl(at(25), at(26), {
+  set: (t) => campoC(t, { foco: 'perto' }),
+  at: (t) => { const k = E.inOut(prog(t, pw(25, 'saul') - 0.3, pw(25, 'atônito') + 0.3)), tre = k * Math.sin(t * 34) * 1.6; return saulC({ x: 960 + tre, y: 930, s: 1.06, pose: { ...SAUL_OUVE, tronco: -4 * k, cab: 3 * k, brN: { ang: [6 - k * 16, 20 + k * 60] } }, rosto: { giro: 0.55, olhar: [0.7, 0], arreg: k * 0.95, sobr: [-0.6 * k, 0.8 * k], boca: k > 0.4 ? 'o' : 'reta', abre: k * 0.22, piscar: k < 0.3 ? piscar(t, 7) : 0 } }); },
+  cam: (t, p) => { const c = noRosto('sa', 20, 30); return [c[0], c[1], lerp(2.0, 2.6, E.inOut(p))]; },
+}, '1 Samuel 17:11');
+// 26. "E todo o exército com ele." a fileira dá um passo para trás
+Pl(at(26), at(27), {
+  set: (t) => valeC(t, { foco: 'perto', tropas: false }),
+  at: (t, p) => fileiraIsr(t, ISR_F, { medo: 0.9, recuo: E.out(prog(t, at(26) + 0.2, at(26) + 0.9)) }),
+  cam: [[860, 560, 1.36], [800, 570, 1.24]],
+}, '1 Samuel 17:11');
+
+
+// ====================================================================== planos2.js
+// Planos 2: Belém e a unção (frases 27 a 40; 1 Samuel 16:1-13 e 17:12-15).
+const SOLB = [420, 230, 900, 0.4];
+const REB = [[300, 960, 0.62, 1], [520, 1000, 0.7, -1], [1380, 980, 0.66, -1], [1600, 940, 0.56, 1], [1150, 1010, 0.6, 1]];
+const cajadoD = cajadoC({ ang: 4, emb: 150, cima: 190 });
+const DAVI_CAJ = { ...POSE.pe, brN: { to: [70, -190] }, brT: { ang: [-6, 10] } };
+const daviPastor = (t, o = {}) => daviC({ x: 900, y: 930, s: 1.1, pose: DAVI_CAJ, propN: cajadoD, vento: 0.3 + Math.sin(t * 1.4) * 0.15, rosto: { giro: 0.5, piscar: piscar(t, 3), boca: 'sorri', olhar: [0.4, 0] }, ...o });
+const bordaoS = bordaoC(170, 170);
+const SAM_PE = { ...POSE.pe, brN: { to: [66, -200] }, brT: { ang: [-4, 10] } };
+const samuel = (t, o = {}) => samuelC({ x: 700, y: 930, s: 1.08, pose: SAM_PE, propN: bordaoS, rosto: { giro: 0.6, piscar: piscar(t, 6), olhar: [0.6, 0] }, ...o });
+const eliabeCasa = (t, o = {}) => eliabeC({ x: 1180, y: 930, s: 1.1, dir: -1, tipo: 'tunica', extra: { cabeca: '' }, pose: { ...POSE.firme, tronco: -2 }, rosto: { giro: 0.55, piscar: piscar(t, 2), sobr: [0.3, 0], olhar: [0.5, 0] }, ...o });
+
+// 27. "Longe dali, em Belém, um velho chamado Jessé tinha oito filhos."
+const T27J = pw(27, 'um') - 0.3;
+Pl(at(27), T27J, { set: (t) => belemC(t, {}), at: (t) => rebanho(t, REB.slice(0, 3)), cam: [[700, 600, 1.0], [1250, 520, 1.5]], ez: E.inOut, fim: { sol: SOLB } }, '1 Samuel 17:12');
+Pl(T27J, at(28), {
+  set: (t) => casaC(t, {}),
+  meio: (t) => { let s = ''; for (let i = 0; i < 7; i++) s += irmaoC({ x: 1040 + i * 150, y: 900, s: 0.82 - (i % 2) * 0.03, dir: -1, rosto: { giro: 0.5, piscar: piscar(t, i) } }, i); return s; }, meioF: null,
+  at: (t) => jesseC({ x: 620, y: 940, s: 1.12, pose: { ...POSE.pe, brN: { to: [64, -190] } }, propN: bordaoS, rosto: { giro: 0.5, piscar: piscar(t, 6), boca: 'sorri' } }),
+  cam: (t, p) => { const k = E.inOut(prog(t, pw(27, 'oito') - 0.5, pw(27, 'oito') + 0.4)); return [lerp(700, 1120, k), lerp(600, 580, k), lerp(1.55, 0.98, k)]; }, fim: { sol: SOLB },
+}, '1 Samuel 17:12');
+// 28. "Os três mais velhos estavam no exército de Saul."
+Pl(at(28), at(29), {
+  set: (t) => campoC(t, {}),
+  at: (t, p, u) => { let s = ''; [[0, 1.06], [1, 1.0], [2, 0.98]].forEach(([i, k], n) => { const ph = u * 0.95 + n * 0.33, x = 500 + n * 330 + u * 110; s += (n === 0 ? eliabeC : (o) => soldadoIsrC(o, i + 2))({ x, y: 930 + n * 8, s: k * 1.05, pose: { ...passo(ph), brT: { to: [86, -250] } }, propT: lancaS, propAtras: true, rosto: { giro: 0.7, piscar: piscar(t, n) } }); }); return s; },
+  cam: (t, p, u) => [900 + u * 110, 590, 1.25],
+}, '1 Samuel 17:13');
+// 29. "O mais novo ficava com as ovelhas do pai."
+Pl(at(29), at(30), { set: (t) => belemC(t, {}), at: (t) => rebanho(t, REB) + daviPastor(t, { s: 0.8 }), cam: [[960, 640, 1.05], [930, 640, 1.22]], fim: { sol: SOLB } }, '1 Samuel 17:15');
+// 30. "O nome dele era Davi."
+Pl(at(30), at(31), { set: (t) => belemC(t, { foco: 'perto' }), at: (t) => rebanho(t, REB.slice(0, 2)) + daviPastor(t), cam: (t, p) => { const c = ULT.dv.peito; return [c[0] + 40, c[1] - 40, lerp(1.5, 1.7, E.out(p))]; }, fim: { sol: SOLB } });
+// 31. "Um rapaz ruivo, de belos olhos e boa aparência." o rosto
+Pl(at(31), at(32), {
+  set: (t) => belemC(t, { foco: 'perto' }),
+  at: (t) => daviPastor(t, { rosto: { giro: lerp(0.5, 0.3, E.inOut(prog(t, at(31), pw(31, 'olhos')))), piscar: piscar(t, 3), boca: 'sorri', olhar: [0.3, 0] } }),
+  cam: (t, p) => { const c = noRosto('dv', 10, 30); return [c[0], c[1], lerp(2.5, 2.9, p)]; }, fim: { sol: SOLB },
+}, '1 Samuel 16:12');
+// 32. "Um tempo antes, o profeta Samuel tinha ido até a casa de Jessé." (tom de lembrança: fim de tarde)
+const TARDE = { sol: [380, 300, 900, 0.5], tom: '#F0A050', tomOp: 0.26 };
+Pl(at(32), at(33), {
+  set: (t) => casaC(t, { sol: [380, 300] }),
+  at: (t, p, u) => { const ph = u * 0.8, x = 300 + ph * porCiclo(62, 1.0, 0.58); return samuel(t, { x, s: 1.0, pose: { ...passo(ph), brN: { to: [66, -200] } } }); },
+  cam: (t, p) => [ULT.sm.cab[0] + 330, 600, lerp(1.22, 1.1, p)], fim: TARDE,
+}, '1 Samuel 16:4');
+// 33. "Viu o filho mais velho, Eliabe, e pensou que era ele o escolhido."
+Pl(at(33), at(34), {
+  set: (t) => casaC(t, { foco: 'perto', sol: [380, 300] }),
+  at: (t) => { const k = E.out(prog(t, pw(33, 'eliabe') - 0.2, pw(33, 'eliabe') + 0.4)); return samuel(t, { rosto: { giro: 0.6, olhar: [0.7, -0.5 * k], sobr: [-0.3 * k, 0.7 * k], boca: k > 0.5 ? 'sorri' : 'reta', piscar: piscar(t, 6) }, pose: { ...SAM_PE, cab: -6 * k } }) + eliabeCasa(t); },
+  cam: (t, p) => { const k = E.inOut(prog(t, pw(33, 'eliabe') - 0.3, pw(33, 'eliabe') + 0.5)); return [lerp(820, 1040, k), lerp(560, 500, k), lerp(1.4, 1.6, k)]; }, fim: TARDE,
+}, '1 Samuel 16:6');
+// 34. "E Deus disse a Samuel: 'O homem vê a aparência, mas o Senhor vê o coração.'" Samuel olha para cima; a luz desce
+Pl(at(34), at(35), {
+  set: (t) => casaC(t, { foco: 'perto', sol: [380, 300] }),
+  at: (t) => { const k = E.inOut(prog(t, at(34), pw(34, 'samuel') + 0.3)); return samuel(t, { x: 900, rosto: { giro: 0.5, olhar: [0.3, -0.9 * k], sobr: [-0.3, 0.5 * k], piscar: piscar(t, 6) }, pose: { ...SAM_PE, cab: -12 * k } }); },
+  cam: (t, p) => { const c = noRosto('sm', 0, 60); return [c[0], c[1], lerp(1.9, 2.3, E.inOut(p))]; },
+  por: (t, p) => `<path d="M 700 -40 L 1220 -40 L 1500 1120 L 420 1120 Z" fill="#FFF3CC" opacity="${r3(0.3 * E.inOut(prog(t, pw(34, 'samuel'), pw(34, 'coração'))))}" filter="url(#dcBlur22)" style="mix-blend-mode:screen"/>`,
+  fim: TARDE,
+}, '1 Samuel 16:7');
+// 35. "Jessé foi trazendo os filhos, um por um." passam diante de Samuel
+Pl(at(35), at(36), {
+  set: (t) => casaC(t, { sol: [380, 300] }),
+  at: (t, p, u) => { let s = samuel(t, { x: 560, rosto: { giro: 0.6, olhar: [0.7, 0], piscar: piscar(t, 6) } }); for (let i = 0; i < 4; i++) { const ph = u * 0.9 + i * 0.4, x = 1900 + i * 300 - (u + 1.2) * 330; s += irmaoC({ x, y: 936, s: 1.04, dir: -1, pose: passo(ph), rosto: { giro: 0.7, piscar: piscar(t, i) } }, i + 1); } return s + jesseC({ x: 1560, y: 950, s: 1.06, dir: -1, pose: { ...POSE.pe, brN: { ang: [50, 80] } }, rosto: { giro: 0.6, piscar: piscar(t, 1) } }); },
+  cam: [[1000, 590, 1.12], [960, 590, 1.2]], fim: TARDE,
+}, '1 Samuel 16:10');
+// 36. "E nenhum deles era o escolhido." Samuel balança a cabeça
+Pl(at(36), at(37), {
+  set: (t) => casaC(t, { foco: 'perto', sol: [380, 300] }),
+  at: (t, p, u) => samuel(t, { x: 900, rosto: { giro: clamp(0.55 + Math.sin(u * 7.5) * 0.3 * (1 - p * 0.4)), boca: 'triste', sobr: [-0.3, 0.2], olhar: [0.4, 0.3], piscar: piscar(t, 6) } }),
+  cam: (t, p) => { const c = noRosto('sm', 0, 50); return [c[0], c[1], lerp(2.1, 2.25, p)]; }, fim: TARDE,
+}, '1 Samuel 16:10');
+// 37. "Até que mandaram buscar o caçula, que estava no campo com as ovelhas." Davi vem correndo do pasto
+Pl(at(37), at(38), {
+  set: (t) => belemC(t, { ceu: 'dcCeuTarde', sol: [380, 330] }),
+  at: (t, p, u) => { const ph = u * 2.3, x = 200 + ph * porCiclo(118, 0.9, 0.36) * 0.8; return rebanho(t, [[-200, 980, 0.6, 1], [80, 1000, 0.66, 1], [-460, 950, 0.56, 1]].map(([a, b, c, d]) => [a + u * 20, b, c, d])) + daviC({ x, y: 930, s: 0.9, pose: { ...passo(ph, { corre: true }), brN: { to: [80, -200] } }, propN: cajadoD, vento: 1, rosto: { giro: 0.75, boca: 'sorri', abre: 0.2 } }); },
+  cam: (t, p) => [ULT.dv.cab[0] + 150, 620, 1.2], pp: 6, fim: TARDE,
+}, '1 Samuel 16:11');
+// 38. "Samuel pegou o chifre cheio de óleo e ungiu Davi ali mesmo, na frente dos irmãos."
+const chifreC = (derrama) => (x, y) => `<g transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(lerp(-20, 115, derrama))})"><path d="M -16 6 C -30 -40 -10 -90 34 -112 C 20 -76 22 -40 18 6 Z" fill="#E9DDBF" ${stk(5)}/><path d="M -17 4 L 19 4" stroke="#8A6440" stroke-width="9" stroke-linecap="round"/></g>`;
+const T38U = pw(38, 'ungiu') - 0.3;
+Pl(at(38), at(39), {
+  set: (t) => casaC(t, { foco: 'perto', sol: [380, 300] }),
+  meio: (t) => { let s = ''; for (let i = 0; i < 5; i++) s += irmaoC({ x: 300 + i * 330, y: 900, s: 0.86, dir: i < 3 ? 1 : -1, rosto: { giro: 0.4, piscar: piscar(t, i), sobr: [-0.2, 0.5], olhar: [i < 3 ? 0.6 : 0.6, 0] } }, i); return s; },
+  at: (t) => { const k = E.inOut(prog(t, at(38) + 0.2, T38U)), d = E.inOut(prog(t, T38U, T38U + 0.5)), ajo = E.inOut(prog(t, at(38), at(38) + 0.6));
+    const oleo = d > 0.6 ? `<path d="M ${f1(ULT.sm ? ULT.sm.maoN[0] + 34 : 0)} ${f1(ULT.sm ? ULT.sm.maoN[1] + 20 : 0)} q 6 40 0 ${f1(70 * prog(t, T38U + 0.3, T38U + 0.6))}" fill="none" stroke="#F2C24A" stroke-width="8" stroke-linecap="round" opacity="${r3(1 - prog(t, T38U + 1.6, T38U + 2.2))}"/>` : '';
+    const dv = daviC({ x: 1040, y: 930, s: 1.08, dir: -1, bolsa: false, pose: { ...POSE.pe, quadril: [0, 60 * ajo], tronco: 6 * ajo, cab: 8 * d, peN: [-70, 0, 0], peT: [50, 0, 0], brN: { ang: [10, 30] }, brT: { ang: [0, 20] } }, rosto: { giro: 0.6, piscar: Math.max(d, piscar(t, 3)), boca: 'reta' } });
+    return dv + samuel(t, { x: 760, pose: { ...POSE.pe, tronco: 4 * k, brN: { to: [lerp(60, 150, k), lerp(-200, -420, k)] }, brT: { ang: [-4, 10] } }, propN: chifreC(d), rosto: { giro: 0.65, olhar: [0.6, 0.3], boca: 'sorri', piscar: piscar(t, 6) } }) + oleo; },
+  cam: (t, p) => [900, lerp(600, 540, E.inOut(p)), lerp(1.35, 1.6, E.inOut(p))], fim: TARDE,
+}, '1 Samuel 16:13');
+// 39. "E, a partir daquele dia, o Espírito do Senhor veio sobre ele." o rosto de Davi, a luz de cima, o vento
+Pl(at(39), at(40), {
+  set: (t) => casaC(t, { foco: 'perto', sol: [380, 300] }),
+  at: (t, p) => { const k = E.inOut(prog(t, pw(39, 'espírito') - 0.4, pw(39, 'veio') + 0.3)); return daviC({ x: 960, y: 930, s: 1.1, bolsa: false, vento: k * (0.8 + Math.sin(t * 5) * 0.2), pose: { ...POSE.pe, cab: -8 * k, tronco: 2 - 3 * k }, rosto: { giro: 0.35, piscar: k > 0.2 && k < 0.98 ? 1 : 0, olhar: [0.2, -0.6], boca: 'sorri' } }); },
+  cam: (t, p) => { const c = noRosto('dv', 0, 40); return [c[0], c[1], lerp(2.0, 2.5, E.inOut(p))]; },
+  por: (t, p) => `<path d="M 640 -40 L 1280 -40 L 1560 1120 L 360 1120 Z" fill="#FFF3CC" opacity="${r3(0.42 * E.inOut(prog(t, pw(39, 'espírito') - 0.4, pw(39, 'veio') + 0.3)))}" filter="url(#dcBlur22)" style="mix-blend-mode:screen"/>`,
+  fim: TARDE,
+}, '1 Samuel 16:13');
+// 40. "Mas Davi voltou pras ovelhas." o pasto no fim da tarde; ele anda no meio do rebanho
+Pl(at(40), at(41), {
+  set: (t) => belemC(t, { ceu: 'dcCeuTarde', sol: [1500, 400] }),
+  at: (t, p, u) => { const ph = u * 0.9, x = 600 + ph * porCiclo(62, 0.78, 0.58); return rebanho(t, REB) + daviC({ x, y: 930, s: 0.78, pose: { ...passo(ph), brN: { to: [70, -190] } }, propN: cajadoD, rosto: { giro: 0.8 } }); },
+  cam: [[900, 620, 1.2], [1000, 600, 0.98]], ez: E.out, fim: { sol: [1500, 400, 900, 0.55], tom: '#F08A3C', tomOp: 0.36 },
+}, '1 Samuel 17:15');
+
+
+// ====================================================================== planos3.js
+// Planos 3: a carga, o acampamento e os irmãos (frases 41 a 60; 1 Samuel 17:17-31).
+const sacoC = ({ CH, HIP }) => `<path d="M ${f1(CH[0] - 30)} ${f1(CH[1] + 6)} C ${f1(CH[0] - 120)} ${f1(CH[1] - 10)} ${f1(CH[0] - 140)} ${f1(CH[1] + 130)} ${f1(CH[0] - 70)} ${f1(CH[1] + 150)} C ${f1(CH[0] - 20)} ${f1(CH[1] + 150)} ${f1(CH[0] - 10)} ${f1(CH[1] + 60)} ${f1(CH[0] - 30)} ${f1(CH[1] + 6)} Z" fill="#B89A6A" ${stk(6)}/><path d="M ${f1(CH[0] - 96)} ${f1(CH[1] + 40)} q 30 30 60 6" fill="none" stroke="#8A6E44" stroke-width="5" stroke-linecap="round"/>`;
+const COM_SACO = { brN: { to: [10, -310] } };          // a mão segura a boca do saco no ombro
+const daviSaco = (o) => daviC({ y: 930, extra: { costas: sacoC }, ...o, pose: { ...(o.pose || POSE.pe), ...COM_SACO } });
+const MADRUG = { sol: [1650, 520, 900, 0.5], tom: '#5878B8', tomOp: 0.4, vig: 1 };
+const jesseP = (t, o = {}) => jesseC({ x: 640, y: 936, s: 1.1, pose: { ...POSE.pe, brN: { to: [64, -190] } }, propN: bordaoS, rosto: { giro: 0.6, piscar: piscar(t, 6), olhar: [0.6, 0.2] }, ...o });
+const daviOuve = (t, o = {}) => daviC({ x: 1080, y: 930, s: 1.08, dir: -1, rosto: { giro: 0.55, piscar: piscar(t, 3), olhar: [0.6, -0.3] }, ...o });
+
+// 41. "Um dia, Jessé chama o filho mais novo."
+Pl(at(41), at(42), {
+  set: (t) => casaC(t, {}),
+  at: (t, p, u) => { const k = E.out(prog(t, at(41) + 0.2, at(41) + 0.7)), ph = u * 1.0, x = Math.max(1080, 1750 - ph * porCiclo(62, 1.08, 0.58)), chegou = x <= 1081; return jesseP(t, { pose: { ...POSE.pe, brN: { to: [64, -190] }, brT: { ang: [60 * k + Math.sin(t * 6) * 8 * k, 120 * k] } }, rosto: { giro: 0.6, abre: 0.3 * k * (1 - prog(t, at(41) + 1.2, at(41) + 1.5)), piscar: piscar(t, 6) } }) + daviOuve(t, { x, pose: chegou ? POSE.pe : passo(ph) }); },
+  cam: [[900, 590, 1.15], [860, 580, 1.25]], fim: { sol: SOLB },
+}, '1 Samuel 17:17');
+// 42. "Pegue uma arroba de grãos tostados e dez pães e leve-os rapidamente para seus irmãos no acampamento."
+Pl(at(42), at(43), {
+  set: (t) => casaC(t, { foco: 'perto' }),
+  at: (t) => jesseP(t, { pose: { ...POSE.pe, tronco: 3, brN: { to: [64, -190] }, brT: { ang: [50 + Math.sin(t * 3.2) * 10, 95 + Math.sin(t * 3.2 + 1) * 14] } }, rosto: { giro: 0.6, abre: voz(t, 42), olhar: [0.6, 0.2], piscar: piscar(t, 6) } }) + daviOuve(t),
+  cam: (t, p) => { const c = noRosto('je', 150, 70); return [c[0], c[1], lerp(1.5, 1.62, p)]; }, fim: { sol: SOLB },
+}, '1 Samuel 17:17');
+// 43. "Leve também estes dez queijos ao comandante da unidade deles. Veja como estão seus irmãos." o rosto do pai
+Pl(at(43), at(44), {
+  set: (t) => casaC(t, { foco: 'perto' }),
+  at: (t) => { const k = E.inOut(prog(t, pw(43, 'veja') - 0.3, pw(43, 'veja') + 0.3)); return jesseP(t, { rosto: { giro: 0.5, abre: voz(t, 43), olhar: [0.5, 0.2], sobr: [-0.5 * k, 0.5 * k], piscar: piscar(t, 6) } }); },
+  cam: (t, p) => { const c = noRosto('je', 30, 50); return [c[0], c[1], lerp(2.2, 2.5, p)]; }, fim: { sol: SOLB },
+}, '1 Samuel 17:18');
+// 44. "Davi levanta de madrugada, deixa o rebanho com outro pastor e parte."
+Pl(at(44), at(45), {
+  set: (t) => belemC(t, { ceu: 'dcCeuTarde', sol: [1650, 520] }),
+  at: (t, p, u) => { const ph = u * 0.95, x = 760 + ph * porCiclo(62, 0.92, 0.58); return rebanho(t, [[200, 990, 0.62, 1], [420, 950, 0.56, 1], [20, 950, 0.58, -1]]) + pastorC({ x: 560, y: 936, s: 0.95, pose: { ...POSE.pe, brN: { to: [66, -200] }, brT: { ang: [140 + Math.sin(t * 5) * 14, 170] } }, propN: bordaoS, rosto: { giro: 0.7, boca: 'sorri' } }) + daviSaco({ x, s: 0.92, pose: passo(ph), rosto: { giro: 0.8 } }); },
+  cam: (t, p) => [lerp(900, 1100, p), 610, lerp(1.2, 1.05, p)], fim: MADRUG, pp: 6,
+}, '1 Samuel 17:20');
+// 45. "Chega no acampamento bem na hora em que o exército sai pra linha de batalha, com grito de guerra."
+Pl(at(45), at(46), {
+  set: (t) => campoC(t, {}),
+  at: (t, p, u) => { let s = ''; for (let i = 0; i < 5; i++) { const ph = u * 2.2 + i * 0.37, x = 300 + i * 260 + u * 400; s += soldadoIsrC({ x, y: 925 + (i % 2) * 14, s: 1.0, pose: { ...passo(ph, { corre: true }), brT: { to: [100, -290] } }, propT: lancaC({ ang: 14, emb: 250, cima: 330 }), propAtras: true, rosto: { giro: 0.8, abre: 0.5 + Math.sin(t * 9 + i) * 0.2, boca: 'dentes', sobr: [0.7, 0] } }, i); }
+    const ph = u * 0.9; return daviSaco({ x: 80 + ph * porCiclo(62, 1.0, 0.58), y: 960, s: 1.0, pose: passo(ph), rosto: { giro: 0.75, arreg: 0.4, sobr: [-0.2, 0.5] } }) + s; },
+  cam: (t, p, u) => [760 + u * 120, 600, lerp(1.08, 1.0, p)], pp: 5,
+}, '1 Samuel 17:20');
+// 46. "Israel de um lado. Os filisteus do outro."
+const T46F = pw(46, 'os') - 0.25;
+Pl(at(46), T46F, { set: (t) => valeC(t, {}), cam: [[250, 500, 1.3], [120, 490, 1.4]] }, '1 Samuel 17:21');
+Pl(T46F, at(47), { set: (t) => valeC(t, {}), cam: [[1680, 500, 1.3], [1820, 490, 1.4]] }, '1 Samuel 17:21');
+// 47. "Davi deixa a carga com quem cuidava dos suprimentos e corre até a linha, procurando os irmãos."
+const T47C = pw(47, 'corre') - 0.2;
+Pl(at(47), T47C, {
+  set: (t) => campoC(t, { carroca: 1450 }),
+  at: (t) => { const k = E.inOut(prog(t, at(47) + 0.3, pw(47, 'carga') + 0.5)); return soldadoIsrC({ x: 1150, y: 936, s: 1.05, dir: -1, lanca: false, pose: { ...POSE.pe, brN: { ang: [50 * k, 80 * k] }, brT: { ang: [40 * k, 70 * k] } }, rosto: { giro: 0.6, boca: 'sorri', piscar: piscar(t, 2) } }, 3) + (k < 0.9 ? daviSaco({ x: 820, s: 1.05, rosto: { giro: 0.6, piscar: piscar(t, 3) } }) : daviC({ x: 820, y: 930, s: 1.05, pose: { ...POSE.pe, brN: { ang: [40, 70] } }, rosto: { giro: 0.6, piscar: piscar(t, 3) } }) + `<g transform="translate(1010 940)"><path d="M -60 0 C -80 -90 -30 -140 0 -140 C 40 -140 80 -80 60 0 Z" fill="#B89A6A" ${stk(6)}/><path d="M -20 -134 q 20 -22 40 0" fill="none" ${stk(6)}/></g>`); },
+  cam: [[1000, 600, 1.25], [1020, 590, 1.35]],
+}, '1 Samuel 17:22');
+Pl(T47C, at(48), {
+  set: (t) => campoC(t, {}),
+  at: (t, p, u) => { const ph = u * 2.4, x = 500 + ph * porCiclo(118, 1.0, 0.36) * 0.8; return daviC({ x, y: 930, s: 1.0, pose: passo(ph, { corre: true }), vento: 1, rosto: { giro: 0.8, olhar: [0.7, 0], sobr: [-0.2, 0.4] } }); },
+  cam: (t, p) => [ULT.dv.cab[0] + 120, 600, 1.3], pp: 4,
+}, '1 Samuel 17:22');
+// 48. "E, enquanto conversa com eles, o gigante aparece."
+const T48G = pw(48, 'gigante') - 0.3;
+const IRM3 = (t, o = {}) => eliabeC({ x: 1130, y: 930, s: 1.08, dir: -1, pose: { ...POSE.firme, brT: { to: [86, -250] } }, propT: lancaS, propAtras: true, rosto: { giro: 0.55, piscar: piscar(t, 2), olhar: [0.5, 0.2], ...(o.r || {}) } }) +
+  soldadoIsrC({ x: 1420, y: 940, s: 1.04, dir: -1, pose: { ...POSE.firme, brT: { to: [86, -250] } }, propT: lancaS, propAtras: true, rosto: { giro: 0.5, piscar: piscar(t, 4), boca: 'sorri', ...(o.r || {}) } }, 2);
+Pl(at(48), T48G, {
+  set: (t) => valeC(t, { foco: 'perto', tropas: false }),
+  at: (t) => daviC({ x: 760, y: 930, s: 1.06, pose: { ...POSE.pe, brN: { ang: [40 + Math.sin(t * 4) * 8, 90 + Math.sin(t * 4) * 10] } }, rosto: { giro: 0.6, abre: 0.25 + Math.sin(t * 11) * 0.2, boca: 'sorri', piscar: piscar(t, 3) } }) + IRM3(t),
+  cam: [[1000, 580, 1.35], [1040, 570, 1.45]],
+}, '1 Samuel 17:23');
+Pl(T48G, at(49), {
+  set: (t) => valeC(t, {}),
+  at: (t, p, u) => { const ph = u * F_GOL, x = 1900 - ph * porCiclo(74, 0.6, 0.58); return golC({ x, s: 0.6, pose: GOL_ANDA(ph), rosto: { giro: 0.6 } }) + escudeiroC({ x: x - 290, y: 944, s: 0.6, dir: -1, pose: { ...passo(u * 1.05, { S: 56 }), brN: { to: [70, -250] }, brT: { to: [84, -210] } }, rosto: { giro: 0.6 } }); },
+  cam: [[1250, 600, 0.95], [1350, 610, 1.15]],
+}, '1 Samuel 17:23');
+// 49. "Golias avança e grita o desafio de sempre."
+Pl(at(49), at(50), {
+  set: (t) => valeC(t, { foco: 'perto', tropas: false }),
+  at: (t) => { const k = E.out(prog(t, pw(49, 'grita') - 0.2, pw(49, 'grita') + 0.2)); return golC({ x: GX1, s: 1.0, pose: GRITA(t, k), rosto: rostoG(t, 49, { a: pw(49, 'grita') - 0.1 }) }); },
+  cam: (t, p) => { const c = noRosto('gl', -60, 60); return [c[0], c[1], lerp(1.7, 2.0, E.out(p))]; },
+}, '1 Samuel 17:23');
+// 50. "E Davi ouve."
+Pl(at(50), at(51), {
+  set: (t) => valeC(t, { foco: 'perto', tropas: false }),
+  at: (t, p) => daviC({ x: 900, y: 930, s: 1.1, rosto: { giro: lerp(0.3, 0.7, E.inOut(prog(t, at(50), at(50) + 0.5))), olhar: [0.7, 0], sobr: [0.6 * p, -0.1], piscar: 0 } }),
+  cam: (t, p) => { const c = noRosto('dv', 20, 30); return [c[0], c[1], lerp(2.3, 2.6, p)]; },
+}, '1 Samuel 17:23');
+// 51. "Na mesma hora, os soldados em volta dele fogem com muito medo." eles correm para trás; Davi fica
+Pl(at(51), at(52), {
+  set: (t) => valeC(t, { tropas: false }),
+  at: (t, p, u) => { const k = Math.max(0, t - (pw(51, 'soldados') - 0.2)); let tras = '', fr = ''; [[1300, 0], [1080, 1], [620, 2], [1500, 3]].forEach(([x0, i], n) => { const ph = k * 2.3 + n * 0.3, x = x0 - (k > 0 ? ph * porCiclo(118, 1.0, 0.36) * 0.8 - n * 0.3 * 0 : 0); const a = soldadoIsrC({ x, y: 920 + n * 12, s: 1.0, dir: -1, pose: k > 0 ? passo(ph, { corre: true }) : POSE.firme, rosto: { giro: 0.8, arreg: 0.9, boca: 'o', abre: 0.5, sobr: [-0.5, 0.8] } }, i); if (n % 2) fr += a; else tras += a; });
+    return tras + daviC({ x: 900, y: 932, s: 1.0, rosto: { giro: 0.7, olhar: [0.7, 0], sobr: [0.5, 0] } }) + fr; },
+  cam: [[900, 600, 1.15], [860, 600, 1.05]], pp: 6,
+}, '1 Samuel 17:24');
+// 52. "'Vocês viram aquele homem?', eles dizem. 'O rei dará grandes riquezas a quem o matar. Também lhe dará sua filha em casamento.'"
+const T52R = pw(52, 'rei') - 0.3;
+const DOIS52 = (t, a, b) => soldadoIsrC({ x: 780, y: 936, s: 1.1, lanca: false, pose: { ...POSE.pe, quadril: [0, 30], tronco: 8, brN: { ang: [24, 124 + Math.sin(t * 6) * 5] }, brT: { ang: [10, 110] }, peN: [-50, 0, 0], peT: [40, 0, 0] }, rosto: { giro: 0.6, arreg: 0.6, abre: a, boca: 'o', sobr: [-0.4, 0.6], olhar: [0.7, 0] } }, 1) +
+  soldadoIsrC({ x: 1150, y: 940, s: 1.1, dir: -1, lanca: false, pose: { ...POSE.pe, quadril: [0, 30], tronco: 6, peN: [-50, 0, 0], peT: [40, 0, 0], brN: { ang: [20, 70] } }, rosto: { giro: 0.55, arreg: 0.5, abre: b, sobr: [-0.3, 0.5], olhar: [0.5, 0], piscar: piscar(t, 2) } }, 3);
+Pl(at(52), T52R, {
+  set: (t) => campoC(t, { foco: 'perto' }), at: (t) => DOIS52(t, voz(t, 52), 0),
+  cam: [[960, 600, 1.4], [940, 590, 1.5]],
+}, '1 Samuel 17:25');
+Pl(T52R, at(53), {
+  set: (t) => campoC(t, { foco: 'perto' }), at: (t) => DOIS52(t, 0, voz(t, 52)),
+  cam: (t, p) => { const c = noRosto('si3', -60, 50); return [c[0], c[1], lerp(1.9, 2.15, p)]; },
+}, '1 Samuel 17:25');
+// 53. "Davi pergunta aos soldados que estão do lado dele:"
+Pl(at(53), at(54), {
+  set: (t) => campoC(t, {}),
+  at: (t, p) => { const k = E.inOut(prog(t, at(53), at(53) + 0.6)); return DOIS52(t, 0, 0) + daviC({ x: lerp(1700, 1480, k), y: 934, s: 1.08, dir: -1, pose: k < 1 ? passo(k * 1.2) : POSE.pe, rosto: { giro: 0.6, sobr: [0.4, 0], olhar: [0.6, 0] } }); },
+  cam: [[1100, 600, 1.2], [1140, 590, 1.3]],
+}, '1 Samuel 17:26');
+// 54. "'O que receberá o homem que matar esse filisteu? Quem é esse filisteu incircunciso para desafiar os exércitos do Deus vivo?'"
+const T54Q = pw(54, 'quem') - 0.3, T54D = pw(54, 'desafiar') - 0.2;
+const DAVI_FALA = (t, k = 1) => ({ ...POSE.pe, tronco: 4, brN: { ang: [36 + Math.sin(t * 4.2) * 8 * k, 96 + Math.sin(t * 4.2 + 1) * 12 * k] }, brT: { ang: [10, 50] } });
+Pl(at(54), T54Q, {
+  set: (t) => campoC(t, { foco: 'perto' }),
+  at: (t) => daviC({ x: 960, y: 930, s: 1.1, dir: -1, pose: DAVI_FALA(t), rosto: { giro: 0.55, abre: voz(t, 54), sobr: [0.4, 0], olhar: [0.6, 0], piscar: piscar(t, 3) } }),
+  cam: (t, p) => { const c = noRosto('dv', -50, 90); return [c[0], c[1], lerp(1.6, 1.72, p)]; },
+}, '1 Samuel 17:26');
+Pl(T54Q, T54D, {
+  set: (t) => valeC(t, { foco: 'perto', tropas: false }),
+  at: (t) => daviC({ x: 900, y: 930, s: 1.1, pose: { ...POSE.pe, tronco: 3, brN: { ang: [84, 88] }, brT: { ang: [-6, 20] } }, rosto: { giro: 0.7, abre: voz(t, 54), sobr: [0.8, -0.2], olhar: [0.7, 0] } }),
+  cam: (t, p) => { const c = noRosto('dv', 40, 40); return [c[0], c[1], lerp(2.1, 2.4, p)]; },
+}, '1 Samuel 17:26');
+Pl(T54D, at(55), {
+  set: (t) => valeC(t, {}),
+  at: (t) => daviC({ x: 760, y: 930, s: 0.95, pose: { ...POSE.pe, tronco: 3, brN: { ang: [84, 88] }, brT: { ang: [-6, 20] } }, rosto: { giro: 0.75, abre: voz(t, 54), sobr: [0.8, -0.2] } }) + golC({ x: 1760, s: 0.52, rosto: { giro: 0.6 } }),
+  cam: [[1100, 590, 1.15], [1160, 580, 1.0]], ez: E.out,
+}, '1 Samuel 17:26');
+// 55. "Eliabe, o irmão mais velho, escuta."
+const eliabeS = (t, o = {}) => eliabeC({ x: 1160, y: 930, s: 1.12, dir: -1, pose: { ...POSE.firme, brT: { to: [86, -250] } }, propT: lancaS, propAtras: true, rosto: { giro: 0.55, piscar: piscar(t, 2), olhar: [0.6, 0.1] }, ...o });
+Pl(at(55), at(56), {
+  set: (t) => campoC(t, { foco: 'perto' }),
+  at: (t, p) => eliabeS(t, { rosto: { giro: lerp(0.95, 0.5, E.inOut(prog(t, pw(55, 'escuta') - 0.5, pw(55, 'escuta') + 0.1))), olhar: [0.6, 0.1], sobr: [0.3, 0] } }),
+  cam: (t, p) => { const c = noRosto('el', -40, 70); return [c[0], c[1], lerp(1.7, 1.9, p)]; },
+}, '1 Samuel 17:28');
+// 56. "E fica muito irritado."
+Pl(at(56), at(57), {
+  set: (t) => campoC(t, { foco: 'perto' }),
+  at: (t, p) => { const k = E.out(prog(t, at(56), pw(56, 'irritado'))); return eliabeS(t, { rosto: { giro: 0.5, olhar: [0.6, 0.2], sobr: [k, -0.3 * k], boca: 'triste', piscar: 0 } }); },
+  cam: (t, p) => { const c = noRosto('el', -10, 30); return [c[0], c[1], lerp(2.4, 2.8, E.out(p))]; },
+}, '1 Samuel 17:28');
+// 57. "'Por que você veio até aqui? Com quem deixou aquelas poucas ovelhas no deserto? Você veio só para ver a batalha.'"
+const T57C = pw(57, 'com') - 0.3, T57V = pw(57, 'você#2') - 0.25;
+const BRONCA = (t) => eliabeS(t, { x: 1120, pose: { ...POSE.firme, tronco: 8, cab: 6, brT: { to: [86, -250] }, brN: { ang: [62 + Math.sin(t * 7) * 6, 58 + Math.sin(t * 7) * 8] } }, rosto: { giro: 0.6, abre: voz(t, 57), boca: 'dentes', sobr: [1, -0.3], olhar: [0.6, 0.5] } });
+const DAVI57 = (t) => daviC({ x: 760, y: 934, s: 1.08, pose: { ...POSE.pe, tronco: -3, cab: -6 }, rosto: { giro: 0.6, olhar: [0.6, -0.6], sobr: [-0.3, 0.3], piscar: piscar(t, 3) } });
+Pl(at(57), T57C, { set: (t) => campoC(t, {}), at: (t) => DAVI57(t) + BRONCA(t), cam: [[940, 570, 1.35], [950, 560, 1.45]] }, '1 Samuel 17:28');
+Pl(T57C, T57V, { set: (t) => campoC(t, { foco: 'perto' }), at: (t) => BRONCA(t), cam: (t, p) => { const c = noRosto('el', -30, 40); return [c[0], c[1], lerp(2.2, 2.45, p)]; } }, '1 Samuel 17:28');
+Pl(T57V, at(58), { set: (t) => campoC(t, {}), at: (t) => DAVI57(t) + BRONCA(t), cam: [[900, 560, 1.6], [880, 560, 1.7]] }, '1 Samuel 17:28');
+// 58. "'O que fiz agora?', Davi responde. 'Será que não posso nem mesmo conversar?'" abre os braços
+Pl(at(58), at(59), {
+  set: (t) => campoC(t, { foco: 'perto' }),
+  at: (t) => { const k = EZ.over(prog(t, at(58) + 0.1, at(58) + 0.45)); return daviC({ x: 900, y: 930, s: 1.1, pose: { ...POSE.pe, tronco: -2, brN: { ang: [lerp(8, 44, k), lerp(18, 110, k)] }, brT: { ang: [lerp(-6, 30, k), lerp(8, 100, k)] } }, rosto: { giro: 0.55, abre: voz(t, 58), sobr: [-0.4, 0.7], olhar: [0.6, -0.4], piscar: piscar(t, 3) } }); },
+  cam: (t, p) => { const c = noRosto('dv', 30, 80); return [c[0], c[1], lerp(1.7, 1.85, p)]; },
+}, '1 Samuel 17:29');
+// 59. "E vira pra outro soldado, e pergunta de novo."
+Pl(at(59), at(60), {
+  set: (t) => campoC(t, {}),
+  at: (t) => { const v = t >= pw(59, 'vira') + 0.15; return soldadoIsrC({ x: 520, y: 936, s: 1.08, pose: { ...POSE.firme, brT: { to: [86, -250] } }, propT: lancaS, propAtras: true, rosto: { giro: 0.55, piscar: piscar(t, 2), sobr: [-0.2, 0.4] } }, 4) + daviC({ x: 900, y: 930, s: 1.08, dir: v ? -1 : 1, pose: v ? DAVI_FALA(t) : POSE.pe, rosto: { giro: v ? 0.6 : 0.4, abre: v ? voz(t, 59, pw(59, 'pergunta') - 0.2, fim(59) + 0.5) * 0.8 : 0, sobr: [0.3, 0] } }) + eliabeS(t, { x: 1300, rosto: { giro: 0.55, sobr: [0.9, -0.2], boca: 'triste' } }); },
+  cam: [[920, 580, 1.3], [760, 580, 1.42]],
+}, '1 Samuel 17:30');
+// 60. "Até que as palavras dele chegam aos ouvidos do rei." um soldado corre até a tenda do rei
+Pl(at(60), at(61), {
+  set: (t) => campoC(t, { rei: [1560, 1.2] }),
+  at: (t, p, u) => { const ph = u * 2.3, x = Math.min(800, 200 + ph * porCiclo(118, 1.0, 0.36) * 0.8), ch = x >= 799; return saulC({ x: 1160, y: 930, s: 1.02, dir: -1, pose: SAUL_OUVE, rosto: { giro: 0.6, piscar: piscar(t, 7), sobr: [ch ? -0.3 : 0, ch ? 0.5 : 0] } }) + soldadoIsrC({ x, y: 936, s: 1.0, lanca: false, pose: ch ? { ...POSE.pe, tronco: 10, brN: { ang: [60, 110] } } : passo(ph, { corre: true }), rosto: { giro: 0.7, abre: ch ? 0.3 + Math.sin(t * 12) * 0.2 : 0 } }, 2); },
+  cam: [[820, 600, 1.1], [1020, 570, 1.4]],
+}, '1 Samuel 17:31');
+
+
+// ====================================================================== planos4.js
+// Planos 4: diante do rei, o leão e o urso, a armadura, o riacho (frases 61 a 80; 1 Samuel 17:31-40).
+const TENDA = { rei: [1620, 1.25] };
+const saulT = (t, o = {}) => saulC({ x: 1180, y: 930, s: 1.04, dir: -1, pose: SAUL_OUVE, rosto: { giro: 0.6, piscar: piscar(t, 7), olhar: [0.6, 0.4] }, ...o });
+const daviT = (t, o = {}) => daviC({ x: 760, y: 934, s: 1.04, rosto: { giro: 0.6, piscar: piscar(t, 3), olhar: [0.6, -0.5] }, ...o });
+const SEP = { sol: [420, 230, 900, 0.3], tom: '#C89A5A', tomOp: 0.3, vig: 1.3 };
+
+// 61. "Saul manda chamar o rapaz."
+Pl(at(61), at(62), {
+  set: (t) => campoC(t, TENDA),
+  at: (t) => { const k = EZ.over(prog(t, pw(61, 'chamar') - 0.25, pw(61, 'chamar') + 0.15)); return saulT(t, { pose: { ...SAUL_OUVE, brN: { ang: [lerp(6, 60, k), lerp(20, 130 + Math.sin(t * 8) * 12, k)] } }, rosto: { giro: 0.6, olhar: [0.6, 0], abre: 0.3 * k * (1 - prog(t, pw(61, 'chamar') + 0.3, pw(61, 'chamar') + 0.6)), piscar: piscar(t, 7) } }); },
+  cam: (t, p) => { const c = ULT.sa.peito; return [c[0] - 60, c[1] - 40, lerp(1.35, 1.5, E.out(p))]; },
+}, '1 Samuel 17:31');
+// 62. "E Davi diz ao rei:" o rapaz pequeno diante do rei alto
+Pl(at(62), at(63), {
+  set: (t) => campoC(t, TENDA),
+  at: (t, p, u) => { const k = E.out(prog(t, at(62), at(62) + 0.8)), x = lerp(420, 760, k); return daviT(t, { x, pose: k < 1 ? passo(k * 1.6) : POSE.pe }) + saulT(t); },
+  cam: [[960, 570, 1.22], [960, 560, 1.32]],
+}, '1 Samuel 17:32');
+// 63. "'Ninguém deve ficar com o coração abatido por causa desse filisteu; teu servo irá e lutará com ele.'"
+const T63T = pw(63, 'teu') - 0.3;
+Pl(at(63), T63T, {
+  set: (t) => campoC(t, { foco: 'perto' }),
+  at: (t) => daviT(t, { x: 900, s: 1.1, pose: DAVI_FALA(t, 0.7), rosto: { giro: 0.55, abre: voz(t, 63), olhar: [0.6, -0.5], sobr: [0.2, 0.1], piscar: piscar(t, 3) } }),
+  cam: (t, p) => { const c = noRosto('dv', 40, 80); return [c[0], c[1], lerp(1.7, 1.85, p)]; },
+}, '1 Samuel 17:32');
+Pl(T63T, at(64), {
+  set: (t) => campoC(t, { foco: 'perto' }),
+  at: (t) => { const k = E.out(prog(t, T63T, T63T + 0.4)); return daviT(t, { x: 900, s: 1.1, pose: { ...POSE.pe, tronco: 2, brN: { to: [lerp(40, 22, k), lerp(-120, -262, k)], dobra: 1 } }, rosto: { giro: 0.5, abre: voz(t, 63), olhar: [0.6, -0.5], sobr: [0.6, -0.1] } }); },
+  cam: (t, p) => { const c = noRosto('dv', 20, 40); return [c[0], c[1], lerp(2.2, 2.5, p)]; },
+}, '1 Samuel 17:32');
+// 64. "Saul olha pra ele." de cima para baixo
+Pl(at(64), at(65), {
+  set: (t) => campoC(t, { foco: 'perto', rei: [1620, 1.25] }),
+  at: (t, p) => saulT(t, { x: 1000, pose: { ...SAUL_OUVE, cab: 8 * E.out(p) }, rosto: { giro: 0.55, olhar: [0.6, 0.8], sobr: [-0.4, 0.6 * E.out(p)], piscar: piscar(t, 7) } }),
+  cam: (t, p) => { const c = noRosto('sa', -20, 40); return [c[0], c[1], lerp(2.1, 2.3, p)]; },
+}, '1 Samuel 17:33');
+// 65. "'Você não tem condições de lutar contra este filisteu; você é apenas um rapaz, e ele é um guerreiro desde a mocidade.'"
+const T65R = pw(65, 'você#2') - 0.3, T65G = pw(65, 'ele') - 0.35;
+Pl(at(65), T65R, {
+  set: (t) => campoC(t, { foco: 'perto', rei: [1620, 1.25] }),
+  at: (t) => saulT(t, { x: 1000, pose: { ...SAUL_OUVE, tronco: 3, brN: { ang: [26 + Math.sin(t * 3.6) * 8, 100 + Math.sin(t * 3.6 + 1) * 12] } }, rosto: { giro: 0.6, abre: voz(t, 65), olhar: [0.6, 0.6], sobr: [-0.3, 0.3], piscar: piscar(t, 7) } }),
+  cam: (t, p) => { const c = noRosto('sa', -60, 90); return [c[0], c[1], lerp(1.6, 1.72, p)]; },
+}, '1 Samuel 17:33');
+Pl(T65R, T65G, {
+  set: (t) => campoC(t, TENDA),
+  at: (t) => daviT(t) + saulT(t, { pose: { ...SAUL_OUVE, tronco: 5, brN: { ang: [50, 70] } }, rosto: { giro: 0.6, abre: voz(t, 65), olhar: [0.6, 0.7] } }),
+  cam: [[960, 560, 1.35], [940, 570, 1.45]],
+}, '1 Samuel 17:33');
+Pl(T65G, at(66), {
+  set: (t) => valeC(t, {}),
+  at: (t) => golC({ x: 1300, s: 0.9, pose: { ...GOL_PE, tronco: Math.sin(t * 1.4) }, rosto: { giro: 0.6, sobr: [1, 0] } }),
+  cam: (t, p) => { const c = ULT.gl.peito; return [c[0] - 60, c[1] - lerp(0, 90, E.inOut(p)), lerp(1.5, 1.7, p)]; }, pp: 4,
+}, '1 Samuel 17:33');
+// 66. "Davi não recua."
+Pl(at(66), at(67), {
+  set: (t) => campoC(t, { foco: 'perto' }),
+  at: (t) => daviT(t, { x: 900, s: 1.1, rosto: { giro: 0.5, olhar: [0.6, -0.5], sobr: [0.7, -0.1], piscar: 0 } }),
+  cam: (t, p) => { const c = noRosto('dv', 20, 30); return [c[0], c[1], lerp(2.4, 2.75, E.out(p))]; },
+}, '1 Samuel 17:34');
+// 67. "'Teu servo toma conta das ovelhas de seu pai. Quando aparece um leão ou um urso e leva uma ovelha do rebanho, eu vou atrás dele, atinjo-o com golpes e livro a ovelha de sua boca.'" (lembrança, em sépia)
+const T67Q = pw(67, 'quando') - 0.3, T67V = pw(67, 'eu') - 0.3, T67A = pw(67, 'atinjo-o') - 0.25;
+Pl(at(67), T67Q, {
+  sepia: true, set: (t) => belemC(t, {}), at: (t) => rebanho(t, REB) + daviPastor(t, { s: 0.9 }),
+  cam: [[900, 620, 1.2], [940, 610, 1.32]], fim: SEP,
+}, '1 Samuel 17:34');
+const LEVA = (t, x) => leaoC(x, 940, 0.95, { anda: t * 13 }) + `<g transform="translate(${f1(x + 236)} 830) rotate(20)">${sheep(0, 0, 0.5, t, 1)}</g>`;
+Pl(T67Q, T67V, {
+  sepia: true, set: (t) => belemC(t, {}),
+  at: (t, p, u) => rebanho(t, [[200, 990, 0.62, -1], [460, 950, 0.56, -1]]) + LEVA(t, 700 + u * 330),
+  cam: (t, p, u) => [820 + u * 330, 640, lerp(1.35, 1.25, p)], pp: 6, fim: SEP,
+}, '1 Samuel 17:34');
+Pl(T67V, T67A, {
+  sepia: true, set: (t) => belemC(t, {}),
+  at: (t, p, u) => { const ph = u * 2.5, x = 300 + ph * porCiclo(118, 0.95, 0.36) * 0.85; return daviC({ x, y: 930, s: 0.95, pose: { ...passo(ph, { corre: true }), brN: { to: [90, -230] } }, propN: cajadoD, vento: 1, rosto: { giro: 0.8, sobr: [0.8, -0.1], boca: 'dentes', abre: 0.3 } }); },
+  cam: (t, p) => [ULT.dv.cab[0] + 160, 610, 1.3], pp: 5, fim: SEP,
+}, '1 Samuel 17:35');
+const cajadoGolpe = (ang) => cajadoC({ ang, emb: 60, cima: 280 });
+Pl(T67A, at(68), {
+  sepia: true, set: (t) => belemC(t, { foco: 'perto' }),
+  at: (t, p, u) => { const tg = pw(67, 'golpes') - 0.1, k = E.inOut(prog(t, T67A, tg - 0.12)), g = E.out(prog(t, tg - 0.1, tg + 0.05)), solta = prog(t, tg, tg + 0.9);
+    const lx = 1180 + g * 30 * (1 - solta) + solta * 260;
+    return leaoC(lx, 940, 0.95, { ruge: g > 0.5 ? 0.9 : 0, anda: solta * 14, flip: solta > 0.15 }) + (solta > 0 ? ovelhaC(1420 - solta * 620, 950, 0.56, t * 2, -1) : `<g transform="translate(${f1(lx + 236)} 830) rotate(20)">${sheep(0, 0, 0.5, t, 1)}</g>`) +
+      daviC({ x: 820, y: 930, s: 1.0, pose: { ...POSE.firme, tronco: lerp(-8, 16, g), brN: { to: [lerp(30, 170, g), lerp(-420, -250, g)] }, brT: { ang: [20, 60] } }, propN: cajadoGolpe(lerp(-30, 70, g)), vento: 0.6, rosto: { giro: 0.75, sobr: [0.9, -0.2], boca: 'dentes', abre: 0.3 } }) + poC(t, tg, 1120, 900, { n: 5, r: 40, seed: 3, op: 0.7 }); },
+  cam: (t, p) => [1000, 600, lerp(1.3, 1.38, p), tremer(t, pw(67, 'golpes') - 0.1, 12, 0.4)], fim: SEP,
+}, '1 Samuel 17:35');
+// 68. "'Quando se vira contra mim, eu o pego pela juba, atinjo-o com golpes até matá-lo.'"
+const T68J = pw(68, 'eu') - 0.3;
+Pl(at(68), T68J, {
+  sepia: true, set: (t) => belemC(t, { foco: 'perto' }),
+  at: (t, p) => leaoC(1250 - E.out(p) * 120, 940, 1.05, { flip: true, ruge: 0.6 + Math.sin(t * 16) * 0.3, anda: p * 3 }),
+  cam: (t, p) => [1080, 720, lerp(1.7, 2.0, E.out(p))], fim: SEP,
+}, '1 Samuel 17:35');
+Pl(T68J, at(69), {
+  sepia: true, set: (t) => belemC(t, { foco: 'perto' }),
+  at: (t, p) => { const tg = pw(68, 'golpes') - 0.1, g = E.out(prog(t, tg - 0.1, tg + 0.06)), sobe = E.inOut(prog(t, T68J + 0.2, tg - 0.15));
+    return leaoC(1130, 940, 1.0, { flip: true, ruge: 0.8 * (1 - g) }) + daviC({ x: 780, y: 930, s: 1.0, pose: { ...POSE.firme, tronco: lerp(6, 14, g), brT: { to: [150, -235] }, brN: { to: [lerp(40, 120, g) , lerp(-200 - 230 * sobe, -260, g)] } }, propN: cajadoGolpe(lerp(-20 * sobe, 60, g)), vento: 0.5, rosto: { giro: 0.75, sobr: [0.9, -0.2], boca: 'dentes', abre: 0.3 } }) + poC(t, tg, 1000, 900, { n: 5, r: 40, seed: 5, op: 0.7 }); },
+  cam: (t, p) => [960, 610, lerp(1.4, 1.5, p), tremer(t, pw(68, 'golpes') - 0.1, 12, 0.4)], fim: SEP,
+}, '1 Samuel 17:35');
+// 69. "'O Senhor que me livrou das garras do leão e das garras do urso me livrará das mãos desse filisteu.'"
+const T69U = pw(69, 'e') - 0.2, T69M = pw(69, 'me#2') - 0.3;
+Pl(at(69), T69U, {
+  sepia: true, set: (t) => belemC(t, { foco: 'perto' }),
+  at: (t, p) => leaoC(1300, 940, 1.0, { flip: true, ruge: 0.5 }) + daviC({ x: 760, y: 930, s: 1.0, pose: { ...POSE.firme, brN: { to: [80, -200] } }, propN: cajadoD, vento: 0.5, rosto: { giro: 0.75, sobr: [0.7, 0] } }),
+  cam: [[1000, 620, 1.3], [1020, 610, 1.4]], fim: SEP,
+}, '1 Samuel 17:37');
+Pl(T69U, T69M, {
+  sepia: true, set: (t) => belemC(t, { foco: 'perto' }),
+  at: (t, p) => ursoC(1240, 940, 1.15, { flip: true, empe: E.out(prog(t, T69U, T69U + 0.5)), ruge: 0.8 }) + daviC({ x: 720, y: 930, s: 1.0, pose: { ...POSE.firme, brN: { to: [80, -200] } }, propN: cajadoD, vento: 0.5, rosto: { giro: 0.75, sobr: [0.7, 0], olhar: [0.6, -0.6] } }),
+  cam: [[980, 600, 1.25], [1000, 560, 1.35]], fim: SEP,
+}, '1 Samuel 17:37');
+Pl(T69M, at(70), {
+  set: (t) => campoC(t, { foco: 'perto' }),
+  at: (t) => daviT(t, { x: 900, s: 1.1, pose: DAVI_FALA(t, 0.5), rosto: { giro: 0.5, abre: voz(t, 69), olhar: [0.6, -0.5], sobr: [0.5, 0], piscar: piscar(t, 3) } }),
+  cam: (t, p) => { const c = noRosto('dv', 20, 40); return [c[0], c[1], lerp(2.0, 2.4, E.out(p))]; },
+}, '1 Samuel 17:37');
+// 70. "E o rei responde: 'Vá, e que o Senhor esteja com você.'" a mão no ombro do rapaz
+Pl(at(70), at(71), {
+  set: (t) => campoC(t, TENDA),
+  at: (t) => { const k = E.inOut(prog(t, pw(70, 'vá') - 0.3, pw(70, 'vá') + 0.3)); const d = daviT(t, { x: 800 }); return d + saulT(t, { x: 1120, pose: { ...SAUL_OUVE, tronco: 6 * k, cab: 5 * k, brN: { to: [lerp(40, 250, k), lerp(-150, -292, k)], dobra: 1 } }, rosto: { giro: 0.6, abre: voz(t, 70, pw(70, 'vá') - 0.1), olhar: [0.6, 0.6], sobr: [-0.3, 0.3], piscar: piscar(t, 7) } }); },
+  cam: [[960, 550, 1.4], [950, 540, 1.55]],
+}, '1 Samuel 17:37');
+// 71 a 76. a armadura do rei, grande demais
+const elmoGrande = (cai) => `<g transform="translate(0 ${f1(cai * 26)}) rotate(${f1(cai * 7)})"><path d="M -74 ${f1(-6)} C -84 -112 80 -116 72 -8 Q 0 -30 -74 -6 Z" fill="url(#dcBronze)" ${stk(6)}/><path d="M -78 -8 Q 0 -34 76 -10 L 78 6 Q 0 -18 -80 8 Z" fill="#9A6A2A" ${stk(5)}/><circle cx="0" cy="-104" r="9" fill="url(#dcBronze)" ${stk(4)}/></g>`;
+const SAUL_C = { robe: '#34507A', sash: '#E4B750', trim: '#E4B750', sleeve: '#2C4468' };
+const daviArm = (t, n, o = {}) => daviC({ x: 820, y: 934, s: 1.08, bolsa: false, ...(n >= 1 ? { c: SAUL_C, tipo: n >= 2 ? 'guerreiro' : 'longa', larg: n >= 2 ? 1.28 : 1.16, pernaCor: n >= 2 ? '#34507A' : null } : {}), ...o,
+  extra: { cabeca: n >= 3 ? elmoGrande(o.cai ?? 0.5) : '', cintura: n >= 4 ? (cint) => `<g transform="translate(${f1(cint[0] - 20)} ${f1(cint[1] + 6)}) rotate(${f1(18 + (o.balanca || 0))})"><rect x="-11" y="0" width="22" height="170" rx="9" fill="#5A3A22" ${stk(4.5)}/><rect x="-24" y="-12" width="48" height="14" rx="6" fill="url(#dcBronze)" ${stk(4)}/><rect x="-6" y="-50" width="12" height="40" rx="5" fill="#4A2E1C" ${stk(4)}/></g>` : null } });
+const saulVeste = (t, k) => saulT(t, { x: 1150, extra: { costas: null, cabeca: coroaC() }, pose: { ...SAUL_OUVE, tronco: 5, brN: { to: [lerp(60, 250, k), lerp(-160, -330, k)], dobra: 1 }, brT: { to: [lerp(60, 230, k), lerp(-150, -250, k)], dobra: 1 } }, rosto: { giro: 0.6, olhar: [0.6, 0.6], piscar: piscar(t, 7) } });
+Pl(at(71), at(72), {
+  set: (t) => campoC(t, TENDA),
+  at: (t) => { const tv = pw(71, 'veste') + 0.25, k = E.inOut(prog(t, at(71) + 0.1, tv)) * (1 - E.inOut(prog(t, tv + 0.5, tv + 1.0)) * 0.6); return daviArm(t, t >= tv ? 1 : 0, { rosto: { giro: 0.55, olhar: [0.5, -0.3], sobr: [-0.2, 0.5], piscar: piscar(t, 3) } }) + saulVeste(t, k); },
+  cam: [[980, 560, 1.4], [960, 560, 1.5]],
+}, '1 Samuel 17:38');
+Pl(at(72), at(73), {
+  set: (t) => campoC(t, TENDA),
+  at: (t) => { const ta = pw(72, 'armadura') + 0.2, tc = pw(72, 'capacete') + 0.25, k = Math.max(E.inOut(prog(t, at(72), ta)) * (1 - prog(t, ta + 0.2, ta + 0.5)), E.inOut(prog(t, tc - 0.5, tc)) * (1 - prog(t, tc + 0.3, tc + 0.7) * 0.7));
+    return daviArm(t, t >= tc ? 3 : t >= ta ? 2 : 1, { cai: 0.2 + E.out(prog(t, tc, tc + 0.3)) * 0.5, pose: { ...POSE.pe, quadril: [0, t >= ta ? 8 : 0], brN: { ang: [18, 40] }, brT: { ang: [-14, 20] } }, rosto: { giro: 0.55, olhar: [0.5, -0.3], sobr: [-0.3, 0.6], boca: 'triste', piscar: piscar(t, 3) } }) + saulVeste(t, k); },
+  cam: [[960, 560, 1.5], [940, 540, 1.68]],
+}, '1 Samuel 17:38');
+// 73. "Davi prende a espada por cima e tenta andar."  74. "Não consegue."
+Pl(at(73), at(74), {
+  set: (t) => campoC(t, {}),
+  at: (t, p, u) => { const ta = pw(73, 'tenta') - 0.1, k = Math.max(0, t - ta), ph = k * 0.55, bal = Math.sin(k * 5) * 6 * Math.min(1, k);
+    return daviArm(t, t >= pw(73, 'espada') ? 4 : 3, { x: 760 + ph * 150, cai: 0.6 + Math.abs(bal) * 0.03, balanca: bal * 2, pose: k > 0 ? { ...passo(ph, { S: 34, alto: 12 }), tronco: 6 + bal, quadril: [0, 12], brN: { ang: [30 + bal * 2, 70] }, brT: { ang: [-30 - bal * 2, 30] } } : { ...POSE.pe, quadril: [0, 8], brN: { to: [10, -170], dobra: 1 } }, rosto: { giro: 0.7, boca: 'triste', sobr: [-0.3, 0.5] } }); },
+  cam: (t, p) => [ULT.dv.cab[0] + 60, 600, lerp(1.35, 1.45, p)],
+}, '1 Samuel 17:39');
+Pl(at(74), at(75), {
+  set: (t) => campoC(t, { foco: 'perto' }),
+  at: (t, p, u) => { const k = E.out(prog(t, at(74), at(74) + 0.45)); return daviArm(t, 4, { x: 900, cai: 0.6 + k * 0.5, pose: { ...POSE.pe, quadril: [0, 12 + k * 40], tronco: 10 + k * 14, cab: 10 * k, peN: [-60, 0, 0], peT: [50, 0, 0], brN: { ang: [50, 60] }, brT: { ang: [20, 50] } }, rosto: { giro: 0.6, boca: 'o', abre: 0.3 * k, sobr: [-0.4, 0.6] } }); },
+  cam: (t, p) => { const c = ULT.dv.peito; return [c[0] + 20, c[1] - 60, lerp(1.7, 1.85, p), tremer(t, at(74) + 0.4, 6, 0.3)]; },
+}, '1 Samuel 17:39');
+// 75. "'Não consigo andar com isto, pois não estou acostumado.'" levanta o capacete para falar
+Pl(at(75), at(76), {
+  set: (t) => campoC(t, TENDA),
+  at: (t) => { const k = E.out(prog(t, at(75), at(75) + 0.4)); return daviArm(t, 4, { x: 800, cai: lerp(1.0, -0.2, k), pose: { ...POSE.pe, quadril: [0, 8], brN: { to: [lerp(40, 52, k), lerp(-200, -352, k)], dobra: 1 }, brT: { ang: [10, 80 + Math.sin(t * 5) * 10] } }, rosto: { giro: 0.55, abre: voz(t, 75), olhar: [0.6, -0.5], sobr: [-0.4, 0.6], piscar: piscar(t, 3) } }) + saulT(t, { x: 1180, rosto: { giro: 0.6, olhar: [0.6, 0.6], sobr: [-0.3, 0.4], piscar: piscar(t, 7) } }); },
+  cam: [[940, 560, 1.45], [900, 550, 1.6]],
+}, '1 Samuel 17:39');
+// 76. "E tira tudo." as peças no chão; ele de túnica outra vez
+Pl(at(76), at(77), {
+  set: (t) => campoC(t, {}),
+  at: (t, p, u) => { const k = E.out(prog(t, at(76) + 0.1, at(76) + 0.5)); const rola = 500 + k * 130;
+    return `<g transform="translate(${f1(rola)} 912) rotate(${f1(k * 200)})"><g transform="translate(0 40)">${elmoGrande(0)}</g></g><g transform="translate(1180 925)"><path d="M -90 0 C -80 -70 60 -80 90 0 Z" fill="url(#dcEscamas)" ${stk(6)}/><path d="M 40 -6 C 90 -40 160 -30 200 0 Z" fill="#34507A" ${stk(6)}/></g>` +
+      daviC({ x: 860, y: 934, s: 1.08, pose: { ...POSE.pe, brN: { ang: [lerp(60, 8, k), lerp(110, 18, k)] }, brT: { ang: [lerp(-50, -6, k), lerp(60, 8, k)] } }, rosto: { giro: 0.5, boca: 'sorri', piscar: piscar(t, 3) } }); },
+  cam: [[860, 620, 1.3], [860, 610, 1.4]],
+}, '1 Samuel 17:39');
+// 77. "Pega o cajado de pastor." a mão fecha no cajado
+Pl(at(77), at(78), {
+  set: (t) => campoC(t, { foco: 'perto' }),
+  at: (t) => { const k = E.inOut(prog(t, at(77), pw(77, 'cajado'))); return `<g transform="translate(1010 ${f1(934 - 198 * 1.1)})">${cajadoC({ ang: 6, emb: 198 * 1.1 + 6, cima: 260 })(0, 0)}</g>` + daviC({ x: 860, y: 934, s: 1.1, pose: { ...POSE.pe, tronco: 4 * k, brN: { to: [lerp(40, 136, k), lerp(-130, -200, k)] } }, rosto: { giro: 0.7, olhar: [0.6, 0.3] } }); },
+  cam: (t, p) => { const m = ULT.dv.maoN; return [lerp(m[0] + 60, 1000, E.inOut(p)), lerp(640, 660, p), lerp(2.0, 2.3, E.inOut(p))]; },
+}, '1 Samuel 17:40');
+// 78. "Desce até o riacho e escolhe cinco pedras lisas." ajoelhado na beira d'água; a mão tira as pedras uma a uma
+const T78E = pw(78, 'escolhe') - 0.3;
+const aguaC = (t) => `<path d="M 900 880 C 1300 862 2000 866 3600 872 L 3600 1010 C 2400 1030 1400 1020 820 1000 C 800 950 850 900 900 880 Z" fill="#7FB6D8" ${stk(5)}/><path d="M 900 880 C 1300 862 2000 866 3600 872 L 3600 900 C 2400 892 1400 890 880 906 Z" fill="#A9D2EA"/>` +
+  [0, 1, 2, 3, 4, 5].map((i) => { const x = 1000 + i * 190 + ((t * 40 + i * 70) % 190); return `<path d="M ${f1(x)} ${940 + (i % 3) * 22} q 30 -8 60 0" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity="0.55"/>`; }).join('');
+const PEDRAS78 = [[975, 946], [1035, 962], [1092, 944], [1146, 964], [1200, 948]];
+Pl(at(78), T78E, {
+  set: (t) => valeC(t, {}),
+  at: (t, p, u) => { const ph = u * 1.0, x = 500 + ph * porCiclo(62, 0.8, 0.58); return daviC({ x, y: 930, s: 0.8, pose: { ...passo(ph), brN: { to: [70, -190] } }, propN: cajadoD, rosto: { giro: 0.8 } }); },
+  cam: (t, p) => [ULT.dv.cab[0] + 200, 700, lerp(1.2, 1.35, p)], pp: 5,
+}, '1 Samuel 17:40');
+const AJOELHA = { quadril: [-30, 96], tronco: 34, cab: -4, peN: [-120, 0, 60], peT: [40, 0, 0], brT: { ang: [10, 60] } };
+Pl(T78E, at(79), {
+  set: (t) => valeC(t, { foco: 'perto', tropas: false, semRiacho: true }),
+  at: (t, p) => { const n = 5, q = clamp(prog(t, T78E + 0.3, at(79) - 0.2)) * n, i = Math.min(n - 1, Math.floor(q)), f = q - i, alvo = PEDRAS78[i], vai = Math.sin(Math.PI * clamp(f * 1.25));
+    const mx = (alvo[0] - 760) / 1.1, my = (alvo[1] - 930) / 1.1 - 14;
+    let s = aguaC(t); PEDRAS78.forEach(([x, y], j) => { if (j > i || (j === i && f < 0.4)) s += pedraC(x, y, 0.8, j * 40); });
+    return s + daviC({ x: 760, y: 930, s: 1.1, pose: { ...AJOELHA, brN: { to: [lerp(110, mx, vai), lerp(-90, my, vai)], dobra: 1 } }, rosto: { giro: 0.75, olhar: [0.5, 0.8], piscar: piscar(t, 3) } }) + (f >= 0.4 && f < 0.95 ? pedraC(ULT.dv.maoN[0] + 4, ULT.dv.maoN[1] + 14, 0.8, i * 40) : ''); },
+  cam: [[980, 740, 1.75], [1020, 760, 1.95]],
+}, '1 Samuel 17:40');
+// 79. "Guarda as pedras na bolsa de pastor."
+Pl(at(79), at(80), {
+  set: (t) => valeC(t, { foco: 'perto', tropas: false }),
+  at: (t, p) => { const k = E.inOut(prog(t, at(79) + 0.1, pw(79, 'bolsa') - 0.1)), d = E.inOut(prog(t, pw(79, 'bolsa'), pw(79, 'bolsa') + 0.4));
+    const dv = daviC({ x: 900, y: 930, s: 1.15, bolsaAbre: k, pose: { ...POSE.pe, tronco: 4, cab: 8, brN: { to: [lerp(60, 34, k), lerp(-250, -140 - d * 0, k) + d * 26], dobra: 1 } }, rosto: { giro: 0.6, olhar: [0.3, 0.9], piscar: piscar(t, 3) } });
+    return dv + (d < 0.5 ? pedraC(ULT.dv.maoN[0], ULT.dv.maoN[1] - 4, 0.7, 30) : ''); },
+  cam: (t, p) => { const c = ULT.dv.cint; return [c[0] + 30, c[1] - 10, lerp(2.3, 2.7, E.inOut(p))]; },
+}, '1 Samuel 17:40');
+// 80. "E, com a atiradeira na mão, vai na direção do gigante." ele anda; o gigante ao longe
+Pl(at(80), at(81), {
+  set: (t) => valeC(t, {}),
+  at: (t, p, u) => { const ph = u * 0.95, x = 420 + ph * porCiclo(62, 0.9, 0.58); return golC({ x: 2100, s: 0.56, rosto: { giro: 0.6 } }) + daviC({ x, y: 930, s: 0.9, pose: passo(ph), propN: atiradeiraC(14 + Math.sin(ph * 6.28) * 10, false, 96), vento: 0.5, rosto: { giro: 0.8, sobr: [0.6, 0] } }); },
+  cam: (t, p) => [lerp(760, 1250, E.inOut(p)), lerp(690, 620, p), lerp(1.3, 0.95, E.inOut(p))], pp: 6,
+}, '1 Samuel 17:40');
+
+
+// ====================================================================== planos5.js
+// Planos 5: frente a frente (frases 81 a 92; 1 Samuel 17:41-47).
+const DX5 = 620, GX5 = 1380;                 // onde cada um está no vale durante a conversa
+const davi5 = (t, o = {}) => daviC({ x: DX5, y: 930, s: 1.0, pose: { ...POSE.pe, brT: { to: [84, -190] } }, propT: cajadoD, propAtras: true, propN: atiradeiraC(8 + Math.sin(t * 2) * 4, false, 96), vento: 0.4 + Math.sin(t * 1.7) * 0.15, rosto: { giro: 0.65, olhar: [0.6, -0.5], sobr: [0.5, 0], piscar: piscar(t, 3) }, ...o });
+const gol5 = (t, o = {}) => golC({ x: GX5, s: 1.0, rosto: { giro: 0.55, olhar: [0.5, 0.6], sobr: [0.9, 0], piscar: piscar(t, 5) }, ...o });
+
+// 81. "Golias vem vindo, com o escudeiro na frente."
+Pl(at(81), at(82), {
+  set: (t) => valeC(t, {}),
+  at: (t, p, u) => { const ph = 0.2 + u * F_GOL, x = 1900 - (ph - 0.2) * porCiclo(74, 0.9, 0.58); return golC({ x, s: 0.9, pose: GOL_ANDA(ph), rosto: { giro: 0.6 } }) + escudeiroC({ x: x - 430, y: 950, s: 0.9, dir: -1, pose: { ...passo(u * 1.05, { S: 56 }), brN: { to: [70, -250] }, brT: { to: [84, -210] } }, rosto: { giro: 0.6 } }); },
+  cam: (t, p) => [ULT.gl.cab[0] - 300, 640, lerp(1.2, 1.3, p)], pp: 5,
+}, '1 Samuel 17:41');
+// 82. "Olha pra Davi." os olhos descem
+Pl(at(82), at(83), {
+  set: (t) => valeC(t, { foco: 'perto', tropas: false }),
+  at: (t, p) => { const k = E.out(prog(t, at(82) + 0.1, at(82) + 0.5)); return gol5(t, { pose: { ...GOL_PE, cab: 8 * k }, rosto: { giro: 0.55, olhar: [0.5, k], sobr: [0.9, 0.1], piscar: 0 } }); },
+  cam: (t, p) => { const c = noRosto('gl', -30, 30); return [c[0], c[1], lerp(2.5, 2.8, p)]; },
+}, '1 Samuel 17:42');
+// 83. "E vê só um rapaz, ruivo, de boa aparência." de cima: o rapaz pequeno no vale
+Pl(at(83), at(84), {
+  set: (t) => valeC(t, { foco: 'perto' }),
+  at: (t) => davi5(t),
+  cam: (t, p) => { const c = ULT.dv.peito; return [c[0] + 40, c[1] - 10, lerp(1.5, 1.95, E.inOut(p))]; },
+}, '1 Samuel 17:42');
+// 84. "E faz pouco caso dele." ri
+Pl(at(84), at(85), {
+  set: (t) => valeC(t, { foco: 'perto', tropas: false }),
+  at: (t, p, u) => { const k = E.out(prog(t, at(84), at(84) + 0.4)), r = Math.abs(Math.sin(u * 11)) * k; return gol5(t, { pose: { ...GOL_PE, tronco: -4 * k, cab: -10 * k + r * 3, quadril: [0, 4 - r * 5] }, rosto: { giro: 0.5, boca: 'dentes', abre: 0.45 * k + r * 0.3, piscar: k > 0.5 ? 1 : 0, sobr: [0.2, 0.4] } }); },
+  cam: (t, p) => { const c = noRosto('gl', -30, 60); return [c[0], c[1], lerp(1.9, 2.1, p)]; },
+}, '1 Samuel 17:42');
+// 85. "'Por acaso sou um cão para que você venha contra mim com pedaços de pau?'"
+const T85P = pw(85, 'pedaços') - 0.3;
+Pl(at(85), T85P, {
+  set: (t) => valeC(t, { foco: 'perto', tropas: false }),
+  at: (t) => gol5(t, { pose: { ...GOL_PE, tronco: 4, cab: 4, brN: { ang: [54 + Math.sin(t * 5) * 6, 74 + Math.sin(t * 5) * 8] } }, rosto: rostoG(t, 85, { r: { olhar: [0.5, 0.6] } }) }),
+  cam: (t, p) => { const c = noRosto('gl', -90, 110); return [c[0], c[1], lerp(1.5, 1.65, p)]; },
+}, '1 Samuel 17:43');
+Pl(T85P, at(86), {
+  set: (t) => valeC(t, { foco: 'perto', tropas: false }),
+  at: (t) => davi5(t),
+  cam: (t, p) => { const m = ULT.dv.maoT; return [m[0] + 10, m[1] - lerp(40, 120, E.inOut(p)), 2.5]; },
+}, '1 Samuel 17:43');
+// 86. "E amaldiçoa Davi em nome dos deuses dele." os dois no vale: o tamanho de um e de outro
+Pl(at(86), at(87), {
+  set: (t) => valeC(t, {}),
+  at: (t) => davi5(t) + gol5(t, { pose: { ...GRITA(t), brT: { to: [120 + Math.sin(t * 13) * 8, -330] } }, rosto: rostoG(t, 86, { a: at(86), b: at(87), r: { abre: 0.5 + Math.sin(t * 12) * 0.3 } }) }),
+  cam: [[1000, 540, 1.12], [1040, 520, 1.22]],
+}, '1 Samuel 17:43');
+// 87. "'Venha aqui, e darei sua carne às aves do céu e aos animais do campo!'"
+const T87A = pw(87, 'sua') - 0.3;
+Pl(at(87), T87A, {
+  set: (t) => valeC(t, { foco: 'perto', tropas: false }),
+  at: (t) => { const k = EZ.over(prog(t, at(87) + 0.1, at(87) + 0.45)); return gol5(t, { pose: { ...GOL_PE, tronco: 5, brN: { ang: [lerp(-4, 60, k), lerp(16, 150 - Math.sin(t * 9) * 16, k)] } }, rosto: rostoG(t, 87, { r: { olhar: [0.5, 0.6] } }) }); },
+  cam: (t, p) => { const c = noRosto('gl', -60, 70); return [c[0], c[1], lerp(1.8, 2.0, p)]; },
+}, '1 Samuel 17:44');
+Pl(T87A, at(88), {
+  set: (t) => valeC(t, {}),
+  meio: (t) => '', 
+  at: (t) => daviC({ x: 420, y: 1010, s: 1.25, pose: { ...POSE.pe, brT: { to: [84, -190] } }, propT: cajadoD, propAtras: true, vento: 0.5, rosto: { giro: 1, olhar: [0.6, -0.5] } }) + gol5(t, { x: 1300, s: 1.15, pose: { ...GOL_PE, tronco: 6, cab: 6, brT: { to: [140, -300] } }, propT: lancaC({ grossa: true, ang: -52, emb: 330, cima: 440 }), rosto: rostoG(t, 87, { r: { olhar: [0.5, 0.7] } }) }),
+  cam: [[900, 470, 1.3], [940, 440, 1.42]],
+}, '1 Samuel 17:44');
+// 88. "Davi não para." anda para ele
+Pl(at(88), at(89), {
+  set: (t) => valeC(t, { foco: 'perto' }),
+  at: (t, p, u) => { const ph = u * 0.9, x = 520 + ph * porCiclo(62, 1.1, 0.58); return daviC({ x, y: 930, s: 1.1, pose: { ...passo(ph), brT: { to: [84, -190] } }, propT: cajadoD, propAtras: true, propN: atiradeiraC(14, false, 96), vento: 0.7, rosto: { giro: 0.7, olhar: [0.6, -0.4], sobr: [0.8, -0.1] } }); },
+  cam: (t, p) => { const c = noRosto('dv', 60, 50); return [c[0], c[1], lerp(2.0, 2.25, p)]; }, pp: 6,
+}, '1 Samuel 17:45');
+// 89. "'Você vem contra mim com espada, com lança e com dardo, mas eu vou contra você em nome do Senhor dos Exércitos, o Deus dos exércitos de Israel, a quem você desafiou.'"
+const T89L = pw(89, 'lança') - 0.45, T89D = pw(89, 'dardo') - 0.45, T89M = pw(89, 'mas') - 0.25, T89I = pw(89, 'o') - 0.25, T89Q = pw(89, 'quem') - 0.45;
+const GOLP = (t) => gol5(t, { pose: { ...GOL_PE, tronco: Math.sin(t * 1.5) * 0.8 } });
+Pl(at(89), T89L, { set: (t) => valeC(t, { foco: 'perto', tropas: false }), at: (t) => gol5(t, { pose: { ...GOL_PE, brN: { ang: [44, 96] } } }), cam: (t, p) => { const c = ULT.gl.cint; return [c[0] + 70, c[1] + lerp(10, 60, p), 2.3]; } }, '1 Samuel 17:45');
+Pl(T89L, T89D, { set: (t) => valeC(t, { foco: 'perto', tropas: false }), at: GOLP, cam: (t, p) => { const m = ULT.gl.maoT; return [m[0] - 10, m[1] - lerp(330, 480, E.inOut(p)), 2.6]; } }, '1 Samuel 17:45');
+Pl(T89D, T89M, { set: (t) => valeC(t, { foco: 'perto', tropas: false }), at: GOLP, cam: (t, p) => { const c = ULT.gl.peito; return [c[0] + lerp(150, 180, p), c[1] - lerp(80, 140, p), 2.4]; } }, '1 Samuel 17:45');
+Pl(T89M, T89I, {
+  set: (t) => valeC(t, { foco: 'perto', tropas: false }),
+  at: (t) => { const k = E.inOut(prog(t, pw(89, 'nome') - 0.4, pw(89, 'senhor') + 0.1)); return davi5(t, { x: 900, s: 1.1, pose: { ...POSE.pe, tronco: -2 * k, cab: -4 * k, brT: { to: [84, -190] }, brN: { ang: [lerp(10, 150, k), lerp(30, 176, k)] } }, propN: null, rosto: { giro: 0.6, abre: voz(t, 89), olhar: [0.6, -0.5], sobr: [0.7, -0.1], piscar: piscar(t, 3) } }); },
+  cam: (t, p) => { const c = noRosto('dv', 30, lerp(80, 20, E.inOut(p))); return [c[0], c[1], lerp(1.75, 1.6, E.inOut(p))]; },
+}, '1 Samuel 17:45');
+Pl(T89I, T89Q, { set: (t) => valeC(t, {}), cam: [[300, 520, 1.25], [100, 480, 1.5]] }, '1 Samuel 17:45');
+Pl(T89Q, at(90), {
+  set: (t) => valeC(t, { foco: 'perto', tropas: false }),
+  at: (t) => { const k = EZ.over(prog(t, T89Q + 0.1, T89Q + 0.4)); return davi5(t, { x: 900, s: 1.1, pose: { ...POSE.pe, tronco: 5 * k, brT: { to: [84, -190] }, brN: { ang: [lerp(10, 84, k), lerp(30, 90, k)] } }, propN: null, rosto: { giro: 0.7, abre: voz(t, 89), olhar: [0.7, -0.4], sobr: [0.9, -0.2] } }); },
+  cam: (t, p) => { const c = noRosto('dv', 50, 40); return [c[0], c[1], lerp(2.1, 2.4, E.out(p))]; },
+}, '1 Samuel 17:45');
+// 90. "'Hoje mesmo o Senhor o entregará nas minhas mãos.'"
+Pl(at(90), at(91), {
+  set: (t) => valeC(t, { foco: 'perto' }),
+  at: (t) => { const k = E.inOut(prog(t, pw(90, 'entregará') - 0.3, pw(90, 'mãos'))); return davi5(t, { x: 900, s: 1.1, pose: { ...POSE.pe, brT: { to: [84, -190] }, brN: { ang: [lerp(20, 50, k), lerp(60, 128, k)] } }, propN: null, rosto: { giro: 0.6, abre: voz(t, 90), olhar: [0.6, -0.4], sobr: [0.7, -0.1], piscar: piscar(t, 3) } }); },
+  cam: (t, p) => { const c = noRosto('dv', 50, 90); return [c[0], c[1], lerp(1.6, 1.8, p)]; },
+}, '1 Samuel 17:46');
+// 91. "'E toda a terra saberá que há Deus em Israel.'" o vale inteiro, do alto
+Pl(at(91), at(92), {
+  set: (t) => valeC(t, {}),
+  at: (t) => davi5(t, { s: 0.5 }) + gol5(t, { s: 0.5 }),
+  cam: [[1000, 600, 1.2], [960, 520, 0.82]], ez: E.out,
+}, '1 Samuel 17:46');
+// 92. "'Todos que estão aqui saberão que não é por espada ou por lança que o Senhor concede vitória; pois a batalha é do Senhor.'"
+const T92L = pw(92, 'ou') - 0.25, T92P = pw(92, 'pois') - 0.35;
+Pl(at(92), T92L, {
+  set: (t) => valeC(t, { foco: 'perto', tropas: false }),
+  at: (t) => fileiraIsr(t, ISR_F, { medo: 0.25, olhar: [0.8, 0] }),
+  cam: [[760, 550, 1.4], [900, 550, 1.5]],
+}, '1 Samuel 17:47');
+Pl(T92L, T92P, {
+  set: (t) => valeC(t, { foco: 'perto', tropas: false }),
+  at: (t, p) => gol5(t, { pose: { ...GOL_PE, cab: 5 }, rosto: { giro: 0.55, olhar: [0.5, 0.6], sobr: [1, -0.3 * p], boca: 'triste', piscar: piscar(t, 5) } }),
+  cam: (t, p) => { const c = noRosto('gl', -60, lerp(-160, 30, E.inOut(p))); return [c[0], c[1], 2.1]; },
+}, '1 Samuel 17:47');
+Pl(T92P, at(93), {
+  set: (t) => valeC(t, { foco: 'perto' }),
+  at: (t) => davi5(t, { x: 900, s: 1.1, pose: { ...POSE.pe, brT: { to: [84, -190] }, brN: { ang: [10, 40] } }, rosto: { giro: 0.55, abre: voz(t, 92), olhar: [0.6, -0.4], sobr: [0.8, -0.1], piscar: 0 } }),
+  cam: (t, p) => { const c = noRosto('dv', 20, 30); return [c[0], c[1], lerp(2.2, 2.9, E.inOut(p))]; },
+}, '1 Samuel 17:47');
+
 
 // ====================================================================== planos6.js
 // Planos 6: a pedra (frases 93 a 101; 1 Samuel 17:48-49), com o ator de corpo inteiro e o vale em camadas (cine.js).
@@ -721,14 +1645,11 @@ const FIM = [];
 const CH6 = 930;
 const SOL6 = [1480, 250, 900, 0.42];
 // quanto o ator anda por ciclo do passo (para o pé não escorregar)
-const porCiclo = (S, s, apoio) => (1.9 * S * s) / apoio;
-const lancaG = lancaC({ grossa: true, ang: -3, emb: 330, cima: 440 });
-const GOL_ANDA = (ph) => { const p = passo(ph, { S: 74, alto: 26 }); return { ...p, tronco: 5, brT: { to: [120, -330] }, brN: { ang: [p.brN.ang[0] * 0.7 - 6, p.brN.ang[1] * 0.7 + 12] } }; };
 
 // ================================================================ 93. "O gigante começa a andar na direção dele."
 // (a) de perto, as caneleiras de bronze pisando o chão; (b) o gigante inteiro vindo
 const T93B = pw(93, 'andar') - 0.1;
-const F93 = 0.62;   // passos por segundo / 2
+const F93 = F_GOL;
 P(at(93), T93B, (t) => {
   const ph = 0.02 + (t - at(93)) * F93, s = 1.25, x = 1500 - (ph - 0.02) * porCiclo(74, s, 0.58);
   const L = valeC(t, { foco: 'perto', tropas: false });
@@ -913,6 +1834,189 @@ P(at(101), at(102), (t) => {
   const tr = tremer(t, T101B, 38, 0.9), p = prog(t, at(101), at(102));
   return acabar(filmar(L, lerp(1000, 940, E.inOut(p)), lerp(600, 620, p), lerp(1.12, 1.0, E.out(p)), tr), { sol: SOL6 });
 }, '1 Samuel 17:49');
+
+// ================================================================ 102 a 107: depois da pedra (1 Samuel 17:50-52)
+const GXC = 1330, GSC = 0.92;
+const CAIDO = { quadril: [0, 8], tronco: 6, cab: 14, brT: { ang: [60, 80] }, brN: { ang: [50, 70] }, peN: [-30, 0, 30], peT: [20, 0, 30] };
+const golCaido = (o = {}) => goliasC({ x: GXC, y: CH6 - 20, s: GSC, dir: -1, pose: CAIDO, rot: 88, naTesta, sombra: false, rosto: { giro: 0.7, piscar: 1, boca: 'reta' }, ...o });
+const lancaChao = `<g transform="translate(${GXC + 60} ${CH6 - 20}) rotate(93) scale(${GSC * 1.1})">${lancaC({ grossa: true, emb: 0, cima: 760 })(0, 0)}</g>`;
+// 102. "Sem espada na mão, com uma atiradeira e uma pedra, Davi derrubou o filisteu."
+Pl(at(102), at(103), {
+  set: (t) => valeC(t, {}),
+  at: (t) => lancaChao + daviC({ x: 560, y: CH6 - 20, s: 0.7, pose: { ...POSE.pe, tronco: 3 + Math.sin(t * 3) * 1.2, brT: { ang: [10, 30] } }, propT: atiradeiraC(6 + Math.sin(t * 2) * 5, false, 110), vento: 0.4, rosto: { giro: 0.8, olhar: [0.5, 0.5], sobr: [0.3, 0.1] } }) + golCaido() + poC(t, at(102) - 1.6, GXC - 420, CH6 - 10, { n: 10, r: 110, seed: 3, abre: 2.6, sobe: 60, dur: 3.4, op: 0.5 }),
+  cam: (t, p) => { const k = E.inOut(prog(t, at(102), pw(102, 'atiradeira'))); return [lerp(940, 640, k), lerp(620, 700, k), lerp(1.0, 1.9, k)]; }, pp: 10,
+}, '1 Samuel 17:50');
+// 103. "Ele corre, sobe em cima do gigante, tira a espada da bainha do próprio Golias, e acaba com ele usando a arma dele."
+const T103S = pw(103, 'sobe') - 0.3, T103T = pw(103, 'tira') - 0.3, T103A = pw(103, 'acaba') - 0.45;
+Pl(at(103), T103S, {
+  set: (t) => valeC(t, {}),
+  at: (t, p, u) => { const ph = u * 2.5, x = 480 + ph * porCiclo(118, 0.8, 0.36) * 0.8; return lancaChao + golCaido() + daviC({ x, y: CH6 - 10, s: 0.8, pose: passo(ph, { corre: true }), vento: 1, rosto: { giro: 0.8, sobr: [0.8, -0.1] } }); },
+  cam: (t, p) => [ULT.dv.cab[0] + 220, 640, 1.25], pp: 9,
+}, '1 Samuel 17:51');
+const EM_CIMA = [1060, CH6 - 150];
+Pl(T103S, T103T, {
+  set: (t) => valeC(t, { foco: 'perto', tropas: false }),
+  at: (t, p) => { const k = E.inOut(prog(t, T103S, T103S + 0.75)), pulo = Math.sin(k * Math.PI) * 90; return lancaChao + golCaido() + daviC({ x: lerp(700, EM_CIMA[0], k), y: lerp(CH6 - 10, EM_CIMA[1], k) - pulo, s: 0.8, sombra: false, pose: k < 1 ? mixPose(passo(0.25, { corre: true }), POSE.firme, E.inOut(prog(k, 0.6, 1))) : POSE.firme, rosto: { giro: 0.75, olhar: [0.5, 0.8], sobr: [0.8, -0.1] } }); },
+  cam: [[980, 620, 1.35], [1040, 580, 1.5]],
+}, '1 Samuel 17:51');
+const espadaG = (ang) => espadaC(ang, 250);
+Pl(T103T, T103A, {
+  set: (t) => valeC(t, { foco: 'perto', tropas: false }),
+  at: (t, p) => { const k = E.inOut(prog(t, T103T + 0.15, pw(103, 'bainha') + 0.2)); return lancaChao + golCaido({ semEspada: true }) + daviC({ x: EM_CIMA[0], y: EM_CIMA[1], s: 0.8, sombra: false, pose: { ...POSE.firme, quadril: [0, lerp(46, 0, k)], tronco: lerp(26, -2, k), brN: { to: [lerp(110, 124, k), lerp(-40, -300, k)], dobra: 1 }, brT: { to: [lerp(124, 140, k), lerp(-30, -276, k)], dobra: 1 } }, propN: espadaG(lerp(150, 8, k)), rosto: { giro: 0.75, olhar: [0.5, 0.6], sobr: [0.8, -0.1], boca: 'dentes', abre: 0.2 } }); },
+  cam: (t, p) => { const c = ULT.dv.peito; return [c[0] + 40, c[1] - lerp(-30, 60, E.inOut(p)), lerp(2.2, 1.9, p)]; },
+}, '1 Samuel 17:51');
+// em silhueta contra o sol; a câmera sobe para o céu antes do golpe (sem sangue, sem mostrar)
+P(T103A, at(104), (t) => {
+  const p = prog(t, T103A, at(104)), k = E.inOut(prog(t, T103A, pw(103, 'acaba') + 0.1)), desce = E.inOut(prog(t, pw(103, 'arma') - 0.5, pw(103, 'arma') - 0.2));
+  const L = valeC(t, { ceu: 'dcCeuTarde', sol: [1060, 330], tropas: false });
+  const a = golCaido({ semEspada: true }) + daviC({ x: EM_CIMA[0], y: EM_CIMA[1], s: 0.8, sombra: false, pose: { ...POSE.firme, tronco: lerp(-2, -8, k) + desce * 20, brN: { to: [lerp(124, 60, k) + desce * 60, lerp(-300, -420, k) + desce * 120], dobra: 1 }, brT: { to: [lerp(140, 80, k) + desce * 60, lerp(-276, -400, k) + desce * 120], dobra: 1 } }, propN: espadaG(lerp(8, -14, k) + desce * 50), rosto: { giro: 0.75 } });
+  L.push(camada(1, a, 'dcSilhueta'));
+  const sobe = E.inOut(prog(t, pw(103, 'usando') - 0.3, pw(103, 'arma') - 0.25));
+  return acabar(filmar(L, 1060, lerp(640, 40, sobe), lerp(1.25, 1.4, p)), { sol: [960, lerp(380, 700, sobe), 900, 0.6], tom: '#F08A3C', tomOp: 0.4 });
+}, '1 Samuel 17:51');
+// 104. "Do outro lado do vale, os filisteus veem que o campeão deles está morto."
+const FIL_F = [[560, 1.2, 0, 0.62, 30], [900, 1.3, 1, 0.7, 44], [1240, 1.2, 2, 0.66, 34], [1560, 1.26, 3, 0.62, 40]];
+Pl(at(104), at(105), {
+  set: (t) => valeC(t, { foco: 'perto', tropas: false }),
+  at: (t, p) => fileiraFil(t, FIL_F, { medo: E.out(prog(t, pw(104, 'veem') - 0.2, pw(104, 'veem') + 0.4)) }),
+  cam: [[1000, 560, 1.36], [1060, 550, 1.6]],
+}, '1 Samuel 17:51');
+// 105. "E fogem."
+Pl(at(105), at(106), {
+  set: (t, p, u) => valeC(t, { fuga: Math.min(1, u * 0.6) }),
+  at: (t, p, u) => { let s = ''; FIL_F.forEach(([x, k, i], n) => { const ph = u * 2.5 + n * 0.3; s += soldadoFilC({ x: x + ph * porCiclo(118, 0.8, 0.36) * 0.8 - n * 80, y: 930 + n * 8, s: 0.8, pose: passo(ph, { corre: true }), rosto: { giro: 0.8, arreg: 0.9, boca: 'o', abre: 0.5, sobr: [-0.5, 0.8] } }, i); }); return s; },
+  cam: (t, p, u) => [1100 + u * 160, 590, 1.05], pp: 5,
+}, '1 Samuel 17:51');
+// 106. "Os homens de Israel e de Judá dão o grito de guerra." lanças para o alto
+Pl(at(106), at(107), {
+  set: (t, p) => valeC(t, { foco: 'perto', tropas: false }),
+  at: (t, p) => { const k = EZ.over(prog(t, pw(106, 'grito') - 0.3, pw(106, 'grito'))); return fileiraIsr(t, ISR_F, { olhar: [0.8, 0], abre: (n) => k * (0.55 + Math.sin(t * 10 + n) * 0.25), rosto: { boca: 'dentes', sobr: [0.8, 0] }, pose: { tronco: 4, brT: { to: [70, -250 - k * 150] }, brN: { ang: [k * 24, 24 + k * 100] } } }); },
+  cam: (t, p) => [900, 540, lerp(1.3, 1.42, p), tremer(t, pw(106, 'grito') - 0.05, 8, 0.5)],
+}, '1 Samuel 17:52');
+// 107. "O mesmo exército que fugia de medo agora corre atrás dos filisteus, até a entrada de Gate."
+const T107G = pw(107, 'até') - 0.3;
+Pl(at(107), T107G, {
+  set: (t, p, u) => valeC(t, { grito: Math.min(1, u * 0.35), fuga: 1 }),
+  at: (t, p, u) => { let s = ''; for (let i = 0; i < 6; i++) { const ph = u * 1.9 + i * 0.37, x = -900 + i * 230 + u * 1.9 * porCiclo(118, 0.9, 0.36) * 0.8; s += soldadoIsrC({ x, y: 920 + (i % 3) * 12, s: 0.9, pose: { ...passo(ph, { corre: true }), brT: { to: [100, -290] } }, propT: lancaC({ ang: 16, emb: 250, cima: 330 }), propAtras: true, rosto: { giro: 0.8, abre: 0.5, boca: 'dentes', sobr: [0.8, 0] } }, i); } return s; },
+  cam: (t, p, u) => [-250 + u * 1.9 * porCiclo(118, 0.9, 0.36) * 0.8, 600, lerp(1.15, 1.05, p)],
+}, '1 Samuel 17:52');
+const gateC = (t, u) => { const L = ceuC({ ceu: 'dcCeuTarde', sol: [1500, 420] });
+  L.push(camada(0.1, memo('serra1', () => serras(11, 520, 110, '#B9B7C6') + serras(12, 570, 80, '#C9C1BE'))));
+  L.push(camada(0.5, memo('gate', () => muro(900, 360, 2700, 700, MURO, 13, 60) + `<rect x="900" y="360" width="1800" height="340" fill="none" ${stk(6)}/>` + [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map((i) => `<rect x="${900 + i * 150}" y="320" width="90" height="46" fill="#E2CBB0" ${stk(5)}/>`).join('') + `<rect x="1560" y="250" width="480" height="450" fill="#D9C2A6" ${stk(6)}/><path d="M 1680 700 L 1680 500 Q 1800 400 1920 500 L 1920 700 Z" fill="#2A1D18" ${stk(6)}/>` + [0, 1, 2, 3].map((i) => `<rect x="${1560 + i * 130}" y="206" width="90" height="48" fill="#D9C2A6" ${stk(5)}/>`).join('') + `<rect x="-3000" y="560" width="8000" height="160" fill="url(#dcNevoa)" opacity="0.5"/>`)));
+  L.push(camada(0.8, tropaLonge(1250 + u * 60, 1800, () => 742, 26, 7, 1, { h: 40, pulo: t * 11, dx: (i) => u * (30 + i * 4) }) + tropaLonge(-200 + u * 170, 900 + u * 170, () => 760, 30, 5, 0, { h: 44, pulo: t * 10, inclina: 18 })));
+  L.push(camada(1, memo('terrenoG', () => terreno(33, 700, {}))));
+  return L; };
+P(T107G, at(108), (t) => { const p = prog(t, T107G, at(108)); return acabar(filmar(gateC(t, t - T107G), lerp(1150, 1500, E.out(p)), lerp(560, 520, p), lerp(0.95, 1.2, E.out(p))), { sol: [1500, 420, 900, 0.5], tom: '#F08A3C', tomOp: 0.3 }); }, '1 Samuel 17:52');
+
+
+// ====================================================================== planos7.js
+// Planos 7: "de quem você é filho?" (frases 108 a 114; 1 Samuel 17:55-58).
+const T108S = pw(108, 'saul') - 0.3, T108A = pw(108, 'abner') - 0.3;
+const saul7 = (t, o = {}) => saulC({ x: 820, y: 930, s: 1.04, pose: SAUL_OUVE, rosto: { giro: 0.6, piscar: piscar(t, 7), olhar: [0.7, 0.1] }, ...o });
+const abner7 = (t, o = {}) => abnerC({ x: 1180, y: 936, s: 1.04, dir: -1, pose: POSE.firme, rosto: { giro: 0.55, piscar: piscar(t, 4), olhar: [0.6, -0.1] }, ...o });
+const trouxaC = (x, y) => `<g transform="translate(${f1(x)} ${f1(y)})"><path d="M -8 0 C -70 30 -74 120 0 130 C 74 120 70 30 8 0 Z" fill="#7A5A46" ${stk(6)}/><path d="M -30 40 Q 0 60 34 36 M -40 84 Q 0 100 40 80" fill="none" stroke="#5A4032" stroke-width="5" stroke-linecap="round"/><path d="M -16 2 L -30 -24 M 14 2 L 30 -22" ${stk(9)}/></g>`;
+// 108. "Quando viu o rapaz avançar contra o gigante, Saul tinha perguntado ao comandante do exército: 'Abner, quem é o pai daquele rapaz?'"
+Pl(at(108), T108S, {
+  set: (t) => valeC(t, {}),
+  at: (t, p, u) => { const ph = u * 0.95, x = 620 + ph * porCiclo(62, 0.6, 0.58); return golC({ x: 1900, s: 0.5, rosto: { giro: 0.6 } }) + daviC({ x, y: 930, s: 0.6, pose: passo(ph), propN: atiradeiraC(14, false, 96), rosto: { giro: 0.8 } }); },
+  cam: [[1000, 620, 1.25], [1100, 600, 1.1]], fim: { sol: SOLP, tom: '#C89A5A', tomOp: 0.3, vig: 1.3 },
+}, '1 Samuel 17:55');
+Pl(T108S, T108A, {
+  set: (t) => campoC(t, {}),
+  at: (t) => saul7(t, { pose: { ...SAUL_OUVE, tronco: 3 }, rosto: { giro: 0.7, olhar: [0.8, 0.2], sobr: [-0.3, 0.5], piscar: piscar(t, 7) } }) + abner7(t, { dir: 1, x: 1120, rosto: { giro: 0.75, olhar: [0.8, 0.2], piscar: piscar(t, 4) } }),
+  cam: [[980, 560, 1.35], [960, 550, 1.45]], fim: { sol: SOLP, tom: '#C89A5A', tomOp: 0.3, vig: 1.3 },
+}, '1 Samuel 17:55');
+Pl(T108A, at(109), {
+  set: (t) => campoC(t, { foco: 'perto' }),
+  at: (t) => saul7(t, { x: 900, pose: { ...SAUL_OUVE, tronco: 3, brN: { ang: [70, 84] } }, rosto: { giro: 0.6, abre: voz(t, 108, T108A), olhar: [0.7, 0], sobr: [-0.4, 0.6], piscar: piscar(t, 7) } }),
+  cam: (t, p) => { const c = noRosto('sa', 50, 60); return [c[0], c[1], lerp(1.9, 2.15, p)]; }, fim: { sol: SOLP, tom: '#C89A5A', tomOp: 0.3, vig: 1.3 },
+}, '1 Samuel 17:55');
+// 109. "'Juro por tua vida, ó rei, que eu não sei.'" Abner abre as mãos
+Pl(at(109), at(110), {
+  set: (t) => campoC(t, { foco: 'perto' }),
+  at: (t) => { const k = EZ.over(prog(t, pw(109, 'não') - 0.4, pw(109, 'não'))); return abner7(t, { x: 1000, pose: { ...POSE.firme, tronco: -2, brN: { ang: [lerp(-12, 40, k), lerp(10, 112, k)] }, brT: { ang: [lerp(14, 26, k), lerp(30, 104, k)] } }, rosto: { giro: 0.55, abre: voz(t, 109), olhar: [0.6, 0], sobr: [-0.4, 0.7 * k], piscar: piscar(t, 4) } }); },
+  cam: (t, p) => { const c = noRosto('ab', -40, 80); return [c[0], c[1], lerp(1.8, 1.95, p)]; }, fim: { sol: SOLP, tom: '#C89A5A', tomOp: 0.3, vig: 1.3 },
+}, '1 Samuel 17:55');
+// 110. "'Descubra quem é o pai dele.'"
+Pl(at(110), at(111), {
+  set: (t) => campoC(t, { foco: 'perto' }),
+  at: (t) => saul7(t, { x: 900, rosto: { giro: 0.55, abre: voz(t, 110), olhar: [0.7, 0], sobr: [0.5, 0], piscar: piscar(t, 7) } }),
+  cam: (t, p) => { const c = noRosto('sa', 30, 40); return [c[0], c[1], lerp(2.2, 2.5, p)]; }, fim: { sol: SOLP, tom: '#C89A5A', tomOp: 0.3, vig: 1.3 },
+}, '1 Samuel 17:56');
+// 111. "Quando Davi volta, Abner leva ele até o rei." os dois andando para a tenda
+const TARDE7 = { sol: [1560, 420, 900, 0.5], tom: '#F08A3C', tomOp: 0.3 };
+Pl(at(111), at(112), {
+  set: (t) => campoC(t, { rei: [1900, 1.25], ceu: 'dcCeuTarde', sol: [1560, 420] }),
+  at: (t, p, u) => { const ph = u * 0.9, x = 420 + ph * porCiclo(62, 1.0, 0.58); return abnerC({ x: x + 300, y: 930, s: 1.02, pose: passo(ph + 0.3), rosto: { giro: 0.8 } }) + daviC({ x, y: 936, s: 1.0, pose: { ...passo(ph), brN: { ang: [6, 20] } }, propN: trouxaC, rosto: { giro: 0.8 } }); },
+  cam: (t, p) => [ULT.dv.cab[0] + 330, 610, lerp(1.2, 1.12, p)], fim: TARDE7, pp: 5,
+}, '1 Samuel 17:57');
+// 112. "Davi ainda está segurando a cabeça do gigante." só a trouxaC fechada na mão
+const davi7 = (t, o = {}) => daviC({ x: 760, y: 934, s: 1.06, pose: { ...POSE.pe, brN: { ang: [6, 20] } }, propN: trouxaC, rosto: { giro: 0.6, olhar: [0.6, -0.5], piscar: piscar(t, 3) }, ...o });
+Pl(at(112), at(113), {
+  set: (t) => campoC(t, { foco: 'perto', ceu: 'dcCeuTarde', sol: [1560, 420] }),
+  at: (t) => davi7(t, { x: 900 }),
+  cam: (t, p) => { const m = ULT.dv.maoN, c = ULT.dv.cab; return [lerp(c[0], m[0], 0.4) + 20, lerp(c[1] + 60, m[1] - 60, E.inOut(p)), lerp(1.6, 2.0, E.inOut(p))]; }, fim: TARDE7,
+}, '1 Samuel 17:57');
+// 113. "E Saul pergunta: 'De quem você é filho, meu jovem?'"
+Pl(at(113), at(114), {
+  set: (t) => campoC(t, { rei: [1620, 1.25], ceu: 'dcCeuTarde', sol: [1560, 420] }),
+  at: (t) => davi7(t) + saulT(t, { pose: { ...SAUL_OUVE, tronco: 6, cab: 6, brN: { ang: [30, 100 + Math.sin(t * 4) * 8] } }, rosto: { giro: 0.6, abre: voz(t, 113, pw(113, 'de') - 0.1), olhar: [0.6, 0.6], sobr: [-0.4, 0.6], piscar: piscar(t, 7) } }),
+  cam: [[980, 560, 1.35], [1020, 540, 1.55]], fim: TARDE7,
+}, '1 Samuel 17:58');
+// 114. "E o rapaz responde: 'Sou filho de teu servo Jessé, de Belém.'"
+Pl(at(114), at(115), {
+  set: (t) => campoC(t, { foco: 'perto', ceu: 'dcCeuTarde', sol: [1560, 420] }),
+  at: (t) => davi7(t, { x: 900, s: 1.1, rosto: { giro: 0.5, abre: voz(t, 114, pw(114, 'sou') - 0.1), olhar: [0.6, -0.5], boca: 'sorri', piscar: piscar(t, 3) } }),
+  cam: (t, p) => { const c = noRosto('dv', 20, 40); return [c[0], c[1], lerp(1.9, 2.6, E.inOut(p))]; }, fim: TARDE7,
+}, '1 Samuel 17:58');
+
+
+// ====================================================================== planos9.js
+// Planos 9: a chamada de 2027 (frases 115 a 117). O celular com o plano do app (o de stories-2027-constancia, o mesmo
+// do Belém e dos Magos) enquanto a voz fala de 2026 e 2027; em "Baixa", o cartão final do longo (endCard do lib.js),
+// com os dois selos e as linhas de marca.
+const UI_INK = '#37352F', UI_MUT = '#9B9A97', UI_SURF = '#F1F1EF', AZUL = C.b500;
+const txt = (x, y, s, size, cor, o = {}) => `<text x="${f1(x)}" y="${f1(y)}" font-family="${o.font || 'Geist'}" font-weight="${o.w || 700}" font-size="${size}" fill="${cor}" text-anchor="${o.anchor || 'start'}">${s}</text>`;
+function celularGrande(cx, cy, sc, tela, o = {}) {
+  const id = 'dgTela' + (UID++);
+  let g = `<rect x="14" y="26" width="560" height="1120" rx="70" fill="#000" opacity="0.18"/><rect x="0" y="0" width="560" height="1120" rx="70" fill="#1E1E24" ${stk(8)}/><rect x="20" y="20" width="520" height="1080" rx="52" fill="#FFFFFF"/>`;
+  g += `<clipPath id="${id}"><rect x="20" y="20" width="520" height="1080" rx="52"/></clipPath><g clip-path="url(#${id})"><g transform="translate(20 20)">${tela}</g></g>`;
+  g += `<rect x="210" y="34" width="140" height="34" rx="17" fill="#1E1E24"/><path d="M 60 40 Q 200 24 500 40" fill="none" stroke="#FFFFFF" stroke-width="5" opacity="0.12"/>`;
+  return `<g transform="translate(${f1(cx - 280 * sc)} ${f1(cy - 560 * sc)}) rotate(${f1(o.rot || 0)} ${f1(280 * sc)} ${f1(560 * sc)}) scale(${r3(sc)})">${g}</g>`;
+}
+const barraApp = (titulo) => `<rect x="0" y="0" width="520" height="150" fill="#FFFFFF"/><g transform="translate(34 86) scale(0.16)">${fishGlyph(AZUL, '#FFFFFF')}</g>` + txt(104, 126, titulo, 42, UI_INK, { w: 800 }) + `<line x1="0" y1="150" x2="520" y2="150" stroke="#EDECE9" stroke-width="3"/>`;
+const avatar = (x, y, r) => `<g transform="translate(${x} ${y}) scale(${r3(r / 100)})"><circle r="100" fill="#DCEBFA"/><circle cy="10" r="74" fill="#C68B59"/><path d="M -80 30 C -90 -60 -40 -84 0 -84 C 40 -84 90 -60 80 30 C 70 -20 40 -46 0 -46 C -40 -46 -70 -20 -80 30 Z" fill="#2A1E18"/><circle cx="-26" cy="12" r="8" fill="${C.d1}"/><circle cx="26" cy="12" r="8" fill="${C.d1}"/><path d="M -22 42 Q 0 60 22 42" fill="none" stroke="${C.d1}" stroke-width="7" stroke-linecap="round"/></g>`;
+function telaPlano(t, t0, o = {}) {
+  const abre = clamp(o.abre || 0), caps = o.caps || 0;
+  let s = '';
+  const dias = [['Dia 1', 'Gênesis 1 a 3'], ['Dia 2', 'Gênesis 4 a 6'], ['Dia 3', 'Gênesis 7 a 9'], ['Dia 4', 'Gênesis 10 a 12'], ['Dia 5', 'Gênesis 13 a 15']];
+  dias.forEach(([d, l], i) => {
+    const p = EZ.over(prog(t, t0 + 0.2 + i * 0.09, t0 + 0.6 + i * 0.09)), y = 330 + i * 150 + (i > 0 ? 96 * abre : 0), h = 130 + (i === 0 ? 96 * abre : 0);
+    if (y > 1100 || p <= 0) return;
+    let g = `<rect x="34" y="${f1(y)}" width="452" height="${f1(h)}" rx="18" fill="${i === 0 ? '#EAF3FD' : UI_SURF}" ${i === 0 ? `stroke="${AZUL}" stroke-width="${f1(4 + 3 * abre)}"` : ''}/>`;
+    g += txt(64, y + 50, d, 32, i === 0 ? AZUL : UI_MUT, { w: 700 }) + txt(64, y + 104, l, 44, UI_INK, { w: 800 });
+    if (i === 0) {
+      g += `<g transform="translate(404 ${f1(y + 58)})"><rect x="-52" y="-22" width="104" height="44" rx="22" fill="${AZUL}"/>` + txt(0, 10, 'Hoje', 30, '#FFFFFF', { anchor: 'middle' }) + '</g>';
+      for (let k = 0; k < 3; k++) { const q = EZ.over(clamp(caps - k)); if (q > 0) g += `<g transform="translate(${130 + k * 142} ${f1(y + 172)}) scale(${r3(q)})"><rect x="-64" y="-30" width="128" height="60" rx="30" fill="#FFFFFF" stroke="${AZUL}" stroke-width="4"/>` + txt(0, 11, `Cap. ${k + 1}`, 30, AZUL, { anchor: 'middle', w: 800 }) + '</g>'; }
+    }
+    s += `<g opacity="${r3(Math.min(1, p * 2))}" transform="translate(${f1((1 - p) * 90)} 0)">${g}</g>`;
+  });
+  s += `<rect x="0" y="0" width="520" height="312" fill="#FFFFFF"/>` + barraApp('Meu plano') + avatar(78, 226, 44) + txt(140, 216, 'Bíblia inteira em 2027', 31, UI_INK, { w: 800 }) + txt(140, 258, '365 dias · 15 min por dia', 28, UI_MUT, { w: 600 });
+  s += `<rect x="34" y="290" width="452" height="12" rx="6" fill="${UI_SURF}"/><rect x="34" y="290" width="${f1(452 * 0.02 * E.out(prog(t, t0 + 1.0, t0 + 1.8)))}" height="12" rx="6" fill="${AZUL}"/>`;
+  return s;
+}
+const T_CEL = at(115), T_BAIXA = pw(116, 'baixa') - 0.1;
+P(T_CEL, T_BAIXA, (t) => {
+  const abre = E.out(prog(t, pw(115, '2027') - 0.1, pw(115, '2027') + 0.5)), caps = prog(t, pw(115, '2027') + 0.3, pw(115, '2027') + 1.7) * 3;
+  let s = `<rect x="-300" y="-300" width="2520" height="1700" fill="#EAF3FD"/><circle cx="960" cy="520" r="760" fill="url(#jzGlowW)" opacity="0.9"/>`;
+  const rot = lerp(-7, -1.5, EZ.over(prog(t, T_CEL, T_CEL + 0.5))) + Math.sin(t * 1.3) * 0.5;
+  s += celularGrande(960, 520, 0.74, telaPlano(t, T_CEL, { abre, caps }), { rot });
+  const z = kf(t, [[T_CEL, 1.3], [T_CEL + 0.35, 0.98, EZ.snap], [T_BAIXA, 1.08]]);
+  return out(cam(s, 960, 520, z), { vig: 0.4 });
+}, null);
+som(pw(115, '2027'), 'toque', 0.25);
+const FIM = [{ a: T_BAIXA, b: DURATION + 1, f: (t) => endCard(t, T_BAIXA, ['1 Samuel 16', '1 Samuel 17'], { head: 'Leia essa história no app' }), ref: null, end: true, cut: true }];
+const PRELOAD = ['assets/app-store-badge.svg', 'assets/google-play-badge.png', 'assets/icon.png'];
 
 
 // ====================================================================== linha do tempo

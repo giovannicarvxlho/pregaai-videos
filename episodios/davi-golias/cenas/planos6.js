@@ -3,14 +3,11 @@
 const CH6 = 930;
 const SOL6 = [1480, 250, 900, 0.42];
 // quanto o ator anda por ciclo do passo (para o pé não escorregar)
-const porCiclo = (S, s, apoio) => (1.9 * S * s) / apoio;
-const lancaG = lancaC({ grossa: true, ang: -3, emb: 330, cima: 440 });
-const GOL_ANDA = (ph) => { const p = passo(ph, { S: 74, alto: 26 }); return { ...p, tronco: 5, brT: { to: [120, -330] }, brN: { ang: [p.brN.ang[0] * 0.7 - 6, p.brN.ang[1] * 0.7 + 12] } }; };
 
 // ================================================================ 93. "O gigante começa a andar na direção dele."
 // (a) de perto, as caneleiras de bronze pisando o chão; (b) o gigante inteiro vindo
 const T93B = pw(93, 'andar') - 0.1;
-const F93 = 0.62;   // passos por segundo / 2
+const F93 = F_GOL;
 P(at(93), T93B, (t) => {
   const ph = 0.02 + (t - at(93)) * F93, s = 1.25, x = 1500 - (ph - 0.02) * porCiclo(74, s, 0.58);
   const L = valeC(t, { foco: 'perto', tropas: false });
@@ -195,3 +192,76 @@ P(at(101), at(102), (t) => {
   const tr = tremer(t, T101B, 38, 0.9), p = prog(t, at(101), at(102));
   return acabar(filmar(L, lerp(1000, 940, E.inOut(p)), lerp(600, 620, p), lerp(1.12, 1.0, E.out(p)), tr), { sol: SOL6 });
 }, '1 Samuel 17:49');
+
+// ================================================================ 102 a 107: depois da pedra (1 Samuel 17:50-52)
+const GXC = 1330, GSC = 0.92;
+const CAIDO = { quadril: [0, 8], tronco: 6, cab: 14, brT: { ang: [60, 80] }, brN: { ang: [50, 70] }, peN: [-30, 0, 30], peT: [20, 0, 30] };
+const golCaido = (o = {}) => goliasC({ x: GXC, y: CH6 - 20, s: GSC, dir: -1, pose: CAIDO, rot: 88, naTesta, sombra: false, rosto: { giro: 0.7, piscar: 1, boca: 'reta' }, ...o });
+const lancaChao = `<g transform="translate(${GXC + 60} ${CH6 - 20}) rotate(93) scale(${GSC * 1.1})">${lancaC({ grossa: true, emb: 0, cima: 760 })(0, 0)}</g>`;
+// 102. "Sem espada na mão, com uma atiradeira e uma pedra, Davi derrubou o filisteu."
+Pl(at(102), at(103), {
+  set: (t) => valeC(t, {}),
+  at: (t) => lancaChao + daviC({ x: 560, y: CH6 - 20, s: 0.7, pose: { ...POSE.pe, tronco: 3 + Math.sin(t * 3) * 1.2, brT: { ang: [10, 30] } }, propT: atiradeiraC(6 + Math.sin(t * 2) * 5, false, 110), vento: 0.4, rosto: { giro: 0.8, olhar: [0.5, 0.5], sobr: [0.3, 0.1] } }) + golCaido() + poC(t, at(102) - 1.6, GXC - 420, CH6 - 10, { n: 10, r: 110, seed: 3, abre: 2.6, sobe: 60, dur: 3.4, op: 0.5 }),
+  cam: (t, p) => { const k = E.inOut(prog(t, at(102), pw(102, 'atiradeira'))); return [lerp(940, 640, k), lerp(620, 700, k), lerp(1.0, 1.9, k)]; }, pp: 10,
+}, '1 Samuel 17:50');
+// 103. "Ele corre, sobe em cima do gigante, tira a espada da bainha do próprio Golias, e acaba com ele usando a arma dele."
+const T103S = pw(103, 'sobe') - 0.3, T103T = pw(103, 'tira') - 0.3, T103A = pw(103, 'acaba') - 0.45;
+Pl(at(103), T103S, {
+  set: (t) => valeC(t, {}),
+  at: (t, p, u) => { const ph = u * 2.5, x = 480 + ph * porCiclo(118, 0.8, 0.36) * 0.8; return lancaChao + golCaido() + daviC({ x, y: CH6 - 10, s: 0.8, pose: passo(ph, { corre: true }), vento: 1, rosto: { giro: 0.8, sobr: [0.8, -0.1] } }); },
+  cam: (t, p) => [ULT.dv.cab[0] + 220, 640, 1.25], pp: 9,
+}, '1 Samuel 17:51');
+const EM_CIMA = [1060, CH6 - 150];
+Pl(T103S, T103T, {
+  set: (t) => valeC(t, { foco: 'perto', tropas: false }),
+  at: (t, p) => { const k = E.inOut(prog(t, T103S, T103S + 0.75)), pulo = Math.sin(k * Math.PI) * 90; return lancaChao + golCaido() + daviC({ x: lerp(700, EM_CIMA[0], k), y: lerp(CH6 - 10, EM_CIMA[1], k) - pulo, s: 0.8, sombra: false, pose: k < 1 ? mixPose(passo(0.25, { corre: true }), POSE.firme, E.inOut(prog(k, 0.6, 1))) : POSE.firme, rosto: { giro: 0.75, olhar: [0.5, 0.8], sobr: [0.8, -0.1] } }); },
+  cam: [[980, 620, 1.35], [1040, 580, 1.5]],
+}, '1 Samuel 17:51');
+const espadaG = (ang) => espadaC(ang, 250);
+Pl(T103T, T103A, {
+  set: (t) => valeC(t, { foco: 'perto', tropas: false }),
+  at: (t, p) => { const k = E.inOut(prog(t, T103T + 0.15, pw(103, 'bainha') + 0.2)); return lancaChao + golCaido({ semEspada: true }) + daviC({ x: EM_CIMA[0], y: EM_CIMA[1], s: 0.8, sombra: false, pose: { ...POSE.firme, quadril: [0, lerp(46, 0, k)], tronco: lerp(26, -2, k), brN: { to: [lerp(110, 124, k), lerp(-40, -300, k)], dobra: 1 }, brT: { to: [lerp(124, 140, k), lerp(-30, -276, k)], dobra: 1 } }, propN: espadaG(lerp(150, 8, k)), rosto: { giro: 0.75, olhar: [0.5, 0.6], sobr: [0.8, -0.1], boca: 'dentes', abre: 0.2 } }); },
+  cam: (t, p) => { const c = ULT.dv.peito; return [c[0] + 40, c[1] - lerp(-30, 60, E.inOut(p)), lerp(2.2, 1.9, p)]; },
+}, '1 Samuel 17:51');
+// em silhueta contra o sol; a câmera sobe para o céu antes do golpe (sem sangue, sem mostrar)
+P(T103A, at(104), (t) => {
+  const p = prog(t, T103A, at(104)), k = E.inOut(prog(t, T103A, pw(103, 'acaba') + 0.1)), desce = E.inOut(prog(t, pw(103, 'arma') - 0.5, pw(103, 'arma') - 0.2));
+  const L = valeC(t, { ceu: 'dcCeuTarde', sol: [1060, 330], tropas: false });
+  const a = golCaido({ semEspada: true }) + daviC({ x: EM_CIMA[0], y: EM_CIMA[1], s: 0.8, sombra: false, pose: { ...POSE.firme, tronco: lerp(-2, -8, k) + desce * 20, brN: { to: [lerp(124, 60, k) + desce * 60, lerp(-300, -420, k) + desce * 120], dobra: 1 }, brT: { to: [lerp(140, 80, k) + desce * 60, lerp(-276, -400, k) + desce * 120], dobra: 1 } }, propN: espadaG(lerp(8, -14, k) + desce * 50), rosto: { giro: 0.75 } });
+  L.push(camada(1, a, 'dcSilhueta'));
+  const sobe = E.inOut(prog(t, pw(103, 'usando') - 0.3, pw(103, 'arma') - 0.25));
+  return acabar(filmar(L, 1060, lerp(640, 40, sobe), lerp(1.25, 1.4, p)), { sol: [960, lerp(380, 700, sobe), 900, 0.6], tom: '#F08A3C', tomOp: 0.4 });
+}, '1 Samuel 17:51');
+// 104. "Do outro lado do vale, os filisteus veem que o campeão deles está morto."
+const FIL_F = [[560, 1.2, 0, 0.62, 30], [900, 1.3, 1, 0.7, 44], [1240, 1.2, 2, 0.66, 34], [1560, 1.26, 3, 0.62, 40]];
+Pl(at(104), at(105), {
+  set: (t) => valeC(t, { foco: 'perto', tropas: false }),
+  at: (t, p) => fileiraFil(t, FIL_F, { medo: E.out(prog(t, pw(104, 'veem') - 0.2, pw(104, 'veem') + 0.4)) }),
+  cam: [[1000, 560, 1.36], [1060, 550, 1.6]],
+}, '1 Samuel 17:51');
+// 105. "E fogem."
+Pl(at(105), at(106), {
+  set: (t, p, u) => valeC(t, { fuga: Math.min(1, u * 0.6) }),
+  at: (t, p, u) => { let s = ''; FIL_F.forEach(([x, k, i], n) => { const ph = u * 2.5 + n * 0.3; s += soldadoFilC({ x: x + ph * porCiclo(118, 0.8, 0.36) * 0.8 - n * 80, y: 930 + n * 8, s: 0.8, pose: passo(ph, { corre: true }), rosto: { giro: 0.8, arreg: 0.9, boca: 'o', abre: 0.5, sobr: [-0.5, 0.8] } }, i); }); return s; },
+  cam: (t, p, u) => [1100 + u * 160, 590, 1.05], pp: 5,
+}, '1 Samuel 17:51');
+// 106. "Os homens de Israel e de Judá dão o grito de guerra." lanças para o alto
+Pl(at(106), at(107), {
+  set: (t, p) => valeC(t, { foco: 'perto', tropas: false }),
+  at: (t, p) => { const k = EZ.over(prog(t, pw(106, 'grito') - 0.3, pw(106, 'grito'))); return fileiraIsr(t, ISR_F, { olhar: [0.8, 0], abre: (n) => k * (0.55 + Math.sin(t * 10 + n) * 0.25), rosto: { boca: 'dentes', sobr: [0.8, 0] }, pose: { tronco: 4, brT: { to: [70, -250 - k * 150] }, brN: { ang: [k * 24, 24 + k * 100] } } }); },
+  cam: (t, p) => [900, 540, lerp(1.3, 1.42, p), tremer(t, pw(106, 'grito') - 0.05, 8, 0.5)],
+}, '1 Samuel 17:52');
+// 107. "O mesmo exército que fugia de medo agora corre atrás dos filisteus, até a entrada de Gate."
+const T107G = pw(107, 'até') - 0.3;
+Pl(at(107), T107G, {
+  set: (t, p, u) => valeC(t, { grito: Math.min(1, u * 0.35), fuga: 1 }),
+  at: (t, p, u) => { let s = ''; for (let i = 0; i < 6; i++) { const ph = u * 1.9 + i * 0.37, x = -900 + i * 230 + u * 1.9 * porCiclo(118, 0.9, 0.36) * 0.8; s += soldadoIsrC({ x, y: 920 + (i % 3) * 12, s: 0.9, pose: { ...passo(ph, { corre: true }), brT: { to: [100, -290] } }, propT: lancaC({ ang: 16, emb: 250, cima: 330 }), propAtras: true, rosto: { giro: 0.8, abre: 0.5, boca: 'dentes', sobr: [0.8, 0] } }, i); } return s; },
+  cam: (t, p, u) => [-250 + u * 1.9 * porCiclo(118, 0.9, 0.36) * 0.8, 600, lerp(1.15, 1.05, p)],
+}, '1 Samuel 17:52');
+const gateC = (t, u) => { const L = ceuC({ ceu: 'dcCeuTarde', sol: [1500, 420] });
+  L.push(camada(0.1, memo('serra1', () => serras(11, 520, 110, '#B9B7C6') + serras(12, 570, 80, '#C9C1BE'))));
+  L.push(camada(0.5, memo('gate', () => muro(900, 360, 2700, 700, MURO, 13, 60) + `<rect x="900" y="360" width="1800" height="340" fill="none" ${stk(6)}/>` + [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map((i) => `<rect x="${900 + i * 150}" y="320" width="90" height="46" fill="#E2CBB0" ${stk(5)}/>`).join('') + `<rect x="1560" y="250" width="480" height="450" fill="#D9C2A6" ${stk(6)}/><path d="M 1680 700 L 1680 500 Q 1800 400 1920 500 L 1920 700 Z" fill="#2A1D18" ${stk(6)}/>` + [0, 1, 2, 3].map((i) => `<rect x="${1560 + i * 130}" y="206" width="90" height="48" fill="#D9C2A6" ${stk(5)}/>`).join('') + `<rect x="-3000" y="560" width="8000" height="160" fill="url(#dcNevoa)" opacity="0.5"/>`)));
+  L.push(camada(0.8, tropaLonge(1250 + u * 60, 1800, () => 742, 26, 7, 1, { h: 40, pulo: t * 11, dx: (i) => u * (30 + i * 4) }) + tropaLonge(-200 + u * 170, 900 + u * 170, () => 760, 30, 5, 0, { h: 44, pulo: t * 10, inclina: 18 })));
+  L.push(camada(1, memo('terrenoG', () => terreno(33, 700, {}))));
+  return L; };
+P(T107G, at(108), (t) => { const p = prog(t, T107G, at(108)); return acabar(filmar(gateC(t, t - T107G), lerp(1150, 1500, E.out(p)), lerp(560, 520, p), lerp(0.95, 1.2, E.out(p))), { sol: [1500, 420, 900, 0.5], tom: '#F08A3C', tomOp: 0.3 }); }, '1 Samuel 17:52');
