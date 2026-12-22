@@ -20,7 +20,12 @@ for (const f of planos) s += `\n// =============================================
 s += `
 // ====================================================================== linha do tempo
 // corte seco entre os planos; a legenda tem a sombra embaixo; o fim é o celular com o plano e o cartão final do longo
-function comLegenda(lista) { return lista.map((c) => ({ ...c, cut: true, dark: true, f: (t) => { const r = c.f(t); return { svg: r.svg + PE_LEGENDA, html: (r.html || '') + REF_CSS }; } })); }
+function comLegenda(lista) { return lista.map((c) => ({ ...c, cut: true, dark: true, f: (t) => { AGORA = t; const r = c.f(t); return { svg: r.svg + PE_LEGENDA, html: (r.html || '') + REF_CSS }; } })); }
+// o corte entre duas frases cai junto da primeira palavra (0,08 s antes dela), não 0,25 s antes: os planos são
+// escritos com at(i) (0,25 s antes da frase) e o corte é levado para perto da palavra aqui
+const CORTE_NA_PALAVRA = 0.17, _ats = SEGS.map((_, i) => at(i));
+const _cola = (x) => (_ats.some((v, i) => i > 0 && Math.abs(v - x) < 1e-6) ? x + CORTE_NA_PALAVRA : x);
+SHOTS.forEach((c) => { c.a = _cola(c.a); c.b = _cola(c.b); });
 SHOTS.sort((x, y) => x.a - y.a);
 SHOTS[0].a = 0;
 const SCENES = [...comLegenda(SHOTS), ...FIM];
