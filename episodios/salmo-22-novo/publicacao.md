@@ -8,7 +8,7 @@ No TikTok, no Instagram e no Facebook saiu em 2026-12-19. No YouTube, a versão 
 
 **Título** (teste A/B no Studio, escolha do Giovanni em 2026-12-22)
 > Principal, com a capa `miniatura-b-escura` (livro e cruzes): ESTE SALMO DESCREVEU A MORTE DE JESUS SÉCULOS ANTES
-> Teste, com a capa `miniatura-a` (rosto e céu): DEUS IGNOROU O GRITO DE JESUS NA CRUZ?
+> Teste, com a capa `miniatura-a` (o grito): DEUS IGNOROU O GRITO DE JESUS NA CRUZ?
 
 **Descrição**
 ```
