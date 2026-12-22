@@ -1,0 +1,22 @@
+# Miniatura B (coragem). Momento: Davi arremessa a pedra (1Sm 17:48-49)  Herói: Davi  Emoção: coragem  Luz: dia
+# Muda em relação à A: herói, lado, fundo e luz. Conferido na NVI: sem armadura (17:39), atiradeira e bolsa (17:40, 49), ruivo (17:42)
+# Para gerar no ChatGPT: anexe episodios/jezabel-historia/miniatura-arte.jpg como Imagem 1 e cole o texto abaixo da linha.
+----------
+WHAT TO CREATE: A YouTube thumbnail, 16:9 landscape, for a Bible-story video, with NO text. Story (1 Samuel 17): David, a young red-haired shepherd, runs toward the giant Goliath without armor. He takes a stone from his bag and slings it at him.
+
+ROLE OF THE REFERENCE:
+- Image 1 controls ONLY the visual style: this stylized 3D animated feature-film look, the expressive faces, the rich materials, the saturated colors and the high contrast. Do NOT copy its characters, setting or composition.
+
+COMPOSITION: one continuous full-bleed scene, no split panels. Keep everything important inside the central area, with some empty margin on the left and right edges and at the very top and bottom (the image will be cropped).
+- LEFT of center, very large (head and shoulders fill about 60% of the image height): DAVID, a teenage shepherd with red hair blown by the wind, bright eyes, dust on his face, a simple tunic. Expression: fierce courage, eyebrows down, eyes locked on the target, teeth clenched. He is looking to the right.
+- ABOVE his shoulder, in the foreground, big and in sharp focus: a leather sling stretched tight, with one smooth stone in its pouch, in the middle of the swing. His raised hand holds the ends of the cords. The arm and the cords do not cross his face.
+- RIGHT, smaller and slightly out of focus, far behind: the dark silhouette of GOLIATH in a bronze helmet, holding a tall spear.
+Only these 3 elements: David, the sling with the stone, Goliath.
+
+EXACT TEXT: none. No letters, no captions, no numbers, no logos, no watermark, no arrows, no circles, no borders, no frames.
+
+VISUAL STYLE: still from a high-end stylized 3D animated feature film, same style as Image 1. BRIGHT DAYTIME: deep turquoise-blue sky, strong warm sunlight from the left as a rim light on David's hair and shoulder, soft fill light on his face. High contrast. Palette: about 55% turquoise blue, 30% warm sand, 15% bright copper-red from the hair.
+
+RESTRICTIONS: no blood; no armor and no sword on David; no halos; no extra people; no modern objects; correct anatomy (faces, eyes, exactly five fingers on each hand); nothing essential in the bottom-right corner (the video length covers it).
+
+QUALITY: sharp focus on David's face and on the stone; few large shapes with strong silhouettes, readable when reduced to 10% of its size.
