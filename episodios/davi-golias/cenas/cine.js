@@ -142,7 +142,9 @@ function cabecaC(c, f = {}) {
   // barba (por baixo dos olhos e da boca)
   if (c.beard) {
     const L = c.beardLen || 10, bc = c.beardCol || c.hair;
-    g += `<path d="M ${f1(ox + 4)} 2 C ${f1(ox)} 40 ${f1(-30 + cx * 0.4)} ${f1(66 + L)} ${f1(cx * 0.7 + 4)} ${f1(70 + L * 1.5)} C ${f1(40 + cx * 0.6)} ${f1(66 + L)} ${f1(58)} 40 ${f1(Math.min(56, cx + 44))} 6 C ${f1(cx + 34)} 22 ${f1(cx + 22)} 22 ${f1(cx + 4)} 20 C ${f1(cx - 16)} 22 ${f1(ox + 30)} 26 ${f1(ox + 4)} 2 Z" fill="${bc}" ${stk(5.5)}/>`;
+    // a barba segue o contorno do rosto (mesma elipse, mais comprida embaixo) e nasce na orelha, em qualquer giro da cabeça
+    const brx = R - 1, bry = R + 3 + L, x0 = Math.max(-brx * 0.985, ox - 20), y0 = bry * Math.sqrt(1 - (x0 / brx) ** 2), x1 = brx * 0.995, y1 = bry * Math.sqrt(1 - 0.995 ** 2), kf = 1 - giro * 0.45;
+    g += `<path d="M ${f1(ox - 2)} 12 Q ${f1(x0 - 2)} ${f1(Math.min(y0, 16))} ${f1(x0)} ${f1(y0)} A ${f1(brx)} ${f1(bry)} 0 0 0 ${f1(x1)} ${f1(y1)} Q ${f1(cx + 40 * kf + 8)} 26 ${f1(cx + 22 * kf)} 21 Q ${f1(cx + 10 * kf)} 17 ${f1(cx + 2)} 19 Q ${f1(cx - 14)} 22 ${f1(lerp(ox, cx, 0.42))} 24 Q ${f1(ox + 10)} 27 ${f1(ox - 2)} 12 Z" fill="${bc}" ${stk(5.5)}/>`;
   }
   // rubor
   if (c.rubor !== false && !c.beard && EST.rosto !== 2 && EST.rosto !== 4) g += `<ellipse cx="${f1(cx - 30 * (1 - giro * 0.3))}" cy="24" rx="12" ry="8" fill="#E8866A" opacity="${EST.rosto === 1 || EST.rosto === 3 ? 0.24 : 0.4}"/>` + (giro < 0.8 ? `<ellipse cx="${f1(cx + 30 * (1 - giro * 0.75))}" cy="24" rx="${f1(11 * (1 - giro * 0.6))}" ry="8" fill="#E8866A" opacity="0.4"/>` : '');
@@ -157,7 +159,7 @@ function cabecaC(c, f = {}) {
     if (EST.rosto === 3) {
       if (pisc > 0.85) return `<path d="M ${f1(ex - 10 * k)} ${f1(ey)} q ${f1(10 * k)} 6 ${f1(20 * k)} 0" fill="none" ${stk(4.5)}/>`;
       const px = ex + lk[0] * 5 * k, py = ey + lk[1] * 4;
-      return (arreg > 0.02 ? `<ellipse cx="${f1(ex)}" cy="${f1(ey)}" rx="${f1((12 + arreg * 5) * k)}" ry="${f1((14 + arreg * 6) * (1 - pisc * 0.9))}" fill="#FDFBF5" ${stk(3.5)}/>` : '') + `<ellipse cx="${f1(px)}" cy="${f1(py)}" rx="${f1(8.2 * k * (1 - arreg * 0.2))}" ry="${f1(11.5 * (1 - pisc * 0.9) * (1 - arreg * 0.25))}" fill="#1F1614"/><circle cx="${f1(px + 2.6 * k)}" cy="${f1(py - 4)}" r="${f1(3 * k)}" fill="#fff"/><circle cx="${f1(px - 2.2 * k)}" cy="${f1(py + 4)}" r="${f1(1.4 * k)}" fill="#fff" opacity="0.7"/>`;
+      return `<ellipse cx="${f1(px)}" cy="${f1(py)}" rx="${f1(8.2 * k * (1 + arreg * 0.14))}" ry="${f1(11.5 * (1 - pisc * 0.9) * (1 + arreg * 0.2))}" fill="#1F1614"/><circle cx="${f1(px + 2.6 * k)}" cy="${f1(py - 4)}" r="${f1(3 * k)}" fill="#fff"/><circle cx="${f1(px - 2.2 * k)}" cy="${f1(py + 4)}" r="${f1(1.4 * k)}" fill="#fff" opacity="0.7"/>`;
     }
     if (EST.rosto === 2 || EST.rosto === 4) {
       const gr = c.beard && EST.rosto === 4 ? 0.82 : 1, bw = (11.5 + arreg * 4) * k * gr, bh = (13 + arreg * 5) * (1 - pisc * 0.9) * gr, ix = ex + lk[0] * 4.5 * k + 1.5 * k, iy = ey + lk[1] * 3.5 + 1;
