@@ -7,12 +7,12 @@ No TikTok, no Instagram e no Facebook saiu em 2026-12-19. No YouTube, a versão 
 ### Vídeo longo: `youtube/longo.mp4`
 
 **Título** (teste A/B no Studio, escolha do Giovanni em 2026-12-22)
-> A: O SALMO QUE DESCREVEU A CRUZ SÉCULOS ANTES
-> B: DEUS VIROU AS COSTAS PARA JESUS NA CRUZ?
+> A: DEUS VIROU AS COSTAS PARA JESUS NA CRUZ?
+> B: DEUS IGNOROU O GRITO DE JESUS NA CRUZ?
 
 **Descrição**
 ```
-Deus abandonou Jesus na cruz? A frase que ele gritou já estava escrita havia séculos: é a primeira linha do Salmo 22 (21 em algumas Bíblias católicas).
+Deus ignorou o grito de Jesus na cruz? A frase que ele gritou já estava escrita havia séculos: é a primeira linha do Salmo 22 (21 em algumas Bíblias católicas).
 
 O mesmo salmo descreve outras quatro cenas daquele dia: os insultos, a frase dos líderes religiosos, as mãos e os pés, e as roupas sorteadas. O vídeo mostra cada uma ao lado do que os evangelhos contam. Depois, a pergunta do começo volta, e a resposta passa pelo fim do salmo, por Isaías 53:6, por Romanos 8:32 e pela frase inteira de Paulo em 2 Coríntios 5:21.
 
