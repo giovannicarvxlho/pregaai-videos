@@ -1,0 +1,36 @@
+{
+ "fonte": "Biblioteca de Áudio do YouTube",
+ "titulo": "Curse Of Old",
+ "artista": "Density & Time",
+ "licenca": "Licença da Biblioteca de Áudio do YouTube (atribuição não é necessária)",
+ "genero_youtube": "Trilha sonora de cinema",
+ "clima_youtube": "Melancólico",
+ "clima": "tristeza",
+ "baixada_em": "2026-12-22",
+ "duracao_s": 168.5,
+ "lufs": -11.0,
+ "md5": "334c79009fd7f209e6a73aa96941edaf",
+ "sections": [
+  {
+   "section_name": "corpo1",
+   "duration_ms": 85000,
+   "positive_local_styles": [
+    "corpo: -0.1 dB em relação à mediana da faixa"
+   ]
+  },
+  {
+   "section_name": "baixo2",
+   "duration_ms": 15000,
+   "positive_local_styles": [
+    "baixo: -5.5 dB em relação à mediana da faixa"
+   ]
+  },
+  {
+   "section_name": "corpo3",
+   "duration_ms": 68500,
+   "positive_local_styles": [
+    "corpo: +0.2 dB em relação à mediana da faixa"
+   ]
+  }
+ ]
+}
