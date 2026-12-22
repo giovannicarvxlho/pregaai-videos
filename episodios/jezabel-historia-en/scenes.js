@@ -5969,7 +5969,7 @@ const BLOCO_7 = (() => {
 // O longo não chega aqui (o build.sh e o som.py param no DURATION); o curto pega estas cenas pelo corte.json.
 // As cenas cabem na janela vertical do layout foco (x de 656 a 1264 da cena 16:9) e respeitam as zonas do app
 // (coluna da direita e faixa de baixo do vertical).
-const PRELOAD = ['episodios/jezabel-historia/miniatura-arte.jpg', 'assets/google-play-badge.png'];
+const PRELOAD = ['episodios/jezabel-historia/miniatura-arte.jpg', 'assets/app-store-badge-en.svg', 'assets/google-play-badge-en.png'];
 const BLOCO_CURTO = (() => {
   if (typeof CURTO_FIM === 'undefined') return { cenas: [], fim: null };
   const a100 = SEGS[100][0], a101 = SEGS[101][0], a102 = SEGS[102][0];
@@ -5988,11 +5988,11 @@ const BLOCO_CURTO = (() => {
     s += `<image href="${PRELOAD[0]}" x="${x0}" y="${f1(y0)}" width="${w}" height="${f1(h)}" preserveAspectRatio="xMidYMid slice" clip-path="url(#jzCurtoT)"/>`;
     const px = x0 + w / 2, py = y0 + h / 2, pul = 1 + 0.06 * Math.sin(lt * 6);
     s += `<g transform="translate(${f1(px)} ${f1(py)}) scale(${r3(pul)})"><circle r="44" fill="#000" opacity="0.62"/><path d="M -14 -24 L 26 0 L -14 24 Z" fill="#FFFFFF"/></g>`;
-    s += `<rect x="${x0 + w - 74}" y="${f1(y0 + h - 40)}" width="64" height="30" rx="6" fill="#000" opacity="0.85"/><text x="${x0 + w - 42}" y="${f1(y0 + h - 18)}" text-anchor="middle" font-family="Geist" font-weight="700" font-size="20" fill="#FFFFFF">7:53</text>`;
-    s += `<text x="${x0 + 2}" y="${f1(y0 + h + 42)}" font-family="Geist" font-weight="800" font-size="28" fill="#FFFFFF">O PECADO QUE DESTRUIU</text><text x="${x0 + 2}" y="${f1(y0 + h + 76)}" font-family="Geist" font-weight="800" font-size="28" fill="#FFFFFF">JEZABEL</text>`;
+    s += `<rect x="${x0 + w - 74}" y="${f1(y0 + h - 40)}" width="64" height="30" rx="6" fill="#000" opacity="0.85"/><text x="${x0 + w - 42}" y="${f1(y0 + h - 18)}" text-anchor="middle" font-family="Geist" font-weight="700" font-size="20" fill="#FFFFFF">8:02</text>`;
+    s += `<text x="${x0 + 2}" y="${f1(y0 + h + 42)}" font-family="Geist" font-weight="800" font-size="28" fill="#FFFFFF">WHY NO ONE COULD</text><text x="${x0 + 2}" y="${f1(y0 + h + 76)}" font-family="Geist" font-weight="800" font-size="28" fill="#FFFFFF">BURY JEZEBEL</text>`;
     s += `</g>`;
     const tag = pop(lt, 0.25, 0.4);
-    s += `<g transform="translate(${x0 + 4} ${f1(y0 - 34)}) scale(${r3(tag)})"><rect x="0" y="-34" width="318" height="46" rx="10" fill="#FFE600" stroke="#120E0C" stroke-width="5"/><text x="159" y="-1" text-anchor="middle" font-family="'Gasoek One'" font-size="26" fill="#120E0C">VÍDEO COMPLETO</text></g>`;
+    s += `<g transform="translate(${x0 + 4} ${f1(y0 - 34)}) scale(${r3(tag)})"><rect x="0" y="-34" width="318" height="46" rx="10" fill="#FFE600" stroke="#120E0C" stroke-width="5"/><text x="159" y="-1" text-anchor="middle" font-family="'Gasoek One'" font-size="26" fill="#120E0C">FULL VIDEO</text></g>`;
     return { svg: s, html: '' };
   }
   // 102 "E, se você quer estudar a Bíblia com um plano feito sob medida pra você, o Prega aí monta o seu.": a tela
@@ -6022,16 +6022,25 @@ function cartaoPlano(t, t0, o = {}) {
   const swim = E.out(prog(lt, 0.0, 0.9)), fx = lerp(-420, 0, swim), wig = Math.sin(lt * 9) * 6 * (1 - swim * 0.7);
   const wm = E.out(prog(lt, 0.55, 1.05)), hd = E.out(prog(lt, 0.85, 1.25)), bd = pop(lt, 1.2, 0.45), ip = E.out(prog(lt, 1.6, 2.0)), lg = E.out(prog(lt, 1.8, 2.2));
   const up = (p) => `opacity:${f1(clamp(p) * 100) / 100};transform:translateY(${f1((1 - p) * 20)}px)`;
-  const corpo = `<div class="end" style="top:330px">
-    <div class="logo">
+  // cartão de 2027 (o mesmo do sete-frases-na-cruz-en-antigo), em pé: carimbo com o ano e os selos em inglês, App Store primeiro
+  const st = clamp(prog(lt, 0.35, 0.6)), sc = lerp(1.8, 1, E.out(st)), tinta = '#C62A2A';
+  const carimbo = `<svg viewBox="0 0 520 230" style="width:560px;height:248px;opacity:${f1(st * 0.92 * 100) / 100};transform:rotate(-6deg) scale(${f1(sc * 100) / 100})">
+    <defs><filter id="tinta27"><feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -0.7 1.3"/><feComposite in="SourceGraphic" operator="in"/></filter></defs>
+    <g filter="url(#tinta27)" fill="none" stroke="${tinta}"><rect x="10" y="10" width="500" height="210" rx="22" stroke-width="10"/><rect x="28" y="28" width="464" height="174" rx="12" stroke-width="4"/>
+      <text x="260" y="168" text-anchor="middle" font-family="Gasoek One" font-size="150" fill="${tinta}" stroke="none" letter-spacing="6">2027</text></g></svg>`;
+  const corpo = `<div class="end" style="top:220px">
+    ${carimbo}
+    <div class="logo" style="margin-top:50px">
       <svg class="fish" viewBox="0 0 400 200" style="transform:translateX(${f1(fx)}px) rotate(${f1(wig)}deg)">${fishGlyph(C.b500, C.paper)}</svg>
       <svg class="wm" viewBox="0 0 651 100" preserveAspectRatio="none" style="opacity:${wm};transform:translateX(${f1((1 - wm) * 40)}px)">${wordmark(C.ink)}</svg>
     </div>
-    <div class="end-head" style="${up(hd)};margin-top:70px${o.titulo ? ';text-align:center' : ''}">${o.titulo || 'Faça seu plano sob medida'}</div>
-    <img class="play" src="assets/google-play-badge.png" style="margin-top:70px;width:560px;opacity:${f1(clamp(bd) * 100) / 100};transform:scale(${f1(bd * 100) / 100})">
-    <div class="end-web" style="${up(ip)};margin-top:44px">No iPhone: <b>app.pregaai.com</b></div>
+    <div class="end-head" style="${up(hd)};margin-top:44px;text-align:center;font-size:66px">${o.titulo || 'Start 2027 with a Bible plan<br>made just for you'}</div>
+    <div style="display:flex;gap:34px;margin-top:54px;justify-content:center;align-items:center;opacity:${f1(clamp(bd) * 100) / 100};transform:scale(${f1(bd * 100) / 100})">
+      <img src="assets/app-store-badge-en.svg" style="height:126px;width:auto"><img src="assets/google-play-badge-en.png" style="height:189px;width:auto;margin:-31px">
+    </div>
+    <div class="end-web" style="${up(ip)};margin-top:40px">Search <b>PregaAI</b></div>
   </div>
-  <div class="legal" style="opacity:${lg}">Google Play e o logotipo do Google Play são marcas da Google LLC.</div>`;
+  <div class="legal" style="opacity:${lg}">Apple, the Apple logo, and App Store are trademarks of Apple Inc., registered in the U.S. and other countries.<br>Google Play and the Google Play logo are trademarks of Google LLC.</div>`;
   if (!o.janela) return { svg: `<rect width="${W}" height="${H}" fill="${C.paper}"/>`, html: corpo };
   return {
     svg: `<rect x="-200" y="-200" width="2320" height="1480" fill="${C.paper}"/>`,
@@ -6055,19 +6064,19 @@ const BLOCO_V2 = (() => {
   const { tela, gradV, luzLado, brilho, borra, giraPt, local, estrela, sentado, giesta, paoBrasas, crepusculo, fundoNoite, areia, elDeitado, noiteDeserto, maoAnel, ELM, ELD, ELX, ELY, TARDE, DIA } = B;
   const esc3 = B.escuro;
   const sI = (k) => SEGS[P + k][0], sF = (k) => SEGS[P + k][1];
-  const w = (k, pal, d = 0) => { const s = SEGS[P + k], ps = s[2].replace(/\|/g, ' ').split(/\s+/).filter(Boolean); const i = ps.findIndex((p) => p.replace(/[^\p{L}]/gu, '').toLowerCase() === pal); return (i >= 0 ? s[4][i] : s[0]) + d; };
+  const w = (k, pal, d = 0) => { const s = SEGS[P + k], ps = s[2].replace(/\|/g, ' ').split(/\s+/).filter(Boolean); const i = ps.findIndex((p) => p.replace(/[^\p{L}]/gu, '').toLowerCase() === pal); if (i < 0) console.error(`curto 2: "${pal}" não está na frase ${P + k}`); return (i >= 0 ? s[4][i] : s[0]) + d; };
   const ini = (k) => (k === 0 ? sI(0) - 1.4 : sI(k) - 0.12);
   const fimK = (k) => (P + k + 1 < SEGS.length ? SEGS[P + k + 1][0] - 0.12 : CURTO2_FIM + 0.2);
   const boca = (t, k) => falar(t, sI(k), sF(k));
-  const FOGO1 = w(0, 'caiu'), FOGO2 = w(9, 'caiu');
+  const FOGO1 = w(0, 'fell'), FOGO2 = w(9, 'fell');
   const lerp2 = (a, b, k) => [lerp(a[0], b[0], k), lerp(a[1], b[1], k)];
   const cena = (k0, k1, f, ref = null) => ({ a: ini(k0), b: fimK(k1), f, ref, dark: true, cut: true });
 
   // ---------------------------------------------------------------- 0 e 1. o fogo cai; "o mais estranho não foi isso"
   // Elias de joelhos embaixo, o altar no meio, o céu se abre em cima e a coluna de fogo desce na vertical
   function vFogoGancho(t) {
-    const a = ini(0), tP = w(0, 'pediu') - 0.3, ergue = EZ.over(prog(t, tP, tP + 0.45)), bateu = t >= FOGO1, d = t - FOGO1;
-    const tM = sI(1), apaga = E.inOut(prog(t, tM, tM + 1.6)), tD = w(1, 'depois') - 0.2, baixa = E.inOut(prog(t, tD - 0.6, tD + 0.3));
+    const a = ini(0), tP = w(0, 'asked') - 0.3, ergue = EZ.over(prog(t, tP, tP + 0.45)), bateu = t >= FOGO1, d = t - FOGO1;
+    const tM = sI(1), apaga = E.inOut(prog(t, tM, tM + 1.6)), tD = w(1, 'after') - 0.2, baixa = E.inOut(prog(t, tD - 0.6, tD + 0.3));
     const ab = E.out(prog(t, tP, tP + 0.8)), desce = Math.pow(prog(t, tP + 0.3, FOGO1), 1.6);
     const AX = 960, AY = 690, AS = 0.62;
     let s = carmelo(t, { tarde: 1, sangue: 0.55 + 0.3 * apaga, sol: [-400, 800], hz: 640, mar: false, nuvens: false });
@@ -6088,7 +6097,7 @@ const BLOCO_V2 = (() => {
     s += el.tudo;
     const [sx, sy] = tremor(t, FOGO1, 26, 0.6);
     // a câmera: o quadro todo (céu, altar e Elias) e, no "mais estranho", desce até o rosto dele
-    const wy = kf(t, [[a, 560], [FOGO1 + 0.6, 560], [tM + 0.4, 620, E.inOut], [fimK(1), 820, E.inOut]]), z = kf(t, [[a, 1.0], [FOGO1, 1.0], [FOGO1 + 0.15, 1.04, E.out], [tM + 0.4, 1.06], [fimK(1), 1.55, E.inOut]]);
+    const M2 = tM + 1.7, wy = kf(t, [[a, 560], [FOGO1 + 0.6, 560], [tM + 0.4, 600, E.inOut], [M2, 1018, E.inOut], [fimK(1), 1030]]), z = kf(t, [[a, 1.0], [FOGO1, 1.0], [FOGO1 + 0.15, 1.04, E.out], [tM + 0.4, 1.06], [M2, 1.95, E.inOut], [fimK(1), 2.1]]);
     return O(V(s, 960, wy, z, [sx, sy]) + clarao(t, FOGO1, 0.3, 0.9), { vig: 1.2 });
   }
 
@@ -6106,7 +6115,7 @@ const BLOCO_V2 = (() => {
   // ---------------------------------------------------------------- 3. "Era Elias ... sozinho contra 450 profetas de Baal"
   // em pé: Elias sozinho no alto da pedra e, embaixo, o mar vermelho dos profetas de Baal
   function vSozinho(t) {
-    const a = ini(3), tQ = w(3, 'quatrocentos') - 0.3, desce = E.inOut(prog(t, tQ, tQ + 1.2));
+    const a = ini(3), tQ = w(3, 'four') - 0.3, desce = E.inOut(prog(t, tQ, tQ + 1.2));
     let s = carmelo(t, { sol: [1180, 120], hz: 420 });
     // a pedra onde ele está
     s += `<path d="M 760 470 C 780 420 1140 410 1170 470 L 1230 620 L 700 620 Z" fill="#B49A74" ${stk(7)}/><path d="M 800 500 Q 960 470 1120 505" fill="none" stroke="#9A8060" stroke-width="6"/>`;
@@ -6121,7 +6130,7 @@ const BLOCO_V2 = (() => {
 
   // ---------------------------------------------------------------- 4. "O deus que respondesse com fogo, esse era Deus."
   function vCombinado(t) {
-    const a = ini(4), tF = w(4, 'fogo') - 0.2, tD = w(4, 'those') - 0.05, pC = EZ.over(prog(t, tF, tF + 0.25)), acena = t > tD ? Math.sin(prog(t, tD, tD + 0.5) * PI * 2) * 6 : 0;
+    const a = ini(4), tF = w(4, 'fire') - 0.2, tD = w(4, 'he') - 0.05, pC = EZ.over(prog(t, tF, tF + 0.25)), acena = t > tD ? Math.sin(prog(t, tD, tD + 0.5) * PI * 2) * 6 : 0;
     let s = borra(carmelo(t, { sol: [1300, 130] }) + altarBaal(700, 860, 0.7, t) + altarSenhor(1250, 880, 0.55, t, { ruina: true }), 5);
     const el = fig({ x: 960, y: 1100, s: 1.55, c: ELM, t, bob: Math.sin(t * 2.2) * 2, tilt: -2 * pC, hy: acena * 0.8,
       face: { look: [0, lerp(0.15, -0.9, pC)], brow: [[0.5 + 0.3 * pC, 0.2 * pC], [0.5 + 0.3 * pC, 0.2 * pC]], blink: piscar(t, 1.4), curve: -0.05 },
@@ -6145,7 +6154,7 @@ const BLOCO_V2 = (() => {
 
   // ---------------------------------------------------------------- 6 e 7. a zombaria de Elias (1 Kings 18:27)
   function vZomba(t) {
-    const a = ini(6), tG = w(7, 'gritem') - 0.2, tV = w(7, 'viajando') - 0.2, tD = w(7, 'dormindo') - 0.25;
+    const a = ini(6), tG = w(7, 'shout') - 0.2, tV = w(7, 'journey') - 0.2, tD = w(7, 'sleeping') - 0.25;
     const mao = EZ.over(prog(t, tG, tG + 0.3)) * (1 - E.inOut(prog(t, tV - 0.3, tV))), dorme = E.inOut(prog(t, tD, tD + 0.35)), viaja = E.inOut(prog(t, tV - 0.2, tV + 0.3)) * (1 - dorme);
     const fala = t >= sI(7) ? boca(t, 7) : 0, ri = E.inOut(prog(t, a + 0.4, a + 1.2));
     let s = borra(carmelo(t, { tarde: 0.4, sol: [1250, 150], mar: false }) + MD(t, { x0: 560, x1: 1360, y0: 700, y1: 820, fileiras: 2, n: 8, s0: 0.5, s1: 0.7, c: BAALITA, seed: 51, bracos: (i, tt) => 0.8 + 0.2 * Math.sin(tt * 7 + i), pula: 14, olhar: 0 }), 6);
@@ -6172,8 +6181,8 @@ const BLOCO_V2 = (() => {
 
   // ---------------------------------------------------------------- 9. "Então chegou a vez de Elias. Ele orou, e o fogo caiu ... até a água da valeta."
   function vFogo(t) {
-    const a = ini(9), tO = w(9, 'orou') - 0.35, ergue = EZ.over(prog(t, tO, tO + 0.4)), bateu = t >= FOGO2, d = t - FOGO2;
-    const tS = w(9, 'sacrifício'), tL = w(9, 'lenha'), tPe = w(9, 'pedras'), tA = w(9, 'água');
+    const a = ini(9), tO = w(9, 'prayed') - 0.35, ergue = EZ.over(prog(t, tO, tO + 0.4)), bateu = t >= FOGO2, d = t - FOGO2;
+    const tS = w(9, 'sacrifice'), tL = w(9, 'wood'), tPe = w(9, 'stones'), tA = w(9, 'water');
     const ab = E.out(prog(t, tO + 0.2, tO + 0.9)), desce = Math.pow(prog(t, tO + 0.5, FOGO2), 1.6);
     const AX = 960, AY = 760, AS = 0.75;
     let s = carmelo(t, { tarde: 1, sangue: 0.55, sol: [-400, 800], hz: 640, mar: false, nuvens: false });
@@ -6204,7 +6213,7 @@ const BLOCO_V2 = (() => {
 
   // ---------------------------------------------------------------- 10. "Porém, depois chegou um recado da rainha Jezabel:"
   function vRainha(t) {
-    const a = ini(10), b = fimK(10), tJ = w(10, 'jezabel') - 0.3, vira = E.inOut(prog(t, tJ, tJ + 0.4));
+    const a = ini(10), b = fimK(10), tJ = w(10, 'jezebel') - 0.3, vira = E.inOut(prog(t, tJ, tJ + 0.4));
     let s = salaoW(t, { noite: true });
     const jz = fig({ x: 960, y: 1010, s: 1.2, c: JEZ, crown: true, t, bob: Math.sin(t * 2) * 2, tilt: -2 + 3 * vira,
       face: { liner: [1, 1], look: [lerp(0.8, 0, vira), lerp(0.2, 0.05, vira)], lid: 0.45, smirk: lerp(0.3, 0.9, vira), curve: lerp(0, 0.35, vira), brow: [[0.5, 0], [-0.2, 0.4]], blink: piscar(t, 1.7), glint: 0.4 },
@@ -6215,7 +6224,7 @@ const BLOCO_V2 = (() => {
 
   // ---------------------------------------------------------------- 11. o recado, na boca dela (1 Kings 19:2)
   function vRecado(t) {
-    const k = 11, a = ini(k), b = fimK(k), fala = boca(t, k), tC = w(k, 'castiguem') - 0.16, tR = w(k, 'rigor'), tD = w(k, 'deles');
+    const k = 11, a = ini(k), b = fimK(k), fala = boca(t, k), tC = w(k, 'deal') - 0.16, tR = w(k, 'severely'), tD = w(k, 'killed');
     const sobe = EZ.over(prog(t, tC, tC + 0.28)), aperta = prog(t, tR - 0.1, tR + 0.5), sh = Math.sin(aperta * PI * 5) * 10 * (1 - aperta), fimS = E.inOut(prog(t, tD, b));
     const jz = fig({ x: 960, y: 1240, s: 2.0, c: JEZ, crown: true, noShadow: true, t, hy: fala * 7, tilt: Math.sin(t * 1.7) * 1.5 - 3 * sobe + 4 * fimS, bob: Math.sin(t * 2.1) * 2.5,
       face: { liner: [1, 1], lid: lerp(0.32, 0.52, fimS), smirk: lerp(0.35, 1, fimS), curve: lerp(-0.05, 0.5, fimS), open: fala, mw: 28, look: [0.05, 0.05], brow: [[lerp(0.5, 0.85, sobe), 0.05], [lerp(0.4, -0.3, fimS), lerp(0.2, 0.7, fimS)]], blink: fala > 0.05 ? 0 : piscar(t, 1.4), glint: 0.3 + 0.3 * Math.sin(t * 2.3) },
@@ -6227,7 +6236,7 @@ const BLOCO_V2 = (() => {
 
   // ---------------------------------------------------------------- 12. "Traduzindo: amanhã, a esta hora, você morre."
   function vLe(t) {
-    const k = 12, a = ini(k), b = fimK(k), tA = w(k, 'amanhã'), tM = w(k, 'morre') - 0.1, susto = EZ.over(prog(t, tA - 0.06, tA + 0.18)), gela = EZ.over(prog(t, tM, tM + 0.2));
+    const k = 12, a = ini(k), b = fimK(k), tA = w(k, 'tomorrow'), tM = w(k, 'dead') - 0.1, susto = EZ.over(prog(t, tA - 0.06, tA + 0.18)), gela = EZ.over(prog(t, tM, tM + 0.2));
     const lx = Math.sin((t - a) * 7.5) * 0.35 * (1 - susto);
     const el = fig({ x: 960, y: 1230, s: 2.0, c: ELM, noShadow: true, t, hy: 6 - susto * 16, bob: Math.sin(t * 2) * 2, cloakWind: 0.1,
       face: { look: [lx, lerp(0.8, 0.3, susto)], wide: susto * 0.8 + 0.2 * gela, brow: [[lerp(0.25, -0.6, susto), lerp(0, 0.95, susto)], [lerp(0.25, -0.6, susto), lerp(0, 0.95, susto)]], mouth: susto > 0.5 ? 'o' : null, curve: -0.2, sweat: gela > 0.3, blink: piscar(t, 2.2) * (1 - susto) },
@@ -6242,7 +6251,7 @@ const BLOCO_V2 = (() => {
 
   // ---------------------------------------------------------------- 13. "E o homem que desafiou 450 ... teve medo. E fugiu."
   function vMedo(t) {
-    const k = 13, a = ini(k), b = fimK(k), tT = w(k, 'teve') - 0.15, tF = w(k, 'fugiu') - 0.35;
+    const k = 13, a = ini(k), b = fimK(k), tT = w(k, 'was') - 0.15, tF = w(k, 'ran') - 0.35;
     if (t < tT) {
       // a lembrança do Carmelo, em sépia: ele de braços erguidos diante do fogo
       const u = prog(t, a, tT);
@@ -6276,7 +6285,7 @@ const BLOCO_V2 = (() => {
 
   // ---------------------------------------------------------------- 14. "Andou um dia inteiro deserto adentro, sentou debaixo de uma árvore e pediu:"
   function vDeserto(t) {
-    const k = 14, a = ini(k), b = fimK(k), tS = w(k, 'sentou') - 0.35, tP = w(k, 'pediu') - 0.1;
+    const k = 14, a = ini(k), b = fimK(k), tS = w(k, 'sat') - 0.35, tP = w(k, 'prayed') - 0.1;
     const D = tS - a, u = clamp(t - a, 0, D), p = clamp(u / D), off = 520 * (u - 0.32 * u * u / Math.max(D, 0.1));
     let s = B.ceuDia ? B.ceuDia(p * 0.9 + 0.05) : '';
     const sx = lerp(760, 1180, p), sy = lerp(260, 200, Math.sin(p * PI));
@@ -6301,7 +6310,7 @@ const BLOCO_V2 = (() => {
 
   // ---------------------------------------------------------------- 15. "Já tive o bastante, Senhor. Tira a minha vida."
   function vBastante(t) {
-    const k = 15, a = ini(k), b = fimK(k), fala = boca(t, k), tS = w(k, 'senhor'), abre = E.out(prog(t, tS - 0.25, tS + 0.2)), tV = w(k, 'vida'), fecha = E.inOut(prog(t, tV, tV + 0.6));
+    const k = 15, a = ini(k), b = fimK(k), fala = boca(t, k), tS = w(k, 'lord'), abre = E.out(prog(t, tS - 0.25, tS + 0.2)), tV = w(k, 'life'), fecha = E.inOut(prog(t, tV, tV + 0.6));
     let s = gradV([[0, '#D9844E'], [0.55, TARDE[1]], [1, TARDE[2]]], -400, 900) + brilho(1200, 480, 420, 0.6, 'jzGlowW') + `<circle cx="1200" cy="480" r="60" fill="#FFE8B8"/>`;
     s += borra(`<g transform="translate(960 700) scale(1.35) translate(-960 -700)">${areia(t, 800, { seed: 43 })}</g>`, 3);
     s += giesta(1080, 1080, 1.5, t);
@@ -6309,12 +6318,12 @@ const BLOCO_V2 = (() => {
       face: { look: [0.1, lerp(-0.9, 0.8, fecha)], lid: lerp(0.42, 0.75, fecha), brow: [[-0.75, 0.65], [-0.75, 0.65]], curve: -0.45, open: fala, mw: 22, blink: fala > 0.05 ? 0 : piscar(t, 0.4) },
       armL: { to: [-14, -232], front: true }, armR: { to: [lerp(lerp(14, 150, abre), 20, fecha), lerp(lerp(-228, -330, abre), -232, fecha)], hand: abre > 0.3 && fecha < 0.5 ? 'open' : 'mitt', front: true } }).tudo;
     s += luzLado(400, 1500, '#3A1A10', 0.32, '#FFB060', 0.22);
-    return O(V(s, 960, 520, 1.0 + 0.06 * prog(t, a, b)), { vig: 1.2 });
+    return O(V(s, 960, 640, 1.0 + 0.06 * prog(t, a, b)), { vig: 1.2 });
   }
 
   // ---------------------------------------------------------------- 16. "Esse foi o pedido. Mas o que quase ninguém repara é a resposta."
   function vNoite(t) {
-    const k = 16, a = ini(k), b = fimK(k), kk = E.inOut(prog(t, a, a + 2.4)), sobe = E.inOut(prog(t, w(k, 'mas') - 0.2, b));
+    const k = 16, a = ini(k), b = fimK(k), kk = E.inOut(prog(t, a, a + 2.4)), sobe = E.inOut(prog(t, w(k, 'but') - 0.2, b));
     let s = noiteDeserto(t, kk) + tela('#141428', 0.35 * kk);
     s += giesta(1120, 900, 1.0, t, { cor: mix('#7E8A5A', '#3A4436', kk), galho: mix('#6B5238', '#3A2E28', kk) });
     s += elDeitado(t, { face: { blink: kf(t, [[a, 0.6], [a + 0.8, 1]]) } }).tudo + tela('#0E1030', 0.3 * kk);
@@ -6345,7 +6354,7 @@ const BLOCO_V2 = (() => {
     return s + esc3(AX, 640, 1000, '#080A20', 0.5, 0.25);
   }
   function vAnjo(t) {
-    const k = 17, a = ini(k), b = fimK(k), tD = w(k, 'dormiu') - 0.2, tA = w(k, 'acordou') - 0.3;
+    const k = 17, a = ini(k), b = fimK(k), tD = w(k, 'slept') - 0.2, tA = w(k, 'woke') - 0.3;
     const luz = E.inOut(prog(t, tD + 0.2, tA)), toca = EZ.over(prog(t, tA, tA + 0.3)), acorda = E.out(prog(t, tA + 0.38, tA + 0.65));
     const s = anjoCena(t, { luz, toca, rosto: { blink: 1 - acorda, wide: acorda * 0.5, look: [0.85, -0.2], brow: [[-0.4, 0.6 * acorda], [-0.4, 0.6 * acorda]], mouth: acorda > 0.3 ? 'o' : null } });
     return O(V(s, 940, lerp(640, 620, luz), lerp(1.1, 1.25, E.inOut(prog(t, a, b)))), { vig: 1.25 });
@@ -6356,14 +6365,14 @@ const BLOCO_V2 = (() => {
     return O(V(s, lerp(990, HX - 120, olha), lerp(640, 820, olha), lerp(1.3, 2.0, E.inOut(prog(t, a, b)))), { vig: 1.25 });
   }
   function vLevanta(t) {
-    const k = 19, a = ini(k), b = fimK(k), tL = w(k, 'levantese') - 0.3, fala = t >= tL ? falar(t, tL + 0.3, sF(k)) : 0, ergue = E.inOut(prog(t, a, a + 1.2));
+    const k = 19, a = ini(k), b = fimK(k), tL = w(k, 'get') - 0.3, fala = t >= tL ? falar(t, tL + 0.3, sF(k)) : 0, ergue = E.inOut(prog(t, a, a + 1.2));
     const s = anjoCena(t, { ergue, aponta: E.inOut(prog(t, tL, tL + 0.4)), fala, rosto: { blink: piscar(t, 1.3), look: [0.6, -0.5], brow: [[-0.2, 0.4], [-0.2, 0.4]] } });
     return O(V(s, 1010, 560, kf(t, [[a, 1.5], [tL, 1.7, E.inOut], [b, 1.8]])), { vig: 1.25 });
   }
 
   // ---------------------------------------------------------------- 20. "Se você chegou no seu limite ... começou com pão e descanso."
   function vAmanhece(t) {
-    const k = 20, a = ini(k), b = fimK(k), u = E.inOut(prog(t, a, b)), tP = w(k, 'pão') - 0.3, come = E.inOut(prog(t, tP, tP + 0.5));
+    const k = 20, a = ini(k), b = fimK(k), u = E.inOut(prog(t, a, b)), tP = w(k, 'bread') - 0.3, come = E.inOut(prog(t, tP, tP + 0.5));
     let s = noiteDeserto(t, lerp(0.7, 0.15, u));
     s += brilho(1160, 620, 520, 0.5 * u, 'jzGlowW') + giesta(1100, 905, 0.95, t, { cor: mix('#4A5640', '#7E8A5A', u), galho: mix('#4A3A2E', '#6B5238', u) });
     s += paoBrasas(1080, 935, 0.55, t) + jarroSvg(1180, 935, 0.6);
@@ -6376,9 +6385,9 @@ const BLOCO_V2 = (() => {
 
   // ---------------------------------------------------------------- 21. "E Jezabel? Ela ainda ia mandar outro recado. Dessa vez, com o selo do rei."
   function vSelo(t) {
-    const k = 21, a = ini(k), b = fimK(k), tS = w(k, 'selo') + 0.02;
+    const k = 21, a = ini(k), b = fimK(k), tS = w(k, 'seal') + 0.02;
     if (t < tS - 0.5) {
-      const tR = w(k, 'recado'), baixa = E.inOut(prog(t, tR, tR + 0.4)), gira = Math.sin((t - a) * 3.2) * 28 * (1 - baixa), gl = Math.max(0, Math.sin((t - a) * 2.4)) * (1 - baixa);
+      const tR = w(k, 'message'), baixa = E.inOut(prog(t, tR, tR + 0.4)), gira = Math.sin((t - a) * 3.2) * 28 * (1 - baixa), gl = Math.max(0, Math.sin((t - a) * 2.4)) * (1 - baixa);
       const jz = fig({ x: 960, y: 1180, s: 1.85, c: JEZ, crown: true, noShadow: true, t, tilt: lerp(4, -3, baixa), bob: Math.sin(t * 2) * 2,
         face: { liner: [1, 1], look: [lerp(0.75, 0.15, baixa), lerp(-0.1, 0.05, baixa)], lid: lerp(0.3, 0.5, baixa), smirk: 1, curve: 0.45, brow: [[0.3, 0.2], [-0.35, 0.65]], blink: piscar(t, 0.8), glint: 0.4 },
         armL: { to: [-104, -140] }, armR: { to: [lerp(168, 150, baixa), lerp(-392, -300, baixa)], hand: 'open', prop: (x, y) => anelSelo(x + 6, y - 40, 0.9, gira) + estrela(x + 18, y - 92, 28, gl) } });
@@ -6407,16 +6416,16 @@ const BLOCO_V2 = (() => {
   ];
   // efeitos sonoros no instante da animação: [t, 'nome', volume, duração]
   const som = [
-    [w(0, 'pediu') - 0.3, 'ceu_abre', 0.7], [FOGO1 - 0.5, 'riser', 0.5], [FOGO1, 'fogo_cai', 1], [FOGO1, 'trovao', 0.7], [FOGO1 + 0.1, 'fogo', 0.7, 4.5],
-    [ini(2), 'grilos', 0.35, fimK(2) - ini(2)], [ini(3), 'vento_a', 0.35, 3], [w(3, 'quatrocentos') - 0.2, 'multidao', 0.4, fimK(3) - w(3, 'quatrocentos')],
+    [w(0, 'asked') - 0.3, 'ceu_abre', 0.7], [FOGO1 - 0.5, 'riser', 0.5], [FOGO1, 'fogo_cai', 1], [FOGO1, 'trovao', 0.7], [FOGO1 + 0.1, 'fogo', 0.7, 4.5],
+    [ini(2), 'grilos', 0.35, fimK(2) - ini(2)], [ini(3), 'vento_a', 0.35, 3], [w(3, 'four') - 0.2, 'multidao', 0.4, fimK(3) - w(3, 'four')],
     [ini(5), 'clamor', 0.6, fimK(5) - ini(5)], [ini(5) + 0.1, 'tambor', 0.45], [ini(8), 'vento_a', 0.3, fimK(8) - ini(8)], [ini(8) + 0.5, 'corvos', 0.45],
-    [w(9, 'orou') - 0.3, 'brisa', 0.3, 1.5], [w(9, 'orou') + 0.2, 'ceu_abre', 0.75], [FOGO2 - 0.6, 'riser', 0.6], [FOGO2, 'fogo_cai', 1], [FOGO2, 'trovao', 0.8], [FOGO2 + 0.1, 'fogo', 0.75, fimK(9) - FOGO2],
-    [w(9, 'sacrifício') - 0.1, 'brasas', 0.5], [w(9, 'pedras') - 0.1, 'pedras', 0.55], [w(9, 'água') - 0.1, 'agua', 0.45, 1.6],
-    [ini(10), 'tocha', 0.3, fimK(11) - ini(10)], [w(10, 'jezabel') - 0.2, 'pergaminho', 0.5], [w(11, 'castiguem') - 0.1, 'sino_grave', 0.4],
-    [w(12, 'morre') - 0.1, 'tambor', 0.6], [ini(13), 'fogo', 0.35, w(13, 'teve') - ini(13)], [w(13, 'teve') - 0.1, 'coracao', 0.6], [w(13, 'fugiu') - 0.35, 'passos_terra', 0.55, fimK(13) - w(13, 'fugiu')],
-    [ini(14), 'vento_a', 0.3, fimK(14) - ini(14)], [ini(14), 'passos_terra', 0.3, w(14, 'sentou') - ini(14)], [w(14, 'sentou') - 0.3, 'pano', 0.4],
-    [ini(16), 'grilos', 0.35, fimK(19) - ini(16)], [w(17, 'acordou') - 0.6, 'ceu_abre', 0.35], [ini(18), 'brasas', 0.35, fimK(18) - ini(18)], [ini(20), 'passaros', 0.35, fimK(20) - ini(20)],
-    [w(21, 'selo') + 0.02, 'carimbo', 0.8],
+    [w(9, 'prayed') - 0.3, 'brisa', 0.3, 1.5], [w(9, 'prayed') + 0.2, 'ceu_abre', 0.75], [FOGO2 - 0.6, 'riser', 0.6], [FOGO2, 'fogo_cai', 1], [FOGO2, 'trovao', 0.8], [FOGO2 + 0.1, 'fogo', 0.75, fimK(9) - FOGO2],
+    [w(9, 'sacrifice') - 0.1, 'brasas', 0.5], [w(9, 'stones') - 0.1, 'pedras', 0.55], [w(9, 'water') - 0.1, 'agua', 0.45, 1.6],
+    [ini(10), 'tocha', 0.3, fimK(11) - ini(10)], [w(10, 'jezebel') - 0.2, 'pergaminho', 0.5], [w(11, 'deal') - 0.1, 'sino_grave', 0.4],
+    [w(12, 'dead') - 0.1, 'tambor', 0.6], [ini(13), 'fogo', 0.35, w(13, 'was') - ini(13)], [w(13, 'was') - 0.1, 'coracao', 0.6], [w(13, 'ran') - 0.35, 'passos_terra', 0.55, fimK(13) - w(13, 'ran')],
+    [ini(14), 'vento_a', 0.3, fimK(14) - ini(14)], [ini(14), 'passos_terra', 0.3, w(14, 'sat') - ini(14)], [w(14, 'sat') - 0.3, 'pano', 0.4],
+    [ini(16), 'grilos', 0.35, fimK(19) - ini(16)], [w(17, 'woke') - 0.6, 'ceu_abre', 0.35], [ini(18), 'brasas', 0.35, fimK(18) - ini(18)], [ini(20), 'passaros', 0.35, fimK(20) - ini(20)],
+    [w(21, 'seal') + 0.02, 'carimbo', 0.8],
   ];
   return { cenas, som };
 })();

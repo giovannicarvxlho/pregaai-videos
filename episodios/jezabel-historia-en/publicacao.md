@@ -121,3 +121,22 @@ Pedido do Giovanni em 2026-12-14: a conta em inglês ainda está no aquecimento 
 ```
 WHY COULD NO ONE BURY JEZEBEL? Some men went out to bury a queen, and all they found was her skull, her feet and her hands. 📖 2 Kings 9 (BSB) What part of this story surprised you the most? 👇 #bible #biblestories #jezebel #oldtestament #faith
 ```
+
+## Instagram: curto 2, Elias depois do fogo (2026-12-22)
+
+Vídeo `elijah-instagram-en.mp4` (corte `jezabel-historia-en-curto-2`, som de `python3 episodios/jezabel-historia/som_curto2.py jezabel-historia-en-curto-2`), capa `elijah-instagram-en-capa.jpg` (arte `episodios/jezabel-historia/curto-2-capa-arte.jpg`). Rótulo de IA ligado desde a publicação.
+
+```
+WHAT DID ELIJAH ASK FOR AFTER THE FIRE?
+
+He stood alone against 450 prophets and watched fire fall from heaven. Then one message from a queen sent him running into the wilderness. What he asked God for there is not what you expect. And neither is the answer.
+
+God didn't start by demanding strength from Elijah. He started with bread and rest.
+
+📖 1 Kings 18:22-38; 19:2-7 (BSB)
+
+Send this to someone who's running on empty. 👇
+
+#biblestories #elijah #bible #faith #christian
+
+```

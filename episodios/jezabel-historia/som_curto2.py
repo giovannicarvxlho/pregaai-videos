@@ -12,6 +12,8 @@ import numpy as np
 
 AQUI = os.path.dirname(os.path.abspath(__file__)); RAIZ = os.path.dirname(os.path.dirname(AQUI)); OUT = os.path.join(RAIZ, 'out')
 NOME = sys.argv[1] if len(sys.argv) > 1 else 'jezabel-historia-curto-2-ig'; SR = 48000
+EN = NOME.startswith('jezabel-historia-en')   # versão em inglês: a voz e os tempos dela, com a música e os efeitos daqui
+VOZ_DIR = AQUI + ('-en' if EN else ''); CAIU, FOGO = ('fell', 'fire') if EN else ('caiu', 'fogo')
 db2 = lambda d: 10 ** (d / 20)
 
 def dec(arq, de=None, dur=None, af=None):
@@ -22,8 +24,8 @@ def lufs(x):
     r = subprocess.run(['ffmpeg', '-v', 'info', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', '-af', 'ebur128', '-f', 'null', '-'], input=x.astype(np.float32).tobytes(), capture_output=True)
     return float(re.findall(r'I:\s+(-?[\d.]+) LUFS', r.stderr.decode())[-1])
 
-src = open(os.path.join(AQUI, 'data.js'), encoding='utf-8').read()
-segs = re.findall(r"^\s*\[([\d.]+), ([\d.]+), '([^']*)', \[[^\]]*(?:\][^\]]*)*?\]\], \[([^\]]*)\]", src, re.M)
+src = open(os.path.join(VOZ_DIR, 'data.js'), encoding='utf-8').read()
+segs = re.findall(r"^\s*\[([\d.]+), ([\d.]+), '((?:[^'\\]|\\.)*)', \[[^\]]*(?:\][^\]]*)*?\]\], \[([^\]]*)\]", src, re.M)
 mapa = json.load(open(os.path.join(OUT, NOME + '.corte.json')))
 TRECHOS = mapa['trechos']           # os trechos de fala, na ordem, e o último é o cartão final (sem voz)
 A = TRECHOS[0][0]
@@ -43,12 +45,12 @@ def palavra(i, w):
 ini = lambda i: curto(float(segs[i][0]))
 FIM_FALA = curto(float(segs[FRASES[-1]][1]))
 FECHO = ini(124) if 124 in FRASES else ini(FRASES[FRASES.index(123) + 1])   # onde a música do fim entra
-T_FOGO1 = palavra(103, 'caiu') if 103 in FRASES else palavra(129, 'fogo')   # o fogo do gancho (no gancho novo, na palavra "fogo")
-T_FOGO2 = palavra(112, 'caiu')   # o fogo da animação cai nessas palavras (âncora do curto2.js)
+T_FOGO1 = palavra(103, CAIU) if 103 in FRASES else palavra(129, FOGO)   # o fogo do gancho (no gancho novo, na palavra "fogo")
+T_FOGO2 = palavra(112, CAIU)   # o fogo da animação cai nessas palavras (âncora do curto2.js)
 
 voz = np.zeros((N, 2)); acc = 0.0
 for a, b in TRECHOS[:-1]:
-    v = dec(os.path.join(AQUI, 'narration.mp3'), a, b - a); i = int(round(acc * SR)); voz[i:i + len(v)] = v[:N - i]; acc += b - a
+    v = dec(os.path.join(VOZ_DIR, 'narration.mp3'), a, b - a); i = int(round(acc * SR)); voz[i:i + len(v)] = v[:N - i]; acc += b - a
 # o mesmo loudnorm de antes, agora sobre a fala inteira do curto (todos os trechos juntos)
 voz = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', '-af', 'loudnorm=I=-15:TP=-2.5:LRA=9',
                                     '-ar', str(SR), '-ac', '2', '-f', 'f32le', '-'], input=voz.astype(np.float32).tobytes(), capture_output=True, check=True).stdout,
@@ -80,7 +82,7 @@ SFX = np.zeros((N, 2))
 FOGO_FAM = {'fogo_cai', 'fogo', 'trovao', 'ceu_abre', 'riser', 'brasas'}
 # desde as cenas verticais (cenas/vertical2.js), os efeitos vêm da lista som do próprio curto, já no tempo dele
 # (out/<nome>-mapa.json, gravado pelo mapa.cjs a partir de BLOCO_CURTO2.som)
-MAPA = json.load(open(os.path.join(OUT, 'jezabel-historia-curto-2-mapa.json')))
+MAPA = json.load(open(os.path.join(OUT, os.path.basename(VOZ_DIR) + '-curto-2-mapa.json')))
 cues = MAPA['som'] if isinstance(MAPA, dict) else []
 def leva(ts):
     t = curto(ts)
@@ -114,9 +116,12 @@ print(f'{n_ef} efeitos do longo levados para o curto')
 # níveis: música 13 LU abaixo da voz, abaixando mais onde há fala
 lv = lufs(voz); lm = lufs(MUS) if np.abs(MUS).max() > 0 else lv
 MUS *= db2(lv - 13 - lm) * 0.85     # trilha 15% mais baixa (pedido do Giovanni em 2026-11-30)
-env = np.sqrt(np.convolve((voz ** 2).mean(1), np.ones(int(0.2 * SR)) / int(0.2 * SR), 'same'))
+def media(x, k):
+    # média móvel centrada (igual ao convolve com janela lisa, em tempo linear)
+    c = np.concatenate([[0.0], np.cumsum(np.pad(x, (k // 2, k - 1 - k // 2)))]); return (c[k:] - c[:-k]) / k
+env = np.sqrt(np.maximum(media((voz ** 2).mean(1), int(0.2 * SR)), 0))
 duck = np.where(env > db2(-40), db2(-3), 1.0)
-duck = np.convolve(duck, np.ones(int(0.3 * SR)) / int(0.3 * SR), 'same')[:, None]
+duck = media(duck, int(0.3 * SR))[:, None]
 mix = voz + MUS * duck + SFX
 g = -14 - lufs(mix); mix *= db2(g)
 pk = np.abs(mix).max(); lim = db2(-1.2)
