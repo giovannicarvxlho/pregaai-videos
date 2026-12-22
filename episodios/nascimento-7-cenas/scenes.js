@@ -404,7 +404,7 @@ const scIndice2 = (t) => ({ svg: indice(t, 2, 'Mateus', { t0: at(L(3, 0)), sub: 
 function patio(t, o = {}) {
   let s = bgDusk(t);
   s += vila(1560, GROUND + 10, 0.8);
-  s += `<path d="M -40 ${FLOOR_Y - 10} L ${W + 40} ${FLOOR_Y - 10} L ${W + 40} ${H + 20} L -40 ${H + 20} Z" fill="#E1D5C6" stroke="${C.ink}" stroke-width="5"/>`;
+  s += `<path d="M -500 ${FLOOR_Y - 10} L ${W + 500} ${FLOOR_Y - 10} L ${W + 500} ${H + 300} L -500 ${H + 300} Z" fill="#E1D5C6" stroke="${C.ink}" stroke-width="5"/>`;
   return s;
 }
 function scJose(t) {
@@ -584,7 +584,7 @@ function scExercito(t) {
     if (p > 0) s += anjo({ x, y: y + 20 * Math.sin(t * 2 + i), s: 0.42 + row * 0.05, look: 0, armL: 120, armR: 120, glow: 0.5, op: p });
   }
   s += anjo({ x: 1500, y: VERT ? 830 : 520, s: 1.3, look: -1, armL: 120, armR: 120, glow: 1 });
-  const z = 1.0 - 0.08 * E.inOut(prog(t, tm, tm + 2));
+  const z = 1.08 - 0.08 * E.inOut(prog(t, tm, tm + 2));
   return { svg: cam(s, 960, 480, z), html: '' };
 }
 // Os pastores correm e encontram o bebê na manjedoura (Lucas 2:15-16).
@@ -679,9 +679,9 @@ function scRolinhas(t) {
     // a lei: um cordeiro, ou duas rolinhas
     if (!VERT) s += `<g transform="translate(960 160) scale(${f1(law * 100) / 100})">${rect(-330, -56, 660, 112, '#fff', `rx="28" stroke="${C.border}" stroke-width="4"`)}${label(0, 18, 'Lei de Moisés  ·  Levítico 12', { size: 40, w: 700 })}</g>`;
     const ca = pop(t, tl + 0.5, 0.5), dv = pop(t, wt(L(6, 12), 'quem') - 0.2, 0.5), op = 1 - 0.65 * prog(t, tc, tc + 0.5);
-    if (ca > 0) s += opg(ca * op, `<g transform="translate(560 640)">${sheep(0, 120, 2.3, t, 1)}</g>` + label(560, VERT ? 480 : 860, 'um cordeiro', { size: 46, w: 700 }));
-    s += label(960, 560, 'ou', { size: 60, w: 700, fill: C.muted, op: ca });
-    if (dv > 0) s += opg(dv, `<g transform="translate(1360 600) scale(1.3)">${cesto(0, 0, 1.0)}${rolinha(-40, -62, 0.9, 1)}${rolinha(46, -58, 0.85, -1)}</g>` + label(1360, VERT ? 480 : 860, 'duas rolinhas', { size: 46, w: 700 }));
+    if (ca > 0) s += opg(ca * op, `<g transform="translate(560 560)">${sheep(0, 120, 2.3, t, 1)}</g>` + label(560, VERT ? 480 : 780, 'um cordeiro', { size: 46, w: 700 }));
+    s += label(960, 500, 'ou', { size: 60, w: 700, fill: C.muted, op: ca });
+    if (dv > 0) s += opg(dv, `<g transform="translate(1360 520) scale(1.3)">${cesto(0, 0, 1.0)}${rolinha(-40, -62, 0.9, 1)}${rolinha(46, -58, 0.85, -1)}</g>` + label(1360, VERT ? 480 : 780, 'duas rolinhas', { size: 46, w: 700 }));
   }
   return { svg: cam(s, 960, 540, 1.0 + 0.03 * prog(t, at(L(6, 11)), at(L(6, 13)))), html: '' };
 }
@@ -789,7 +789,7 @@ function scPresentes(t) {
 function scManjedouraCasa(t) {
   const a = pop(t, seg(L(7, 10)) - 0.1, 0.5), b = pop(t, wt(L(7, 10), 'magos') - 0.2, 0.5);
   let s = `<rect width="${W}" height="${H}" fill="${C.paper}"/>`;
-  const quadro = (x, inner, titulo, sub) => `<clipPath id="q${x}"><rect x="${x - 420}" y="170" width="840" height="560" rx="44"/></clipPath><g clip-path="url(#q${x})">${inner}</g><rect x="${x - 420}" y="170" width="840" height="560" rx="44" fill="none" ${ink(6)}/>` + label(x, 810, titulo, { size: 52, w: 800 }) + label(x, 862, sub, { fam: 'Geist Mono', size: 30, w: 500, fill: C.muted });
+  const quadro = (x, inner, titulo, sub) => `<clipPath id="q${x}"><rect x="${x - 420}" y="120" width="840" height="560" rx="44"/></clipPath><g clip-path="url(#q${x})"><g transform="translate(0 -50)">${inner}</g></g><rect x="${x - 420}" y="120" width="840" height="560" rx="44" fill="none" ${ink(6)}/>` + label(x, 748, titulo, { size: 52, w: 800 }) + label(x, 802, sub, { fam: 'Geist Mono', size: 30, w: 500, fill: C.muted });
   if (VERT) {
     const inL = `<rect x="0" y="0" width="1000" height="900" fill="#221C18"/><circle cx="500" cy="560" r="340" fill="url(#gAmber)" opacity="0.6"/>${manjedoura(500, 660, 0.8, { bebe: true, ol: NOITE_OL })}${person(pastor(1402, { x: 230, y: 690, s: 0.95, look: 1, kneel: true, mood: 'happy', ol: NOITE_OL }))}${person(pastor(1403, { x: 770, y: 690, s: 0.95, look: -1, kneel: true, mood: 'happy', ol: NOITE_OL }))}`;
     const inM = `<rect x="900" y="0" width="1100" height="900" fill="#E9DFD2"/><circle cx="1300" cy="520" r="340" fill="url(#gAmber)" opacity="0.45"/>${casa(1420, 700, 0.75, t, { luz: 0.6 })}${MAGOS.map((m, i) => person({ ...m, x: 1180 + i * 70, y: 712, s: 0.6, look: 1 })).join('')}`;
@@ -981,7 +981,7 @@ function scEmanuelFim(t) {
   if (m < 1) {
     s = cartaoNome(t, { t0: wt(L(9, 7), 'emanuel') - 0.15, t1: wt(L(9, 7), 'deus') - 0.15 });
     const lv = pop(t, seg(L(9, 8)), 0.45);
-    if (lv > 0) s += `<g transform="translate(960 860) scale(${f1(lv * 100) / 100})">${rect(-300, -48, 600, 96, '#fff', `rx="48" stroke="${C.border}" stroke-width="4"`)}${label(0, 14, 'Mateus 1:23', { fam: 'Geist Mono', size: 36, w: 600 })}</g>`;
+    if (lv > 0) s += `<g transform="translate(960 770) scale(${f1(lv * 100) / 100})">${rect(-300, -48, 600, 96, '#fff', `rx="48" stroke="${C.border}" stroke-width="4"`)}${label(0, 14, 'Mateus 1:23', { fam: 'Geist Mono', size: 36, w: 600 })}</g>`;
     if (m > 0) s = opg(1 - m, s);
   }
   if (m > 0) {
