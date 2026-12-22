@@ -1,0 +1,26 @@
+# Prompt da arte da miniatura do longo (miniatura-a-arte.jpg, 16:9), padrão de 2026-12-03 (AGENTS.md, "Capa e miniatura").
+# Para gerar no ChatGPT: anexe episodios/jezabel-historia/miniatura-arte.jpg como Imagem 1 e cole o texto abaixo da linha.
+#   Momento: Jesus grita na cruz, na escuridão, e quem estava perto ouve (Marcos 15:33-35)
+#   Herói: um homem que estava ali  Emoção: choque  Luz: escuridão azul, com uma luz quente estourando atrás da cruz
+#   Conferido na NVI: trevas do meio-dia às três (Marcos 15:33); o grito (15:34); alguns dos presentes ouviram (15:35);
+#   dois ladrões, um de cada lado (15:27). Jesus só em silhueta, de longe, como no vídeo.
+-----------------------------------------------------------------------------------------------------------------------
+
+WHAT TO CREATE: A YouTube thumbnail, 16:9 landscape, for a Bible-story video, with NO text. Story (Mark 15:33-35): darkness came over the whole land from noon until three in the afternoon. Then Jesus cried out from the cross in a loud voice, and some of those standing near heard it.
+
+ROLE OF THE REFERENCE:
+- Image 1 controls ONLY the visual style: this stylized 3D animated feature-film look, the expressive adult faces, the rich materials, the saturated colors and the high contrast. Do NOT copy its characters, setting or composition.
+
+COMPOSITION: one continuous full-bleed scene, no split panels. Keep everything important inside the central area, with some empty margin at the edges.
+- LEFT HALF, in the foreground, very large (the face fills about 45% of the image height): A MAN FROM THE CROWD, about 40, short dark beard, plain ochre head cloth and brown wool cloak, turning his head sharply toward the hill. Expression: shock, eyes wide open, eyebrows lifted high, mouth open. Hard warm light on the side of his face turned to the cross.
+- RIGHT HALF, on top of a dark rocky hill, big and clear: a wooden cross with a man on it seen ONLY AS A BLACK SILHOUETTE, no face and no detail, with an intense burst of golden light breaking through the dark clouds right behind it.
+- FAR BACKGROUND, smaller: two other crosses in silhouette, one on each side of the central one.
+Only these 3 elements: the shocked man, the central cross against the light, the two smaller crosses.
+
+EXACT TEXT: none. No letters, no captions, no numbers, no sign with writing, no logos, no watermark, no arrows, no circles, no borders, no frames.
+
+VISUAL STYLE: still from a high-end stylized 3D animated feature film, same style as Image 1. Dramatic darkness in the middle of the day, but the image stays readable: deep blue storm sky, strong golden light from behind the cross as a rim light on the man, soft fill light on his face. High contrast. Palette: about 55% deep blue, 30% warm gold and orange, 15% ochre and brown.
+
+RESTRICTIONS: no blood, no wounds, no visible nails, no face on the figures on the crosses, no halos, no angels, no lightning bolts, no extra people, no modern objects; correct anatomy; nothing essential in the bottom-right corner (the video length).
+
+QUALITY: sharp focus on the man's face and on the outline of the cross; few large shapes with strong silhouettes, readable when reduced to 10% of its size.
