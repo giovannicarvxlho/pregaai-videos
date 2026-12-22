@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Miniatura do longo: Salmo 22</title>
+<style>
+@font-face { font-family: 'Gasoek One'; src: url(../../node_modules/@expo-google-fonts/gasoek-one/400Regular/GasoekOne_400Regular.ttf); }
+html, body { margin: 0; width: 1280px; height: 720px; overflow: hidden; background: #111; }
+svg { position: absolute; inset: 0; }
+/* Miniatura do longo (ESCALA=2 node capa.cjs salmo-22-novo miniatura-b-escura): a arte da capa 2 que o Giovanni gerou no ChatGPT em 2026-12-22, sem texto. */
+</style>
+</head>
+<body>
+<svg id="art" viewBox="0 0 1920 1080" width="1280" height="720"></svg>
+<script src="data.js"></script>
+<script src="../../lib.js"></script>
+<script src="../../capa-lib.js"></script>
+<script>
+window.SIZE = [1280, 720];
+const arte = new Image(); arte.src = 'miniatura-b-escura-arte.jpg';
+window.ready = Promise.all([arte.decode(), document.fonts.load("100px 'Gasoek One'")]).then(() => {
+  document.getElementById('art').innerHTML = capaArte('miniatura-b-escura-arte.jpg', arte.naturalWidth, arte.naturalHeight, { W: 1920, H: 1080 });
+  return document.fonts.ready;
+});
+</script>
+</body>
+</html>
