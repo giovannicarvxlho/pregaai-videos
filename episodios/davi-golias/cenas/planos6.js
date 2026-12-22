@@ -208,11 +208,13 @@ Pl(at(102), at(103), {
 const T103S = pw(103, 'sobe') - 0.3, T103T = pw(103, 'tira') - 0.3, T103A = pw(103, 'acaba') - 0.45;
 Pl(at(103), T103S, {
   set: (t) => valeC(t, {}),
-  at: (t, p, u) => { const ph = u * 2.5, x = Math.min(SOBE_X0, 20 + ph * porCiclo(118, 0.8, 0.36) * 0.8); return lancaChao + golCaido() + daviC({ x, y: CH6 - 10, s: 0.8, pose: passo(ph, { corre: true }), vento: 1, rosto: { giro: 0.8, sobr: [0.8, -0.1] } }); },
-  cam: (t, p) => [ULT.dv.cab[0] + 260, 700, 1.2], pp: 9,
+  at: (t, p, u) => { const ph = u * 2.5, x = Math.min(400, 0 + ph * porCiclo(118, 0.8, 0.36) * 0.8); return lancaChao + golCaido() + daviC({ x, y: CH6 - 10, s: 0.8, pose: passo(ph, { corre: true }), vento: 1, rosto: { giro: 0.8, sobr: [0.8, -0.1] } }); },
+  cam: (t, p) => [ULT.dv.cab[0] + 200, 720, 1.25], pp: 9,
 }, '1 Samuel 17:51');
 // a subida: agacha (antecipação), salta em arco com as pernas recolhidas, pousa amortecendo em cima das costas do gigante e se ergue
-const SOBE_X0 = 370, EM_CIMA = [900, CH6 - 118];
+// ele corre pela frente do gigante caído e sobe com um passo: os pés pisam DENTRO da silhueta das costas, com sombra de contato
+const SOBE_X0 = 730, SOBE_Y0 = CH6 + 36, EM_CIMA = [880, CH6 - 78];
+const sombraPe = (op) => `<ellipse cx="${EM_CIMA[0] + 4}" cy="${EM_CIMA[1] + 6}" rx="74" ry="13" fill="#201018" opacity="${r3(0.3 * op)}"/>`;
 const S_AGACHA = { quadril: [0, 44], tronco: 24, cab: -6, brN: { ang: [-46, 10] }, brT: { ang: [-36, 20] }, peN: [-26, 0, 0], peT: [30, 0, 0] };
 const S_AR = { quadril: [0, 30], tronco: 14, cab: -4, brN: { ang: [70, 120] }, brT: { ang: [50, 100] }, peN: [34, -8, 10], peT: [-30, -4, 40] };
 const S_POUSO = { quadril: [0, 46], tronco: 20, cab: 4, brN: { ang: [40, 80] }, brT: { ang: [-30, 30] }, peN: [-22, 0, 0], peT: [30, 0, 0] };
@@ -220,18 +222,18 @@ const S_EMPE = { ...POSE.firme, brN: { ang: [8, 26] }, brT: { ang: [-8, 14] } };
 Pl(T103S, T103T, {
   set: (t) => valeC(t, { foco: 'perto', tropas: false }),
   at: (t, p) => {
-    const a = T103S, sai = a + 0.2, cai = a + 0.62, k = prog(t, sai, cai), arco = Math.sin(k * Math.PI) * 170;
+    const a = T103S, sai = a + 0.18, cai = a + 0.5, k = prog(t, sai, cai), arco = Math.sin(k * Math.PI) * 52;
     const pose = poseKf(t, [[a, passo(0.2, { corre: true })], [sai, S_AGACHA, E.out], [lerp(sai, cai, 0.45), S_AR, E.inOut], [cai, S_AR], [cai + 0.12, S_POUSO, E.out], [cai + 0.5, S_EMPE, E.inOut]]);
-    return lancaChao + golCaido() + daviC({ x: lerp(SOBE_X0, EM_CIMA[0], E.sine(k)), y: lerp(CH6 - 10, EM_CIMA[1], k) - arco, s: 0.8, sombra: false, vento: 0.6 * Math.sin(k * Math.PI), pose, rosto: { giro: 0.75, olhar: [0.5, 0.7], sobr: [0.8, -0.1] } });
+    return lancaChao + golCaido() + sombraPe(k) + daviC({ x: lerp(SOBE_X0, EM_CIMA[0], E.sine(k)), y: lerp(SOBE_Y0, EM_CIMA[1], E.out(k)) - arco, s: 0.8, sombra: false, vento: 0.6 * Math.sin(k * Math.PI), pose, rosto: { giro: 0.75, olhar: [0.5, 0.7], sobr: [0.8, -0.1] } });
   },
-  cam: [[700, 740, 1.3], [880, 740, 1.42]],
+  cam: [[820, 740, 1.36], [880, 730, 1.46]],
 }, '1 Samuel 17:51');
 const espadaG = (ang) => espadaC(ang, 250);
 Pl(T103T, T103A, {
   set: (t) => valeC(t, { foco: 'perto', tropas: false }),
   at: (t, p) => { const desce = E.inOut(prog(t, T103T, T103T + 0.4)), k = E.inOut(prog(t, T103T + 0.5, pw(103, 'bainha') + 0.25)), d = desce * (1 - k);
-    return lancaChao + golCaido({ semEspada: true }) + daviC({ x: EM_CIMA[0], y: EM_CIMA[1], s: 0.8, sombra: false, pose: { ...POSE.firme, quadril: [0, d * 26], tronco: lerp(2, 34, d) - k * 4, cab: d * 8, brN: { to: [lerp(60, 118, Math.max(d, k)), lerp(-150, -60, d) - k * 250], dobra: 1 }, brT: { ang: [lerp(-8, 40, d) - k * 30, lerp(14, 70, d) - k * 30] } }, propN: desce > 0.9 ? espadaG(lerp(150, 6, k)) : null, rosto: { giro: 0.75, olhar: [0.5, lerp(0.8, -0.3, k)], sobr: [0.8, -0.1], boca: 'dentes', abre: 0.2 * k } }); },
-  cam: [[880, 740, 1.42], [910, 700, 1.5]],
+    return lancaChao + golCaido({ semEspada: true }) + sombraPe(1) + daviC({ x: EM_CIMA[0], y: EM_CIMA[1], s: 0.8, sombra: false, pose: { ...POSE.firme, quadril: [0, d * 26], tronco: lerp(2, 34, d) - k * 4, cab: d * 8, brN: { to: [lerp(60, 118, Math.max(d, k)), lerp(-150, -60, d) - k * 250], dobra: 1 }, brT: { ang: [lerp(-8, 40, d) - k * 30, lerp(14, 70, d) - k * 30] } }, propN: desce > 0.9 ? espadaG(lerp(150, 6, k)) : null, rosto: { giro: 0.75, olhar: [0.5, lerp(0.8, -0.3, k)], sobr: [0.8, -0.1], boca: 'dentes', abre: 0.2 * k } }); },
+  cam: [[880, 730, 1.46], [900, 690, 1.55]],
 }, '1 Samuel 17:51');
 // em silhueta contra o sol; a câmera sobe para o céu antes do golpe (sem sangue, sem mostrar)
 P(T103A, at(104), (t) => {
