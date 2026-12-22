@@ -129,7 +129,8 @@ for t, nome, vol, *dur in D['SOM']:
 if faltou: print('  ! efeitos que não existem em assets/sons:', ', '.join(sorted(faltou)))
 amb *= (db(-3) * fala + pausa)[:, None]                  # o ambiente abre espaço para a voz
 
-fundo = mus + amb + efx
+# Só a trilha (Giovanni, 22/12/2026: "tirar os efeitos sonoros, deixe apenas a trilha sonora"). --com-efeitos traz de volta.
+fundo = mus + amb + efx if '--com-efeitos' in sys.argv else mus
 if '--so-fundo' in sys.argv:
     out = os.path.join(RAIZ, 'out', EP + '-fundo.wav')
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f64le', '-ar', str(SR), '-ac', '2', '-i', '-', out], input=fundo.astype(np.float64).tobytes(), check=True)

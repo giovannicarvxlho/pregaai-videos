@@ -312,1138 +312,607 @@ function carroca(x, y, s = 1) {
 }
 // poeira de quem corre ou cai
 const poeira = (t, x, y, t0, k = 1, n = 6) => { let s = ''; for (let i = 0; i < n; i++) { const p = prog(t, t0 + i * 0.04, t0 + 0.9 + i * 0.04); if (p <= 0 || p >= 1) continue; s += puff(x + (i - n / 2) * 40 * k * (0.4 + p), y - p * 60 * k, (30 + p * 70) * k, (1 - p) * 0.8, t, i); } return s; };
+// ====================================================================== cine.js
+// Boneco articulado de corpo inteiro (ator) e cenário em camadas com profundidade, para o "Davi contra Golias".
+// O mesmo traço de tinta e as mesmas cores do boneco-lib, mas com corpo de três quartos ou de perfil, pernas e braços
+// com cotovelo e joelho, ciclo de andar e de correr, luz de um lado e câmera com paralaxe.
+// Regras do AGENTS.md: mão sem dedos (luva redonda), braço que não atravessa o corpo (o braço de trás é desenhado atrás
+// do tronco e o da frente por cima), objeto seguro pelo cabo, uma ideia por plano, nada de sangue.
+//
+// Coordenadas do ator: origem no chão, debaixo do quadril; x para a frente (o lado para onde ele olha), y para cima negativo.
+
+// ---------------------------------------------------------------------- defs
+const CINE_DEFS = `<defs>
+  <linearGradient id="dcCeu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3E7FC4"/><stop offset="0.42" stop-color="#8FC0E8"/><stop offset="0.72" stop-color="#DCE6E2"/><stop offset="1" stop-color="#F7E6C2"/></linearGradient>
+  <linearGradient id="dcCeuTarde" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4C6FA3"/><stop offset="0.4" stop-color="#C79A8E"/><stop offset="0.75" stop-color="#F5C583"/><stop offset="1" stop-color="#FBE2AE"/></linearGradient>
+  <radialGradient id="dcSol" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFFDF2" stop-opacity="1"/><stop offset="0.12" stop-color="#FFF3CC" stop-opacity="0.85"/><stop offset="0.45" stop-color="#FFE2A0" stop-opacity="0.28"/><stop offset="1" stop-color="#FFE2A0" stop-opacity="0"/></radialGradient>
+  <linearGradient id="dcChao" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DCC79A"/><stop offset="0.35" stop-color="#CDB27F"/><stop offset="1" stop-color="#A98A5B"/></linearGradient>
+  <linearGradient id="dcNevoa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6E6C4" stop-opacity="0"/><stop offset="1" stop-color="#F6E6C4" stop-opacity="0.85"/></linearGradient>
+  <linearGradient id="dcLuzCorpo" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#201018" stop-opacity="0.34"/><stop offset="0.5" stop-color="#201018" stop-opacity="0.06"/><stop offset="0.8" stop-color="#FFF2CC" stop-opacity="0"/><stop offset="1" stop-color="#FFF2CC" stop-opacity="0.3"/></linearGradient>
+  <radialGradient id="dcLuzCab" cx="70%" cy="30%" r="80%"><stop offset="0" stop-color="#FFF6DC" stop-opacity="0.3"/><stop offset="0.4" stop-color="#FFF6DC" stop-opacity="0"/><stop offset="0.7" stop-color="#201018" stop-opacity="0.05"/><stop offset="1" stop-color="#201018" stop-opacity="0.36"/></radialGradient>
+  <linearGradient id="dcBronze" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8A5A22"/><stop offset="0.45" stop-color="#C8964A"/><stop offset="0.75" stop-color="#F2D08A"/><stop offset="1" stop-color="#B8843A"/></linearGradient>
+  <linearGradient id="dcFerro" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6E747C"/><stop offset="0.6" stop-color="#C9CED6"/><stop offset="1" stop-color="#8C929A"/></linearGradient>
+  <pattern id="dcEscamas" width="26" height="22" patternUnits="userSpaceOnUse"><rect width="26" height="22" fill="#A87838"/><path d="M 0 0 Q 6.5 15 13 0 Q 19.5 15 26 0" fill="#D2A257" stroke="#6E4A1C" stroke-width="2.2"/><path d="M -13 11 Q -6.5 26 0 11 Q 6.5 26 13 11 Q 19.5 26 26 11 Q 32.5 26 39 11" fill="#C08F47" stroke="#6E4A1C" stroke-width="2.2"/></pattern>
+  <radialGradient id="dcVig" cx="50%" cy="46%" r="75%"><stop offset="0.55" stop-color="#1A0E12" stop-opacity="0"/><stop offset="1" stop-color="#1A0E12" stop-opacity="0.55"/></radialGradient>
+  <radialGradient id="dcSombra" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#2A1A16" stop-opacity="0.5"/><stop offset="0.7" stop-color="#2A1A16" stop-opacity="0.22"/><stop offset="1" stop-color="#2A1A16" stop-opacity="0"/></radialGradient>
+  <radialGradient id="dcPo" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#F1DFBB" stop-opacity="0.95"/><stop offset="0.6" stop-color="#E6CFA4" stop-opacity="0.55"/><stop offset="1" stop-color="#E6CFA4" stop-opacity="0"/></radialGradient>
+  <filter id="dcBlur2" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="2.2"/></filter>
+  <filter id="dcBlur5" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="5"/></filter>
+  <filter id="dcBlur10" x="-15%" y="-15%" width="130%" height="130%"><feGaussianBlur stdDeviation="10"/></filter>
+  <filter id="dcBlur22" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="22"/></filter>
+  <filter id="dcBlurX" x="-40%" y="-10%" width="180%" height="120%"><feGaussianBlur stdDeviation="38 0"/></filter>
+  <filter id="dcSilhueta"><feColorMatrix type="matrix" values="0 0 0 0 0.13  0 0 0 0 0.08  0 0 0 0 0.1  0 0 0 1 0"/></filter>
+</defs>`;
+
+// ---------------------------------------------------------------------- contas
+const radC = (g) => (g * Math.PI) / 180;
+const rot2 = (x, y, g) => { const c = Math.cos(radC(g)), s = Math.sin(radC(g)); return [x * c - y * s, x * s + y * c]; };
+// junta de dois ossos: de A até T, com ossos l1 e l2; lado: +1 dobra para a frente, -1 para trás
+function ik2(ax, ay, tx, ty, l1, l2, lado = 1) {
+  let dx = tx - ax, dy = ty - ay, d = Math.hypot(dx, dy) || 0.001;
+  const m = l1 + l2 - 0.5;
+  if (d > m) { tx = ax + (dx / d) * m; ty = ay + (dy / d) * m; dx = tx - ax; dy = ty - ay; d = m; }
+  const a = (d * d + l1 * l1 - l2 * l2) / (2 * d), h = Math.sqrt(Math.max(0, l1 * l1 - a * a));
+  const mx = ax + (dx / d) * a, my = ay + (dy / d) * a;
+  return { j: [mx + (-dy / d) * h * lado, my + (dx / d) * h * lado], t: [tx, ty] };
+}
+// mistura duas poses (objetos de números e vetores)
+function mixPose(a, b, k) {
+  if (a == null) return b; if (b == null) return a;
+  if (typeof a === 'number') return typeof b === 'number' ? a + (b - a) * k : a;
+  if (Array.isArray(a)) return a.map((v, i) => mixPose(v, b[i], k));
+  if (typeof a === 'object') { const r = {}; for (const key of new Set([...Object.keys(a), ...Object.keys(b)])) r[key] = mixPose(a[key], b[key], k); return r; }
+  return k < 0.5 ? a : b;
+}
+// pose ao longo do tempo: chaves [[t, pose, curva?], ...]
+function poseKf(t, keys) {
+  if (t <= keys[0][0]) return keys[0][1];
+  for (let i = 1; i < keys.length; i++) if (t < keys[i][0]) { const ez = keys[i][2] || E.inOut; return mixPose(keys[i - 1][1], keys[i][1], ez(prog(t, keys[i - 1][0], keys[i][0]))); }
+  return keys[keys.length - 1][1];
+}
+const pl = (pts) => pts.map((p, i) => `${i ? 'L' : 'M'} ${f1(p[0])} ${f1(p[1])}`).join(' ');
+// membro com contorno de tinta: linha grossa escura e a cor por cima; luz: um fio claro do lado do sol
+function membro(pts, w, cor, o = {}) {
+  const d = pl(pts);
+  let g = `<path d="${d}" fill="none" stroke="${OL}" stroke-width="${f1(w + 11)}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${cor}" stroke-width="${f1(w)}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  if (o.sombra !== false) g += `<path d="${d}" fill="none" stroke="#201018" stroke-opacity="${o.escuro ?? 0.16}" stroke-width="${f1(w * 0.42)}" stroke-linecap="round" stroke-linejoin="round" transform="translate(${f1(-w * 0.26)} ${f1(w * 0.08)})"/>`;
+  return g;
+}
+
+// ---------------------------------------------------------------------- poses de base
+// Ângulos dos braços em graus: 0 = para baixo, positivo = para a frente. Pés: [x, y] no chão (y negativo = no ar), ang = ponta para baixo.
+const POSE = {
+  pe: { quadril: [0, 0], tronco: 2, cab: 0, olharCab: 0, brN: { ang: [8, 18] }, brT: { ang: [-6, 8] }, peN: [-22, 0, 0], peT: [26, 0, 0] },
+  firme: { quadril: [0, 4], tronco: 0, cab: 0, brN: { ang: [-12, 10] }, brT: { ang: [14, 30] }, peN: [-44, 0, 0], peT: [46, 0, 0] },
+};
+// ciclo de andar e de correr: ph em voltas (1 = um ciclo, dois passos); devolve a pose
+function passo(ph, o = {}) {
+  const corre = o.corre ? 1 : 0, S = o.S ?? (corre ? 118 : 62), alto = o.alto ?? (corre ? 78 : 30), apoio = corre ? 0.36 : 0.58;
+  const pe = (u) => {
+    u = ((u % 1) + 1) % 1;
+    if (u < apoio) { const k = u / apoio; return [lerp(S * 0.9, -S, k), 0, corre ? lerp(-12, 18, k) : lerp(-10, 14, k)]; }
+    const k = (u - apoio) / (1 - apoio), e = E.sine(k);
+    const y = -alto * Math.sin(Math.PI * Math.pow(k, 0.8)) - (corre ? 34 * Math.sin(Math.PI * Math.min(1, k * 1.7)) : 0);
+    return [lerp(-S, S * 0.9, e), y, lerp(corre ? 55 : 30, -12, k)];
+  };
+  const s = Math.sin(ph * 2 * Math.PI), c2 = Math.cos(ph * 4 * Math.PI);
+  const bal = corre ? 46 : 22;
+  return {
+    quadril: [0, (corre ? -10 : -3) + c2 * (corre ? 12 : 5) + (corre ? 26 : 6)], tronco: corre ? 17 + c2 * 2 : 4, cab: corre ? -8 : -1,
+    brN: { ang: corre ? [-s * bal - 6, -s * bal + 78] : [-s * bal, -s * bal + 16] }, brT: { ang: corre ? [s * bal - 6, s * bal + 78] : [s * bal, s * bal + 16] },
+    peN: pe(ph), peT: pe(ph + 0.5),
+  };
+}
+
+// ---------------------------------------------------------------------- cabeça (centro (0,0), raio ~60; olhando para +x)
+// f: giro (0 = de frente, 1 = perfil), olhar [x, y], piscar, abre (boca 0..1), sobr [inclinação, altura], arreg (olho arregalado),
+//    boca: 'reta' | 'sorri' | 'triste' | 'o' | 'dentes', rubor
+function cabecaC(c, f = {}) {
+  const giro = clamp(f.giro ?? 0.55), cx = giro * 27, R = 60;
+  const skin = c.skin, esc = shade(skin, 0.78);
+  let tras = '', g = '';
+  // orelha de trás e nariz (saem do contorno; ficam por baixo do rosto)
+  const narizX = cx + 22 + giro * 19;
+  if (giro > 0.25) tras += `<ellipse cx="${f1(narizX)}" cy="14" rx="${f1(6 + giro * 5)}" ry="8.5" fill="${skin}" ${stk(5.5)}/>`;
+  // cabelo de trás
+  if (c.hairType === 'short') tras += `<path d="M ${f1(-58)} 6 C -76 -64 -30 -84 8 -80 C 40 -82 62 -62 60 -24 L -40 -20 Z" fill="${c.hair}" ${stk(6)}/>`;
+  if (c.hairType === 'cloth') tras += `<path d="M -66 -10 C -74 -84 70 -92 64 -22 C 52 10 30 44 -30 78 C -70 70 -80 30 -66 -10 Z" fill="${c.cloth}" ${stk(6)}/>`;
+  // rosto
+  g += `<ellipse cx="0" cy="0" rx="${R - 2}" ry="${R + 2}" fill="${skin}" ${stk(6)}/>`;
+  if (giro > 0.25) g += `<ellipse cx="${f1(narizX - 3)}" cy="14" rx="${f1(4.5 + giro * 4.5)}" ry="6.5" fill="${skin}"/>`;
+  // orelha
+  const ox = -(52 - giro * 26);
+  if (!c.semOrelha) g += `<ellipse cx="${f1(ox)}" cy="6" rx="${f1(11 + giro * 3)}" ry="15" fill="${skin}" ${stk(5)}/><path d="M ${f1(ox - 3)} 2 q 5 4 1 10" fill="none" stroke="${esc}" stroke-width="3.5" stroke-linecap="round"/>`;
+  // barba (por baixo dos olhos e da boca)
+  if (c.beard) {
+    const L = c.beardLen || 10, bc = c.beardCol || c.hair;
+    g += `<path d="M ${f1(ox + 4)} 2 C ${f1(ox)} 40 ${f1(-30 + cx * 0.4)} ${f1(66 + L)} ${f1(cx * 0.7 + 4)} ${f1(70 + L * 1.5)} C ${f1(40 + cx * 0.6)} ${f1(66 + L)} ${f1(58)} 40 ${f1(Math.min(56, cx + 44))} 6 C ${f1(cx + 34)} 22 ${f1(cx + 22)} 22 ${f1(cx + 4)} 20 C ${f1(cx - 16)} 22 ${f1(ox + 30)} 26 ${f1(ox + 4)} 2 Z" fill="${bc}" ${stk(5.5)}/>`;
+  }
+  // rubor
+  if (c.rubor !== false && !c.beard) g += `<ellipse cx="${f1(cx - 30 * (1 - giro * 0.3))}" cy="24" rx="12" ry="8" fill="#E8866A" opacity="0.4"/>` + (giro < 0.8 ? `<ellipse cx="${f1(cx + 30 * (1 - giro * 0.75))}" cy="24" rx="${f1(11 * (1 - giro * 0.6))}" ry="8" fill="#E8866A" opacity="0.4"/>` : '');
+  // olhos
+  const lk = f.olhar || [0, 0], pisc = f.piscar || 0, arreg = f.arreg || 0;
+  const olho = (lado) => {
+    const perto = lado < 0, k = perto ? 1 - giro * 0.12 : 1 - giro * 0.62;
+    if (!perto && giro > 0.92) return '';
+    const ex = cx + lado * 22 * (perto ? 1 - giro * 0.1 : 1 - giro * 0.55), ey = -6;
+    const rx = 6.4 * k, ry = 9 * (1 - pisc * 0.9);
+    let s = '';
+    if (arreg > 0.02) s += `<ellipse cx="${f1(ex)}" cy="${f1(ey)}" rx="${f1((11 + arreg * 5) * k)}" ry="${f1((12 + arreg * 6) * (1 - pisc * 0.9))}" fill="#FDFBF5" ${stk(3.5)}/>`;
+    if (pisc > 0.85) return s + `<path d="M ${f1(ex - 9 * k)} ${f1(ey)} q ${f1(9 * k)} 6 ${f1(18 * k)} 0" fill="none" ${stk(4.5)}/>`;
+    s += `<ellipse cx="${f1(ex + lk[0] * 5 * k)}" cy="${f1(ey + lk[1] * 4)}" rx="${f1(rx * (1 - arreg * 0.2))}" ry="${f1(ry * (1 - arreg * 0.25))}" fill="#1F1614"/><circle cx="${f1(ex + lk[0] * 5 * k + 2 * k)}" cy="${f1(ey + lk[1] * 4 - 3)}" r="${f1(2.1 * k)}" fill="#fff"/>`;
+    return s;
+  };
+  g += olho(-1) + olho(1);
+  // sobrancelhas: [inclinação (positivo = bravo), altura (positivo = sobe)]
+  const sb = f.sobr || [0, 0], bcor = c.browCol || shade(c.hair || '#2A1D16', 0.7);
+  const sobr = (lado) => {
+    const perto = lado < 0, k = perto ? 1 : 1 - giro * 0.6;
+    if (!perto && giro > 0.92) return '';
+    const ex = cx + lado * 22 * (perto ? 1 - giro * 0.1 : 1 - giro * 0.55), ey = -27 - sb[1] * 9 - arreg * 6, w = 13 * k, inc = sb[0] * 8;
+    return `<path d="M ${f1(ex - w)} ${f1(ey + (lado < 0 ? -inc : inc))} Q ${f1(ex)} ${f1(ey - 4)} ${f1(ex + w)} ${f1(ey + (lado < 0 ? inc : -inc))}" fill="none" stroke="${bcor}" stroke-width="${f1(c.browW || 7.5)}" stroke-linecap="round"/>`;
+  };
+  g += sobr(-1) + sobr(1);
+  // boca
+  const mx = cx + giro * 6, my = 34, ab = f.abre || 0, mw = 15 * (1 - giro * 0.35), tipo = f.boca || 'reta';
+  if (c.beard) g += `<path d="M ${f1(mx - mw - 9)} ${f1(my - 1)} Q ${f1(mx - mw * 0.5)} ${f1(my - 15)} ${f1(mx)} ${f1(my - 8)} Q ${f1(mx + mw * 0.5)} ${f1(my - 15)} ${f1(mx + mw + 9)} ${f1(my - 1)} Q ${f1(mx)} ${f1(my + 5)} ${f1(mx - mw - 9)} ${f1(my - 1)} Z" fill="${shade(c.beardCol || c.hair, 1.5)}" ${stk(4)}/>`;
+  const myb = c.beard ? my + 9 : my;
+  if (ab > 0.06) g += `<ellipse cx="${f1(mx)}" cy="${f1(myb + ab * 5)}" rx="${f1(mw * (0.75 + ab * 0.35))}" ry="${f1(4 + ab * 15)}" fill="#3A1418" ${stk(4)}/>` + (ab > 0.4 ? `<ellipse cx="${f1(mx)}" cy="${f1(myb + ab * 13)}" rx="${f1(mw * 0.5)}" ry="${f1(ab * 6)}" fill="#C4525A"/>` : '') + (tipo === 'dentes' ? `<rect x="${f1(mx - mw * 0.7)}" y="${f1(myb - 2)}" width="${f1(mw * 1.4)}" height="${f1(4 + ab * 4)}" rx="2" fill="#FDFBF5"/>` : '');
+  else { const cv = tipo === 'sorri' ? 8 : tipo === 'triste' ? -7 : (f.curva || 0) * 8; g += `<path d="M ${f1(mx - mw)} ${f1(myb)} Q ${f1(mx)} ${f1(myb + cv)} ${f1(mx + mw)} ${f1(myb)}" fill="none" stroke="${c.beard ? shade(c.beardCol || c.hair, 2.2) : OL}" stroke-width="5" stroke-linecap="round"/>`; }
+  // cabelo da frente
+  if (c.hairType === 'short') {
+    const fx = cx * 0.9, hi = shade(c.hair, 1.3);
+    g += `<path d="M -62 2 C -74 -40 -60 -74 -30 -80 C -22 -92 4 -92 12 -82 C 36 -88 62 -66 60 -30 C 60 -22 58 -16 56 -12 C 52 -34 ${f1(fx + 40)} -46 ${f1(fx + 26)} -42 C ${f1(fx + 22)} -30 ${f1(fx + 6)} -30 ${f1(fx - 2)} -42 C ${f1(fx - 10)} -30 ${f1(fx - 28)} -30 ${f1(fx - 36)} -42 C ${f1(ox + 26)} -38 ${f1(ox + 10)} -26 ${f1(ox + 4)} -8 C ${f1(ox - 2)} -4 -58 0 -62 2 Z" fill="${c.hair}" ${stk(6)}/>` +
+      `<path d="M -42 -56 Q -14 -76 22 -66 M -50 -34 Q -44 -50 -30 -56" fill="none" stroke="${hi}" stroke-width="6" stroke-linecap="round" opacity="0.75"/>`;
+  }
+  if (c.hairType === 'cloth') g += `<path d="M -62 -4 C -72 -78 68 -86 60 -24 C 30 -44 -20 -46 ${f1(ox + 8)} -22 C ${f1(ox)} -8 -56 -2 -62 -4 Z" fill="${c.cloth}" ${stk(6)}/><path d="M -62 -22 C -30 -50 30 -52 60 -30" fill="none" stroke="${c.band}" stroke-width="9" stroke-linecap="round"/>`;
+  // luz
+  g += `<ellipse cx="0" cy="0" rx="${R - 4}" ry="${R}" fill="url(#dcLuzCab)"/>`;
+  return { tras, frente: g };
+}
+// capacete de bronze de Golias (17:5), de três quartos: domo, aba, guarda do nariz e do rosto
+const elmoGoliasC = (giro = 0.55) => {
+  return `<path d="M -66 -34 L -66 16 Q -56 30 -44 20 L ${f1(-40 + giro * 8)} -34 Z" fill="#9A6A2A" ${stk(5.5)}/>` +
+    `<path d="M -68 -36 C -80 -122 78 -126 66 -40 Q 0 -62 -68 -36 Z" fill="url(#dcBronze)" ${stk(6)}/>` +
+    `<path d="M -70 -52 Q 0 -78 68 -54 L 67 -36 Q 0 -60 -69 -32 Z" fill="#7E5420" ${stk(4.5)}/>` + [-48, -22, 6, 34, 54].map((x) => `<circle cx="${x}" cy="${f1(-52 - (1 - Math.abs(x) / 70) * 11)}" r="3.8" fill="#F8E2AE"/>`).join('') +
+    `<path d="M -16 -116 Q 0 -138 16 -116 L 12 -104 L -12 -104 Z" fill="#B8843A" ${stk(4.5)}/><path d="M -44 -94 Q -8 -114 30 -104" fill="none" stroke="#FFF0C8" stroke-width="6" stroke-linecap="round" opacity="0.75"/>`;
+};
+const capIsrC = (cor = '#7A5634') => `<path d="M -64 -16 C -72 -98 70 -102 62 -20 Q 0 -44 -64 -16 Z" fill="${cor}" ${stk(6)}/><path d="M -62 -26 Q 0 -52 60 -30" fill="none" stroke="${shade(cor, 0.7)}" stroke-width="7" stroke-linecap="round"/>`;
+function capFilC(cor = '#B23A3A') {
+  let g = '';
+  for (let i = -4; i <= 4; i++) g += `<g transform="rotate(${i * 10} 0 -20)"><path d="M -6 -34 L -8 -108 Q 0 -118 8 -108 L 6 -34 Z" fill="#EFE5CF" ${stk(3.5)}/></g>`;
+  return g + `<path d="M -66 -20 C -62 -48 60 -50 64 -22 L 62 -8 C 30 -28 -30 -28 -64 -6 Z" fill="${cor}" ${stk(5)}/>` + [-36, -12, 12, 36].map((x) => `<circle cx="${x}" cy="-28" r="4" fill="#E4B750"/>`).join('');
+}
+
+// ---------------------------------------------------------------------- o ator
+// o: x, y, s, dir (1 olha para a direita, -1 para a esquerda), c (personagem), pose (ver POSE), rosto {…},
+//    tipo: 'tunica' (curta, pernas de fora) | 'longa' | 'guerreiro' (couraça de escamas) | 'soldado' (colete de couro)
+//    medidas: alt (multiplica as pernas e o tronco), larg (ombros), cab (tamanho da cabeça)
+//    propN / propT: (x, y, ângulo do antebraço) => svg na mão da frente / de trás; propAtras: o objeto fica atrás da luva
+//    extra: { costas, cintura, cabeca } svg a mais; sombra: false tira a sombra do chão; costas: true = visto de costas
+function ator(o) {
+  const c = o.c, s = o.s || 1, dir = o.dir || 1, P = o.pose || POSE.pe, rosto = o.rosto || {};
+  const alt = o.alt || 1, larg = o.larg || 1, kc = o.cab || 1, tipo = o.tipo || 'tunica';
+  const COXA = 104 * alt, CANELA = 104 * alt, TRONCO = 150 * alt, BR1 = 78 * alt * (o.braco || 1), BR2 = 76 * alt * (o.braco || 1);
+  const wPerna = 30 * larg, wBraco = 25 * larg;
+  const q = P.quadril || [0, 0], HIP = [q[0], -(COXA + CANELA) + 6 + q[1]];
+  const tr = P.tronco || 0, up = rot2(0, -TRONCO, tr), CH = [HIP[0] + up[0], HIP[1] + up[1]];           // base do pescoço
+  const om = 34 * larg, OMB_N = [CH[0] - om * 0.75, CH[1] + 20], OMB_T = [CH[0] + om * 0.95, CH[1] + 18];
+  const robe = c.robe, sombraRobe = shade(robe, 0.78);
+  // pernas
+  const perna = (pe, hx) => { const alvo = [pe[0], -14 + pe[1]]; const r = ik2(hx, HIP[1], alvo[0], alvo[1], COXA, CANELA, 1); return { j: r.j, t: r.t, ang: pe[2] || 0, h: [hx, HIP[1]] }; };
+  const LN = perna(P.peN || [-22, 0, 0], HIP[0] - 12 * larg), LT = perna(P.peT || [26, 0, 0], HIP[0] + 14 * larg);
+  const pele = c.skin, calca = o.pernaCor || pele;
+  const sapato = (L) => `<g transform="translate(${f1(L.t[0])} ${f1(L.t[1])}) rotate(${f1(L.ang)})"><path d="M -22 -12 Q -26 12 -8 14 L 36 14 Q 50 12 44 0 Q 30 -14 6 -14 Z" fill="${c.shoe || '#5A3A22'}" ${stk(5.5)}/></g>`;
+  const desPerna = (L, tras) => membro([L.h, L.j, L.t], wPerna, tras ? shade(calca, 0.82) : calca) + (o.caneleira ? `<g transform="translate(${f1(L.t[0])} ${f1(L.t[1])}) rotate(${f1((Math.atan2(L.j[1] - L.t[1], L.j[0] - L.t[0]) * 180) / Math.PI + 90)})"><path d="M ${f1(-wPerna * 0.62)} -8 L ${f1(-wPerna * 0.55)} ${f1(-CANELA * 0.78)} Q 0 ${f1(-CANELA * 0.9)} ${f1(wPerna * 0.62)} ${f1(-CANELA * 0.78)} L ${f1(wPerna * 0.66)} -8 Z" fill="url(#dcBronze)" ${stk(5)}/><path d="M 4 -16 L 4 ${f1(-CANELA * 0.7)}" stroke="#FFF0C8" stroke-width="4" stroke-linecap="round" opacity="0.6"/></g>` : '') + sapato(L);
+  // braços
+  const braco = (B, S, ladoDobra) => {
+    let J, T;
+    if (B && B.to) { const r = ik2(S[0], S[1], B.to[0], B.to[1], BR1, BR2, B.dobra ?? ladoDobra); J = r.j; T = r.t; }
+    else { const a = (B && B.ang) || [0, 10]; const u = rot2(0, BR1, -a[0]), v = rot2(0, BR2, -a[1]); J = [S[0] + u[0], S[1] + u[1]]; T = [J[0] + v[0], J[1] + v[1]]; }
+    return { S, J, T, ang: (Math.atan2(T[1] - J[1], T[0] - J[0]) * 180) / Math.PI };
+  };
+  const AN = braco(P.brN, OMB_N, -1), AT = braco(P.brT, OMB_T, -1);
+  const manga = c.sleeve || robe;
+  const desBraco = (A, tras, prop, propAtras) => {
+    const cm = tras ? shade(manga, 0.8) : manga, cp = tras ? shade(pele, 0.85) : pele;
+    const meio = [lerp(A.J[0], A.T[0], 0.12), lerp(A.J[1], A.T[1], 0.12)];
+    const p = prop ? prop(A.T[0], A.T[1], A.ang) : '';
+    const luva = `<circle cx="${f1(A.T[0])}" cy="${f1(A.T[1])}" r="${f1(wBraco * 0.66)}" fill="${cp}" ${stk(5.5)}/>`;
+    return membro([meio, A.T], wBraco * 0.86, cp) + (o.braceira ? membro([[lerp(A.J[0], A.T[0], 0.3), lerp(A.J[1], A.T[1], 0.3)], [lerp(A.J[0], A.T[0], 0.78), lerp(A.J[1], A.T[1], 0.78)]], wBraco * 0.95, '#B8843A', { sombra: false }) : '') +
+      membro([A.S, A.J, meio], wBraco * 1.08, cm) + (propAtras ? p + luva : luva + p);
+  };
+  // tronco e roupa
+  const cintura = [HIP[0] + up[0] * 0.08, HIP[1] + up[1] * 0.08];
+  const wq = 46 * larg, wo = 52 * larg;
+  const barra = tipo === 'longa' ? COXA + CANELA * 0.7 : tipo === 'guerreiro' ? COXA * 0.72 : COXA * 0.92;
+  // a barra acompanha as pernas: ponto da perna na altura da barra
+  const naPerna = (L, d) => { const k = clamp(d / COXA); return d <= COXA ? [lerp(L.h[0], L.j[0], k), lerp(L.h[1], L.j[1], k)] : [lerp(L.j[0], L.t[0], (d - COXA) / CANELA), lerp(L.j[1], L.t[1], (d - COXA) / CANELA)]; };
+  const bN = naPerna(LN, barra), bT = naPerna(LT, barra);
+  const bxF = Math.max(bN[0], bT[0]) + wPerna * 0.9 + (tipo === 'longa' ? 14 : 6), bxB = Math.min(bN[0], bT[0]) - wPerna * 0.9 - (tipo === 'longa' ? 14 : 6);
+  const by = Math.max(bN[1], bT[1], HIP[1] + barra * 0.8) + 6, vento = (o.vento || 0) * 16;
+  const nx = rot2(1, 0, tr);       // eixo "frente" do tronco
+  const oF = [CH[0] + nx[0] * wo, CH[1] + nx[1] * wo + 16], oB = [CH[0] - nx[0] * wo * 0.9, CH[1] - nx[1] * wo * 0.9 + 18];
+  const qF = [cintura[0] + wq, cintura[1]], qB = [cintura[0] - wq, cintura[1]];
+  const corpoD = `M ${f1(oB[0])} ${f1(oB[1])} Q ${f1(CH[0])} ${f1(CH[1] - 6)} ${f1(oF[0])} ${f1(oF[1])} Q ${f1(qF[0] + 10)} ${f1(lerp(oF[1], qF[1], 0.55))} ${f1(qF[0])} ${f1(qF[1])} Q ${f1(lerp(qF[0], bxF, 0.7))} ${f1(lerp(qF[1], by, 0.5))} ${f1(bxF)} ${f1(by)} Q ${f1((bxF + bxB) / 2 - vento)} ${f1(by + 12)} ${f1(bxB - vento)} ${f1(by - 2)} Q ${f1(lerp(qB[0], bxB, 0.6) - vento * 0.4)} ${f1(lerp(qB[1], by, 0.5))} ${f1(qB[0])} ${f1(qB[1])} Q ${f1(qB[0] - 6)} ${f1(lerp(oB[1], qB[1], 0.5))} ${f1(oB[0])} ${f1(oB[1])} Z`;
+  let corpo = `<path d="${corpoD}" fill="${robe}" ${stk(6)}/>`;
+  const cid = 'dcc' + (o.id || Math.round(o.x * 7 + o.y * 3 + s * 100));
+  let det = '';
+  if (tipo === 'guerreiro') {
+    // couraça de escamas do ombro até o quadril, saiote de tiras
+    det += `<path d="M ${f1(oB[0] - 4)} ${f1(oB[1] - 4)} Q ${f1(CH[0])} ${f1(CH[1] - 12)} ${f1(oF[0] + 4)} ${f1(oF[1] - 4)} L ${f1(qF[0] + 6)} ${f1(qF[1] + 10)} L ${f1(qB[0] - 6)} ${f1(qB[1] + 10)} Z" fill="url(#dcEscamas)" ${stk(5.5)}/>`;
+    for (let i = 0; i < 5; i++) { const k = i / 4, x0 = lerp(qB[0] - 4, qF[0] - 14, k), x1 = lerp(bxB - vento + 4, bxF - 22, k); det += `<path d="M ${f1(x0)} ${f1(qF[1] + 8)} L ${f1(x0 + 20)} ${f1(qF[1] + 8)} L ${f1(x1 + 22)} ${f1(by - 4)} L ${f1(x1)} ${f1(by - 4)} Z" fill="${i % 2 ? '#7A4A2A' : '#8E5A34'}" ${stk(4)}/>`; }
+    det += `<path d="M ${f1(qB[0] - 8)} ${f1(qB[1] - 4)} L ${f1(qF[0] + 8)} ${f1(qF[1] - 4)} L ${f1(qF[0] + 8)} ${f1(qF[1] + 14)} L ${f1(qB[0] - 8)} ${f1(qB[1] + 14)} Z" fill="#5A3A22" ${stk(4.5)}/><circle cx="${f1(cintura[0] + 12)}" cy="${f1(cintura[1] + 5)}" r="9" fill="url(#dcBronze)" ${stk(3.5)}/>`;
+  } else {
+    // dobras da túnica e a faixa na cintura
+    det += `<path d="M ${f1(lerp(qB[0], qF[0], 0.3))} ${f1(qF[1] + 14)} Q ${f1(lerp(bxB, bxF, 0.3) - vento * 0.6)} ${f1(lerp(qF[1], by, 0.6))} ${f1(lerp(bxB, bxF, 0.28) - vento * 0.8)} ${f1(by - 4)} M ${f1(lerp(qB[0], qF[0], 0.7))} ${f1(qF[1] + 14)} Q ${f1(lerp(bxB, bxF, 0.72) - vento * 0.5)} ${f1(lerp(qF[1], by, 0.6))} ${f1(lerp(bxB, bxF, 0.7) - vento * 0.7)} ${f1(by - 2)}" fill="none" stroke="${sombraRobe}" stroke-width="5" stroke-linecap="round"/>`;
+    det += `<path d="M ${f1(CH[0] - 16)} ${f1(CH[1] + 10)} Q ${f1(CH[0] + 8)} ${f1(CH[1] + 44)} ${f1(CH[0] + 30)} ${f1(CH[1] + 10)}" fill="none" stroke="${c.trim || sombraRobe}" stroke-width="6" stroke-linecap="round"/>`;
+    if (tipo === 'soldado') det += `<path d="M ${f1(oB[0] + 4)} ${f1(oB[1] + 8)} Q ${f1(CH[0])} ${f1(CH[1])} ${f1(oF[0] - 4)} ${f1(oF[1] + 8)} L ${f1(qF[0] + 2)} ${f1(qF[1] - 6)} L ${f1(qB[0] - 2)} ${f1(qB[1] - 6)} Z" fill="${o.colete || '#8A6440'}" ${stk(5)}/><path d="M ${f1(lerp(oB[0], qB[0], 0.45))} ${f1(lerp(oB[1], qB[1], 0.45))} L ${f1(lerp(oF[0], qF[0], 0.45))} ${f1(lerp(oF[1], qF[1], 0.45))}" stroke="${shade(o.colete || '#8A6440', 0.7)}" stroke-width="5"/>`;
+    det += `<path d="M ${f1(qB[0] - 5)} ${f1(qB[1] - 8)} L ${f1(qF[0] + 5)} ${f1(qF[1] - 8)} L ${f1(qF[0] + 6)} ${f1(qF[1] + 12)} L ${f1(qB[0] - 6)} ${f1(qB[1] + 12)} Z" fill="${c.sash || '#7A5634'}" ${stk(4.5)}/>`;
+  }
+  corpo += det + (o.extra && o.extra.cintura ? o.extra.cintura(cintura, { HIP, CH, oF, oB, qF, qB }) : '');
+  corpo += `<clipPath id="${cid}"><path d="${corpoD}"/></clipPath><g clip-path="url(#${cid})"><rect x="${f1(Math.min(oB[0], bxB) - 30)}" y="${f1(CH[1] - 20)}" width="${f1(Math.max(oF[0], bxF) - Math.min(oB[0], bxB) + 60)}" height="${f1(by - CH[1] + 60)}" fill="url(#dcLuzCorpo)"/></g>`;
+  // cabeça
+  const hd = cabecaC(c, rosto), HC = [CH[0] + up[0] * 0.02 + (P.cabX || 0), CH[1] - 54 * kc];
+  const hg = (inner) => `<g transform="translate(${f1(HC[0])} ${f1(HC[1])}) rotate(${f1((P.cab || 0) + tr * 0.5)} 0 ${f1(50 * kc)}) scale(${r3(kc)})">${inner}</g>`;
+  const pescoco = membro([[CH[0], CH[1] + 8], [HC[0], HC[1] + 34 * kc]], 30 * larg, shade(pele, 0.9), { sombra: false });
+  const ombreira = tipo === 'guerreiro' ? `<ellipse cx="${f1(OMB_N[0] - 4)}" cy="${f1(OMB_N[1] - 4)}" rx="${f1(21 * larg)}" ry="${f1(15 * larg)}" fill="url(#dcBronze)" ${stk(5)}/>` : '';
+  const ombreiraT = tipo === 'guerreiro' ? `<ellipse cx="${f1(OMB_T[0] + 2)}" cy="${f1(OMB_T[1] - 4)}" rx="${f1(18 * larg)}" ry="${f1(14 * larg)}" fill="#9A6A2A" ${stk(5)}/>` : '';
+  const ex = o.extra || {};
+  let g = '';
+  g += ex.costas ? ex.costas({ HIP, CH, OMB_N, OMB_T }) : '';
+  g += desBraco(AT, true, o.propT, o.propAtras) + ombreiraT;
+  g += desPerna(LT, true) + desPerna(LN, false);
+  g += pescoco + corpo;
+  g += hg(hd.tras + hd.frente + (ex.cabeca || ''));
+  g += desBraco(AN, false, o.propN, o.propAtras) + ombreira;
+  g += ex.frente ? ex.frente({ HIP, CH, AN, AT }) : '';
+  const som = o.sombra === false ? '' : `<ellipse cx="${f1(o.x + (o.sombraDx || 0))}" cy="${f1(o.y + 4 * s)}" rx="${f1(120 * s * larg * (o.sombraK || 1))}" ry="${f1(22 * s)}" fill="url(#dcSombra)"/>`;
+  if (o.id) ULT[o.id] = { cab: [o.x + dir * HC[0] * s, o.y + HC[1] * s], peito: [o.x + dir * CH[0] * s, o.y + (CH[1] + 60) * s], maoN: [o.x + dir * AN.T[0] * s, o.y + AN.T[1] * s], maoT: [o.x + dir * AT.T[0] * s, o.y + AT.T[1] * s], cint: [o.x + dir * cintura[0] * s, o.y + cintura[1] * s] };
+  const giro = o.rot ? ` rotate(${f1(o.rot)} ${f1(o.rx || 0)} ${f1(o.ry || 0)})` : '';
+  return som + `<g transform="translate(${f1(o.x)} ${f1(o.y)}) scale(${r3(s * dir)} ${r3(s)})${giro}">${g}</g>`;
+}
+// ponto do ator no quadro
+const ULT = {};
+const doAtor = (o, px, py) => [o.x + (o.dir || 1) * px * (o.s || 1), o.y + py * (o.s || 1)];
+
+// ---------------------------------------------------------------------- objetos na mão (x, y, ângulo do antebraço)
+const lancaC = (o = {}) => (x, y) => {
+  const ang = o.ang || 0, emb = o.emb ?? 190, cima = o.cima ?? 420, g1 = o.grossa ? 26 : 17, g2 = o.grossa ? 14 : 8, L = o.grossa ? 96 : 60;
+  return `<g transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(ang)})"><line x1="0" y1="${emb}" x2="0" y2="${-cima}" stroke="${OL}" stroke-width="${g1}" stroke-linecap="round"/><line x1="0" y1="${emb}" x2="0" y2="${-cima}" stroke="#7A5634" stroke-width="${g2}" stroke-linecap="round"/><line x1="${-g2 * 0.2}" y1="${emb - 6}" x2="${-g2 * 0.2}" y2="${-cima}" stroke="#A47A50" stroke-width="${f1(g2 * 0.3)}" stroke-linecap="round"/>` +
+    `<path d="M ${-g2 * 1.5} ${-cima + 8} Q ${-g2 * 1.9} ${-cima - L * 0.45} 0 ${-cima - L} Q ${g2 * 1.9} ${-cima - L * 0.45} ${g2 * 1.5} ${-cima + 8} Z" fill="url(#dcFerro)" ${stk(5)}/><path d="M 0 ${-cima + 2} L 0 ${-cima - L * 0.8}" stroke="#5A6068" stroke-width="3"/></g>`;
+};
+const cajadoC = (o = {}) => (x, y) => {
+  const ang = o.ang || 0, emb = o.emb ?? 190, cima = o.cima ?? 250;
+  const d = `M 0 ${emb} L 0 ${-cima} C 0 ${-cima - 60} 60 ${-cima - 60} 56 ${-cima - 12}`;
+  return `<g transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(ang)})"><path d="${d}" fill="none" stroke="${OL}" stroke-width="21" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#8A6440" stroke-width="10" stroke-linecap="round"/></g>`;
+};
+// atiradeira (17:40): as duas cordas da mão até o couro; ang = direção das cordas (0 = para baixo, no quadro); borrao = arco do giro
+const atiradeiraC = (ang = 0, pedra = true, len = 120, dir = 1) => (x, y) => {
+  const r = radC(ang) * dir, ex = x + Math.sin(r) * len, ey = y + Math.cos(r) * len, nx = Math.cos(r) * 7, ny = -Math.sin(r) * 7;
+  return `<path d="M ${f1(x)} ${f1(y)} L ${f1(ex - nx)} ${f1(ey - ny)} M ${f1(x)} ${f1(y)} L ${f1(ex + nx)} ${f1(ey + ny)}" stroke="${OL}" stroke-width="6.5" stroke-linecap="round"/><path d="M ${f1(x)} ${f1(y)} L ${f1(ex - nx)} ${f1(ey - ny)} M ${f1(x)} ${f1(y)} L ${f1(ex + nx)} ${f1(ey + ny)}" stroke="#8A6440" stroke-width="3" stroke-linecap="round"/>` +
+    `<ellipse cx="${f1(ex)}" cy="${f1(ey)}" rx="17" ry="11" transform="rotate(${f1((-r * 180) / Math.PI)} ${f1(ex)} ${f1(ey)})" fill="#8A6440" ${stk(4)}/>` + (pedra ? pedraC(ex, ey - 2, 0.5) : '');
+};
+// pedra lisa do riacho
+const pedraC = (x, y, s = 1, rot = 0) => `<g transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(rot)}) scale(${r3(s)})"><ellipse rx="24" ry="17" fill="#A9A49A" ${stk(4.5 / Math.max(0.5, s))}/><path d="M -14 4 Q 0 14 16 5" fill="none" stroke="#7E796F" stroke-width="4" stroke-linecap="round"/><ellipse cx="-7" cy="-6" rx="9" ry="4.5" fill="#fff" opacity="0.6"/></g>`;
+// bolsa de pastor a tiracolo: fundo (no corpo) e a frente (por cima da mão que entra)
+const bolsaC = (abre = 0) => (cint, K) => `<path d="M ${f1(K.oB[0] + 14)} ${f1(K.oB[1] + 4)} L ${f1(cint[0] + 34)} ${f1(cint[1] + 20)}" stroke="${OL}" stroke-width="14" stroke-linecap="round"/><path d="M ${f1(K.oB[0] + 14)} ${f1(K.oB[1] + 4)} L ${f1(cint[0] + 34)} ${f1(cint[1] + 20)}" stroke="#7A5634" stroke-width="6" stroke-linecap="round"/>` +
+  `<path d="M ${f1(cint[0] - 6)} ${f1(cint[1] + 14)} L ${f1(cint[0] + 66)} ${f1(cint[1] + 14)} Q ${f1(cint[0] + 76)} ${f1(cint[1] + 70)} ${f1(cint[0] + 52)} ${f1(cint[1] + 90)} Q ${f1(cint[0] + 30)} ${f1(cint[1] + 100)} ${f1(cint[0] + 8)} ${f1(cint[1] + 90)} Q ${f1(cint[0] - 16)} ${f1(cint[1] + 70)} ${f1(cint[0] - 6)} ${f1(cint[1] + 14)} Z" fill="#8A6440" ${stk(5)}/>` +
+  `<path d="M ${f1(cint[0] - 8)} ${f1(cint[1] + 16)} Q ${f1(cint[0] + 30)} ${f1(cint[1] + 44 - abre * 18)} ${f1(cint[0] + 68)} ${f1(cint[1] + 16)}" fill="#9C7350" ${stk(4.5)}/>`;
+
+// ---------------------------------------------------------------------- personagens prontos
+// Davi: rapaz ruivo, de túnica curta de pastor e bolsa a tiracolo
+function daviC(o) {
+  return ator({ id: 'dv', tipo: 'tunica', alt: 0.86, cab: 1.12, larg: 0.92, ...o, c: { ...DAVI_C, rubor: true, ...(o.c || {}) }, extra: { cintura: o.bolsa === false ? null : bolsaC(o.bolsaAbre || 0), ...(o.extra || {}) } });
+}
+// Golias: muito mais alto, ombros largos, cabeça pequena para o corpo; capacete, couraça de escamas, caneleiras, espada na bainha
+function goliasC(o) {
+  const giro = (o.rosto && o.rosto.giro) ?? 0.5;
+  const bainhaC = (cint) => (o.semBainha ? '' : `<g transform="translate(${f1(cint[0] - 30)} ${f1(cint[1] + 6)}) rotate(24)"><rect x="-11" y="0" width="22" height="150" rx="9" fill="#5A3A22" ${stk(4.5)}/><rect x="-11" y="118" width="22" height="32" rx="9" fill="url(#dcBronze)" ${stk(3.5)}/>` + (o.semEspada ? '' : `<rect x="-24" y="-12" width="48" height="14" rx="6" fill="url(#dcBronze)" ${stk(4)}/><rect x="-6" y="-52" width="12" height="42" rx="5" fill="#4A2E1C" ${stk(4)}/><circle cx="0" cy="-56" r="9" fill="url(#dcBronze)" ${stk(3.5)}/>`) + `</g>`);
+  const dardo = ({ CH, HIP }) => `<g transform="translate(${f1(CH[0] - 30)} ${f1(CH[1] + 60)}) rotate(-32)"><line x1="0" y1="150" x2="0" y2="-230" stroke="${OL}" stroke-width="17" stroke-linecap="round"/><line x1="0" y1="150" x2="0" y2="-230" stroke="#B8843A" stroke-width="8" stroke-linecap="round"/><path d="M -11 -224 L 0 -280 L 11 -224 Z" fill="url(#dcBronze)" ${stk(4.5)}/></g>`;
+  return ator({ id: 'gl', tipo: 'guerreiro', alt: 1.5, larg: 1.62, cab: 1.5, braco: 0.92, caneleira: true, braceira: true, pernaCor: '#B37B50', sombraK: 1.5, ...o, c: { ...GOLIAS, skin: '#C08A5C', beardLen: 14, ...(o.c || {}) },
+    rosto: { sobr: [0.8, 0], ...(o.rosto || {}) }, extra: { costas: o.semDardo ? null : dardo, cintura: bainhaC, cabeca: o.semElmo ? '' : elmoGoliasC(giro) + (o.naTesta ? o.naTesta(giro) : ''), ...(o.extra || {}) } });
+}
+function soldadoIsrC(o, i = 0) {
+  return ator({ id: 'si' + i, tipo: 'soldado', colete: ['#8A6440', '#7A5634', '#9C7350'][i % 3], alt: 0.98 + (i % 3) * 0.03, ...o, c: { ...ISR(i), ...(o.c || {}) }, extra: { cabeca: capIsrC(['#7A5634', '#6B4A33', '#8A6440'][i % 3]), ...(o.extra || {}) } });
+}
+function soldadoFilC(o, i = 0) {
+  return ator({ id: 'sf' + i, tipo: 'guerreiro', alt: 1.02, larg: 1.05, ...o, c: { ...FIL(i), ...(o.c || {}) }, extra: { cabeca: capFilC(['#B23A3A', '#2F5E7A', '#E4B750'][i % 3]), ...(o.extra || {}) } });
+}
+
+// ---------------------------------------------------------------------- cenário em camadas
+// camada de mundo: k = quanto ela anda com a câmera (0 = céu parado, 1 = o chão dos atores, >1 = primeiro plano)
+const camada = (k, svg, filtro) => ({ k, svg, filtro });
+// monta as camadas para a câmera olhando o ponto (cx, cy) do mundo com zoom z; treme = [dx, dy]
+function filmar(camadas, cx, cy, z, treme = [0, 0]) {
+  let s = '';
+  for (const L of camadas) {
+    if (!L || !L.svg) continue;
+    const zk = 1 + (z - 1) * Math.min(1.25, L.k), px = 960 + (cx - 960) * L.k, py = 540 + (cy - 540) * L.k;
+    s += `<g transform="translate(${f1(960 + treme[0] * L.k)} ${f1(540 + treme[1] * L.k)}) scale(${r3(zk)}) translate(${f1(-px)} ${f1(-py)})"${L.filtro ? ` filter="url(#${L.filtro})"` : ''}>${L.svg}</g>`;
+  }
+  return s;
+}
+// acabamento: vinheta, luz quente do sol e a sombra debaixo da legenda
+const acabar = (svg, o = {}) => ({ svg: BONECO_DEFS + CINE_DEFS + svg + (o.sol ? `<circle cx="${o.sol[0]}" cy="${o.sol[1]}" r="${o.sol[2] || 900}" fill="url(#dcSol)" opacity="${o.sol[3] ?? 0.5}" style="mix-blend-mode:screen"/>` : '') +
+  `<rect x="0" y="0" width="${W}" height="${H}" fill="${o.tom || '#F2B66A'}" opacity="${o.tomOp ?? 0.1}" style="mix-blend-mode:soft-light"/><rect x="-10" y="-10" width="${W + 20}" height="${H + 20}" fill="url(#dcVig)" opacity="${o.vig ?? 0.9}"/>` + (o.barras ? `<rect x="0" y="0" width="${W}" height="${f1(o.barras)}" fill="#0B0708"/><rect x="0" y="${f1(H - o.barras)}" width="${W}" height="${f1(o.barras)}" fill="#0B0708"/>` : ''), html: '' });
+
+const _cache = {};
+const memo = (k, f) => (_cache[k] ??= f());
+// serras ao longe, em três tons, cada vez mais claras (névoa)
+function serras(seed, y0, amp, cor, x0 = -2600, x1 = 4600) {
+  const r = rng(seed); let d = `M ${x0} 1400 L ${x0} ${y0}`; let x = x0, y = y0;
+  while (x < x1) { const dx = 180 + r() * 260, ny = y0 - r() * amp; d += ` Q ${f1(x + dx * 0.5)} ${f1(Math.min(y, ny) - r() * amp * 0.35)} ${f1(x + dx)} ${f1(ny)}`; x += dx; y = ny; }
+  return `<path d="${d} L ${x1} 1400 Z" fill="${cor}"/>`;
+}
+// soldadinho ao longe (fileira na crista): corpo, cabeça, lança e um ponto de brilho
+function tropaLonge(x0, x1, yf, n, seed, lado, o = {}) {
+  const r = rng(seed); let s = '';
+  for (let i = 0; i < n; i++) {
+    const x = lerp(x0, x1, (i + r() * 0.7) / n), y = yf(x) + r() * 10, h = (o.h || 46) * (0.9 + r() * 0.25);
+    const cor = lado ? ['#3E5A72', '#6E3A30', '#4A4F66'][i % 3] : ['#6E5E46', '#7A6A4E', '#5E5240'][i % 3];
+    const dx = o.dx ? o.dx(i) : 0, pula = o.pulo ? Math.abs(Math.sin(o.pulo + i * 1.7)) * 6 : 0;
+    s += `<g transform="translate(${f1(x + dx)} ${f1(y - pula)})"><line x1="${lado ? -9 : 9}" y1="${f1(-h * 0.2)}" x2="${f1((lado ? -9 : 9) + (o.inclina || 0))}" y2="${f1(-h * 1.75)}" stroke="#3A2A22" stroke-width="2.6"/><path d="M ${-h * 0.2} 0 L ${-h * 0.17} ${f1(-h * 0.62)} Q 0 ${f1(-h * 0.78)} ${h * 0.17} ${f1(-h * 0.62)} L ${h * 0.2} 0 Z" fill="${cor}" stroke="#2A1D18" stroke-width="2.5"/><circle cx="0" cy="${f1(-h * 0.82)}" r="${f1(h * 0.19)}" fill="${lado ? '#C9A45A' : '#8A6440'}" stroke="#2A1D18" stroke-width="2.5"/><circle cx="${lado ? -6 : 6}" cy="${f1(-h * 0.28)}" r="${f1(h * 0.16)}" fill="${lado ? '#B8873E' : '#7A5634'}" stroke="#2A1D18" stroke-width="2.2"/></g>`;
+  }
+  return s;
+}
+// perfil das duas colinas do vale de Elá (mundo: Israel à esquerda, filisteus à direita; o fundo do vale em y ~ 690)
+const morroE = (x) => 380 + 300 * E.sine(clamp((x + 700) / 1500));
+const morroD = (x) => 380 + 300 * E.sine(clamp((2620 - x) / 1500));
+const cristaC = (f, x0, x1, base = 1500, passo = 50) => { let d = `M ${x0} ${base}`; for (let x = x0; x <= x1; x += passo) d += ` L ${x} ${f1(f(x))}`; return d + ` L ${x1} ${base} Z`; };
+// chão com textura: faixas de terra, pedrinhas, tufos de capim seco; horizonte em hz
+function terreno(seed, hz, o = {}) {
+  const r = rng(seed); let s = `<rect x="-3000" y="${hz}" width="8000" height="1600" fill="url(#dcChao)"/>`;
+  for (let i = 0; i < 26; i++) { const y = hz + 20 + Math.pow(r(), 1.6) * 520, k = (y - hz) / 520, x = -1400 + r() * 4800, w = 160 + r() * 420 * (0.4 + k); s += `<path d="M ${f1(x)} ${f1(y)} q ${f1(w * 0.5)} ${f1(-6 - r() * 8)} ${f1(w)} 0" fill="none" stroke="${r() > 0.5 ? '#B99C6A' : '#E4D2A8'}" stroke-width="${f1(3 + k * 5)}" stroke-linecap="round" opacity="${f1(0.35 + r() * 0.3)}"/>`; }
+  for (let i = 0; i < (o.pedras ?? 34); i++) { const y = hz + 30 + Math.pow(r(), 1.4) * 520, k = (y - hz) / 520, x = -1400 + r() * 4800, w = 8 + k * 26 * (0.5 + r()); s += `<ellipse cx="${f1(x)}" cy="${f1(y)}" rx="${f1(w)}" ry="${f1(w * 0.55)}" fill="${['#A49A88', '#B6AB96', '#8E8676'][i % 3]}" stroke="${OL}" stroke-width="${f1(1.6 + k * 2.4)}"/><ellipse cx="${f1(x + w * 0.2)}" cy="${f1(y + w * 0.6)}" rx="${f1(w * 1.1)}" ry="${f1(w * 0.22)}" fill="#3A2A1E" opacity="0.16"/>`; }
+  for (let i = 0; i < (o.tufos ?? 30); i++) { const y = hz + 24 + Math.pow(r(), 1.3) * 520, k = (y - hz) / 520, x = -1400 + r() * 4800, h = 10 + k * 34; let t = ''; for (let j = -2; j <= 2; j++) t += `M 0 0 Q ${f1(j * h * 0.22)} ${f1(-h * 0.6)} ${f1(j * h * 0.42 + (o.vento || 0) * h * 0.2)} ${f1(-h * (1 - Math.abs(j) * 0.15))} `; s += `<path transform="translate(${f1(x)} ${f1(y)})" d="${t}" fill="none" stroke="${['#8C8A52', '#A39A5A', '#77774A'][i % 3]}" stroke-width="${f1(2.2 + k * 3)}" stroke-linecap="round"/>`; }
+  return s;
+}
+// o riacho no fundo do vale (17:40)
+const riachoC = () => `<path d="M -1600 742 C -900 720 -300 770 300 744 C 800 722 1100 772 1700 748 C 2300 726 2900 770 3600 744 L 3600 776 C 2900 804 2300 760 1700 784 C 1100 808 800 756 300 780 C -300 806 -900 754 -1600 778 Z" fill="#8FB6C8" ${stk(3.5)}/><path d="M -900 752 q 200 -10 380 6 M 200 762 q 260 -14 520 4 M 1500 764 q 240 -12 460 2 M 2500 756 q 200 -8 400 6" fill="none" stroke="#E4F1F5" stroke-width="4" stroke-linecap="round" opacity="0.85"/>`;
+// o vale de Elá em camadas. o: sol [x, y], tropas (padrão sim), fuga (0..1: os filisteus correm), grito (Israel avança), foco: 'perto' desfoca o fundo
+function valeC(t, o = {}) {
+  const sol = o.sol || [1480, 250], desf = o.foco === 'perto';
+  const L = [];
+  L.push(camada(0, `<rect x="-3000" y="-2000" width="8000" height="3400" fill="url(#${o.ceu || 'dcCeu'})"/>`));
+  L.push(camada(0.04, `<circle cx="${sol[0]}" cy="${sol[1]}" r="620" fill="url(#dcSol)"/><circle cx="${sol[0]}" cy="${sol[1]}" r="46" fill="#FFFBEA"/>` + memo('nuv', () => [[300, 150, 1.5], [1100, 90, 1.1], [1900, 210, 1.7], [-500, 240, 1.2], [2700, 130, 1.3]].map(([x, y, s]) => `<g transform="translate(${x} ${y}) scale(${s})" opacity="0.85"><ellipse cx="0" cy="0" rx="150" ry="26" fill="#FFF8E8"/><ellipse cx="-60" cy="-16" rx="80" ry="24" fill="#FFF8E8"/><ellipse cx="50" cy="-22" rx="96" ry="30" fill="#FFFDF4"/></g>`).join(''))));
+  L.push(camada(0.1, memo('serra1', () => serras(11, 520, 110, '#B9B7C6') + serras(12, 570, 80, '#C9C1BE')), desf ? 'dcBlur5' : null));
+  L.push(camada(0.22, memo('serra2', () => serras(13, 610, 70, '#C4B49A') + `<rect x="-3000" y="560" width="8000" height="200" fill="url(#dcNevoa)" opacity="0.7"/>`), desf ? 'dcBlur5' : null));
+  // as duas colinas com os exércitos (17:3)
+  const fuga = o.fuga || 0, grito = o.grito || 0;
+  const tropas = o.tropas === false ? '' : (o.parado === false || fuga || grito ? null : memo('tropas', () => 0)) || '';
+  const tr = o.tropas === false ? '' :
+    tropaLonge(-900, 560, morroE, 44, 5, 0, { h: 30, dx: grito ? (i) => grito * (300 + i * 14) : null, pulo: grito ? t * 9 : 0, inclina: grito ? 18 : 0 }) + tropaLonge(-940, 520, (x) => morroE(x) + 20, 40, 6, 0, { h: 34, dx: grito ? (i) => grito * (340 + i * 16) : null, pulo: grito ? t * 9 + 1 : 0, inclina: grito ? 20 : 0 }) +
+    tropaLonge(1400, 2860, morroD, 44, 7, 1, { h: 30, dx: fuga ? (i) => fuga * (260 + i * 22) : null, pulo: fuga ? t * 11 : 0 }) + tropaLonge(1440, 2900, (x) => morroD(x) + 20, 40, 8, 1, { h: 34, dx: fuga ? (i) => fuga * (300 + i * 24) : null, pulo: fuga ? t * 11 + 2 : 0 });
+  const tendasE = memo('tendasE', () => [[-760, 0.5], [-520, 0.42], [-1050, 0.56]].map(([x, s]) => tent(x, morroE(x) + 4, s, '#E2D2B0', '#BBA680', '#7A5634', OL)).join(''));
+  const tendasD = memo('tendasD', () => [[2700, 0.5], [2460, 0.42], [2980, 0.56]].map(([x, s]) => tent(x, morroD(x) + 4, s, '#D2BEA6', '#A8927C', '#B23A3A', OL)).join(''));
+  L.push(camada(0.55, tendasE + tendasD + `<path d="${cristaC(morroE, -2600, 960)}" fill="#C2AC7C" ${stk(5)}/><path d="${cristaC(morroD, 960, 4600)}" fill="#BCA474" ${stk(5)}/>` +
+    memo('moitas', () => { const r = rng(40); let s = ''; for (let i = 0; i < 26; i++) { const lado = i % 2, x = lado ? 1300 + r() * 2200 : -1500 + r() * 2200, y = (lado ? morroD(x) : morroE(x)) + 50 + r() * 200; s += `<ellipse cx="${f1(x)}" cy="${f1(y)}" rx="${f1(22 + r() * 26)}" ry="${f1(10 + r() * 8)}" fill="${['#8E8A5C', '#9A9862', '#7E7C52'][i % 3]}" stroke="${OL}" stroke-width="2.5" opacity="0.9"/>`; } return s; }) + tr +
+    `<rect x="-3000" y="600" width="8000" height="140" fill="url(#dcNevoa)" opacity="0.55"/>`, desf ? 'dcBlur5' : null));
+  // o fundo do vale
+  L.push(camada(1, memo('terreno' + (o.semRiacho ? 0 : 1), () => terreno(21, 690, {}) + (o.semRiacho ? '' : riachoC())), null));
+  return L;
+}
+// primeiro plano desfocado (pedras e capim nas bordas do quadro), para dar profundidade
+const primeiroPlano = (seed = 3, o = {}) => camada(o.k || 1.5, memo('pp' + seed, () => { const r = rng(seed); let s = ''; for (let i = 0; i < 7; i++) { const x = -900 + i * 620 + r() * 300, y = 1150 + r() * 60, w = 120 + r() * 160; s += `<ellipse cx="${f1(x)}" cy="${f1(y)}" rx="${f1(w)}" ry="${f1(w * 0.55)}" fill="#6E5E48"/>`; for (let j = 0; j < 7; j++) s += `<path d="M ${f1(x + w + j * 16)} ${f1(y + 40)} q ${f1(-10 + j * 6)} ${f1(-120 - r() * 90)} ${f1(-30 + j * 14)} ${f1(-200 - r() * 80)}" fill="none" stroke="#6A6A3C" stroke-width="12" stroke-linecap="round"/>`; } return s; }), 'dcBlur10');
+// poeira: n nuvens que sobem e abrem a partir de (x, y), de t0 em diante
+function poC(t, t0, x, y, o = {}) {
+  const n = o.n || 6, dur = o.dur || 1.4, R = o.r || 60, r = rng(o.seed || 1); let s = '';
+  for (let i = 0; i < n; i++) {
+    const a0 = r(), b0 = r(), c0 = r(), p = prog(t, t0 + i * 0.03, t0 + dur * (0.7 + c0 * 0.5));
+    if (p <= 0 || p >= 1) continue;
+    const e = E.out(p), dx = (a0 - 0.5) * 2 * (o.abre || 3) * R * e + (o.vx || 0) * e, dy = -b0 * R * 1.3 * e - (o.sobe || 0) * e;
+    s += `<circle cx="${f1(x + dx)}" cy="${f1(y + dy)}" r="${f1(R * (0.5 + e * (0.9 + c0)))}" fill="url(#dcPo)" opacity="${r3((1 - p) * (o.op || 0.8))}"/>`;
+  }
+  return s;
+}
+// tremor de câmera que morre: amplitude a partir de t0
+const tremer = (t, t0, amp = 22, dur = 0.7) => { const p = prog(t, t0, t0 + dur); if (t < t0 || p >= 1) return [0, 0]; const k = amp * Math.pow(1 - p, 2); return [Math.sin(t * 71) * k, Math.cos(t * 57) * k]; };
 
 // ---------------------------------------------------------------------- planos (cada planos*.js acrescenta os seus)
 const SHOTS = [], SONS = [];
 const P = (a, b, f, ref = null) => SHOTS.push({ a, b, f, ref });
 const som = (t, nome, vol, dur) => SONS.push(dur ? [t, nome, vol, dur] : [t, nome, vol]);
-
-// ====================================================================== planos1.js
-// Planos 1: o gancho e o gigante no vale de Elá (frases 0 a 26; 1 Samuel 17:1-11; 9:2; 10:23)
-// boca de quem fala: abre no ritmo da narração entre a e b
-const boca = (t, a, b) => falar(t, a, b);
-// fala do personagem durante a frase i (ou um pedaço)
-const falaDe = (t, i) => boca(t, seg(i), fim(i));
-
-// ---------------------------------------------------------------- Golias visto de baixo (gancho e os gritos)
-// horizonte bem baixo, o céu ocupando o quadro, Israel minúsculo ao longe; lança erguida na mão direita
-function golBaixo(t, o = {}) {
-  let s = ceu(t, { y: 70, sol: [330, 190], n: 5, id: o.ceu });
-  s += `<path d="M -1400 935 C -600 905 400 925 1200 910 C 2000 895 2700 925 3300 915 L 3300 1600 L -1400 1600 Z" fill="${o.chao || '#B9A67E'}" ${stk(5)}/>`;
-  for (let i = 0; i < 16; i++) s += soldadoIsr({ x: 90 + i * 30, y: 922 + (i % 2) * 6, s: 0.055, t, noShadow: true }, i);
-  const abre = o.grita ? Math.max(0.35, o.grita) : 0;
-  const ergue = o.ergue ?? 1;   // 0 = lança ao lado do corpo, 1 = erguida
-  const mao = [lerp(150, 176, ergue), lerp(-150, -400, ergue)];
-  s += golias({ x: 1010, y: 1032, s: 1.12, t, bob: resp(t), face: { open: abre, curve: -0.4, brow: [[1, 0], [1, 0]] },
-    armR: { to: mao, bend: 1, prop: lanca({ grossa: true, ang: lerp(4, 8, ergue), emb: lerp(200, 230, ergue), cima: lerp(330, 330, ergue) }), propBack: true } });
-  // pedras em primeiro plano (a câmera está no chão)
-  s += `<ellipse cx="160" cy="1060" rx="230" ry="70" fill="#8E7E62" ${stk(6)}/><ellipse cx="1830" cy="1070" rx="260" ry="80" fill="#857558" ${stk(6)}/>`;
-  return s;
-}
-// ---------------------------------------------------------------- vale com gente no meio
-// figs: função (t) que devolve os bonecos no vale (desenhados depois das tropas)
-function noVale(t, o, figs) { return vale(t, o) + (figs ? figs(t) : ''); }
-
-// ================================================================ 0. "Mandem-me um homem para lutar sozinho comigo."
-P(0, at(1), (t) => {
-  const [cx, cy, z] = camPlano(t, 0, at(1), [1010, 620, 1.12], [1010, 540, 0.99]);
-  return out(olhar(golBaixo(t, { grita: falaDe(t, 0) }), cx, cy, z, ...tremor(t, pw(0, 'homem'), 5, 0.4)));
-}, '1 Samuel 17');
-som(0.05, 'vento_deserto', 0.25, 3.2); som(pw(0, 'homem'), 'tambor', 0.35);
-
-// ================================================================ 1. "O grito atravessa o vale inteiro." Davi e Golias frente a frente, os exércitos ao fundo
-const DAV_V = { x: 690, y: 975, s: 0.5 }, GOL_V = { x: 1250, y: 985, s: 0.93 };
-P(at(1), at(2), (t) => {
-  const s = noVale(t, {}, (t) => davi({ ...DAV_V, t, bob: resp(t), atiradeira: 0, face: { look: [0.8, 0] } }) + golias({ ...GOL_V, t, bob: resp(t, 1), face: { open: 0.15, look: [-0.8, 0] } }));
-  const [cx, cy, z] = camPlano(t, at(1), at(2), [960, 640, 0.9], [960, 690, 1.06]);
-  return out(olhar(s, cx, cy, z));
-});
-som(at(1), 'vento_a', 0.25, 2.2);
-
-// ================================================================ 2. "Quem grita é um gigante de quase três metros, coberto de bronze."
-// Golias inteiro no vale; a câmera sobe dos pés ao capacete; um brilho corre pelo bronze em "bronze"
-function golPe(t, o = {}) {
-  let s = chaoVale(t, { hz: 700, sol: [1500, 160] });
-  s += golias({ x: o.x || 960, y: o.y || 1045, s: o.s || 1.0, t, bob: resp(t), face: o.face || {}, ...(o.extra || {}) });
-  if (o.brilho != null && o.brilho > 0 && o.brilho < 1) { const y = lerp(1000, 520, o.brilho); s += brilho((o.x || 960) + 40, y, 120, 0.6 * Math.sin(PI * o.brilho), 'jzGlowW'); }
-  return s;
-}
-P(at(2), at(3), (t) => {
-  const [cx, cy, z] = camPlano(t, at(2), at(3), [960, 820, 1.35], [960, 560, 0.98]);
-  return out(olhar(golPe(t, { brilho: prog(t, pw(2, 'bronze') - 0.1, pw(2, 'bronze') + 0.7) }), cx, cy, z));
-});
-som(pw(2, 'gigante'), 'passos_terra', 0.4, 1.4);
-
-// ================================================================ 3-4. o exército de Israel na colina, parado
-// uma fileira de soldados de Israel de perto (plano médio), contra o céu
-function linhaIsr(t, o = {}) {
-  let s = ceu(t, { y: 90, sol: o.sol, id: o.ceu });
-  s += `<path d="M -1400 760 C -400 720 800 750 1600 730 C 2400 710 2900 740 3300 750 L 3300 1600 L -1400 1600 Z" fill="#B9A67E" ${stk(6)}/>`;
-  const n = o.n || 7, recua = o.recua || 0, grito = o.grito;
-  for (let k = 0; k < 2; k++) for (let i = 0; i < n; i++) {
-    const j = i + k * n, x = (k ? 270 : 130) + i * 270 - (k ? 0 : 0) - recua * (60 + (j % 3) * 20), y = 790 + (k ? 0 : 230);
-    const sc = k ? 0.42 : 0.6, look = o.look ? o.look(t, j) : [0, 0];
-    s += soldadoIsr({ x, y, s: sc, t, bob: resp(t, j), walk: o.anda ? t * 9 + j : null, medo: o.medo, grito, face: { look, ...(o.face ? o.face(t, j) : {}) }, ang: grito ? 22 : 4 }, j);
-  }
-  return s;
-}
-P(at(3), at(4), (t) => {
-  const [cx, cy, z] = camPlano(t, at(3), at(4), [960, 560, 1.0], [960, 600, 1.1]);
-  return out(olhar(linhaIsr(t, { look: () => [0.6, 0] }), cx, cy, z));
-});
-P(at(4), at(5), (t) => {
-  // "Ninguém se mexe.": de perto, só os olhos andam
-  const [cx, cy, z] = camPlano(t, at(4), at(5), [1060, 640, 1.55], [1060, 640, 1.75]);
-  return out(olhar(linhaIsr(t, { look: (t, j) => [kf(t, [[seg(4), 0.6], [seg(4) + 0.4, -0.5], [fim(4), 0.6]]), 0], face: () => ({ wide: 0.4 }) }), cx, cy, z));
-});
-som(at(3), 'vento_a', 0.2, 3.5);
-
-// ================================================================ 5. "Já faz quarenta dias." O céu passa depressa por cima do vale
-P(at(5), at(6), (t) => {
-  const p = prog(t, at(5), at(6)), sol = [lerp(-200, 2200, p), 260 - 200 * Math.sin(PI * p)];
-  const s = vale(t * 18, { sol }) + golias({ x: 1250, y: 860, s: 0.45, t, face: { open: 0.4 } }) + escuro(0.25 * Math.sin(PI * ((p * 3) % 1)), '#1A1220');
-  const [cx, cy, z] = camPlano(t, at(5), at(6), [960, 600, 1.05], [960, 600, 0.9]);
-  return out(olhar(s, cx, cy, z));
-});
-som(at(5), 'trevas_vento', 0.22, 1.8);
-
-// ================================================================ 6. "de manhã e de tarde, e grita a mesma coisa." de manhã (céu dourado) e de tarde (céu vermelho)
-const T6M = pw(6, 'manhã') - 0.25, T6T = pw(6, 'tarde') - 0.25;
-P(at(6), T6M, (t) => {
-  const [cx, cy, z] = camPlano(t, at(6), T6M, [960, 620, 0.92], [1150, 640, 1.08]);
-  return out(olhar(noVale(t, {}, (t) => golias({ x: 1250, y: 900, s: 0.6, t, walk: t * 5, face: {} })), cx, cy, z));
-});
-P(T6M, T6T, (t) => {
-  const [cx, cy, z] = camPlano(t, T6M, T6T, [1010, 600, 1.12], [1010, 560, 1.0]);
-  return out(olhar(golBaixo(t, { ceu: 'jzSkyGold', grita: boca(t, T6M, T6T) * 0.7 + 0.3 }), cx, cy, z), { vig: 1.1 });
-});
-P(T6T, at(7), (t) => {
-  const [cx, cy, z] = camPlano(t, T6T, at(7), [1010, 560, 1.0], [1010, 600, 1.12]);
-  return out(olhar(golBaixo(t, { ceu: 'jzSkyRed', chao: '#8A6A52', grita: boca(t, T6T, at(7)) * 0.7 + 0.3 }), cx, cy, z), { vig: 1.3 });
-});
-som(pw(6, 'grita'), 'clamor', 0.2);
-
-// ================================================================ 7. "E, em quarenta dias, ninguém teve coragem de ir." de trás da linha de Israel, o vale vazio
-P(at(7), at(8), (t) => {
-  const s = vale(t) + golias({ x: 1320, y: 880, s: 0.42, t, face: {} });
-  const [cx, cy, z] = camPlano(t, at(7), at(8), [300, 560, 1.4], [700, 620, 0.95]);
-  return out(olhar(s, cx, cy, z));
-});
-
-// ================================================================ 8-10. as duas colinas e o vale (17:1-3)
-P(at(8), at(9), (t) => { const [cx, cy, z] = camPlano(t, at(8), at(9), [2150, 520, 1.5], [2000, 540, 1.3]); return out(olhar(vale(t), cx, cy, z)); }, '1 Samuel 17:1-3');
-P(at(9), at(10), (t) => { const [cx, cy, z] = camPlano(t, at(9), at(10), [-150, 520, 1.3], [-50, 540, 1.45]); return out(olhar(vale(t), cx, cy, z)); });
-P(at(10), at(11), (t) => { const [cx, cy, z] = camPlano(t, at(10), at(11), [960, 700, 1.5], [960, 640, 0.72], EZ.snap); return out(olhar(vale(t), cx, cy, z)); });
-som(at(8), 'vento_deserto', 0.2, 6);
-
-// ================================================================ 11. "Do acampamento filisteu sai um guerreiro chamado Golias, da cidade de Gate."
-// Golias desce a colina dos filisteus, andando; a câmera vai atrás
-P(at(11), at(12), (t) => {
-  const p = prog(t, at(11), at(12)), gx = lerp(1980, 1500, p), gy = colinaD(gx) + 40;
-  const s = vale(t) + golias({ x: gx, y: gy, s: 0.32, t, walk: t * 6, face: {} });
-  const [cx, cy, z] = camPlano(t, at(11), at(12), [2000, 560, 1.7], [1560, 640, 1.5]);
-  return out(olhar(s, cx, cy, z));
-}, '1 Samuel 17:4');
-som(at(11), 'passos_terra', 0.35, 4.4);
-
-// ================================================================ 12. "Dois metros e noventa centímetros de altura." ao lado do escudeiro, a câmera sobe
-P(at(12), at(13), (t) => {
-  const s = chaoVale(t, { hz: 700, sol: [1500, 160] }) + golias({ x: 1060, y: 1045, s: 1.0, t, bob: resp(t) }) + escudeiro({ x: 700, y: 1045, s: 0.55, t, bob: resp(t, 2), face: { look: [0.8, -0.5] } });
-  const [cx, cy, z] = camPlano(t, at(12), at(13), [800, 800, 1.3], [960, 560, 0.98]);
-  return out(olhar(s, cx, cy, z));
-});
-
-// ================================================================ 13-16. o equipamento, de perto (17:5-7)
-const GOLD = { x: 960, y: 1045, s: 1.0 };
-const pDe = (bx, by) => noMundo({ ...GOLD, larg: 1.1 }, bx, by);   // ponto do boneco -> quadro
-P(at(13), at(14), (t) => {  // capacete
-  const [hx, hy] = pDe(0, -440), [cx, cy, z] = camPlano(t, at(13), at(14), [hx, hy + 60, 2.2], [hx, hy, 2.6]);
-  return out(olhar(golPe(t, { brilho: prog(t, at(13) + 0.2, at(14)) * 0.3 + 0.7 }), cx, cy, z));
-});
-P(at(14), at(15), (t) => {  // couraça de escamas
-  const [hx, hy] = pDe(0, -250), [cx, cy, z] = camPlano(t, at(14), at(15), [hx, hy - 40, 2.4], [hx, hy + 10, 2.0]);
-  return out(olhar(golPe(t), cx, cy, z));
-});
-const T15D = pw(15, 'dardo') - 0.3;
-P(at(15), T15D, (t) => {  // caneleiras
-  const [hx, hy] = pDe(0, -40), [cx, cy, z] = camPlano(t, at(15), T15D, [hx, hy - 60, 2.5], [hx, hy - 80, 2.8]);
-  return out(olhar(golPe(t), cx, cy, z));
-});
-P(T15D, at(16), (t) => {  // o dardo nas costas, aparecendo atrás do ombro
-  const [hx, hy] = pDe(130, -440), [cx, cy, z] = camPlano(t, T15D, at(16), [hx, hy + 80, 2.0], [hx, hy, 2.3]);
-  return out(olhar(golPe(t), cx, cy, z));
-});
-P(at(16), at(17), (t) => {  // a lança: a câmera sobe pela haste até a ponta de ferro
-  const [hx, hy] = pDe(150, -150), [px, py] = pDe(160, -560), p = prog(t, at(16), at(17));
-  const [cx, cy, z] = camPlano(t, at(16), at(17), [hx, hy, 2.2], [px, py, 2.6]);
-  let s = golPe(t);
-  const tf = pw(16, 'ferro');
-  if (t > tf) s += brilho(px + 8, py - 30, 90, 0.7 * Math.sin(PI * prog(t, tf, tf + 0.8)), 'jzGlowW');
-  return out(olhar(s, cx, cy, z));
-});
-som(at(14), 'espada', 0.15);
-
-// ================================================================ 17. "E, na frente dele, ia o escudeiro." os dois andando
-P(at(17), at(18), (t) => {
-  const p = prog(t, at(17), at(18)), dx = lerp(80, -80, p);
-  const s = chaoVale(t, { hz: 680 }) + golias({ x: 1200 + dx, y: 1010, s: 0.82, t, walk: t * 5 }) + escudeiro({ x: 820 + dx, y: 1030, s: 0.5, t, walk: t * 6 + 1 });
-  const [cx, cy, z] = camPlano(t, at(17), at(18), [1000, 640, 1.08], [960, 620, 0.96]);
-  return out(olhar(s, cx, cy, z));
-});
-som(at(17), 'passos_terra', 0.35, 2.6);
-
-// ================================================================ 18. "Golias para diante das tropas de Israel e grita:"
-P(at(18), at(19), (t) => {
-  const anda = t < pw(18, 'diante'), gx = anda ? lerp(1420, 1300, prog(t, at(18), pw(18, 'diante'))) : 1300;
-  const s = noVale(t, {}, (t) => golias({ x: gx, y: 960, s: 0.72, t, walk: anda ? t * 5 : null, face: { open: t > pw(18, 'grita') ? 0.6 : 0, look: [-0.8, 0] } }));
-  const [cx, cy, z] = camPlano(t, at(18), at(19), [900, 640, 0.9], [1150, 640, 1.08]);
-  return out(olhar(s, cx, cy, z));
-});
-
-// ================================================================ 19-21. os gritos (17:8-10)
-// Golias falando de perto (da cintura para cima), no vale
-function golFala(t, i, a, b, o = {}) {
-  const s = chaoVale(t, { hz: 760, sol: [1600, 140] }) + golias({ x: 960, y: 1200, s: 1.25, t, bob: resp(t), face: { open: boca(t, a, b), brow: [[1, 0], [1, 0]], look: o.look || [-0.4, 0] },
-    armL: o.aponta ? { to: kf2(t, [[a, [-128, -130]], [a + 0.3, [-190, -230]], [a + 0.6, [-250, -330]]]), hand: 'fist' } : { to: [-128, -130], hand: 'fist' } });
-  return s;
-}
-const T19E = pw(19, 'escolham') - 0.2;
-P(at(19), T19E, (t) => { const [cx, cy, z] = camPlano(t, at(19), T19E, [960, 620, 1.0], [960, 600, 1.1]); return out(olhar(golFala(t, 19, seg(19), T19E), cx, cy, z)); }, '1 Samuel 17:8');
-P(T19E, at(20), (t) => { const [cx, cy, z] = camPlano(t, T19E, at(20), [1010, 560, 1.0], [1010, 540, 0.96]); return out(olhar(golBaixo(t, { grita: boca(t, T19E, fim(19)) }), cx, cy, z)); });
-const T20N = pw(20, 'nós') - 0.2, T20T = pw(20, 'todavia') - 0.2, T20V = pw(20, 'vocês') - 0.2;
-P(at(20), T20N, (t) => { const [cx, cy, z] = camPlano(t, at(20), T20N, [960, 600, 1.05], [960, 580, 1.18]); return out(olhar(golFala(t, 20, seg(20), T20N, { look: [-0.8, 0] }), cx, cy, z)); });
-P(T20N, T20T, (t) => { const [cx, cy, z] = camPlano(t, T20N, T20T, [800, 560, 1.2], [900, 580, 1.05]); return out(olhar(linhaIsr(t, { look: () => [0.6, 0], face: () => ({ wide: 0.5 }) }), cx, cy, z)); });
-P(T20T, T20V, (t) => { const [cx, cy, z] = camPlano(t, T20T, T20V, [960, 560, 1.15], [960, 600, 1.0]); return out(olhar(golFala(t, 20, T20T, T20V, { aponta: true }), cx, cy, z)); });
-P(T20V, at(21), (t) => { const [cx, cy, z] = camPlano(t, T20V, at(21), [1010, 600, 1.08], [1010, 560, 0.98]); return out(olhar(golBaixo(t, { grita: boca(t, T20V, fim(20)) }), cx, cy, z)); });
-P(at(21), at(22), (t) => {
-  const tf = pw(21, 'desafio'), [cx, cy, z] = camPlano(t, at(21), at(22), [1010, 640, 1.2], [1010, 540, 0.97], EZ.snap);
-  return out(olhar(golBaixo(t, { grita: Math.max(0.5, falaDe(t, 21)) }), cx, cy, z, ...tremor(t, tf, 8, 0.5)), { vig: 1.2 });
-});
-som(pw(21, 'desafio'), 'tambor', 0.4); som(at(21), 'clamor', 0.18);
-
-// ================================================================ 22-26. Saul ouve (17:11; 9:2; 10:23)
-// a frente da tenda do rei, no alto da colina de Israel: Saul, Abner e soldados
-function tendaSaul(t, o = {}) {
-  let s = acampamento(t, o) + tendaRei(960, 700, 0.9);
-  if (o.extra) s += o.extra(t);
-  return s;
-}
-const SAUL_P = { x: 960, y: 1010, s: 0.95 };
-P(at(22), at(23), (t) => {
-  const vira = kf(t, [[at(22), 0], [pw(22, 'ouve'), 0], [pw(22, 'ouve') + 0.35, 1]]);
-  const s = tendaSaul(t, { extra: (t) => abner({ x: 1330, y: 1000, s: 0.8, t, bob: resp(t, 3), face: { look: [-0.5, 0] } }) + saul({ ...SAUL_P, t, bob: resp(t), face: { look: [lerp(0, 0.9, vira), 0] }, tilt: 4 * vira }) });
-  const [cx, cy, z] = camPlano(t, at(22), at(23), [960, 640, 0.95], [1000, 600, 1.12]);
-  return out(olhar(s, cx, cy, z));
-}, '1 Samuel 17:11');
-P(at(23), at(24), (t) => {   // o mais alto do povo, no meio dos soldados
-  const s = tendaSaul(t, { extra: (t) => [[560, 0], [760, 1], [1170, 2], [1370, 3]].map(([x, i]) => soldadoIsr({ x, y: 1010, s: 0.62, t, bob: resp(t, i), face: { look: [x < 960 ? 0.6 : -0.6, -0.5] } }, i)).join('') + saul({ x: 965, y: 1015, s: 1.0, t, bob: resp(t) }) });
-  const [cx, cy, z] = camPlano(t, at(23), at(24), [965, 760, 1.25], [965, 560, 0.98]);
-  return out(olhar(s, cx, cy, z));
-}, '1 Samuel 9:2');
-P(at(24), at(25), (t) => {   // os mais altos batiam nos ombros dele: dois soldados encostados nele, a cabeça na altura do ombro
-  const sS = 1.0, sx = 0.6;
-  const s = tendaSaul(t, { extra: (t) => soldadoIsr({ x: 700, y: 1015, s: sx, t, face: { look: [0.6, -0.6] } }, 1) + soldadoIsr({ x: 1230, y: 1015, s: sx, t, face: { look: [-0.6, -0.6] } }, 2) + saul({ x: 965, y: 1015, s: sS, t, bob: resp(t) }) });
-  const [cx, cy, z] = camPlano(t, at(24), at(25), [965, 620, 1.18], [965, 640, 1.04]);
-  return out(olhar(s, cx, cy, z));
-});
-const T25S = pw(25, 'saul') - 0.25;
-P(at(25), T25S, (t) => {
-  const [cx, cy, z] = camPlano(t, at(25), T25S, [1010, 600, 1.0], [1010, 580, 1.1]);
-  return out(olhar(golBaixo(t, { grita: 0.6 + 0.3 * Math.sin(t * 9) }), cx, cy, z));
-});
-P(T25S, at(26), (t) => {   // Saul atônito e apavorado, de perto
-  const m = E.out(prog(t, T25S, T25S + 0.4));
-  const s = tendaSaul(t, { extra: (t) => saul({ ...SAUL_P, t, bob: resp(t), lean: -2 * m, face: { wide: 0.9 * m, brow: [[-0.7 * m, 0.6 * m], [-0.7 * m, 0.6 * m]], mouth: m > 0.5 ? 'o' : null, open: 0.2, sweat: m > 0.5, t } }) });
-  const [cx, cy, z] = camPlano(t, T25S, at(26), [960, 640, 1.5], [960, 620, 1.9]);
-  return out(olhar(s, cx, cy, z));
-});
-P(at(26), at(27), (t) => {   // e todo o exército com ele: a fileira recua
-  const r = E.out(prog(t, at(26), at(26) + 0.8));
-  const [cx, cy, z] = camPlano(t, at(26), at(27), [960, 600, 1.12], [960, 600, 0.98]);
-  return out(olhar(linhaIsr(t, { medo: true, recua: r, anda: t < at(26) + 0.8 }), cx, cy, z));
-});
-som(T25S, 'coracao', 0.3); som(at(26), 'passos_terra', 0.25, 1.2);
-
-
-// ====================================================================== planos2.js
-// Planos 2: o caçula de Belém e a unção (frases 27 a 40; 1 Samuel 17:12-15; 16:1-13)
-const OV_CAMPO = [[300, 900, 0.62], [520, 950, 0.7, -1], [1380, 930, 0.66], [1600, 980, 0.72, -1], [1180, 1010, 0.75], [760, 1020, 0.78, -1], [1800, 900, 0.6]];
-const DAV_C = { x: 960, y: 1000, s: 0.78 };
-
-// ================================================================ 27. "Longe dali, em Belém, um velho chamado Jessé tinha oito filhos."
-const T27J = pw(27, 'velho') - 0.2;
-P(at(27), T27J, (t) => { const [cx, cy, z] = camPlano(t, at(27), T27J, [1500, 480, 2.0], [1300, 560, 1.2]); return out(olhar(campoBelem(t) + ovelhas(t, OV_CAMPO.slice(0, 4)), cx, cy, z)); }, '1 Samuel 17:12');
-P(T27J, at(28), (t) => {   // Jessé na porta de casa, com os oito filhos (os sete mais velhos e o caçula longe)
-  let s = casaJesse(t) + boneco({ x: 960, y: 1000, s: 0.82, t, bob: resp(t), lean: -3, c: JESSE, armL: { to: [-118, -150], bend: -1, prop: bordao(), propBack: true } });
-  const [cx, cy, z] = camPlano(t, T27J, at(28), [960, 640, 1.35], [960, 620, 1.1]);
-  return out(olhar(s, cx, cy, z));
-});
-som(at(27), 'passaros', 0.2, 4.8); som(at(27) + 0.4, 'ovelha', 0.18);
-
-// ================================================================ 28. "Os três mais velhos estavam no exército de Saul." os três de lança, saindo de casa
-P(at(28), at(29), (t) => {
-  const p = prog(t, at(28), at(29));
-  let s = casaJesse(t);
-  [0, 1, 2].forEach((i) => { s += soldadoIsr({ x: 620 + i * 300 - 160 * p, y: 990 + (i % 2) * 20, s: 0.7, t, walk: t * 6 + i, c: i === 0 ? ELIABE : IRMAO(i) }, i); });
-  const [cx, cy, z] = camPlano(t, at(28), at(29), [960, 620, 1.05], [880, 640, 1.18]);
-  return out(olhar(s, cx, cy, z));
-});
-som(at(28), 'passos_terra', 0.3, 2.6);
-
-// ================================================================ 29-31. o caçula com as ovelhas
-P(at(29), at(30), (t) => { const [cx, cy, z] = camPlano(t, at(29), at(30), [960, 560, 0.85], [960, 680, 1.05]); return out(olhar(campoBelem(t) + ovelhas(t, OV_CAMPO) + davi({ ...DAV_C, t, bob: resp(t), face: { look: [-0.4, 0.3] } }), cx, cy, z)); });
-P(at(30), at(31), (t) => { const [cx, cy, z] = camPlano(t, at(30), at(31), [960, 680, 1.15], [960, 640, 1.45]); return out(olhar(campoBelem(t) + ovelhas(t, OV_CAMPO) + davi({ ...DAV_C, t, bob: resp(t), face: { look: [0, 0], curve: 0.4 } }), cx, cy, z)); });
-P(at(31), at(32), (t) => {   // "ruivo, de belos olhos e boa aparência" (16:12): de perto, o sorriso
-  const [cx, cy, z] = camPlano(t, at(31), at(32), [960, 640, 1.9], [960, 690, 2.3]);
-  return out(olhar(campoBelem(t) + davi({ ...DAV_C, t, bob: resp(t), face: { curve: 0.7, eyes: t > pw(31, 'olhos') && t < pw(31, 'olhos') + 0.6 ? null : null, look: [0.2, 0] } }), cx, cy, z));
-}, '1 Samuel 16:12');
-som(at(29), 'ovelha', 0.25); som(at(31), 'brisa', 0.2, 3);
-
-// ================================================================ 32-37. Samuel na casa de Jessé (16:4-11)
-// Samuel à esquerda; Jessé ao lado; os filhos passam na frente dele, um por um
-const SAM = { x: 520, y: 1005, s: 0.92 };
-const samuel = (o) => boneco({ ...SAM, ...o, c: SAMUEL, armL: o.armL || { to: [-118, -150], bend: -1, prop: cajado({ cima: 230 }), propBack: true }, armR: o.armR || { to: [112, -140] } });
-P(at(32), at(33), (t) => {   // Samuel chega andando
-  const p = E.out(prog(t, at(32), at(33) - 0.4)), x = lerp(220, SAM.x, p);
-  const s = casaJesse(t) + boneco({ x: 1500, y: 1000, s: 0.82, t, lean: -3, c: JESSE, face: { look: [-0.7, 0] }, armL: { to: [-118, -150], bend: -1, prop: bordao(), propBack: true } }) + samuel({ x, t, walk: p < 1 ? t * 6 : null });
-  const [cx, cy, z] = camPlano(t, at(32), at(33), [900, 640, 0.95], [960, 620, 1.05]);
-  return out(olhar(s, cx, cy, z));
-}, '1 Samuel 16:4');
-P(at(33), at(34), (t) => {   // Eliabe, alto, na frente de Samuel; Samuel olha para cima
-  const s = casaJesse(t) + boneco({ x: 1100, y: 1005, s: 0.98, t, bob: resp(t), c: ELIABE, face: { look: [-0.6, 0], curve: 0.3 } }) + samuel({ t, bob: resp(t, 2), face: { look: [0.7, -0.6] } });
-  const [cx, cy, z] = camPlano(t, at(33), at(34), [800, 560, 1.15], [820, 580, 1.3]);
-  return out(olhar(s, cx, cy, z));
-}, '1 Samuel 16:6');
-P(at(34), at(35), (t) => {   // "O homem vê a aparência, mas o Senhor vê o coração." (16:7): Samuel para e baixa os olhos
-  const s = casaJesse(t) + boneco({ x: 1100, y: 1005, s: 0.98, t, bob: resp(t), c: ELIABE, face: { look: [-0.6, 0] } }) + samuel({ t, bob: resp(t, 2), tilt: kf(t, [[pw(34, 'coração') - 0.4, 0], [pw(34, 'coração'), -6]]), face: { look: [0.4, kf(t, [[seg(34), -0.5], [pw(34, 'senhor'), 0.5]])], lid: 0.3 } });
-  const [cx, cy, z] = camPlano(t, at(34), at(35), [660, 640, 1.6], [620, 600, 1.9]);
-  return out(olhar(s, cx, cy, z));
-}, '1 Samuel 16:7');
-P(at(35), at(37), (t) => {   // "Jessé foi trazendo os filhos, um por um. E nenhum deles era o escolhido.": sete passam na frente de Samuel
-  let s = casaJesse(t) + samuel({ t, bob: resp(t, 2), face: { look: [0.6, 0] } });
-  const T = at(35), D = (at(37) - T) / 7;
-  for (let i = 0; i < 7; i++) {
-    const p = prog(t, T + i * D - 0.3, T + i * D + D * 1.6);
-    if (p <= 0 || p >= 1) continue;
-    s += boneco({ x: lerp(1900, 700, p), y: 1005, s: 0.86 + (i === 0 ? 0.1 : 0), t, walk: t * 6 + i, c: i === 0 ? ELIABE : IRMAO(i), face: { look: [-0.6, 0] } });
-  }
-  const [cx, cy, z] = camPlano(t, at(35), at(37), [960, 620, 1.0], [880, 640, 1.12]);
-  return out(olhar(s, cx, cy, z));
-}, '1 Samuel 16:10');
-P(at(37), at(38), (t) => {   // mandam buscar o caçula no campo: Davi vem correndo, com o cajado
-  const p = prog(t, at(37), at(38));
-  const s = campoBelem(t) + ovelhas(t, OV_CAMPO.slice(2)) + davi({ x: lerp(1300, 900, p), y: 1000, s: 0.7, t, walk: t * 9, face: { look: [-0.6, 0] } });
-  const [cx, cy, z] = camPlano(t, at(37), at(38), [1150, 640, 1.2], [960, 640, 1.0]);
-  return out(olhar(s, cx, cy, z));
-});
-som(at(32), 'passos_terra', 0.3, 2); som(at(35), 'passos_terra', 0.25, 4); som(at(37), 'corrida', 0.3, 3.5);
-
-// ================================================================ 38. "Samuel pegou o chifre cheio de óleo e ungiu Davi ali mesmo, na frente dos irmãos." (16:13)
-// Samuel ergue o chifre por cima da cabeça de Davi (a mão fica acima e ao lado, longe das duas cabeças) e o óleo pinga
-const DAV_U = { x: 1040, y: 1005, s: 0.76 }, SAM_U = { x: 760, y: 1005, s: 1.0 };
-function uncao(t, o = {}) {
-  let s = casaJesse(t);
-  // os irmãos ao fundo, olhando
-  [[1380, 0], [1560, 1], [1740, 2], [1250, 3]].forEach(([x, i]) => { s += boneco({ x, y: 940, s: 0.66, t, c: i === 0 ? ELIABE : IRMAO(i), face: { look: [-0.7, 0] }, noShadow: false }); });
-  s += boneco({ x: 300, y: 960, s: 0.74, t, lean: -3, c: JESSE, face: { look: [0.7, 0] }, armL: { to: [-118, -150], bend: -1, prop: bordao(), propBack: true } });
-  // a mão de Samuel: do lado (repouso) ao alto (acima e à esquerda da cabeça de Davi), por uma chave no meio
-  const e = o.ergue || 0;
-  const alvo = kf2(e, [[0, [112, -140]], [0.5, [175, -290]], [1, [190, -420]]]);
-  const ang = lerp(0, 112, clamp((e - 0.6) / 0.4));
-  s += davi({ ...DAV_U, t, bob: resp(t), semCajado: true, tilt: -4 * e, face: { look: [-0.3, -0.6 * e], lid: 0.4 * e } });
-  s += samuel({ ...SAM_U, t, armL: { to: [-112, -150] }, armR: { to: alvo, bend: 1, prop: chifre(ang, o.pinga || 0, t) }, face: { look: [0.6, -0.2] } });
-  return s;
-}
-const T38U = pw(38, 'ungiu');
-P(at(38), at(39), (t) => {
-  const e = E.inOut(prog(t, pw(38, 'chifre') - 0.2, T38U)), pinga = prog(t, T38U, T38U + 0.3) * (1 - prog(t, fim(38) - 0.2, fim(38) + 0.3));
-  const [cx, cy, z] = camPlano(t, at(38), at(39), [900, 620, 1.05], [900, 560, 1.35]);
-  return out(olhar(uncao(t, { ergue: e, pinga }), cx, cy, z));
-}, '1 Samuel 16:13');
-som(T38U, 'oleo', 0.4);
-
-// ================================================================ 39. "E, a partir daquele dia, o Espírito do Senhor veio sobre ele." (16:13) uma luz que vem do céu sobre o campo (sem auréola)
-P(at(39), at(40), (t) => {
-  const p = prog(t, pw(39, 'espírito') - 0.2, fim(39));
-  let s = campoBelem(t, { ceu: 'jzSkyGold', sol: [960, 120] }) + ovelhas(t, OV_CAMPO.slice(0, 3)) + davi({ ...DAV_C, t, bob: resp(t), face: { look: [0, -0.6], curve: 0.3 } });
-  s = `<rect x="-800" y="-800" width="3600" height="2800" fill="#000" opacity="0"/>` + s + `<path d="M 760 -200 L 1160 -200 L 1260 1100 L 660 1100 Z" fill="url(#jzBeam)" opacity="${r3(0.55 * E.out(p))}"/>`;
-  const [cx, cy, z] = camPlano(t, at(39), at(40), [960, 560, 1.25], [960, 600, 0.95]);
-  return out(olhar(s, cx, cy, z));
-});
-som(pw(39, 'espírito'), 'luz_surge', 0.3);
-// ================================================================ 40. "Mas Davi voltou pras ovelhas."
-P(at(40), at(41), (t) => {
-  const p = prog(t, at(40), at(41));
-  const s = campoBelem(t) + ovelhas(t, OV_CAMPO) + davi({ x: lerp(800, 1000, p), y: 1000, s: 0.62, t, walk: t * 5, face: { look: [0.5, 0.4] } });
-  const [cx, cy, z] = camPlano(t, at(40), at(41), [960, 660, 1.2], [960, 620, 0.9]);
-  return out(olhar(s, cx, cy, z));
-});
-som(at(40), 'ovelha', 0.25);
-
-
-// ====================================================================== planos3.js
-// Planos 3: Davi chega ao acampamento (frases 41 a 60; 1 Samuel 17:17-31)
-const JES_C = { x: 760, y: 1005, s: 0.86 };
-const jesse = (o) => boneco({ ...JES_C, ...o, lean: -3, c: JESSE, face: { open: o.fala || 0, ...(o.face || {}) }, armL: { to: [-118, -150], bend: -1, prop: bordao(), propBack: true }, armR: o.armR || { to: [112, -140] } });
-
-// ================================================================ 41. "Um dia, Jessé chama o filho mais novo." (17:17)
-P(at(41), at(42), (t) => {
-  // o braço de Jessé acena para o lado de fora (a mão não passa na frente do corpo)
-  const ac = Math.sin(PI * prog(t, pw(41, 'chama') - 0.1, fim(41) + 0.2));
-  const s = casaJesse(t) + jesse({ t, bob: resp(t), armR: { to: [lerp(112, 200, ac), lerp(-140, -260, ac)] }, face: { look: [0.6, 0] } }) + davi({ x: 1260, y: 1005, s: 0.76, t, bob: resp(t, 1), face: { look: [-0.7, 0] } });
-  const [cx, cy, z] = camPlano(t, at(41), at(42), [1000, 640, 1.2], [1000, 620, 1.02]);
-  return out(olhar(s, cx, cy, z));
-}, '1 Samuel 17:17');
-
-// ================================================================ 42-43. as ordens de Jessé: o cesto com grãos, pães e queijos
-// Jessé segura o cesto pela alça, do lado de fora do corpo; depois, o cesto já na mão de Davi (corte, sem passar de mão em mão)
-const T42L = pw(42, 'leveos') - 0.2;
-P(at(42), T42L, (t) => {
-  const s = casaJesse(t) + jesse({ t, bob: resp(t), fala: falar(t, seg(42), T42L), armR: { to: [170, -170], prop: cesto() }, face: { look: [0.6, 0] } }) + davi({ x: 1260, y: 1005, s: 0.76, t, bob: resp(t, 1), face: { look: [-0.7, 0.3] } });
-  const [cx, cy, z] = camPlano(t, at(42), T42L, [900, 620, 1.25], [900, 600, 1.45]);
-  return out(olhar(s, cx, cy, z));
-});
-P(T42L, at(43), (t) => {
-  const s = casaJesse(t) + jesse({ t, bob: resp(t), fala: falar(t, T42L, fim(42)), face: { look: [0.6, 0] } }) + davi({ x: 1260, y: 1005, s: 0.76, t, bob: resp(t, 1), armR: { to: [150, -160], prop: cesto() }, face: { look: [-0.7, 0] } });
-  const [cx, cy, z] = camPlano(t, T42L, at(43), [1000, 640, 1.05], [1060, 620, 1.2]);
-  return out(olhar(s, cx, cy, z));
-});
-const T43V = pw(43, 'veja') - 0.2;
-P(at(43), T43V, (t) => {
-  const s = casaJesse(t) + jesse({ t, bob: resp(t), fala: falar(t, seg(43), T43V), face: { look: [0.6, 0] } }) + davi({ x: 1260, y: 1005, s: 0.76, t, bob: resp(t, 1), armR: { to: [150, -160], prop: cesto() }, face: { look: [-0.7, 0] } });
-  const [cx, cy, z] = camPlano(t, at(43), T43V, [1100, 640, 1.35], [1000, 620, 1.15]);
-  return out(olhar(s, cx, cy, z));
-});
-P(T43V, at(44), (t) => {   // "Veja como estão seus irmãos.": Jessé de perto, preocupado
-  const s = casaJesse(t) + jesse({ t, bob: resp(t), fala: falar(t, T43V, fim(43)), face: { look: [0.6, 0], brow: [[-0.5, 0.4], [-0.5, 0.4]] } });
-  const [cx, cy, z] = camPlano(t, T43V, at(44), [760, 600, 1.9], [760, 590, 2.2]);
-  return out(olhar(s, cx, cy, z));
-});
-
-// ================================================================ 44. "Davi levanta de madrugada, deixa o rebanho com outro pastor e parte." (17:20)
-const T44D = pw(44, 'deixa') - 0.2, T44P = pw(44, 'parte') - 0.15;
-P(at(44), T44D, (t) => {
-  const s = campoBelem(t, { ceu: 'jzSkyGold', sol: [300, 640] }) + escuro(0.18, '#2A1830') + ovelhas(t, OV_CAMPO.slice(0, 5)) + davi({ ...DAV_C, t, bob: resp(t), armR: { to: [150, -160], prop: cesto() }, face: { look: [0.3, 0], lid: 0.3 } });
-  const [cx, cy, z] = camPlano(t, at(44), T44D, [960, 560, 0.95], [960, 600, 1.1]);
-  return out(olhar(s, cx, cy, z));
-});
-P(T44D, T44P, (t) => {
-  const s = campoBelem(t, { ceu: 'jzSkyGold', sol: [300, 600] }) + escuro(0.12, '#2A1830') + ovelhas(t, OV_CAMPO.slice(0, 5)) +
-    boneco({ x: 640, y: 1000, s: 0.78, t, bob: resp(t, 2), c: PASTOR2, armL: { to: [-118, -150], bend: -1, prop: cajado(), propBack: true }, face: { look: [0.7, 0], curve: 0.3 } }) +
-    davi({ x: 1100, y: 1000, s: 0.76, t, bob: resp(t), armR: { to: [150, -160], prop: cesto() }, face: { look: [-0.7, 0], curve: 0.3 } });
-  const [cx, cy, z] = camPlano(t, T44D, T44P, [870, 620, 1.2], [870, 620, 1.05]);
-  return out(olhar(s, cx, cy, z));
-});
-P(T44P, at(45), (t) => {
-  const p = prog(t, T44P, at(45));
-  const s = campoBelem(t, { ceu: 'jzSkyGold', sol: [300, 560] }) + escuro(0.06, '#2A1830') + davi({ x: lerp(900, 1500, p), y: 980, s: 0.55, t, walk: t * 7, armR: { to: [150, -160], prop: cesto() }, face: { look: [0.6, 0] } });
-  const [cx, cy, z] = camPlano(t, T44P, at(45), [1000, 600, 1.0], [1250, 600, 1.15]);
-  return out(olhar(s, cx, cy, z));
-});
-som(at(44), 'passaros', 0.18, 2); som(T44P, 'passos_terra', 0.3, 2);
-
-// ================================================================ 45. "Chega no acampamento bem na hora em que o exército sai pra linha de batalha, com grito de guerra." (17:20)
-const T45G = pw(45, 'grito') - 0.25;
-P(at(45), T45G, (t) => {
-  const p = prog(t, at(45), T45G);
-  let s = acampamento(t);
-  for (let i = 0; i < 6; i++) s += soldadoIsr({ x: 1200 + i * 150 + 300 * p, y: 900 + (i % 2) * 30, s: 0.5, t, walk: t * 8 + i }, i);
-  s += davi({ x: lerp(400, 640, p), y: 1010, s: 0.7, t, walk: t * 6, armR: { to: [150, -160], prop: cesto() }, face: { look: [0.6, 0] } });
-  const [cx, cy, z] = camPlano(t, at(45), T45G, [800, 620, 1.1], [1000, 620, 0.98]);
-  return out(olhar(s, cx, cy, z));
-});
-P(T45G, at(46), (t) => {
-  const [cx, cy, z] = camPlano(t, T45G, at(46), [960, 620, 1.2], [960, 600, 1.0], EZ.snap);
-  return out(olhar(linhaIsr(t, { grito: true, look: () => [0.6, 0] }), cx, cy, z, ...tremor(t, T45G + 0.1, 6, 0.5)));
-});
-som(T45G, 'clamor', 0.45); som(at(45), 'passos_terra', 0.3, 2.5);
-
-// ================================================================ 46. "Israel de um lado. Os filisteus do outro." (17:21)
-const T46F = pw(46, 'os') - 0.2;
-P(at(46), T46F, (t) => { const [cx, cy, z] = camPlano(t, at(46), T46F, [-80, 520, 1.5], [0, 540, 1.35]); return out(olhar(vale(t), cx, cy, z)); }, '1 Samuel 17:21');
-P(T46F, at(47), (t) => { const [cx, cy, z] = camPlano(t, T46F, at(47), [2000, 540, 1.35], [2080, 520, 1.5]); return out(olhar(vale(t), cx, cy, z)); });
-
-// ================================================================ 47. "Davi deixa a carga com quem cuidava dos suprimentos e corre até a linha, procurando os irmãos." (17:22)
-const T47C = pw(47, 'corre') - 0.2;
-P(at(47), T47C, (t) => {
-  // o cesto já está no chão, junto da carroça; o guarda dos suprimentos de pé ao lado
-  const s = acampamento(t) + carroca(700, 1000, 0.9) + cesto()(930, 900) + boneco({ x: 520, y: 1010, s: 0.74, t, bob: resp(t, 3), c: IRMAO(5), face: { look: [0.6, 0] } }) +
-    davi({ x: 1180, y: 1010, s: 0.72, t, bob: resp(t), face: { look: [0.6, 0] } });
-  const [cx, cy, z] = camPlano(t, at(47), T47C, [900, 640, 1.1], [960, 620, 1.0]);
-  return out(olhar(s, cx, cy, z));
-});
-P(T47C, at(48), (t) => {
-  const p = prog(t, T47C, at(48));
-  const s = acampamento(t) + davi({ x: lerp(500, 1500, p), y: 1010, s: 0.7, t, walk: t * 11, lean: 6, face: { look: [0.7, 0] } });
-  const [cx, cy, z] = camPlano(t, T47C, at(48), [800, 620, 1.05], [1300, 620, 1.05]);
-  return out(olhar(s, cx, cy, z));
-});
-som(T47C, 'corrida', 0.35, 2.6);
-
-// ================================================================ 48-60. na linha de batalha: Davi, os irmãos e os soldados
-// a fileira de Israel na crista de perto, com Davi no meio dela. o.dav: opções de Davi; o.eli: de Eliabe; o.sol: de um soldado
-const DAV_L = { x: 960, y: 1015, s: 0.7 }, ELI_L = { x: 600, y: 1015, s: 0.9 }, SOL_L = { x: 1400, y: 1015, s: 0.86 };
-function naLinha(t, o = {}) {
-  let s = ceu(t, { y: 90 }) + `<path d="M -1400 760 C -400 720 800 750 1600 730 C 2400 710 2900 740 3300 750 L 3300 1600 L -1400 1600 Z" fill="#B9A67E" ${stk(6)}/>`;
-  // soldados ao fundo (menores), parados ou fugindo
-  for (let i = 0; i < 8; i++) {
-    const foge = o.fogem ? E.inOut(prog(t, o.fogem + i * 0.05, o.fogem + 1.6)) : 0;
-    const x = -200 + i * 290 - foge * 1100, emPe = foge > 0 && foge < 1;
-    s += soldadoIsr({ x, y: 800, s: 0.4, t, walk: emPe ? t * 12 + i : null, flip: foge > 0, medo: o.fogem && t > o.fogem, face: { look: [o.fogem ? -0.6 : 0.5, 0] } }, i + 3);
-  }
-  if (o.eli !== false) s += soldadoIsr({ ...ELI_L, c: ELIABE, t, bob: resp(t, 1), ...(o.eli || {}) }, 0);
-  if (o.sol !== false) s += soldadoIsr({ ...SOL_L, t, bob: resp(t, 2), ...(o.sol || {}) }, 2);
-  s += davi({ ...DAV_L, t, bob: resp(t), semCajado: true, ...(o.dav || {}) });
-  return s;
-}
-const T48G = pw(48, 'gigante') - 0.25;
-P(at(48), T48G, (t) => {
-  const s = naLinha(t, { dav: { face: { open: falar(t, seg(48), T48G) * 0.6, look: [-0.6, 0], curve: 0.4 } }, eli: { face: { look: [0.6, 0] } }, sol: { face: { look: [-0.6, 0] } } });
-  const [cx, cy, z] = camPlano(t, at(48), T48G, [900, 640, 1.2], [900, 630, 1.35]);
-  return out(olhar(s, cx, cy, z));
-}, '1 Samuel 17:23');
-P(T48G, at(49), (t) => {
-  const p = prog(t, T48G, at(49)), gx = lerp(1700, 1560, p);
-  const s = vale(t) + golias({ x: gx, y: colinaD(gx) + 60, s: 0.34, t, walk: t * 5 });
-  const [cx, cy, z] = camPlano(t, T48G, at(49), [1400, 560, 1.2], [1560, 560, 1.7]);
-  return out(olhar(s, cx, cy, z));
-});
-P(at(49), at(50), (t) => { const [cx, cy, z] = camPlano(t, at(49), at(50), [960, 640, 1.0], [960, 600, 1.12]); return out(olhar(golFala(t, 49, pw(49, 'grita'), fim(49), { aponta: true }), cx, cy, z)); });
-P(at(50), at(51), (t) => {   // "E Davi ouve.": Davi de perto, sério
-  const s = naLinha(t, { dav: { face: { look: [0.8, -0.1], brow: [[0.3, 0], [0.3, 0]] } }, eli: { face: { look: [0.6, 0], wide: 0.5 } }, sol: { face: { look: [0.6, 0], wide: 0.5 } } });
-  const [cx, cy, z] = camPlano(t, at(50), at(51), [960, 640, 1.9], [960, 650, 2.15]);
-  return out(olhar(s, cx, cy, z));
-});
-som(T48G, 'passos_terra', 0.35, 2); som(pw(49, 'grita'), 'clamor', 0.2);
-// ================================================================ 51. "os soldados em volta dele fogem com muito medo." (17:24)
-P(at(51), at(52), (t) => {
-  const tf = pw(51, 'fogem') - 0.3, foge = E.inOut(prog(t, tf, tf + 1.2));
-  const s = naLinha(t, { fogem: tf, eli: { x: ELI_L.x - 700 * foge, walk: foge > 0 && foge < 1 ? t * 12 : null, flip: foge > 0, medo: t > tf }, sol: { x: SOL_L.x - 1300 * foge, walk: foge > 0 && foge < 1 ? t * 12 + 1 : null, flip: foge > 0, medo: t > tf }, dav: { face: { look: [-0.5, 0] } } });
-  const [cx, cy, z] = camPlano(t, at(51), at(52), [960, 620, 1.15], [960, 620, 0.98]);
-  return out(olhar(s, cx, cy, z));
-}, '1 Samuel 17:24');
-som(pw(51, 'fogem'), 'corrida', 0.4, 2);
-// ================================================================ 52. o que os soldados dizem (17:25)
-const T52R = pw(52, 'rei') - 0.3;
-P(at(52), T52R, (t) => {
-  // um soldado aponta para o vale com o braço de fora (a mão vai por cima, longe do rosto)
-  const ap = E.inOut(prog(t, seg(52), seg(52) + 0.5));
-  const s = naLinha(t, { eli: false, sol: { face: { open: falar(t, seg(52), T52R), look: [-0.6, 0], wide: 0.4 }, armR: { to: [lerp(118, 240, ap), lerp(-150, -300, ap)], bend: 1 } }, dav: { face: { look: [0.6, 0] } } });
-  const [cx, cy, z] = camPlano(t, at(52), T52R, [1100, 640, 1.3], [1120, 620, 1.45]);
-  return out(olhar(s, cx, cy, z));
-});
-P(T52R, at(53), (t) => {
-  const s = naLinha(t, { eli: false, sol: { face: { open: falar(t, T52R, fim(52)), look: [-0.6, 0] } }, dav: { face: { look: [0.6, 0], brow: [[0, 0.5], [0, 0.5]] } } });
-  const [cx, cy, z] = camPlano(t, T52R, at(53), [1100, 620, 1.45], [1060, 640, 1.2]);
-  return out(olhar(s, cx, cy, z));
-});
-// ================================================================ 53-54. Davi pergunta (17:26)
-P(at(53), at(54), (t) => {
-  const s = naLinha(t, { eli: false, dav: { face: { look: [0.6, 0] } }, sol: { face: { look: [-0.6, 0] } } });
-  const [cx, cy, z] = camPlano(t, at(53), at(54), [1060, 640, 1.2], [1060, 620, 1.05]);
-  return out(olhar(s, cx, cy, z));
-}, '1 Samuel 17:26');
-const T54Q = pw(54, 'quem') - 0.2;
-P(at(54), T54Q, (t) => {
-  const s = naLinha(t, { eli: false, dav: { face: { open: falar(t, seg(54), T54Q), look: [0.6, 0] } }, sol: { face: { look: [-0.6, 0] } } });
-  const [cx, cy, z] = camPlano(t, at(54), T54Q, [960, 620, 1.7], [960, 620, 1.9]);
-  return out(olhar(s, cx, cy, z));
-});
-P(T54Q, at(55), (t) => {
-  // Davi aponta para o vale (lado de fora do corpo); a mão sobe pela lateral, longe do rosto
-  const ap = E.inOut(prog(t, T54Q, T54Q + 0.5));
-  const s = naLinha(t, { eli: false, dav: { armR: { to: [lerp(108, 250, ap), lerp(-132, -300, ap)], bend: 1 }, face: { open: falar(t, T54Q, fim(54)), look: [0.8, 0], brow: [[0.5, 0], [0.5, 0]] } }, sol: { face: { look: [-0.6, 0] } } });
-  const [cx, cy, z] = camPlano(t, T54Q, at(55), [1000, 640, 1.35], [1000, 620, 1.15]);
-  return out(olhar(s, cx, cy, z));
-});
-// ================================================================ 55-58. Eliabe (17:28-29)
-P(at(55), at(56), (t) => {
-  const vira = E.inOut(prog(t, pw(55, 'escuta') - 0.4, pw(55, 'escuta')));
-  const s = naLinha(t, { sol: false, eli: { face: { look: [lerp(-0.3, 0.8, vira), 0] } }, dav: { face: { look: [0.6, 0], open: 0.2 } } });
-  const [cx, cy, z] = camPlano(t, at(55), at(56), [800, 620, 1.2], [700, 600, 1.45]);
-  return out(olhar(s, cx, cy, z));
-}, '1 Samuel 17:28');
-P(at(56), at(57), (t) => {
-  const s = naLinha(t, { sol: false, eli: { face: { look: [0.8, 0], brow: [[1, 0], [1, 0]], curve: -0.5 } } });
-  const [cx, cy, z] = camPlano(t, at(56), at(57), [640, 600, 1.9], [640, 590, 2.2]);
-  return out(olhar(s, cx, cy, z));
-});
-// Eliabe aponta para Davi: o braço esquerdo dele sai para o lado de Davi (direita da tela) pela frente do peito? Não:
-// Eliabe usa o braço direito (o do lado de Davi), que sai pela lateral, sem cruzar o corpo; a lança passa para a outra mão.
-const eliBravo = (t, a, b, aponta) => {
-  const ap = aponta ? E.inOut(prog(t, a, a + 0.45)) : 0;
-  return { face: { open: falar(t, a, b), look: [0.8, 0], brow: [[1, 0], [1, 0]] }, armL: { to: [-112, -170], prop: lanca({ ang: -4 }), propBack: true }, armR: { to: [lerp(112, 190, ap), lerp(-140, -230, ap)], bend: 1 } };
-};
-const T57C = pw(57, 'com') - 0.2, T57V = pw(57, 'você#2') - 0.2;
-P(at(57), T57C, (t) => { const [cx, cy, z] = camPlano(t, at(57), T57C, [800, 620, 1.3], [780, 610, 1.45]); return out(olhar(naLinha(t, { sol: false, eli: eliBravo(t, seg(57), T57C, true), dav: { face: { look: [-0.7, 0] } } }), cx, cy, z)); });
-P(T57C, T57V, (t) => { const [cx, cy, z] = camPlano(t, T57C, T57V, [960, 640, 1.6], [960, 640, 1.8]); return out(olhar(naLinha(t, { sol: false, eli: eliBravo(t, T57C - 1, T57V, true), dav: { face: { look: [-0.7, 0], brow: [[-0.4, 0.3], [-0.4, 0.3]] } } }), cx, cy, z)); });
-P(T57V, at(58), (t) => { const [cx, cy, z] = camPlano(t, T57V, at(58), [700, 600, 1.7], [720, 610, 1.4]); return out(olhar(naLinha(t, { sol: false, eli: eliBravo(t, T57V - 1, fim(57), true), dav: { face: { look: [-0.7, 0] } } }), cx, cy, z)); });
-P(at(58), at(59), (t) => {
-  // "O que fiz agora?": Davi abre os braços para os lados, baixo (as mãos longe do corpo)
-  const ab = Math.sin(PI * prog(t, seg(58), fim(58)));
-  const s = naLinha(t, { sol: false, eli: { face: { look: [0.8, 0], brow: [[0.8, 0], [0.8, 0]] } }, dav: { armL: { to: [lerp(-110, -190, ab), lerp(-132, -170, ab)] }, armR: { to: [lerp(108, 190, ab), lerp(-132, -170, ab)] }, face: { open: falar(t, seg(58), fim(58)), look: [-0.7, 0], brow: [[-0.4, 0.4], [-0.4, 0.4]] } } });
-  const [cx, cy, z] = camPlano(t, at(58), at(59), [900, 640, 1.5], [900, 630, 1.3]);
-  return out(olhar(s, cx, cy, z));
-});
-P(at(59), at(60), (t) => {   // e vira para outro soldado
-  const s = naLinha(t, { eli: { x: 520, face: { look: [0.6, 0], brow: [[0.7, 0], [0.7, 0]] } }, dav: { face: { open: falar(t, pw(59, 'pergunta'), fim(59)), look: [0.8, 0] } }, sol: { face: { look: [-0.6, 0] } } });
-  const [cx, cy, z] = camPlano(t, at(59), at(60), [900, 640, 1.2], [1120, 640, 1.3]);
-  return out(olhar(s, cx, cy, z));
-});
-// ================================================================ 60. "Até que as palavras dele chegam aos ouvidos do rei." (17:31) um soldado corre até a tenda do rei
-P(at(60), at(61), (t) => {
-  const p = prog(t, at(60), at(61));
-  const s = tendaSaul(t, { extra: (t) => saul({ ...SAUL_P, t, bob: resp(t), face: { look: [lerp(0, -0.8, E.inOut(prog(t, at(60) + 1.4, at(60) + 1.9))), 0] } }) + soldadoIsr({ x: lerp(200, 640, p), y: 1010, s: 0.74, t, walk: t * 11, face: { look: [0.7, 0] } }, 4) });
-  const [cx, cy, z] = camPlano(t, at(60), at(61), [760, 640, 1.05], [880, 620, 1.2]);
-  return out(olhar(s, cx, cy, z));
-}, '1 Samuel 17:31');
-som(at(60), 'passos_terra', 0.35, 2);
-
-
-// ====================================================================== planos4.js
-// Planos 4: diante do rei, a armadura, o riacho (frases 61 a 80; 1 Samuel 17:31-40)
-// Saul à esquerda, Davi à direita, na frente da tenda do rei
-const SAU_R = { x: 700, y: 1010, s: 0.96 }, DAV_R = { x: 1200, y: 1010, s: 0.74 };
-const reiDavi = (t, os = {}, od = {}, extra = '') => tendaSaul(t, { extra: (t) => abner({ x: 360, y: 990, s: 0.8, t, bob: resp(t, 3), face: { look: [0.6, 0] } }) + saul({ ...SAU_R, t, bob: resp(t), face: { look: [0.7, 0], ...(os.face || {}) }, ...os }) + davi({ ...DAV_R, t, bob: resp(t, 1), semCajado: true, face: { look: [-0.7, 0], ...(od.face || {}) }, ...od }) + extra });
-
-P(at(61), at(62), (t) => {   // "Saul manda chamar o rapaz.": Davi entra pela direita
-  const p = E.out(prog(t, at(61), at(62)));
-  const s = reiDavi(t, { face: { open: falar(t, seg(61), pw(61, 'chamar') + 0.3) * 0.5 } }, { x: lerp(1700, DAV_R.x, p), walk: p < 0.98 ? t * 7 : null });
-  const [cx, cy, z] = camPlano(t, at(61), at(62), [960, 620, 1.0], [960, 640, 1.08]);
-  return out(olhar(s, cx, cy, z));
-}, '1 Samuel 17:32');
-P(at(62), at(63), (t) => { const [cx, cy, z] = camPlano(t, at(62), at(63), [1000, 640, 1.15], [1100, 640, 1.35]); return out(olhar(reiDavi(t), cx, cy, z)); });
-som(at(61), 'passos_terra', 0.3, 1.6);
-// ================================================================ 63. "Ninguém deve ficar com o coração abatido... teu servo irá e lutará com ele."
-const T63T = pw(63, 'teu') - 0.2;
-P(at(63), T63T, (t) => { const [cx, cy, z] = camPlano(t, at(63), T63T, [1200, 620, 1.7], [1200, 630, 1.9]); return out(olhar(reiDavi(t, {}, { face: { open: falar(t, seg(63), T63T), look: [-0.7, 0] } }), cx, cy, z)); });
-P(T63T, at(64), (t) => { const [cx, cy, z] = camPlano(t, T63T, at(64), [960, 640, 1.1], [1000, 620, 1.25]); return out(olhar(reiDavi(t, { face: { look: [0.7, 0], brow: [[-0.3, 0.4], [-0.3, 0.4]] } }, { face: { open: falar(t, T63T, fim(63)), look: [-0.7, 0], brow: [[0.4, 0], [0.4, 0]] } }), cx, cy, z)); });
-// ================================================================ 64-65. Saul olha e responde (17:33)
-P(at(64), at(65), (t) => { const [cx, cy, z] = camPlano(t, at(64), at(65), [700, 600, 1.6], [700, 590, 1.85]); return out(olhar(reiDavi(t, { face: { look: [0.8, 0.4] } }), cx, cy, z)); }, '1 Samuel 17:33');
-const T65V = pw(65, 'você#2') - 0.2;
-P(at(65), T65V, (t) => { const [cx, cy, z] = camPlano(t, at(65), T65V, [760, 620, 1.4], [760, 610, 1.6]); return out(olhar(reiDavi(t, { face: { open: falar(t, seg(65), T65V), look: [0.8, 0.3] } }), cx, cy, z)); });
-P(T65V, at(66), (t) => {
-  // "você é apenas um rapaz, e ele é um guerreiro": o rapaz contra a lembrança do gigante (Golias ao fundo, no vale)
-  const s = tendaSaul(t, { extra: (t) => saul({ ...SAU_R, t, bob: resp(t), face: { open: falar(t, T65V, fim(65)), look: [0.8, 0.3] } }) + davi({ ...DAV_R, t, bob: resp(t, 1), semCajado: true, face: { look: [-0.7, 0] } }) });
-  const [cx, cy, z] = camPlano(t, T65V, at(66), [960, 640, 1.0], [960, 640, 1.12]);
-  return out(olhar(s, cx, cy, z));
-});
-P(at(66), at(67), (t) => { const [cx, cy, z] = camPlano(t, at(66), at(67), [1200, 620, 1.6], [1200, 610, 2.0], EZ.snap); return out(olhar(reiDavi(t, {}, { face: { look: [-0.8, 0], brow: [[0.5, 0], [0.5, 0]], curve: -0.2 } }), cx, cy, z)); });
-// ================================================================ 67-69. o leão e o urso (17:34-37): a lembrança no campo, em tom de entardecer
-// o leão e o urso de lado, no traço da boneco-lib (silhuetas simples, sem sangue)
-function leao(x, y, s = 1, o = {}) {
-  const c = o.cor || '#C9923E', jb = '#8A5A22';
-  let g = `<path d="M -160 -90 C -170 -150 -60 -170 40 -160 C 110 -156 150 -120 150 -80 C 150 -40 100 -30 40 -34 C -40 -30 -150 -30 -160 -90 Z" fill="${c}" ${stk(6)}/>`;
-  g += [-130, -70, 60, 110].map((lx, i) => `<rect x="${lx - 14}" y="-60" width="28" height="64" rx="12" fill="${i % 2 ? c : shade(c, 0.9)}" ${stk(5)}/>`).join('');
-  g += `<path d="M -160 -100 C -210 -110 -230 -150 -220 -180" fill="none" ${stk(10)}/><circle cx="-222" cy="-186" r="12" fill="${jb}" ${stk(4)}/>`;
-  g += `<circle cx="150" cy="-150" r="78" fill="${jb}" ${stk(6)}/><circle cx="172" cy="-140" r="48" fill="${c}" ${stk(5)}/><circle cx="182" cy="-150" r="6" fill="${C.d1}"/><path d="M 196 -122 Q 210 -116 220 -124" stroke="${C.d1}" stroke-width="5" fill="none"/>`;
-  return G(x, y, s * (o.flip ? -1 : 1), g, 0, s);
-}
-function urso(x, y, s = 1, o = {}) {
-  const c = '#6B4A33';
-  let g = `<path d="M -170 -80 C -180 -190 -40 -210 60 -190 C 140 -176 170 -130 160 -80 C 150 -30 100 -24 40 -26 C -60 -22 -164 -20 -170 -80 Z" fill="${c}" ${stk(6)}/>`;
-  g += [-130, -70, 60, 110].map((lx) => `<rect x="${lx - 18}" y="-56" width="36" height="60" rx="14" fill="${shade(c, 0.9)}" ${stk(5)}/>`).join('');
-  g += `<circle cx="160" cy="-150" r="62" fill="${c}" ${stk(6)}/><circle cx="140" cy="-206" r="18" fill="${c}" ${stk(5)}/><ellipse cx="210" cy="-138" rx="30" ry="22" fill="#9C7350" ${stk(4)}/><circle cx="168" cy="-162" r="6" fill="${C.d1}"/><circle cx="234" cy="-142" r="7" fill="${C.d1}"/>`;
-  return G(x, y, s * (o.flip ? -1 : 1), g, 0, s);
-}
-const lembra = (s) => `<g filter="url(#jzSepia)">${s}</g>` + `<rect x="-2000" y="-2000" width="6000" height="6000" fill="#3A2412" opacity="0.12"/>`;
-const T67Q = pw(67, 'quando') - 0.2, T67E = pw(67, 'eu') - 0.2;
-P(at(67), T67Q, (t) => { const [cx, cy, z] = camPlano(t, at(67), T67Q, [1200, 630, 1.9], [1180, 620, 1.6]); return out(olhar(reiDavi(t, {}, { face: { open: falar(t, seg(67), T67Q), look: [-0.7, 0] } }), cx, cy, z)); }, '1 Samuel 17:34');
-P(T67Q, T67E, (t) => {   // o leão leva uma ovelha (o leão anda; a ovelha vai junto, sem sangue)
-  const p = prog(t, T67Q, T67E);
-  const s = lembra(campoBelem(t, { ceu: 'jzSkyGold' }) + ovelhas(t, [[300, 960, 0.7], [520, 1000, 0.75, -1], [180, 1020, 0.8]]) + leao(lerp(900, 1500, p), 990, 0.9) + sheep(lerp(1060, 1660, p), 960, 0.6, t, 1));
-  const [cx, cy, z] = camPlano(t, T67Q, T67E, [900, 620, 1.0], [1150, 620, 1.1]);
-  return out(olhar(s, cx, cy, z));
-});
-P(T67E, at(68), (t) => {   // "eu vou atrás dele": Davi corre com o cajado; a ovelha livre volta
-  const p = prog(t, T67E, at(68));
-  const s = lembra(campoBelem(t, { ceu: 'jzSkyGold' }) + leao(lerp(1500, 1900, p), 990, 0.9) + sheep(lerp(1500, 1200, p), 990, 0.6, t, -1) + davi({ x: lerp(300, 1000, p), y: 1010, s: 0.7, t, walk: t * 11, lean: 6, face: { look: [0.8, 0], brow: [[0.6, 0], [0.6, 0]] } }));
-  const [cx, cy, z] = camPlano(t, T67E, at(68), [900, 620, 1.05], [1150, 620, 1.0]);
-  return out(olhar(s, cx, cy, z));
-});
-P(at(68), at(69), (t) => {   // o urso: Davi de pé, firme, com o cajado em riste; o urso recua (sem mostrar golpe)
-  const r = E.out(prog(t, pw(68, 'juba') - 0.2, fim(68)));
-  const s = lembra(campoBelem(t, { ceu: 'jzSkyGold' }) + urso(lerp(1250, 1500, r), 1000, 0.95, { flip: true }) + davi({ x: 860, y: 1010, s: 0.74, t, bob: resp(t), armL: { to: [-150, -250], bend: -1, prop: cajado({ ang: 20, emb: 150, cima: 260 }), propBack: true }, face: { look: [0.8, 0], brow: [[0.8, 0], [0.8, 0]], open: 0.3 } }));
-  const [cx, cy, z] = camPlano(t, at(68), at(69), [1050, 640, 1.2], [1050, 620, 1.0]);
-  return out(olhar(s, cx, cy, z));
-});
-const T69M = pw(69, 'me#2') - 0.2;
-P(at(69), T69M, (t) => { const [cx, cy, z] = camPlano(t, at(69), T69M, [1200, 620, 1.7], [1200, 620, 1.95]); return out(olhar(reiDavi(t, {}, { face: { open: falar(t, seg(69), T69M), look: [-0.7, -0.3] } }), cx, cy, z)); }, '1 Samuel 17:37');
-P(T69M, at(70), (t) => { const [cx, cy, z] = camPlano(t, T69M, at(70), [960, 640, 1.25], [960, 640, 1.05]); return out(olhar(reiDavi(t, { face: { look: [0.7, 0], brow: [[-0.2, 0.3], [-0.2, 0.3]] } }, { face: { open: falar(t, T69M, fim(69)), look: [-0.7, 0] } }), cx, cy, z)); });
-P(at(70), at(71), (t) => { const [cx, cy, z] = camPlano(t, at(70), at(71), [760, 620, 1.5], [760, 610, 1.3]); return out(olhar(reiDavi(t, { face: { open: falar(t, pw(70, 'vá') - 0.05, fim(70)), look: [0.7, 0], curve: 0.3 } }, { face: { curve: 0.4 } }), cx, cy, z)); });
-som(T67Q, 'rosnado', 0.3); som(at(68), 'rosnado', 0.25); som(T67E, 'corrida', 0.3, 1.6);
-
-// ================================================================ 71-76. a armadura de Saul (17:38-39)
-// sem mão de ninguém vestindo Davi: cada peça aparece num corte, Davi parado; ao tentar andar, ele balança e para.
-const T72C = pw(72, 'capacete') - 0.15;
-P(at(71), at(72), (t) => {   // a túnica de Saul (azul, grande): Davi a olha
-  const s = reiDavi(t, { face: { look: [0.7, 0.2], curve: 0.2 } }, { c: { robe: '#34507A', sash: '#E4B750' }, face: { look: [0, 0.6] } });
-  const [cx, cy, z] = camPlano(t, at(71), at(72), [1050, 640, 1.25], [1150, 640, 1.45]);
-  return out(olhar(s, cx, cy, z));
-}, '1 Samuel 17:38');
-P(at(72), T72C, (t) => {
-  const s = reiDavi(t, { face: { look: [0.7, 0.2] } }, { c: { robe: '#34507A', sash: '#E4B750' }, couraca: true, face: { look: [-0.3, 0.6] } });
-  const [cx, cy, z] = camPlano(t, at(72), T72C, [1200, 720, 1.9], [1200, 700, 1.7]);
-  return out(olhar(s, cx, cy, z));
-});
-P(T72C, at(73), (t) => {   // o capacete grande desce sobre os olhos
-  const cai = EZ.over(prog(t, T72C, T72C + 0.4));
-  const s = reiDavi(t, { face: { look: [0.7, 0.2] } }, { c: { robe: '#34507A', sash: '#E4B750' }, couraca: true, elmo: true, elmoDy: lerp(-40, 34, cai), face: { look: [-0.3, -0.4] } });
-  const [cx, cy, z] = camPlano(t, T72C, at(73), [1200, 640, 1.7], [1200, 660, 1.9]);
-  return out(olhar(s, cx, cy, z));
-});
-const T73T = pw(73, 'tenta') - 0.2;
-P(at(73), T73T, (t) => {   // a espada presa por cima, no quadril
-  const s = reiDavi(t, { face: { look: [0.7, 0.2] } }, { c: { robe: '#34507A', sash: '#E4B750' }, couraca: true, espada: true, elmo: true, face: { look: [-0.3, 0.6] } });
-  const [cx, cy, z] = camPlano(t, at(73), T73T, [1200, 800, 1.9], [1200, 760, 1.7]);
-  return out(olhar(s, cx, cy, z));
-});
-P(T73T, at(75), (t) => {   // tenta andar: passos curtos, o corpo pende de um lado para o outro; em "Não consegue" ele para e pende
-  const anda = t < pw(74, 'não') - 0.1, p = prog(t, T73T, pw(74, 'não'));
-  const s = reiDavi(t, { face: { look: [0.7, 0.2], curve: -0.2 } }, { x: DAV_R.x + 90 * p, c: { robe: '#34507A', sash: '#E4B750' }, couraca: true, espada: true, elmo: true, walk: anda ? t * 4 : null, lean: anda ? Math.sin(t * 4) * 6 : 5, face: { look: [0, 0.3], brow: [[-0.5, 0.4], [-0.5, 0.4]], sweat: !anda, t } });
-  const [cx, cy, z] = camPlano(t, T73T, at(75), [1150, 640, 1.2], [1230, 650, 1.4]);
-  return out(olhar(s, cx, cy, z));
-});
-P(at(75), at(76), (t) => {
-  const s = reiDavi(t, { face: { look: [0.7, 0.2] } }, { x: DAV_R.x + 90, c: { robe: '#34507A', sash: '#E4B750' }, couraca: true, espada: true, elmo: true, face: { open: falar(t, seg(75), fim(75)), look: [-0.7, 0.2], brow: [[-0.4, 0.4], [-0.4, 0.4]] } });
-  const [cx, cy, z] = camPlano(t, at(75), at(76), [1290, 640, 1.8], [1290, 640, 1.6]);
-  return out(olhar(s, cx, cy, z));
-}, '1 Samuel 17:39');
-P(at(76), at(77), (t) => {   // "E tira tudo.": a armadura já no chão, do lado dele; ele de túnica de novo
-  const pilha = G(1480, 1012, 0.7, `<g transform="rotate(-80)">${couracaSaul().replace(/-330/g, '-330')}</g>`) + G(1600, 1005, 0.8, `<g transform="rotate(30)">${elmoBronze()}</g>`);
-  const s = reiDavi(t, { face: { look: [0.7, 0.2], brow: [[0, 0.4], [0, 0.4]] } }, { face: { look: [0, 0], curve: 0.4 } }, pilha);
-  const [cx, cy, z] = camPlano(t, at(76), at(77), [1250, 680, 1.5], [1250, 660, 1.25]);
-  return out(olhar(s, cx, cy, z));
-});
-som(at(72), 'espada', 0.25); som(at(73), 'espada', 0.2); som(T73T, 'passos_pedra', 0.3, 1.8); som(at(76), 'baque', 0.3);
-
-// ================================================================ 77-80. o cajado, o riacho, as pedras (17:40)
-P(at(77), at(78), (t) => {   // pega o cajado: o cajado aparece encostado e, no corte de "cajado", já está na mão
-  const tem = t > pw(77, 'cajado') - 0.1;
-  const s = reiDavi(t, {}, tem ? { semCajado: false, armL: { to: [-118, -150], bend: -1, prop: cajado(), propBack: true }, face: { curve: 0.5, look: [0, 0] } } : { face: { look: [-0.4, 0.4] } }, tem ? '' : `<g transform="translate(1040 1012) rotate(-8)">${cajado()(0, -128)}</g>`);
-  const [cx, cy, z] = camPlano(t, at(77), at(78), [1150, 700, 1.6], [1150, 640, 1.3]);
-  return out(olhar(s, cx, cy, z));
-});
-// o riacho de perto: água correndo, pedras lisas no leito; a mão de Davi entra por cima e pega uma pedra
-function riacho(t, o = {}) {
-  let s = `<rect x="-600" y="-600" width="3200" height="2400" fill="#CDBB8E"/>`;
-  s += `<path d="M -600 330 C 200 300 900 360 1600 320 C 2000 300 2300 330 2600 320 L 2600 860 C 2000 880 1200 840 400 880 C 0 900 -300 880 -600 890 Z" fill="#8FB3C9" ${stk(6)}/>`;
-  for (let i = 0; i < 9; i++) { const y = 380 + i * 55, x = ((i * 377 + t * 160) % 2600) - 400; s += `<path d="M ${f1(x)} ${y} q 40 -14 80 0 q 40 14 80 0" fill="none" stroke="#DCEBF2" stroke-width="5" stroke-linecap="round" opacity="0.8"/>`; }
-  const r = rng(5);
-  for (let i = 0; i < 16; i++) { const x = 100 + r() * 1800, y = 420 + r() * 400; if (o.pega && Math.abs(x - o.pega[0]) < 120 && Math.abs(y - o.pega[1]) < 90) continue; s += pedraLisa(x, y, 0.9 + r() * 0.8, r() * 60, ['#A8A49C', '#B9B3A8', '#9A968E'][i % 3]); }
-  s += `<path d="M -600 860 C 0 900 1200 850 2600 870 L 2600 1800 L -600 1800 Z" fill="#B9A67E" ${stk(6)}/>`;
-  return s;
-}
-const T78P = pw(78, 'escolhe') - 0.2;
-P(at(78), T78P, (t) => {   // desce até o riacho (vale, de longe)
-  const p = prog(t, at(78), T78P);
-  const s = vale(t) + davi({ x: lerp(760, 900, p), y: lerp(880, 960, p), s: 0.36, t, walk: t * 7 });
-  const [cx, cy, z] = camPlano(t, at(78), T78P, [880, 720, 1.6], [920, 800, 2.0]);
-  return out(olhar(s, cx, cy, z));
-}, '1 Samuel 17:40');
-P(T78P, at(79), (t) => {
-  // o leito do riacho de perto: cinco pedras lisas acendem uma a uma (sem mão em cena)
-  const C5 = [[620, 520], [860, 640], [1080, 500], [1300, 660], [1500, 540]], D = (at(79) - T78P - 0.4) / 5;
-  let s = riacho(t);
-  C5.forEach(([x, y], i) => { const q = E.out(prog(t, T78P + 0.2 + i * D, T78P + 0.5 + i * D)); s += pedraLisa(x, y, 1.25 + 0.15 * q, i * 30, '#C9C3B6') + brilho(x, y - 4, 70, 0.55 * q * (1 - 0.5 * prog(t, T78P + 0.5 + i * D, at(79))), 'jzGlowW'); });
-  const [cx, cy, z] = camPlano(t, T78P, at(79), [1060, 580, 1.0], [1060, 580, 1.15]);
-  return out(olhar(s, cx, cy, z));
-});
-P(at(79), at(80), (t) => {   // guarda as pedras na bolsa: a mão desce até a boca da bolsa (por trás da aba) e volta
-  const ent = Math.sin(PI * prog(t, seg(79) + 0.1, fim(79) + 0.2));
-  const s = chaoVale(t, { hz: 640 }) + davi({ x: 960, y: 1060, s: 1.05, t, bob: resp(t), armR: { to: [lerp(108, 112, ent), lerp(-150, -118, ent)], bend: 1 }, face: { look: [0.4, 0.7] } });
-  const [cx, cy, z] = camPlano(t, at(79), at(80), [1060, 760, 1.7], [1060, 770, 1.9]);
-  return out(olhar(s, cx, cy, z));
-});
-P(at(80), at(81), (t) => {   // com a atiradeira na mão, vai na direção do gigante
-  const p = prog(t, at(80), at(81));
-  const s = vale(t) + davi({ x: lerp(700, 860, p), y: 975, s: 0.5, t, walk: t * 6, atiradeira: Math.sin(t * 6) * 8 }) + golias({ x: 1330, y: 980, s: 0.93, t, bob: resp(t) });
-  const [cx, cy, z] = camPlano(t, at(80), at(81), [760, 700, 1.6], [960, 680, 1.0]);
-  return out(olhar(s, cx, cy, z));
-});
-som(T78P, 'agua', 0.3, 2.2);  som(at(79) + 0.4, 'pedras', 0.25); som(at(80), 'passos_terra', 0.3, 3);
-
-
-// ====================================================================== planos5.js
-// Planos 5: frente a frente (frases 81 a 92; 1 Samuel 17:41-47)
-// Davi à esquerda, Golias à direita, como no gancho
-const aves = (t, cx, cy, n = 5, k = 1) => { let s = ''; for (let i = 0; i < n; i++) { const a = t * 0.6 + (i * 2 * PI) / n, x = cx + Math.cos(a) * 260 * k, y = cy + Math.sin(a) * 70 * k, b = Math.sin(t * 8 + i) * 8; s += `<path d="M ${f1(x - 26 * k)} ${f1(y)} Q ${f1(x - 12 * k)} ${f1(y - 12 * k - b)} ${f1(x)} ${f1(y)} Q ${f1(x + 12 * k)} ${f1(y - 12 * k - b)} ${f1(x + 26 * k)} ${f1(y)}" fill="none" stroke="${OL}" stroke-width="${f1(5 * k)}" stroke-linecap="round"/>`; } return s; };
-// Davi de perto no vale, falando para Golias (olha para a direita); a atiradeira pendurada na direita, o cajado na esquerda
-function daviFala(t, a, b, o = {}) {
-  return chaoVale(t, { hz: 740, sol: [300, 150], seed: 41 }) + davi({ x: 960, y: 1300, s: 1.3, t, bob: resp(t), atiradeira: 0, face: { open: falar(t, a, b), look: [0.7, 0], brow: [[0.5, 0], [0.5, 0]], ...(o.face || {}) } });
-}
-
-// ================================================================ 81. "Golias vem vindo, com o escudeiro na frente."
-P(at(81), at(82), (t) => {
-  const p = prog(t, at(81), at(82)), dx = lerp(120, -60, p);
-  const s = chaoVale(t, { hz: 680 }) + golias({ x: 1220 + dx, y: 1010, s: 0.82, t, walk: t * 5 }) + escudeiro({ x: 840 + dx, y: 1030, s: 0.5, t, walk: t * 6 + 1 });
-  const [cx, cy, z] = camPlano(t, at(81), at(82), [1060, 640, 0.98], [960, 640, 1.1]);
-  return out(olhar(s, cx, cy, z));
-}, '1 Samuel 17:41');
-som(at(81), 'passos_terra', 0.35, 2.6);
-// ================================================================ 82. "Olha pra Davi."
-P(at(82), at(83), (t) => {
-  const s = chaoVale(t, { hz: 760, sol: [1600, 140] }) + golias({ x: 960, y: 1200, s: 1.25, t, bob: resp(t), face: { look: [kf(t, [[at(82), 0], [at(82) + 0.35, -0.9]]), 0.5] } });
-  const [cx, cy, z] = camPlano(t, at(82), at(83), [960, 560, 1.05], [960, 540, 1.2]);
-  return out(olhar(s, cx, cy, z));
-}, '1 Samuel 17:42');
-// ================================================================ 83. "E vê só um rapaz, ruivo, de boa aparência." Davi pequeno lá embaixo, do alto
-P(at(83), at(84), (t) => {
-  const s = chaoVale(t, { hz: 300, seed: 7 }) + davi({ x: 960, y: 860, s: 0.62, t, bob: resp(t), atiradeira: 0, face: { look: [0.3, -0.6] } });
-  const [cx, cy, z] = camPlano(t, at(83), at(84), [960, 640, 0.95], [960, 640, 1.35]);
-  return out(olhar(s, cx, cy, z));
-});
-// ================================================================ 84. "E faz pouco caso dele." Golias ri de lado
-P(at(84), at(85), (t) => {
-  const r = Math.sin(t * 14) * 0.15;
-  const s = chaoVale(t, { hz: 760, sol: [1600, 140] }) + golias({ x: 960, y: 1200, s: 1.25, t, bob: resp(t) + Math.abs(Math.sin(t * 12)) * 6, tilt: 6, face: { look: [-0.8, 0.5], curve: 0.6, open: 0.35 + r, brow: [[-0.2, 0], [0.8, 0]] } });
-  const [cx, cy, z] = camPlano(t, at(84), at(85), [960, 560, 1.2], [960, 560, 1.35]);
-  return out(olhar(s, cx, cy, z));
-});
-som(at(84), 'clamor', 0.12);
-// ================================================================ 85. "Por acaso sou um cão, para que você venha contra mim com pedaços de pau?"
-const T85P = pw(85, 'pedaços') - 0.2;
-P(at(85), T85P, (t) => { const [cx, cy, z] = camPlano(t, at(85), T85P, [960, 600, 1.05], [960, 580, 1.15]); return out(olhar(golFala(t, 85, seg(85), T85P, { look: [-0.8, 0.4] }), cx, cy, z)); });
-P(T85P, at(86), (t) => {   // o cajado de Davi, de perto
-  const s = chaoVale(t, { hz: 740, sol: [300, 150], seed: 41 }) + davi({ x: 960, y: 1300, s: 1.3, t, bob: resp(t), atiradeira: 0, face: { look: [0.7, 0] } });
-  const [cx, cy, z] = camPlano(t, T85P, at(86), [800, 700, 1.7], [820, 640, 1.45]);
-  return out(olhar(s, cx, cy, z));
-});
-// ================================================================ 86. "E amaldiçoa Davi em nome dos deuses dele." o céu fecha
-P(at(86), at(87), (t) => {
-  const p = prog(t, at(86), at(87));
-  const [cx, cy, z] = camPlano(t, at(86), at(87), [1010, 600, 1.08], [1010, 560, 0.96]);
-  return out(olhar(golBaixo(t, { ceu: 'jzSkyRed', chao: '#8A6A52', grita: falar(t, seg(86), fim(86)) * 0.6 + 0.3 }) + escuro(0.25 * p, '#1A0E14'), cx, cy, z), { vig: 1.3 });
-});
-som(at(86), 'trevas_vento', 0.25, 3);
-// ================================================================ 87. "Venha aqui, e darei sua carne às aves do céu e aos animais do campo!"
-const T87A = pw(87, 'aves') - 0.25;
-P(at(87), T87A, (t) => { const [cx, cy, z] = camPlano(t, at(87), T87A, [960, 600, 1.1], [960, 600, 1.2]); return out(olhar(golFala(t, 87, seg(87), T87A, { aponta: true, look: [-0.8, 0.3] }), cx, cy, z)); });
-P(T87A, at(88), (t) => {   // as aves rodando por cima do vale
-  const s = vale(t, { sol: [1620, 150] }) + aves(t, 960, 260, 6, 1.1);
-  const [cx, cy, z] = camPlano(t, T87A, at(88), [960, 380, 1.3], [960, 480, 1.05]);
-  return out(olhar(s, cx, cy, z));
-});
-// ================================================================ 88. "Davi não para." anda firme para a direita
-P(at(88), at(89), (t) => {
-  const p = prog(t, at(88), at(89));
-  const s = chaoVale(t, { hz: 700, sol: [300, 150], seed: 9 }) + davi({ x: lerp(760, 1060, p), y: 1040, s: 0.92, t, walk: t * 7, atiradeira: Math.sin(t * 7) * 6, face: { look: [0.8, 0], brow: [[0.5, 0], [0.5, 0]] } });
-  const [cx, cy, z] = camPlano(t, at(88), at(89), [860, 640, 1.15], [1000, 640, 1.05]);
-  return out(olhar(s, cx, cy, z));
-});
-som(at(88), 'passos_terra', 0.3, 1.2);
-// ================================================================ 89. a resposta de Davi (17:45)
-const T89M = pw(89, 'mas') - 0.2, T89S = pw(89, 'senhor') - 0.35, T89A = pw(89, 'quem') - 0.3;
-P(at(89), T89M, (t) => { const [cx, cy, z] = camPlano(t, at(89), T89M, [960, 600, 1.0], [960, 600, 1.15]); return out(olhar(daviFala(t, seg(89), T89M), cx, cy, z)); }, '1 Samuel 17:45');
-P(T89M, T89S, (t) => {   // os dois no vale, de longe
-  const s = vale(t) + davi({ ...DAV_V, t, bob: resp(t), atiradeira: 0, face: { look: [0.8, 0], open: falar(t, T89M, T89S) * 0.6 } }) + golias({ ...GOL_V, t, bob: resp(t, 1), face: { look: [-0.8, 0.3] } });
-  const [cx, cy, z] = camPlano(t, T89M, T89S, [960, 660, 1.06], [880, 680, 1.2]);
-  return out(olhar(s, cx, cy, z));
-});
-P(T89S, T89A, (t) => {   // de baixo, Davi contra o céu (sem luz em volta da cabeça)
-  const s = ceu(t, { y: 80, sol: [1500, 160] }) + `<path d="M -1400 960 C -400 930 900 950 1600 935 C 2400 920 2900 950 3300 950 L 3300 1600 L -1400 1600 Z" fill="#B9A67E" ${stk(5)}/>` +
-    davi({ x: 960, y: 1050, s: 1.12, t, bob: resp(t), atiradeira: 0, face: { open: falar(t, T89S, T89A), look: [0.6, -0.1], brow: [[0.5, 0], [0.5, 0]] } });
-  const [cx, cy, z] = camPlano(t, T89S, T89A, [960, 640, 1.12], [960, 560, 0.98]);
-  return out(olhar(s, cx, cy, z));
-});
-P(T89A, at(90), (t) => { const [cx, cy, z] = camPlano(t, T89A, at(90), [960, 600, 1.2], [960, 600, 1.05]); return out(olhar(golFala(t, 89, 0, 0, { look: [-0.8, 0.4] }), cx, cy, z)); });
-// ================================================================ 90-92. "Hoje mesmo o Senhor o entregará nas minhas mãos..." (17:46-47)
-P(at(90), at(91), (t) => { const [cx, cy, z] = camPlano(t, at(90), at(91), [960, 620, 1.25], [960, 600, 1.4]); return out(olhar(daviFala(t, seg(90), fim(90)), cx, cy, z)); }, '1 Samuel 17:46');
-P(at(91), at(92), (t) => {   // a terra inteira: o vale todo, de longe
-  const [cx, cy, z] = camPlano(t, at(91), at(92), [960, 600, 0.95], [960, 620, 0.74]);
-  return out(olhar(vale(t), cx, cy, z));
-});
-const T92N = pw(92, 'não') - 0.2, T92P = pw(92, 'pois') - 0.2;
-P(at(92), T92N, (t) => { const [cx, cy, z] = camPlano(t, at(92), T92N, [900, 600, 1.2], [960, 620, 1.05]); return out(olhar(linhaIsr(t, { look: () => [0.6, 0], face: () => ({ wide: 0.3 }) }), cx, cy, z)); }, '1 Samuel 17:47');
-P(T92N, T92P, (t) => { const [cx, cy, z] = camPlano(t, T92N, T92P, [960, 620, 1.05], [960, 600, 1.2]); return out(olhar(daviFala(t, T92N, T92P), cx, cy, z)); });
-P(T92P, at(93), (t) => {
-  const s = ceu(t, { y: 80, sol: [1500, 160] }) + `<path d="M -1400 960 C -400 930 900 950 1600 935 C 2400 920 2900 950 3300 950 L 3300 1600 L -1400 1600 Z" fill="#B9A67E" ${stk(5)}/>` +
-    davi({ x: 960, y: 1050, s: 1.12, t, bob: resp(t), atiradeira: 0, face: { open: falar(t, T92P, fim(92)), look: [0.6, -0.1], brow: [[0.5, 0], [0.5, 0]] } });
-  const [cx, cy, z] = camPlano(t, T92P, at(93), [960, 560, 1.0], [960, 600, 1.25]);
-  return out(olhar(s, cx, cy, z));
-});
-
+const FIM = [];
 
 // ====================================================================== planos6.js
-// Planos 6: a pedra (frases 93 a 107; 1 Samuel 17:48-53)
-// Golias caindo: o boneco inteiro gira em torno dos pés, para a frente (para o lado de Davi), sem nada solto
-const goliasCai = (o, rot) => `<g transform="rotate(${f1(rot)} ${f1(o.x)} ${f1(o.y)})">${golias({ ...o, noShadow: true })}</g>`;
-// o gigante no chão, de longe (deitado de lado, rosto para baixo; da altura de Davi)
-const GOL_CHAO = { x: 1380, y: 975, s: 0.93 };
-const goliasDeitado = (t) => goliasCai({ ...GOL_CHAO, t, face: { lid: 1 } }, -88);
+// Planos 6: a pedra (frases 93 a 101; 1 Samuel 17:48-49), com o ator de corpo inteiro e o vale em camadas (cine.js).
+// Mundo: Israel à esquerda, filisteus à direita. Davi olha para a direita; Golias, para a esquerda. Chão dos atores em y = 930.
+const CH6 = 930;
+const SOL6 = [1480, 250, 900, 0.42];
+// quanto o ator anda por ciclo do passo (para o pé não escorregar)
+const porCiclo = (S, s, apoio) => (1.9 * S * s) / apoio;
+const lancaG = lancaC({ grossa: true, ang: -3, emb: 330, cima: 440 });
+const GOL_ANDA = (ph) => { const p = passo(ph, { S: 74, alto: 26 }); return { ...p, tronco: 5, brT: { to: [120, -330] }, brN: { ang: [p.brN.ang[0] * 0.7 - 6, p.brN.ang[1] * 0.7 + 12] } }; };
 
 // ================================================================ 93. "O gigante começa a andar na direção dele."
-P(at(93), at(94), (t) => {
-  const p = prog(t, at(93), at(94));
-  const s = vale(t) + davi({ ...DAV_V, t, bob: resp(t), atiradeira: 0, face: { look: [0.8, 0] } }) + golias({ ...GOL_V, x: lerp(GOL_V.x + 60, GOL_V.x - 40, p), t, walk: t * 4, face: { look: [-0.8, 0.3], brow: [[1, 0], [1, 0]] } });
-  const [cx, cy, z] = camPlano(t, at(93), at(94), [1000, 660, 0.98], [1000, 680, 1.1]);
-  return out(olhar(s, cx, cy, z));
+// (a) de perto, as caneleiras de bronze pisando o chão; (b) o gigante inteiro vindo
+const T93B = pw(93, 'andar') - 0.1;
+const F93 = 0.62;   // passos por segundo / 2
+P(at(93), T93B, (t) => {
+  const ph = 0.02 + (t - at(93)) * F93, s = 1.25, x = 1500 - (ph - 0.02) * porCiclo(74, s, 0.58);
+  const L = valeC(t, { foco: 'perto', tropas: false });
+  // batida de cada pé no chão: quando o ciclo passa por 0 e por 0,5
+  let po = '', tr = [0, 0];
+  for (let k = 0; k < 4; k++) { const tb = at(93) + (k * 0.5 - 0.02) / F93; if (tb > at(93) - 0.3) { const xb = 1500 - (k * 0.5) * porCiclo(74, s, 0.58) - 80; po += poC(t, tb, xb, CH6 + 4, { n: 5, r: 46, seed: k + 2, abre: 2.2, op: 0.7 }); const q = tremer(t, tb, 9, 0.4); tr = [tr[0] + q[0], tr[1] + q[1]]; } }
+  L.push(camada(1, goliasC({ x, y: CH6, s, dir: -1, pose: GOL_ANDA(ph), propT: lancaG, propAtras: true, rosto: { giro: 0.6 } }) + po));
+  L.push(primeiroPlano(4));
+  const p = prog(t, at(93), T93B);
+  return acabar(filmar(L, x - 60 + p * 30, 800, 2.35, tr), { sol: SOL6 });
 }, '1 Samuel 17:48');
-som(at(93), 'passos_terra', 0.45, 2.5);
-// ================================================================ 94-96. "E Davi corre. Não pra trás. Pra frente, na direção da linha de batalha."
+P(T93B, at(94), (t) => {
+  const ph = 0.02 + (t - at(93)) * F93, s = 1.05, x = 1560 - (ph - 0.02) * porCiclo(74, s, 0.58) * 0.9;
+  const L = valeC(t, {});
+  L.push(camada(1, goliasC({ x, y: CH6, s, dir: -1, pose: GOL_ANDA(ph), propT: lancaG, propAtras: true, rosto: { giro: 0.6, sobr: [0.9, -0.1] } })));
+  L.push(primeiroPlano(5));
+  const p = E.out(prog(t, T93B, at(94)));
+  return acabar(filmar(L, x - 180, lerp(610, 580, p), lerp(1.16, 1.02, p)), { sol: SOL6 });
+});
+
+// ================================================================ 94. "E Davi corre." o rosto decidido; ele se abaixa e dispara
+const T94C = pw(94, 'corre') - 0.12;
+const DAVI_PRONTO = { quadril: [0, 0], tronco: 3, cab: 0, brN: { ang: [6, 30] }, brT: { ang: [-8, 14] }, peN: [-26, 0, 0], peT: [30, 0, 0] };
+const DAVI_AGACHA = { quadril: [-18, 34], tronco: 26, cab: -10, brN: { ang: [-40, 50] }, brT: { ang: [44, 110] }, peN: [-70, 0, 14], peT: [44, 0, 0] };
+const fundaMao = (ang = 18) => atiradeiraC(ang, false, 96);
 P(at(94), at(95), (t) => {
+  const L = valeC(t, { foco: 'perto' });
+  const corre = t >= T94C + 0.22, ph = 0.3 + (t - (T94C + 0.22)) * 2.6;
+  const x = 700 + (corre ? (ph - 0.3) * porCiclo(118, 1.2, 0.36) * 0.86 : 0);
+  const pose = corre ? mixPose(DAVI_AGACHA, passo(ph, { corre: true }), E.out(prog(t, T94C + 0.22, T94C + 0.4))) : poseKf(t, [[T94C - 0.12, DAVI_PRONTO], [T94C + 0.2, DAVI_AGACHA, E.inOut]]);
+  L.push(camada(1, daviC({ x, y: CH6, s: 1.2, pose, vento: corre ? 1 : 0, propN: fundaMao(corre ? 26 : 10), rosto: { giro: 0.78, sobr: [0.75, -0.2], olhar: [0.5, 0], piscar: piscar(t, 3), boca: 'reta' } }) +
+    (corre ? poC(t, T94C + 0.24, 660, CH6, { n: 5, r: 40, seed: 9, vx: -80, op: 0.75 }) : '')));
+  L.push(primeiroPlano(6));
   const p = prog(t, at(94), at(95));
-  const s = chaoVale(t, { hz: 700, sol: [300, 150], seed: 9 }) + davi({ x: lerp(700, 1150, p), y: 1040, s: 0.92, t, walk: t * 12, lean: 7, atiradeira: Math.sin(t * 12) * 10, face: { look: [0.8, 0], brow: [[0.6, 0], [0.6, 0]] } });
-  const [cx, cy, z] = camPlano(t, at(94), at(95), [800, 640, 1.2], [1100, 640, 1.1]);
-  return out(olhar(s, cx, cy, z));
-});
-P(at(95), at(96), (t) => {   // "Não pra trás.": a linha de Israel, que tinha fugido, olha
-  const [cx, cy, z] = camPlano(t, at(95), at(96), [960, 600, 1.35], [960, 600, 1.5]);
-  return out(olhar(linhaIsr(t, { look: () => [0.7, 0], face: () => ({ wide: 0.7 }) }), cx, cy, z));
-});
-P(at(96), at(97), (t) => {   // de longe: Davi correndo no vale, Golias vindo
-  const p = prog(t, at(96), at(97));
-  const s = vale(t) + davi({ ...DAV_V, x: lerp(560, 860, p), t, walk: t * 12, lean: 7, atiradeira: Math.sin(t * 12) * 10 }) + golias({ ...GOL_V, x: GOL_V.x - 40 - 30 * p, t, walk: t * 4 });
-  const [cx, cy, z] = camPlano(t, at(96), at(97), [900, 660, 1.0], [1020, 680, 1.12]);
-  return out(olhar(s, cx, cy, z));
-});
-som(at(94), 'corrida', 0.4, 3.6);
-// ================================================================ 97. "Enfia a mão na bolsa e tira uma pedra." (17:49)
-// a mão desce pela lateral até a boca da bolsa e some atrás da aba; volta com a pedra presa entre os dedos
-P(at(97), at(98), (t) => {
-  const T = at(97), D = pw(97, 'tira') - 0.05;
-  const desce = kf(t, [[T, 0], [T + 0.45, 1, E.inOut], [D, 1], [D + 0.5, 0, E.inOut]]), comPedra = t > D - 0.05;
-  const to = [lerp(150, 112, desce), lerp(-200, -106, desce)];
-  const s = chaoVale(t, { hz: 640, seed: 3 }) + davi({ x: 960, y: 1060, s: 1.05, t, bob: resp(t), armL: { to: [-118, -150], bend: -1, prop: cajado(), propBack: true }, armR: { to, bend: 1, prop: comPedra ? (x, y) => pedraLisa(x + 4, y + 6, 0.55) : null }, face: { look: [0.4, 0.7] } });
-  const [cx, cy, z] = camPlano(t, at(97), at(98), [1060, 780, 1.85], [1060, 760, 2.0]);
-  return out(olhar(s, cx, cy, z));
-}, '1 Samuel 17:49');
-som(at(97) + 0.4, 'pano', 0.3); som(pw(97, 'tira'), 'pedras', 0.25);
-// ================================================================ 98. "E arremessa com a atiradeira."
-// a atiradeira gira ao lado da cabeça (a mão longe do rosto), e o braço solta para a frente
-P(at(98), at(99), (t) => {
-  const T = at(98), S = fim(98) - 0.15, gira = t < S;
-  const ang = gira ? 180 + (t - T) * 1100 : 60, solta = E.out(prog(t, S, S + 0.2));
-  const to = gira ? [200, -420] : [lerp(200, 250, solta), lerp(-420, -250, solta)];
-  const s = chaoVale(t, { hz: 700, sol: [300, 150], seed: 9 }) + davi({ x: 900, y: 1060, s: 1.0, t, bob: resp(t), lean: gira ? -3 : 6 * solta, armR: { to, bend: 1, prop: atiradeira(ang, gira, 60) }, face: { look: [0.8, -0.2], brow: [[0.8, 0], [0.8, 0]], open: 0.2 } });
-  const [cx, cy, z] = camPlano(t, at(98), at(99), [1000, 620, 1.25], [1000, 600, 1.4]);
-  const vu = gira ? `<ellipse cx="${f1(900 + 200)}" cy="${f1(1060 - 420)}" rx="70" ry="66" fill="none" stroke="#FFFFFF" stroke-width="5" opacity="0.35" stroke-dasharray="40 30" transform="rotate(${f1((t * 1100) % 360)} 1100 640)"/>` : '';
-  return out(olhar(s + vu, cx, cy, z));
-});
-som(at(98), 'whoosh2', 0.35); som(at(98) + 0.4, 'whoosh2', 0.3); som(fim(98) - 0.15, 'whoosh2', 0.5);
-// ================================================================ 99-100. "A pedra acerta o filisteu na testa. E fica encravada."
-// a pedra entra pela esquerda e para na testa, logo abaixo da aba do capacete; um clarão, tudo treme; nada de sangue
-const GOL_T = { x: 960, y: 1200, s: 1.25 };
-const testa = () => { const [x, y] = noMundo({ ...GOL_T, larg: 1.1 }, 0, -398 - 34); return [x, y]; };
-P(at(99), at(100), (t) => {
-  const TA = pw(99, 'acerta') + 0.1, [tx, ty] = testa();
-  const chegou = t >= TA, p = prog(t, at(99), TA);
-  const s = chaoVale(t, { hz: 760, sol: [1600, 140] }) + golias({ ...GOL_T, t, bob: chegou ? 0 : resp(t), face: chegou ? { wide: 1, look: [0, -0.4], mouth: 'o', open: 0.4 } : { look: [-0.8, 0.2], brow: [[1, 0], [1, 0]] } });
-  const pedra = chegou ? pedraLisa(tx, ty, 0.62, 20) : pedraLisa(lerp(-200, tx, p), lerp(ty + 60, ty, p), 0.7, t * 900);
-  const flash = chegou ? brilho(tx, ty, 160, 0.9 * (1 - prog(t, TA, TA + 0.35)), 'jzGlowW') : '';
-  const [cx, cy, z] = camPlano(t, at(99), at(100), [960, 640, 1.15], [960, 700, 1.45], EZ.snap);
-  return out(olhar(s + pedra + flash, cx, cy, z, ...tremor(t, TA, 12, 0.5)));
-}, null);
-P(at(100), at(101), (t) => {
-  const [tx, ty] = testa();
-  const s = chaoVale(t, { hz: 760, sol: [1600, 140] }) + golias({ ...GOL_T, t, lean: -2 * prog(t, at(100), at(101)), face: { wide: 0.6, look: [0, -0.6], lid: 0.4 + 0.4 * prog(t, at(100), at(101)), mouth: 'o', open: 0.3 } }) + pedraLisa(tx, ty, 0.62, 20);
-  const [cx, cy, z] = camPlano(t, at(100), at(101), [tx, ty + 40, 2.0], [tx, ty + 60, 2.25]);
-  return out(olhar(s, cx, cy, z));
-});
-som(pw(99, 'acerta') + 0.1, 'slam', 0.5);
-// ================================================================ 101. "O gigante cai com o rosto no chão." de longe, a poeira sobe
-P(at(101), at(102), (t) => {
-  const T = at(101) + 0.15, q = clamp((t - T) / 0.75), rot = -88 * q * q, chao = T + 0.75;
-  let s = vale(t) + davi({ ...DAV_V, x: 600, t, bob: resp(t), atiradeira: 30, comPedra: false, face: { look: [0.8, 0], wide: 0.3 } }) + goliasCai({ ...GOL_CHAO, t, face: { lid: 1 } }, rot);
-  if (t > chao) s += poeira(t, GOL_CHAO.x - 260, GOL_CHAO.y, chao, 0.8, 7);
-  const [cx, cy, z] = camPlano(t, at(101), at(102), [1150, 700, 1.15], [1100, 720, 1.0]);
-  return out(olhar(s, cx, cy, z, ...tremor(t, chao, 14, 0.6)));
-});
-som(at(101) + 0.9, 'baque', 0.6); som(at(101) + 0.9, 'terremoto_pedras', 0.25, 1.4);
-// ================================================================ 102. "Sem espada na mão, com uma atiradeira e uma pedra, Davi derrubou o filisteu." (17:50)
-const T102D = pw(102, 'davi') - 0.25;
-P(at(102), T102D, (t) => {   // a atiradeira vazia na mão, de perto
-  const s = chaoVale(t, { hz: 700, sol: [300, 150], seed: 9 }) + davi({ x: 900, y: 1060, s: 1.0, t, bob: resp(t), armR: { to: [130, -150], prop: atiradeira(0, false, 60) }, face: { look: [0.8, 0.1] } });
-  const [cx, cy, z] = camPlano(t, at(102), T102D, [1020, 760, 1.9], [1020, 740, 1.65]);
-  return out(olhar(s, cx, cy, z));
-}, '1 Samuel 17:50');
-P(T102D, at(103), (t) => {
-  const s = vale(t) + davi({ ...DAV_V, x: 600, t, bob: resp(t), atiradeira: 0, comPedra: false, face: { look: [0.8, 0.3] } }) + goliasDeitado(t);
-  const [cx, cy, z] = camPlano(t, T102D, at(103), [1050, 720, 1.3], [1050, 680, 0.95]);
-  return out(olhar(s, cx, cy, z));
-});
-// ================================================================ 103. a espada (17:51): tudo em silhueta, de longe, contra o céu vermelho; corta antes do golpe
-const silhueta = (inner) => `<g filter="url(#dgSilh)">${inner}</g>`;
-const SILH_DEF = `<defs><filter id="dgSilh"><feColorMatrix type="matrix" values="0 0 0 0 0.10  0 0 0 0 0.06  0 0 0 0 0.08  0 0 0 1 0"/></filter></defs>`;
-function campoSilh(t) {
-  let s = ceu(t, { id: 'jzSkyRed', y: 90, sol: [1560, 700] }) + `<circle cx="1560" cy="780" r="150" fill="#F2B36B" opacity="0.8"/>`;
-  s += `<path d="M -1400 820 C -400 800 900 830 1600 810 C 2400 795 2900 815 3300 820 L 3300 1600 L -1400 1600 Z" fill="#3A2028"/>`;
-  return s;
-}
-const T103S = pw(103, 'sobe') - 0.2, T103T = pw(103, 'tira') - 0.2, T103A = pw(103, 'acaba') - 0.45;
-P(at(103), T103S, (t) => {   // "Ele corre,"
-  const p = prog(t, at(103), T103S);
-  const s = vale(t) + davi({ ...DAV_V, x: lerp(600, 760, p), t, walk: t * 12, lean: 7, atiradeira: 0, comPedra: false }) + goliasDeitado(t);
-  const [cx, cy, z] = camPlano(t, at(103), T103S, [1050, 700, 1.1], [1150, 700, 1.2]);
-  return out(olhar(s, cx, cy, z));
-}, '1 Samuel 17:51');
-// em cima do gigante: Davi de pé sobre o corpo deitado (silhuetas), de longe
-const GD = { x: 760, y: 840, s: 0.55 };
-const deitadoSilh = (t) => goliasCai({ x: 1100, y: 850, s: 0.55, t }, -88);
-P(T103S, T103T, (t) => {
-  const s = campoSilh(t) + silhueta(deitadoSilh(t) + davi({ x: 990, y: 806, s: 0.42, t, bob: resp(t), semCajado: true, bolsa: false, face: {} }));
-  const [cx, cy, z] = camPlano(t, T103S, T103T, [980, 700, 1.4], [980, 680, 1.25]);
-  return out(olhar(SILH_DEF + s, cx, cy, z));
-});
-P(T103T, T103A, (t) => {   // a espada já erguida (pose, sem o gesto de sacar)
-  const s = campoSilh(t) + silhueta(deitadoSilh(t) + davi({ x: 990, y: 806, s: 0.42, t, bob: resp(t), semCajado: true, bolsa: false, armR: { to: [150, -440], bend: 1, prop: espada(8, 190) }, armL: { to: [-112, -150] } }));
-  const [cx, cy, z] = camPlano(t, T103T, T103A, [990, 640, 1.25], [990, 620, 1.45]);
-  return out(olhar(SILH_DEF + s, cx, cy, z));
-});
-P(T103A, at(104), (t) => {   // "e acaba com ele usando a arma dele.": o rosto dos soldados de Israel, não o golpe
-  const [cx, cy, z] = camPlano(t, T103A, at(104), [960, 600, 1.25], [960, 600, 1.45]);
-  return out(olhar(linhaIsr(t, { look: () => [0.7, 0.1], face: () => ({ wide: 0.6, mouth: 'o', open: 0.2 }) }), cx, cy, z));
-});
-som(at(103), 'corrida', 0.3, 1.2); som(T103T, 'espada', 0.4); som(T103A + 0.1, 'trompa_a', 0.12);
-// ================================================================ 104. "Do outro lado do vale, os filisteus veem que o campeão deles está morto."
-function linhaFil(t, o = {}) {
-  let s = ceu(t, { y: 90, sol: [1700, 150] });
-  s += `<path d="M -1400 760 C -400 720 800 750 1600 730 C 2400 710 2900 740 3300 750 L 3300 1600 L -1400 1600 Z" fill="#AE9A72" ${stk(6)}/>`;
-  for (let k = 0; k < 2; k++) for (let i = 0; i < 7; i++) {
-    const j = i + k * 7, foge = o.foge ? E.inOut(prog(t, o.foge + j * 0.04, o.foge + 1.3)) : 0, x0 = (k ? 270 : 130) + i * 270;
-    const x = x0 + foge * 1400, y = 790 + (k ? 0 : 230), sc = k ? 0.42 : 0.6;
-    s += soldadoFil({ x, y, s: sc, t, bob: resp(t, j), walk: foge > 0 && foge < 1 ? t * 12 + j : null, flip: foge > 0, medo: o.medo, face: { look: [-0.6, 0.1] } }, j);
-  }
-  return s;
-}
-P(at(104), at(105), (t) => {
-  const m = t > pw(104, 'morto') - 0.2;
-  const [cx, cy, z] = camPlano(t, at(104), at(105), [960, 600, 1.0], [1000, 620, 1.2]);
-  return out(olhar(linhaFil(t, { medo: m }), cx, cy, z));
-}, '1 Samuel 17:51');
-// ================================================================ 105. "E fogem."
-P(at(105), at(106), (t) => { const [cx, cy, z] = camPlano(t, at(105), at(106), [1000, 620, 1.2], [1150, 620, 1.05]); return out(olhar(linhaFil(t, { medo: true, foge: at(105) - 0.05 }), cx, cy, z)); });
-som(at(105), 'corrida', 0.45, 2);
-// ================================================================ 106. "Os homens de Israel e de Judá dão o grito de guerra." (17:52)
-P(at(106), at(107), (t) => {
-  const g = t > pw(106, 'grito') - 0.3;
-  const [cx, cy, z] = camPlano(t, at(106), at(107), [960, 640, 1.05], [960, 600, 1.2]);
-  return out(olhar(linhaIsr(t, { grito: g, look: () => [0.6, 0] }), cx, cy, z, ...tremor(t, pw(106, 'grito') - 0.2, 6, 0.6)));
-}, '1 Samuel 17:52');
-som(pw(106, 'grito') - 0.3, 'clamor', 0.5);
-// ================================================================ 107. a perseguição até Gate: o vale de longe, Israel desce e os filisteus somem do outro lado
-const T107A = pw(107, 'atrás') - 0.2, T107G = pw(107, 'até') - 0.2;
-P(at(107), T107A, (t) => {
-  const [cx, cy, z] = camPlano(t, at(107), T107A, [400, 600, 1.2], [700, 640, 0.95]);
-  return out(olhar(vale(t, { estado: 'grito', tt: at(107) - 0.3 }), cx, cy, z));
-});
-P(T107A, T107G, (t) => {
-  const [cx, cy, z] = camPlano(t, T107A, T107G, [1600, 600, 1.1], [1900, 560, 1.3]);
-  return out(olhar(vale(t, { estado: 'fogem', tt: T107A - 0.5, sol: [2200, 150] }), cx, cy, z));
-});
-P(T107G, at(108), (t) => {   // Gate ao longe: o muro e a porta da cidade, a poeira da corrida
-  let s = ceu(t, { y: 90, sol: [1600, 150] }) + `<path d="M -1400 700 C -400 680 900 700 1600 690 C 2400 680 2900 700 3300 700 L 3300 1600 L -1400 1600 Z" fill="#B9A67E" ${stk(5)}/>`;
-  s += `<rect x="780" y="430" width="1100" height="280" fill="#C9B48E" ${stk(6)}/>` + [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((i) => `<rect x="${780 + i * 100}" y="400" width="60" height="40" fill="#C9B48E" ${stk(5)}/>`).join('') + `<path d="M 1250 710 L 1250 560 Q 1330 480 1410 560 L 1410 710 Z" fill="#3A2A20" ${stk(6)}/>`;
-  s += poeira(t, 900, 760, T107G, 1.2, 8);
-  const [cx, cy, z] = camPlano(t, T107G, at(108), [1300, 600, 1.3], [1250, 600, 1.05]);
-  return out(olhar(s, cx, cy, z));
-});
-som(at(107), 'corrida', 0.4, 5.5); som(at(107), 'clamor', 0.25);
+  // fecha no rosto; quando ele dispara, a câmera fica para trás por um instante e depois vai atrás
+  const cx = corre ? lerp(740, x - 80, E.inOut(prog(t, T94C + 0.22, at(95)))) : lerp(760, 740, p);
+  return acabar(filmar(L, cx, lerp(590, 620, E.inOut(prog(t, T94C, at(95)))), lerp(2.3, 1.45, E.inOut(prog(t, T94C - 0.1, at(95))))), { sol: SOL6 });
+}, '1 Samuel 17:48');
 
-
-// ====================================================================== planos7.js
-// Planos 7: de quem é filho esse rapaz? (frases 108 a 114; 1 Samuel 17:55-58)
-// Saul e Abner olhando o vale lá de cima (a lembrança de antes da luta)
-const SAU_A = { x: 760, y: 1010, s: 0.96 }, ABN_A = { x: 1180, y: 1005, s: 0.86 };
-const reiAbner = (t, os = {}, oa = {}, extra = '') => tendaSaul(t, { extra: (t) => saul({ ...SAU_A, t, bob: resp(t), face: { look: [0.7, 0], ...(os.face || {}) }, ...os }) + abner({ ...ABN_A, t, bob: resp(t, 2), face: { look: [-0.7, 0], ...(oa.face || {}) }, ...oa }) + extra });
-
-// ================================================================ 108. "Quando viu o rapaz avançar contra o gigante, Saul tinha perguntado ao comandante do exército: 'Abner, quem é o pai daquele rapaz?'"
-const T108P = pw(108, 'perguntado') - 0.3, T108A = pw(108, 'abner') - 0.2;
-P(at(108), T108P, (t) => {   // do alto, Saul vê o vale; Davi pequeno indo na direção do gigante
-  const p = prog(t, at(108), T108P);
-  const s = vale(t) + davi({ ...DAV_V, x: lerp(560, 760, p), t, walk: t * 7, atiradeira: 0 }) + golias({ ...GOL_V, t, bob: resp(t) });
-  const [cx, cy, z] = camPlano(t, at(108), T108P, [960, 640, 0.9], [900, 680, 1.1]);
-  return out(olhar(s, cx, cy, z));
-}, '1 Samuel 17:55');
-P(T108P, T108A, (t) => { const [cx, cy, z] = camPlano(t, T108P, T108A, [960, 640, 1.05], [960, 620, 1.18]); return out(olhar(reiAbner(t), cx, cy, z)); });
-P(T108A, at(109), (t) => { const [cx, cy, z] = camPlano(t, T108A, at(109), [800, 620, 1.55], [800, 610, 1.75]); return out(olhar(reiAbner(t, { face: { open: falar(t, T108A, fim(108)), look: [0.7, 0] } }), cx, cy, z)); });
-// ================================================================ 109. "Juro por tua vida, ó rei, que eu não sei."
-P(at(109), at(110), (t) => { const [cx, cy, z] = camPlano(t, at(109), at(110), [1150, 620, 1.6], [1150, 610, 1.8]); return out(olhar(reiAbner(t, {}, { face: { open: falar(t, seg(109), fim(109)), look: [-0.7, 0], brow: [[-0.4, 0.4], [-0.4, 0.4]] } }), cx, cy, z)); }, '1 Samuel 17:55');
-// ================================================================ 110. "Descubra quem é o pai dele."
-P(at(110), at(111), (t) => { const [cx, cy, z] = camPlano(t, at(110), at(111), [960, 640, 1.15], [880, 620, 1.3]); return out(olhar(reiAbner(t, { face: { open: falar(t, seg(110), fim(110)), look: [0.7, 0], brow: [[0.4, 0], [0.4, 0]] } }), cx, cy, z)); }, '1 Samuel 17:56');
-// ================================================================ 111. "Quando Davi volta, Abner leva ele até o rei." os dois chegam andando à tenda
-P(at(111), at(112), (t) => {
-  const p = E.out(prog(t, at(111), at(112) - 0.3)), anda = p < 0.99;
-  const s = tendaSaul(t, { extra: (t) => saul({ x: 600, y: 1010, s: 0.96, t, bob: resp(t), face: { look: [0.7, 0] } }) +
-    abner({ x: lerp(1800, 1420, p), y: 1005, s: 0.86, t, walk: anda ? t * 6 : null, face: { look: [-0.7, 0] } }) +
-    davi({ x: lerp(1500, 1050, p), y: 1010, s: 0.74, t, walk: anda ? t * 6 + 1 : null, semCajado: true, armR: { to: [200, -230], prop: trouxa() }, face: { look: [-0.7, 0] } }) });
-  const [cx, cy, z] = camPlano(t, at(111), at(112), [1100, 640, 1.0], [960, 640, 1.08]);
-  return out(olhar(s, cx, cy, z));
-}, '1 Samuel 17:57');
-som(at(111), 'passos_terra', 0.3, 2.4);
-// ================================================================ 112. "Davi ainda está segurando a cabeça do gigante." (só a trouxa fechada, da cintura para cima)
-P(at(112), at(113), (t) => {
-  const s = tendaSaul(t, { extra: (t) => davi({ x: 1000, y: 1040, s: 0.9, t, bob: resp(t), semCajado: true, armR: { to: [200, -230], prop: trouxa() }, face: { look: [-0.6, 0], brow: [[0.3, 0], [0.3, 0]] } }) });
-  const [cx, cy, z] = camPlano(t, at(112), at(113), [1000, 760, 1.0], [1000, 740, 1.12]);
-  return out(olhar(s, cx, cy, z));
-});
-// ================================================================ 113. "E Saul pergunta: 'De quem você é filho, meu jovem?'" (17:58)
-const T113D = pw(113, 'de') - 0.15;
-P(at(113), at(114), (t) => {
-  const s = tendaSaul(t, { extra: (t) => saul({ x: 760, y: 1010, s: 0.96, t, bob: resp(t), face: { open: falar(t, T113D, fim(113)), look: [0.7, 0.2], curve: 0.2 } }) + davi({ x: 1200, y: 1010, s: 0.74, t, bob: resp(t, 1), semCajado: true, armR: { to: [200, -230], prop: trouxa() }, face: { look: [-0.7, -0.1] } }) });
-  const [cx, cy, z] = camPlano(t, at(113), at(114), [980, 640, 1.08], [880, 620, 1.3]);
-  return out(olhar(s, cx, cy, z));
-}, '1 Samuel 17:58');
-// ================================================================ 114. "E o rapaz responde: 'Sou filho de teu servo Jessé, de Belém.'"
-const T114S = pw(114, 'sou') - 0.15, T114J = pw(114, 'jessé') - 0.2;
-P(at(114), T114J, (t) => {
-  const s = tendaSaul(t, { extra: (t) => saul({ x: 760, y: 1010, s: 0.96, t, bob: resp(t), face: { look: [0.7, 0.2] } }) + davi({ x: 1200, y: 1010, s: 0.74, t, bob: resp(t, 1), semCajado: true, armR: { to: [200, -230], prop: trouxa() }, face: { open: falar(t, T114S, fim(114)), look: [-0.7, -0.1], curve: 0.3 } }) });
-  const [cx, cy, z] = camPlano(t, at(114), T114J, [1180, 620, 1.5], [1200, 620, 1.7]);
-  return out(olhar(s, cx, cy, z));
-});
-P(T114J, at(115), (t) => {   // "Jessé, de Belém.": Belém ao entardecer, as ovelhas
-  const s = campoBelem(t, { ceu: 'jzSkyGold', sol: [1500, 520] }) + ovelhas(t, OV_CAMPO);
-  const [cx, cy, z] = camPlano(t, T114J, at(115), [960, 600, 1.1], [960, 580, 0.95]);
-  return out(olhar(s, cx, cy, z));
-}, '1 Samuel 17:58');
-
-
-// ====================================================================== planos9.js
-// Planos 9: a chamada de 2027 (frases 115 a 117). O celular com o plano do app (o de stories-2027-constancia, o mesmo
-// do Belém e dos Magos) enquanto a voz fala de 2026 e 2027; em "Baixa", o cartão final do longo (endCard do lib.js),
-// com os dois selos e as linhas de marca.
-const UI_INK = '#37352F', UI_MUT = '#9B9A97', UI_SURF = '#F1F1EF', AZUL = C.b500;
-const txt = (x, y, s, size, cor, o = {}) => `<text x="${f1(x)}" y="${f1(y)}" font-family="${o.font || 'Geist'}" font-weight="${o.w || 700}" font-size="${size}" fill="${cor}" text-anchor="${o.anchor || 'start'}">${s}</text>`;
-function celularGrande(cx, cy, sc, tela, o = {}) {
-  const id = 'dgTela' + (UID++);
-  let g = `<rect x="14" y="26" width="560" height="1120" rx="70" fill="#000" opacity="0.18"/><rect x="0" y="0" width="560" height="1120" rx="70" fill="#1E1E24" ${stk(8)}/><rect x="20" y="20" width="520" height="1080" rx="52" fill="#FFFFFF"/>`;
-  g += `<clipPath id="${id}"><rect x="20" y="20" width="520" height="1080" rx="52"/></clipPath><g clip-path="url(#${id})"><g transform="translate(20 20)">${tela}</g></g>`;
-  g += `<rect x="210" y="34" width="140" height="34" rx="17" fill="#1E1E24"/><path d="M 60 40 Q 200 24 500 40" fill="none" stroke="#FFFFFF" stroke-width="5" opacity="0.12"/>`;
-  return `<g transform="translate(${f1(cx - 280 * sc)} ${f1(cy - 560 * sc)}) rotate(${f1(o.rot || 0)} ${f1(280 * sc)} ${f1(560 * sc)}) scale(${r3(sc)})">${g}</g>`;
-}
-const barraApp = (titulo) => `<rect x="0" y="0" width="520" height="150" fill="#FFFFFF"/><g transform="translate(34 86) scale(0.16)">${fishGlyph(AZUL, '#FFFFFF')}</g>` + txt(104, 126, titulo, 42, UI_INK, { w: 800 }) + `<line x1="0" y1="150" x2="520" y2="150" stroke="#EDECE9" stroke-width="3"/>`;
-const avatar = (x, y, r) => `<g transform="translate(${x} ${y}) scale(${r3(r / 100)})"><circle r="100" fill="#DCEBFA"/><circle cy="10" r="74" fill="#C68B59"/><path d="M -80 30 C -90 -60 -40 -84 0 -84 C 40 -84 90 -60 80 30 C 70 -20 40 -46 0 -46 C -40 -46 -70 -20 -80 30 Z" fill="#2A1E18"/><circle cx="-26" cy="12" r="8" fill="${C.d1}"/><circle cx="26" cy="12" r="8" fill="${C.d1}"/><path d="M -22 42 Q 0 60 22 42" fill="none" stroke="${C.d1}" stroke-width="7" stroke-linecap="round"/></g>`;
-function telaPlano(t, t0, o = {}) {
-  const abre = clamp(o.abre || 0), caps = o.caps || 0;
-  let s = '';
-  const dias = [['Dia 1', 'Gênesis 1 a 3'], ['Dia 2', 'Gênesis 4 a 6'], ['Dia 3', 'Gênesis 7 a 9'], ['Dia 4', 'Gênesis 10 a 12'], ['Dia 5', 'Gênesis 13 a 15']];
-  dias.forEach(([d, l], i) => {
-    const p = EZ.over(prog(t, t0 + 0.2 + i * 0.09, t0 + 0.6 + i * 0.09)), y = 330 + i * 150 + (i > 0 ? 96 * abre : 0), h = 130 + (i === 0 ? 96 * abre : 0);
-    if (y > 1100 || p <= 0) return;
-    let g = `<rect x="34" y="${f1(y)}" width="452" height="${f1(h)}" rx="18" fill="${i === 0 ? '#EAF3FD' : UI_SURF}" ${i === 0 ? `stroke="${AZUL}" stroke-width="${f1(4 + 3 * abre)}"` : ''}/>`;
-    g += txt(64, y + 50, d, 32, i === 0 ? AZUL : UI_MUT, { w: 700 }) + txt(64, y + 104, l, 44, UI_INK, { w: 800 });
-    if (i === 0) {
-      g += `<g transform="translate(404 ${f1(y + 58)})"><rect x="-52" y="-22" width="104" height="44" rx="22" fill="${AZUL}"/>` + txt(0, 10, 'Hoje', 30, '#FFFFFF', { anchor: 'middle' }) + '</g>';
-      for (let k = 0; k < 3; k++) { const q = EZ.over(clamp(caps - k)); if (q > 0) g += `<g transform="translate(${130 + k * 142} ${f1(y + 172)}) scale(${r3(q)})"><rect x="-64" y="-30" width="128" height="60" rx="30" fill="#FFFFFF" stroke="${AZUL}" stroke-width="4"/>` + txt(0, 11, `Cap. ${k + 1}`, 30, AZUL, { anchor: 'middle', w: 800 }) + '</g>'; }
-    }
-    s += `<g opacity="${r3(Math.min(1, p * 2))}" transform="translate(${f1((1 - p) * 90)} 0)">${g}</g>`;
+// ================================================================ 95. "Não pra trás." os soldados de Israel acompanham com os olhos
+P(at(95), at(96), (t) => {
+  const L = valeC(t, { foco: 'perto', tropas: false });
+  const k = E.out(prog(t, at(95), at(95) + 0.5)), olho = [lerp(0.2, 0.9, k), 0];
+  let a = '';
+  [[560, 1.02, 2, 0.6], [900, 1.12, 0, 0.72], [1270, 1.0, 1, 0.66]].forEach(([x, s, i, g], n) => {
+    a += soldadoIsrC({ x, y: CH6 + 40 + n * 6, s: s * 1.25, pose: { ...POSE.firme, cab: -3 * k, tronco: 2 + k * 3, brT: { to: [86, -250] }, brN: { ang: [4, 24] } }, propT: lancaC({ ang: 3, emb: 250, cima: 330 }), propAtras: true,
+      rosto: { giro: g, arreg: 0.75 * k, olhar: olho, abre: n === 1 ? 0.35 * k : 0.12 * k, boca: 'o', sobr: [-0.5, 0.7 * k], piscar: n === 2 ? piscar(t, 1) : 0 } }, i);
   });
-  s += `<rect x="0" y="0" width="520" height="312" fill="#FFFFFF"/>` + barraApp('Meu plano') + avatar(78, 226, 44) + txt(140, 216, 'Bíblia inteira em 2027', 31, UI_INK, { w: 800 }) + txt(140, 258, '365 dias · 15 min por dia', 28, UI_MUT, { w: 600 });
-  s += `<rect x="34" y="290" width="452" height="12" rx="6" fill="${UI_SURF}"/><rect x="34" y="290" width="${f1(452 * 0.02 * E.out(prog(t, t0 + 1.0, t0 + 1.8)))}" height="12" rx="6" fill="${AZUL}"/>`;
-  return s;
-}
-const T_CEL = at(115), T_BAIXA = pw(116, 'baixa') - 0.1;
-P(T_CEL, T_BAIXA, (t) => {
-  const abre = E.out(prog(t, pw(115, '2027') - 0.1, pw(115, '2027') + 0.5)), caps = prog(t, pw(115, '2027') + 0.3, pw(115, '2027') + 1.7) * 3;
-  let s = `<rect x="-300" y="-300" width="2520" height="1700" fill="#EAF3FD"/><circle cx="960" cy="520" r="760" fill="url(#jzGlowW)" opacity="0.9"/>`;
-  const rot = lerp(-7, -1.5, EZ.over(prog(t, T_CEL, T_CEL + 0.5))) + Math.sin(t * 1.3) * 0.5;
-  s += celularGrande(960, 520, 0.74, telaPlano(t, T_CEL, { abre, caps }), { rot });
-  const z = kf(t, [[T_CEL, 1.3], [T_CEL + 0.35, 0.98, EZ.snap], [T_BAIXA, 1.08]]);
-  return out(cam(s, 960, 520, z), { vig: 0.4 });
-}, null);
-som(pw(115, '2027'), 'toque', 0.25);
-const FIM = [{ a: T_BAIXA, b: DURATION + 1, f: (t) => endCard(t, T_BAIXA, ['1 Samuel 16', '1 Samuel 17'], { head: 'Leia essa história no app' }), ref: null, end: true, cut: true }];
-const PRELOAD = ['assets/app-store-badge.svg', 'assets/google-play-badge.png', 'assets/icon.png'];
+  L.push(camada(1, a));
+  const p = prog(t, at(95), at(96));
+  return acabar(filmar(L, lerp(900, 960, p), 560, lerp(1.5, 1.62, p)), { sol: SOL6 });
+});
+
+// ================================================================ 96. "Pra frente, na direção da linha de batalha." o vale aberto: Davi corre e o gigante vem
+const D96 = { s: 0.62, f: 2.3 }, G96 = { s: 0.66 };
+const daviX96 = (t) => 300 + (t - at(96)) * 380;
+P(at(96), at(97), (t) => {
+  const L = valeC(t, {});
+  const ph = (t - at(96)) * D96.f, x = daviX96(t);
+  const gph = 0.1 + (t - at(96)) * F93, gx = 2250 - (gph - 0.1) * porCiclo(74, G96.s, 0.58);
+  let po = '';
+  for (let k = 0; k < 16; k++) { const tb = at(96) + (k * 0.5) / D96.f; po += poC(t, tb, daviX96(tb) - 30, CH6 - 30, { n: 3, r: 22, seed: k, vx: -40, dur: 0.9, op: 0.6 }); }
+  L.push(camada(1, po + daviC({ x, y: CH6 - 34, s: D96.s, pose: passo(ph, { corre: true }), vento: 1, propN: fundaMao(28), rosto: { giro: 0.9, sobr: [0.7, -0.2] } }) +
+    goliasC({ x: gx, y: CH6 - 30, s: G96.s, dir: -1, pose: GOL_ANDA(gph), propT: lancaG, propAtras: true, rosto: { giro: 0.7 } })));
+  L.push(primeiroPlano(7, { k: 1.7 }));
+  const p = prog(t, at(96), at(97));
+  return acabar(filmar(L, lerp(700, 1560, E.inOut(p)), 600, lerp(1.0, 1.08, p)), { sol: SOL6 });
+}, '1 Samuel 17:48');
+
+// ================================================================ 97. "Enfia a mão na bolsa e tira uma pedra." de perto, correndo: a mão entra na bolsa e sai com a pedra
+const T97M = pw(97, 'mão') - 0.1, T97T = pw(97, 'tira') - 0.05, T97P = pw(97, 'pedra');
+P(at(97), at(98), (t) => {
+  const L = valeC(t, { foco: 'perto', tropas: false });
+  const ph = (t - at(97)) * 2.5, base = passo(ph, { corre: true, S: 100 });
+  // a mão da frente: balanço da corrida -> dentro da bolsa -> levantada com a pedra
+  const naBolsa = { to: [34, -150 + (base.quadril[1] || 0)] }, mostra = { to: [128, -214] };
+  const kIn = E.inOut(prog(t, T97M - 0.2, T97M + 0.12)), kOut = E.out(prog(t, T97T, T97T + 0.32));
+  let brN = mixPose({ to: [40 - base.brN.ang[0] * 1.0, -190] }, naBolsa, kIn);
+  if (t >= T97T) brN = mixPose(naBolsa, mostra, kOut);
+  const temPedra = t >= T97T + 0.02, x = 900;
+  const dv = daviC({ x, y: CH6, s: 1.5, pose: { ...base, brN, tronco: base.tronco - 5 }, vento: 1, bolsaAbre: kIn * (1 - kOut), propN: temPedra ? (hx, hy) => pedraC(hx + 4, hy - 16, 0.6, 12) : null,
+    rosto: { giro: 0.85, sobr: [0.7, -0.2], olhar: [0.5, t > T97T ? -0.1 : 0.5] } });
+  L.push(camada(1, dv));
+  L.push(primeiroPlano(8, { k: 1.9 }));
+  const corre = (t - at(97)) * 520, ia = L.length - 2, A = ULT.dv;
+  const kc = E.inOut(prog(t, T97T - 0.15, T97P + 0.25));
+  return acabar(filmar(L.map((c, i) => (i !== ia && c.k > 0 ? { ...c, svg: `<g transform="translate(${f1(-corre * c.k)} 0)">${c.svg}</g>` } : c)), x + 60, lerp(A.cint[1] - 70, A.cint[1] - 150, kc), lerp(1.75, 1.55, kc)), { sol: SOL6 });
+}, '1 Samuel 17:49');
+
+// ================================================================ 98. "E arremessa com a atiradeira." ele firma o pé, gira a atiradeira por cima da cabeça e solta
+// O braço que gira é o de trás (passa por trás da cabeça, nunca na frente do rosto); o da frente aponta para o alvo.
+const T98S = pw(98, 'atiradeira') + 0.38;   // a pedra sai
+const GIRA = { quadril: [-12, 14], tronco: -9, cab: 5, brN: { ang: [62, 78] }, peN: [-78, 0, 0], peT: [72, 0, 0] };
+const SOLTA = { quadril: [30, 22], tronco: 26, cab: -8, brT: { to: [176, -238] }, brN: { ang: [-46, -14] }, peN: [-100, 0, 28], peT: [88, 0, 0] };
+const voltas98 = (t) => { const p = prog(t, at(98), T98S); return 80 + 360 * 3.25 * (0.35 * p + 0.65 * p * p); };
+P(at(98), T98S + 0.16, (t) => {
+  const L = valeC(t, { foco: 'perto' });
+  const x = 760, s = 1.15, solto = t >= T98S, RX = 150, RY = 46;
+  const ar = radC(voltas98(Math.min(t, T98S)));
+  const mao = [-46 + Math.sin(ar) * 20, -424 - Math.cos(ar) * 9];
+  const chega = E.out(prog(t, at(98), at(98) + 0.25));
+  let pose = mixPose(passo(0.2, { corre: true }), { ...GIRA, brT: { to: mao, dobra: 1 } }, chega);
+  if (solto) pose = mixPose({ ...GIRA, brT: { to: mao, dobra: 1 } }, SOLTA, E.out(prog(t, T98S, T98S + 0.13)));
+  const cordas = (hx, hy, ex, ey) => `<path d="M ${f1(hx)} ${f1(hy)} L ${f1(ex)} ${f1(ey - 5)} M ${f1(hx)} ${f1(hy)} L ${f1(ex)} ${f1(ey + 5)}" stroke="${OL}" stroke-width="6" stroke-linecap="round"/><path d="M ${f1(hx)} ${f1(hy)} L ${f1(ex)} ${f1(ey - 5)} M ${f1(hx)} ${f1(hy)} L ${f1(ex)} ${f1(ey + 5)}" stroke="#8A6440" stroke-width="2.8" stroke-linecap="round"/>`;
+  // a atiradeira gira deitada, por cima da cabeça; o rastro do couro some atrás dela
+  const funda = (hx, hy) => {
+    if (solto) return atiradeiraC(60, false, 120)(hx, hy);
+    let g = '';
+    for (let k = 7; k >= 1; k--) { const a2 = radC(voltas98(t - k * 0.011)); g += `<ellipse cx="${f1(hx + Math.sin(a2) * RX)}" cy="${f1(hy + Math.cos(a2) * RY)}" rx="15" ry="8" fill="#8A6440" opacity="${r3(0.3 * (1 - k / 8))}"/>`; }
+    const ex = hx + Math.sin(ar) * RX, ey = hy + Math.cos(ar) * RY;
+    return g + cordas(hx, hy, ex, ey) + `<ellipse cx="${f1(ex)}" cy="${f1(ey)}" rx="17" ry="10" fill="#8A6440" ${stk(4)}/>` + pedraC(ex, ey - 3, 0.5);
+  };
+  const dvo = { x, y: CH6, s, pose };
+  let pedra = '';
+  if (solto) { const q = (t - T98S) / 0.16, p0 = doAtor(dvo, 190, -300); pedra = `<path d="M ${f1(p0[0] + q * 640)} ${f1(p0[1] - q * 30)} L ${f1(p0[0] + q * 900)} ${f1(p0[1] - q * 46)}" stroke="#A9A49A" stroke-width="12" stroke-linecap="round" opacity="0.5"/>` + pedraC(p0[0] + q * 900, p0[1] - q * 46, 0.6, q * 60); }
+  L.push(camada(1, poC(t, at(98) + 0.05, x + 60, CH6, { n: 6, r: 44, seed: 4, vx: 120, op: 0.8 }) + daviC({ ...dvo, braco: 1.16, vento: 1 - chega, propT: funda, rosto: { giro: 0.8, sobr: [0.9, -0.3], olhar: [0.6, -0.1], abre: solto ? 0.5 : 0.14, boca: 'dentes' } }) + pedra));
+  L.push(primeiroPlano(9));
+  const p = prog(t, at(98), T98S + 0.16);
+  return acabar(filmar(L, lerp(790, 860, p), lerp(590, 570, p), lerp(1.35, 1.6, E.in(p)), solto ? tremer(t, T98S, 8, 0.2) : [0, 0]), { sol: SOL6 });
+}, '1 Samuel 17:49');
+
+// ================================================================ a pedra no ar: a câmera vai com ela e o vale passa borrado
+const T99H = pw(99, 'acerta') + 0.1;   // a pedra acerta
+const T99C = T99H - 0.55;              // corte para o rosto do gigante
+P(T98S + 0.16, T99C, (t) => {
+  const p = prog(t, T98S + 0.16, T99C), xw = lerp(900, 2300, p);
+  const L = valeC(t, { tropas: false }).map((c) => (c.k > 0.05 ? { ...c, filtro: 'dcBlurX' } : c));
+  L.push(camada(1, `<path d="M ${f1(xw - 330)} 596 Q ${f1(xw - 150)} 590 ${f1(xw - 10)} 600" stroke="#F4EBDD" stroke-width="16" stroke-linecap="round" fill="none" opacity="0.55"/><path d="M ${f1(xw - 200)} 604 L ${f1(xw - 20)} 604" stroke="#A9A49A" stroke-width="22" stroke-linecap="round" opacity="0.4"/>` + pedraC(xw, 600, 1.5, 8 + Math.sin(t * 40) * 6)));
+  return acabar(filmar(L, xw - 80, 600, lerp(1.5, 1.9, p)), { sol: SOL6 });
+});
+
+// ================================================================ 99. "A pedra acerta o filisteu na testa." o rosto do gigante de perto; a pedra entra e a cabeça vai para trás
+// a pedra presa na testa (coordenadas da cabeça): na pele, logo abaixo da aba do capacete
+const naTesta = (giro) => { const cx = giro * 27; return `<ellipse cx="${f1(cx + 1)}" cy="-33" rx="15" ry="10" fill="#6A3E2A" opacity="0.55"/>` + pedraC(cx + 1, -34, 0.46, -8) + `<path d="M ${f1(cx - 15)} -28 l -8 5 M ${f1(cx + 17)} -28 l 8 4" stroke="#6A3E2A" stroke-width="3" stroke-linecap="round"/>`; };
+const GX99 = 1180, GS99 = 1.35, GIRO99 = 0.5;
+P(T99C, at(100), (t) => {
+  const L = valeC(t, { foco: 'perto' });
+  const hit = t >= T99H, k = hit ? E.out(prog(t, T99H, T99H + 0.14)) : 0, volta = hit ? E.inOut(prog(t, T99H + 0.18, T99H + 1.4)) : 0, rec = k * (1 - volta * 0.5);
+  const pose = { ...POSE.firme, tronco: 4 - rec * 15, cab: -rec * 28, quadril: [-rec * 24, 0], brT: { to: [120 - rec * 20, -330] }, brN: { ang: [-10 - rec * 30, 14 - rec * 20] } };
+  const desdem = t < T99H - 0.1;
+  const gol = goliasC({ x: GX99, y: CH6 + 260, s: GS99, dir: -1, pose, propT: lancaG, propAtras: true, naTesta: hit ? naTesta : null,
+    rosto: { giro: GIRO99, sobr: hit ? [-0.6, 0.9] : [0.95, -0.1], arreg: hit ? 1 : desdem ? 0 : 0.5, olhar: hit ? [0, -0.6 * volta] : [0.6, 0.1], abre: hit ? 0.6 - volta * 0.2 : 0.3, boca: hit ? 'o' : 'dentes' } });
+  const C = ULT.gl.cab, alvo = [C[0] - (GIRO99 * 27 + 1) * 1.5 * GS99, C[1] - 34 * 1.5 * GS99];
+  let pedra = '';
+  if (!hit && t > T99C + 0.3) { const q = prog(t, T99C + 0.3, T99H), xx = lerp(alvo[0] - 760, alvo[0], q), yy = lerp(alvo[1] - 26, alvo[1], q); pedra = `<path d="M ${f1(xx - 230)} ${f1(yy - 8)} L ${f1(xx)} ${f1(yy)}" stroke="#A9A49A" stroke-width="15" stroke-linecap="round" opacity="0.45"/>` + pedraC(xx, yy, 0.8, 6); }
+  L.push(camada(1, gol + pedra));
+  const tr = tremer(t, T99H, 26, 0.5), kk = E.out(prog(t, T99H, T99H + 0.5)), p = prog(t, T99C, at(100));
+  // a câmera fica presa no lugar onde a cabeça estava (para a cabeça ir para trás dentro do quadro)
+  return acabar(filmar(L, 1000 + p * 24 + kk * 34, 350 - p * 10, lerp(1.42, 1.54, p) + kk * 0.1, tr), { sol: SOL6 });
+}, '1 Samuel 17:49');
+
+// ================================================================ 100. "E fica encravada." bem de perto: a pedra na testa, os olhos fechando
+P(at(100), at(101), (t) => {
+  const L = valeC(t, { foco: 'perto', tropas: false });
+  const fecha = E.inOut(prog(t, seg(100) + 0.45, fim(100) + 0.4));
+  const pose = { ...POSE.firme, tronco: -4 + fecha * 6, cab: -12 + fecha * 14, quadril: [-10 + fecha * 14, fecha * 10], brT: { to: [110, -330 + fecha * 40] }, brN: { ang: [-20, 0] } };
+  L.push(camada(1, goliasC({ x: GX99, y: CH6 + 260, s: GS99, dir: -1, pose, naTesta,
+    rosto: { giro: GIRO99, sobr: [-0.7, 0.8 - fecha * 0.6], arreg: 1 - fecha, olhar: [0, -0.8], piscar: fecha, abre: 0.5 - fecha * 0.25, boca: 'o' } })));
+  const C = ULT.gl.cab, p = prog(t, at(100), at(101));
+  return acabar(filmar(L, C[0] - 16, C[1] + 26, lerp(2.5, 3.1, E.out(p))), { sol: SOL6 });
+}, '1 Samuel 17:49');
+
+// ================================================================ 101. "O gigante cai com o rosto no chão." o vale aberto: ele balança, os joelhos cedem e ele tomba para a frente
+const T101Q = pw(101, 'cai') - 0.25, T101B = pw(101, 'chão') - 0.02;   // começa a tombar; bate no chão
+P(at(101), at(102), (t) => {
+  const L = valeC(t, {});
+  const gx = 1330, gs = 0.92;
+  const bal = Math.sin((t - at(101)) * 7) * 2.2 * (1 - prog(t, T101Q - 0.1, T101Q + 0.1));
+  const q = prog(t, T101Q, T101B), cai = q * q * (0.35 + 0.65 * q), caido = t >= T101B;
+  const quica = caido ? Math.sin(prog(t, T101B, T101B + 0.3) * Math.PI) * -3 * (1 - prog(t, T101B, T101B + 0.3)) : 0;
+  const pose = mixPose({ ...POSE.firme, tronco: -2, cab: 8, brT: { ang: [10, 30] }, brN: { ang: [-12, 4] } }, { quadril: [0, 8], tronco: 6, cab: 14, brT: { ang: [60, 80] }, brN: { ang: [50, 70] }, peN: [-30, 0, 30], peT: [20, 0, 30] }, E.out(q));
+  const gol = goliasC({ x: gx, y: CH6 - 20, s: gs, dir: -1, pose, rot: bal + cai * 88 + quica, naTesta, semDardo: false, sombra: !caido, sombraK: 1.5 + cai * 1.5, sombraDx: -cai * 300,
+    rosto: { giro: 0.7, piscar: 1, sobr: [-0.4, 0.2], abre: 0.25, boca: 'o' } });
+  // a lança escapa da mão e cai para o outro lado
+  const lq = prog(t, T101Q - 0.25, T101B + 0.1), lang = -3 + 96 * lq * lq;
+  const lan = `<g transform="translate(${f1(gx + 60)} ${f1(CH6 - 20)}) rotate(${f1(lang)}) scale(${gs * 1.1})">${lancaC({ grossa: true, emb: 0, cima: 760 })(0, 0)}</g>`;
+  const dx = 560;
+  const dav = daviC({ x: dx, y: CH6 - 20, s: 0.7, pose: mixPose(SOLTA, { ...POSE.pe, brT: { ang: [10, 30] }, tronco: 3 }, E.inOut(prog(t, at(101), at(101) + 0.9))), propT: atiradeiraC(6, false, 110), rosto: { giro: 0.8, sobr: [0.3, 0.1], olhar: [0.5, caido ? 0.5 : 0] } });
+  const po = poC(t, T101B, gx - 520, CH6 - 10, { n: 16, r: 110, seed: 3, abre: 2.6, sobe: 60, dur: 2.2, op: 0.9 }) + poC(t, T101B + 0.05, gx - 250, CH6 - 10, { n: 10, r: 90, seed: 5, abre: 2.2, dur: 1.8, op: 0.8 });
+  L.push(camada(1, lan + dav + gol + po));
+  L.push(primeiroPlano(10));
+  const tr = tremer(t, T101B, 38, 0.9), p = prog(t, at(101), at(102));
+  return acabar(filmar(L, lerp(1000, 940, E.inOut(p)), lerp(600, 620, p), lerp(1.12, 1.0, E.out(p)), tr), { sol: SOL6 });
+}, '1 Samuel 17:49');
 
 
 // ====================================================================== linha do tempo
