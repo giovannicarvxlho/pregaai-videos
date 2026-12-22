@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Capa do curto: a visita dos magos não é como você imagina</title>
+<style>
+html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #111; }
+svg { position: absolute; inset: 0; -webkit-font-smoothing: antialiased; }
+/* Capa do curto no TikTok e no Instagram (2026-12-22), sem texto: um dos magos de perto, de turbante (como no vídeo,
+   sem coroa), espantado com a estrela que volta a ir adiante deles (Mateus 2:9-10), numa noite azul.
+   Cores do MAGO[1] do scenes.js. Rosto e estrela no miolo 3:4 (y 240 a 1680); canto de baixo à esquerda livre. */
+</style>
+</head>
+<body>
+<svg id="art" viewBox="656 0 607.5 1080" width="1080" height="1920" preserveAspectRatio="xMidYMid slice"></svg>
+<script src="data.js"></script>
+<script src="../../lib.js"></script>
+<script src="../../boneco-lib.js"></script>
+<script src="../../capa-lib.js"></script>
+<script>
+// cores do MAGO[1] em scenes.js
+const MAGO = { skin: '#E0AC69', hair: '#5A3A28', cloth: '#F3EFE8', robe: '#6B3A7A' };
+// a estrela do vídeo (estrela() do scenes.js, sem o brilho que pisca)
+function estrela(x, y, s) {
+  const r = 46 * s, r2 = 18 * s, pts = [];
+  for (let i = 0; i < 16; i++) { const a = (i * Math.PI) / 8 - Math.PI / 2, rr = i % 4 === 0 ? r * 1.9 : i % 2 === 0 ? r * 1.05 : r2; pts.push(`${f1(x + rr * Math.cos(a))} ${f1(y + rr * Math.sin(a))}`); }
+  return `<path d="M ${pts.join(' L ')} Z" fill="#FFF7DA" ${stk(4 * s)}/><circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(12 * s)}" fill="#FFFFFF"/>`;
+}
+function capa() {
+  // unidades da cena (1920×1080), recortadas em pé (x 656 a 1263,5), como a capa-instagram-longo do salmo-22
+  let s = capaFundo([[0, '#050A1C'], [0.55, '#0D1D40'], [1, '#18325E']]);
+  s += capaMotas(656, 140, 608, 420, 40, 7, '#FFFFFF', 0.55);
+  s += capaLuz(790, 270, 300, '#FFD27A', 0.85) + capaRaios(790, 270, 440, 12, '#FFE7A8', 0.12, 4);
+  s += estrela(790, 270, 0.85);
+  s += retrato({ skin: MAGO.skin, hair: MAGO.hair, cover: MAGO.cloth, robe: MAGO.robe, beard: true, x: 1010, y: 640, s: 0.72,
+    mood: 'espanto', look: [-0.8, -0.75], lado: -1, luz: '#FFD27A', contorno: 0, id: 'mg1' });
+  return s + capaVinheta(0.5, '50%', '45%', '85%');
+}
+window.ready = Promise.resolve().then(() => { document.getElementById('art').innerHTML = capa(); });
+</script>
+</body>
+</html>
