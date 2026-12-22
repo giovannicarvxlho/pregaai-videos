@@ -1,0 +1,22 @@
+# Miniatura A (ameaça). Momento: Golias grita o desafio (1Sm 17:8-10, 16)  Herói: Golias  Emoção: fúria  Luz: fim de tarde escuro
+# Conferido na NVI: capacete, couraça de escamas de bronze e lança com ponta de ferro (17:5-7); Davi ruivo (17:42)
+# Para gerar no ChatGPT: anexe episodios/jezabel-historia/miniatura-arte.jpg como Imagem 1 e cole o texto abaixo da linha.
+----------
+WHAT TO CREATE: A YouTube thumbnail, 16:9 landscape, for a Bible-story video, with NO text. Story (1 Samuel 17): a giant Philistine warrior named Goliath, covered in bronze armor, challenges the army of Israel every day for forty days. Nobody dares to fight him. Then David, a young red-haired shepherd without armor, walks toward him with only a sling and a few stones.
+
+ROLE OF THE REFERENCE:
+- Image 1 controls ONLY the visual style: this stylized 3D animated feature-film look, the expressive adult faces, the rich materials, the saturated colors and the high contrast. Do NOT copy its characters, setting or composition.
+
+COMPOSITION: one continuous full-bleed scene, no split panels, seen from a very low camera angle, looking up. Keep everything important inside the central area, with some empty margin on the left and right edges and at the very top and bottom (the image will be cropped).
+- RIGHT of center, very large (head and shoulders fill about 60% of the image height): GOLIATH, a huge adult warrior with a thick dark beard, a bronze helmet and bronze scale armor, scars and dust on his skin. Expression: roaring in anger, mouth wide open, eyebrows down, eyes wide and fierce. He is looking down at the young man on the left.
+- CENTER, in the foreground, big and in sharp focus: the iron tip of his enormous spear, pointing toward the young man.
+- LEFT, much smaller, standing firm on the valley floor, seen from behind: DAVID, a teenage shepherd with red hair, a simple tunic and a shepherd's bag, a sling hanging from his hand.
+Only these 3 elements: Goliath, the spear tip, David.
+
+EXACT TEXT: none. No letters, no captions, no numbers, no logos, no watermark, no arrows, no circles, no borders, no frames.
+
+VISUAL STYLE: still from a high-end stylized 3D animated feature film, same style as Image 1. Dramatic late-afternoon light: dark blue-gray sky, strong warm golden light from behind Goliath as a rim light on his helmet and shoulders, soft fill light on his face so the expression is easy to read. High contrast. Palette: about 55% dark blue-gray, 30% bronze, 15% fiery orange-gold.
+
+RESTRICTIONS: no blood; no severed head; no armor and no sword on David; no halos; no extra people; no modern objects; no letters on the armor; correct anatomy (faces, eyes, exactly five fingers on each hand); nothing essential in the bottom-right corner (the video length covers it).
+
+QUALITY: sharp focus on Goliath's face and on the spear tip; few large shapes with strong silhouettes, readable when reduced to 10% of its size.
