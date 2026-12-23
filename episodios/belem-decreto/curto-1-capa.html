@@ -6,31 +6,22 @@
 <style>
 html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #111; }
 svg { position: absolute; inset: 0; -webkit-font-smoothing: antialiased; }
-/* Capa do curto no TikTok e no Instagram (2026-12-22), sem texto: Maria de perto, espantada com o anúncio
-   ("Como acontecerá isso, se sou virgem?", Lucas 1:34), com a luz vindo de fora do quadro, à direita. Maria é a moça
-   comum do vídeo (as cores do MARIA do scenes.js): sem auréola, sem luz nem contorno claro em volta da cabeça, sem pose de devoção.
-   Rosto no miolo 3:4 (y 240 a 1680); canto de baixo à esquerda livre. */
+/* Capa do curto no TikTok, no Instagram e no Facebook: arte do GPT (curto-1-capa-arte.jpg), sem texto.
+   Tudo o que importa no miolo 3:4 (y 240 a 1680); canto de baixo à esquerda livre (contador de views da grade).
+   FOCO: o ponto da arte (em pixels dela) que fica no centro da capa; ajuste depois de ver a arte. */
 </style>
 </head>
 <body>
-<svg id="art" viewBox="656 0 607.5 1080" width="1080" height="1920" preserveAspectRatio="xMidYMid slice"></svg>
-<script src="data.js"></script>
+<svg id="art" viewBox="0 0 1080 1920" width="1080" height="1920"></svg>
 <script src="../../lib.js"></script>
-<script src="../../boneco-lib.js"></script>
 <script src="../../capa-lib.js"></script>
 <script>
-// cores do MARIA em scenes.js
-const MARIA = { skin: '#C68B59', hair: '#3A2A20', cloth: '#4F7FAF', robe: '#E9E1D8' };
-function capa() {
-  // unidades da cena (1920×1080), recortadas em pé (x 656 a 1263,5), como a capa-instagram-longo do salmo-22
-  let s = capaFundo([[0, '#0A0C16'], [0.55, '#191520'], [1, '#33200F']]);
-  s += capaLuz(1330, 400, 520, '#FFE7A8', 0.8) + capaRaios(1330, 400, 800, 8, '#FFF6DC', 0.08, 6, 120, 240);
-  s += capaMotas(1000, 160, 260, 500, 14, 22, '#FFE9B8', 0.5);
-  s += retrato({ skin: MARIA.skin, hair: MARIA.hair, cover: MARIA.cloth, robe: MARIA.robe, x: 935, y: 610, s: 0.72,
-    mood: 'espanto', look: [0.75, -0.15], lado: 1, luz: '#FFE7A8', contorno: 0, id: 'be1' });
-  return s + capaVinheta(0.55, '50%', '45%', '80%');
-}
-window.ready = Promise.resolve().then(() => { document.getElementById('art').innerHTML = capa(); });
+const FOCO = { cx: null, cy: null, z: 1 };
+const arte = new Image(); arte.src = 'curto-1-capa-arte.jpg';
+window.ready = arte.decode().then(() => {
+  const o = { z: FOCO.z }; if (FOCO.cx != null) o.cx = FOCO.cx; if (FOCO.cy != null) o.cy = FOCO.cy;
+  document.getElementById('art').innerHTML = capaArte(arte.src, arte.naturalWidth, arte.naturalHeight, o);
+});
 </script>
 </body>
 </html>
