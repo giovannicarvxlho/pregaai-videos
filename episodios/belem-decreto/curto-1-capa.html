@@ -16,7 +16,7 @@ svg { position: absolute; inset: 0; -webkit-font-smoothing: antialiased; }
 <script src="../../lib.js"></script>
 <script src="../../capa-lib.js"></script>
 <script>
-const FOCO = { cx: null, cy: null, z: 1 };
+const FOCO = { cx: 592, cy: null, z: 1 };
 const arte = new Image(); arte.src = 'curto-1-capa-arte.jpg';
 window.ready = arte.decode().then(() => {
   const o = { z: FOCO.z }; if (FOCO.cx != null) o.cx = FOCO.cx; if (FOCO.cy != null) o.cy = FOCO.cy;
