@@ -13,3 +13,6 @@ __pycache__/
 
 # worktrees temporários dos agentes
 .claude/worktrees/
+
+# acervo de trilhas livres: os mp3 ficam fora do git (ver episodios/_acervo/README.md)
+episodios/_acervo/sons/*.mp3
