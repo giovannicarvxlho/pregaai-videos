@@ -15,13 +15,22 @@
 ### Vídeo longo: `youtube/longo.mp4`
 
 **Título**
-> DAVI CONTRA GOLIAS: A HISTÓRIA COMPLETA DO DESAFIO NO VALE DE ELÁ
+> DAVI CONTRA GOLIAS: A BATALHA FINAL
 
 **Descrição**
 ```
 "Mandem-me um homem para lutar sozinho comigo." Durante quarenta dias, de manhã e de tarde, Golias desafiou o exército de Israel.
 
 Esta é a história completa de Davi e Golias, como 1 Samuel conta: o guerreiro de dois metros e noventa coberto de bronze, o rei Saul apavorado, o caçula de Jessé que cuidava das ovelhas e foi ungido por Samuel, a armadura que ele tirou porque não conseguia andar com ela, as cinco pedras lisas do riacho e a frase que ele disse antes de correr na direção do gigante: "a batalha é do Senhor".
+
+Capítulos:
+0:00 O desafio do gigante
+1:40 Belém: Samuel unge Davi
+2:36 Davi chega ao acampamento
+4:03 Diante do rei Saul
+5:18 Davi e Golias frente a frente
+6:06 A batalha
+6:54 "De quem é filho esse rapaz?"
 
 📖 Base bíblica: 1 Samuel 16:1-13; 17:1-58 (NVI)
 
