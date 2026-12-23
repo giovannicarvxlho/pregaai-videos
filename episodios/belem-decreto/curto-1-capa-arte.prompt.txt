@@ -1,0 +1,23 @@
+# Momento: José e Maria chegando a Belém por causa do recenseamento (Lucas 2:1-5)  Herói: Maria  Emoção: cansaço com admiração  Luz: entardecer claro
+# Conferido na NVI: José sobe de Nazaré a Belém com Maria, que "esperava um filho" (Lc 2:4-5). O texto não cita jumento, estrela nem estalagem cheia de gente.
+# Para gerar no ChatGPT: anexe episodios/jezabel-historia/miniatura-arte.jpg como Imagem 1 e cole o texto abaixo da linha.
+-----------------------------------------------------------------------------------------------------------------------
+
+WHAT TO CREATE: A vertical cover image (portrait, 2:3) for a Bible-story video, with NO text. Story (Luke 2:1-5): Caesar Augustus orders a census, so Joseph travels from Nazareth to Bethlehem, the town of David, with Mary, who is expecting a child.
+
+ROLE OF THE REFERENCE:
+- Image 1 controls ONLY the visual style: this stylized 3D animated feature-film look, the expressive adult faces, the rich materials, the saturated colors and the high contrast. Do NOT copy its characters, setting or composition.
+
+COMPOSITION: one continuous full-bleed scene, no split panels. Keep everything important inside the central area, with some empty margin on the left and right edges and at the very top and bottom (the image will be cropped).
+- CENTER, very large (head and shoulders fill about 40% of the image height): MARY, an ordinary young village woman, visibly pregnant, with a plain earth-brown head scarf and a simple cream tunic, dust from the road on her clothes. Expression: tired but amazed, eyes wide and bright, eyebrows raised, lips slightly parted. She is looking up ahead, toward the town.
+- RIGHT BEHIND her, smaller: JOSEPH, a bearded man in a brown cloak, walking with a wooden staff and pointing ahead to the town.
+- FAR in the background, slightly out of focus: the small hilltop town of Bethlehem, with a few warm lights in the windows.
+Only these 3 elements: Mary, Joseph, the town.
+
+EXACT TEXT: none. No letters, no captions, no numbers, no logos, no watermark, no arrows, no circles, no borders, no frames.
+
+VISUAL STYLE: still from a high-end stylized 3D animated feature film, same style as Image 1. A BRIGHT, luminous dusk, not a dark image: deep blue sky turning gold near the horizon, strong warm golden light from the town as a rim light on Mary, soft fill light on her face. High contrast. Palette: about 55% deep blue, 30% warm gold, 15% cream.
+
+RESTRICTIONS: no donkey or other animals; no baby, no manger, no stable, no star, no angels, no wise men; no halos, no glow around any head, no blue veil, no praying or devotional pose, no religious icon look; no extra people; no modern objects; correct anatomy (faces, eyes, exactly five fingers on each hand); nothing essential in the bottom-left corner.
+
+QUALITY: sharp focus on Mary's face; few large shapes with strong silhouettes, readable when reduced to 10% of its size.

@@ -258,3 +258,11 @@ Mesmas regras do roteiro: sem travessão e com cada afirmação conferida na NVI
 - Cenas de explicação (cartões com os livros, versículos em cartão) valem aqui, porque são a cena inteira e não algo por cima da ilustração.
 - Quando o roteiro vier de fora, confira tudo na NVI antes de produzir e diga o que foi corrigido.
 - Miniatura 1280×720 pela regra da capa acima, em 2 versões para o "Testar e comparar".
+
+## Regras revogadas em 2026-12-23
+
+X saiu do planejamento (Giovanni, 23/12/2026). Regra que valia:
+
+- **X** (17/12/2026, @pregaai_pt): o curto vertical do dia, com o rótulo "Made with AI" (botão de Content Disclosures do compositor) ligado sempre. O texto do post é o gancho em uma ou duas linhas, sem link; o link do app (`pregaai.com/?utm_source=x&utm_medium=resposta&utm_campaign=<ep>`) vai numa segunda parte do mesmo fio ("Add another post"), porque link no post principal derruba o alcance. Vídeo e imagem só sobem pela janela "Abrir" (o Giovanni cola o caminho). Arquivos em `C:\PregaAI\x\`.
+
+Pasta de agendamento: até 23/12/2026 os arquivos do dia iam para `C:\PregaAI\agendar-<DD>-<MM>\`. O Facebook em português era agendado pelo agente no facebook.com/reels/create até 23/12/2026.
