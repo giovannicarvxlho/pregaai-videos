@@ -188,13 +188,29 @@ function cartaoV(t, t0, linhas, ref, o = {}) {
 
 // ====================================================================== cenas: a abertura em trailer (frases 0 a 10, um corte por fala)
 // 0. "Alegre-se, agraciada! O Senhor está com você!": o 1º quadro, Maria e o anjo de perto
+// Abertura nova do inglês (2026-12-23), falada antes da saudação do anjo, dentro da frase 0:
+// "Why was Jesus born in Bethlehem?" (Belém de dia, a câmera entra) "Mary didn't even live there." (os dois saindo de Nazaré)
+const T_MARY = wtp(0, 'mary') - 0.12, T_ANJO = wtp(0, 'greetings') - 0.15;
+function scAbreBelem(t) {
+  let s = ceuDia() + `<circle cx="860" cy="420" r="80" fill="#FFF1C8" opacity="0.95"/>` + hills(1160, 70, 0.004, 23, '#B9C48E', 0, -1600, 2700);
+  s += vila(540, 1010, 0.9) + chao(1260, '#C9B48E', false);
+  return cena(s, 540, vai(t, 0, T_MARY, 940, 1000), vai(t, 0, T_MARY, 1.3, 2.0), { vig: 0.6 });
+}
+function scAbreMaria(t) {
+  const u = prog(t, T_MARY, T_ANJO);
+  let s = ceuDia() + `<path d="M -1200 1060 Q 0 860 2300 1000 L 2300 2400 L -1200 2400 Z" fill="#9CB27A" ${stk(6)}/>` + oliveira(940, 1100, 1.1) + casinha(200, 1180, 300, 260, '#E2CBB0', 0, 17);
+  s += chao(1180, '#C9B48E') + `<path d="M -200 1300 Q 540 1250 1400 1320 L 1400 1420 Q 540 1340 -200 1420 Z" fill="#E3C89E"/>`;
+  s += fig({ x: lerp(250, 410, u), y: 1500, s: 1.1, c: JOSE, t, walk: t * 9, face: { look: [1, 0], curve: 0.2, blink: piscar(t, 1) }, armR: { to: [108, -150], prop: cajado } }).tudo;
+  s += fig({ x: lerp(600, 760, u), y: 1520, s: 1.1, c: MARIA, t, walk: t * 9 + 1.4, face: { look: [-0.5, 0], curve: 0.3, blink: piscar(t, 3) }, armL: maoBarriga }).tudo;
+  return cena(s, vai(t, T_MARY, T_ANJO, 480, 640), 1000, vai(t, T_MARY, T_ANJO, 1.15, 1.4), { vig: 0.7 });
+}
 function scAnjoMaria(t) {
-  const T0 = 0, tS = wtp(0, 'lord');
+  const T0 = T_ANJO, tS = wtp(0, 'lord');
   let s = interior(t, { janX: 90 }) + brilho(820, 640, 900, 0.55, 'jzGlowW');
-  s += anjo(860, 1380, 1.25, t, { fala: falar(t, 0, fim(0)) > 0 ? 0.4 + 0.4 * falar(t, 0, fim(0)) : 0.2 });
-  const surpresa = 0.7 + 0.3 * E.out(prog(t, 0, 0.4));
+  s += anjo(860, 1380, 1.25, t, { fala: falar(t, T0, fim(0)) > 0 ? 0.4 + 0.4 * falar(t, T0, fim(0)) : 0.2 });
+  const surpresa = 0.7 + 0.3 * E.out(prog(t, T0, T0 + 0.4));
   s += fig({ x: 420, y: 1560, s: 1.55, c: MARIA, t, lean: -4 * surpresa, tilt: -5 * surpresa,
-    face: { look: [0.9, -0.3], wide: 0.6 * surpresa, brow: [[-0.4, 0.6], [-0.4, 0.6]], open: 0.2 * surpresa, mouth: t < tS ? 'o' : null, curve: t > tS + 0.2 ? 0.3 : 0, blink: t < 1.2 ? 0 : piscar(t, 2) },
+    face: { look: [0.9, -0.3], wide: 0.6 * surpresa, brow: [[-0.4, 0.6], [-0.4, 0.6]], open: 0.2 * surpresa, mouth: t < tS ? 'o' : null, curve: t > tS + 0.2 ? 0.3 : 0, blink: t < T0 + 1.2 ? 0 : piscar(t, 2) },
     armR: { to: [lerp(100, 70, surpresa), lerp(-140, -230, surpresa)], hand: 'open', front: true }, armL: { to: [-108, -140] } }).tudo;
   return cena(s, vai(t, T0, at(1), 560, 600), vai(t, T0, at(1), 960, 920), vai(t, T0, at(1), 1.0, 1.12), { vig: 0.9 });
 }
@@ -857,7 +873,9 @@ const W32a = wtp(32, 'but') - 0.15, W32b = wtp(32, 'out') - 0.15, W35 = wtp(35, 
 const W39 = wtp(39, 'but', 2) - 0.15, W43 = wtp(43, 'to') - 0.15, W47 = wtp(47, 'remember') - 0.15;
 const S = (a, b, f, ref = null, dark = true) => ({ a, b, f, ref, cut: true, dark });
 const SCENES = [
-  { a: 0, b: at(1), f: scAnjoMaria, ref: 'Luke 1:28', dark: false },
+  { a: 0, b: T_MARY, f: scAbreBelem, ref: null, dark: false },
+  S(T_MARY, T_ANJO, scAbreMaria, null, false),
+  S(T_ANJO, at(1), scAnjoMaria, 'Luke 1:28', false),
   S(at(1), at(2), scPergunta, 'Luke 1:34', false),
   S(at(2), at(3), scIsabel, 'Luke 1:42', false),
   S(at(3), at(4), scSonhoJose, 'Matthew 1:20'),

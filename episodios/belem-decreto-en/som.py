@@ -86,7 +86,8 @@ pos, lista = 0.0, []
 for nome, a0, b0 in TRECHOS:
     lista.append((pos, nome, a0, b0)); pos += (b0 - a0) - X
 L = ini_ult + X - pos
-if not 3 < L < 45: sys.exit(f'✘ o trecho antes do tema ficaria com {L:.1f} s')
+if not 3 < L < 50:  # no inglês, com a abertura falada, o trecho passa um pouco dos 45 s do português
+    sys.exit(f'✘ o trecho antes do tema ficaria com {L:.1f} s')
 lista.append((pos, ANTES[0], ANTES[1] - L, ANTES[1]))
 lista.append((ini_ult, ULTIMO[0], ULTIMO[1], ULTIMO[1] + (NV - ini_ult)))
 if ULTIMO[1] + NV - ini_ult > len(pecas[ULTIMO[0]]) / SR: sys.exit('✘ o último trecho acaba antes do vídeo')
