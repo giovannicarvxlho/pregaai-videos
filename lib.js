@@ -880,6 +880,19 @@ function endCard(t, t0, refs, o = {}) {
   const wm = E.out(prog(lt, 0.55, 1.05)), hd = E.out(prog(lt, 0.85, 1.25)), rf = E.out(prog(lt, 1.0, 1.4));
   const card = pop(lt, 1.3, 0.45), badgeIn = pop(lt, 1.65, 0.45), fol = E.out(prog(lt, 2.1, 2.5)), legal = E.out(prog(lt, 1.8, 2.2));
   const up = (p) => `opacity:${f1(clamp(p) * 100) / 100};transform:translateY(${f1((1 - p) * 20)}px)`;
+  // o.soApp (Giovanni, 22/12/2026): só o cartão do app com os dois selos, no centro do quadro; as linhas de marca ficam no rodapé
+  if (o.soApp) {
+    const c2 = pop(lt, 0.25, 0.5), b2 = pop(lt, 0.6, 0.45), l2 = E.out(prog(lt, 0.9, 1.3));
+    return { svg: s, html: `<div class="end" style="left:0;right:0;top:0;width:auto;height:${H}px;justify-content:center">
+      <div class="app" style="margin-top:0;opacity:${f1(clamp(c2) * 100) / 100};transform:scale(${f1(c2 * 140) / 100})">
+        <div class="app-row"><img class="app-icon" src="assets/icon.png"><div><div class="app-name">PregaAI</div><div class="app-desc">Plano de leitura bíblica com IA</div></div></div>
+        <div class="lojas" style="display:flex;align-items:center;justify-content:center;gap:18px;margin-top:34px;opacity:${f1(clamp(b2) * 100) / 100};transform:scale(${f1(b2 * 100) / 100})">
+          <img src="assets/app-store-badge.svg" style="height:108px;width:auto"><img src="assets/google-play-badge.png" style="height:141px;width:auto">
+        </div>
+      </div>
+    </div>
+    <div class="legal" style="left:0;right:0;width:auto;opacity:${l2}">Apple, o logotipo da Apple e App Store são marcas da Apple Inc., registradas nos EUA e em outros países.<br>Google Play e o logotipo do Google Play são marcas da Google LLC.</div>` };
+  }
   const html = `<div class="end">
     <div class="logo">
       <svg class="fish" viewBox="0 0 400 200" style="transform:translateX(${f1(fx)}px) rotate(${f1(wig)}deg)">${fishGlyph(C.b500, C.paper)}</svg>

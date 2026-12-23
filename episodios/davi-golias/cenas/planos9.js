@@ -36,10 +36,10 @@ P(T_CEL, T_BAIXA, (t) => {
   const abre = E.out(prog(t, pw(115, '2027') - 0.1, pw(115, '2027') + 0.5)), caps = prog(t, pw(115, '2027') + 0.3, pw(115, '2027') + 1.7) * 3;
   let s = `<rect x="-300" y="-300" width="2520" height="1700" fill="#EAF3FD"/><circle cx="960" cy="520" r="760" fill="url(#jzGlowW)" opacity="0.9"/>`;
   const rot = lerp(-7, -1.5, EZ.over(prog(t, T_CEL, T_CEL + 0.5))) + Math.sin(t * 1.3) * 0.5;
-  s += celularGrande(960, 520, 0.74, telaPlano(t, T_CEL, { abre, caps }), { rot });
+  s += celularGrande(960, 452, 0.64, telaPlano(t, T_CEL, { abre, caps }), { rot });
   const z = kf(t, [[T_CEL, 1.3], [T_CEL + 0.35, 0.98, EZ.snap], [T_BAIXA, 1.08]]);
   return out(cam(s, 960, 520, z), { vig: 0.4 });
 }, null);
 som(pw(115, '2027'), 'toque', 0.25);
-const FIM = [{ a: T_BAIXA, b: DURATION + 1, f: (t) => endCard(t, T_BAIXA, ['1 Samuel 16', '1 Samuel 17'], { head: 'Leia essa história no app' }), ref: null, end: true, cut: true }];
+const FIM = [{ a: T_BAIXA, b: DURATION + 1, f: (t) => endCard(t, T_BAIXA, ['1 Samuel 16', '1 Samuel 17'], { soApp: true }), ref: null, end: true, cut: true }];
 const PRELOAD = ['assets/app-store-badge.svg', 'assets/google-play-badge.png', 'assets/icon.png'];

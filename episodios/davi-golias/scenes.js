@@ -436,7 +436,7 @@ function passo(ph, o = {}) {
 // f: giro (0 = de frente, 1 = perfil), olhar [x, y], piscar, abre (boca 0..1), sobr [inclinação, altura], arreg (olho arregalado),
 //    boca: 'reta' | 'sorri' | 'triste' | 'o' | 'dentes', rubor
 function cabecaC(c, f = {}) {
-  const giro = clamp(f.giro ?? 0.55), cx = giro * 27, R = 60;
+  const giro = Math.min(0.84, clamp(f.giro ?? 0.55)), cx = giro * 27, R = 60;   // nunca de perfil total: os dois olhos sempre aparecem
   const skin = c.skin, esc = shade(skin, 0.78);
   let tras = '', g = '';
   // orelha de trás e nariz (saem do contorno; ficam por baixo do rosto)
@@ -846,7 +846,7 @@ function casaC(t, o = {}) {
   const desf = o.foco === 'perto', L = ceuC({ sol: o.sol || [380, 220] });
   L.push(camada(0.1, memo('bserra', () => serras(31, 540, 90, '#A9BCC4') + serras(32, 590, 70, '#A8C09A')), desf ? 'dcBlur5' : null));
   L.push(camada(0.3, memo('cmorro', () => `<path d="M -3000 660 C -1800 580 -900 620 -200 600 C 500 580 1100 540 1700 570 C 2400 600 3200 560 5000 620 L 5000 1400 L -3000 1400 Z" fill="#98B878" ${stk(4)}/>`), desf ? 'dcBlur5' : null));
-  L.push(camada(0.85, memo('ccasa', () => olive(420, 720, 1.5, '#6E8E4A', '#547238', OL) + muro(1250, 250, 2500, 730, MURO, 17, 70) + `<rect x="1250" y="250" width="1250" height="480" fill="none" ${stk(6)}/><path d="M 1215 250 L 2535 250 L 2535 218 L 1215 218 Z" fill="#8A6440" ${stk(5)}/>` +
+  L.push(camada(0.85, memo('ccasa', () => olive(420, 720, 1.5, '#6E8E4A', '#547238', OL) + `<clipPath id="dcClipCasa"><rect x="1250" y="250" width="1250" height="480"/></clipPath><g clip-path="url(#dcClipCasa)">` + muro(1250, 250, 2500, 730, MURO, 17, 70) + `</g>` + `<rect x="1250" y="250" width="1250" height="480" fill="none" ${stk(6)}/><path d="M 1215 250 L 2535 250 L 2535 218 L 1215 218 Z" fill="#8A6440" ${stk(5)}/>` +
     `<path d="M 1640 730 L 1640 500 Q 1720 430 1800 500 L 1800 730 Z" fill="#33241E" ${stk(6)}/><rect x="2060" y="400" width="110" height="120" rx="8" fill="#33241E" ${stk(5)}/><path d="M 1250 250 L 2500 250 L 2500 730 L 1250 730 Z" fill="url(#dcLuzCorpo)" opacity="0.5"/>` +
     `<ellipse cx="1420" cy="720" rx="50" ry="60" fill="#B9774A" ${stk(5)}/><ellipse cx="1420" cy="664" rx="26" ry="9" fill="#6E3E22" ${stk(4)}/>`), desf ? 'dcBlur2' : null));
   L.push(camada(1, memo('cchao', () => terreno(71, 715, { pedras: 14, tufos: 16 }))));
@@ -876,7 +876,7 @@ function Pl(a, b, o, ref) {
   P(a, b, (t) => {
     const p = prog(t, a, b), u = t - a;
     const L = o.set(t, p, u);
-    if (o.meio) L.splice(L.length - 1, 0, camada(o.meioK || 0.85, o.meio(t, p, u), o.meioF === undefined ? 'dcBlur2' : o.meioF));
+    if (o.meio) L.push(camada(o.meioK || 0.85, o.meio(t, p, u), o.meioF === undefined ? 'dcBlur2' : o.meioF));
     L.push(atores(o.at ? o.at(t, p, u) : ''));
     if (o.pp) L.push(primeiroPlano(o.pp));
     const c = typeof o.cam === 'function' ? o.cam(t, p, u) : mixPose(o.cam[0], o.cam[1], (o.ez || E.inOut)(p));
@@ -1505,7 +1505,8 @@ Pl(at(70), at(71), {
   cam: [[960, 550, 1.4], [950, 540, 1.55]],
 }, '1 Samuel 17:37');
 // 71 a 76. a armadura do rei, grande demais
-const elmoGrande = (cai) => `<g transform="translate(0 ${f1(cai * 26)}) rotate(${f1(cai * 7)})"><path d="M -74 ${f1(-6)} C -84 -112 80 -116 72 -8 Q 0 -30 -74 -6 Z" fill="url(#dcBronze)" ${stk(6)}/><path d="M -78 -8 Q 0 -34 76 -10 L 78 6 Q 0 -18 -80 8 Z" fill="#9A6A2A" ${stk(5)}/><circle cx="0" cy="-104" r="9" fill="url(#dcBronze)" ${stk(4)}/></g>`;
+// grande demais, mas a aba nunca desce sobre os olhos (cortava o olho ao meio): só balança e entorta
+const elmoGrande = (cai0) => { const cai = Math.max(-0.3, Math.min(0.12, cai0)), torto = Math.max(-0.3, Math.min(1.1, cai0)); return `<g transform="translate(0 ${f1(cai * 26 - 8)}) rotate(${f1(torto * 9)})"><path d="M -74 ${f1(-6)} C -84 -112 80 -116 72 -8 Q 0 -30 -74 -6 Z" fill="url(#dcBronze)" ${stk(6)}/><path d="M -78 -8 Q 0 -34 76 -10 L 78 6 Q 0 -18 -80 8 Z" fill="#9A6A2A" ${stk(5)}/><circle cx="0" cy="-104" r="9" fill="url(#dcBronze)" ${stk(4)}/></g>` };
 const SAUL_C = { robe: '#34507A', sash: '#E4B750', trim: '#E4B750', sleeve: '#2C4468' };
 const daviArm = (t, n, o = {}) => daviC({ x: 820, y: 934, s: 1.08, bolsa: false, ...(n >= 1 ? { c: SAUL_C, tipo: n >= 2 ? 'guerreiro' : 'longa', larg: n >= 2 ? 1.28 : 1.16, pernaCor: n >= 2 ? '#34507A' : null } : {}), ...o,
   extra: { cabeca: n >= 3 ? elmoGrande(o.cai ?? 0.5) : '', cintura: n >= 4 ? (cint) => `<g transform="translate(${f1(cint[0] - 20)} ${f1(cint[1] + 6)}) rotate(${f1(18 + (o.balanca || 0))})"><rect x="-11" y="0" width="22" height="170" rx="9" fill="#5A3A22" ${stk(4.5)}/><rect x="-24" y="-12" width="48" height="14" rx="6" fill="url(#dcBronze)" ${stk(4)}/><rect x="-6" y="-50" width="12" height="40" rx="5" fill="#4A2E1C" ${stk(4)}/></g>` : null } });
@@ -1536,7 +1537,7 @@ Pl(at(74), at(75), {
 // 75. "'Não consigo andar com isto, pois não estou acostumado.'" levanta o capacete para falar
 Pl(at(75), at(76), {
   set: (t) => campoC(t, TENDA),
-  at: (t) => { const k = E.out(prog(t, at(75), at(75) + 0.4)); return daviArm(t, 4, { x: 800, cai: lerp(1.0, -0.2, k), pose: { ...POSE.pe, quadril: [0, 8], brN: { to: [lerp(40, 52, k), lerp(-200, -352, k)], dobra: 1 }, brT: { ang: [10, 80 + Math.sin(t * 5) * 10] } }, rosto: { giro: 0.55, abre: voz(t, 75), olhar: [0.6, -0.5], sobr: [-0.4, 0.6], piscar: piscar(t, 3) } }) + saulT(t, { x: 1180, rosto: { giro: 0.6, olhar: [0.6, 0.6], sobr: [-0.3, 0.4], piscar: piscar(t, 7) } }); },
+  at: (t) => { const k = E.out(prog(t, at(75), at(75) + 0.4)); return daviArm(t, 4, { x: 800, cai: lerp(1.0, -0.2, k), pose: { ...POSE.pe, quadril: [0, 8], brN: { to: [lerp(40, 104, k), lerp(-200, -384, k)], dobra: 1 }, brT: { ang: [10, 80 + Math.sin(t * 5) * 10] } }, rosto: { giro: 0.55, abre: voz(t, 75), olhar: [0.6, -0.5], sobr: [-0.4, 0.6], piscar: piscar(t, 3) } }) + saulT(t, { x: 1180, rosto: { giro: 0.6, olhar: [0.6, 0.6], sobr: [-0.3, 0.4], piscar: piscar(t, 7) } }); },
   cam: [[940, 560, 1.45], [900, 550, 1.6]],
 }, '1 Samuel 17:39');
 // 76. "E tira tudo." as peças no chão; ele de túnica outra vez
@@ -1578,7 +1579,7 @@ Pl(at(79), at(80), {
   at: (t, p) => { const k = E.inOut(prog(t, at(79) + 0.1, pw(79, 'bolsa') - 0.1)), d = E.inOut(prog(t, pw(79, 'bolsa'), pw(79, 'bolsa') + 0.4));
     const dv = daviC({ x: 900, y: 930, s: 1.15, bolsaAbre: k, pose: { ...POSE.pe, tronco: 4, cab: 8, brN: { to: [lerp(60, 34, k), lerp(-250, -140 - d * 0, k) + d * 26], dobra: 1 } }, rosto: { giro: 0.6, olhar: [0.3, 0.9], piscar: piscar(t, 3) } });
     return dv + (d < 0.5 ? pedraC(ULT.dv.maoN[0], ULT.dv.maoN[1] - 4, 0.7, 30) : ''); },
-  cam: (t, p) => { const c = ULT.dv.cint; return [c[0] + 30, c[1] - 10, lerp(2.3, 2.7, E.inOut(p))]; },
+  cam: (t, p) => { const c = ULT.dv.cint; return [c[0] + 30, c[1] + 40, lerp(2.5, 2.8, E.inOut(p))]; },
 }, '1 Samuel 17:40');
 // 80. "E, com a atiradeira na mão, vai na direção do gigante." ele anda; o gigante ao longe
 Pl(at(80), at(81), {
@@ -1978,7 +1979,7 @@ Pl(at(107), T107G, {
 }, '1 Samuel 17:52');
 const gateC = (t, u) => { const L = ceuC({ ceu: 'dcCeuTarde', sol: [1500, 420] });
   L.push(camada(0.1, memo('serra1', () => serras(11, 520, 110, '#B9B7C6') + serras(12, 570, 80, '#C9C1BE'))));
-  L.push(camada(0.5, memo('gate', () => muro(900, 360, 2700, 700, MURO, 13, 60) + `<rect x="900" y="360" width="1800" height="340" fill="none" ${stk(6)}/>` + [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map((i) => `<rect x="${900 + i * 150}" y="320" width="90" height="46" fill="#E2CBB0" ${stk(5)}/>`).join('') + `<rect x="1560" y="250" width="480" height="450" fill="#D9C2A6" ${stk(6)}/><path d="M 1680 700 L 1680 500 Q 1800 400 1920 500 L 1920 700 Z" fill="#2A1D18" ${stk(6)}/>` + [0, 1, 2, 3].map((i) => `<rect x="${1560 + i * 130}" y="206" width="90" height="48" fill="#D9C2A6" ${stk(5)}/>`).join('') + `<rect x="-3000" y="560" width="8000" height="160" fill="url(#dcNevoa)" opacity="0.5"/>`)));
+  L.push(camada(0.5, memo('gate', () => `<clipPath id="dcClipGate"><rect x="900" y="360" width="1800" height="340"/></clipPath><g clip-path="url(#dcClipGate)">` + muro(900, 360, 2700, 700, MURO, 13, 60) + `</g>` + `<rect x="900" y="360" width="1800" height="340" fill="none" ${stk(6)}/>` + [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map((i) => `<rect x="${900 + i * 150}" y="320" width="90" height="46" fill="#E2CBB0" ${stk(5)}/>`).join('') + `<rect x="1560" y="250" width="480" height="450" fill="#D9C2A6" ${stk(6)}/><path d="M 1680 700 L 1680 500 Q 1800 400 1920 500 L 1920 700 Z" fill="#2A1D18" ${stk(6)}/>` + [0, 1, 2, 3].map((i) => `<rect x="${1560 + i * 130}" y="206" width="90" height="48" fill="#D9C2A6" ${stk(5)}/>`).join('') + `<rect x="-3000" y="560" width="8000" height="160" fill="url(#dcNevoa)" opacity="0.5"/>`)));
   L.push(camada(0.8, tropaLonge(1250 + u * 60, 1800, () => 742, 26, 7, 1, { h: 40, pulo: t * 11, dx: (i) => u * (30 + i * 4) }) + tropaLonge(-200 + u * 170, 900 + u * 170, () => 760, 30, 5, 0, { h: 44, pulo: t * 10, inclina: 18 })));
   L.push(atores(memo('terrenoG', () => terreno(33, 700, {}))));
   return L; };
@@ -2086,12 +2087,12 @@ P(T_CEL, T_BAIXA, (t) => {
   const abre = E.out(prog(t, pw(115, '2027') - 0.1, pw(115, '2027') + 0.5)), caps = prog(t, pw(115, '2027') + 0.3, pw(115, '2027') + 1.7) * 3;
   let s = `<rect x="-300" y="-300" width="2520" height="1700" fill="#EAF3FD"/><circle cx="960" cy="520" r="760" fill="url(#jzGlowW)" opacity="0.9"/>`;
   const rot = lerp(-7, -1.5, EZ.over(prog(t, T_CEL, T_CEL + 0.5))) + Math.sin(t * 1.3) * 0.5;
-  s += celularGrande(960, 520, 0.74, telaPlano(t, T_CEL, { abre, caps }), { rot });
+  s += celularGrande(960, 452, 0.64, telaPlano(t, T_CEL, { abre, caps }), { rot });
   const z = kf(t, [[T_CEL, 1.3], [T_CEL + 0.35, 0.98, EZ.snap], [T_BAIXA, 1.08]]);
   return out(cam(s, 960, 520, z), { vig: 0.4 });
 }, null);
 som(pw(115, '2027'), 'toque', 0.25);
-const FIM = [{ a: T_BAIXA, b: DURATION + 1, f: (t) => endCard(t, T_BAIXA, ['1 Samuel 16', '1 Samuel 17'], { head: 'Leia essa história no app' }), ref: null, end: true, cut: true }];
+const FIM = [{ a: T_BAIXA, b: DURATION + 1, f: (t) => endCard(t, T_BAIXA, ['1 Samuel 16', '1 Samuel 17'], { soApp: true }), ref: null, end: true, cut: true }];
 const PRELOAD = ['assets/app-store-badge.svg', 'assets/google-play-badge.png', 'assets/icon.png'];
 
 
