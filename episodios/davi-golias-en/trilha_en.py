@@ -56,6 +56,10 @@ OUT = os.path.join(RAIZ, 'out'); os.makedirs(OUT, exist_ok=True)
 so = '--so-fundo' in sys.argv
 mix = mus if so else voz + mus
 saida = os.path.join(OUT, 'davi-golias-en-' + ('fundo' if so else 'audio') + '.wav')
-af = 'alimiter=limit=0.8:attack=3:release=80' if so else 'loudnorm=I=-14:TP=-1.5:LRA=14:linear=true,alimiter=limit=0.8:attack=3:release=80'
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f64le', '-ar', str(SR), '-ac', '2', '-i', '-', '-af', af, '-ar', str(SR), saida], input=mix.tobytes(), check=True)
+def lufs(x):
+    r = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-f', 'f64le', '-ar', str(SR), '-ac', '2', '-i', '-', '-af', 'ebur128', '-f', 'null', '-'], input=x.tobytes(), capture_output=True)
+    t = r.stderr.decode(); t = t[t.rfind('Summary:'):]
+    return float(t.split('I:')[1].split('LUFS')[0])
+if not so: mix = mix * db(-13.1 - lufs(mix))       # volume final: -14 LUFS; o limitador só segura os picos (teto -1,5 dBFS)
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f64le', '-ar', str(SR), '-ac', '2', '-i', '-', '-af', 'alimiter=limit=0.84:attack=3:release=80:level=false', '-ar', str(SR), saida], input=mix.tobytes(), check=True)
 print(saida)
