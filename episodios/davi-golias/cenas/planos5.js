@@ -6,7 +6,7 @@ const gol5 = (t, o = {}) => golC({ x: GX5, s: 1.0, rosto: { giro: 0.55, olhar: [
 // 81. "Golias vem vindo, com o escudeiro na frente."
 Pl(at(81), at(82), {
   set: (t) => valeC(t, {}),
-  at: (t, p, u) => { const ph = 0.2 + u * F_GOL, x = 1900 - (ph - 0.2) * porCiclo(74, 0.9, 0.58); return golC({ x, s: 0.9, pose: GOL_ANDA(ph), rosto: { giro: 0.6 } }) + escudeiroC({ x: x - 430, y: 950, s: 0.9, dir: -1, pose: { ...passo(u * 1.05, { S: 56 }), brN: { to: [70, -250] }, brT: { to: [84, -210] } }, rosto: { giro: 0.6 } }); },
+  at: (t, p, u) => { const ph = 0.2 + u * F_GOL, x = 1900 - (ph - 0.2) * porCiclo(108, 0.9, 0.58); return golC({ x, s: 0.9, pose: GOL_ANDA(ph), rosto: { giro: 0.6 } }) + escudeiroC({ x: x - 430, y: 950, s: 0.9, dir: -1, pose: { ...passo(u * 1.05, { S: 56 }), brN: { to: [70, -250] }, brT: { to: [84, -210] } }, rosto: { giro: 0.6 } }); },
   cam: (t, p) => [ULT.gl.cab[0] - 300, 640, lerp(1.2, 1.3, p)], pp: 5,
 }, '1 Samuel 17:41');
 // 82. "Olha pra Davi." os olhos descem

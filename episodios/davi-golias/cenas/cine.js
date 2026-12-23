@@ -14,6 +14,7 @@ const CINE_DEFS = `<defs>
   <radialGradient id="dcSol" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFFDF2" stop-opacity="1"/><stop offset="0.12" stop-color="#FFF3CC" stop-opacity="0.85"/><stop offset="0.45" stop-color="#FFE2A0" stop-opacity="0.28"/><stop offset="1" stop-color="#FFE2A0" stop-opacity="0"/></radialGradient>
   <linearGradient id="dcChao" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DCC79A"/><stop offset="0.35" stop-color="#CDB27F"/><stop offset="1" stop-color="#A98A5B"/></linearGradient>
   <linearGradient id="dcPasto" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A9C47E"/><stop offset="0.35" stop-color="#93B268"/><stop offset="1" stop-color="#6E8E4A"/></linearGradient>
+  <linearGradient id="dcChaoTopo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DCC79A" stop-opacity="0"/><stop offset="0.5" stop-color="#DCC79A" stop-opacity="1"/><stop offset="1" stop-color="#DCC79A" stop-opacity="1"/></linearGradient>
   <linearGradient id="dcNevoa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6E6C4" stop-opacity="0"/><stop offset="1" stop-color="#F6E6C4" stop-opacity="0.85"/></linearGradient>
   <linearGradient id="dcLuzCorpo" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#201018" stop-opacity="0.34"/><stop offset="0.5" stop-color="#201018" stop-opacity="0.06"/><stop offset="0.8" stop-color="#FFF2CC" stop-opacity="0"/><stop offset="1" stop-color="#FFF2CC" stop-opacity="0.3"/></linearGradient>
   <radialGradient id="dcLuzCab" cx="70%" cy="30%" r="80%"><stop offset="0" stop-color="#FFF6DC" stop-opacity="0.3"/><stop offset="0.4" stop-color="#FFF6DC" stop-opacity="0"/><stop offset="0.7" stop-color="#201018" stop-opacity="0.05"/><stop offset="1" stop-color="#201018" stop-opacity="0.36"/></radialGradient>
@@ -28,10 +29,20 @@ const CINE_DEFS = `<defs>
   <filter id="dcBlur10" x="-15%" y="-15%" width="130%" height="130%"><feGaussianBlur stdDeviation="10"/></filter>
   <filter id="dcBlur22" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="22"/></filter>
   <filter id="dcBlurX" x="-40%" y="-10%" width="180%" height="120%"><feGaussianBlur stdDeviation="38 0"/></filter>
+  <linearGradient id="dcFriaD" x1="1" y1="0" x2="0" y2="1"><stop offset="0.35" stop-color="#27304A" stop-opacity="0"/><stop offset="1" stop-color="#27304A" stop-opacity="0.34"/></linearGradient>
+  <linearGradient id="dcFriaE" x1="0" y1="0" x2="1" y2="1"><stop offset="0.35" stop-color="#27304A" stop-opacity="0"/><stop offset="1" stop-color="#27304A" stop-opacity="0.34"/></linearGradient>
+  <linearGradient id="dcRaio" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF1C4" stop-opacity="0.5"/><stop offset="1" stop-color="#FFF1C4" stop-opacity="0"/></linearGradient>
+  <filter id="dcViva" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="1.22"/><feComponentTransfer><feFuncR type="linear" slope="1.06" intercept="-0.03"/><feFuncG type="linear" slope="1.06" intercept="-0.03"/><feFuncB type="linear" slope="1.06" intercept="-0.03"/></feComponentTransfer></filter>
+  <filter id="dcFunda" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="1.5"/><feComponentTransfer><feFuncR type="gamma" amplitude="1.05" exponent="1.3"/><feFuncG type="gamma" amplitude="1.04" exponent="1.34"/><feFuncB type="gamma" amplitude="1.06" exponent="1.28"/></feComponentTransfer></filter>
   <filter id="dcSilhueta"><feColorMatrix type="matrix" values="0 0 0 0 0.13  0 0 0 0 0.08  0 0 0 0 0.1  0 0 0 1 0"/></filter>
 </defs>`;
 
 // ---------------------------------------------------------------------- contas
+// AGORA: o tempo do quadro que está sendo desenhado (o montar.cjs atualiza antes de cada plano); LADO_SOL: de que lado vem a luz
+let AGORA = 0, LADO_SOL = 1;
+// estilo em teste: rosto (0 atual, 1 nariz discreto, 2 olhos com branco e nariz em traço) e cor (0 atual, 1 viva, 2 viva com túnica de cor)
+// rosto 3 e 4: sem nariz (3 olho preto maior, 4 olho com branco); cor 3: túnica verde-azulada; cen 1: cenário de cor mais funda
+let EST = { rosto: 3, cor: 3, cen: 1 };
 const radC = (g) => (g * Math.PI) / 180;
 const rot2 = (x, y, g) => { const c = Math.cos(radC(g)), s = Math.sin(radC(g)); return [x * c - y * s, x * s + y * c]; };
 // junta de dois ossos: de A até T, com ossos l1 e l2; lado: +1 dobra para a frente, -1 para trás
@@ -72,21 +83,37 @@ const POSE = {
   pe: { quadril: [0, 0], tronco: 2, cab: 0, olharCab: 0, brN: { ang: [8, 18] }, brT: { ang: [-6, 8] }, peN: [-22, 0, 0], peT: [26, 0, 0] },
   firme: { quadril: [0, 4], tronco: 0, cab: 0, brN: { ang: [-12, 10] }, brT: { ang: [14, 30] }, peN: [-44, 0, 0], peT: [46, 0, 0] },
 };
-// ciclo de andar e de correr: ph em voltas (1 = um ciclo, dois passos); devolve a pose
+// ciclo de andar e de correr: ph em voltas (1 = um ciclo, dois passos); devolve a pose.
+// Segue as quatro poses de sempre do ciclo (contato, baixo, passagem, alto): no contato a perna da frente chega esticada,
+// de calcanhar, com a ponta do pé para cima; no baixo o peso cai nela e o quadril desce; na passagem a perna de apoio
+// está reta debaixo do corpo e a outra passa dobrada; no alto o pé de trás empurra na ponta. Braço oposto à perna.
+// Na corrida: contato, baixo, impulso e o alto no ar (os dois pés fora do chão), com o calcanhar de trás subindo.
 function passo(ph, o = {}) {
-  const corre = o.corre ? 1 : 0, S = o.S ?? (corre ? 118 : 62), alto = o.alto ?? (corre ? 78 : 30), apoio = corre ? 0.36 : 0.58;
+  const corre = o.corre ? 1 : 0, S = (o.S ?? (corre ? 118 : 62)) * (corre ? 0.8 : 1), alto = o.alto ?? (corre ? 96 : 30), apoio = corre ? 0.36 : 0.58, PE = 38;
   const pe = (u) => {
     u = ((u % 1) + 1) % 1;
-    if (u < apoio) { const k = u / apoio; return [lerp(S * 0.9, -S, k), 0, corre ? lerp(-12, 18, k) : lerp(-10, 14, k)]; }
-    const k = (u - apoio) / (1 - apoio), e = E.sine(k);
-    const y = -alto * Math.sin(Math.PI * Math.pow(k, 0.8)) - (corre ? 34 * Math.sin(Math.PI * Math.min(1, k * 1.7)) : 0);
-    return [lerp(-S, S * 0.9, e), y, lerp(corre ? 55 : 30, -12, k)];
+    if (u < apoio) {
+      const k = u / apoio, x = lerp(S, -S, k);
+      // calcanhar primeiro (ponta para cima), pé chato, e no fim o calcanhar sobe girando na ponta
+      const ang = k < 0.14 ? lerp(corre ? -6 : -20, 0, k / 0.14) : k > 0.62 ? lerp(0, corre ? 62 : 50, E.sine((k - 0.62) / 0.38)) : 0;
+      const r = radC(Math.max(0, ang));
+      return [x + (1 - Math.cos(r)) * PE, -Math.sin(r) * PE, ang];
+    }
+    const k = (u - apoio) / (1 - apoio), r0 = radC(corre ? 62 : 50);
+    const x = lerp(-S + (1 - Math.cos(r0)) * PE, S, E.inOut(k));
+    // o pé sai de trás já levantado pelo calcanhar, sobe (na corrida, o calcanhar vai alto atrás) e desce esticando para o contato
+    const y = -Math.sin(r0) * PE * (1 - k) - alto * Math.sin(Math.PI * Math.pow(k, corre ? 0.62 : 0.8));
+    const ang = k < 0.35 ? lerp(corre ? 62 : 50, corre ? 78 : 34, k / 0.35) : lerp(corre ? 78 : 34, corre ? -6 : -20, E.inOut((k - 0.35) / 0.65));
+    return [x, y, ang];
   };
-  const s = Math.sin(ph * 2 * Math.PI), c2 = Math.cos(ph * 4 * Math.PI);
-  const bal = corre ? 46 : 22;
+  const c = Math.cos(ph * 2 * Math.PI), bal = corre ? 44 : 20;
+  // sobreposição: o antebraço, a cabeça, o cabelo e a barra da roupa chegam um pouco depois do corpo
+  const ca = Math.cos((ph - 0.07) * 2 * Math.PI), q2 = Math.cos(4 * Math.PI * (ph - (corre ? 0.11 : 0.09))), q2a = Math.cos(4 * Math.PI * (ph - (corre ? 0.19 : 0.17)));
+  const desce = corre ? 11 + 9 * Math.cos(4 * Math.PI * (ph - 0.11)) : 2.5 + 4.5 * Math.cos(4 * Math.PI * (ph - 0.09));
   return {
-    quadril: [corre ? 0 : 8, corre ? 16 + c2 * 12 : 2 + c2 * 3], tronco: corre ? 17 + c2 * 2 : 4, cab: corre ? -8 : -1,
-    brN: { ang: corre ? [-s * bal - 6, -s * bal + 78] : [-s * bal, -s * bal + 16] }, brT: { ang: corre ? [s * bal - 6, s * bal + 78] : [s * bal, s * bal + 16] },
+    quadril: [0, desce], tronco: corre ? 15 + q2 * 2.5 : 3.5 + q2 * 1.2, cab: corre ? -7 + q2a * 3.5 : -1 + q2a * 1.8,
+    esticar: corre ? -q2 * 0.035 : -q2 * 0.012, vento: corre ? 0.5 + q2a * 0.35 : 0.12 + q2a * 0.14, cabelo: corre ? 7 + q2a * 5 : q2a * 3,
+    brN: { ang: corre ? [-c * bal - 4, -ca * bal * 1.1 + 82] : [-c * bal, -ca * bal * 1.15 + 16 + (1 - ca) * 6] }, brT: { ang: corre ? [c * bal - 4, ca * bal * 1.1 + 82] : [c * bal, ca * bal * 1.15 + 16 + (1 + ca) * 6] },
     peN: pe(ph), peT: pe(ph + 0.5),
   };
 }
@@ -95,28 +122,33 @@ function passo(ph, o = {}) {
 // f: giro (0 = de frente, 1 = perfil), olhar [x, y], piscar, abre (boca 0..1), sobr [inclinação, altura], arreg (olho arregalado),
 //    boca: 'reta' | 'sorri' | 'triste' | 'o' | 'dentes', rubor
 function cabecaC(c, f = {}) {
-  const giro = clamp(f.giro ?? 0.55), cx = giro * 27, R = 60;
+  const giro = Math.min(0.84, clamp(f.giro ?? 0.55)), cx = giro * 27, R = 60;   // nunca de perfil total: os dois olhos sempre aparecem
   const skin = c.skin, esc = shade(skin, 0.78);
   let tras = '', g = '';
   // orelha de trás e nariz (saem do contorno; ficam por baixo do rosto)
-  const narizX = cx + 22 + giro * 19;
-  if (giro > 0.25) tras += `<ellipse cx="${f1(narizX)}" cy="14" rx="${f1(6 + giro * 5)}" ry="8.5" fill="${skin}" ${stk(5.5)}/>`;
+  const narizX = cx + 22 + giro * (EST.rosto === 1 ? 13 : 19), semBola = EST.rosto >= 2;
+  if (EST.rosto === 1 && giro > 0.25) tras += `<ellipse cx="${f1(narizX)}" cy="15" rx="${f1(3.5 + giro * 2.5)}" ry="5.5" fill="${skin}" ${stk(5)}/>`;
+  else if (giro > 0.25 && !semBola) tras += `<ellipse cx="${f1(narizX)}" cy="14" rx="${f1(6 + giro * 5)}" ry="8.5" fill="${skin}" ${stk(5.5)}/>`;
   // cabelo de trás
-  if (c.hairType === 'short') tras += `<path d="M ${f1(-58)} 6 C -76 -64 -30 -84 8 -80 C 40 -82 62 -62 60 -24 L -40 -20 Z" fill="${c.hair}" ${stk(6)}/>`;
+  if (c.hairType === 'short') tras += `<path transform="translate(0 -12) skewX(${f1(f.cabelo || 0)}) translate(0 12)" d="M ${f1(-58)} 6 C -76 -64 -30 -84 8 -80 C 40 -82 62 -62 60 -24 L -40 -20 Z" fill="${c.hair}" ${stk(6)}/>`;
   if (c.hairType === 'cloth') tras += `<path d="M -66 -10 C -74 -84 70 -92 64 -22 C 52 10 30 44 -30 78 C -70 70 -80 30 -66 -10 Z" fill="${c.cloth}" ${stk(6)}/>`;
   // rosto
   g += `<ellipse cx="0" cy="0" rx="${R - 2}" ry="${R + 2}" fill="${skin}" ${stk(6)}/>`;
-  if (giro > 0.25) g += `<ellipse cx="${f1(narizX - 3)}" cy="14" rx="${f1(4.5 + giro * 4.5)}" ry="6.5" fill="${skin}"/>`;
+  if (EST.rosto === 1 && giro > 0.25) g += `<ellipse cx="${f1(narizX - 3)}" cy="15" rx="${f1(3.5 + giro * 3)}" ry="5" fill="${skin}"/>`;
+  else if (EST.rosto === 2) g += `<path d="M ${f1(cx + 3 + giro * 8)} 6 q ${f1(7 + giro * 3)} 9 ${f1(-2)} 13" fill="none" stroke="${esc}" stroke-width="4.5" stroke-linecap="round"/>`;
+  else if (giro > 0.25 && !semBola) g += `<ellipse cx="${f1(narizX - 3)}" cy="14" rx="${f1(4.5 + giro * 4.5)}" ry="6.5" fill="${skin}"/>`;
   // orelha
   const ox = -(52 - giro * 26);
-  if (!c.semOrelha) g += `<ellipse cx="${f1(ox)}" cy="6" rx="${f1(11 + giro * 3)}" ry="15" fill="${skin}" ${stk(5)}/><path d="M ${f1(ox - 3)} 2 q 5 4 1 10" fill="none" stroke="${esc}" stroke-width="3.5" stroke-linecap="round"/>`;
+  // (a orelha é desenhada no fim, por cima da barba e do cabelo)
   // barba (por baixo dos olhos e da boca)
   if (c.beard) {
     const L = c.beardLen || 10, bc = c.beardCol || c.hair;
-    g += `<path d="M ${f1(ox + 4)} 2 C ${f1(ox)} 40 ${f1(-30 + cx * 0.4)} ${f1(66 + L)} ${f1(cx * 0.7 + 4)} ${f1(70 + L * 1.5)} C ${f1(40 + cx * 0.6)} ${f1(66 + L)} ${f1(58)} 40 ${f1(Math.min(56, cx + 44))} 6 C ${f1(cx + 34)} 22 ${f1(cx + 22)} 22 ${f1(cx + 4)} 20 C ${f1(cx - 16)} 22 ${f1(ox + 30)} 26 ${f1(ox + 4)} 2 Z" fill="${bc}" ${stk(5.5)}/>`;
+    // a barba segue o contorno do rosto (mesma elipse, mais comprida embaixo) e nasce na orelha, em qualquer giro da cabeça
+    const brx = R - 1, bry = R + 3 + L, x0 = Math.max(-brx * 0.985, ox - 20), y0 = bry * Math.sqrt(1 - (x0 / brx) ** 2), x1 = brx * 0.995, y1 = bry * Math.sqrt(1 - 0.995 ** 2), kf = 1 - giro * 0.45;
+    g += `<path d="M ${f1(ox - 2)} 12 Q ${f1(x0 - 2)} ${f1(Math.min(y0, 16))} ${f1(x0)} ${f1(y0)} A ${f1(brx)} ${f1(bry)} 0 0 0 ${f1(x1)} ${f1(y1)} Q ${f1(cx + 40 * kf + 8)} 26 ${f1(cx + 22 * kf)} 21 Q ${f1(cx + 10 * kf)} 17 ${f1(cx + 2)} 19 Q ${f1(cx - 14)} 22 ${f1(lerp(ox, cx, 0.42))} 24 Q ${f1(ox + 10)} 27 ${f1(ox - 2)} 12 Z" fill="${bc}" ${stk(5.5)}/>`;
   }
   // rubor
-  if (c.rubor !== false && !c.beard) g += `<ellipse cx="${f1(cx - 30 * (1 - giro * 0.3))}" cy="24" rx="12" ry="8" fill="#E8866A" opacity="0.4"/>` + (giro < 0.8 ? `<ellipse cx="${f1(cx + 30 * (1 - giro * 0.75))}" cy="24" rx="${f1(11 * (1 - giro * 0.6))}" ry="8" fill="#E8866A" opacity="0.4"/>` : '');
+  if (c.rubor !== false && !c.beard && EST.rosto !== 2 && EST.rosto !== 4) g += `<ellipse cx="${f1(cx - 30 * (1 - giro * 0.3))}" cy="24" rx="12" ry="8" fill="#E8866A" opacity="${EST.rosto === 1 || EST.rosto === 3 ? 0.24 : 0.4}"/>` + (giro < 0.8 ? `<ellipse cx="${f1(cx + 30 * (1 - giro * 0.75))}" cy="24" rx="${f1(11 * (1 - giro * 0.6))}" ry="8" fill="#E8866A" opacity="0.4"/>` : '');
   // olhos
   const lk = f.olhar || [0, 0], pisc = f.piscar || 0, arreg = f.arreg || 0;
   const olho = (lado) => {
@@ -125,6 +157,16 @@ function cabecaC(c, f = {}) {
     const ex = cx + lado * 22 * (perto ? 1 - giro * 0.1 : 1 - giro * 0.55), ey = -6;
     const rx = 6.4 * k, ry = 9 * (1 - pisc * 0.9);
     let s = '';
+    if (EST.rosto === 3) {
+      if (pisc > 0.85) return `<path d="M ${f1(ex - 10 * k)} ${f1(ey)} q ${f1(10 * k)} 6 ${f1(20 * k)} 0" fill="none" ${stk(4.5)}/>`;
+      const px = ex + lk[0] * 5 * k, py = ey + lk[1] * 4;
+      return `<ellipse cx="${f1(px)}" cy="${f1(py)}" rx="${f1(8.2 * k * (1 + arreg * 0.14))}" ry="${f1(11.5 * (1 - pisc * 0.9) * (1 + arreg * 0.2))}" fill="#1F1614"/><circle cx="${f1(px + 2.6 * k)}" cy="${f1(py - 4)}" r="${f1(3 * k)}" fill="#fff"/><circle cx="${f1(px - 2.2 * k)}" cy="${f1(py + 4)}" r="${f1(1.4 * k)}" fill="#fff" opacity="0.7"/>`;
+    }
+    if (EST.rosto === 2 || EST.rosto === 4) {
+      const gr = c.beard && EST.rosto === 4 ? 0.82 : 1, bw = (11.5 + arreg * 4) * k * gr, bh = (13 + arreg * 5) * (1 - pisc * 0.9) * gr, ix = ex + lk[0] * 4.5 * k + 1.5 * k, iy = ey + lk[1] * 3.5 + 1;
+      if (pisc > 0.85) return `<path d="M ${f1(ex - 10 * k)} ${f1(ey)} q ${f1(10 * k)} 6 ${f1(20 * k)} 0" fill="none" ${stk(4.5)}/>`;
+      return `<ellipse cx="${f1(ex)}" cy="${f1(ey)}" rx="${f1(bw)}" ry="${f1(bh)}" fill="#FFFDF6" ${stk(4)}/><ellipse cx="${f1(ix)}" cy="${f1(iy)}" rx="${f1(7 * k)}" ry="${f1(Math.min(8.2, bh - 1.5))}" fill="${c.iris || '#6B4226'}"/><ellipse cx="${f1(ix)}" cy="${f1(iy)}" rx="${f1(3.8 * k)}" ry="${f1(Math.min(4.6, bh - 2))}" fill="#1F1614"/><circle cx="${f1(ix + 2.6 * k)}" cy="${f1(iy - 3.2)}" r="${f1(2.2 * k)}" fill="#fff"/>`;
+    }
     if (arreg > 0.02) s += `<ellipse cx="${f1(ex)}" cy="${f1(ey)}" rx="${f1((11 + arreg * 5) * k)}" ry="${f1((12 + arreg * 6) * (1 - pisc * 0.9))}" fill="#FDFBF5" ${stk(3.5)}/>`;
     if (pisc > 0.85) return s + `<path d="M ${f1(ex - 9 * k)} ${f1(ey)} q ${f1(9 * k)} 6 ${f1(18 * k)} 0" fill="none" ${stk(4.5)}/>`;
     s += `<ellipse cx="${f1(ex + lk[0] * 5 * k)}" cy="${f1(ey + lk[1] * 4)}" rx="${f1(rx * (1 - arreg * 0.2))}" ry="${f1(ry * (1 - arreg * 0.25))}" fill="#1F1614"/><circle cx="${f1(ex + lk[0] * 5 * k + 2 * k)}" cy="${f1(ey + lk[1] * 4 - 3)}" r="${f1(2.1 * k)}" fill="#fff"/>`;
@@ -144,17 +186,27 @@ function cabecaC(c, f = {}) {
   const mx = cx + giro * 6, my = 34, ab = f.abre || 0, mw = 15 * (1 - giro * 0.35), tipo = f.boca || 'reta';
   if (c.beard) g += `<path d="M ${f1(mx - mw - 9)} ${f1(my - 1)} Q ${f1(mx - mw * 0.5)} ${f1(my - 15)} ${f1(mx)} ${f1(my - 8)} Q ${f1(mx + mw * 0.5)} ${f1(my - 15)} ${f1(mx + mw + 9)} ${f1(my - 1)} Q ${f1(mx)} ${f1(my + 5)} ${f1(mx - mw - 9)} ${f1(my - 1)} Z" fill="${shade(c.beardCol || c.hair, 1.5)}" ${stk(4)}/>`;
   const myb = c.beard ? my + 9 : my;
-  if (ab > 0.06) g += `<ellipse cx="${f1(mx)}" cy="${f1(myb + ab * 5)}" rx="${f1(mw * (0.75 + ab * 0.35))}" ry="${f1(4 + ab * 15)}" fill="#3A1418" ${stk(4)}/>` + (ab > 0.4 ? `<ellipse cx="${f1(mx)}" cy="${f1(myb + ab * 13)}" rx="${f1(mw * 0.5)}" ry="${f1(ab * 6)}" fill="#C4525A"/>` : '') + (tipo === 'dentes' ? `<rect x="${f1(mx - mw * 0.7)}" y="${f1(myb - 2)}" width="${f1(mw * 1.4)}" height="${f1(4 + ab * 4)}" rx="2" fill="#FDFBF5"/>` : '');
+  if (ab > 0.06) {
+    // boca aberta: uma forma só (reta em cima, redonda embaixo), dentes em faixa colada no alto e língua no fundo, tudo dentro do contorno
+    const w = mw * (0.82 + ab * 0.3), h = 5 + ab * 16, top = myb - 3, boca = `M ${f1(mx - w)} ${f1(top)} Q ${f1(mx)} ${f1(top - 2.5)} ${f1(mx + w)} ${f1(top)} C ${f1(mx + w)} ${f1(top + h * 0.95)} ${f1(mx + w * 0.5)} ${f1(top + h)} ${f1(mx)} ${f1(top + h)} C ${f1(mx - w * 0.5)} ${f1(top + h)} ${f1(mx - w)} ${f1(top + h * 0.95)} ${f1(mx - w)} ${f1(top)} Z`;
+    const dh = Math.min(5.5, h * 0.3);
+    g += `<path d="${boca}" fill="#3A1418"/>` +
+      (ab > 0.5 ? `<ellipse cx="${f1(mx)}" cy="${f1(top + h * 0.8)}" rx="${f1(w * 0.46)}" ry="${f1(h * 0.17)}" fill="#C4525A"/>` : '') +
+      (tipo === 'dentes' || ab > 0.3 ? `<path d="M ${f1(mx - w * 0.84)} ${f1(top + 0.5)} Q ${f1(mx)} ${f1(top - 2)} ${f1(mx + w * 0.84)} ${f1(top + 0.5)} L ${f1(mx + w * 0.74)} ${f1(top + dh)} Q ${f1(mx)} ${f1(top + dh + 1.5)} ${f1(mx - w * 0.74)} ${f1(top + dh)} Z" fill="#FDFBF5"/>` : '') +
+      `<path d="${boca}" fill="none" ${stk(4.5)}/>`;
+  }
   else { const cv = tipo === 'sorri' ? 8 : tipo === 'triste' ? -7 : (f.curva || 0) * 8; g += `<path d="M ${f1(mx - mw)} ${f1(myb)} Q ${f1(mx)} ${f1(myb + cv)} ${f1(mx + mw)} ${f1(myb)}" fill="none" stroke="${c.beard ? shade(c.beardCol || c.hair, 2.2) : OL}" stroke-width="5" stroke-linecap="round"/>`; }
   // cabelo da frente
   if (c.hairType === 'short') {
     const fx = cx * 0.9, hi = shade(c.hair, 1.3);
+    g += `<g transform="translate(0 -12) skewX(${f1(f.cabelo || 0)}) translate(0 12)">`;
     g += `<path d="M -62 2 C -74 -40 -60 -74 -30 -80 C -22 -92 4 -92 12 -82 C 36 -88 62 -66 60 -30 C 60 -22 58 -16 56 -12 C 52 -34 ${f1(fx + 40)} -46 ${f1(fx + 26)} -42 C ${f1(fx + 22)} -30 ${f1(fx + 6)} -30 ${f1(fx - 2)} -42 C ${f1(fx - 10)} -30 ${f1(fx - 28)} -30 ${f1(fx - 36)} -42 C ${f1(ox + 26)} -38 ${f1(ox + 10)} -26 ${f1(ox + 4)} -8 C ${f1(ox - 2)} -4 -58 0 -62 2 Z" fill="${c.hair}" ${stk(6)}/>` +
-      `<path d="M -42 -56 Q -14 -76 22 -66 M -50 -34 Q -44 -50 -30 -56" fill="none" stroke="${hi}" stroke-width="6" stroke-linecap="round" opacity="0.75"/>`;
+      `<path d="M -42 -56 Q -14 -76 22 -66 M -50 -34 Q -44 -50 -30 -56" fill="none" stroke="${hi}" stroke-width="6" stroke-linecap="round" opacity="0.75"/></g>`;
   }
   if (c.hairType === 'cloth') g += `<path d="M -62 -4 C -72 -78 68 -86 60 -24 C 30 -44 -20 -46 ${f1(ox + 8)} -22 C ${f1(ox)} -8 -56 -2 -62 -4 Z" fill="${c.cloth}" ${stk(6)}/><path d="M -62 -22 C -30 -50 30 -52 60 -30" fill="none" stroke="${c.band}" stroke-width="9" stroke-linecap="round"/>`;
   // luz
   g += `<ellipse cx="0" cy="0" rx="${R - 4}" ry="${R}" fill="url(#dcLuzCab)"/>`;
+  if (!c.semOrelha && c.hairType !== 'cloth') g += `<ellipse cx="${f1(ox)}" cy="6" rx="${f1(11 + giro * 3)}" ry="15" fill="${skin}" ${stk(5)}/><path d="M ${f1(ox - 3)} 2 q 5 4 1 10" fill="none" stroke="${esc}" stroke-width="3.5" stroke-linecap="round"/>`;
   return { tras, frente: g };
 }
 // capacete de bronze de Golias (17:5), de três quartos: domo, aba, guarda do nariz e do rosto
@@ -178,20 +230,27 @@ function capFilC(cor = '#B23A3A') {
 //    propN / propT: (x, y, ângulo do antebraço) => svg na mão da frente / de trás; propAtras: o objeto fica atrás da luva
 //    extra: { costas, cintura, cabeca } svg a mais; sombra: false tira a sombra do chão; costas: true = visto de costas
 function ator(o) {
-  const c = o.c, s = o.s || 1, dir = o.dir || 1, P = o.pose || POSE.pe, rosto = o.rosto || {};
+  const c = o.c, s = o.s || 1, dir = o.dir || 1, P = o.pose || POSE.pe;
+  // vida: quem está parado nunca fica congelado (peso que muda de leve, cabeça que acompanha) e todo mundo pisca
+  const sem = (o.x || 0) * 0.013 + (o.id ? o.id.charCodeAt(0) : 0), vivo = o.vivo === false ? 0 : 1;
+  const tp = (AGORA + sem * 1.7) % (3.1 + (sem % 1.9)), piscaSo = tp < 0.14 ? Math.sin((tp / 0.14) * Math.PI) : 0;
+  const rosto = { cabelo: P.cabelo || 0, ...(o.rosto || {}), piscar: Math.max((o.rosto && o.rosto.piscar) || 0, piscaSo * vivo) };
   const alt = o.alt || 1, larg = o.larg || 1, kc = o.cab || 1, tipo = o.tipo || 'tunica';
   const COXA = 104 * alt, CANELA = 104 * alt, TRONCO = 150 * alt, BR1 = 78 * alt * (o.braco || 1), BR2 = 76 * alt * (o.braco || 1);
   const wPerna = 30 * larg, wBraco = 25 * larg;
   const q = P.quadril || [0, 0], HIP = [q[0], -(COXA + CANELA) * 0.985 - 14 + q[1]];
-  const tr = P.tronco || 0, up = rot2(0, -TRONCO, tr), CH = [HIP[0] + up[0], HIP[1] + up[1]];           // base do pescoço
+  const resp = o.resp === false ? 0 : Math.sin(AGORA * 1.9 + (o.x || 0) * 0.013) * 1.8 * alt;
+  const tr = (P.tronco || 0) + Math.sin(AGORA * 0.9 + sem) * 0.7 * vivo, up = rot2(0, -TRONCO, tr), CH = [HIP[0] + up[0], HIP[1] + up[1] + resp];           // base do pescoço
   const om = 34 * larg, OMB_N = [CH[0] - om * 0.75, CH[1] + 20], OMB_T = [CH[0] + om * 0.95, CH[1] + 18];
   const robe = c.robe, sombraRobe = shade(robe, 0.78);
   // pernas
-  const perna = (pe, hx) => { const alvo = [pe[0], -14 + pe[1]]; const r = ik2(hx, HIP[1], alvo[0], alvo[1], COXA, CANELA, 1); return { j: r.j, t: r.t, ang: pe[2] || 0, h: [hx, HIP[1]] }; };
+  const perna = (pe, hx) => { const alvo = [pe[0], -14 + pe[1]]; const r = ik2(hx, HIP[1], alvo[0], alvo[1], COXA, CANELA, -1); return { j: r.j, t: r.t, ang: pe[2] || 0, h: [hx, HIP[1]] }; };
   const LN = perna(P.peN || [-22, 0, 0], HIP[0] - 12 * larg), LT = perna(P.peT || [26, 0, 0], HIP[0] + 14 * larg);
   const pele = c.skin, calca = o.pernaCor || pele;
-  const sapato = (L) => `<g transform="translate(${f1(L.t[0])} ${f1(L.t[1])}) rotate(${f1(L.ang)})"><path d="M -22 -12 Q -26 12 -8 14 L 36 14 Q 50 12 44 0 Q 30 -14 6 -14 Z" fill="${c.shoe || '#5A3A22'}" ${stk(5.5)}/></g>`;
-  const desPerna = (L, tras) => membro([L.h, L.j, L.t], wPerna, tras ? shade(calca, 0.82) : calca) + (o.caneleira ? `<g transform="translate(${f1(L.t[0])} ${f1(L.t[1])}) rotate(${f1((Math.atan2(L.j[1] - L.t[1], L.j[0] - L.t[0]) * 180) / Math.PI + 90)})"><path d="M ${f1(-wPerna * 0.62)} -8 L ${f1(-wPerna * 0.55)} ${f1(-CANELA * 0.78)} Q 0 ${f1(-CANELA * 0.9)} ${f1(wPerna * 0.62)} ${f1(-CANELA * 0.78)} L ${f1(wPerna * 0.66)} -8 Z" fill="url(#dcBronze)" ${stk(5)}/><path d="M 4 -16 L 4 ${f1(-CANELA * 0.7)}" stroke="#FFF0C8" stroke-width="4" stroke-linecap="round" opacity="0.6"/></g>` : '') + sapato(L);
+  const ksap = Math.min(1.5, wPerna / 30), solaC = shade(c.shoe || '#5A3A22', 0.62);
+  const sapato = (L) => `<g transform="translate(${f1(L.t[0])} ${f1(L.t[1])}) rotate(${f1(L.ang)}) scale(${r3(ksap)} 1)"><path d="M -20 -17 L 14 -17 Q 16 -9 27 -6 Q 47 -2 47 8 Q 47 14 39 14 L -14 14 Q -24 14 -23 3 Z" fill="${c.shoe || '#5A3A22'}" ${stk(5.5)}/><path d="M -20 10 L 44 10" stroke="${solaC}" stroke-width="5" stroke-linecap="round"/></g>`;
+  const fimPerna = (L) => { const e = Math.max(0, (wPerna - 30) * 0.62), dx = L.j[0] - L.t[0], dy = L.j[1] - L.t[1], d = Math.hypot(dx, dy) || 1; return [L.t[0] + (dx / d) * e, L.t[1] + (dy / d) * e]; };
+  const desPerna = (L, tras) => membro([L.h, L.j, fimPerna(L)], wPerna, tras ? shade(calca, 0.82) : calca) + (o.caneleira ? `<g transform="translate(${f1(L.t[0])} ${f1(L.t[1])}) rotate(${f1((Math.atan2(L.j[1] - L.t[1], L.j[0] - L.t[0]) * 180) / Math.PI + 90)})"><path d="M ${f1(-wPerna * 0.62)} -22 L ${f1(-wPerna * 0.55)} ${f1(-CANELA * 0.78)} Q 0 ${f1(-CANELA * 0.9)} ${f1(wPerna * 0.62)} ${f1(-CANELA * 0.78)} L ${f1(wPerna * 0.66)} -22 Z" fill="url(#dcBronze)" ${stk(5)}/><path d="M 4 -30 L 4 ${f1(-CANELA * 0.7)}" stroke="#FFF0C8" stroke-width="4" stroke-linecap="round" opacity="0.6"/></g>` : '') + sapato(L);
   // braços
   const braco = (B, S, ladoDobra) => {
     let J, T;
@@ -199,7 +258,7 @@ function ator(o) {
     else { const a = (B && B.ang) || [0, 10]; const u = rot2(0, BR1, -a[0]), v = rot2(0, BR2, -a[1]); J = [S[0] + u[0], S[1] + u[1]]; T = [J[0] + v[0], J[1] + v[1]]; }
     return { S, J, T, ang: (Math.atan2(T[1] - J[1], T[0] - J[0]) * 180) / Math.PI };
   };
-  const AN = braco(P.brN, OMB_N, -1), AT = braco(P.brT, OMB_T, -1);
+  const AN = braco(P.brN, OMB_N, 1), AT = braco(P.brT, OMB_T, 1);
   const manga = c.sleeve || robe;
   const desBraco = (A, tras, prop, propAtras) => {
     const cm = tras ? shade(manga, 0.8) : manga, cp = tras ? shade(pele, 0.85) : pele;
@@ -217,7 +276,7 @@ function ator(o) {
   const naPerna = (L, d) => { const k = clamp(d / COXA); return d <= COXA ? [lerp(L.h[0], L.j[0], k), lerp(L.h[1], L.j[1], k)] : [lerp(L.j[0], L.t[0], (d - COXA) / CANELA), lerp(L.j[1], L.t[1], (d - COXA) / CANELA)]; };
   const bN = naPerna(LN, barra), bT = naPerna(LT, barra);
   const bxF = Math.max(bN[0], bT[0]) + wPerna * 0.9 + (tipo === 'longa' ? 14 : 6), bxB = Math.min(bN[0], bT[0]) - wPerna * 0.9 - (tipo === 'longa' ? 14 : 6);
-  const by = Math.max(bN[1], bT[1], HIP[1] + barra * 0.8) + 6, vento = (o.vento || 0) * 16;
+  const by = Math.max(bN[1], bT[1], HIP[1] + barra * 0.8) + 6, vento = ((o.vento || 0) + (P.vento || 0)) * 16;
   const nx = rot2(1, 0, tr);       // eixo "frente" do tronco
   const oF = [CH[0] + nx[0] * wo, CH[1] + nx[1] * wo + 16], oB = [CH[0] - nx[0] * wo * 0.9, CH[1] - nx[1] * wo * 0.9 + 18];
   const qF = [cintura[0] + wq, cintura[1]], qB = [cintura[0] - wq, cintura[1]];
@@ -241,7 +300,7 @@ function ator(o) {
   corpo += `<clipPath id="${cid}"><path d="${corpoD}"/></clipPath><g clip-path="url(#${cid})"><rect x="${f1(Math.min(oB[0], bxB) - 30)}" y="${f1(CH[1] - 20)}" width="${f1(Math.max(oF[0], bxF) - Math.min(oB[0], bxB) + 60)}" height="${f1(by - CH[1] + 60)}" fill="url(#dcLuzCorpo)"/></g>`;
   // cabeça
   const hd = cabecaC(c, rosto), HC = [CH[0] + up[0] * 0.02 + (P.cabX || 0), CH[1] - 54 * kc];
-  const hg = (inner) => `<g transform="translate(${f1(HC[0])} ${f1(HC[1])}) rotate(${f1((P.cab || 0) + tr * 0.5)} 0 ${f1(50 * kc)}) scale(${r3(kc)})">${inner}</g>`;
+  const hg = (inner) => `<g transform="translate(${f1(HC[0])} ${f1(HC[1])}) rotate(${f1((P.cab || 0) + tr * 0.5 + Math.sin(AGORA * 0.7 + sem * 2.3) * 1.1 * vivo)} 0 ${f1(50 * kc)}) scale(${r3(kc)})">${inner}</g>`;
   const pescoco = membro([[CH[0], CH[1] + 8], [HC[0], HC[1] + 34 * kc]], 30 * larg, shade(pele, 0.9), { sombra: false });
   const ombreira = tipo === 'guerreiro' ? `<ellipse cx="${f1(OMB_N[0] - 4)}" cy="${f1(OMB_N[1] - 4)}" rx="${f1(21 * larg)}" ry="${f1(15 * larg)}" fill="url(#dcBronze)" ${stk(5)}/>` : '';
   const ombreiraT = tipo === 'guerreiro' ? `<ellipse cx="${f1(OMB_T[0] + 2)}" cy="${f1(OMB_T[1] - 4)}" rx="${f1(18 * larg)}" ry="${f1(14 * larg)}" fill="#9A6A2A" ${stk(5)}/>` : '';
@@ -257,7 +316,7 @@ function ator(o) {
   const som = o.sombra === false ? '' : `<ellipse cx="${f1(o.x + (o.sombraDx || 0))}" cy="${f1(o.y + 4 * s)}" rx="${f1(120 * s * larg * (o.sombraK || 1))}" ry="${f1(22 * s)}" fill="url(#dcSombra)"/>`;
   if (o.id) ULT[o.id] = { cab: [o.x + dir * HC[0] * s, o.y + HC[1] * s], peito: [o.x + dir * CH[0] * s, o.y + (CH[1] + 60) * s], maoN: [o.x + dir * AN.T[0] * s, o.y + AN.T[1] * s], maoT: [o.x + dir * AT.T[0] * s, o.y + AT.T[1] * s], cint: [o.x + dir * cintura[0] * s, o.y + cintura[1] * s] };
   const giro = o.rot ? ` rotate(${f1(o.rot)} ${f1(o.rx || 0)} ${f1(o.ry || 0)})` : '';
-  return som + `<g transform="translate(${f1(o.x)} ${f1(o.y)}) scale(${r3(s * dir)} ${r3(s)})${giro}">${g}</g>`;
+  return som + `<g transform="translate(${f1(o.x)} ${f1(o.y)}) scale(${r3(s * dir * (1 - (P.esticar || 0) * 0.7))} ${r3(s * (1 + (P.esticar || 0)))})${giro}">${g}</g>`;
 }
 // ponto do ator no quadro
 const ULT = {};
@@ -290,14 +349,14 @@ const bolsaC = (abre = 0) => (cint, K) => `<path d="M ${f1(K.oB[0] + 14)} ${f1(K
 // ---------------------------------------------------------------------- personagens prontos
 // Davi: rapaz ruivo, de túnica curta de pastor e bolsa a tiracolo
 function daviC(o) {
-  return ator({ id: 'dv', tipo: 'tunica', alt: 0.86, cab: 1.12, larg: 0.92, ...o, c: { ...DAVI_C, rubor: true, ...(o.c || {}) }, extra: { cintura: o.bolsa === false ? null : bolsaC(o.bolsaAbre || 0), ...(o.extra || {}) } });
+  return ator({ id: 'dv', tipo: 'tunica', alt: 0.86, cab: 1.12, larg: 0.92, ...o, c: { ...DAVI_C, rubor: true, ...[{}, { skin: '#F2B580', hair: '#CC4A1E', robe: '#F4E6C2', sash: '#B4432A', trim: '#B4432A', shoe: '#7A4A28', iris: '#4E7A3A' }, { skin: '#F2B580', hair: '#CC4A1E', robe: '#E3A83C', sash: '#8E2F22', trim: '#8E2F22', shoe: '#7A4A28', iris: '#4E7A3A' }, { skin: '#F0C49A', hair: '#C4502A', robe: '#2F8F8C', sash: '#F0C23C', trim: '#F0C23C', shoe: '#7A4A28', iris: '#6B4226' }][EST.cor], ...(o.c || {}) }, extra: { cintura: o.bolsa === false ? null : bolsaC(o.bolsaAbre || 0), ...(o.extra || {}) } });
 }
 // Golias: muito mais alto, ombros largos, cabeça pequena para o corpo; capacete, couraça de escamas, caneleiras, espada na bainha
 function goliasC(o) {
   const giro = (o.rosto && o.rosto.giro) ?? 0.5;
   const bainhaC = (cint) => (o.semBainha ? '' : `<g transform="translate(${f1(cint[0] - 30)} ${f1(cint[1] + 6)}) rotate(24)"><rect x="-11" y="0" width="22" height="150" rx="9" fill="#5A3A22" ${stk(4.5)}/><rect x="-11" y="118" width="22" height="32" rx="9" fill="url(#dcBronze)" ${stk(3.5)}/>` + (o.semEspada ? '' : `<rect x="-24" y="-12" width="48" height="14" rx="6" fill="url(#dcBronze)" ${stk(4)}/><rect x="-6" y="-52" width="12" height="42" rx="5" fill="#4A2E1C" ${stk(4)}/><circle cx="0" cy="-56" r="9" fill="url(#dcBronze)" ${stk(3.5)}/>`) + `</g>`);
   const dardo = ({ CH, HIP }) => `<g transform="translate(${f1(CH[0] - 30)} ${f1(CH[1] + 60)}) rotate(-32)"><line x1="0" y1="150" x2="0" y2="-230" stroke="${OL}" stroke-width="17" stroke-linecap="round"/><line x1="0" y1="150" x2="0" y2="-230" stroke="#B8843A" stroke-width="8" stroke-linecap="round"/><path d="M -11 -224 L 0 -280 L 11 -224 Z" fill="url(#dcBronze)" ${stk(4.5)}/></g>`;
-  return ator({ id: 'gl', tipo: 'guerreiro', alt: 1.5, larg: 1.62, cab: 1.5, braco: 0.92, caneleira: true, braceira: true, pernaCor: '#B37B50', sombraK: 1.5, ...o, c: { ...GOLIAS, skin: '#C08A5C', beardLen: 14, ...(o.c || {}) },
+  return ator({ id: 'gl', tipo: 'guerreiro', alt: 1.5, larg: 1.62, cab: 1.5, braco: 0.92, caneleira: true, braceira: true, pernaCor: '#B37B50', sombraK: 1.5, ...o, c: { ...GOLIAS, skin: '#C08A5C', beardLen: 14, ...(EST.cor ? { skin: EST.cen ? '#BE8E66' : '#C98752', robe: '#8E2B22', sleeve: '#74231C', trim: '#E2B24A' } : {}), ...(o.c || {}) },
     rosto: { sobr: [0.8, 0], ...(o.rosto || {}) }, extra: { costas: o.semDardo ? null : dardo, cintura: bainhaC, cabeca: o.semElmo ? '' : elmoGoliasC(giro) + (o.naTesta ? o.naTesta(giro) : ''), ...(o.extra || {}) } });
 }
 function soldadoIsrC(o, i = 0) {
@@ -310,9 +369,12 @@ function soldadoFilC(o, i = 0) {
 // ---------------------------------------------------------------------- cenário em camadas
 // camada de mundo: k = quanto ela anda com a câmera (0 = céu parado, 1 = o chão dos atores, >1 = primeiro plano)
 const camada = (k, svg, filtro) => ({ k, svg, filtro });
+// camada dos atores (no chão, k = 1)
+const atores = (svg) => camada(1, svg, EST.cor && !EST.cen ? 'dcViva' : undefined);
 // monta as camadas para a câmera olhando o ponto (cx, cy) do mundo com zoom z; treme = [dx, dy]
 function filmar(camadas, cx, cy, z, treme = [0, 0]) {
   let s = '';
+  cx += (Math.sin(AGORA * 0.83) * 3.2 + Math.sin(AGORA * 2.1) * 1.1) / z; cy += (Math.cos(AGORA * 0.67) * 2.4 + Math.sin(AGORA * 1.7) * 0.9) / z; z *= 1 + Math.sin(AGORA * 0.5) * 0.004;
   for (const L of camadas) {
     if (!L || !L.svg) continue;
     const zk = 1 + (z - 1) * Math.min(1.25, L.k), px = 960 + (cx - 960) * L.k, py = 540 + (cy - 540) * L.k;
@@ -321,7 +383,8 @@ function filmar(camadas, cx, cy, z, treme = [0, 0]) {
   return s;
 }
 // acabamento: vinheta, luz quente do sol e a sombra debaixo da legenda
-const acabar = (svg, o = {}) => ({ svg: BONECO_DEFS + CINE_DEFS + svg + (o.sol ? `<circle cx="${o.sol[0]}" cy="${o.sol[1]}" r="${o.sol[2] || 900}" fill="url(#dcSol)" opacity="${o.sol[3] ?? 0.5}" style="mix-blend-mode:screen"/>` : '') +
+const raiosC = (sol) => { let s = ''; for (let i = 0; i < 5; i++) { const a = 90 + (i - 2) * 24 + Math.sin(AGORA * 0.21 + i * 1.9) * 5 + (sol[0] > 960 ? 26 : -26), w = 7 + (i % 2) * 5, op = (0.3 + 0.1 * Math.sin(AGORA * 0.5 + i * 2.3)) * (EST.cor ? 0.55 : 1); s += `<path transform="translate(${f1(sol[0])} ${f1(sol[1])}) rotate(${f1(a - 90)})" d="M 0 0 L ${f1(-Math.tan(radC(w)) * 1700)} 1700 L ${f1(Math.tan(radC(w)) * 1700)} 1700 Z" fill="url(#dcRaio)" opacity="${r3(op)}"/>`; } return `<g filter="url(#dcBlur10)" style="mix-blend-mode:screen">${s}</g>`; };
+const acabar = (svg, o = {}) => ({ svg: BONECO_DEFS + CINE_DEFS + (EST.cen ? `<g filter="url(#dcFunda)">${svg}</g>` : svg) + (o.sol && o.raios !== false ? raiosC(o.sol) + `<rect x="0" y="0" width="1920" height="1080" fill="url(#${o.sol[0] < 960 ? 'dcFriaE' : 'dcFriaD'})" style="mix-blend-mode:multiply"/>` : '') + (o.sol ? `<circle cx="${o.sol[0]}" cy="${o.sol[1]}" r="${o.sol[2] || 900}" fill="url(#dcSol)" opacity="${(o.sol[3] ?? 0.5) * (EST.cen ? 0.25 : EST.cor ? 0.45 : 1)}" style="mix-blend-mode:screen"/>` : '') +
   `<rect x="0" y="0" width="${W}" height="${H}" fill="${o.tom || '#F2B66A'}" opacity="${o.tomOp ?? 0.1}" style="mix-blend-mode:soft-light"/><rect x="-10" y="-10" width="${W + 20}" height="${H + 20}" fill="url(#dcVig)" opacity="${o.vig ?? 0.9}"/>` + (o.barras ? `<rect x="0" y="0" width="${W}" height="${f1(o.barras)}" fill="#0B0708"/><rect x="0" y="${f1(H - o.barras)}" width="${W}" height="${f1(o.barras)}" fill="#0B0708"/>` : ''), html: '' });
 
 const _cache = {};
@@ -349,7 +412,7 @@ const morroD = (x) => 380 + 300 * E.sine(clamp((2620 - x) / 1500));
 const cristaC = (f, x0, x1, base = 1500, passo = 50) => { let d = `M ${x0} ${base}`; for (let x = x0; x <= x1; x += passo) d += ` L ${x} ${f1(f(x))}`; return d + ` L ${x1} ${base} Z`; };
 // chão com textura: faixas de terra, pedrinhas, tufos de capim seco; horizonte em hz
 function terreno(seed, hz, o = {}) {
-  const r = rng(seed); let s = `<rect x="-3000" y="${hz}" width="8000" height="1600" fill="url(#dcChao)"/>`;
+  const r = rng(seed); let s = `<rect x="-3000" y="${hz - 110}" width="8000" height="112" fill="url(#dcChaoTopo)"/><rect x="-3000" y="${hz}" width="8000" height="1600" fill="url(#dcChao)"/>`;
   for (let i = 0; i < 26; i++) { const y = hz + 20 + Math.pow(r(), 1.6) * 520, k = (y - hz) / 520, x = -1400 + r() * 4800, w = 160 + r() * 420 * (0.4 + k); s += `<path d="M ${f1(x)} ${f1(y)} q ${f1(w * 0.5)} ${f1(-6 - r() * 8)} ${f1(w)} 0" fill="none" stroke="${r() > 0.5 ? '#B99C6A' : '#E4D2A8'}" stroke-width="${f1(3 + k * 5)}" stroke-linecap="round" opacity="${f1(0.35 + r() * 0.3)}"/>`; }
   for (let i = 0; i < (o.pedras ?? 34); i++) { const y = hz + 30 + Math.pow(r(), 1.4) * 520, k = (y - hz) / 520, x = -1400 + r() * 4800, w = 8 + k * 26 * (0.5 + r()); s += `<ellipse cx="${f1(x)}" cy="${f1(y)}" rx="${f1(w)}" ry="${f1(w * 0.55)}" fill="${['#A49A88', '#B6AB96', '#8E8676'][i % 3]}" stroke="${OL}" stroke-width="${f1(1.6 + k * 2.4)}"/><ellipse cx="${f1(x + w * 0.2)}" cy="${f1(y + w * 0.6)}" rx="${f1(w * 1.1)}" ry="${f1(w * 0.22)}" fill="#3A2A1E" opacity="0.16"/>`; }
   for (let i = 0; i < (o.tufos ?? 30); i++) { const y = hz + 24 + Math.pow(r(), 1.3) * 520, k = (y - hz) / 520, x = -1400 + r() * 4800, h = 10 + k * 34; let t = ''; for (let j = -2; j <= 2; j++) t += `M 0 0 Q ${f1(j * h * 0.22)} ${f1(-h * 0.6)} ${f1(j * h * 0.42 + (o.vento || 0) * h * 0.2)} ${f1(-h * (1 - Math.abs(j) * 0.15))} `; s += `<path transform="translate(${f1(x)} ${f1(y)})" d="${t}" fill="none" stroke="${['#8C8A52', '#A39A5A', '#77774A'][i % 3]}" stroke-width="${f1(2.2 + k * 3)}" stroke-linecap="round"/>`; }
@@ -360,6 +423,7 @@ const riachoC = () => `<path d="M -1600 742 C -900 720 -300 770 300 744 C 800 72
 // o vale de Elá em camadas. o: sol [x, y], tropas (padrão sim), fuga (0..1: os filisteus correm), grito (Israel avança), foco: 'perto' desfoca o fundo
 function valeC(t, o = {}) {
   const sol = o.sol || [1480, 250], desf = o.foco === 'perto';
+  LADO_SOL = sol[0] < 960 ? -1 : 1;
   const L = [];
   L.push(camada(0, `<rect x="-3000" y="-2000" width="8000" height="3400" fill="url(#${o.ceu || 'dcCeu'})"/>`));
   L.push(camada(0.04, `<circle cx="${sol[0]}" cy="${sol[1]}" r="620" fill="url(#dcSol)"/><circle cx="${sol[0]}" cy="${sol[1]}" r="46" fill="#FFFBEA"/>` + memo('nuv', () => [[300, 150, 1.5], [1100, 90, 1.1], [1900, 210, 1.7], [-500, 240, 1.2], [2700, 130, 1.3]].map(([x, y, s]) => `<g transform="translate(${x} ${y}) scale(${s})" opacity="0.85"><ellipse cx="0" cy="0" rx="150" ry="26" fill="#FFF8E8"/><ellipse cx="-60" cy="-16" rx="80" ry="24" fill="#FFF8E8"/><ellipse cx="50" cy="-22" rx="96" ry="30" fill="#FFFDF4"/></g>`).join(''))));
@@ -443,7 +507,7 @@ const ovelhaC = (x, y, s, t = 0, olha = 1) => `<ellipse cx="${f1(x)}" cy="${f1(y
 const rebanho = (t, lista) => lista.map(([x, y, k, l], i) => ovelhaC(x, y + Math.sin(t * 1.3 + i) * 1.5, k, t + i, l || 1)).join('');
 
 // ---------------------------------------------------------------------- mais cenários (em camadas, como o valeC)
-const ceuC = (o = {}) => { const sol = o.sol || [1480, 250]; return [camada(0, `<rect x="-3000" y="-2000" width="8000" height="3400" fill="url(#${o.ceu || 'dcCeu'})"/>`), camada(0.04, (o.semSol ? '' : `<circle cx="${sol[0]}" cy="${sol[1]}" r="620" fill="url(#dcSol)"/><circle cx="${sol[0]}" cy="${sol[1]}" r="46" fill="#FFFBEA"/>`) + memo('nuv' + (o.ceu || ''), () => [[300, 150, 1.5], [1100, 90, 1.1], [1900, 210, 1.7], [-500, 240, 1.2], [2700, 130, 1.3]].map(([x, y, s]) => `<g transform="translate(${x} ${y}) scale(${s})" opacity="0.85"><ellipse cx="0" cy="0" rx="150" ry="26" fill="${o.nuvem || '#FFF8E8'}"/><ellipse cx="-60" cy="-16" rx="80" ry="24" fill="${o.nuvem || '#FFF8E8'}"/><ellipse cx="50" cy="-22" rx="96" ry="30" fill="${o.nuvem2 || '#FFFDF4'}"/></g>`).join('')))]; };
+const ceuC = (o = {}) => { const sol = o.sol || [1480, 250]; LADO_SOL = sol[0] < 960 ? -1 : 1; return [camada(0, `<rect x="-3000" y="-2000" width="8000" height="3400" fill="url(#${o.ceu || 'dcCeu'})"/>`), camada(0.04, (o.semSol ? '' : `<circle cx="${sol[0]}" cy="${sol[1]}" r="620" fill="url(#dcSol)"/><circle cx="${sol[0]}" cy="${sol[1]}" r="46" fill="#FFFBEA"/>`) + memo('nuv' + (o.ceu || ''), () => [[300, 150, 1.5], [1100, 90, 1.1], [1900, 210, 1.7], [-500, 240, 1.2], [2700, 130, 1.3]].map(([x, y, s]) => `<g transform="translate(${x} ${y}) scale(${s})" opacity="0.85"><ellipse cx="0" cy="0" rx="150" ry="26" fill="${o.nuvem || '#FFF8E8'}"/><ellipse cx="-60" cy="-16" rx="80" ry="24" fill="${o.nuvem || '#FFF8E8'}"/><ellipse cx="50" cy="-22" rx="96" ry="30" fill="${o.nuvem2 || '#FFFDF4'}"/></g>`).join('')))]; };
 // pasto: morros verdes, capim; horizonte em hz
 function pasto(seed, hz) {
   const r = rng(seed); let s = `<rect x="-3000" y="${hz}" width="8000" height="1600" fill="url(#dcPasto)"/>`;
@@ -468,7 +532,7 @@ function casaC(t, o = {}) {
   const desf = o.foco === 'perto', L = ceuC({ sol: o.sol || [380, 220] });
   L.push(camada(0.1, memo('bserra', () => serras(31, 540, 90, '#A9BCC4') + serras(32, 590, 70, '#A8C09A')), desf ? 'dcBlur5' : null));
   L.push(camada(0.3, memo('cmorro', () => `<path d="M -3000 660 C -1800 580 -900 620 -200 600 C 500 580 1100 540 1700 570 C 2400 600 3200 560 5000 620 L 5000 1400 L -3000 1400 Z" fill="#98B878" ${stk(4)}/>`), desf ? 'dcBlur5' : null));
-  L.push(camada(0.85, memo('ccasa', () => olive(420, 720, 1.5, '#6E8E4A', '#547238', OL) + muro(1250, 250, 2500, 730, MURO, 17, 70) + `<rect x="1250" y="250" width="1250" height="480" fill="none" ${stk(6)}/><path d="M 1215 250 L 2535 250 L 2535 218 L 1215 218 Z" fill="#8A6440" ${stk(5)}/>` +
+  L.push(camada(0.85, memo('ccasa', () => olive(420, 720, 1.5, '#6E8E4A', '#547238', OL) + `<clipPath id="dcClipCasa"><rect x="1250" y="250" width="1250" height="480"/></clipPath><g clip-path="url(#dcClipCasa)">` + muro(1250, 250, 2500, 730, MURO, 17, 70) + `</g>` + `<rect x="1250" y="250" width="1250" height="480" fill="none" ${stk(6)}/><path d="M 1215 250 L 2535 250 L 2535 218 L 1215 218 Z" fill="#8A6440" ${stk(5)}/>` +
     `<path d="M 1640 730 L 1640 500 Q 1720 430 1800 500 L 1800 730 Z" fill="#33241E" ${stk(6)}/><rect x="2060" y="400" width="110" height="120" rx="8" fill="#33241E" ${stk(5)}/><path d="M 1250 250 L 2500 250 L 2500 730 L 1250 730 Z" fill="url(#dcLuzCorpo)" opacity="0.5"/>` +
     `<ellipse cx="1420" cy="720" rx="50" ry="60" fill="#B9774A" ${stk(5)}/><ellipse cx="1420" cy="664" rx="26" ry="9" fill="#6E3E22" ${stk(4)}/>`), desf ? 'dcBlur2' : null));
   L.push(camada(1, memo('cchao', () => terreno(71, 715, { pedras: 14, tufos: 16 }))));
@@ -498,8 +562,8 @@ function Pl(a, b, o, ref) {
   P(a, b, (t) => {
     const p = prog(t, a, b), u = t - a;
     const L = o.set(t, p, u);
-    if (o.meio) L.splice(L.length - 1, 0, camada(o.meioK || 0.85, o.meio(t, p, u), o.meioF === undefined ? 'dcBlur2' : o.meioF));
-    L.push(camada(1, o.at ? o.at(t, p, u) : ''));
+    if (o.meio) L.push(camada(o.meioK || 0.85, o.meio(t, p, u), o.meioF === undefined ? 'dcBlur2' : o.meioF));
+    L.push(atores(o.at ? o.at(t, p, u) : ''));
     if (o.pp) L.push(primeiroPlano(o.pp));
     const c = typeof o.cam === 'function' ? o.cam(t, p, u) : mixPose(o.cam[0], o.cam[1], (o.ez || E.inOut)(p));
     const svg = filmar(L, c[0], c[1], c[2], c[3] || [0, 0]);
@@ -534,6 +598,6 @@ function fileiraFil(t, lista, o = {}) {
 // Golias de pé com a lança na mão de trás
 const lancaG = lancaC({ grossa: true, ang: -3, emb: 330, cima: 440 });
 const GOL_PE = { ...POSE.firme, brT: { to: [120, -330] }, brN: { ang: [-4, 16] } };
-const GOL_ANDA = (ph) => { const p = passo(ph, { S: 74, alto: 26 }); return { ...p, tronco: 5, brT: { to: [120, -330] }, brN: { ang: [p.brN.ang[0] * 0.7 - 6, p.brN.ang[1] * 0.7 + 12] } }; };
-const porCiclo = (S, s, apoio) => (1.9 * S * s) / apoio;
+const GOL_ANDA = (ph) => { const p = passo(ph, { S: 108, alto: 40 }); return { ...p, tronco: 5, brT: { to: [120, -330] }, brN: { ang: [p.brN.ang[0] * 0.7 - 6, p.brN.ang[1] * 0.7 + 12] } }; };
+const porCiclo = (S, s, apoio) => (2 * S * s) / apoio;
 const golC = (o) => goliasC({ y: 930, dir: -1, pose: GOL_PE, propT: lancaG, propAtras: true, ...o });

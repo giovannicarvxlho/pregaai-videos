@@ -120,7 +120,8 @@ Pl(at(70), at(71), {
   cam: [[960, 550, 1.4], [950, 540, 1.55]],
 }, '1 Samuel 17:37');
 // 71 a 76. a armadura do rei, grande demais
-const elmoGrande = (cai) => `<g transform="translate(0 ${f1(cai * 26)}) rotate(${f1(cai * 7)})"><path d="M -74 ${f1(-6)} C -84 -112 80 -116 72 -8 Q 0 -30 -74 -6 Z" fill="url(#dcBronze)" ${stk(6)}/><path d="M -78 -8 Q 0 -34 76 -10 L 78 6 Q 0 -18 -80 8 Z" fill="#9A6A2A" ${stk(5)}/><circle cx="0" cy="-104" r="9" fill="url(#dcBronze)" ${stk(4)}/></g>`;
+// grande demais, mas a aba nunca desce sobre os olhos (cortava o olho ao meio): só balança e entorta
+const elmoGrande = (cai0) => { const cai = Math.max(-0.3, Math.min(0.12, cai0)), torto = Math.max(-0.3, Math.min(1.1, cai0)); return `<g transform="translate(0 ${f1(cai * 26 - 8)}) rotate(${f1(torto * 9)})"><path d="M -74 ${f1(-6)} C -84 -112 80 -116 72 -8 Q 0 -30 -74 -6 Z" fill="url(#dcBronze)" ${stk(6)}/><path d="M -78 -8 Q 0 -34 76 -10 L 78 6 Q 0 -18 -80 8 Z" fill="#9A6A2A" ${stk(5)}/><circle cx="0" cy="-104" r="9" fill="url(#dcBronze)" ${stk(4)}/></g>` };
 const SAUL_C = { robe: '#34507A', sash: '#E4B750', trim: '#E4B750', sleeve: '#2C4468' };
 const daviArm = (t, n, o = {}) => daviC({ x: 820, y: 934, s: 1.08, bolsa: false, ...(n >= 1 ? { c: SAUL_C, tipo: n >= 2 ? 'guerreiro' : 'longa', larg: n >= 2 ? 1.28 : 1.16, pernaCor: n >= 2 ? '#34507A' : null } : {}), ...o,
   extra: { cabeca: n >= 3 ? elmoGrande(o.cai ?? 0.5) : '', cintura: n >= 4 ? (cint) => `<g transform="translate(${f1(cint[0] - 20)} ${f1(cint[1] + 6)}) rotate(${f1(18 + (o.balanca || 0))})"><rect x="-11" y="0" width="22" height="170" rx="9" fill="#5A3A22" ${stk(4.5)}/><rect x="-24" y="-12" width="48" height="14" rx="6" fill="url(#dcBronze)" ${stk(4)}/><rect x="-6" y="-50" width="12" height="40" rx="5" fill="#4A2E1C" ${stk(4)}/></g>` : null } });
@@ -151,7 +152,7 @@ Pl(at(74), at(75), {
 // 75. "'Não consigo andar com isto, pois não estou acostumado.'" levanta o capacete para falar
 Pl(at(75), at(76), {
   set: (t) => campoC(t, TENDA),
-  at: (t) => { const k = E.out(prog(t, at(75), at(75) + 0.4)); return daviArm(t, 4, { x: 800, cai: lerp(1.0, -0.2, k), pose: { ...POSE.pe, quadril: [0, 8], brN: { to: [lerp(40, 52, k), lerp(-200, -352, k)], dobra: 1 }, brT: { ang: [10, 80 + Math.sin(t * 5) * 10] } }, rosto: { giro: 0.55, abre: voz(t, 75), olhar: [0.6, -0.5], sobr: [-0.4, 0.6], piscar: piscar(t, 3) } }) + saulT(t, { x: 1180, rosto: { giro: 0.6, olhar: [0.6, 0.6], sobr: [-0.3, 0.4], piscar: piscar(t, 7) } }); },
+  at: (t) => { const k = E.out(prog(t, at(75), at(75) + 0.4)); return daviArm(t, 4, { x: 800, cai: lerp(1.0, -0.2, k), pose: { ...POSE.pe, quadril: [0, 8], brN: { ang: [26, 70 + Math.sin(t * 5 + 1) * 8] }, brT: { ang: [10, 80 + Math.sin(t * 5) * 10] } }, rosto: { giro: 0.55, abre: voz(t, 75), olhar: [0.6, -0.5], sobr: [-0.4, 0.6], piscar: piscar(t, 3) } }) + saulT(t, { x: 1180, rosto: { giro: 0.6, olhar: [0.6, 0.6], sobr: [-0.3, 0.4], piscar: piscar(t, 7) } }); },
   cam: [[940, 560, 1.45], [900, 550, 1.6]],
 }, '1 Samuel 17:39');
 // 76. "E tira tudo." as peças no chão; ele de túnica outra vez
@@ -193,7 +194,7 @@ Pl(at(79), at(80), {
   at: (t, p) => { const k = E.inOut(prog(t, at(79) + 0.1, pw(79, 'bolsa') - 0.1)), d = E.inOut(prog(t, pw(79, 'bolsa'), pw(79, 'bolsa') + 0.4));
     const dv = daviC({ x: 900, y: 930, s: 1.15, bolsaAbre: k, pose: { ...POSE.pe, tronco: 4, cab: 8, brN: { to: [lerp(60, 34, k), lerp(-250, -140 - d * 0, k) + d * 26], dobra: 1 } }, rosto: { giro: 0.6, olhar: [0.3, 0.9], piscar: piscar(t, 3) } });
     return dv + (d < 0.5 ? pedraC(ULT.dv.maoN[0], ULT.dv.maoN[1] - 4, 0.7, 30) : ''); },
-  cam: (t, p) => { const c = ULT.dv.cint; return [c[0] + 30, c[1] - 10, lerp(2.3, 2.7, E.inOut(p))]; },
+  cam: (t, p) => { const c = ULT.dv.cint; return [c[0] + 30, c[1] + 40, lerp(2.5, 2.8, E.inOut(p))]; },
 }, '1 Samuel 17:40');
 // 80. "E, com a atiradeira na mão, vai na direção do gigante." ele anda; o gigante ao longe
 Pl(at(80), at(81), {

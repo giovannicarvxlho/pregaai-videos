@@ -55,6 +55,11 @@ for _, _, spans in D['SEGS']:
 rv = rms(voz[fala > 0.5])
 FIM_CTA = vt(D['AUDIO_END'])
 
+# instantes da animação (cenas/planos6.js): a pedra sai da atiradeira, acerta a testa, e o gigante bate no chão
+T_SOLTA, T_PANCADA, T_CHAO = vt(377.98), vt(379.26), vt(384.26)
+# arco do volume por cima do nível de sempre: (instante, dB), reta entre os pontos
+ARCO = [(360.0, 0), (366.4, -3), (374.0, 0), (T_SOLTA, 3.5), (T_SOLTA + 0.1, 0), (T_CHAO - 0.1, 0), (T_CHAO, 4), (T_CHAO + 2.5, 2.5), (T_CHAO + 8, 1), (399, 0)]
+
 # ---- música: (peça, início no vídeo, ponto da peça que cai nesse início, fim no vídeo); fusão de 4 s entre elas
 XF = 4.0
 ND = os.path.join(RAIZ, 'episodios', 'nomes-de-deus', 'sons')
@@ -69,29 +74,39 @@ TRILHA = [   # (peça, início no vídeo, ponto da peça nesse início, fim no v
     ('hagar_nome', 273.0, 0.0, 296.5),  # o tema cheio ("deus_me_ve") no leão e no urso, "visto" na armadura
     ('sede', 292.5, 0.0, 321.0),        # a armadura que pesa, o alívio de tirar, o riacho
     ('batalha', 317.0, 0.0, 361.5),     # Golias vem; "jeova_nissi" abre depois de "a batalha é do Senhor"
-    ('moria', 357.5, 21.5, 402.0),      # o fim da fala, a corrida, a tensão que sobe e corta na pedra ("nao_toque")
-    ('batalha', 398.0, 0.0, 414.6),     # os filisteus fogem, o grito de guerra
+    ('moria', 357.5, 21.5, 369.4),      # o fim da fala de Davi
+    # o confronto, com arco: os tambores da "batalha" entram quando o gigante anda e crescem até a pedra sair da atiradeira
+    # (o ataque de 11,58 s da peça cai no instante do arremesso); a música some com a pedra no ar; depois da pancada, só
+    # um bordão baixo; quando o gigante bate no chão, a "vitoria" entra cheia (o ataque de 30,38 s da peça) e o tema
+    # ("jeova_nissi") abre em "Davi derrubou o filisteu"
+    ('batalha', T_SOLTA - 11.58, 0.0, T_SOLTA + 0.06, dict(ent=3.0, sai=0.14)),
+    ('final', T_PANCADA + 0.05, 0.0, T_CHAO + 0.1, dict(ent=0.7, sai=0.25, db=-9)),
+    ('batalha', T_CHAO - 0.02, 30.36, T_CHAO + 14.4, dict(ent=0.02, sai=2.0)),
+    ('batalha', 395.4, 0.0, 414.6, dict(ent=2.5)),     # os filisteus fogem, o grito de guerra
     ('sarca', 410.6, 28.2, 438.0),      # Saul pergunta ("perguntas"); "eu_sou" quando Davi chega ao rei
     ('final', 434.0, 38.5, DUR),        # "el_roi" e o convite na chamada de 2027 e no cartão
 ]
 mus = np.zeros((N, 2))
-for k, (nome, t0, off, t1) in enumerate(TRILHA):
+for k, (nome, t0, off, t1, *op) in enumerate(TRILHA):
+    op = op[0] if op else {}
     x = ler(os.path.join(ND, nome + '.mp3'))
     n = int((t1 - t0) * SR); y = x[int(off * SR):int(off * SR) + n].copy(); y = np.pad(y, ((0, n - len(y)), (0, 0)))
-    y = y / rms(y[np.abs(y).max(1) > 1e-4] if (np.abs(y).max(1) > 1e-4).any() else y) * rv * db(-11)
-    ent = int((0.03 if k == 0 else XF) * SR); y[:ent] *= (0.5 - 0.5 * np.cos(np.pi * np.arange(ent) / ent))[:, None]
+    y = y / rms(y[np.abs(y).max(1) > 1e-4] if (np.abs(y).max(1) > 1e-4).any() else y) * rv * db(-11 + op.get('db', 0))
+    ent = int(op.get('ent', 0.03 if k == 0 else XF) * SR); y[:ent] *= (0.5 - 0.5 * np.cos(np.pi * np.arange(ent) / ent))[:, None]
     if k < len(TRILHA) - 1:
-        sai = int(XF * SR); y[-sai:] *= (0.5 + 0.5 * np.cos(np.pi * np.arange(sai) / sai))[:, None]
+        sai = int(op.get('sai', XF) * SR); y[-sai:] *= (0.5 + 0.5 * np.cos(np.pi * np.arange(sai) / sai))[:, None]
     por(mus, y, t0)
 # trechos muito quietos das peças (o bordão de violoncelo do começo da hagar, o "sem_nome" quase mudo) sobem até 8 dB,
 # para a cama nunca sumir debaixo de uma pausa curta da voz; o que já está no nível não muda
 env = np.sqrt(suave(suave((mus ** 2).mean(1), 1.5), 1.5)) + 1e-9
-mus *= np.clip(rv * db(-15) / env, 1, db(8))[:, None]
+sobe = np.clip(rv * db(-15) / env, 1, db(8)); sobe[int((T_SOLTA - 1) * SR):int((T_CHAO + 1) * SR)] = 1     # no confronto vale o arco, não o nivelador
+mus *= suave(sobe, 0.5)[:, None]
 pausa = 1 - fala
 g = db(-8) * fala + db(-1) * pausa                 # sob a voz ~ -19 dB da voz; nas pausas ~ -12 dB
 g[int((FIM_CTA + 0.3) * SR):] = db(0)              # depois da fala: a música cheia, fechando
 g = suave(suave(g, 0.35), 0.35)
 mus *= g[:, None]
+mus *= db(np.interp(np.arange(N) / SR, [vt(t) if t > 300 and t == int(t) else t for t, _ in ARCO], [d for _, d in ARCO]))[:, None]
 fo = int(2.5 * SR); mus[-fo:] *= np.linspace(1, 0, fo)[:, None]
 
 # ---- ambiente e efeitos (lista SOM das cenas). Cada efeito ganha um lado e uma altura próprios, fixos pelo nome e pelo
