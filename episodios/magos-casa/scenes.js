@@ -1532,12 +1532,12 @@ PlV(at(32), at(33), { set: (t) => casaIntC(t, { janX: 1300 }), fim: QUENTE,
     return mariaC({ x: 640, y: 930, pose: { ...SENTA, brN: { ang: [30, 70] } }, rosto: { giro: 0.6, olhar: [0.7, 0.3], boca: 'sorri' } }) + `<rect x="560" y="880" width="150" height="56" rx="12" fill="#8A6440" ${stk(6)}/>` + meninoC({ x: 790, y: 936, rosto: { giro: 0.5, olhar: [0.6, 0.2], boca: 'sorri', abre: 0.2 } }) +
       [2, 1, 0].map((i) => magoC(i, { x: 1120 + i * 150, y: 932 + i * 5, dir: -1, semCapa: true, pose: mixPose(AJOELHA, PROSTRA, k), rosto: { giro: 0.7, olhar: [0.6, 0.6], piscar: k } })).join('') +
       [0, 1, 2].map((i) => G(900 + i * 62, 946 + (i % 2) * 14, 0.9 * ab, i === 0 ? bau(0, 0, 0.7, ab) : pote(0, 0, 0.7, i === 1 ? '#CDBBA6' : '#8A5A6E', t, i === 1 ? ab : 0))).join(''); },
-  luz: LAMP(820, 760, 600, 0.5), cam: (t) => { const k = E.inOut(prog(t, wtp(32, 'abrem') - 0.4, wtp(32, 'abrem') + 0.4)); return [lerp(980, 900, k), lerp(730, 790, k), lerp(1.08, 1.75, k)]; } });
+  luz: LAMP(820, 760, 600, 0.5), cam: (t) => { const k = E.inOut(prog(t, wtp(32, 'abrem') - 0.4, wtp(32, 'abrem') + 0.4)); return [lerp(980, 900, k), lerp(850, 880, k), lerp(1.08, 1.75, k)]; } });
 // 33. "Em sonho, são avisados pra não voltar a Herodes." os magos dormem ao relento; em "sonho", uma luz desce sobre eles
 const T_SONHO = W_(33, 'sonho');
 PlV(at(33), at(34), { set: (t) => desertoNoiteC(t, { lua: [1300, 200] }), noite: true,
   at: (t) => [0, 1, 2].map((i) => dorme((m) => magoC(i, { ...m, semCapa: true }), 640 + i * 320, 940 + (i === 1 ? 60 : 0), 0.8, { cor: CAPA_MAGO[i] })).join(''),
-  luz: (t) => luzSonho(960, 800, t, 0.7 * E.out(prog(t, T_SONHO - 0.3, T_SONHO + 0.5))), cam: [[960, 900, 1.1], [960, 900, 1.25]] }, 'Mateus 2:12');
+  luz: (t) => luzSonho(960, 800, t, 0.7 * E.out(prog(t, T_SONHO - 0.3, T_SONHO + 0.5))), cam: [[960, 1000, 1.1], [960, 1000, 1.25]] }, 'Mateus 2:12');
 // 34. "E voltam pra terra deles por outro caminho." amanhece: eles vão embora para o outro lado, ficando pequenos
 PlV(at(34), at(35), { set: (t) => desertoC(t, { ceu: 'mgCeuAurora', sol: [600, 650] }),
   at: (t, p, u) => `<g transform="translate(${f1(960 - 960 * lerp(1, 0.72, p))} ${f1(930 - 930 * lerp(1, 0.72, p))}) scale(${r3(lerp(1, 0.72, p))})">` + magosAndam(u + 1, 1330, { dir: -1, vel: 0.8, vento: 0.5 }) + '</g>',
@@ -1545,7 +1545,7 @@ PlV(at(34), at(35), { set: (t) => desertoC(t, { ceu: 'mgCeuAurora', sol: [600, 6
 // 35a. "Depois que eles partem, um anjo aparece a José em sonho:" José dorme; uma luz desce e ele acorda sentado
 PlV(at(35), T_PROCURA, { set: (t) => casaIntC(t, { semTapete: true, janX: 1180 }).map((l) => camada(l.k, l.svg, 'mgNoite')), fim: { ...NOITE, vig: 1.4 }, noite: true,
   at: (t) => { const s = E.inOut(prog(t, wtp(35, 'sonho') - 0.1, T_PROCURA + 0.3)); return dorme(joseC, 900, 950, 1, { senta: s * 0.75, olhos: 1 - prog(t, wtp(35, 'sonho'), wtp(35, 'sonho') + 0.2), cor: '#5E6B8A', rosto: { arreg: 0.6 * s, sobr: [-0.3, 0.6 * s], olhar: [0.3, -0.6] } }); },
-  luz: (t) => luzSonho(940, 760, t, 0.7 * E.out(prog(t, wtp(35, 'anjo') - 0.3, wtp(35, 'anjo') + 0.5))), cam: [[900, 900, 1.6], [930, 860, 1.8]] }, 'Mateus 2:13-14');
+  luz: (t) => luzSonho(940, 760, t, 0.7 * E.out(prog(t, wtp(35, 'anjo') - 0.3, wtp(35, 'anjo') + 0.5))), cam: [[900, 1010, 1.6], [930, 960, 1.8]] }, 'Mateus 2:13-14');
 // 35b. ""Herodes vai procurar o menino para matá-lo."" soldados saem do palácio com tochas, luz vermelha; sem violência na tela
 PlV(T_PROCURA, at(36), { set: (t) => portaoC(t, { x: 700, s: 1.5 }), noite: true, fim: { ...NOITE, verm: 0.3, vig: 1.5 },
   at: (t, p, u) => [0, 1, 2].map((i) => { const a = andar(620 + i * 190, 1, u + i * 0.4, 1.0); return soldadoH(i, { x: a.x, y: 930 + (i % 2) * 8, pose: { ...a.pose, brN: { ang: [60, 118] } }, propN: (x, y) => tocha(x, y - 40, t, i), rosto: { giro: 0.8, olhar: [0.8, 0], sobr: [0.7, 0] } }); }).join(''),

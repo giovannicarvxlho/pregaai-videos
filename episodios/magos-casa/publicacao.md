@@ -2,7 +2,7 @@
 
 **Episódio:** magos-casa (curto vertical escrito do zero, ~2:33 com o cartão final) · **Palavra-chave principal:** visita dos magos · **Base bíblica:** Lucas 2:7-8; Mateus 2:1-16 (NVI)
 
-Vídeo aprovado: `magos-nao-e-como-voce-imagina.mp4` (o mesmo nas quatro redes). Capa do TikTok e do Instagram: `curto-01-capa.jpg` (de `curto-1-capa.html`). O Facebook usa o texto do Instagram.
+Vídeo (versão de 24/12/2026, estilo novo e gancho novo, aguardando o ok do Giovanni): `magos-nem-estavam-la.mp4`; a versão anterior, aprovada em 22/12, é `magos-nao-e-como-voce-imagina.mp4` (o mesmo nas quatro redes). Capa do TikTok e do Instagram: `curto-01-capa.jpg` (de `curto-1-capa.html`). O Facebook usa o texto do Instagram.
 
 ## YouTube
 

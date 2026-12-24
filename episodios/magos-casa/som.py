@@ -65,11 +65,14 @@ fala[int((T_CTA - 0.15) * SR):int((FIM_CTA + 0.25) * SR)] = 1
 
 # ---- música: (peça, início no vídeo, ponto da peça que cai nesse início, fim no vídeo); fusão de 4 s entre elas
 XF = 4.0
+# O gancho de 24/12/2026 encurtou o começo: "Primeiro," caía em 15,48 s da narração e agora cai mais cedo. As peças
+# de depois andam o mesmo tanto para trás (DV, no tempo do vídeo), para cada tema continuar caindo na mesma cena.
+DV = vt(15.48 - D['SEGS'][3][0])
 TRILHA = [
-    ('hagar', 0.0, 0.0, 44.0),        # pergunta, casa, fuga; a fusão cai em "sem_nome" (quase silêncio), nos três magos
-    ('gideao', 40.0, 0.0, 99.5),      # esconderijo, trigo (Herodes), queixa (o conselho), fogo (o segredo); sai na "paz"
-    ('final', 95.5, 3.5, DUR),        # choro, de_novo...; "el_roi" abre em ré maior em "quem procurou Jesus de verdade",
-]                                     # "invisivel" em "se você se sente longe de Deus", "convite" no cartão
+    ('hagar', 0.0, 0.0, 44.0 - DV),        # pergunta, casa, fuga; a fusão cai em "sem_nome" (quase silêncio), nos três magos
+    ('gideao', 40.0 - DV, 0.0, 99.5 - DV), # esconderijo, trigo (Herodes), queixa (o conselho), fogo (o segredo); sai na "paz"
+    ('final', 95.5 - DV, 3.5, DUR),        # choro, de_novo...; "el_roi" abre em ré maior em "quem procurou Jesus de verdade",
+]                                          # "invisivel" em "se você se sente longe de Deus", "convite" no cartão
 mus = np.zeros((N, 2))
 for k, (nome, t0, off, t1) in enumerate(TRILHA):
     x = ler(os.path.join(AQUI, 'sons', nome + '.mp3'))
