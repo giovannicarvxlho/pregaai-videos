@@ -15,7 +15,8 @@ db = lambda d: 10 ** (d / 20)
 rms = lambda y: float(np.sqrt(np.mean(y ** 2) + 1e-12))
 
 def ler(p, af=''):
-    raw = subprocess.check_output(['ffmpeg', '-v', 'error', '-i', p, '-vn', '-af', f'aresample={SR}' + (',' + af if af else ''), '-ac', '2', '-f', 'f32le', '-'])
+    # o aresample fica por último: o loudnorm devolve 192 kHz, e lido como 48 kHz a voz sai 4x mais lenta
+    raw = subprocess.check_output(['ffmpeg', '-v', 'error', '-i', p, '-vn', '-af', (af + ',' if af else '') + f'aresample={SR}', '-ac', '2', '-f', 'f32le', '-'])
     return np.frombuffer(raw, np.float32).reshape(-1, 2).astype(np.float64)
 
 def esticar(y, dur):
@@ -37,7 +38,10 @@ PECAS = [
     ('c7', [(414, 416.96), (442.8, 448.08), (455.7, DUR)], -3.5),
 ]
 N = int(DUR * SR); mus = np.zeros((N, 2))
-voz = ler(os.path.join(AQUI, 'narration.mp3'), 'loudnorm=I=-14:TP=-1.5:LRA=11')[:N]; voz = np.pad(voz, ((0, N - len(voz)), (0, 0)))
+voz = ler(os.path.join(AQUI, 'narration.mp3'), 'loudnorm=I=-14:TP=-1.5:LRA=11')
+_dur = float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', os.path.join(AQUI, 'narration.mp3')]))
+assert abs(len(voz) / SR - _dur) < 0.2, f'voz com {len(voz) / SR:.1f} s, narração com {_dur:.1f} s: velocidade errada'
+voz = voz[:N]; voz = np.pad(voz, ((0, N - len(voz)), (0, 0)))
 env = np.abs(voz).max(1); rv = rms(voz[env > db(-40)])
 for nome, anc, d in PECAS:
     x = ler(os.path.join(CAPS, nome + '.mp3')); p0 = anc[0][0]; partes = []
