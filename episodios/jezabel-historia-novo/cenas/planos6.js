@@ -84,7 +84,7 @@ PlJ(at(91), at(92), { set: (t) => palacioJ(t, { trono: 960 }), fim: { ...INTERIO
 // 92. "Mas a sentença que Jeú lembrou começava assim: 'Ontem, vi o sangue de Nabote.'"
 const T92B = pw(92, 'ontem') - 0.4;
 PlJ(at(92), T92B, { set: (t) => vinhaC(t, { ceu: 'dcCeuTarde', foco: 'perto', sol: [1500, 420] }), fim: TARDE, at: (t) => BIDCAR(t, { p: { brN: { ang: [46, 96] } }, r: { abre: 0.2 + 0.2 * Math.abs(Math.sin(t * 8)), sobr: [0.5, 0.1] } }), cam: CR('ju', 60, 60, 1.7, 1.9) }, '2 Reis 9:26');
-PlJ(T92B, at(93), { set: (t) => vinhaC(t, { sol: [1100, 200] }), fim: { sol: [1100, 200, 1000, 0.6] }, at: () => parreira(900, 950, 1.5, 7) + `<g transform="translate(620 942) rotate(80)">` + cajadoC({ emb: 150, cima: 180 })(0, 0) + '</g>', cam: [[840, 740, 1.5], [1000, 330, 1.2]], ez: E.inOut }, '2 Reis 9:26');
+PlJ(T92B, at(93), { set: (t) => vinhaC(t, { sol: [1100, 200] }), fim: { sol: [1100, 200, 1000, 0.6] }, at: () => parreira(900, 950, 1.5, 7) + `<g transform="translate(620 942) rotate(80)">` + cajadoC({ emb: 150, cima: 180 })(0, 0) + '</g>', cam: [[840, 790, 1.5], [1000, 330, 1.2]], ez: E.inOut }, '2 Reis 9:26');
 // 93. "Se fizeram uma injustiça com você, e parece que ninguém viu, Deus viu." o homem do começo, e a luz
 const T93B = pw(93, 'parece') - 0.35, T93C = pw(93, 'deus') - 0.3;
 const SENTADO = (t, k = 0) => `<rect x="850" y="800" width="230" height="130" rx="22" fill="#B8A88E" ${stk(6)}/>` + pobreJ({ x: 960, y: 930, s: 1.02, pose: { quadril: [-10, 78], tronco: lerp(14, 0, k), cab: lerp(20, -12, k), peN: [50, 0, 0], peT: [78, 0, 0], brN: { ang: [34, 70] }, brT: { ang: [40, 74] } }, rosto: { giro: 0.5, olhar: [0.3, lerp(0.8, -0.7, k)], sobr: [-0.7, 0.3 + 0.2 * k], boca: k > 0.6 ? 'reta' : 'triste', curva: 0.4 * k, piscar: k < 0.3 ? 0.35 : 0 } });
