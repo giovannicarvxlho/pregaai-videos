@@ -13,18 +13,21 @@ s += ler(DAVI, 'pecas.js') + ler(DAVI, 'cine.js') + ler(CEN, 'pecas.js') + `
 // ---------------------------------------------------------------------- planos (cada planos*.js acrescenta os seus)
 const SHOTS = [], SONS = [];
 const P = (a, b, f, ref = null) => SHOTS.push({ a, b, f, ref });
+const som = (t, nome, vol, dur) => SONS.push(dur ? [t, nome, vol, dur] : [t, nome, vol]);
 `;
-if (SO && !SO.includes('9')) s += 'const FIM = [], SOM = () => [];\n';
+if (SO && !SO.includes('9')) s += 'const FIM = [];\n';
 for (const f of planos) s += `\n// ====================================================================== ${f}\n` + ler(CEN, f) + '\n';
 s += `
 // ====================================================================== linha do tempo
+function comLegenda(lista) { return lista.map((c) => ({ ...c, cut: true, dark: true, f: (t) => { AGORA = t; const r = c.f(t); return { svg: r.svg + PE_LEGENDA, html: (r.html || '') + REF_CSS }; } })); }
 // corte seco entre os planos; o corte entre duas frases cai junto da primeira palavra (0,08 s antes dela)
 const CORTE_NA_PALAVRA = 0.17, _ats = SEGS.map((_, i) => at(i));
 const _cola = (x) => (_ats.some((v, i) => i > 0 && Math.abs(v - x) < 1e-6) ? x + CORTE_NA_PALAVRA : x);
 SHOTS.forEach((c) => { c.a = _cola(c.a); c.b = _cola(c.b); });
 SHOTS.sort((x, y) => x.a - y.a);
 SHOTS[0].a = 0;
-const SCENES = [...SHOTS.map((c) => ({ ...c, cut: true, dark: true, f: (t) => { AGORA = t; return c.f(t); } })), ...FIM];
+const SCENES = [...comLegenda(SHOTS), ...FIM];
+const SOM = () => SONS.slice().sort((x, y) => x[0] - y[0]);
 `;
 fs.writeFileSync(path.join(AQUI, 'scenes.js'), s);
 console.log(`scenes.js: ${planos.join(', ')}`);
