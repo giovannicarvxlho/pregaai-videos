@@ -2,7 +2,7 @@
 
 **Episódio:** jezabel-historia-novo (longo 16:9, 7:36) · **Palavra-chave principal:** a história de Jezabel · **Base bíblica:** 1 Reis 16:31-33; 18:3-40; 19:1-7; 21:1-24; 22:34-40; 2 Reis 3:1; 9:1-37 (NVI)
 
-**Situação:** vídeo aguardando a aprovação do Giovanni. Falta: o título, a capa, a data e a versão do TikTok e do Instagram (com o texto do 1º quadro e sem "O link tá na descrição."). O Facebook usa o texto do Instagram.
+**Situação:** vídeo aprovado pelo Giovanni em 30/12/2026; a trilha foi posta por ele no CapCut, e o arquivo final está no computador dele. Falta: o título, a capa, a data e a versão do TikTok e do Instagram (com o texto do 1º quadro e sem "O link tá na descrição."). O Facebook usa o texto do Instagram.
 
 ## YouTube
 
