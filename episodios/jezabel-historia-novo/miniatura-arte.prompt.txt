@@ -2,6 +2,7 @@
 # A nossa Jezabel (quadro do vídeo) com luz e volume de cinema. Composição: capas 2 e 1 da folha do tema, escolhidas pelo Giovanni em 30/12/2026.
 # Conferido na NVI: olhos pintados e cabelo arrumado (2Rs 9:30); os cães (1Rs 21:23).
 # Para gerar no ChatGPT: anexe o quadro do vídeo (Jezabel no trono, 1:51, sem legenda) como Imagem 1 e cole o texto abaixo da linha.
+# Versão final (30/12/2026): sem a faixa, só JEZABEL; depois, um ajuste no ChatGPT: fundo azul-noite, cabelo preto-ameixa, pele oliva, sombra roxa.
 ----------
 Create a YouTube thumbnail, 16:9 landscape, for a Bible-story video about Queen Jezebel.
 
