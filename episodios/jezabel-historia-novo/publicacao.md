@@ -2,7 +2,7 @@
 
 **Episódio:** jezabel-historia-novo (longo 16:9, 7:36) · **Palavra-chave principal:** a história de Jezabel · **Base bíblica:** 1 Reis 16:31-33; 18:3-40; 19:1-7; 21:1-24; 22:34-40; 2 Reis 3:1; 9:1-37 (NVI)
 
-**Situação:** vídeo aprovado pelo Giovanni em 30/12/2026; a trilha foi posta por ele no CapCut, e o arquivo final está no computador dele. Título e miniatura escolhidos no mesmo dia. Falta: a data e a versão do TikTok e do Instagram (com o texto do 1º quadro e sem "O link tá na descrição."). O Facebook usa o texto do Instagram.
+**Situação:** vídeo aprovado pelo Giovanni em 30/12/2026; a trilha foi posta por ele no CapCut, e o arquivo final (`jezabel.mp4`, 7:39) está no computador dele e tem uma pausa de 3 s aos 0:28, já contada nos capítulos. Título e miniatura escolhidos no mesmo dia. Falta: a data e a versão do TikTok e do Instagram (com o texto do 1º quadro e sem "O link tá na descrição."). O Facebook usa o texto do Instagram.
 
 ## YouTube
 
@@ -24,14 +24,14 @@ Filha de um rei de fora de Israel, Jezabel se casou com o rei Acabe, mandou mata
 Capítulos:
 0:00 O enterro da rainha
 0:27 Quem foi Jezabel
-0:43 Os profetas escondidos
-1:09 Elias no monte Carmelo
-1:43 O recado de Jezabel
-2:35 A vinha de Nabote
-3:21 As cartas com o selo do rei
-4:39 Jeú é ungido rei
-5:36 Jezabel na janela
-6:29 "Ninguém a sepultará"
+0:46 Os profetas escondidos
+1:12 Elias no monte Carmelo
+1:46 O recado de Jezabel
+2:38 A vinha de Nabote
+3:24 As cartas com o selo do rei
+4:42 Jeú é ungido rei
+5:39 Jezabel na janela
+6:32 "Ninguém a sepultará"
 
 📖 Base bíblica: 1 Reis 16, 18, 19 e 21; 2 Reis 9 (NVI)
 
