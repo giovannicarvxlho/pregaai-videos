@@ -7,6 +7,7 @@
 #   node episodios/jezabel-historia-novo/tempos_som.cjs    (tempos das cenas -> som.json)
 #   python3 episodios/jezabel-historia-novo/som.py          (out/<ep>.mp4 -> out/<ep>-som.mp4)
 #   --so-fundo   grava também out/<ep>-fundo.wav (só a música, no nível em que entra na mixagem)
+#   --com-trilha  põe a música. O padrão é só a voz: Giovanni, 30/12/2026, "deixe sem trilha por favor"
 #   --so-audio   não junta com o vídeo (só o .wav)
 import json, os, subprocess, sys
 import numpy as np
@@ -160,7 +161,7 @@ MUS = celular(eq(MUS, [(20, -4), (60, -1), (120, 0), (16000, 0)]), 1.0)
 BUS['musica'] = abaixar(MUS)
 
 # ------------------------------------------------------------------ mixagem
-fundo = BUS['musica']
+fundo = BUS['musica'] if '--com-trilha' in sys.argv else np.zeros((N, 2))
 TETO = -1.2
 def caber(voz_, fundo_, solta=0.12):
     h = SR // CR; n = N // h
