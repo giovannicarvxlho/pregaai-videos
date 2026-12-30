@@ -2,7 +2,7 @@
 
 **Episódio:** jezabel-historia-novo (longo 16:9, 7:36) · **Palavra-chave principal:** a história de Jezabel · **Base bíblica:** 1 Reis 16:31-33; 18:3-40; 19:1-7; 21:1-24; 22:34-40; 2 Reis 3:1; 9:1-37 (NVI)
 
-**Situação:** vídeo aprovado pelo Giovanni em 30/12/2026; a trilha foi posta por ele no CapCut, e o arquivo final (`jezabel.mp4`, 7:39) está no computador dele e tem uma pausa de 3 s aos 0:28, já contada nos capítulos. Título e miniatura escolhidos no mesmo dia. Falta: a data e a versão do TikTok e do Instagram (com o texto do 1º quadro e sem "O link tá na descrição."). O Facebook usa o texto do Instagram.
+**Situação:** vídeo aprovado pelo Giovanni em 30/12/2026; a trilha foi posta por ele no CapCut, e o arquivo final (`jezabel.mp4`, 7:39) está no computador dele e tem uma pausa de 3 s aos 0:28, já contada nos capítulos. Título e miniatura escolhidos no mesmo dia. A versão do TikTok, do Instagram e do Facebook é a vertical, `episodios/jezabel-vertical` (`jezabel-vertical.mp4` e `capa-vertical.jpg`), com o texto do 1º quadro e sem "O link tá na descrição.". Falta a data. O Facebook usa o texto do Instagram.
 
 ## YouTube
 
@@ -54,7 +54,7 @@ O que mais te marcou na história de Jezabel? 📱 Comece 2027 com um plano bíb
 
 ## TikTok
 
-### Longo: `tiktok/longo.mp4`
+### Longo em pé: `jezabel-vertical.mp4`, capa `capa-vertical.jpg`
 
 **Legenda**
 ```
@@ -80,7 +80,7 @@ O que mais te marcou nessa história? 👇
 
 ## Instagram
 
-### Longo: `instagram/longo.mp4`
+### Longo em pé: `jezabel-vertical.mp4`, capa `capa-vertical.jpg`
 
 **Legenda**
 ```

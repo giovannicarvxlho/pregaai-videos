@@ -16,3 +16,4 @@ __pycache__/
 
 # acervo de trilhas livres: os mp3 ficam fora do git (ver episodios/_acervo/README.md)
 episodios/_acervo/sons/*.mp3
+episodios/jezabel-vertical/narration.mp3
