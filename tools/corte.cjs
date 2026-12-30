@@ -11,6 +11,7 @@
 // para a pausa depois de uma frase só, como o respiro depois de um nome), antes (segundos antes da 1ª fala de cada trecho, no máximo 0,15
 // por padrão; { "padrao": 0, "18": 0.1 } por frase: 0 quando a cena da frase começa seca na fala e a cena da frase cortada não pode
 // aparecer por uns quadros no começo do trecho).
+// corta: [[de, ate], ...] em segundos da origem, tira uma pausa no meio de um trecho.
 // SO_MAPA=1 só escreve out/<nome>.corte.json, para revisar quadros com CORTE=... node preview.cjs.
 // tiktok (também gera out/<nome>-tiktok.mp4, sem o cartão; com um índice de frase, termina nela), layout ("foco" para curto, a versão que vai
 // para as três redes desde 12/11/2026: a cena enche a tela vertical, com a janela de cada cena ou frase no campo foco; "cheia", antiga, saiu de
@@ -98,6 +99,12 @@ const roda = (cmd, args, env = {}) => new Promise((ok, erro) => {
   for (const s of cfg.saidas) {
     if (so && s.nome !== so) continue;
     const fala = trechos(s.frases, s.folga ?? 0.6, s.inicio ?? null, s.antes ?? null);
+    // corta: trechos da origem que saem mesmo no meio de frases seguidas (ex.: uma pausa longa entre duas frases)
+    for (const [x, y] of s.corta || []) {
+      const n = fala.findIndex(([a, b]) => a < x && b > y);
+      if (n < 0) throw new Error(`corta: ${x} a ${y} não está dentro de um trecho`);
+      fala.splice(n, 1, [fala[n][0], x], [y, fala[n][1]]);
+    }
     const tFala = fala.reduce((acc, [a, b]) => acc + b - a, 0);
     const video = [...fala];
     // Cartão final: o trecho da origem onde ele começa, só a imagem (o áudio da origem ali não entra).

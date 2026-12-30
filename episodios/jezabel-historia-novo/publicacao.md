@@ -52,6 +52,30 @@ O que mais te marcou na história de Jezabel? 📱 Comece 2027 com um plano bíb
 
 **Configurações:** "Conteúdo para crianças": Não; "Conteúdo alterado ou sintético": Sim.
 
+### Short: `jezabel-short.mp4` (2:55; reserva sem música: `jezabel-short-sem-musica.mp4`)
+
+**Título**
+```
+POR QUE NINGUÉM CONSEGUIU ENTERRAR JEZABEL?
+```
+
+**Descrição**
+```
+Uns homens foram enterrar uma rainha e só acharam o crânio, os pés e as mãos.
+
+Jezabel fez o profeta Elias pedir pra morrer e usou o selo do rei para tomar a vinha de Nabote, um homem que só tinha dito não. Por mais de dez anos, pareceu que ninguém tinha visto.
+
+📖 Base bíblica: 1 Reis 18, 19 e 21; 2 Reis 9 (NVI)
+
+O que mais te marcou nessa história? 👇
+
+📱 Comece 2027 com um plano bíblico feito sob medida pra você: pregaai.com/?utm_source=youtube&utm_medium=descricao&utm_campaign=jezabel-short
+
+#históriasbíblicas #jezabel #bíblia
+```
+
+**Configurações:** "Conteúdo para crianças": Não; "Conteúdo alterado ou sintético": Sim; vídeo relacionado: o longo.
+
 ## TikTok
 
 ### Longo em pé: `jezabel-vertical.mp4`, capa `capa-vertical.jpg`
