@@ -1,0 +1,29 @@
+# Miniatura do longo. Herói: Jezabel. Emoção: desprezo. Luz: tochas à noite, vinho e dourado.
+# Família: a capa do Davi (letreiro de metal, faixa vermelha, realismo sombrio). Escolha do Giovanni em 30/12/2026: capas 2 e 1 da folha de capas do tema, no nosso estilo.
+# Conferido na NVI: rainha, mulher de Acabe (1Rs 16:31); pintou os olhos e arrumou o cabelo (2Rs 9:30); a sentença de Elias (1Rs 21:23).
+# Para gerar no ChatGPT: anexe episodios/davi-golias/miniatura-a.jpg como Imagem 1 e cole o texto abaixo da linha.
+----------
+WHAT TO CREATE: A YouTube thumbnail, 16:9 landscape, for a Bible-story video about Queen Jezebel (1 Kings 21, 2 Kings 9). It is the next cover in the same series as Image 1, so the two must look like they were made by the same artist.
+
+ROLE OF THE REFERENCE (Image 1, "DAVI VS GOLIAS"):
+- It controls the STYLE: gritty cinematic realism, real adult human proportions, detailed skin, worn metal and heavy fabric, dramatic contrast.
+- It controls the LETTERING: the same thick serif capital letters in textured metal with dark outline and bevel, and the same red banner with a worn border under the title.
+- Do NOT copy its characters, sky, battlefield or composition.
+
+COMPOSITION: one continuous full-bleed scene, no split panels.
+- LEFT, very large, from the waist up, filling about 95% of the image height and about 45% of the width: QUEEN JEZEBEL, around 45 years old, arms crossed, body turned slightly to the right. Her face is large, sharp and fully lit. She looks straight at the viewer, chin raised, one eyebrow slightly higher, lips closed: cold contempt, absolute power. No smile.
+- Her look: olive skin, dark kohl painted around the eyes, long dark wavy hair carefully arranged over one shoulder, a heavy ancient gold crown with dark red stones, gold earrings, a deep wine-red royal robe with worn gold embroidery, wide gold bracelets.
+- BACKGROUND: a dark stone palace hall at night, out of focus, with only two burning torches. Strong warm torchlight from behind on her crown, hair and shoulders; softer warm light on her face.
+- RIGHT: calm, darker background behind the title, with no objects.
+Only these elements: the queen, the hall with two torches, the title.
+
+EXACT TEXT, on the right half, in two parts, and nothing else:
+- "JEZABEL" (spelled J-E-Z-A-B-E-L), one line, in worn gold metal, the largest thing after her face, about 48% of the image width.
+- directly below, in the red banner, in white: "A SENTENÇA FINAL" (with Ç)
+The text must not touch or cover her face, hair or crown.
+
+COLORS: about 55% near-black brown, 30% deep wine red, 15% gold and torch orange.
+
+RESTRICTIONS: not a cartoon, not a 3D animated film, no oversized eyes, no rounded doll face; no likeness of any real actress or of any character from a film or series; no Egyptian headdress; no cleavage or revealing clothes; no blood, no skull, no horns, no fantasy witch; no extra people; no logos, no watermark, no arrows, no border around the image; correct anatomy (exactly five fingers on each visible hand); nothing important in the bottom-right corner, because the video length covers it.
+
+QUALITY: sharp focus on the eyes and the crown; few large shapes; the face and the word JEZABEL must be readable when the image is reduced to 10% of its size.
