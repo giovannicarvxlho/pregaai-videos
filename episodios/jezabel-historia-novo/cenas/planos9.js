@@ -31,9 +31,9 @@ function telaPlano(t, t0, o = {}) {
   s += `<rect x="34" y="290" width="452" height="12" rx="6" fill="${UI_SURF}"/><rect x="34" y="290" width="${f1(452 * 0.02 * E.out(prog(t, t0 + 1.0, t0 + 1.8)))}" height="12" rx="6" fill="${AZUL}"/>`;
   return s;
 }
-const T_CEL = at(94), T_BAIXA = pw(95, 'baixa') - 0.1;
+const T_CEL = at(90), T_BAIXA = pw(91, 'baixa') - 0.1;
 P(T_CEL, T_BAIXA, (t) => {
-  const abre = E.out(prog(t, pw(94, '2027') - 0.1, pw(94, '2027') + 0.5)), caps = prog(t, pw(94, '2027') + 0.3, pw(94, '2027') + 1.7) * 3;
+  const abre = E.out(prog(t, pw(90, '2027') - 0.1, pw(90, '2027') + 0.5)), caps = prog(t, pw(90, '2027') + 0.3, pw(90, '2027') + 1.7) * 3;
   let s = `<rect x="-300" y="-300" width="2520" height="1700" fill="#EAF3FD"/><circle cx="960" cy="520" r="760" fill="url(#jzGlowW)" opacity="0.9"/>`;
   const rot = lerp(-7, -1.5, EZ.over(prog(t, T_CEL, T_CEL + 0.5))) + Math.sin(t * 1.3) * 0.5;
   s += celularGrande(960, 452, 0.64, telaPlano(t, T_CEL, { abre, caps }), { rot });

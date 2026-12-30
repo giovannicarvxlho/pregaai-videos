@@ -1,6 +1,6 @@
 # Publicação: a história de Jezabel, no estilo novo
 
-**Episódio:** jezabel-historia-novo (longo 16:9, 7:42) · **Palavra-chave principal:** a história de Jezabel · **Base bíblica:** 1 Reis 16:31-33; 18:3-40; 19:1-7; 21:1-24; 22:34-40; 2 Reis 3:1; 9:1-37 (NVI)
+**Episódio:** jezabel-historia-novo (longo 16:9, 7:36) · **Palavra-chave principal:** a história de Jezabel · **Base bíblica:** 1 Reis 16:31-33; 18:3-40; 19:1-7; 21:1-24; 22:34-40; 2 Reis 3:1; 9:1-37 (NVI)
 
 **Situação:** vídeo aguardando a aprovação do Giovanni. Falta: o título, a capa, a data e a versão do TikTok e do Instagram (com o texto do 1º quadro e sem "O link tá na descrição."). O Facebook usa o texto do Instagram.
 
@@ -20,13 +20,13 @@ Capítulos:
 0:00 O enterro da rainha
 0:27 Quem foi Jezabel
 0:43 Os profetas escondidos
-1:10 Elias no monte Carmelo
-1:45 O recado de Jezabel
-2:37 A vinha de Nabote
-3:25 As cartas com o selo do rei
-4:30 Jeú é ungido rei
-5:39 Jezabel na janela
-6:34 "Ninguém a sepultará"
+1:09 Elias no monte Carmelo
+1:43 O recado de Jezabel
+2:35 A vinha de Nabote
+3:21 As cartas com o selo do rei
+4:39 Jeú é ungido rei
+5:36 Jezabel na janela
+6:29 "Ninguém a sepultará"
 
 📖 Base bíblica: 1 Reis 16, 18, 19 e 21; 2 Reis 9 (NVI)
 

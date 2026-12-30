@@ -22,13 +22,13 @@ const INTERIOR = { tom: '#D8503A', tomOp: 0.14, vig: 1.2 }, DIA = { sol: [1480, 
 // ---------------------------------------------------------------------- elenco
 const peleJ = (h) => mix(h, '#DDBFA4', 0.42);
 // o ator do cine.js; sentado ou ajoelhado de túnica comprida, a perna dobrada aparece coberta pela túnica
-const atorJ = (o) => ator(o.tipo === 'longa' && o.pose && o.pose.quadril && o.pose.quadril[1] > 40 && !o.pernaCor ? { ...o, pernaCor: shade(o.c.robe, 0.92) } : o);
+const atorJ = (o0) => { const o = { ...o0, c: { luzPele: true, ...o0.c } }; return ator(o.tipo === 'longa' && o.pose && o.pose.quadril && o.pose.quadril[1] > 40 && !o.pernaCor ? { ...o, pernaCor: shade(o.c.robe, 0.92) } : o); };
 // Jezabel: rainha, filha do rei dos sidônios (1 Reis 16:31). Vestido vinho com ouro, cabelo preto comprido, coroa, brincos.
-const JEZ_N = { skin: peleJ('#C98E5E'), hair: '#17151A', hairType: 'short', beard: false, robe: '#9A2A48', sash: '#E4B750', trim: '#E4B750', shoe: '#6B2434', browCol: '#17151A', iris: '#3A2A1E' };
+const JEZ_N = { skin: peleJ('#D9A277'), hair: '#2A1A22', hairType: 'rainha', cabeca: (c, f) => cabecaF(c, f), beard: false, robe: '#9A2A48', sash: '#E4B750', trim: '#E4B750', shoe: '#6B2434', browCol: '#17151A', iris: '#3A2A1E' };
 // Acabe, rei de Israel: túnica roxa, capa, coroa
 const ACABE_N = { skin: peleJ('#C68B59'), hair: '#2F2622', hairType: 'short', beard: true, beardLen: 16, robe: '#4F3F8A', sash: '#E4B750', trim: '#E4B750', shoe: '#3A2A4A', browW: 9 };
 // Elias: "vestia roupas de pelos e usava cinto de couro" (2 Reis 1:8). Cabelo e barba compridos, manto de pelo cru.
-const ELIAS_N = { skin: peleJ('#A86B3C'), hair: '#4A3426', hairType: 'short', beard: true, beardLen: 34, robe: '#8A6A4A', sash: '#4A2E1C', trim: '#6E5236', shoe: '#4A3222', browW: 9 };
+const ELIAS_N = { skin: peleJ('#A86B3C'), hair: '#4A3426', hairType: 'longo', cabeca: (c, f) => { const h = cabecaC(c, f); return { tras: jubaTras() + h.tras, frente: h.frente }; }, semOrelha: true, beard: true, beardLen: 34, robe: '#8A6A4A', sash: '#4A2E1C', trim: '#6E5236', shoe: '#4A3222', browW: 9 };
 // Nabote de Jezreel, dono da vinha: homem do campo, pano na cabeça, túnica verde
 const NABOTE_N = { skin: peleJ('#B07A4E'), hair: '#9C958C', hairType: 'cloth', cloth: '#E3D5B8', band: '#7E6A4A', beard: true, beardLen: 14, robe: '#5E7E4A', sash: '#8A6A3A', shoe: '#5A3A22', browCol: '#7A746C' };
 // Jeú, comandante do exército (2 Reis 9:5): couraça, capa vermelha, arco
@@ -40,25 +40,54 @@ const POVO_N = (i) => ({ skin: peleJ(['#C98E5E', '#B97A4A', '#D6A27A', '#A86B3C'
 // profetas de Baal: túnica escura com faixa vermelha, cabeça raspada
 const BAAL_N = (i) => ({ skin: peleJ(['#B97A4A', '#C68B59', '#A86B3C'][i % 3]), hair: '#2A1D16', hairType: null, beard: i % 2 === 0, beardLen: 8, robe: ['#3A2A4E', '#4A2A3E', '#33304E'][i % 3], sash: '#B23A3A', trim: '#B23A3A', shoe: '#3A2A22' });
 
-// cabelo comprido caindo pelas costas (por trás do corpo)
-const cabeloJ = (cor, vento = 0) => ({ CH }) => `<path d="M ${f1(CH[0] - 56)} ${f1(CH[1] - 84)} C ${f1(CH[0] - 92 - vento * 30)} ${f1(CH[1] - 10)} ${f1(CH[0] - 82 - vento * 60)} ${f1(CH[1] + 70)} ${f1(CH[0] - 52 - vento * 80)} ${f1(CH[1] + 118)} L ${f1(CH[0] + 22)} ${f1(CH[1] + 84)} L ${f1(CH[0] + 30)} ${f1(CH[1] - 70)} Z" fill="${cor}" ${stk(6)}/><path d="M ${f1(CH[0] - 40)} ${f1(CH[1] - 30)} Q ${f1(CH[0] - 58 - vento * 40)} ${f1(CH[1] + 40)} ${f1(CH[0] - 36 - vento * 60)} ${f1(CH[1] + 96)}" fill="none" stroke="${shade(cor, 1.9)}" stroke-width="4" stroke-linecap="round" opacity="0.6"/>`;
-// coroa pequena de rainha, com véu curto atrás, e o brinco
-const coroaJ = () => `<path d="M -44 -56 L -50 -92 L -28 -76 L -10 -100 L 8 -78 L 28 -98 L 40 -74 L 54 -88 L 50 -54 Q 2 -72 -44 -56 Z" fill="url(#jzGold)" ${stk(5)}/><circle cx="-10" cy="-74" r="5" fill="#BB515E"/><circle cx="28" cy="-72" r="5" fill="#2383E2"/>`;
-const brincoJ = (giro) => `<circle cx="${f1(-46 + giro * 14)}" cy="30" r="8" fill="url(#jzGold)" ${stk(3.5)}/>`;
-// os olhos pintados (2 Reis 9:30): sombra escura em cima do olho e o risco para fora. k = 0 sem pintura, 1 pintada
-const pinturaJ = (giro, k = 1) => { if (k <= 0.01) return ''; const cx = giro * 27; return [-1, 1].map((lado) => { const perto = lado < 0, q = perto ? 1 - giro * 0.12 : 1 - giro * 0.62, ex = cx + lado * 22 * (perto ? 1 - giro * 0.1 : 1 - giro * 0.55); return `<path d="M ${f1(ex - 11 * q)} -1 Q ${f1(ex)} -24 ${f1(ex + 11 * q)} -3" fill="#3E4E9A" opacity="${r3(0.75 * k)}"/><path d="M ${f1(ex + lado * 9 * q)} 2 l ${f1(lado * 11 * q)} -7" fill="none" stroke="#17151A" stroke-width="4" stroke-linecap="round" opacity="${r3(k)}"/>`; }).join(''); };
+// cabelo comprido e ondulado da rainha, solto pelas costas até a cintura (por trás do corpo)
+const cabeloJ = (cor, vento = 0) => ({ CH }) => { const x = CH[0], y = CH[1], v = vento, fio = (a, b) => `M ${f1(x - a)} ${f1(y - 20)} C ${f1(x - a - 26 - v * 30)} ${f1(y + 40)} ${f1(x - a + 8 - v * 60)} ${f1(y + 80)} ${f1(x - b - v * 80)} ${f1(y + 136)}`; return `<path d="M ${f1(x - 46)} ${f1(y - 80)} C ${f1(x - 104 - v * 20)} ${f1(y - 20)} ${f1(x - 66 - v * 40)} ${f1(y + 26)} ${f1(x - 90 - v * 60)} ${f1(y + 74)} C ${f1(x - 104 - v * 80)} ${f1(y + 112)} ${f1(x - 78 - v * 90)} ${f1(y + 140)} ${f1(x - 84 - v * 100)} ${f1(y + 176)} C ${f1(x - 56 - v * 80)} ${f1(y + 186)} ${f1(x - 16 - v * 50)} ${f1(y + 170)} ${f1(x + 4 - v * 20)} ${f1(y + 128)} L ${f1(x + 30)} ${f1(y - 60)} Z" fill="${cor}" ${stk(6)}/><path d="${fio(52, 66)} ${fio(32, 40)}" fill="none" stroke="${shade(cor, 1.75)}" stroke-width="4.5" stroke-linecap="round" opacity="0.7"/>`; };
+// tiara da rainha
+const coroaJ = () => `<path d="M -40 -72 Q -22 -88 -14 -92 Q -4 -96 2 -118 Q 8 -96 18 -94 Q 34 -88 50 -70 Q 48 -60 46 -56 Q 4 -84 -38 -58 Z" fill="url(#jzGold)" ${stk(5)}/><circle cx="2" cy="-91" r="6.5" fill="#C2314E" ${stk(3)}/><circle cx="-21" cy="-76" r="4" fill="#FFF4CC"/><circle cx="29" cy="-78" r="4" fill="#FFF4CC"/>`;
+// a cabeça da rainha (centro (0,0), olhando para +x): rosto fino, cabelo repartido e ondulado, cílios, lábios.
+// c.pintura 0..1 = os olhos pintados (2 Reis 9:30): sombra na pálpebra e cílio mais grosso, tudo preso ao olho
+function cabecaF(c, f = {}) {
+  const giro = Math.min(0.84, clamp(f.giro ?? 0.55)), cx = giro * 25, px = cx * 0.9 + 3, k = c.pintura ?? 0.5, hi = shade(c.hair, 1.75);
+  const tras = `<path d="M -62 -30 C -72 -92 -16 -106 12 -96 C 58 -98 76 -56 67 -18 C 78 14 58 32 68 62 C 48 70 24 50 0 44 L -24 92 C -58 112 -96 92 -86 48 C -104 14 -66 -2 -62 -30 Z" fill="${c.hair}" ${stk(6)}/>`;
+  let g = `<path d="M -52 -10 C -54 -68 57 -68 56 -10 C 56 28 34 60 8 63 C -22 62 -51 30 -52 -10 Z" fill="${c.skin}" ${stk(5.5)}/><ellipse cx="2" cy="-2" rx="51" ry="56" fill="url(#dcLuzCab)"/>`;
+  const lado2 = (l) => { const perto = l < 0; return { q: perto ? 1 - giro * 0.1 : 1 - giro * 0.5, ex: cx + l * 22 * (perto ? 1 - giro * 0.08 : 1 - giro * 0.42) }; };
+  for (const l of [-1, 1]) { const { q, ex } = lado2(l); g += `<ellipse cx="${f1(ex + l * 5 * q)}" cy="23" rx="${f1(11 * q)}" ry="7" fill="#E4687A" opacity="0.3"/>`; }
+  const lk = f.olhar || [0, 0], pisc = f.piscar || 0, ar = f.arreg || 0, sb = f.sobr || [0, 0];
+  for (const l of [-1, 1]) {
+    const { q, ex } = lado2(l), ey = -5, X = (d) => f1(ex + l * d * q), topo = ey - 12.5 - ar * 3 + (pisc > 0.5 ? 9 : 0), lw = 3.6 + k * 1.6;
+    if (k > 0.02) g += `<path d="M ${X(-11)} ${f1(topo + 5)} Q ${X(-2)} ${f1(topo - 15)} ${X(17)} ${f1(topo - 3)} Q ${X(6)} ${f1(topo + 3)} ${X(-11)} ${f1(topo + 5)} Z" fill="#5E3350" opacity="${r3(0.62 * k)}"/>`;
+    if (pisc <= 0.85) { const ix = ex + lk[0] * 4 * q, iy = ey + lk[1] * 3.5, ry = (11.8 + ar * 2) * (1 - pisc * 0.85); g += `<ellipse cx="${f1(ix)}" cy="${f1(iy)}" rx="${f1(8.6 * q)}" ry="${f1(ry)}" fill="#1F1614"/><circle cx="${f1(ix + 2.7 * q)}" cy="${f1(iy - ry * 0.36)}" r="${f1(3.1 * q)}" fill="#fff"/><circle cx="${f1(ix - 2.3 * q)}" cy="${f1(iy + ry * 0.36)}" r="${f1(1.5 * q)}" fill="#fff" opacity="0.7"/>`; }
+    // cílio: um traço só, por cima do olho, que afina e sobe no canto de fora
+    g += `<path d="M ${X(-10.5)} ${f1(topo + 6)} Q ${X(-3)} ${f1(topo - lw)} ${X(9)} ${f1(topo + 1)} Q ${X(13)} ${f1(topo + 2)} ${X(18)} ${f1(topo - 4.5)} Q ${X(15)} ${f1(topo + 6.5)} ${X(8.5)} ${f1(topo + lw + 2.5)} Q ${X(-2)} ${f1(topo + 1.5)} ${X(-10.5)} ${f1(topo + 6)} Z" fill="#17101A"/>`;
+    // sobrancelha fina e arqueada
+    const by = -33 - sb[1] * 8 - ar * 5, inc = sb[0] * 6;
+    g += `<path d="M ${X(-11)} ${f1(by + 3 + inc)} Q ${X(3)} ${f1(by - 7)} ${X(16)} ${f1(by + 3 - inc * 0.5)}" fill="none" stroke="${c.browCol || c.hair}" stroke-width="4.6" stroke-linecap="round"/>`;
+  }
+  // lábios
+  const mx = cx + giro * 5, my = 36, ab = f.abre || 0, mw = 12.5 * (1 - giro * 0.25), tipo = f.boca || 'reta', cv = tipo === 'sorri' ? 5 : tipo === 'triste' ? -5 : (f.curva || 0) * 5, LAB = '#B8283E';
+  const cima = (w, y) => `M ${f1(mx - w)} ${f1(y - cv * 0.5)} Q ${f1(mx - w * 0.45)} ${f1(y - 7)} ${f1(mx)} ${f1(y - 4)} Q ${f1(mx + w * 0.45)} ${f1(y - 7)} ${f1(mx + w)} ${f1(y - cv * 0.5)}`;
+  if (ab > 0.06) { const w = mw * (0.9 + ab * 0.2), h = 7 + ab * 15, y = my - 3; g += `<path d="${cima(w, y)} C ${f1(mx + w)} ${f1(y + h * 0.9)} ${f1(mx + w * 0.4)} ${f1(y + h + 3)} ${f1(mx)} ${f1(y + h + 3)} C ${f1(mx - w * 0.4)} ${f1(y + h + 3)} ${f1(mx - w)} ${f1(y + h * 0.9)} ${f1(mx - w)} ${f1(y - cv * 0.5)} Z" fill="${LAB}" stroke="#5E1420" stroke-width="3" stroke-linejoin="round"/><path d="M ${f1(mx - w * 0.74)} ${f1(y + 1)} Q ${f1(mx)} ${f1(y - 1.5)} ${f1(mx + w * 0.74)} ${f1(y + 1)} Q ${f1(mx + w * 0.6)} ${f1(y + h - 2)} ${f1(mx)} ${f1(y + h - 2)} Q ${f1(mx - w * 0.6)} ${f1(y + h - 2)} ${f1(mx - w * 0.74)} ${f1(y + 1)} Z" fill="#3A1418"/>` + (ab > 0.28 ? `<path d="M ${f1(mx - w * 0.66)} ${f1(y + 1.4)} Q ${f1(mx)} ${f1(y - 0.8)} ${f1(mx + w * 0.66)} ${f1(y + 1.4)} L ${f1(mx + w * 0.56)} ${f1(y + 5)} Q ${f1(mx)} ${f1(y + 6)} ${f1(mx - w * 0.56)} ${f1(y + 5)} Z" fill="#FDFBF5"/>` : ''); }
+  else g += `<path d="${cima(mw, my)} Q ${f1(mx)} ${f1(my + 13 + cv * 0.4)} ${f1(mx - mw)} ${f1(my - cv * 0.5)} Z" fill="${LAB}" stroke="#5E1420" stroke-width="2.6" stroke-linejoin="round"/><path d="M ${f1(mx - mw * 0.9)} ${f1(my - cv * 0.5)} Q ${f1(mx)} ${f1(my + 2 + cv)} ${f1(mx + mw * 0.9)} ${f1(my - cv * 0.5)}" fill="none" stroke="#5E1420" stroke-width="2.8" stroke-linecap="round"/>`;
+  // cabelo da frente: repartido, uma mecha de cada lado do rosto (a de perto cobre a orelha e cai no ombro)
+  g += `<path d="M ${f1(px)} -60 C ${f1(px + 18)} -54 46 -44 51 -8 C 53 12 46 30 58 52 C 78 36 64 8 69 -20 C 74 -62 44 -98 ${f1(px)} -95 Z" fill="${c.hair}" ${stk(5.5)}/>`;
+  g += `<path d="M ${f1(px)} -60 C ${f1(px - 24)} -52 -30 -42 -36 -6 C -40 18 -26 38 -40 66 C -46 84 -60 96 -76 92 C -98 80 -80 56 -84 38 C -96 12 -68 -4 -64 -32 C -66 -80 -22 -102 ${f1(px)} -95 Z" fill="${c.hair}" ${stk(5.5)}/>`;
+  g += `<path d="M ${f1(px - 8)} -80 C -26 -76 -48 -56 -52 -22 C -54 4 -74 18 -66 42 C -60 58 -68 70 -72 78 M ${f1(px - 14)} -68 C -28 -60 -42 -40 -46 -10 M ${f1(px + 14)} -80 C 46 -72 58 -50 60 -18" fill="none" stroke="${hi}" stroke-width="4" stroke-linecap="round" opacity="0.7"/>`;
+  // brinco pendurado, por cima da mecha
+  g += `<path d="M -42 28 L -42 38" stroke="${OL}" stroke-width="5"/><path d="M -42 34 Q -54 50 -42 58 Q -30 50 -42 34 Z" fill="url(#jzGold)" ${stk(3.5)}/>`;
+  return { tras, frente: g };
+}
 function jezabelC(o = {}) {
-  const giro = (o.rosto && o.rosto.giro) ?? 0.55;
-  return atorJ({ id: 'jz', tipo: 'longa', alt: 0.98, larg: 0.9, ...o, c: { ...JEZ_N, rubor: true, ...(o.c || {}) },
+  return atorJ({ id: 'jz', tipo: 'longa', fem: true, alt: 0.98, larg: 0.9, ...o, c: { ...JEZ_N, pintura: o.pintura ?? 0.5, ...(o.c || {}) },
     rosto: { sobr: [0.35, 0], ...(o.rosto || {}) },
-    extra: { costas: cabeloJ(JEZ_N.hair, o.vento || 0), cabeca: (o.semCoroa ? '' : coroaJ()) + brincoJ(giro) + pinturaJ(giro, o.pintura ?? 0.6), ...(o.extra || {}) } });
+    extra: { costas: cabeloJ(JEZ_N.hair, o.vento || 0), cabeca: o.semCoroa ? '' : coroaJ(), ...(o.extra || {}) } });
 }
 function acabeC(o = {}) {
   return atorJ({ id: 'ac', tipo: 'longa', alt: 1.04, larg: 1.12, ...o, c: { ...ACABE_N, rubor: false, ...(o.c || {}) },
     extra: { costas: o.semCapa ? null : capaC('#7A2E4A', 0), cabeca: o.semCoroa ? '' : `<g transform="rotate(${f1(o.coroaRot || 0)})">${coroaC()}</g>`, ...(o.extra || {}) } });
 }
-// cabelo solto do profeta, por cima da cabeça (centro (0,0), raio 60)
-const jubaE = () => `<path d="M -66 30 C -84 -20 -76 -78 -34 -90 C -20 -104 14 -104 26 -92 C 56 -92 70 -60 62 -28 C 50 -50 20 -58 -6 -54 C -34 -50 -50 -30 -52 2 C -52 30 -58 44 -66 30 Z" fill="${ELIAS_N.hair}" ${stk(6)}/><path d="M -40 -70 Q -10 -88 30 -76" fill="none" stroke="${shade(ELIAS_N.hair, 1.5)}" stroke-width="4" stroke-linecap="round" opacity="0.7"/>`;
+// Elias: cabelo comprido e solto, repartido, caindo atrás da orelha até o ombro (nada de volume por cima da franja)
+const jubaE = () => { const h = ELIAS_N.hair, hi = shade(h, 1.5); return `<path d="M 16 -58 C -8 -56 -34 -44 -38 -14 C -42 6 -40 26 -48 48 C -52 66 -66 78 -80 70 C -88 54 -76 40 -80 20 C -84 0 -68 -14 -66 -34 C -62 -76 -22 -92 16 -84 Z" fill="${h}" ${stk(5.5)}/><path d="M 16 -58 C 32 -56 48 -46 53 -22 C 62 -26 64 -34 62 -42 C 58 -68 40 -86 16 -84 Z" fill="${h}" ${stk(5.5)}/><path d="M 2 -72 C -28 -68 -50 -48 -54 -18 C -56 6 -68 22 -64 48 M -6 -62 C -26 -54 -42 -38 -46 -8" fill="none" stroke="${hi}" stroke-width="4" stroke-linecap="round" opacity="0.75"/>`; };
+const jubaTras = () => `<path d="M -60 -30 C -66 -84 40 -96 60 -40 C 70 -10 62 20 54 40 L -30 60 C -70 60 -70 0 -60 -30 Z" fill="${shade(ELIAS_N.hair, 0.8)}" ${stk(6)}/>`;
 // manto de pelo por cima dos ombros
 const mantoE = (vento = 0) => ({ CH, HIP }) => `<path d="M ${f1(CH[0] + 30)} ${f1(CH[1] + 10)} L ${f1(CH[0] - 48)} ${f1(CH[1] + 12)} C ${f1(CH[0] - 86 - vento * 50)} ${f1(CH[1] + 110)} ${f1(HIP[0] - 90 - vento * 90)} ${f1(HIP[1] + 40)} ${f1(HIP[0] - 78 - vento * 120)} ${f1(HIP[1] + 110)} l 16 -18 l 14 20 l 16 -20 l 14 20 l 16 -20 l 14 20 L ${f1(HIP[0] + 24)} ${f1(HIP[1] + 96)} Z" fill="#6E5236" ${stk(6)}/>`;
 function eliasC(o = {}) {
@@ -287,8 +316,9 @@ const PROSTRA = { quadril: [-20, 112], tronco: 66, cab: 14, peN: [-110, 0, 62], 
 // a cabeça vista de costas (quem está virado para a parede): o cabelo cobre o rosto
 const nucaJ = (cor) => `<ellipse cx="4" cy="-4" rx="66" ry="70" fill="${cor}" ${stk(6)}/><path d="M -30 -50 Q 6 -68 40 -48 M -40 -20 Q -20 -36 0 -34 M 10 -30 Q 34 -30 48 -14" fill="none" stroke="${shade(cor, 1.5)}" stroke-width="5" stroke-linecap="round" opacity="0.6"/>`;
 // Acabe na cama (1 Reis 21:4): a cama no chão dos atores, ele deitado e a coberta por cima; virado = de cara para a parede
-const NA_CAMA = (cx, o = {}) => camaJ(cx, 930, 1.08) + deitado(acabeC, { x: cx + 285, y: 700, s: 0.95, semCapa: true, semCoroa: true, ...o, extra: { ...(o.virado ? { cabeca: nucaJ(ACABE_N.hair) } : {}) } }) +
-  `<path d="M ${cx - 70} 718 C ${cx - 90} 640 ${cx - 40} 622 ${cx + 40} 628 C ${cx + 160} 632 ${cx + 280} 640 ${cx + 330} 668 L ${cx + 344} 800 Q ${cx + 140} 826 ${cx - 60} 806 Z" fill="#8E3A4E" ${stk(6)}/><path d="M ${cx - 66} 724 Q ${cx + 120} 760 ${cx + 336} 730 M ${cx + 40} 640 Q ${cx + 60} 720 ${cx + 40} 806 M ${cx + 180} 646 Q ${cx + 200} 720 ${cx + 190} 812" fill="none" stroke="#6A2438" stroke-width="5" stroke-linecap="round"/><path d="M ${cx - 74} 716 C ${cx - 90} 640 ${cx - 40} 622 ${cx + 10} 628 L ${cx + 4} 812 L ${cx - 60} 806 Z" fill="#E4B750" opacity="0.9" ${stk(5)}/>`;
+// o corpo só aparece da gola para cima (recorte); braços e tronco ficam debaixo da coberta, que cobre tudo dali aos pés
+const NA_CAMA = (cx, o = {}) => camaJ(cx, 930, 1.08) + `<clipPath id="jnClipCama${cx}"><rect x="${cx - 700}" y="300" width="${700 - 52}" height="640"/></clipPath><g clip-path="url(#jnClipCama${cx})">` + deitado(acabeC, { x: cx + 285, y: 700, s: 0.95, semCapa: true, semCoroa: true, ...o, pose: { brN: { ang: [-4, -2] }, brT: { ang: [2, 4] } }, extra: { ...(o.virado ? { cabeca: nucaJ(ACABE_N.hair) } : {}) } }) + '</g>' +
+  `<path d="M ${cx - 60} 800 C ${cx - 84} 720 ${cx - 76} 636 ${cx - 20} 618 C ${cx + 60} 598 ${cx + 130} 640 ${cx + 210} 642 C ${cx + 280} 640 ${cx + 316} 610 ${cx + 346} 640 C ${cx + 366} 680 ${cx + 362} 760 ${cx + 356} 812 Q ${cx + 140} 836 ${cx - 60} 812 Z" fill="#8E3A4E" ${stk(6)}/><path d="M ${cx + 46} 690 Q ${cx + 150} 700 ${cx + 250} 676 M ${cx + 40} 770 Q ${cx + 180} 750 ${cx + 340} 772 M ${cx + 296} 640 Q ${cx + 280} 700 ${cx + 300} 760" fill="none" stroke="#6A2438" stroke-width="5" stroke-linecap="round"/><path d="M ${cx - 62} 812 C ${cx - 96} 730 ${cx - 92} 634 ${cx - 26} 616 Q ${cx + 6} 606 ${cx + 32} 610 C ${cx - 14} 660 ${cx - 12} 740 ${cx + 16} 818 Z" fill="#E4B750" ${stk(5.5)}/>`;
 // carta aberta, vista de cima da mesa: linhas de escrita (sem texto legível), a cera e o anel do rei.
 // esc 0..1 = quanto já foi escrito; selo 0..1 = o anel desce; feito = a marca já está na cera. Ocupa 1100×700 em volta de (x, y)
 function cartaMesa(x, y, s, o = {}) {
@@ -316,7 +346,15 @@ const ATIRA = (puxa) => ({ ...POSE.firme, tronco: -3, brT: { to: [138, -330] }, 
 const arcoFlecha = (puxa, comFlecha = true) => (x, y) => arcoC(puxa)(x, y) + (comFlecha ? `<line x1="${f1(x - 10 - puxa * 90)}" y1="${f1(y)}" x2="${f1(x + 78)}" y2="${f1(y)}" stroke="${OL}" stroke-width="10" stroke-linecap="round"/><line x1="${f1(x - 10 - puxa * 90)}" y1="${f1(y)}" x2="${f1(x + 78)}" y2="${f1(y)}" stroke="#A47A50" stroke-width="4"/><path d="M ${f1(x + 104)} ${f1(y)} l -30 -12 l 0 24 Z" fill="url(#dcFerro)" ${stk(4)}/>` : '');
 // quem aparece na janela de Jezreel: lista de atores já desenhados em JAN_X; a janela recorta
 const NA_JAN = (t, o = {}) => jezabelC({ x: JAN_X - 6, y: JAN_Y + 420, s: 0.9, sombra: false, dir: -1, pintura: 1, ...o });
-// xale vermelho caindo devagar (a queda, sem o corpo)
-const xaleC = (x, y, s, t) => { const a = Math.sin(t * 5) * 26, b = Math.sin(t * 5 + 1.4) * 22; return G(x + Math.sin(t * 3) * 40, y, s, `<path d="M -120 ${f1(-20 + a)} C -60 ${f1(-70 - b)} 0 ${f1(30 + a)} 60 ${f1(-30 - a)} C 100 ${f1(-60 + b)} 130 ${f1(-10)} 150 ${f1(10 - a)} L 138 ${f1(66 - a)} C 90 ${f1(20 + b)} 50 ${f1(50 - a)} 0 ${f1(86 + a * 0.6)} C -50 ${f1(40 - b)} -90 ${f1(60 + a)} -128 ${f1(44 + a)} Z" fill="#B8304E" ${stk(6)}/><path d="M -122 ${f1(34 + a)} C -86 ${f1(50 + a)} -50 ${f1(30 - b)} 0 ${f1(74 + a * 0.6)} C 50 ${f1(40 - a)} 90 ${f1(8 + b)} 138 ${f1(54 - a)}" fill="none" stroke="#E4B750" stroke-width="7"/>`, Math.sin(t * 3 + 1) * 18); };
+// cabelo de quem cai: as mechas voam para trás e para cima, presas na nuca
+const cabeloQueda = (cor, t) => ({ CH }) => {
+  const x = CH[0] - 6, y = CH[1] - 52, o = (dx, f) => Math.sin(t * 11 - dx * 0.014 + f) * dx * 0.075, p = (dx, dy, f = 0) => `${f1(x - dx)} ${f1(y + dy + o(dx, f))}`;
+  const d = `M ${p(0, -66)} C ${p(70, -92)} ${p(130, -40)} ${p(196, -84)} Q ${p(232, -104)} ${p(272, -88)} Q ${p(236, -72)} ${p(222, -50)} Q ${p(262, -46)} ${p(318, -34)} Q ${p(266, -14)} ${p(236, -8)} Q ${p(262, 8)} ${p(286, 34)} Q ${p(226, 34)} ${p(182, 20)} C ${p(124, 4)} ${p(80, 56)} ${p(0, 48)} Z`;
+  return `<path d="${d}" fill="${cor}" ${stk(6)}/><path d="M ${p(64, -56)} C ${p(110, -52)} ${p(140, -26)} ${p(206, -58)} M ${p(60, -16)} C ${p(110, -24)} ${p(150, 10)} ${p(226, -28)} M ${p(62, 22)} C ${p(100, 20)} ${p(130, -6)} ${p(180, 6)}" fill="none" stroke="${shade(cor, 1.75)}" stroke-width="4.5" stroke-linecap="round" opacity="0.65"/>`;
+};
+// Jezabel no ar: (x, y) é o meio do corpo, rot o giro dele; cabelo, vestido e braços ficam para trás
+const JEZ_CAI = (t, x, y, rot, s = 1) => `<g transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(rot)})">` + jezabelC({ x: 0, y: 270 * s, s, sombra: false, vivo: false, pose: { ...POSE.pe, tronco: 6, cab: -14, vento: 2.2, peN: [-64, -34, 40], peT: [-14, -10, 34], brN: { ang: [112 + Math.sin(t * 15) * 10, 138 + Math.sin(t * 15 + 0.6) * 12] }, brT: { ang: [78 + Math.sin(t * 15 + 2) * 10, 104 + Math.sin(t * 15 + 2.4) * 12] } }, rosto: { giro: 0.6, arreg: 1, sobr: [-0.8, 0.9], boca: 'o', abre: 0.75, olhar: [0.6, 0.2] }, extra: { costas: cabeloQueda(JEZ_N.hair, t) } }) + '</g>';
+// a parede alta do palácio vista de perto, com a janela no alto; y cresce para baixo sem chão à vista
+const PAREDAO = (jan) => { const d = `M ${JAN_X - 120} ${JAN_Y + 190} L ${JAN_X - 120} ${JAN_Y - 30} A 120 120 0 0 1 ${JAN_X + 120} ${JAN_Y - 30} L ${JAN_X + 120} ${JAN_Y + 190} Z`; return [camada(1, memo('jnParedao', () => muro(-400, -800, 3400, 3400, MURO, 31, 80) + `<rect x="-400" y="-800" width="3400" height="3400" fill="url(#dcLuzCorpo)" opacity="0.45"/>`) + `<path d="${d}" fill="#2A1A22" ${stk(9)}/><clipPath id="jnClipJan2"><path d="${d}"/></clipPath><g clip-path="url(#jnClipJan2)">${jan}</g><rect x="${JAN_X - 146}" y="${JAN_Y + 184}" width="292" height="30" rx="8" fill="#DCC6A6" ${stk(7)}/>`)]; };
 // a noite de Jezreel com a lua
 const JZN = (t, o = {}) => { const L = jezreelC(t, { ceu: 'dcCeu', ...o }); L.splice(1, 1, camada(0.04, `<rect x="-3000" y="-2000" width="8000" height="3400" fill="#10183A" opacity="0.45"/>` + stars(t, 70, 9, 560, 1) + `<circle cx="190" cy="210" r="58" fill="#FFFFFF"/><circle cx="190" cy="210" r="180" fill="url(#dcSol)" opacity="0.5"/>`)); return L; };

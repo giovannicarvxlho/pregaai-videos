@@ -5,6 +5,7 @@
 #        de gancho/ (gravada pelo narrar.py com a mesma voz e os mesmos ajustes);
 #      - meio: sai a chamada do app ("E, antes de eu contar quanto..." e "O link tá na descrição.");
 #      - fecho: termina em "Deus viu."
+#      - em 30/12/2026 saíram os rótulos "Primeira cena." a "Quarta cena. A da janela."
 #   2. parte 9: a chamada de 2027 do davi-golias (partes/09), no mesmo volume;
 #   3. junta (juntar.py), tira os tempos (tempos.py --novo --longo) e abre as pausas da animação;
 #   4. mede a boca (BOCA) na própria voz.
@@ -65,6 +66,16 @@ def trocar(v, sai, entra=None, pausa=None):
     return np.concatenate(pedacos), C, A, B
 
 
+def sem_comeco(v, sai):
+    """Tira a frase que abre a parte (o rótulo "Primeira cena."), cortando no meio do silêncio que vem depois dela."""
+    x, c, a, b = v; txt = ''.join(c); assert txt.lstrip().startswith(sai), sai
+    i1 = txt.index(sai) + len(sai)
+    while c[i1].isspace(): i1 += 1
+    ant = max(k for k in range(i1) if c[k].isalnum()); t = max((b[ant] + a[i1]) / 2, a[i1] - 0.22); n = int(t * SR)
+    y = x[n:].copy(); y[:R] *= np.linspace(0, 1, R)
+    return y, c[i1:], [p - n / SR for p in a[i1:]], [p - n / SR for p in b[i1:]]
+
+
 os.makedirs(PARTES, exist_ok=True)
 partes = [voz(os.path.join(ORIG, f'{k:02d}')) for k in range(1, 9)]
 ref = lufs(np.concatenate([p[0] for p in partes[:3]]))
@@ -72,6 +83,8 @@ nova = voz(os.path.join(AQUI, 'gancho', 'narration')); nova = (nova[0] * 10 ** (
 partes[0] = trocar(partes[0], 'Voltaram e contaram ao novo rei.\nE ele respondeu que aquilo já tinha sido anunciado. Por um profeta. Mais de dez anos antes.', nova, 0.34)
 partes[5] = trocar(partes[5], 'E, antes de eu contar quanto: se você quer estudar a Bíblia com um plano feito sob medida pra você, o Prega aí monta o seu.\nO link tá na descrição.')
 partes[7] = trocar(partes[7], 'E a sentença de Acabe?\nEle entrou numa batalha disfarçado. E o inimigo tinha ordem de atacar só o rei.\nO que aconteceu com ele tá no vídeo que aparece agora na tela.')
+# os rótulos das cenas saem (Giovanni, 30/12/2026)
+for k, r in ((2, 'Primeira cena.'), (3, 'Segunda cena.'), (4, 'Terceira cena.'), (6, 'Quarta cena. A da janela.')): partes[k] = sem_comeco(partes[k], r)
 cta = voz(os.path.join(DAVI, '09')); partes.append((cta[0] * 10 ** ((ref - lufs(cta[0])) / 20), *cta[1:]))
 textos = []
 for k, (x, c, a, b) in enumerate(partes, 1):
@@ -88,7 +101,7 @@ if os.path.exists(dj): os.remove(dj)
 subprocess.run([sys.executable, os.path.join(RAIZ, 'tools', 'tempos.py'), AQUI, '--novo', '--longo'], check=True)
 
 # pausas da animação, pela frase (começo do texto): segundos de silêncio depois dela
-PAUSAS = {'Elias orou. E o fogo': 0.9, 'E a última linha:': 0.9, 'O rei deu meia-volta': 0.7, 'E eles jogaram.': 1.6, 'Foram sepultar. E só': 0.6, 'Se fizeram uma injustiça': 0.9}
+PAUSAS = {'Elias orou. E o fogo': 0.9, 'E a última linha:': 0.9, 'O rei deu meia-volta': 0.7, 'E eles jogaram.': 2.1, 'Foram sepultar. E só': 0.6, 'Se fizeram uma injustiça': 0.9}
 linhas = open(dj, encoding='utf-8').read().split('\n')
 segs = [i for i, l in enumerate(linhas) if l.strip().startswith('[') and "'" in l]
 texto = lambda l: l[l.index("'") + 1:l.rindex("'")].replace(' | ', ' ')

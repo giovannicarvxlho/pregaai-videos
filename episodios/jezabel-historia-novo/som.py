@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-# Música da Jezabel refeita: as mesmas peças e a mesma montagem do episodios/jezabel-historia/som.py, nos tempos da
-# narração nova, com emendas mais longas (a música não some entre uma peça e outra). Só música, sem efeitos: no Davi o
-# Giovanni pediu "tirar os efeitos sonoros, deixe apenas a trilha sonora" (22/12/2026). Nada é gerado aqui.
+# Música da Jezabel refeita: as peças por capítulo da trilha aprovada no davi-golias (sons/caps, 23/12/2026), uma de cada
+# vez. Giovanni, 30/12/2026: "trilha sonora estão misturadas". Nenhuma peça toca junto com outra: a que sai termina antes
+# de a próxima entrar, sempre na pausa entre duas frases. Só música, sem efeitos ("deixe apenas a trilha sonora",
+# 22/12/2026). Nada é gerado aqui.
 #
 #   node episodios/jezabel-historia-novo/tempos_som.cjs    (tempos das cenas -> som.json)
 #   python3 episodios/jezabel-historia-novo/som.py          (out/<ep>.mp4 -> out/<ep>-som.mp4)
@@ -13,6 +14,7 @@ import numpy as np
 SR, CR = 48000, 1000
 AQUI = os.path.dirname(os.path.abspath(__file__)); RAIZ = os.path.normpath(os.path.join(AQUI, '..', '..'))
 SONS, BIB, EP = os.path.join(RAIZ, 'episodios', 'jezabel-historia', 'sons'), os.path.join(RAIZ, 'assets', 'sons'), os.path.basename(AQUI)
+CAPS = os.path.join(RAIZ, 'episodios', 'davi-golias', 'sons', 'caps')
 DET = os.path.join(RAIZ, 'episodios', 'jezabel-detalhe', 'sons')
 ND = os.path.join(RAIZ, 'episodios', 'nomes-de-deus', 'sons')
 T = json.load(open(os.path.join(AQUI, 'som.json')))
@@ -123,66 +125,37 @@ def celular(x, quanto=1.0):
     return eq(x + quanto * h, [(20, 0), (250, 0), (450, -1.5), (700, 0), (1200, 0), (2500, 3), (9000, 3), (16000, 0)])
 
 # ------------------------------------------------------------------ música: a montagem
-# Cada trecho: (início no vídeo, fim, peça, ponto da peça que cai no início, taxa, ganho em dB, fade de entrada, de saída).
-# Os pontos das peças foram escolhidos pela escuta (ouvir.py) e pela curva de intensidade de cada uma.
+# Cada trecho: (frase em que a peça entra, peça, ponto da peça em que ela começa, ganho em dB). A troca cai no meio da
+# pausa antes da frase: a peça que sai some em SAI s e termina RESPIRO s antes de a outra entrar.
 T_SOLTA, FOGO = T['SOLTA'], T['FOGO']                                              # soltam Jezabel; o fogo bate no altar
-A_FIM = 40.08                                                                      # último tempo forte da musica_tensao
-# Pontos medidos nas peças: ato1, golpe em 35,9 s; carmelo, a orquestra e o coro entram em 20,9 s e a peça para seco em
-# 65 s; vinha, golpe final em ~105 s; jeu, o clímax entra em 49,2 s; musica_tensao, último tempo forte em 40,08 s.
-C0 = at(16) + 0.6; OFF_C = 20.9 - (FOGO - C0)
-PARA_C = C0 + (65.0 - OFF_C)
-FIM_V = seg(57) - 0.1                                                              # o fim da peça da vinha: "Pra Jezabel"
-MUSICA = [
-    (0.0, 54.2, 'ato1', 35.9 - seg(5), 1, 0, 0.03, 2.6),           # o golpe da peça cai em "Essa é a história de Jezabel"
-    (51.6, C0 + 5.0, 'ato1', 6.0, 1, -4, 2.6, 3.6),                # cavernas, banquete e Elias no morro: o bordão escuro, baixo
-    (C0 - 0.6, PARA_C + 0.3, 'carmelo', OFF_C - 0.6, 1, 0, 2.4, 2.4),   # o Carmelo: a orquestra e o coro entram no fogo
-    (PARA_C - 2.2, 159.2, 'carmelo', OFF_C + (PARA_C - 0.2 - C0) - 2.0, 1, 0, 2.4, 2.4),   # o deserto: o lamento até o selo
-    (157.0, FIM_V + 1.2, 'vinha', 0.0, 1, 0, 2.2, 2.4),            # a vinha
-    (FIM_V - 3.5, 325.0, 'jeu', 49.2 - (seg(65) - FIM_V + 3.5), 1, 0, 2.6, 3.0),   # o clímax entra quando Jeú parte para Jezreel
-    (319.6, at(74) + 5.0, 'ato1', 2.5, 1, -3, 3.0, 3.6),           # a lembrança da sentença
-    (at(74) - 0.6, T_SOLTA + 2.4, 'musica_tensao', A_FIM - (T_SOLTA - at(74) + 0.6), 1, 0, 2.4, 2.0),   # a janela: o último golpe cai quando a soltam
-    (T_SOLTA + 1.2, seg(86) + 2.2, 'ato1', 8.0, 1, -6, 2.0, 2.4),  # depois da queda: o bordão frio, baixo, enquanto Jeú come
-    (seg(86) - 0.4, at(90) + 1.6, 'fecho', 0.8, 1, -2, 2.4, 2.2),  # o enterro que não acontece
-    (at(90) - 0.6, at(94) + 1.4, 'musica_final', 0.0, 0.85, 0, 2.0, 1.6),   # o fecho: resolve no acorde quente do "Deus viu"
-    (at(94) - 1.2, DUR, os.path.join(ND, 'final.mp3'), 38.5, 1, 0, 2.6, 2.5),   # a chamada de 2027, com a peça da chamada do Davi
+SAI, ENTRA, RESPIRO = 0.7, 0.3, 0.12
+antes = lambda i: 0.0 if i == 0 else (fim(i - 1) + seg(i)) / 2 + 0.1
+PLANO = [
+    (0, 'c1', 0.0, 0),                                             # a abertura: grave e ameaçadora
+    (6, 'c2', 0.0, 0),                                             # Jezabel, Acabe e a matança dos profetas
+    (15, 'c5', 0.0, 0),                                            # o Carmelo: cresce até o fogo e recua na fuga de Elias
+    (26, 'c3-jesse', 0.0, -1),                                     # o deserto e a vinha de Nabote: simples e quente
+    (36, 'c4', 0.0, -1),                                           # o rei na cama; sobe quando o plano sai nas cartas
+    (52, 'c6', 0.0, 0),                                            # as duas sentenças
+    (60, 'c8-confronto', 4.7, 0),                                  # Jeú
+    (71, 'c2', 57.6 - (T_SOLTA - antes(71)), 0),                   # a janela: a peça se apaga sozinha quando soltam Jezabel
+    (80, 'c1', 0.0, -1.5),                                         # Jeú come; o enterro, com a música da abertura
+    (85, 'c7', 0.0, -1),                                           # o fecho e a chamada
 ]
-
-def trecho(t0, t1, nome, off, taxa, g, ent, sai):
-    x = lerc(nome, taxa); i0 = int(off * SR); n = int((t1 - t0) * SR)
-    pre = 0
-    if i0 < 0: pre, i0 = -i0, 0
-    y = np.zeros((n, 2)); c = x[i0:i0 + n - pre]; y[pre:pre + len(c)] = c
-    return fades(y, ent, sai) * db2(g)
+MUSICA = [(antes(i), (antes(PLANO[k + 1][0]) - RESPIRO) if k + 1 < len(PLANO) else DUR, nome, off, g) for k, (i, nome, off, g) in enumerate(PLANO)]
+assert all(a[1] < b[0] for a, b in zip(MUSICA, MUSICA[1:])), 'duas músicas ao mesmo tempo'
+ALVO = -13.0      # LU abaixo da voz, medido enquanto ela fala
 MUS = np.zeros((N, 2))
-partes = []; parte_g = {}
-for (t0, t1, nome, off, taxa, g, ent, sai) in MUSICA:
-    y = trecho(t0, t1, nome, off, taxa, g, ent, sai); i = int(t0 * SR); y = y[:N - i]
-    partes.append((t0, t1, i, y))
-# calibra cada trecho para ficar ALVO LU abaixo da voz enquanto ela fala (medido depois de abaixar)
-ALVO = -14.0      # longo narrado: a música fica mais baixa que no curto (o ouvido apontou a voz encoberta a -10 LU nas partes de ação)
-for k_, (t0, t1, i, y) in enumerate(partes):
-    j = np.zeros(N, bool); j[int(t0 * SR):int(t1 * SR)] = True; j &= JF
-    z = np.zeros((N, 2)); z[i:i + len(y)] = y
-    if j.sum() > SR * 2:
-        zz = abaixar(z); gl = (Lv + ALVO) - lufs(zz[j])[0]
-        gl = float(np.clip(gl, -30, 12))
-    else:
-        gl = 0.0
-    parte_g[k_] = gl; MUS[i:i + len(y)] += y * db2(gl)
-# o último acorde da musica_final fica soando por baixo da pausa depois do "Deus viu" e se funde na peça seguinte
-def congela(seg_, dur, grao=0.4, passo=0.04):
-    n, g_ = int(dur * SR), int(grao * SR); o = np.zeros((n + g_, 2)); w = np.hanning(g_)[:, None]
-    for k in range(0, n, int(passo * SR)):
-        j_ = rng.integers(0, len(seg_) - g_); o[k:k + g_] += seg_[j_:j_ + g_] * w
-    return o[:n] / np.sqrt((o[:n] ** 2).mean()) * np.sqrt((seg_ ** 2).mean())
-mf = lerc('musica_final', 0.85); t_mf = MUSICA[-2][0]
-ac = mf[int(13.4 / 0.85 * SR):int(14.7 / 0.85 * SR)]                              # o acorde quente (13,4 a 14,7 s da peça)
-tc0 = t_mf + 14.7 / 0.85; cg = congela(ac, (at(94) + 2.2) - tc0)
-cg *= np.interp(np.arange(len(cg)) / SR, [0, 0.6, len(cg) / SR - 1.4, len(cg) / SR], [0, 0.7, 0.7, 0])[:, None]
-ii = int(tc0 * SR); MUS[ii:ii + len(cg)] += cg[:N - ii] * db2(parte_g.get(len(partes) - 2, 0.0))
-# trechos muito quietos das peças sobem até 9 dB, para a cama nunca sumir debaixo de uma pausa curta (como no Davi)
-base = np.sqrt((MUS[JF] ** 2).mean())
-MUS *= subir(nivel(np.repeat(np.clip(base * db2(-3) / (nivel(MUS, 1.5) + 1e-9), 1, db2(9)), SR // CR), 0.8))[:, None]
+for (t0, t1, nome, off, g) in MUSICA:
+    i, n, i0 = int(t0 * SR), int((t1 - t0) * SR), int(off * SR); n = min(n, N - i)
+    y = np.zeros((n, 2)); c = lerc(os.path.join(CAPS, nome + '.mp3'))[i0:i0 + n]; y[:len(c)] = c
+    # trecho muito quieto dentro da peça sobe até 9 dB, para não sumir debaixo da voz
+    e = nivel(y, 2.0); base = np.sqrt((y[:len(c)] ** 2).mean())
+    sobe = np.where(e > base * db2(-22), np.clip(base * db2(-3) / (e + 1e-9), 1, db2(9)), 1)
+    y *= subir(nivel(np.repeat(sobe, SR // CR), 1.2), n)[:, None]
+    m_ = min(len(c), n); y[:m_] = fades(y[:m_], 0.03 if t0 == 0 else ENTRA, SAI if t1 < DUR else 2.5)
+    z = np.zeros((N, 2)); z[i:i + n] = y; j = np.zeros(N, bool); j[i:i + m_] = True; j &= JF
+    MUS[i:i + n] += y * db2(float(np.clip(Lv + ALVO - lufs(abaixar(z)[j])[0], -30, 14)) + g)
 MUS = celular(eq(MUS, [(20, -4), (60, -1), (120, 0), (16000, 0)]), 1.0)
 BUS['musica'] = abaixar(MUS)
 
